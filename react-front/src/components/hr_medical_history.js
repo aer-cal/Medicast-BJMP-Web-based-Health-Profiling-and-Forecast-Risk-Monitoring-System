@@ -56,7 +56,41 @@ function InitialHealthAssessment({ values, onChange, onSubmit }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (onSubmit) onSubmit(formData);
+    
+    // Convert boolean values to integers (0/1) instead of Yes/No strings
+    const booleanToInt = (value) => value ? 1 : 0;
+    
+    console.log('Form data before mapping:', formData);
+    console.log('transfusionHistory value:', formData.transfusionHistory);
+    
+    // Map the form data to match the backend's expected format
+    const mappedData = {
+      hr_info_id: values?.hr_info_id, // Make sure hr_info_id is passed from the parent
+      present_health_condition: formData.presentHealthCondition || '',
+      pediatric_history: formData.pediatricHistory || '',
+      major_adult_illnesses: formData.majorAdultIllnesses || '',
+      major_surgeries: formData.majorSurgeries || '',
+      serious_physical_injuries: formData.seriousInjuries || '',
+      limit_in_range_of_motion: formData.limitations || '',
+      medications_history: formData.medicationsHistory || '',
+      history_of_transfussions: formData.transfusionHistory || '',
+      mental_emotional_problems: formData.mentalEmotionalProblems || '',
+      blood_type: formData.bloodType || '',
+      allergies: formData.allergies || '',
+      // Convert boolean values directly to 0/1
+      fm_hypertension: booleanToInt(formData.familyHistory.hypertension),
+      fm_stroke: booleanToInt(formData.familyHistory.stroke),
+      fm_heartAttack: booleanToInt(formData.familyHistory.heartAttack),
+      fm_diabetes: booleanToInt(formData.familyHistory.diabetes),
+      fm_asthma: booleanToInt(formData.familyHistory.asthma),
+      fm_kidneyDisease: booleanToInt(formData.familyHistory.kidneyDisease),
+      fm_cancer: booleanToInt(formData.familyHistory.cancer),
+      fm_others: formData.otherFamilyHistory || ''
+    };
+    
+    console.log('Mapped data after transformation:', mappedData);
+
+    if (onSubmit) onSubmit(mappedData);
   };
 
   return (
@@ -271,4 +305,4 @@ function InitialHealthAssessment({ values, onChange, onSubmit }) {
   );
 }
 
-export default InitialHealthAssessment; 
+export default InitialHealthAssessment;

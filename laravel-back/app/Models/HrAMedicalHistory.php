@@ -18,7 +18,7 @@ class HrAMedicalHistory extends Model
         'serious_physical_injuries',
         'limit_in_range_of_motion',
         'medications_history',
-        'history_of_transfusions',
+        'history_of_transfussions',
         'mental_emotional_problems',
         'blood_type',
         'allergies',
@@ -29,9 +29,7 @@ class HrAMedicalHistory extends Model
         'fm_asthma',
         'fm_kidneyDisease',
         'fm_cancer',
-        'fm_others',
-        'created_at',
-        'updated_at'
+        'fm_others'
     ];
-    public $timestamps = true;
+    public $timestamps = false;
 }

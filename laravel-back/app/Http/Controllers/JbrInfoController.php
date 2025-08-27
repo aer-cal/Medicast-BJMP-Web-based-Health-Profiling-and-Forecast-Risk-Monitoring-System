@@ -17,8 +17,8 @@ class JbrInfoController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'last_name' => 'required|string|max:255',
-            'first_name' => 'required|string|max:255',
+            'last_name' => 'nullable|string|max:255',
+            'first_name' => 'nullable|string|max:255',
             'middle_name' => 'nullable|string|max:255',
             'alias_nickname' => 'nullable|string|max:255',
             'present_address' => 'nullable|string|max:255',

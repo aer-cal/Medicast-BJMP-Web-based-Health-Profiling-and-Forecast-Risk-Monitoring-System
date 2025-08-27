@@ -106,12 +106,11 @@ function PsychiatricHistory({ values, onChange, onSubmit }) {
                           If yes, when?
                         </label>
                         <input
-                          type="text"
+                          type="date"
                           name="consultationWhen"
                           value={formData.consultationWhen}
                           onChange={handleInputChange}
                           className="psychiatric-input"
-                          placeholder="Date of consultation"
                         />
                       </div>
                       <div>
@@ -166,12 +165,11 @@ function PsychiatricHistory({ values, onChange, onSubmit }) {
                         If yes, when?
                       </label>
                       <input
-                        type="text"
+                        type="date"
                         name="confinementWhen"
                         value={formData.confinementWhen}
                         onChange={handleInputChange}
                         className="psychiatric-input"
-                        placeholder="Date of confinement"
                       />
                     </div>
                   )}
