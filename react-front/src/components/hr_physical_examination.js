@@ -25,7 +25,12 @@ function PhysicalExamination({ values = {}, onChange }) {
     { label: 'Other significant findings (specify)', note: '', value: null }
   ];
   const vitals = { ...defaultVitals, ...(values.vitals || {}) };
-  const findings = values.findings || defaultFindings;
+
+  // For backward compatibility, ensure findings is always an array of length 10
+  let findings = values.findings || defaultFindings;
+  if (findings.length < 10) {
+    findings = [...defaultFindings];
+  }
   const detailedFindings = values.detailedFindings || '';
 
   const handleVitalsChange = (e) => {
@@ -34,8 +39,14 @@ function PhysicalExamination({ values = {}, onChange }) {
     onChange && onChange({ ...values, vitals: updated });
   };
 
+
   const handleFindingChange = (idx, val) => {
     const updated = findings.map((f, i) => i === idx ? { ...f, value: val } : f);
+    onChange && onChange({ ...values, findings: updated });
+  };
+
+  const handleOtherFindingChange = (e) => {
+    const updated = findings.map((f, i) => i === 9 ? { ...f, value: e.target.value } : f);
     onChange && onChange({ ...values, findings: updated });
   };
 
@@ -74,18 +85,35 @@ function PhysicalExamination({ values = {}, onChange }) {
             <span>No</span>
           </div>
           {findings.map((item, idx) => (
-            <div className="checklist-row" key={item.label}>
-              <div className="checklist-label">
-                <span className="checklist-title">{idx + 1}. {item.label}</span>
-                {item.note && <span className="checklist-note"> ({item.note})</span>}
+            idx === 9 ? (
+              <div className="checklist-row checklist-other-row" key={item.label}>
+                <div className="checklist-label" style={{ width: '100%' }}>
+                  <span className="checklist-title">{idx + 1}. {item.label}</span>
+                  {item.note && <span className="checklist-note"> ({item.note})</span>}
+                  <input
+                    className="checklist-other-input"
+                    type="text"
+                    name={`finding${idx}`}
+                    value={item.value || ''}
+                    onChange={handleOtherFindingChange}
+                    placeholder="Specify other significant findings"
+                  />
+                </div>
               </div>
-              <div className="checklist-radio">
-                <input type="radio" name={`finding${idx}`} checked={item.value === true} onChange={() => handleFindingChange(idx, true)} />
+            ) : (
+              <div className="checklist-row" key={item.label}>
+                <div className="checklist-label">
+                  <span className="checklist-title">{idx + 1}. {item.label}</span>
+                  {item.note && <span className="checklist-note"> ({item.note})</span>}
+                </div>
+                <div className="checklist-radio">
+                  <input type="radio" name={`finding${idx}`} checked={item.value === true} onChange={() => handleFindingChange(idx, true)} />
+                </div>
+                <div className="checklist-radio">
+                  <input type="radio" name={`finding${idx}`} checked={item.value === false} onChange={() => handleFindingChange(idx, false)} />
+                </div>
               </div>
-              <div className="checklist-radio">
-                <input type="radio" name={`finding${idx}`} checked={item.value === false} onChange={() => handleFindingChange(idx, false)} />
-              </div>
-            </div>
+            )
           ))}
         </div>
 

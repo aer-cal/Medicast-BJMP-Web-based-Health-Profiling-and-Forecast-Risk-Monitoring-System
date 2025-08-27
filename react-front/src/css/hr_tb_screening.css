@@ -150,12 +150,30 @@
   padding: 24px 0 0 0;
 }
 
+
 .tb-row {
   display: flex;
   align-items: flex-start;
   padding: 10px 24px;
   border-bottom: 1px solid #e8ecf5;
   font-size: 15px;
+}
+
+.tb-header-row {
+  background: #f4f6fb;
+  font-weight: 600;
+  color: #3D52A0;
+  font-size: 16px;
+  align-items: center;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 1px solid #e8ecf5;
+}
+
+.tb-radio-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
 }
 
 .tb-row:last-child {

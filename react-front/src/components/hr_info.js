@@ -6,15 +6,10 @@ function HRInfo({ values = {}, onChange, onSubmit }) {
   // Handler to update wizard state for all fields
   const handleChange = (e) => {
     const { name, type, value, checked } = e.target;
-    // Handle nested finalRemarks checkboxes
-    if (name.startsWith('finalRemarks.')) {
-      const key = name.split('.')[1];
+    if (name === 'finalRemarks') {
       onChange && onChange({
         ...values,
-        finalRemarks: {
-          ...(values.finalRemarks || {}),
-          [key]: checked
-        }
+        finalRemarks: value
       });
     } else {
       onChange && onChange({
@@ -22,6 +17,47 @@ function HRInfo({ values = {}, onChange, onSubmit }) {
         [name]: type === 'checkbox' ? checked : value
       });
     }
+  };
+
+  // Image upload state and handler
+  const [photoPreview, setPhotoPreview] = React.useState(values.photoUrl || null);
+
+  const handlePhotoChange = (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPhotoPreview(reader.result);
+        onChange && onChange({
+          ...values,
+          photoUrl: reader.result,
+          photoFile: file
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Drag and drop support
+  const handleDrop = (e) => {
+    e.preventDefault();
+    const file = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPhotoPreview(reader.result);
+        onChange && onChange({
+          ...values,
+          photoUrl: reader.result,
+          photoFile: file
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
   };
   return (
     <div className="form-container">
@@ -37,11 +73,12 @@ function HRInfo({ values = {}, onChange, onSubmit }) {
               {['release', 'transfer', 'death'].map(remark => (
                 <label key={remark} className="remark-option">
                   <input
-                    type="checkbox"
-                    name={`finalRemarks.${remark}`}
-                    checked={values.finalRemarks && values.finalRemarks[remark]}
+                    type="radio"
+                    name="finalRemarks"
+                    value={remark}
+                    checked={values.finalRemarks === remark}
                     onChange={handleChange}
-                    className="remark-checkbox"
+                    className="remark-radio"
                   />
                   <span className="remark-label">{remark}</span>
                 </label>
@@ -202,18 +239,48 @@ function HRInfo({ values = {}, onChange, onSubmit }) {
           </div>
         </div>
 
+
         {/* Photo Section */}
         <div style={{ marginBottom: '40px' }}>
           <h3 className="section-title">
             <div className="section-accent"></div>
             Photo of PDL
           </h3>
-          <div className="photo-upload-area">
-            <div className="photo-content">
-              <div className="photo-icon">📷</div>
-              <div className="photo-text">Click to upload photo</div>
-              <div className="photo-subtext">or drag and drop</div>
-            </div>
+          <div
+            className="photo-upload-area"
+            tabIndex={0}
+            onClick={() => document.getElementById('photo-upload-input').click()}
+            onDrop={handleDrop}
+            onDragOver={handleDragOver}
+            style={{ position: 'relative' }}
+          >
+            {photoPreview ? (
+              <img
+                src={photoPreview}
+                alt="PDL Preview"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  borderRadius: '16px',
+                  zIndex: 2,
+                  position: 'relative',
+                }}
+              />
+            ) : (
+              <div className="photo-content">
+                <div className="photo-icon">📷</div>
+                <div className="photo-text">Click to upload photo</div>
+                <div className="photo-subtext">or drag and drop</div>
+              </div>
+            )}
+            <input
+              id="photo-upload-input"
+              type="file"
+              accept="image/*"
+              style={{ display: 'none' }}
+              onChange={handlePhotoChange}
+            />
             <div style={{
               position: 'absolute',
               top: 0,
@@ -222,7 +289,8 @@ function HRInfo({ values = {}, onChange, onSubmit }) {
               bottom: 0,
               background: 'linear-gradient(135deg, rgba(112, 145, 230, 0.05) 0%, rgba(173, 187, 212, 0.05) 100%)',
               opacity: 0,
-              transition: 'opacity 0.3s ease'
+              transition: 'opacity 0.3s ease',
+              pointerEvents: 'none',
             }}></div>
           </div>
         </div>

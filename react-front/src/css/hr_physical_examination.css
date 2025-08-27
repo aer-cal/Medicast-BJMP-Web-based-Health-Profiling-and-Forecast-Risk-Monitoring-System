@@ -189,12 +189,36 @@
   font-size: 16px;
 }
 
+
 .checklist-row {
   display: flex;
   align-items: flex-start;
   padding: 10px 24px;
   border-bottom: 1px solid #e8ecf5;
   font-size: 15px;
+}
+
+.checklist-other-row {
+  background: #f4f6fb;
+}
+
+.checklist-other-input {
+  margin-top: 8px;
+  width: 100%;
+  padding: 12px 1px 12px 14px;
+  /* top right bottom left */
+  border: 2px solid #e8ecf5;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #fff;
+  color: #3D52A0;
+  outline: none;
+  font-weight: 400;
+  box-shadow: 0 1px 4px rgba(61, 82, 160, 0.04);
+  transition: border-color 0.2s;
+}
+.checklist-other-input:focus {
+  border-color: #7091E6;
 }
 
 .checklist-row:last-child {

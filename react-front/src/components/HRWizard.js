@@ -37,11 +37,102 @@ function HRWizard() {
     setFormState(prev => ({ ...prev, [currentKey]: data }));
   };
 
-  const handleFinalSubmit = () => {
-    // Here you can combine all formState and send to backend as needed
-    console.log('Submitting all HR data:', formState);
-    // TODO: Implement actual API submission logic
-    alert('All Health Record data submitted!');
+  const mapHrInfoFields = (data) => ({
+    last_name: data.surname,
+    first_name: data.firstName,
+    middle_name: data.middleName,
+    alias_nickname: data.aka,
+    photo_of_pdl: data.photoUrl,
+    sex: data.sex,
+    age: data.age,
+    civil_status: data.civilStatus,
+    educ_attainment: data.educationalAttainment,
+    date_of_birth: data.dateOfBirth,
+    place_of_birth: [data.municipality, data.province, data.region, data.country].filter(Boolean).join(', '),
+    date_of_commitment: data.dateOfCommitment,
+    name_of_jail: data.nameOfJail,
+    origin_lock_up: data.originLockup,
+    philhealth_no: data.philHealthNo,
+    case_: data.case,
+    case_no: data.caseNo,
+    name_of_contact_person: data.contactPerson,
+    relationship: data.relationship,
+    add_of_contact_person: data.contactAddress,
+    phone_email: data.contactPhone,
+    final_remarks: data.finalRemarks,
+  });
+
+  const handleFinalSubmit = async () => {
+    try {
+      // 1. Submit hr_info (PDL Information)
+      const hrInfoRes = await fetch('/api/hr-info', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(mapHrInfoFields(formState.basic)),
+      });
+      if (!hrInfoRes.ok) throw new Error('Failed to save PDL Information');
+      const hrInfo = await hrInfoRes.json();
+      const hr_info_id = hrInfo.id;
+
+      // 2. Submit Medical History
+      if (formState.assessment) {
+        await fetch('/api/hr-a-medical-history', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...formState.assessment, hr_info_id }),
+        });
+      }
+
+      // 3. Submit Psychiatric History
+      if (formState.psychiatric) {
+        await fetch('/api/hr-a-psychiatric-history', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...formState.psychiatric, hr_info_id }),
+        });
+      }
+
+      // 4. Submit Drugs History
+      if (formState.drugs) {
+        await fetch('/api/hr-a-drugs-history', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...formState.drugs, hr_info_id }),
+        });
+      }
+
+      // 5. Submit Physical Exam
+      if (formState.physical) {
+        await fetch('/api/hr-b-physical-examination', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...formState.physical, hr_info_id }),
+        });
+      }
+
+      // 6. Submit TB Screening
+      if (formState.tb) {
+        await fetch('/api/hr-c-tb-screening', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...formState.tb, hr_info_id }),
+        });
+      }
+
+      // 7. Submit TB Conclusion
+      if (formState.tb_conclusion) {
+        await fetch('/api/hr-c-tb-conclusion', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...formState.tb_conclusion, hr_info_id }),
+        });
+      }
+
+      alert('All Health Record data submitted!');
+      navigate('/');
+    } catch (err) {
+      alert('Error submitting Health Record: ' + err.message);
+    }
   };
 
   return (

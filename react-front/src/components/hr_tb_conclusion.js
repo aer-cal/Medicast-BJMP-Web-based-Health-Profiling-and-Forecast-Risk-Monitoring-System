@@ -14,16 +14,17 @@ function TBConclusion({ values = {}, onChange }) {
     noMarkings: false
   };
   const defaultImpressions = ['', '', ''];
-  const defaultRecommendation = {
-    dorm: false,
-    isolated: false,
-    hospitalized: false
-  };
+  const recommendationOptions = [
+    { key: 'dorm', label: 'to be accommodated in general dormitory' },
+    { key: 'isolated', label: 'to be isolated' },
+    { key: 'hospitalized', label: 'to be hospitalized' }
+  ];
+  const recommendation = values.recommendation || '';
   const conclusion = values.conclusion || false;
   const furtherExam = { ...defaultFurtherExam, ...(values.furtherExam || {}) };
   const findings = { ...defaultFindings, ...(values.findings || {}) };
   const impressions = values.impressions || defaultImpressions;
-  const recommendation = { ...defaultRecommendation, ...(values.recommendation || {}) };
+  // recommendation is now a string (the selected key)
   const signature = values.signature || '';
 
   const handleFurtherExam = (key, value) => {
@@ -36,8 +37,8 @@ function TBConclusion({ values = {}, onChange }) {
     const updated = impressions.map((v, i) => i === idx ? value : v);
     onChange && onChange({ ...values, impressions: updated });
   };
-  const handleRecommendation = (key, value) => {
-    onChange && onChange({ ...values, recommendation: { ...recommendation, [key]: value } });
+  const handleRecommendation = (key) => {
+    onChange && onChange({ ...values, recommendation: key });
   };
   const handleSignature = (e) => {
     onChange && onChange({ ...values, signature: e.target.value });
@@ -87,16 +88,22 @@ function TBConclusion({ values = {}, onChange }) {
               </div>
               <div className="tb-conclusion-section">
                 <label>Other impressions if not practically healthy:</label>
-                {[0, 1, 2].map(idx => (
-                  <input key={idx} type="text" className="tb-impression-input" value={impressions[idx]} onChange={e => handleImpression(idx, e.target.value)} placeholder="..." />
-                ))}
+                <input type="text" className="tb-impression-input" value={impressions[0]} onChange={e => handleImpression(0, e.target.value)} placeholder="..." />
               </div>
               <div className="tb-conclusion-section">
                 <label>Recommendation:</label>
                 <div className="tb-checkbox-row">
-                  <label><input type="checkbox" checked={recommendation.dorm} onChange={e => handleRecommendation('dorm', e.target.checked)} /> to be accommodated in general dormitory</label>
-                  <label><input type="checkbox" checked={recommendation.isolated} onChange={e => handleRecommendation('isolated', e.target.checked)} /> to be isolated</label>
-                  <label><input type="checkbox" checked={recommendation.hospitalized} onChange={e => handleRecommendation('hospitalized', e.target.checked)} /> to be hospitalized</label>
+                  {recommendationOptions.map(opt => (
+                    <label key={opt.key}>
+                      <input
+                        type="radio"
+                        name="recommendation"
+                        value={opt.key}
+                        checked={recommendation === opt.key}
+                        onChange={() => handleRecommendation(opt.key)}
+                      /> {opt.label}
+                    </label>
+                  ))}
                 </div>
               </div>
             </div>
