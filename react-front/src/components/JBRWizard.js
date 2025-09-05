@@ -1,5 +1,5 @@
-  import React, { useState } from 'react';
-  import { useNavigate } from 'react-router-dom';
+  import React, { useState, useEffect } from 'react';
+  import { useNavigate, useLocation } from 'react-router-dom';
   import JailBookingInfo from './jbr_info';
   import JBROffenses from './jbr_offenses';
   import JBRParentInfo from './jbr_parent';
@@ -22,6 +22,106 @@ const formSteps = [
 ];
 
 function JBRWizard() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  
+  // Get edit mode data from navigation state
+  const { mode, recordId, initialData } = location.state || {};
+  const isEditMode = mode === 'edit';
+  
+  // Loading state for form submission
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  console.log('JBRWizard - Location state:', location.state);
+  console.log('JBRWizard - Is edit mode:', isEditMode);
+  console.log('JBRWizard - Initial data:', initialData);
+
+  // Function to convert backend data to frontend format
+  const convertBackendToFrontend = (data) => {
+    if (!data) return {};
+
+    return {
+      info: {
+        lastName: data.last_name || '',
+        firstName: data.first_name || '',
+        middleName: data.middle_name || '',
+        alias: data.alias_nickname || '',
+        presentAddress: data.present_address || '',
+        cityProvincialAddress: data.city_prov_address || '',
+        telephone: data.telephone_no || '',
+        dateOfBirth: data.date_of_birth || '',
+        placeOfBirth: data.place_of_birth || '',
+        occupation: data.occupation || '',
+        nearestRelative: data.nearest_relative || '',
+        addressOfRelative: data.add_of_relative || '',
+        citizenship: data.citizenship || '',
+        noOfChildren: data.no_of_children || '',
+        husbandWife: data.husband_wife || '',
+        spouseOccupation: data.occupation_spouse || '',
+        spouseAddress: data.address_spouse || '',
+        spousePlaceOfBirth: data.place_of_birth_spouse || '',
+        govIds: data.gsis_sss_pagibig_tan_tin_ctc_no || '',
+        civilStatus: data.civil_status || '',
+        prisonNo: data.prison_no || '',
+        sex: data.sex || '',
+        age: data.age || '',
+        race: data.race || '',
+        hair: data.hair || '',
+        height: data.height || '',
+        weight: data.weight || '',
+        eyes: data.eyes || '',
+        bloodType: data.blood_type || '',
+        complexion: data.complexion || '',
+        build: data.build || '',
+        religion: data.religion || '',
+        dialectSpoken: data.dialect_spoken || '',
+        education: data.highest_educ_attain || '',
+        skills: data.skills || '',
+        gangAffiliation: data.gang_affiliation || '',
+      },
+      offenses: {
+        rows: data.offenses ? data.offenses.map(offense => ({
+          caseNo: offense.case_no || '',
+          offense: offense.offense_charged || '',
+        })) : [],
+        courtOfOrigin: data.offenses && data.offenses[0] ? data.offenses[0].court_origin || '' : '',
+      },
+      parent: {
+        fatherName: data.parent_info?.father_name || '',
+        fatherPlaceOfBirth: data.parent_info?.father_place_of_birth || '',
+        fatherOccupation: data.parent_info?.father_occupation || '',
+        fatherAddress: data.parent_info?.father_address || '',
+        motherName: data.parent_info?.mother_name || '',
+        motherPlaceOfBirth: data.parent_info?.mother_place_of_birth || '',
+        motherOccupation: data.parent_info?.mother_occupation || '',
+        motherAddress: data.parent_info?.mother_address || '',
+      },
+      arrest: {
+        placeOfArrest: data.arrest_info?.place_of_arrest || '',
+        timeDateOfArrest: data.arrest_info?.arrest_datetime || '',
+        arrestingOfficer: data.arrest_info?.arresting_officer || '',
+        circumstances: data.arrest_info?.circumstances || '',
+        timeDateReceived: data.arrest_info?.received_datetime || '',
+      },
+      criminal: {
+        records: data.criminal_records ? data.criminal_records.map(record => ({
+          caseNo: record.case_no || '',
+          offense: record.offense || '',
+          court: record.court || '',
+          sentence: record.sentence || '',
+          dateArrested: record.date_arrested || '',
+          dateRelease: record.date_released || '',
+          authority: record.authority_release || '',
+        })) : [],
+        remanded: data.rtc_records ? data.rtc_records.map(rtc => ({
+          letter: rtc.letter || '',
+          sc: rtc.sc || '',
+          br: rtc.br || '',
+        })) : [],
+      },
+    };
+  };
+
   // Map parent info fields to backend keys
   const mapParentToApi = (parent) => ({
     father_name: parent.fatherName,
@@ -50,6 +150,14 @@ function JBRWizard() {
       date_arrested: row.dateArrested,
       date_released: row.dateRelease,
       authority_release: row.authority,
+    }));
+
+  // Map RTC records to backend keys
+  const mapRtcToApi = (criminal) =>
+    (criminal.remanded || []).map(row => ({
+      letter: row.letter,
+      sc: row.sc,
+      br: row.br,
     }));
   // Map camelCase form fields to snake_case for backend
   const mapInfoToApi = (info) => ({
@@ -90,6 +198,7 @@ function JBRWizard() {
     skills: info.skills,
     gang_affiliation: info.gangAffiliation,
   });
+
   const [step, setStep] = useState(0);
   const [formState, setFormState] = useState({
     info: {},
@@ -98,7 +207,20 @@ function JBRWizard() {
     arrest: {},
     criminal: {},
   });
-  const navigate = useNavigate();
+
+  // Initialize form state with data if in edit mode
+  useEffect(() => {
+    if (isEditMode && initialData) {
+      const convertedData = convertBackendToFrontend(initialData);
+      console.log('Setting form state with converted data:', convertedData);
+      setFormState(convertedData);
+    }
+  }, [isEditMode, initialData]);
+
+  // Debug: Log current form state
+  useEffect(() => {
+    console.log('Current form state:', formState);
+  }, [formState]);
 
   const CurrentForm = formSteps[step].component;
   const currentKey = formSteps[step].key;
@@ -114,77 +236,98 @@ function JBRWizard() {
   // Final submit: send all JBR data to backend in correct order
 
   const handleFinalSubmit = async () => {
-    // 1. Validate JBR Info
-    const requiredInfoFields = ['lastName', 'firstName', 'dateOfBirth', 'sex'];
-    for (const field of requiredInfoFields) {
-      if (!formState.info[field] || formState.info[field].toString().trim() === '') {
-        alert('Please fill out all required fields in Personal Information.');
-        return;
-      }
-    }
-
-    // 2. Validate Offenses (at least one row, all fields filled)
-    const offensesRows = formState.offenses && formState.offenses.rows ? formState.offenses.rows : [];
-    if (offensesRows.length === 0 || offensesRows.some(row => !row.caseNo || !row.offense || row.caseNo.toString().trim() === '' || row.offense.toString().trim() === '')) {
-      alert('Please fill out all required fields in Offenses.');
-      return;
-    }
-    if (!formState.offenses.courtOfOrigin || formState.offenses.courtOfOrigin.toString().trim() === '') {
-      alert('Please fill out the Court of Origin in Offenses.');
-      return;
-    }
-
-    // 3. Validate Parent Info (all fields required)
-    const parentFields = ['fatherName', 'fatherPlaceOfBirth', 'fatherOccupation', 'fatherAddress', 'motherName', 'motherPlaceOfBirth', 'motherOccupation', 'motherAddress'];
-    for (const field of parentFields) {
-      if (!formState.parent[field] || formState.parent[field].toString().trim() === '') {
-        alert('Please fill out all required fields in Parent Information.');
-        return;
-      }
-    }
-
-    // 4. Validate Arrest Info (all fields required)
-    const arrestFields = ['placeOfArrest', 'timeDateOfArrest', 'arrestingOfficer', 'circumstances', 'timeDateReceived'];
-    for (const field of arrestFields) {
-      if (!formState.arrest[field] || formState.arrest[field].toString().trim() === '') {
-        alert('Please fill out all required fields in Apprehension Data.');
-        return;
-      }
-    }
-
-    // 5. Validate Criminal Records (at least one row, all fields filled)
-    const criminalRows = formState.criminal && formState.criminal.records ? formState.criminal.records : [];
-    if (criminalRows.length === 0 || criminalRows.some(row => !row.caseNo || !row.offense || !row.court || !row.sentence || !row.dateArrested || !row.dateRelease || !row.authority || row.caseNo.toString().trim() === '' || row.offense.toString().trim() === '' || row.court.toString().trim() === '' || row.sentence.toString().trim() === '' || row.dateArrested.toString().trim() === '' || row.dateRelease.toString().trim() === '' || row.authority.toString().trim() === '')) {
-      alert('Please fill out all required fields in Previous Criminal Records.');
-      return;
-    }
-
-    // If all validations pass, proceed to submit
-    const arrestData = mapArrestToApi(formState.arrest || {});
-    const criminalRecords = mapCriminalRecordsToApi(formState.criminal);
-
+    if (isSubmitting) return; // Prevent double submission
+    setIsSubmitting(true);
+    
     try {
-      // 1. Submit main JBR info
-      const jbrInfoRes = await fetch('/api/jbr-info', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(mapInfoToApi(formState.info)),
-      });
-      if (!jbrInfoRes.ok) throw new Error('Failed to save JBR Info');
-      const jbrInfo = await jbrInfoRes.json();
-      const jbr_info_id = jbrInfo.id;
+      // 1. Validate JBR Info
+      const requiredInfoFields = ['lastName', 'firstName', 'dateOfBirth', 'sex'];
+      for (const field of requiredInfoFields) {
+        if (!formState.info[field] || formState.info[field].toString().trim() === '') {
+          alert('Please fill out all required fields in Personal Information.');
+          return;
+        }
+      }
+
+      // 2. Validate Offenses (at least one row, all fields filled)
+      const offensesRows = formState.offenses && formState.offenses.rows ? formState.offenses.rows : [];
+      if (offensesRows.length === 0 || offensesRows.some(row => !row.caseNo || !row.offense || row.caseNo.toString().trim() === '' || row.offense.toString().trim() === '')) {
+        alert('Please fill out all required fields in Offenses.');
+        return;
+      }
+      if (!formState.offenses.courtOfOrigin || formState.offenses.courtOfOrigin.toString().trim() === '') {
+        alert('Please fill out the Court of Origin in Offenses.');
+        return;
+      }
+
+      // 3. Validate Parent Info (all fields required)
+      const parentFields = ['fatherName', 'fatherPlaceOfBirth', 'fatherOccupation', 'fatherAddress', 'motherName', 'motherPlaceOfBirth', 'motherOccupation', 'motherAddress'];
+      for (const field of parentFields) {
+        if (!formState.parent[field] || formState.parent[field].toString().trim() === '') {
+          alert('Please fill out all required fields in Parent Information.');
+          return;
+        }
+      }
+
+      // 4. Validate Arrest Info (all fields required)
+      const arrestFields = ['placeOfArrest', 'timeDateOfArrest', 'arrestingOfficer', 'circumstances', 'timeDateReceived'];
+      for (const field of arrestFields) {
+        if (!formState.arrest[field] || formState.arrest[field].toString().trim() === '') {
+          alert('Please fill out all required fields in Apprehension Data.');
+          return;
+        }
+      }
+
+      // 5. Validate Criminal Records (at least one row, all fields filled)
+      const criminalRows = formState.criminal && formState.criminal.records ? formState.criminal.records : [];
+      if (criminalRows.length === 0 || criminalRows.some(row => !row.caseNo || !row.offense || !row.court || !row.sentence || !row.dateArrested || !row.dateRelease || !row.authority || row.caseNo.toString().trim() === '' || row.offense.toString().trim() === '' || row.court.toString().trim() === '' || row.sentence.toString().trim() === '' || row.dateArrested.toString().trim() === '' || row.dateRelease.toString().trim() === '' || row.authority.toString().trim() === '')) {
+        alert('Please fill out all required fields in Previous Criminal Records.');
+        return;
+      }
+
+      // If all validations pass, proceed to submit
+      const arrestData = mapArrestToApi(formState.arrest || {});
+      const criminalRecords = mapCriminalRecordsToApi(formState.criminal);
+      const rtcRecords = mapRtcToApi(formState.criminal);
+
+      let jbr_info_id;
+      
+      if (isEditMode) {
+        // Update existing record
+        const jbrInfoRes = await fetch(`/api/jbr-info/${recordId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(mapInfoToApi(formState.info)),
+        });
+        if (!jbrInfoRes.ok) throw new Error('Failed to update JBR Info');
+        jbr_info_id = recordId;
+      } else {
+        // Create new record
+        const jbrInfoRes = await fetch('/api/jbr-info', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(mapInfoToApi(formState.info)),
+        });
+        if (!jbrInfoRes.ok) throw new Error('Failed to save JBR Info');
+        const jbrInfo = await jbrInfoRes.json();
+        jbr_info_id = jbrInfo.id;
+      }
 
       // 2. Submit Arrest Info
-      await fetch('/api/jbr-arrest-info', {
-        method: 'POST',
+      const arrestMethod = isEditMode ? 'PUT' : 'POST';
+      const arrestUrl = isEditMode ? `/api/jbr-arrest-info/${jbr_info_id}` : '/api/jbr-arrest-info';
+      await fetch(arrestUrl, {
+        method: arrestMethod,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...arrestData, jbr_info_id }),
       });
 
       // 3. Submit Offenses
       const offenses = mapOffensesToApi(formState.offenses);
-      await fetch('/api/jbr-offenses', {
-        method: 'POST',
+      const offenseMethod = isEditMode ? 'PUT' : 'POST';
+      const offenseUrl = isEditMode ? `/api/jbr-offenses/${jbr_info_id}` : '/api/jbr-offenses';
+      await fetch(offenseUrl, {
+        method: offenseMethod,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           jbr_info_id,
@@ -194,8 +337,10 @@ function JBRWizard() {
       });
 
       // 4. Submit Criminal Records
-      await fetch('/api/jbr-criminal-records', {
-        method: 'POST',
+      const criminalMethod = isEditMode ? 'PUT' : 'POST';
+      const criminalUrl = isEditMode ? `/api/jbr-criminal-records/${jbr_info_id}` : '/api/jbr-criminal-records';
+      await fetch(criminalUrl, {
+        method: criminalMethod,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           jbr_info_id,
@@ -204,16 +349,35 @@ function JBRWizard() {
       });
 
       // 5. Submit Parent Info
-      await fetch('/api/jbr-parents', {
-        method: 'POST',
+      const parentMethod = isEditMode ? 'PUT' : 'POST';
+      const parentUrl = isEditMode ? `/api/jbr-parents/${jbr_info_id}` : '/api/jbr-parents';
+      await fetch(parentUrl, {
+        method: parentMethod,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...mapParentToApi(formState.parent), jbr_info_id }),
       });
 
-      alert('JBR record saved successfully!');
-      navigate('/'); // Go back to homepage or wherever you want
+      // 6. Submit RTC Records
+      if (rtcRecords.length > 0) {
+        const rtcMethod = isEditMode ? 'PUT' : 'POST';
+        const rtcUrl = isEditMode ? `/api/jbr-rtc/${jbr_info_id}` : '/api/jbr-rtc';
+        await fetch(rtcUrl, {
+          method: rtcMethod,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            jbr_info_id,
+            remanded: rtcRecords,
+          }),
+        });
+      }
+
+      const successMessage = isEditMode ? 'JBR record updated successfully!' : 'JBR record saved successfully!';
+      alert(successMessage);
+      navigate(isEditMode ? '/jail-booking-report-search' : '/'); // Go back to search page when editing, home when creating
     } catch (err) {
       alert('Error saving JBR record: ' + err.message);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -286,14 +450,22 @@ function JBRWizard() {
         <div className="form-container">
           {/* Only render the form fields, not any internal Back button */}
           <CurrentForm
-            values={formState[currentKey]}
-            onChange={handleFormChange}
-          />
+          data={formState[currentKey]}
+          onChange={handleFormChange}
+          initialData={formState[currentKey]}
+          isEditMode={isEditMode}
+        />
           <div className="jbrwizard-nav-btns" style={{ marginTop: 32, display: 'flex', justifyContent: 'flex-end' }}>
             {step < formSteps.length - 1 ? (
               <button onClick={handleNext} className="next-button">Next</button>
             ) : (
-              <button onClick={handleFinalSubmit} className="submit-button">Submit All</button>
+              <button 
+                onClick={handleFinalSubmit} 
+                className="submit-button"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
+              </button>
             )}
           </div>
         </div>

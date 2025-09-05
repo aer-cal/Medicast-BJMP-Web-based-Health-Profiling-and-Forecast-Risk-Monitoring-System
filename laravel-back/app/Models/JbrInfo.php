@@ -7,6 +7,31 @@ use Illuminate\Database\Eloquent\Model;
 
 class JbrInfo extends Model
 {
+    public function parentInfo()
+    {
+        return $this->hasOne(JbrParent::class, 'jbr_info_id');
+    }
+
+    public function arrestInfo()
+    {
+        return $this->hasOne(JbrArrestInfo::class, 'jbr_info_id');
+    }
+
+    public function criminalRecords()
+    {
+        return $this->hasMany(JbrCriminalRecord::class, 'jbr_info_id');
+    }
+
+    public function offenses()
+    {
+        return $this->hasMany(JbrOffense::class, 'jbr_info_id');
+    }
+
+    public function rtcRecords()
+    {
+        return $this->hasMany(JbrRtc::class, 'jbr_info_id');
+    }
+
     use HasFactory;
 
     protected $table = 'jbr_info';

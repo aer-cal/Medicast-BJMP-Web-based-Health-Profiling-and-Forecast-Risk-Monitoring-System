@@ -52,6 +52,41 @@ class JbrCriminalRecordController extends Controller
 
     public function update(Request $request, $id)
     {
+        // Check if this is a bulk update (for edit mode)
+        if ($request->has('records') && is_array($request->records)) {
+            $validated = $request->validate([
+                'jbr_info_id' => 'required|integer|exists:jbr_info,id',
+                'records' => 'required|array|min:1',
+                'records.*.case_no' => 'nullable|string|max:100',
+                'records.*.offense' => 'nullable|string|max:150',
+                'records.*.court' => 'nullable|string|max:150',
+                'records.*.sentence' => 'nullable|string|max:150',
+                'records.*.date_arrested' => 'nullable|date',
+                'records.*.date_released' => 'nullable|date',
+                'records.*.authority_release' => 'nullable|string|max:150',
+            ]);
+
+            // Delete existing criminal records for this jbr_info_id
+            JbrCriminalRecord::where('jbr_info_id', $id)->delete();
+
+            // Create new criminal records
+            $created = [];
+            foreach ($validated['records'] as $rec) {
+                $created[] = JbrCriminalRecord::create([
+                    'jbr_info_id' => $id,
+                    'case_no' => $rec['case_no'] ?? null,
+                    'offense' => $rec['offense'] ?? null,
+                    'court' => $rec['court'] ?? null,
+                    'sentence' => $rec['sentence'] ?? null,
+                    'date_arrested' => $rec['date_arrested'] ?? null,
+                    'date_released' => $rec['date_released'] ?? null,
+                    'authority_release' => $rec['authority_release'] ?? null,
+                ]);
+            }
+            return response()->json($created);
+        }
+
+        // Single record update
         $rec = JbrCriminalRecord::findOrFail($id);
         $rec->update($request->all());
         return response()->json($rec);

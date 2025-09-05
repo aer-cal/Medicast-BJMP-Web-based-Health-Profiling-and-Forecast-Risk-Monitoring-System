@@ -1,0 +1,190 @@
+/* JailBookingReportModal.css */
+
+.jbr-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+  padding: 2rem;
+}
+
+.jbr-modal-content {
+  background: #f7f9fc;
+  border-radius: 16px;
+  width: 95%;
+  max-width: 1400px;
+  max-height: 95vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e2e8f0;
+}
+
+.jbr-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.jbr-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.jbr-logo {
+  font-size: 2.5rem;
+  color: #2c5282;
+}
+
+.jbr-header-text h4, .jbr-header-text h5 {
+  margin: 0;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.jbr-header-text h4 {
+  font-size: 1.2rem;
+}
+
+.jbr-header-text h5 {
+  font-size: 0.9rem;
+  color: #718096;
+}
+
+.jbr-close-btn {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  color: #718096;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.jbr-close-btn:hover {
+  background: #e2e8f0;
+  color: #2d3748;
+  transform: rotate(90deg);
+}
+
+.jbr-modal-body {
+  padding: 2.5rem;
+  background-color: #f7f9fc;
+}
+
+.jbr-form-title {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  color: #2c5282;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.jbr-section {
+  margin-bottom: 2.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 2rem;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.jbr-section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2c5282;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #2c5282;
+  display: inline-block;
+}
+
+.jbr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.75rem;
+}
+
+.jbr-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.jbr-field-group label {
+  font-size: 0.9rem;
+  color: #718096;
+  font-weight: 500;
+}
+
+.jbr-field-value {
+  font-size: 1rem;
+  color: #2d3748;
+  padding: 0.6rem 0.85rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Table Styles */
+.jbr-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.jbr-table th, .jbr-table td {
+  border: none;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.jbr-table th {
+  background-color: #f1f5f9;
+  font-weight: 600;
+  color: #4a5568;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.jbr-table td {
+  background-color: #fff;
+}
+
+.jbr-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.jbr-table tbody tr:hover td {
+  background-color: #f7fafc;
+}

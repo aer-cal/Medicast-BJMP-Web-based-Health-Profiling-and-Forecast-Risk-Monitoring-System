@@ -79,10 +79,10 @@ function PhysicalExamination({ values = {}, onChange }) {
 
         {/* Checklist */}
         <div className="physical-checklist">
-          <div className="checklist-header">
-            <span> </span>
-            <span>Yes</span>
-            <span>No</span>
+          <div className="checklist-row checklist-header">
+            <div className="checklist-label"></div>
+            <div className="checklist-radio checklist-radio-header">Yes</div>
+            <div className="checklist-radio checklist-radio-header">No</div>
           </div>
           {findings.map((item, idx) => (
             idx === 9 ? (

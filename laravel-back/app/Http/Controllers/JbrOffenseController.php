@@ -49,6 +49,33 @@ class JbrOffenseController extends Controller
     // Update an offense
     public function update(Request $request, $id)
     {
+        // Check if this is a bulk update (for edit mode)
+        if ($request->has('offenses') && is_array($request->offenses)) {
+            $validated = $request->validate([
+                'jbr_info_id' => 'required|integer|exists:jbr_info,id',
+                'offenses' => 'required|array|min:1',
+                'offenses.*.case_no' => 'nullable|string|max:100',
+                'offenses.*.offense_charged' => 'nullable|string|max:100',
+                'court_origin' => 'nullable|string|max:150',
+            ]);
+
+            // Delete existing offenses for this jbr_info_id
+            JbrOffense::where('jbr_info_id', $id)->delete();
+
+            // Create new offenses
+            $created = [];
+            foreach ($validated['offenses'] as $offense) {
+                $created[] = JbrOffense::create([
+                    'jbr_info_id' => $id,
+                    'case_no' => $offense['case_no'] ?? null,
+                    'offense_charged' => $offense['offense_charged'] ?? null,
+                    'court_origin' => $validated['court_origin'] ?? null,
+                ]);
+            }
+            return response()->json($created);
+        }
+
+        // Single offense update
         $offense = JbrOffense::findOrFail($id);
         $offense->update($request->all());
         return response()->json($offense);

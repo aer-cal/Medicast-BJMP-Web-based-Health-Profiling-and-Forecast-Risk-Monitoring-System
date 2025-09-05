@@ -1,0 +1,756 @@
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import '../css/pdl_health_record_search.css';
+import '../css/pdl_health_record_modal.css';
+
+function PdlHealthRecordSearch() {
+  const navigate = useNavigate();
+  const [searchResults, setSearchResults] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [showViewModal, setShowViewModal] = useState(false);
+  const [selectedRecord, setSelectedRecord] = useState(null);
+  const [isModalLoading, setIsModalLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchData, setSearchData] = useState({
+    lastName: '',
+    firstName: '',
+    middleName: '',
+    akaNickname: ''
+  });
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setSearchData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSearch = async (e) => {
+    e.preventDefault();
+    setIsLoading(true);
+    try {
+      const queryParams = new URLSearchParams(searchData).toString();
+      const response = await fetch(`/api/hr-info/search?${queryParams}`);
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      const data = await response.json();
+      setSearchResults(data);
+    } catch (error) {
+      console.error('Error fetching search results:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleView = async (record) => {
+    setShowViewModal(true);
+    setIsModalLoading(true);
+    try {
+      const response = await fetch(`http://localhost:8000/api/hr-info/${record.id}`);
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      const data = await response.json();
+      setSelectedRecord(data);
+    } catch (error) {
+      console.error('Error fetching record details:', error);
+    } finally {
+      setIsModalLoading(false);
+    }
+  };
+
+  const closeModal = () => {
+    setShowViewModal(false);
+    setSelectedRecord(null);
+    setCurrentPage(1);
+  };
+
+  const handleUpdate = async (record) => {
+    setIsModalLoading(true);
+    try {
+      // Fetch complete record data including all related information
+      const response = await fetch(`http://localhost:8000/api/hr-info/${record.id}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch record data');
+      }
+      const fullRecord = await response.json();
+      console.log('Full HR record data for editing:', fullRecord);
+      
+      // Navigate to HR wizard with the record data and edit mode
+      navigate('/pdl-health-wizard', { 
+        state: { 
+          mode: 'edit', 
+          recordId: record.id,
+          initialData: fullRecord 
+        } 
+      });
+    } catch (error) {
+      console.error('Error fetching HR record for update:', error);
+      alert('Failed to load record data for editing. Please try again.');
+    } finally {
+      setIsModalLoading(false);
+    }
+  };
+
+  const handleDelete = async (record) => {
+    if (window.confirm(`Are you sure you want to delete the record for ${record.first_name} ${record.last_name}?`)) {
+      try {
+        const response = await fetch(`/api/hr-info/${record.id}`, {
+          method: 'DELETE',
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to delete the record.');
+        }
+
+        // Remove the deleted record from the state
+        setSearchResults(prevResults => prevResults.filter(r => r.id !== record.id));
+        console.log('Deleted record:', record);
+
+      } catch (error) {
+        console.error('Error deleting record:', error);
+        // Optionally, show an error message to the user
+      }
+    }
+  };
+
+  return (
+    <div className="pdl-hr-search-page">
+      {/* Header */}
+      <div className="pdl-hr-header">
+        <button onClick={() => navigate(-1)} className="pdl-hr-back-btn">← Back to Home</button>
+        <h1 className="pdl-hr-title">Search PDL Health Record</h1>
+      </div>
+
+      {/* Search Form */}
+      <div className="pdl-hr-card">
+        <form onSubmit={handleSearch}>
+          <div className="pdl-hr-form-grid">
+            <div>
+              <label className="pdl-hr-label">Last Name</label>
+              <input
+                type="text"
+                name="lastName"
+                value={searchData.lastName}
+                onChange={handleInputChange}
+                className="pdl-hr-input"
+                placeholder="Enter last name"
+              />
+            </div>
+
+            <div>
+              <label className="pdl-hr-label">First Name</label>
+              <input
+                type="text"
+                name="firstName"
+                value={searchData.firstName}
+                onChange={handleInputChange}
+                className="pdl-hr-input"
+                placeholder="Enter first name"
+              />
+            </div>
+
+            <div>
+              <label className="pdl-hr-label">Middle Name</label>
+              <input
+                type="text"
+                name="middleName"
+                value={searchData.middleName}
+                onChange={handleInputChange}
+                className="pdl-hr-input"
+                placeholder="Enter middle name"
+              />
+            </div>
+
+            <div>
+              <label className="pdl-hr-label">AKA/Nickname</label>
+              <input
+                type="text"
+                name="akaNickname"
+                value={searchData.akaNickname}
+                onChange={handleInputChange}
+                className="pdl-hr-input"
+                placeholder="Enter AKA/nickname"
+              />
+            </div>
+          </div>
+
+          <button type="submit" className="pdl-hr-submit">Search</button>
+        </form>
+      </div>
+
+      {/* Search Results Table */}
+      <div className="pdl-hr-results">
+        <h3 className="pdl-hr-title" style={{fontSize:'1.25rem'}}>Search Results</h3>
+        
+        <div style={{ overflowX: 'auto' }}>
+          <table className="pdl-hr-table">
+            <thead>
+              <tr>
+                <th className="pdl-hr-th">Last Name</th>
+                <th className="pdl-hr-th">First Name</th>
+                <th className="pdl-hr-th">Middle Name</th>
+                <th className="pdl-hr-th">AKA/Nickname</th>
+                <th className="pdl-hr-th" style={{textAlign:'center'}}>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {isLoading ? (
+                <tr>
+                  <td colSpan="5" className="pdl-hr-td" style={{textAlign:'center'}}>Loading...</td>
+                </tr>
+              ) : searchResults.length > 0 ? (
+                searchResults.map((record) => (
+                  <tr key={record.id}>
+                    <td className="pdl-hr-td">{record.last_name}</td>
+                    <td className="pdl-hr-td">{record.first_name}</td>
+                    <td className="pdl-hr-td">{record.middle_name}</td>
+                    <td className="pdl-hr-td">{record.alias_nickname}</td>
+                    <td className="pdl-hr-actions">
+                      <button onClick={() => handleView(record)} className="btn-view">View</button>
+                      <button onClick={() => handleUpdate(record)} className="btn-update">Update</button>
+                      <button onClick={() => handleDelete(record)} className="btn-delete">Delete</button>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan="5" className="pdl-hr-td" style={{textAlign:'center', fontStyle:'italic', color:'#6B7280'}}>
+                    No records found. Use the search form above to find health records.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* View Modal */}
+      {showViewModal && (
+        <div className="phr-modal-overlay">
+          <div className="phr-modal-content">
+            <div className="phr-modal-header">
+              <div className="phr-header-left">
+                <div className="phr-logo">🏛️</div>
+                <div className="phr-header-text">
+                  <h4>REPUBLIC OF THE PHILIPPINES</h4>
+                  <h5>BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h5>
+                </div>
+              </div>
+              <button className="phr-close-btn" onClick={closeModal}>×</button>
+            </div>
+
+            <div className="phr-modal-body">
+              {isModalLoading ? (
+                <div style={{ textAlign: 'center', padding: '50px' }}>Loading...</div>
+              ) : selectedRecord && (
+                <>
+                  <div className="phr-form-title">PDL HEALTH RECORD</div>
+                  
+                  {/* Page Navigation */}
+                  <div className="phr-page-navigation">
+                    <button 
+                      className={`phr-page-btn ${currentPage === 1 ? 'active' : ''}`}
+                      onClick={() => setCurrentPage(1)}
+                    >
+                      Page 1
+                    </button>
+                    <button 
+                      className={`phr-page-btn ${currentPage === 2 ? 'active' : ''}`}
+                      onClick={() => setCurrentPage(2)}
+                    >
+                      Page 2
+                    </button>
+                  </div>
+
+                  {/* Page 1 Content */}
+                  {currentPage === 1 && (
+                    <>
+                      <div className="phr-section">
+                        <div className="phr-section-title">I. Basic Information</div>
+                    <div className="phr-grid">
+                      <div className="phr-field-group">
+                        <label>Last Name</label>
+                        <div className="phr-field-value">{selectedRecord.last_name || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>First Name</label>
+                        <div className="phr-field-value">{selectedRecord.first_name || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Middle Name</label>
+                        <div className="phr-field-value">{selectedRecord.middle_name || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Alias/Nickname</label>
+                        <div className="phr-field-value">{selectedRecord.alias_nickname || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Sex</label>
+                        <div className="phr-field-value">{selectedRecord.sex || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Age</label>
+                        <div className="phr-field-value">{selectedRecord.age || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Civil Status</label>
+                        <div className="phr-field-value">{selectedRecord.civil_status || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Educational Attainment</label>
+                        <div className="phr-field-value">{selectedRecord.educ_attainment || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Date of Birth</label>
+                        <div className="phr-field-value">{selectedRecord.date_of_birth || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Place of Birth</label>
+                        <div className="phr-field-value">{selectedRecord.place_of_birth || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Date of Commitment</label>
+                        <div className="phr-field-value">{selectedRecord.date_of_commitment || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Name of Jail</label>
+                        <div className="phr-field-value">{selectedRecord.name_of_jail || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Origin Lock-up</label>
+                        <div className="phr-field-value">{selectedRecord.origin_lock_up || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Philhealth No.</label>
+                        <div className="phr-field-value">{selectedRecord.philhealth_no || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Case No.</label>
+                        <div className="phr-field-value">{selectedRecord.case_no || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Contact Person</label>
+                        <div className="phr-field-value">{selectedRecord.name_of_contact_person || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Relationship</label>
+                        <div className="phr-field-value">{selectedRecord.relationship || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Contact Address</label>
+                        <div className="phr-field-value">{selectedRecord.add_of_contact_person || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Contact Phone/Email</label>
+                        <div className="phr-field-value">{selectedRecord.phone_email || 'N/A'}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="phr-section">
+                    <div className="phr-section-title">II. Initial Health Assessment</div>
+                    <div className="phr-grid">
+                      <div className="phr-field-group">
+                        <label>Present Health Condition</label>
+                        <div className="phr-field-value">{selectedRecord.medical_history?.present_health_condition || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Blood Type</label>
+                        <div className="phr-field-value">{selectedRecord.medical_history?.blood_type || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Pediatric History</label>
+                        <div className="phr-field-value">{selectedRecord.medical_history?.pediatric_history || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Major Adult Illnesses</label>
+                        <div className="phr-field-value">{selectedRecord.medical_history?.major_adult_illnesses || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Major Surgeries</label>
+                        <div className="phr-field-value">{selectedRecord.medical_history?.major_surgeries || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Serious Physical Injuries</label>
+                        <div className="phr-field-value">{selectedRecord.medical_history?.serious_physical_injuries || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Limitations in Motion</label>
+                        <div className="phr-field-value">{selectedRecord.medical_history?.limit_in_range_of_motion || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Medications History</label>
+                        <div className="phr-field-value">{selectedRecord.medical_history?.medications_history || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>History of Transfusions</label>
+                        <div className="phr-field-value">{selectedRecord.medical_history?.history_of_transfussions || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Mental/Emotional Problems</label>
+                        <div className="phr-field-value">{selectedRecord.medical_history?.mental_emotional_problems || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Allergies</label>
+                        <div className="phr-field-value">{selectedRecord.medical_history?.allergies || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Family History - Others</label>
+                        <div className="phr-field-value">{selectedRecord.medical_history?.fm_others || 'N/A'}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="phr-section">
+                    <div className="phr-section-title">III. Psychiatric History</div>
+                    <div className="phr-grid">
+                      <div className="phr-field-group">
+                        <label>Consulted Psychiatrist</label>
+                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.consulted_psychiatrist ? 'Yes' : 'No'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Consultation Date</label>
+                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.consultation_date || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Confined in Facility</label>
+                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.confined ? 'Yes' : 'No'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Confinement Date</label>
+                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.confinement_date || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Confinement Place</label>
+                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.confinement_place || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Diagnosis</label>
+                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.diagnosis || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Medication Taken</label>
+                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.medication || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>ARV Treatment</label>
+                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.arv_treatment ? 'Yes' : 'No'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>ARV Start Date</label>
+                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.arv_start || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>ARV Place</label>
+                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.arv_place || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>OB/GYNE - LMP</label>
+                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.lmp || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>OB/GYNE - G/P</label>
+                        <div className="phr-field-value">{`${selectedRecord.psychiatric_history?.g_gravida || ''} / ${selectedRecord.psychiatric_history?.p_para || ''}`}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Vaccines</label>
+                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.vaccines || 'N/A'}</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="phr-section">
+                    <div className="phr-section-title">IV. Alcohol, Smoking, and Drugs History</div>
+                    <div className="phr-grid">
+                      <div className="phr-field-group">
+                        <label>Alcohol Drinker</label>
+                        <div className="phr-field-value">{selectedRecord.drugs_history?.alcohol_drinker ? 'Yes' : 'No'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Alcohol Age of Onset</label>
+                        <div className="phr-field-value">{selectedRecord.drugs_history?.alcohol_age_at_onset || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Frequency (Alcohol)</label>
+                        <div className="phr-field-value">{selectedRecord.drugs_history?.use_per_week || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Type of Drinks</label>
+                        <div className="phr-field-value">{selectedRecord.drugs_history?.type_of_drinks || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Volume of Alcohol</label>
+                        <div className="phr-field-value">{selectedRecord.drugs_history?.volume_of_alcohol || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Smoking Status</label>
+                        <div className="phr-field-value">{selectedRecord.drugs_history?.smoking || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Smoking Age of Onset</label>
+                        <div className="phr-field-value">{selectedRecord.drugs_history?.smoking_age_at_onset || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Cigarettes a Day</label>
+                        <div className="phr-field-value">{selectedRecord.drugs_history?.cigarette_a_day || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Use of Illicit Drugs</label>
+                        <div className="phr-field-value">{selectedRecord.drugs_history?.use_drugs ? 'Yes' : 'No'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Drugs Age of Onset</label>
+                        <div className="phr-field-value">{selectedRecord.drugs_history?.drugs_age_at_onset || 'N/A'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Injecting Drugs</label>
+                        <div className="phr-field-value">{selectedRecord.drugs_history?.injecting_drugs ? 'Yes' : 'No'}</div>
+                      </div>
+                      <div className="phr-field-group">
+                        <label>Uses More Than One Drug</label>
+                        <div className="phr-field-value">{selectedRecord.drugs_history?.use_more_than_one_drugs ? 'Yes' : 'No'}</div>
+                      </div>
+                    </div>
+                    <h5 style={{marginTop: '2rem', marginBottom: '1rem'}}>Drug Use Details</h5>
+                    <table className="phr-table">
+                      <thead>
+                        <tr>
+                          <th>Type</th>
+                          <th>Drug</th>
+                          <th>Frequency</th>
+                          <th>Last Intake</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Primary</td>
+                          <td>{selectedRecord.drugs_history?.primary_use || 'N/A'}</td>
+                          <td>{selectedRecord.drugs_history?.pri_frequency || 'N/A'}</td>
+                          <td>{selectedRecord.drugs_history?.pri_last_intake || 'N/A'}</td>
+                        </tr>
+                        <tr>
+                          <td>Secondary</td>
+                          <td>{selectedRecord.drugs_history?.secondary_use || 'N/A'}</td>
+                          <td>{selectedRecord.drugs_history?.sec_frequency || 'N/A'}</td>
+                          <td>{selectedRecord.drugs_history?.sec_last_intake || 'N/A'}</td>
+                        </tr>
+                        <tr>
+                          <td>Other</td>
+                          <td>{selectedRecord.drugs_history?.other_use || 'N/A'}</td>
+                          <td>{selectedRecord.drugs_history?.oth_frequency || 'N/A'}</td>
+                          <td>{selectedRecord.drugs_history?.oth_last_intake || 'N/A'}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                    </>
+                  )}
+
+                  {/* Page 2 Content */}
+                  {currentPage === 2 && (
+                    <>
+                      <div className="phr-section">
+                        <div className="phr-section-title">B. PHYSICAL EXAMINATION ON ARRIVAL</div>
+                        <div className="phr-grid">
+                          <div className="phr-field-group">
+                            <label>Temperature (°C)</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.temp || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>BP (mmHg)</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.bp || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>HR (bpm)</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.hr || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>RR (cpm)</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.rr || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Height (m)</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.height || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Weight (kg)</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.weight || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>BMI (kg/m²)</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.bmi || 'N/A'}</div>
+                          </div>
+                        </div>
+
+                        <h5 style={{marginTop: '2rem', marginBottom: '1rem'}}>Physical Examination Findings</h5>
+                        <div className="phr-grid">
+                          <div className="phr-field-group">
+                            <label>General Appearance</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.general_appearance ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Head, Eyes, Ears, Nose and Throat</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.head ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Neck</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.neck ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Chest/Lungs</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.chest ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Heart</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.heart ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Abdomen</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.abdomen ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Genito-urinary</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.genito_urinary ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Musculo-skeletal</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.musculo_skeletal ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Extremities</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.extremities ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className="phr-field-group" style={{ gridColumn: '1 / -1' }}>
+                            <label>Other Significant Findings</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.other_findings || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group" style={{ gridColumn: '1 / -1' }}>
+                            <label>Detailed Findings</label>
+                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.detailed_findings || 'N/A'}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="phr-section">
+                        <div className="phr-section-title">C. TB ENTRY SCREENING CHECKLIST</div>
+                        <div className="phr-grid">
+                          <div className="phr-field-group">
+                            <label>Unexplained Cough</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.unexplained_cough ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>BMI &lt; 18.5</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.bmi_low ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Known Medical Condition</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.known_medical_condition || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Blood-streaked Sputum</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.blood_streaked_sputum ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Weight Loss</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.weight_loss ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Persistent Fever</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.persistent_fever ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Chest X-ray Suggestion of TB</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.xray_suggestion ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>History of Previous TB Treatment</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.tb_treatment_history ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>TB Treatment Specify</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.tb_tratment_specify || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Exposure to TB</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.exposure_to_tb ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Exposure Specify</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.exposure_specify || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Remarks</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.remarks || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Final Result</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.final_result || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Health Staff Name</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.healht_staff_name || 'N/A'}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="phr-section">
+                        <div className="phr-section-title">Conclusion</div>
+                        <div className="phr-grid">
+                          <div className="phr-field-group">
+                            <label>No Physical Injury</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.no_physical_injury ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>No Skin Markings</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.no_skin_markings ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Practically Healthy</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.practically_healthy ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Require SBJRT</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.require_sbjrt ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Require PHILPEN</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.require_philpen ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Require Neuro Evaluation</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.require_neuro_eval ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>Require Ill Treatment Documentation</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.require_ill_treatment_doc ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className="phr-field-group" style={{ gridColumn: '1 / -1' }}>
+                            <label>Other Impressions</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.other_impressions || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group" style={{ gridColumn: '1 / -1' }}>
+                            <label>Recommendation</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.recommendation || 'N/A'}</div>
+                          </div>
+                          <div className="phr-field-group">
+                            <label>PDL Signature</label>
+                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.pdl_signiture ? 'Signed' : 'Not Signed'}</div>
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default PdlHealthRecordSearch;

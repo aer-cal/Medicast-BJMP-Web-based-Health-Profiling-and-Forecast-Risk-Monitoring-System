@@ -1,0 +1,143 @@
+.pdl-hr-search-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #EDE8F5 0%, #ADBBDA 40%, #7091E6 100%);
+  padding: 2rem;
+}
+
+.pdl-hr-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.pdl-hr-back-btn {
+  background: linear-gradient(90deg, #7091E6 0%, #3D52A0 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pdl-hr-title {
+  color: #3D52A0;
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.pdl-hr-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px 0 rgba(61, 82, 160, 0.15);
+  margin-bottom: 2rem;
+}
+
+.pdl-hr-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pdl-hr-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #3D52A0;
+}
+
+.pdl-hr-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.pdl-hr-submit {
+  background: linear-gradient(90deg, #7091E6 0%, #8697C4 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 2rem;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 16px 0 rgba(61, 82, 160, 0.10);
+}
+
+.pdl-hr-results {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px 0 rgba(61, 82, 160, 0.15);
+}
+
+.pdl-hr-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pdl-hr-table thead tr {
+  background: #F3F4F6;
+}
+
+.pdl-hr-th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #3D52A0;
+  border-bottom: 2px solid #E5E7EB;
+}
+
+.pdl-hr-td {
+  padding: 1rem;
+  color: #374151;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.pdl-hr-actions {
+  padding: 1rem;
+  text-align: center;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.btn-view {
+  background: #10B981;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-update {
+  background: #F59E0B;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-delete {
+  background: #EF4444;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-size: 14px;
+  cursor: pointer;
+}

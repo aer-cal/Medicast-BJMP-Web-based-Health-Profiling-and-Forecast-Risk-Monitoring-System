@@ -3,9 +3,9 @@ import React from 'react';
 import '../css/jbr_info.css';
 import '../css/jbr_offenses.css';
 
-function JBROffenses({ values = {}, onChange }) {
-  const rows = values?.rows && values.rows.length > 0 ? values.rows : [{ caseNo: '', offense: '' }];
-  const courtOfOrigin = values?.courtOfOrigin || '';
+function JBROffenses({ data = {}, onChange, initialData = {} }) {
+  const rows = data?.rows && data.rows.length > 0 ? data.rows : [{ caseNo: '', offense: '' }];
+  const courtOfOrigin = data?.courtOfOrigin || '';
 
   const handleRowChange = (idx, field, value) => {
     const updated = rows.map((row, i) => i === idx ? { ...row, [field]: value } : row);

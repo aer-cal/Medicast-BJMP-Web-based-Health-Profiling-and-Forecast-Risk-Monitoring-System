@@ -20,7 +20,25 @@ class HrInfoController extends Controller
         return response()->json(HrInfo::all());
     }
     public function show($id) {
-        return response()->json(HrInfo::findOrFail($id));
+        $hrInfo = HrInfo::findOrFail($id);
+        
+        // Fetch related data
+        $medicalHistory = HrAMedicalHistory::where('hr_info_id', $id)->first();
+        $drugsHistory = HrADrugsHistory::where('hr_info_id', $id)->first();
+        $psychiatricHistory = HrAPsychiatricHistory::where('hr_info_id', $id)->first();
+        $physicalExamination = HrBPhysicalExamination::where('hr_info_id', $id)->first();
+        $tbScreening = HrCTbScreening::where('hr_info_id', $id)->first();
+        $tbConclusion = HrCTbConclusion::where('hr_info_id', $id)->first();
+        
+        // Add related data to the response
+        $hrInfo->medical_history = $medicalHistory;
+        $hrInfo->drugs_history = $drugsHistory;
+        $hrInfo->psychiatric_history = $psychiatricHistory;
+        $hrInfo->hr_b_physical_examination = $physicalExamination;
+        $hrInfo->hr_c_tb_screening = $tbScreening;
+        $hrInfo->hr_c_tb_conclusion = $tbConclusion;
+        
+        return response()->json($hrInfo);
     }
     public function store(Request $request) {
         try {
@@ -45,6 +63,10 @@ class HrInfoController extends Controller
                 'philhealth_no' => 'nullable|string',
                 'case_' => 'nullable|string',
                 'case_no' => 'nullable|string',
+                'pob_municipality' => 'nullable|string',
+                'pob_province' => 'nullable|string',
+                'pob_region' => 'nullable|string',
+                'pob_country' => 'nullable|string',
                 'name_of_contact_person' => 'nullable|string',
                 'relationship' => 'nullable|string',
                 'add_of_contact_person' => 'nullable|string',
@@ -109,14 +131,85 @@ class HrInfoController extends Controller
         }
     }
     public function update(Request $request, $id) {
-        $hrInfo = HrInfo::findOrFail($id);
-        $hrInfo->update($request->all());
-        return response()->json($hrInfo);
+        try {
+            $hrInfo = HrInfo::findOrFail($id);
+            $requestData = $request->all();
+            
+            // Handle image upload if present
+            if (isset($requestData['photo_of_pdl']) && preg_match('/^data:image\/(\w+);base64,/', $requestData['photo_of_pdl'])) {
+                try {
+                    // Extract the base64 data
+                    $imageData = substr($requestData['photo_of_pdl'], strpos($requestData['photo_of_pdl'], ',') + 1);
+                    $imageData = base64_decode($imageData);
+                    
+                    if ($imageData === false) {
+                        throw new \Exception('Failed to decode base64 image data');
+                    }
+                    
+                    // Delete old image if exists
+                    if ($hrInfo->photo_of_pdl && Storage::disk('public')->exists($hrInfo->photo_of_pdl)) {
+                        Storage::disk('public')->delete($hrInfo->photo_of_pdl);
+                    }
+                    
+                    // Generate unique filename
+                    $filename = 'pdl_' . time() . '_' . uniqid() . '.png';
+                    
+                    // Store the file
+                    if (!Storage::disk('public')->put('pdl_photos/' . $filename, $imageData)) {
+                        throw new \Exception('Failed to save image file');
+                    }
+                    
+                    // Update the data array with the file path
+                    $requestData['photo_of_pdl'] = 'pdl_photos/' . $filename;
+                } catch (\Exception $e) {
+                    Log::error('Image processing failed during update: ' . $e->getMessage());
+                    // Continue without updating the image if there's an error
+                    unset($requestData['photo_of_pdl']);
+                }
+            }
+            
+            $hrInfo->update($requestData);
+            return response()->json($hrInfo);
+        } catch (\Exception $e) {
+            Log::error('Failed to update HR Info: ' . $e->getMessage());
+            Log::error($e->getTraceAsString());
+            
+            return response()->json([
+                'message' => 'Failed to update PDL Information',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
     public function destroy($id) {
         $hrInfo = HrInfo::findOrFail($id);
         $hrInfo->delete();
         return response()->json(['message' => 'Deleted']);
+    }
+
+    // Search for records
+    public function search(Request $request)
+    {
+        $query = HrInfo::query();
+
+        if ($request->has('lastName') && $request->lastName) {
+            $query->where('last_name', 'like', '%' . $request->lastName . '%');
+        }
+
+        if ($request->has('firstName') && $request->firstName) {
+            $query->where('first_name', 'like', '%' . $request->firstName . '%');
+        }
+
+        if ($request->has('middleName') && $request->middleName) {
+            $query->where('middle_name', 'like', '%' . $request->middleName . '%');
+        }
+
+        if ($request->has('akaNickname') && $request->akaNickname) {
+            $query->where('alias_nickname', 'like', '%' . $request->akaNickname . '%');
+        }
+
+        $results = $query->get();
+
+        return response()->json($results);
     }
 
     // Add similar CRUD for each related model as needed

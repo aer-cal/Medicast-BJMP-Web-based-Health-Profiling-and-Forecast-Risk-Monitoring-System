@@ -151,7 +151,7 @@ function DrugsHistory({ values = {}, onChange }) {
                       onChange={handleInputChange}
                       className="drugs-input"
                       placeholder="Enter age"
-                      disabled={formData.alcoholDrinker === 'No'}
+                      disabled={formData.alcoholDrinker !== 'Yes'}
                     />
                   </div>
                   {/* Frequency per week */}
@@ -172,7 +172,7 @@ function DrugsHistory({ values = {}, onChange }) {
                       onChange={handleInputChange}
                       className="drugs-input"
                       placeholder="e.g., 3 times per week"
-                      disabled={formData.alcoholDrinker === 'No'}
+                      disabled={formData.alcoholDrinker !== 'Yes'}
                     />
                   </div>
                   {/* Volume consumed */}
@@ -193,7 +193,7 @@ function DrugsHistory({ values = {}, onChange }) {
                       onChange={handleInputChange}
                       className="drugs-input"
                       placeholder="e.g., 2 bottles, 3 glasses"
-                      disabled={formData.alcoholDrinker === 'No'}
+                      disabled={formData.alcoholDrinker !== 'Yes'}
                     />
                     <div style={{ fontSize: '12px', color: '#666', marginTop: '4px' }}>
                       (bottle, glass, shots, etc.)
@@ -217,7 +217,7 @@ function DrugsHistory({ values = {}, onChange }) {
                       onChange={handleInputChange}
                       className="drugs-input"
                       placeholder="e.g., beer, wine, whiskey"
-                      disabled={formData.alcoholDrinker === 'No'}
+                      disabled={formData.alcoholDrinker !== 'Yes'}
                     />
                   </div>
                 </div>
@@ -300,7 +300,7 @@ function DrugsHistory({ values = {}, onChange }) {
                       onChange={handleInputChange}
                       className="drugs-input"
                       placeholder="Enter age"
-                      disabled={formData.smokingStatus === 'Never smoked'}
+                      disabled={!['Current smoker','Passive smoker','Stopped > a year','Stopped < a year'].includes(formData.smokingStatus)}
                     />
                   </div>
                   {/* Cigarettes per day */}
@@ -321,7 +321,7 @@ function DrugsHistory({ values = {}, onChange }) {
                       onChange={handleInputChange}
                       className="drugs-input"
                       placeholder="e.g., 10 sticks"
-                      disabled={formData.smokingStatus === 'Never smoked'}
+                      disabled={!['Current smoker','Passive smoker','Stopped > a year','Stopped < a year'].includes(formData.smokingStatus)}
                     />
                   </div>
                 </div>
@@ -401,7 +401,7 @@ function DrugsHistory({ values = {}, onChange }) {
                       onChange={handleInputChange}
                       className="drugs-input"
                       placeholder="Enter age"
-                      disabled={formData.useOfIllicitDrugs === 'No'}
+                      disabled={formData.useOfIllicitDrugs !== 'Yes'}
                     />
                   </div>
                   {/* Injecting drugs */}
@@ -430,7 +430,7 @@ function DrugsHistory({ values = {}, onChange }) {
                             checked={formData.injectingDrugs === option}
                             onChange={handleInputChange}
                             style={{ transform: 'scale(1.2)' }}
-                            disabled={formData.useOfIllicitDrugs === 'No'}
+                            disabled={formData.useOfIllicitDrugs !== 'Yes'}
                           />
                           <span>{option}</span>
                         </label>
@@ -463,7 +463,7 @@ function DrugsHistory({ values = {}, onChange }) {
                             checked={formData.multipleDrugsAtOnce === option}
                             onChange={handleInputChange}
                             style={{ transform: 'scale(1.2)' }}
-                            disabled={formData.useOfIllicitDrugs === 'No'}
+                            disabled={formData.useOfIllicitDrugs !== 'Yes'}
                           />
                           <span>{option}</span>
                         </label>
@@ -546,7 +546,7 @@ function DrugsHistory({ values = {}, onChange }) {
                               onChange={(e) => handleDrugUseChange(drugType.key, 'frequency', e.target.value)}
                               className="drugs-table-input"
                               placeholder="Frequency"
-                              disabled={formData.useOfIllicitDrugs === 'No'}
+                              disabled={formData.useOfIllicitDrugs !== 'Yes'}
                             />
                           </div>
                           <div style={{ padding: '8px' }}>
@@ -556,7 +556,7 @@ function DrugsHistory({ values = {}, onChange }) {
                               onChange={(e) => handleDrugUseChange(drugType.key, 'lastIntake', e.target.value)}
                               className="drugs-table-input"
                               placeholder="Last intake"
-                              disabled={formData.useOfIllicitDrugs === 'No'}
+                              disabled={formData.useOfIllicitDrugs !== 'Yes'}
                             />
                           </div>
                         </div>

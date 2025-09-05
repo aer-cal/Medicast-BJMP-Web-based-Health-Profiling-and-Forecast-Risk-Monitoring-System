@@ -19,6 +19,7 @@ function PsychiatricHistory({ values, onChange, onSubmit }) {
     arvTreatmentPlace: '',
     
     // OB/GYNE History
+    obGyneApplicable: '',
     lmp: '',
     gravida: '',
     parity: '',
@@ -29,10 +30,46 @@ function PsychiatricHistory({ values, onChange, onSubmit }) {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    const updated = {
-      ...formData,
-      [name]: value
-    };
+    let updated = { ...formData, [name]: value };
+
+    // When user selects 'No' for confinement, clear related fields
+    if (name === 'confinementInPsychiatricFacility' && value === 'No') {
+      updated = {
+        ...updated,
+        confinementWhen: '',
+        diagnosis: '',
+        medicationTaken: ''
+      };
+    }
+
+    // When user selects 'No' for consultation with psychiatrist, clear related fields
+    if (name === 'consultationWithPsychiatrist' && value === 'No') {
+      updated = {
+        ...updated,
+        consultationWhen: '',
+        consultationWhere: ''
+      };
+    }
+
+    // When user selects 'No' for ARV treatment, clear related fields
+    if (name === 'arvTreatment' && value === 'No') {
+      updated = {
+        ...updated,
+        arvTreatmentFrom: '',
+        arvTreatmentPlace: ''
+      };
+    }
+
+    // When user selects 'No' for OB/GYNE applicability, clear related fields
+    if (name === 'obGyneApplicable' && value === 'No') {
+      updated = {
+        ...updated,
+        lmp: '',
+        gravida: '',
+        parity: '',
+        vaccines: ''
+      };
+    }
     setFormData(updated);
     if (onChange) onChange(updated);
   };
@@ -99,35 +136,35 @@ function PsychiatricHistory({ values, onChange, onSubmit }) {
                       </label>
                     ))}
                   </div>
-                  {formData.consultationWithPsychiatrist === 'Yes' && (
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginTop: '10px' }}>
-                      <div>
-                        <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px' }}>
-                          If yes, when?
-                        </label>
-                        <input
-                          type="date"
-                          name="consultationWhen"
-                          value={formData.consultationWhen}
-                          onChange={handleInputChange}
-                          className="psychiatric-input"
-                        />
-                      </div>
-                      <div>
-                        <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px' }}>
-                          Where?
-                        </label>
-                        <input
-                          type="text"
-                          name="consultationWhere"
-                          value={formData.consultationWhere}
-                          onChange={handleInputChange}
-                          className="psychiatric-input"
-                          placeholder="Location/facility"
-                        />
-                      </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginTop: '10px' }}>
+                    <div>
+                      <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                        If yes, when?
+                      </label>
+                      <input
+                        type="date"
+                        name="consultationWhen"
+                        value={formData.consultationWhen}
+                        onChange={handleInputChange}
+                        className="psychiatric-input"
+                        disabled={formData.consultationWithPsychiatrist !== 'Yes'}
+                      />
                     </div>
-                  )}
+                    <div>
+                      <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                        Where?
+                      </label>
+                      <input
+                        type="text"
+                        name="consultationWhere"
+                        value={formData.consultationWhere}
+                        onChange={handleInputChange}
+                        className="psychiatric-input"
+                        placeholder="Location/facility"
+                        disabled={formData.consultationWithPsychiatrist !== 'Yes'}
+                      />
+                    </div>
+                  </div>
                 </div>
                 <div>
                   <label style={{
@@ -159,61 +196,47 @@ function PsychiatricHistory({ values, onChange, onSubmit }) {
                       </label>
                     ))}
                   </div>
-                  {formData.confinementInPsychiatricFacility === 'Yes' && (
-                    <div style={{ marginTop: '10px' }}>
-                      <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px' }}>
-                        If yes, when?
-                      </label>
-                      <input
-                        type="date"
-                        name="confinementWhen"
-                        value={formData.confinementWhen}
-                        onChange={handleInputChange}
-                        className="psychiatric-input"
-                      />
-                    </div>
-                  )}
+                  <div style={{ marginTop: '10px' }}>
+                    <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                      If yes, when?
+                    </label>
+                    <input
+                      type="date"
+                      name="confinementWhen"
+                      value={formData.confinementWhen}
+                      onChange={handleInputChange}
+                      className="psychiatric-input"
+                      disabled={formData.confinementInPsychiatricFacility !== 'Yes'}
+                    />
+                  </div>
+                  <div style={{ marginTop: '10px' }}>
+                    <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                      Diagnosis (during/after confinement)
+                    </label>
+                    <textarea
+                      name="diagnosis"
+                      value={formData.diagnosis}
+                      onChange={handleInputChange}
+                      className="psychiatric-textarea"
+                      placeholder="Enter diagnosis related to the confinement..."
+                      disabled={formData.confinementInPsychiatricFacility !== 'Yes'}
+                    />
+                  </div>
+                  <div style={{ marginTop: '10px' }}>
+                    <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                      Medication taken (related to confinement)
+                    </label>
+                    <textarea
+                      name="medicationTaken"
+                      value={formData.medicationTaken}
+                      onChange={handleInputChange}
+                      className="psychiatric-textarea"
+                      placeholder="List medications taken during/after confinement..."
+                      disabled={formData.confinementInPsychiatricFacility !== 'Yes'}
+                    />
+                  </div>
                 </div>
-
-                {/* Diagnosis */}
-                <div>
-                  <label style={{
-                    display: 'block',
-                    marginBottom: '8px',
-                    fontWeight: '500',
-                    color: '#3D52A0',
-                    fontSize: '15px'
-                  }}>
-                    Diagnosis
-                  </label>
-                  <textarea
-                    name="diagnosis"
-                    value={formData.diagnosis}
-                    onChange={handleInputChange}
-                    className="psychiatric-textarea"
-                    placeholder="Enter psychiatric diagnosis..."
-                  />
-                </div>
-
-                {/* Medication Taken */}
-                <div>
-                  <label style={{
-                    display: 'block',
-                    marginBottom: '8px',
-                    fontWeight: '500',
-                    color: '#3D52A0',
-                    fontSize: '15px'
-                  }}>
-                    Medication taken
-                  </label>
-                  <textarea
-                    name="medicationTaken"
-                    value={formData.medicationTaken}
-                    onChange={handleInputChange}
-                    className="psychiatric-textarea"
-                    placeholder="List medications taken for psychiatric conditions..."
-                  />
-                </div>
+                
               </div>
             </div>
           </div>
@@ -259,35 +282,35 @@ function PsychiatricHistory({ values, onChange, onSubmit }) {
                   </label>
                 ))}
               </div>
-              {formData.arvTreatment === 'Yes' && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <div>
-                    <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px' }}>
-                      If yes, from (MM/DD/YY)
-                    </label>
-                    <input
-                      type="date"
-                      name="arvTreatmentFrom"
-                      value={formData.arvTreatmentFrom}
-                      onChange={handleInputChange}
-                      className="psychiatric-input"
-                    />
-                  </div>
-                  <div>
-                    <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px' }}>
-                      Place
-                    </label>
-                    <input
-                      type="text"
-                      name="arvTreatmentPlace"
-                      value={formData.arvTreatmentPlace}
-                      onChange={handleInputChange}
-                      className="psychiatric-input"
-                      placeholder="Treatment facility"
-                    />
-                  </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <div>
+                  <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                    If yes, from (MM/DD/YY)
+                  </label>
+                  <input
+                    type="date"
+                    name="arvTreatmentFrom"
+                    value={formData.arvTreatmentFrom}
+                    onChange={handleInputChange}
+                    className="psychiatric-input"
+                    disabled={formData.arvTreatment !== 'Yes'}
+                  />
                 </div>
-              )}
+                <div>
+                  <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                    Place
+                  </label>
+                  <input
+                    type="text"
+                    name="arvTreatmentPlace"
+                    value={formData.arvTreatmentPlace}
+                    onChange={handleInputChange}
+                    className="psychiatric-input"
+                    placeholder="Treatment facility"
+                    disabled={formData.arvTreatment !== 'Yes'}
+                  />
+                </div>
+              </div>
             </div>
 
             {/* OB/GYNE History */}
@@ -309,9 +332,29 @@ function PsychiatricHistory({ values, onChange, onSubmit }) {
                 }}></span>
                 OB/GYNE History
               </h3>
+              <div style={{ display: 'flex', gap: '20px', alignItems: 'center', marginBottom: '10px' }}>
+                {['Yes', 'No'].map(option => (
+                  <label key={option} style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    cursor: 'pointer'
+                  }}>
+                    <input
+                      type="radio"
+                      name="obGyneApplicable"
+                      value={option}
+                      checked={formData.obGyneApplicable === option}
+                      onChange={handleInputChange}
+                      style={{ transform: 'scale(1.2)' }}
+                    />
+                    <span>{option}</span>
+                  </label>
+                ))}
+              </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '15px' }}>
                 <div>
-                  <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px' }}>
+                  <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
                     LMP (MM/DD/YY)
                   </label>
                   <input
@@ -320,10 +363,11 @@ function PsychiatricHistory({ values, onChange, onSubmit }) {
                     value={formData.lmp}
                     onChange={handleInputChange}
                     className="psychiatric-input"
+                    disabled={formData.obGyneApplicable !== 'Yes'}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px' }}>
+                  <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
                     G
                   </label>
                   <input
@@ -333,10 +377,11 @@ function PsychiatricHistory({ values, onChange, onSubmit }) {
                     onChange={handleInputChange}
                     className="psychiatric-input"
                     placeholder="Gravida"
+                    disabled={formData.obGyneApplicable !== 'Yes'}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px' }}>
+                  <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
                     P
                   </label>
                   <input
@@ -346,6 +391,7 @@ function PsychiatricHistory({ values, onChange, onSubmit }) {
                     onChange={handleInputChange}
                     className="psychiatric-input"
                     placeholder="Parity"
+                    disabled={formData.obGyneApplicable !== 'Yes'}
                   />
                 </div>
               </div>
@@ -368,6 +414,7 @@ function PsychiatricHistory({ values, onChange, onSubmit }) {
                 onChange={handleInputChange}
                 className="psychiatric-textarea vaccines-textarea"
                 placeholder="List all known vaccines and dates..."
+                disabled={formData.obGyneApplicable !== 'Yes'}
               />
             </div>
           </div>

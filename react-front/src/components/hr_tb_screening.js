@@ -117,7 +117,7 @@ function TBScreening({ values = {}, onChange }) {
                   type="text"
                   className="tb-input"
                   placeholder="If outcome known, specify"
-                  value={checklist.E === true ? tbOutcome : ''}
+                  value={tbOutcome}
                   onChange={e => handleTbOutcome(e.target.value)}
                   disabled={checklist.E !== true}
                 />
@@ -131,7 +131,7 @@ function TBScreening({ values = {}, onChange }) {
                   type="text"
                   className="tb-input"
                   placeholder="If known, specify"
-                  value={checklist.F === true ? tbExposure : ''}
+                  value={tbExposure}
                   onChange={e => handleTbExposure(e.target.value)}
                   disabled={checklist.F !== true}
                 />

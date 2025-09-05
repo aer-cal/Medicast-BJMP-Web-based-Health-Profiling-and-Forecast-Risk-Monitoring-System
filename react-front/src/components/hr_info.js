@@ -22,6 +22,13 @@ function HRInfo({ values = {}, onChange, onSubmit }) {
   // Image upload state and handler
   const [photoPreview, setPhotoPreview] = React.useState(values.photoUrl || null);
 
+  // Update photo preview when values.photoUrl changes (for edit mode)
+  React.useEffect(() => {
+    if (values.photoUrl) {
+      setPhotoPreview(values.photoUrl);
+    }
+  }, [values.photoUrl]);
+
   const handlePhotoChange = (e) => {
     const file = e.target.files && e.target.files[0];
     if (file) {

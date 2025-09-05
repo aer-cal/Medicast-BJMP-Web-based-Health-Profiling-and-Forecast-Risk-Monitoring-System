@@ -61,7 +61,7 @@ class JbrInfoController extends Controller
     // Show a single record
     public function show($id)
     {
-        $jbr = JbrInfo::findOrFail($id);
+        $jbr = JbrInfo::with(['parentInfo', 'arrestInfo', 'criminalRecords', 'offenses', 'rtcRecords'])->findOrFail($id);
         return response()->json($jbr);
     }
 
@@ -79,5 +79,31 @@ class JbrInfoController extends Controller
         $jbr = JbrInfo::findOrFail($id);
         $jbr->delete();
         return response()->json(['message' => 'Deleted']);
+    }
+
+    // Search for records
+    public function search(Request $request)
+    {
+        $query = JbrInfo::query();
+
+        if ($request->has('lastName') && $request->lastName) {
+            $query->where('last_name', 'like', '%' . $request->lastName . '%');
+        }
+
+        if ($request->has('firstName') && $request->firstName) {
+            $query->where('first_name', 'like', '%' . $request->firstName . '%');
+        }
+
+        if ($request->has('middleName') && $request->middleName) {
+            $query->where('middle_name', 'like', '%' . $request->middleName . '%');
+        }
+
+        if ($request->has('akaNickname') && $request->akaNickname) {
+            $query->where('alias_nickname', 'like', '%' . $request->akaNickname . '%');
+        }
+
+        $results = $query->get();
+
+        return response()->json($results);
     }
 }

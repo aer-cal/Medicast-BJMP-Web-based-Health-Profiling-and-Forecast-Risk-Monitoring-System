@@ -8,34 +8,70 @@ use Illuminate\Database\Eloquent\Model;
 class HrInfo extends Model
 {
     use HasFactory;
+
     protected $table = 'hr_info';
+
     protected $fillable = [
-        'last_name',
-        'first_name',
-        'middle_name',
-        'alias_nickname',
-        'photo_of_pdl',
-        'sex',
-        'age',
-        'civil_status',
-        'educ_attainment',
-        'date_of_birth',
-        'place_of_birth',
-        'date_of_commitment',
-        'name_of_jail',
-        'origin_lock_up',
-        'philhealth_no',
-        'case_',
-        'case_no',
-        'name_of_contact_person',
-        'relationship',
-        'add_of_contact_person',
-        'phone_email',
-        'final_remarks',
-        // Additional columns from your table structure
-        'no_of_children',
-        'created_at',
-        'updated_at',
+        'last_name', 'first_name', 'middle_name', 'alias_nickname', 'photo_of_pdl', 
+        'sex', 'age', 'civil_status', 'educ_attainment', 'date_of_birth', 'place_of_birth',
+        'date_of_commitment', 'name_of_jail', 'origin_lock_up', 'philhealth_no', 'case_',
+        'case_no', 'name_of_contact_person', 'relationship', 'add_of_contact_person',
+        'phone_email', 'final_remarks', 'no_of_children'
     ];
-    public $timestamps = true;
+
+    public function medicalHistory()
+    {
+        return $this->hasOne(HrAMedicalHistory::class, 'hr_info_id');
+    }
+
+    public function drugsHistory()
+    {
+        return $this->hasOne(HrADrugsHistory::class, 'hr_info_id');
+    }
+
+    public function psychiatricHistory()
+    {
+        return $this->hasOne(HrAPsychiatricHistory::class, 'hr_info_id');
+    }
+
+    public function physicalExamination()
+    {
+        return $this->hasOne(HrBPhysicalExamination::class, 'hr_info_id');
+    }
+
+    public function tbScreening()
+    {
+        return $this->hasOne(HrCTbScreening::class, 'hr_info_id');
+    }
+
+    public function tbConclusion()
+    {
+        return $this->hasOne(HrCTbConclusion::class, 'hr_info_id');
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::deleting(function ($hrInfo) {
+            if ($hrInfo->medicalHistory) {
+                $hrInfo->medicalHistory->delete();
+            }
+            if ($hrInfo->drugsHistory) {
+                $hrInfo->drugsHistory->delete();
+            }
+            if ($hrInfo->psychiatricHistory) {
+                $hrInfo->psychiatricHistory->delete();
+            }
+            if ($hrInfo->physicalExamination) {
+                $hrInfo->physicalExamination->delete();
+            }
+            if ($hrInfo->tbScreening) {
+                $hrInfo->tbScreening->delete();
+            }
+            if ($hrInfo->tbConclusion) {
+                $hrInfo->tbConclusion->delete();
+            }
+        });
+    }
 }

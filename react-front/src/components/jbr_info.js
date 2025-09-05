@@ -1,10 +1,9 @@
-
 import React from 'react';
 // import { useNavigate } from 'react-router-dom';
 import '../css/jbr_info.css';
 
-function JailBookingInfo({ values = {}, onChange }) {
-  const formData = values;
+function JailBookingInfo({ data = {}, onChange, initialData = {} }) {
+  const formData = data;
   // const navigate = useNavigate();
   const handleInputChange = (e) => {
     const { name, value } = e.target;
