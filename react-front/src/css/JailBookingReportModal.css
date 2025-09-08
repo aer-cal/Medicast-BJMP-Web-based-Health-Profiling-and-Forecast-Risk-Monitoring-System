@@ -6,26 +6,48 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.65);
+  background-color: rgba(0, 0, 0, 0.6);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1050;
-  padding: 2rem;
+  padding: 1rem;
+  animation: overlayFadeIn 0.3s ease-out;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .jbr-modal-content {
-  background: #f7f9fc;
-  border-radius: 16px;
-  width: 95%;
-  max-width: 1400px;
-  max-height: 95vh;
-  overflow-y: auto;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  background: #ffffff;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 1200px;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
   position: relative;
   display: flex;
   flex-direction: column;
   border: 1px solid #e2e8f0;
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .jbr-modal-header {
@@ -34,20 +56,20 @@
   align-items: center;
   padding: 1.5rem 2rem;
   border-bottom: 1px solid #e2e8f0;
-  background-color: #ffffff;
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
+  background: #ffffff;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
 }
 
 .jbr-header-left {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .jbr-logo {
-  font-size: 2.5rem;
-  color: #2c5282;
+  font-size: 2rem;
+  color: #3D52A0;
 }
 
 .jbr-header-text h4, .jbr-header-text h5 {
@@ -57,73 +79,99 @@
 }
 
 .jbr-header-text h4 {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
+  margin-bottom: 2px;
 }
 
 .jbr-header-text h5 {
   font-size: 0.9rem;
   color: #718096;
+  font-weight: 500;
 }
 
 .jbr-close-btn {
-  background: #f1f5f9;
+  background: #f7fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  font-size: 1.5rem;
+  border-radius: 6px;
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
   color: #718096;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease;
 }
 
 .jbr-close-btn:hover {
   background: #e2e8f0;
   color: #2d3748;
-  transform: rotate(90deg);
 }
 
 .jbr-modal-body {
-  padding: 2.5rem;
-  background-color: #f7f9fc;
+  padding: 2rem;
+  background: #ffffff;
+  overflow-y: auto;
+  max-height: calc(90vh - 100px);
+}
+
+.jbr-modal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.jbr-modal-body::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.jbr-modal-body::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+.jbr-modal-body::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
 }
 
 .jbr-form-title {
   text-align: center;
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  margin-bottom: 2.5rem;
-  color: #2c5282;
+  margin-bottom: 2rem;
+  color: #3D52A0;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
+  letter-spacing: 1px;
 }
 
 .jbr-section {
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
   border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 2rem;
+  border-radius: 8px;
+  padding: 1.5rem;
   background: #ffffff;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.jbr-section:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .jbr-section-title {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #2c5282;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid #2c5282;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #3D52A0;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #3D52A0;
   display: inline-block;
 }
 
 .jbr-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
 .jbr-field-group {
@@ -134,21 +182,27 @@
 
 .jbr-field-group label {
   font-size: 0.9rem;
-  color: #718096;
-  font-weight: 500;
+  color: #4a5568;
+  font-weight: 600;
+  margin-bottom: 2px;
 }
 
 .jbr-field-value {
   font-size: 1rem;
   color: #2d3748;
-  padding: 0.6rem 0.85rem;
-  background-color: #ffffff;
+  padding: 0.75rem;
+  background: #f7fafc;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  min-height: 44px;
+  border-radius: 6px;
+  min-height: 40px;
   display: flex;
   align-items: center;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+}
+
+.jbr-field-value:hover {
+  background: #edf2f7;
+  border-color: #cbd5e0;
 }
 
 /* Table Styles */
@@ -156,9 +210,10 @@
   width: 100%;
   border-collapse: collapse;
   margin-top: 1.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   border-radius: 8px;
   overflow: hidden;
+  background: #ffffff;
 }
 
 .jbr-table th, .jbr-table td {
@@ -170,7 +225,7 @@
 }
 
 .jbr-table th {
-  background-color: #f1f5f9;
+  background: #f7fafc;
   font-weight: 600;
   color: #4a5568;
   text-transform: uppercase;
@@ -178,13 +233,64 @@
 }
 
 .jbr-table td {
-  background-color: #fff;
+  background: #ffffff;
+  color: #2d3748;
 }
 
 .jbr-table tbody tr:last-child td {
-    border-bottom: none;
+  border-bottom: none;
 }
 
 .jbr-table tbody tr:hover td {
-  background-color: #f7fafc;
+  background: #f7fafc;
+}
+
+/* Interactive Elements */
+.jbr-interactive-icon {
+  display: inline-block;
+  margin-right: 0.5rem;
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+/* Simple hover effects */
+.jbr-hover-lift {
+  transition: all 0.2s ease;
+}
+
+.jbr-hover-lift:hover {
+  transform: translateY(-1px);
+}
+
+/* Clean gradient text */
+.jbr-gradient-text {
+  color: #3D52A0;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .jbr-modal-content {
+    width: 95%;
+    margin: 0.5rem;
+    border-radius: 8px;
+  }
+  
+  .jbr-modal-header {
+    padding: 1rem 1.5rem;
+  }
+  
+  .jbr-modal-body {
+    padding: 1.5rem;
+  }
+  
+  .jbr-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .jbr-table th, .jbr-table td {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
 }

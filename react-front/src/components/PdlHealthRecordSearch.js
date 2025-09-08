@@ -11,6 +11,11 @@ function PdlHealthRecordSearch() {
   const [selectedRecord, setSelectedRecord] = useState(null);
   const [isModalLoading, setIsModalLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [recordToDelete, setRecordToDelete] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteSuccess, setDeleteSuccess] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -94,130 +99,168 @@ function PdlHealthRecordSearch() {
     }
   };
 
-  const handleDelete = async (record) => {
-    if (window.confirm(`Are you sure you want to delete the record for ${record.first_name} ${record.last_name}?`)) {
-      try {
-        const response = await fetch(`/api/hr-info/${record.id}`, {
-          method: 'DELETE',
-        });
+  const handleDelete = (record) => {
+    setRecordToDelete(record);
+    setShowDeleteModal(true);
+    setDeleteError('');
+    setDeleteSuccess(false);
+  };
 
-        if (!response.ok) {
-          throw new Error('Failed to delete the record.');
-        }
+  const confirmDelete = async () => {
+    if (!recordToDelete) return;
+    
+    setIsDeleting(true);
+    setDeleteError('');
+    
+    try {
+      const response = await fetch(`/api/hr-info/${recordToDelete.id}`, {
+        method: 'DELETE',
+      });
 
-        // Remove the deleted record from the state
-        setSearchResults(prevResults => prevResults.filter(r => r.id !== record.id));
-        console.log('Deleted record:', record);
-
-      } catch (error) {
-        console.error('Error deleting record:', error);
-        // Optionally, show an error message to the user
+      if (!response.ok) {
+        throw new Error('Failed to delete the record.');
       }
+
+      // Remove the deleted record from the state
+      setSearchResults(prevResults => prevResults.filter(r => r.id !== recordToDelete.id));
+      setDeleteSuccess(true);
+      
+      // Auto-close modal after success
+      setTimeout(() => {
+        setShowDeleteModal(false);
+        setRecordToDelete(null);
+        setDeleteSuccess(false);
+      }, 1500);
+
+    } catch (error) {
+      console.error('Error deleting record:', error);
+      setDeleteError('Failed to delete the record. Please try again.');
+    } finally {
+      setIsDeleting(false);
     }
   };
 
+  const cancelDelete = () => {
+    setShowDeleteModal(false);
+    setRecordToDelete(null);
+    setDeleteError('');
+    setDeleteSuccess(false);
+  };
+
   return (
-    <div className="pdl-hr-search-page">
+    <div className="phr-search-page">
       {/* Header */}
-      <div className="pdl-hr-header">
-        <button onClick={() => navigate(-1)} className="pdl-hr-back-btn">← Back to Home</button>
+      <div className="phr-search-header">
+        <button onClick={() => navigate(-1)} className="phr-search-back-btn">← Back to Home</button>
         <h1 className="pdl-hr-title">Search PDL Health Record</h1>
       </div>
 
       {/* Search Form */}
-      <div className="pdl-hr-card">
+      <div className="jbr-card">
         <form onSubmit={handleSearch}>
-          <div className="pdl-hr-form-grid">
+          <div className="jbr-form-grid">
             <div>
-              <label className="pdl-hr-label">Last Name</label>
+              <label className="jbr-label">Last Name</label>
               <input
                 type="text"
                 name="lastName"
                 value={searchData.lastName}
                 onChange={handleInputChange}
-                className="pdl-hr-input"
+                className="jbr-input"
                 placeholder="Enter last name"
               />
             </div>
 
             <div>
-              <label className="pdl-hr-label">First Name</label>
+              <label className="jbr-label">First Name</label>
               <input
                 type="text"
                 name="firstName"
                 value={searchData.firstName}
                 onChange={handleInputChange}
-                className="pdl-hr-input"
+                className="jbr-input"
                 placeholder="Enter first name"
               />
             </div>
 
             <div>
-              <label className="pdl-hr-label">Middle Name</label>
+              <label className="jbr-label">Middle Name</label>
               <input
                 type="text"
                 name="middleName"
                 value={searchData.middleName}
                 onChange={handleInputChange}
-                className="pdl-hr-input"
+                className="jbr-input"
                 placeholder="Enter middle name"
               />
             </div>
 
             <div>
-              <label className="pdl-hr-label">AKA/Nickname</label>
+              <label className="jbr-label">AKA/Nickname</label>
               <input
                 type="text"
                 name="akaNickname"
                 value={searchData.akaNickname}
                 onChange={handleInputChange}
-                className="pdl-hr-input"
+                className="jbr-input"
                 placeholder="Enter AKA/nickname"
               />
             </div>
           </div>
 
-          <button type="submit" className="pdl-hr-submit">Search</button>
+          <button type="submit" className="jbr-submit" disabled={isLoading}>
+            {isLoading ? (
+              <>
+                <span className="search-spinner"></span>
+                Searching...
+              </>
+            ) : (
+              <>
+                <span className="search-icon">🔍</span>
+                Search
+              </>
+            )}
+          </button>
         </form>
       </div>
 
       {/* Search Results Table */}
-      <div className="pdl-hr-results">
-        <h3 className="pdl-hr-title" style={{fontSize:'1.25rem'}}>Search Results</h3>
+      <div className="jbr-results">
+        <h3>Search Results</h3>
         
         <div style={{ overflowX: 'auto' }}>
-          <table className="pdl-hr-table">
+          <table className="jbr-table">
             <thead>
               <tr>
-                <th className="pdl-hr-th">Last Name</th>
-                <th className="pdl-hr-th">First Name</th>
-                <th className="pdl-hr-th">Middle Name</th>
-                <th className="pdl-hr-th">AKA/Nickname</th>
-                <th className="pdl-hr-th" style={{textAlign:'center'}}>Actions</th>
+                <th>LAST NAME</th>
+                <th>FIRST NAME</th>
+                <th>MIDDLE NAME</th>
+                <th>AKA/NICKNAME</th>
+                <th>ACTIONS</th>
               </tr>
             </thead>
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan="5" className="pdl-hr-td" style={{textAlign:'center'}}>Loading...</td>
+                  <td colSpan="5" style={{textAlign:'center', padding: '2rem', color: '#666'}}>Loading...</td>
                 </tr>
               ) : searchResults.length > 0 ? (
                 searchResults.map((record) => (
                   <tr key={record.id}>
-                    <td className="pdl-hr-td">{record.last_name}</td>
-                    <td className="pdl-hr-td">{record.first_name}</td>
-                    <td className="pdl-hr-td">{record.middle_name}</td>
-                    <td className="pdl-hr-td">{record.alias_nickname}</td>
-                    <td className="pdl-hr-actions">
-                      <button onClick={() => handleView(record)} className="btn-view">View</button>
-                      <button onClick={() => handleUpdate(record)} className="btn-update">Update</button>
-                      <button onClick={() => handleDelete(record)} className="btn-delete">Delete</button>
+                    <td>{record.last_name}</td>
+                    <td>{record.first_name}</td>
+                    <td>{record.middle_name}</td>
+                    <td>{record.alias_nickname}</td>
+                    <td>
+                      <button onClick={() => handleView(record)} className="jbr-action-btn jbr-view-btn">View</button>
+                      <button onClick={() => handleUpdate(record)} className="jbr-action-btn jbr-update-btn">Update</button>
+                      <button onClick={() => handleDelete(record)} className="jbr-action-btn jbr-delete-btn">Delete</button>
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="5" className="pdl-hr-td" style={{textAlign:'center', fontStyle:'italic', color:'#6B7280'}}>
+                  <td colSpan="5" style={{textAlign:'center', fontStyle:'italic', color:'#6B7280', padding: '2rem'}}>
                     No records found. Use the search form above to find health records.
                   </td>
                 </tr>
@@ -235,7 +278,7 @@ function PdlHealthRecordSearch() {
               <div className="phr-header-left">
                 <div className="phr-logo">🏛️</div>
                 <div className="phr-header-text">
-                  <h4>REPUBLIC OF THE PHILIPPINES</h4>
+                  <h4>Republic of the Philippines</h4>
                   <h5>BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h5>
                 </div>
               </div>
@@ -746,6 +789,73 @@ function PdlHealthRecordSearch() {
                 </>
               )}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {showDeleteModal && (
+        <div className="phr-modal-overlay">
+          <div className="delete-modal-content">
+            <div className="delete-modal-header">
+              <h3>Confirm Deletion</h3>
+            </div>
+            
+            <div className="delete-modal-body">
+              {deleteSuccess ? (
+                <div className="delete-success">
+                  <div className="success-icon">✓</div>
+                  <p>Health record deleted successfully!</p>
+                </div>
+              ) : (
+                <>
+                  <div className="delete-warning">
+                    <div className="warning-icon">⚠️</div>
+                    <p>Are you sure you want to delete this health record?</p>
+                  </div>
+                  
+                  {recordToDelete && (
+                    <div className="record-details">
+                      <strong>{recordToDelete.first_name} {recordToDelete.last_name}</strong>
+                      <br />
+                      <small>This action cannot be undone.</small>
+                    </div>
+                  )}
+                  
+                  {deleteError && (
+                    <div className="delete-error">
+                      <p>{deleteError}</p>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+            
+            {!deleteSuccess && (
+              <div className="delete-modal-actions">
+                <button 
+                  onClick={cancelDelete} 
+                  className="btn-cancel"
+                  disabled={isDeleting}
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={confirmDelete} 
+                  className="btn-confirm-delete"
+                  disabled={isDeleting}
+                >
+                  {isDeleting ? (
+                    <>
+                      <span className="loading-spinner"></span>
+                      Deleting...
+                    </>
+                  ) : (
+                    'Delete Record'
+                  )}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}

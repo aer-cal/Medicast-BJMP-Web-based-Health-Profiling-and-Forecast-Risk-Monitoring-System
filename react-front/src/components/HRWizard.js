@@ -30,6 +30,21 @@ function HRWizard() {
   // Loading state for form submission
   const [isSubmitting, setIsSubmitting] = useState(false);
   
+  // Validation popup state
+  const [validationPopup, setValidationPopup] = useState({
+    show: false,
+    title: '',
+    missingFields: [],
+    section: ''
+  });
+  
+  // Success popup state
+  const [successPopup, setSuccessPopup] = useState({
+    show: false,
+    title: '',
+    message: ''
+  });
+  
   console.log('HRWizard - Location state:', location.state);
   console.log('HRWizard - Is edit mode:', isEditMode);
   console.log('HRWizard - Initial data:', initialData);
@@ -622,49 +637,91 @@ function HRWizard() {
       // Validate hr_info required fields first
       const hrInfoMissingFields = validateHrInfo(formState.basic || {});
       if (hrInfoMissingFields.length > 0) {
-        alert(`Please fill in the following required fields in Personal Information:\n\n${hrInfoMissingFields.join('\n')}`);
+        setValidationPopup({
+          show: true,
+          title: 'Personal Information - Missing Required Fields',
+          missingFields: hrInfoMissingFields,
+          section: 'Personal Information'
+        });
+        setIsSubmitting(false);
         return;
       }
 
       // Validate medical history required fields
       const medicalMissingFields = validateMedicalHistory(formState.assessment || {});
       if (medicalMissingFields.length > 0) {
-        alert(`Please fill in the following required fields in Medical History:\n\n${medicalMissingFields.join('\n')}`);
+        setValidationPopup({
+          show: true,
+          title: 'Medical History - Missing Required Fields',
+          missingFields: medicalMissingFields,
+          section: 'Medical History'
+        });
+        setIsSubmitting(false);
         return;
       }
 
       // Validate psychiatric history required fields
       const psychiatricMissingFields = validatePsychiatricHistory(formState.psychiatric || {});
       if (psychiatricMissingFields.length > 0) {
-        alert(`Please fill in the following required fields in Psychiatric History:\n\n${psychiatricMissingFields.join('\n')}`);
+        setValidationPopup({
+          show: true,
+          title: 'Psychiatric History - Missing Required Fields',
+          missingFields: psychiatricMissingFields,
+          section: 'Psychiatric History'
+        });
+        setIsSubmitting(false);
         return;
       }
 
       // Validate drugs history required fields
       const drugsMissingFields = validateDrugsHistory(formState.drugs || {});
       if (drugsMissingFields.length > 0) {
-        alert(`Please fill in the following required fields in Drugs History:\n\n${drugsMissingFields.join('\n')}`);
+        setValidationPopup({
+          show: true,
+          title: 'Substance Use History - Missing Required Fields',
+          missingFields: drugsMissingFields,
+          section: 'Substance Use History'
+        });
+        setIsSubmitting(false);
         return;
       }
 
       // Validate physical examination required fields
       const physicalMissingFields = validatePhysicalExamination(formState.physical || {});
       if (physicalMissingFields.length > 0) {
-        alert(`Please fill in the following required fields in Physical Examination:\n\n${physicalMissingFields.join('\n')}`);
+        setValidationPopup({
+          show: true,
+          title: 'Physical Examination - Missing Required Fields',
+          missingFields: physicalMissingFields,
+          section: 'Physical Examination'
+        });
+        setIsSubmitting(false);
         return;
       }
 
       // Validate TB screening required fields
       const tbScreeningMissingFields = validateTbScreening(formState.tb || {});
       if (tbScreeningMissingFields.length > 0) {
-        alert(`Please fill in the following required fields in TB Screening:\n\n${tbScreeningMissingFields.join('\n')}`);
+        setValidationPopup({
+          show: true,
+          title: 'TB Screening - Missing Required Fields',
+          missingFields: tbScreeningMissingFields,
+          section: 'TB Screening'
+        });
+        setIsSubmitting(false);
         return;
       }
 
       // Validate TB conclusion required fields
       const tbConclusionMissingFields = validateTbConclusion(formState.tb_conclusion || {});
       if (tbConclusionMissingFields.length > 0) {
-        alert(`Please fill in the following required fields in TB Conclusion:\n\n${tbConclusionMissingFields.join('\n')}`);
+        setValidationPopup({
+          show: true,
+          title: 'TB Conclusion - Missing Required Fields',
+          missingFields: tbConclusionMissingFields,
+          section: 'TB Conclusion'
+        });
+        setIsSubmitting(false);
         return;
       }
 
@@ -968,13 +1025,55 @@ function HRWizard() {
         await submitData('hr-c-tb-conclusion', mappedTbConclusionData, tbConclusionId);
       }
 
-      alert(isEditMode ? 'Health Record updated successfully!' : 'All Health Record data submitted!');
-      navigate(isEditMode ? '/pdl-health-record-search' : '/');
+      // Show success popup
+      setSuccessPopup({
+        show: true,
+        title: isEditMode ? 'Record Updated Successfully!' : 'Record Saved Successfully!',
+        message: isEditMode ? 'The Health Record has been updated successfully.' : 'All Health Record data has been submitted successfully.'
+      });
+      
+      // Navigate after showing success popup
+      setTimeout(() => {
+        navigate(isEditMode ? '/pdl-health-record-search' : '/');
+      }, 2500);
     } catch (err) {
-      alert('Error submitting Health Record: ' + err.message);
+      setSuccessPopup({
+        show: true,
+        title: 'Error Occurred',
+        message: 'Error submitting Health Record: ' + err.message,
+        isError: true
+      });
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  // Close validation popup
+  const closeValidationPopup = () => {
+    setValidationPopup({ show: false, title: '', missingFields: [], section: '' });
+  };
+  
+  // Close success popup
+  const closeSuccessPopup = () => {
+    setSuccessPopup({ show: false, title: '', message: '' });
+  };
+
+  // Navigate to specific section from validation popup
+  const navigateToSection = (sectionName) => {
+    const sectionMap = {
+      'Personal Information': 0,
+      'Medical History': 1,
+      'Psychiatric History': 2,
+      'Substance Use History': 3,
+      'Physical Examination': 4,
+      'TB Screening': 5,
+      'TB Conclusion': 6
+    };
+    const targetStep = sectionMap[sectionName];
+    if (targetStep !== undefined) {
+      setStep(targetStep);
+    }
+    closeValidationPopup();
   };
 
   return (
@@ -1063,6 +1162,94 @@ function HRWizard() {
           </div>
         </div>
       </div>
+
+      {/* Validation Popup Modal */}
+      {validationPopup.show && (
+        <div className="validation-modal-overlay">
+          <div className="validation-modal-content">
+            <div className="validation-modal-header">
+              <div className="validation-warning-icon">⚠️</div>
+              <h3>{validationPopup.title}</h3>
+            </div>
+            <div className="validation-modal-body">
+              <p className="validation-message">
+                Please complete the following required fields before submitting:
+              </p>
+              <div className="missing-fields-container">
+                <ul className="missing-fields-list">
+                  {validationPopup.missingFields.map((field, index) => (
+                    <li key={index} className="missing-field-item">
+                      <span className="field-bullet">•</span>
+                      <span className="field-name">{field}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="validation-section-info">
+                <span className="section-label">Section:</span>
+                <span className="section-name">{validationPopup.section}</span>
+              </div>
+            </div>
+            <div className="validation-modal-actions">
+              <button 
+                className="btn-go-to-section"
+                onClick={() => navigateToSection(validationPopup.section)}
+              >
+                Go to {validationPopup.section}
+              </button>
+              <button 
+                className="btn-close-validation"
+                onClick={closeValidationPopup}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Loading Overlay */}
+      {isSubmitting && (
+        <div className="loading-overlay">
+          <div className="loading-container">
+            <div className="loading-spinner-large"></div>
+            <div className="loading-text">
+              <h3>{isEditMode ? 'Updating Health Record...' : 'Submitting Health Record...'}</h3>
+              <p>Please wait while we process your data</p>
+              <div className="loading-progress">
+                <div className="progress-bar">
+                  <div className="progress-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Success Popup Modal */}
+      {successPopup.show && (
+        <div className="success-modal-overlay">
+          <div className="success-modal-content">
+            <div className={`success-modal-header ${successPopup.isError ? 'error' : 'success'}`}>
+              <div className="success-icon">
+                {successPopup.isError ? '❌' : '✅'}
+              </div>
+              <h3>{successPopup.title}</h3>
+            </div>
+            <div className="success-modal-body">
+              <p className="success-message">{successPopup.message}</p>
+            </div>
+            <div className="success-modal-actions">
+              <button 
+                className="btn-success-ok"
+                onClick={closeSuccessPopup}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

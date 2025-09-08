@@ -10,6 +10,11 @@ function JailBookingReportSearch() {
   const [showViewModal, setShowViewModal] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState(null);
   const [isModalLoading, setIsModalLoading] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [recordToDelete, setRecordToDelete] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteSuccess, setDeleteSuccess] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -94,33 +99,61 @@ function JailBookingReportSearch() {
     }
   };
 
-  const handleDelete = async (record) => {
-    if (window.confirm(`Are you sure you want to delete the record for ${record.first_name} ${record.last_name}?`)) {
-      try {
-        const response = await fetch(`/api/jbr-info/${record.id}`, {
-          method: 'DELETE',
-        });
+  const handleDelete = (record) => {
+    setRecordToDelete(record);
+    setShowDeleteModal(true);
+    setDeleteError('');
+    setDeleteSuccess(false);
+  };
 
-        if (!response.ok) {
-          throw new Error('Failed to delete the record.');
-        }
+  const confirmDelete = async () => {
+    if (!recordToDelete) return;
+    
+    setIsDeleting(true);
+    setDeleteError('');
+    
+    try {
+      const response = await fetch(`/api/jbr-info/${recordToDelete.id}`, {
+        method: 'DELETE',
+      });
 
-        // Remove the deleted record from the state
-        setSearchResults(prevResults => prevResults.filter(r => r.id !== record.id));
-        console.log('Deleted record:', record);
-
-      } catch (error) {
-        console.error('Error deleting record:', error);
-        // Optionally, show an error message to the user
+      if (!response.ok) {
+        throw new Error('Failed to delete the record.');
       }
+
+      // Remove the deleted record from the state
+      setSearchResults(prevResults => prevResults.filter(r => r.id !== recordToDelete.id));
+      setDeleteSuccess(true);
+      
+      // Auto-close modal after success
+      setTimeout(() => {
+        setShowDeleteModal(false);
+        setRecordToDelete(null);
+        setDeleteSuccess(false);
+      }, 1500);
+
+    } catch (error) {
+      console.error('Error deleting record:', error);
+      setDeleteError('Failed to delete the record. Please try again.');
+    } finally {
+      setIsDeleting(false);
     }
+  };
+
+  const cancelDelete = () => {
+    setShowDeleteModal(false);
+    setRecordToDelete(null);
+    setDeleteError('');
+    setDeleteSuccess(false);
   };
 
   return (
     <div className="jbr-search-page">
       {/* Header */}
       <div className="jbr-header">
-        <button onClick={() => navigate('/')} className="jbr-back-btn">← Back to Home</button>
+        <button onClick={() => navigate('/')} className="jbr-back-btn">
+          <span>←</span> Back to Home
+        </button>
         <h1 className="jbr-title">Search Jail Booking Report</h1>
       </div>
 
@@ -177,13 +210,25 @@ function JailBookingReportSearch() {
             </div>
           </div>
 
-          <button type="submit" className="jbr-submit">Search</button>
+          <button type="submit" className="jbr-submit" disabled={isLoading}>
+            {isLoading ? (
+              <>
+                <span className="search-spinner"></span>
+                Searching...
+              </>
+            ) : (
+              <>
+                <span className="search-icon">🔍</span>
+                Search
+              </>
+            )}
+          </button>
         </form>
       </div>
 
       {/* Search Results Table */}
       <div className="jbr-results">
-        <h3 className="jbr-title" style={{fontSize:'1.25rem'}}>Search Results</h3>
+        <h3>Search Results</h3>
         
         <div style={{ overflowX: 'auto' }}>
           <table className="jbr-table">
@@ -193,7 +238,7 @@ function JailBookingReportSearch() {
                 <th className="jbr-th">First Name</th>
                 <th className="jbr-th">Middle Name</th>
                 <th className="jbr-th">AKA/Nickname</th>
-                <th className="jbr-th" style={{textAlign:'center'}}>Actions</th>
+                <th className="jbr-th jbr-th-actions">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -235,8 +280,8 @@ function JailBookingReportSearch() {
               <div className="jbr-header-left">
                 <div className="jbr-logo">🏛️</div>
                 <div className="jbr-header-text">
-                  <h4>Republic of the Philippines</h4>
-                  <h5>BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h5>
+                  <h4 className="jbr-gradient-text">Republic of the Philippines</h4>
+                  <h5 className="jbr-gradient-text">BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h5>
                 </div>
               </div>
               <button className="jbr-close-btn" onClick={closeModal}>×</button>
@@ -244,14 +289,23 @@ function JailBookingReportSearch() {
 
             <div className="jbr-modal-body">
               {isModalLoading ? (
-                <div style={{ textAlign: 'center', padding: '50px' }}>Loading...</div>
+                <div style={{ textAlign: 'center', padding: '50px' }}>
+                  <div className="jbr-interactive-icon">⏳</div>
+                  <span className="jbr-gradient-text">Loading...</span>
+                </div>
               ) : selectedRecord && (
                 <>
-                  <h2 className="jbr-form-title">Jail Booking Report</h2>
+                  <h2 className="jbr-form-title">
+                    <span className="jbr-interactive-icon">📋</span>
+                    Jail Booking Report
+                  </h2>
 
                   {/* Personal Information Section */}
-                  <div className="jbr-section">
-                    <h3 className="jbr-section-title">Personal Information</h3>
+                  <div className="jbr-section jbr-hover-lift">
+                    <h3 className="jbr-section-title">
+                      <span className="jbr-interactive-icon">👤</span>
+                      Personal Information
+                    </h3>
                     <div className="jbr-grid">
                       <div className="jbr-field-group" style={{ gridColumn: '1 / -1' }}>
                         <label>Name (Last, First, Middle)</label>
@@ -325,8 +379,11 @@ function JailBookingReportSearch() {
                   </div>
 
                   {/* Physical Characteristics Section */}
-                  <div className="jbr-section">
-                    <h3 className="jbr-section-title">Physical Characteristics</h3>
+                  <div className="jbr-section jbr-hover-lift">
+                    <h3 className="jbr-section-title">
+                      <span className="jbr-interactive-icon">📏</span>
+                      Physical Characteristics
+                    </h3>
                     <div className="jbr-grid">
                       <div className="jbr-field-group">
                         <label>Height</label>
@@ -368,8 +425,11 @@ function JailBookingReportSearch() {
                   </div>
 
                   {/* Spouse Information Section */}
-                  <div className="jbr-section">
-                    <h3 className="jbr-section-title">Spouse Information</h3>
+                  <div className="jbr-section jbr-hover-lift">
+                    <h3 className="jbr-section-title">
+                      <span className="jbr-interactive-icon">💑</span>
+                      Spouse Information
+                    </h3>
                     <div className="jbr-grid">
                       <div className="jbr-field-group">
                         <label>Husband/Wife</label>
@@ -391,8 +451,11 @@ function JailBookingReportSearch() {
                   </div>
 
                   {/* Parent Information Section */}
-                  <div className="jbr-section">
-                    <h3 className="jbr-section-title">Parent Information</h3>
+                  <div className="jbr-section jbr-hover-lift">
+                    <h3 className="jbr-section-title">
+                      <span className="jbr-interactive-icon">👨‍👩‍👧‍👦</span>
+                      Parent Information
+                    </h3>
                     <div className="jbr-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
                       <div>
                         <div className="jbr-field-group">
@@ -434,8 +497,11 @@ function JailBookingReportSearch() {
                   </div>
 
                   {/* Case Information Section */}
-                  <div className="jbr-section">
-                    <h3 className="jbr-section-title">Case Information</h3>
+                  <div className="jbr-section jbr-hover-lift">
+                    <h3 className="jbr-section-title">
+                      <span className="jbr-interactive-icon">⚖️</span>
+                      Case Information
+                    </h3>
                     <div className="jbr-grid">
                       <div className="jbr-field-group">
                         <label>Crim. Case No.</label>
@@ -569,6 +635,73 @@ function JailBookingReportSearch() {
                 </>
               )}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {showDeleteModal && (
+        <div className="jbr-modal-overlay">
+          <div className="delete-modal-content">
+            <div className="delete-modal-header">
+              <h3>Confirm Deletion</h3>
+            </div>
+            
+            <div className="delete-modal-body">
+              {deleteSuccess ? (
+                <div className="delete-success">
+                  <div className="success-icon">✓</div>
+                  <p>Record deleted successfully!</p>
+                </div>
+              ) : (
+                <>
+                  <div className="delete-warning">
+                    <div className="warning-icon">⚠️</div>
+                    <p>Are you sure you want to delete this record?</p>
+                  </div>
+                  
+                  {recordToDelete && (
+                    <div className="record-details">
+                      <strong>{recordToDelete.first_name} {recordToDelete.last_name}</strong>
+                      <br />
+                      <small>This action cannot be undone.</small>
+                    </div>
+                  )}
+                  
+                  {deleteError && (
+                    <div className="delete-error">
+                      <p>{deleteError}</p>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+            
+            {!deleteSuccess && (
+              <div className="delete-modal-actions">
+                <button 
+                  onClick={cancelDelete} 
+                  className="btn-cancel"
+                  disabled={isDeleting}
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={confirmDelete} 
+                  className="btn-confirm-delete"
+                  disabled={isDeleting}
+                >
+                  {isDeleting ? (
+                    <>
+                      <span className="loading-spinner"></span>
+                      Deleting...
+                    </>
+                  ) : (
+                    'Delete Record'
+                  )}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}

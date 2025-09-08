@@ -1,10 +1,11 @@
   import React, { useState, useEffect } from 'react';
-  import { useNavigate, useLocation } from 'react-router-dom';
-  import JailBookingInfo from './jbr_info';
-  import JBROffenses from './jbr_offenses';
-  import JBRParentInfo from './jbr_parent';
-  import JBRArrestInfo from './jbr_arrest_info';
-  import JBRCriminalRecords from './jbr_criminal_records';
+import { useNavigate, useLocation } from 'react-router-dom';
+import JailBookingInfo from './jbr_info';
+import JBROffenses from './jbr_offenses';
+import JBRParentInfo from './jbr_parent';
+import JBRArrestInfo from './jbr_arrest_info';
+import JBRCriminalRecords from './jbr_criminal_records';
+import '../css/jbr_wizard.css';
   // Map arrest info fields to backend keys
   const mapArrestToApi = (arrest) => ({
     place_of_arrest: arrest.placeOfArrest,
@@ -31,6 +32,21 @@ function JBRWizard() {
   
   // Loading state for form submission
   const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  // Validation popup state
+  const [validationPopup, setValidationPopup] = useState({
+    show: false,
+    title: '',
+    missingFields: [],
+    section: ''
+  });
+  
+  // Success popup state
+  const [successPopup, setSuccessPopup] = useState({
+    show: false,
+    title: '',
+    message: ''
+  });
   
   console.log('JBRWizard - Location state:', location.state);
   console.log('JBRWizard - Is edit mode:', isEditMode);
@@ -241,47 +257,139 @@ function JBRWizard() {
     
     try {
       // 1. Validate JBR Info
-      const requiredInfoFields = ['lastName', 'firstName', 'dateOfBirth', 'sex'];
-      for (const field of requiredInfoFields) {
+      const requiredInfoFields = [
+        { field: 'lastName', label: 'Last Name' },
+        { field: 'firstName', label: 'First Name' },
+        { field: 'dateOfBirth', label: 'Date of Birth' },
+        { field: 'sex', label: 'Sex' },
+        { field: 'age', label: 'Age' },
+        { field: 'presentAddress', label: 'Present Address' },
+        { field: 'placeOfBirth', label: 'Place of Birth' },
+        { field: 'occupation', label: 'Occupation' },
+        { field: 'citizenship', label: 'Citizenship' },
+        { field: 'civilStatus', label: 'Civil Status' },
+        { field: 'religion', label: 'Religion' },
+        { field: 'education', label: 'Educational Attainment' }
+      ];
+      
+      const missingInfoFields = [];
+      for (const { field, label } of requiredInfoFields) {
         if (!formState.info[field] || formState.info[field].toString().trim() === '') {
-          alert('Please fill out all required fields in Personal Information.');
-          return;
+          missingInfoFields.push(label);
         }
+      }
+      
+      if (missingInfoFields.length > 0) {
+        setValidationPopup({
+          show: true,
+          title: 'Jail Booking Report - Missing Required Fields',
+          missingFields: missingInfoFields,
+          section: 'Jail Booking Report'
+        });
+        setIsSubmitting(false);
+        return;
       }
 
       // 2. Validate Offenses (at least one row, all fields filled)
       const offensesRows = formState.offenses && formState.offenses.rows ? formState.offenses.rows : [];
-      if (offensesRows.length === 0 || offensesRows.some(row => !row.caseNo || !row.offense || row.caseNo.toString().trim() === '' || row.offense.toString().trim() === '')) {
-        alert('Please fill out all required fields in Offenses.');
-        return;
+      const missingOffenseFields = [];
+      
+      if (offensesRows.length === 0) {
+        missingOffenseFields.push('At least one offense record');
+      } else if (offensesRows.some(row => !row.caseNo || !row.offense || row.caseNo.toString().trim() === '' || row.offense.toString().trim() === '')) {
+        missingOffenseFields.push('Complete all Case No. and Offense fields in offense records');
       }
+      
       if (!formState.offenses.courtOfOrigin || formState.offenses.courtOfOrigin.toString().trim() === '') {
-        alert('Please fill out the Court of Origin in Offenses.');
+        missingOffenseFields.push('Court of Origin');
+      }
+      
+      if (missingOffenseFields.length > 0) {
+        setValidationPopup({
+          show: true,
+          title: 'Offenses - Missing Required Fields',
+          missingFields: missingOffenseFields,
+          section: 'Offenses'
+        });
+        setIsSubmitting(false);
         return;
       }
 
       // 3. Validate Parent Info (all fields required)
-      const parentFields = ['fatherName', 'fatherPlaceOfBirth', 'fatherOccupation', 'fatherAddress', 'motherName', 'motherPlaceOfBirth', 'motherOccupation', 'motherAddress'];
-      for (const field of parentFields) {
+      const parentFields = [
+        { field: 'fatherName', label: 'Father Name' },
+        { field: 'fatherPlaceOfBirth', label: 'Father Place of Birth' },
+        { field: 'fatherOccupation', label: 'Father Occupation' },
+        { field: 'fatherAddress', label: 'Father Address' },
+        { field: 'motherName', label: 'Mother Name' },
+        { field: 'motherPlaceOfBirth', label: 'Mother Place of Birth' },
+        { field: 'motherOccupation', label: 'Mother Occupation' },
+        { field: 'motherAddress', label: 'Mother Address' }
+      ];
+      
+      const missingParentFields = [];
+      for (const { field, label } of parentFields) {
         if (!formState.parent[field] || formState.parent[field].toString().trim() === '') {
-          alert('Please fill out all required fields in Parent Information.');
-          return;
+          missingParentFields.push(label);
         }
+      }
+      
+      if (missingParentFields.length > 0) {
+        setValidationPopup({
+          show: true,
+          title: 'Parent Information - Missing Required Fields',
+          missingFields: missingParentFields,
+          section: 'Parent Information'
+        });
+        setIsSubmitting(false);
+        return;
       }
 
       // 4. Validate Arrest Info (all fields required)
-      const arrestFields = ['placeOfArrest', 'timeDateOfArrest', 'arrestingOfficer', 'circumstances', 'timeDateReceived'];
-      for (const field of arrestFields) {
+      const arrestFields = [
+        { field: 'placeOfArrest', label: 'Place of Arrest' },
+        { field: 'timeDateOfArrest', label: 'Time/Date of Arrest' },
+        { field: 'arrestingOfficer', label: 'Arresting Officer' },
+        { field: 'circumstances', label: 'Circumstances' },
+        { field: 'timeDateReceived', label: 'Time/Date Received' }
+      ];
+      
+      const missingArrestFields = [];
+      for (const { field, label } of arrestFields) {
         if (!formState.arrest[field] || formState.arrest[field].toString().trim() === '') {
-          alert('Please fill out all required fields in Apprehension Data.');
-          return;
+          missingArrestFields.push(label);
         }
+      }
+      
+      if (missingArrestFields.length > 0) {
+        setValidationPopup({
+          show: true,
+          title: 'Apprehension Data - Missing Required Fields',
+          missingFields: missingArrestFields,
+          section: 'Apprehension Data'
+        });
+        setIsSubmitting(false);
+        return;
       }
 
       // 5. Validate Criminal Records (at least one row, all fields filled)
       const criminalRows = formState.criminal && formState.criminal.records ? formState.criminal.records : [];
-      if (criminalRows.length === 0 || criminalRows.some(row => !row.caseNo || !row.offense || !row.court || !row.sentence || !row.dateArrested || !row.dateRelease || !row.authority || row.caseNo.toString().trim() === '' || row.offense.toString().trim() === '' || row.court.toString().trim() === '' || row.sentence.toString().trim() === '' || row.dateArrested.toString().trim() === '' || row.dateRelease.toString().trim() === '' || row.authority.toString().trim() === '')) {
-        alert('Please fill out all required fields in Previous Criminal Records.');
+      const missingCriminalFields = [];
+      
+      if (criminalRows.length === 0) {
+        missingCriminalFields.push('At least one criminal record');
+      } else if (criminalRows.some(row => !row.caseNo || !row.offense || !row.court || !row.sentence || !row.dateArrested || !row.dateRelease || !row.authority || row.caseNo.toString().trim() === '' || row.offense.toString().trim() === '' || row.court.toString().trim() === '' || row.sentence.toString().trim() === '' || row.dateArrested.toString().trim() === '' || row.dateRelease.toString().trim() === '' || row.authority.toString().trim() === '')) {
+        missingCriminalFields.push('Complete all fields in criminal records (Case No., Offense, Court, Sentence, Date Arrested, Date Released, Authority)');
+      }
+      
+      if (missingCriminalFields.length > 0) {
+        setValidationPopup({
+          show: true,
+          title: 'Criminal Records - Missing Required Fields',
+          missingFields: missingCriminalFields,
+          section: 'Criminal Records'
+        });
+        setIsSubmitting(false);
         return;
       }
 
@@ -371,74 +479,87 @@ function JBRWizard() {
         });
       }
 
-      const successMessage = isEditMode ? 'JBR record updated successfully!' : 'JBR record saved successfully!';
-      alert(successMessage);
-      navigate(isEditMode ? '/jail-booking-report-search' : '/'); // Go back to search page when editing, home when creating
+      // Show success popup
+      setSuccessPopup({
+        show: true,
+        title: isEditMode ? 'Record Updated Successfully!' : 'Record Saved Successfully!',
+        message: isEditMode ? 'The JBR record has been updated successfully.' : 'The JBR record has been saved successfully.'
+      });
+      
+      // Navigate after showing success popup
+      setTimeout(() => {
+        navigate(isEditMode ? '/jail-booking-report-search' : '/');
+      }, 2500);
     } catch (err) {
-      alert('Error saving JBR record: ' + err.message);
+      setSuccessPopup({
+        show: true,
+        title: 'Error Occurred',
+        message: 'Error saving JBR record: ' + err.message,
+        isError: true
+      });
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  // Close validation popup
+  const closeValidationPopup = () => {
+    setValidationPopup({ show: false, title: '', missingFields: [], section: '' });
+  };
+  
+  // Close success popup
+  const closeSuccessPopup = () => {
+    setSuccessPopup({ show: false, title: '', message: '' });
+  };
+
+  // Navigate to specific section from validation popup
+  const navigateToSection = (sectionName) => {
+    const sectionMap = {
+      'Jail Booking Report': 0,
+      'Offenses': 1,
+      'Parent Information': 2,
+      'Apprehension Data': 3,
+      'Criminal Records': 4
+    };
+    const targetStep = sectionMap[sectionName];
+    if (targetStep !== undefined) {
+      setStep(targetStep);
+    }
+    closeValidationPopup();
+  };
+
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: 'linear-gradient(135deg, #ffffff 0%, #f8f9ff 50%, #EDE8F5 100%)' }}>
-  <div className="jbr-info-sidebar" style={{ display: 'flex', flexDirection: 'column', height: '100vh', justifyContent: 'space-between', zIndex: 1200, overflow: 'visible' }}>
-  <div style={{ display: 'flex', flexDirection: 'column' }}>
+    <div className="jbr-wizard-container">
+      <div className="jbr-info-sidebar jbr-sidebar">
+        <div className="jbr-sidebar-inner">
           {formSteps.map((stepObj, idx) => (
             <button
               key={stepObj.key}
-              className={`tab-button${step === idx ? ' active' : ''}`}
+              className={`tab-button${step === idx ? ' active' : ''} ${idx !== formSteps.length - 1 ? 'jbr-step-button' : ''}`}
               onClick={() => setStep(idx)}
-              style={{ marginBottom: idx !== formSteps.length - 1 ? 12 : 0 }}
             >
               {stepObj.label}
             </button>
           ))}
         </div>
-        <div style={{ width: '100%', padding: '0 20px 32px 20px', marginTop: 24 }}>
+        <div className="jbr-sidebar-bottom">
           <button
-            className="tab-button"
-            style={{
-              width: '100%',
-              background: 'linear-gradient(90deg, #7091E6 0%, #3D52A0 100%)',
-              color: 'white',
-              fontWeight: 700,
-              borderRadius: 14,
-              padding: '18px 0',
-              margin: 0,
-              fontSize: 18,
-              boxShadow: '0 4px 16px rgba(61,82,160,0.18)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 10,
-              letterSpacing: 1,
-            }}
+            className="tab-button jbr-home-button"
             onClick={() => navigate('/')}
           >
-            <span style={{ fontSize: 22, display: 'flex', alignItems: 'center' }}>🏠</span>
+            <span className="jbr-home-icon">🏠</span>
             Home
           </button>
         </div>
       </div>
-      <div style={{ flex: 1, padding: '40px 0 40px 0', minHeight: '100vh', paddingLeft: 280, position: 'relative' }}>
+      <div className="jbr-main-content">
         {/* Sticky Back Button (always visible, but only in first step it appears beside sidebar) */}
         {(step === 0 || step > 0) && (
           <button
             onClick={() => navigate('/')}
-            className="back-button jbrwizard-back-btn"
-            style={{
-              position: 'fixed',
-              top: 32,
-              left: 300,
-              zIndex: 1100,
-              marginLeft: 0,
-              marginTop: 0,
-              boxShadow: '0 8px 25px rgba(61, 82, 160, 0.2)'
-            }}
+            className="back-button jbrwizard-back-btn jbr-back-button"
           >
-            <span style={{ marginRight: 8, fontSize: 18 }}>←</span>Back
+            <span className="jbr-back-icon">←</span>Back
           </button>
         )}
         <div className="header-container">
@@ -455,7 +576,7 @@ function JBRWizard() {
           initialData={formState[currentKey]}
           isEditMode={isEditMode}
         />
-          <div className="jbrwizard-nav-btns" style={{ marginTop: 32, display: 'flex', justifyContent: 'flex-end' }}>
+          <div className="jbrwizard-nav-btns jbr-nav-buttons">
             {step < formSteps.length - 1 ? (
               <button onClick={handleNext} className="next-button">Next</button>
             ) : (
@@ -470,6 +591,94 @@ function JBRWizard() {
           </div>
         </div>
       </div>
+
+      {/* Validation Popup Modal */}
+      {validationPopup.show && (
+        <div className="validation-modal-overlay">
+          <div className="validation-modal-content">
+            <div className="validation-modal-header">
+              <div className="validation-warning-icon">⚠️</div>
+              <h3>{validationPopup.title}</h3>
+            </div>
+            <div className="validation-modal-body">
+              <p className="validation-message">
+                Please complete the following required fields before submitting:
+              </p>
+              <div className="missing-fields-container">
+                <ul className="missing-fields-list">
+                  {validationPopup.missingFields.map((field, index) => (
+                    <li key={index} className="missing-field-item">
+                      <span className="field-bullet">•</span>
+                      <span className="field-name">{field}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="validation-section-info">
+                <span className="section-label">Section:</span>
+                <span className="section-name">{validationPopup.section}</span>
+              </div>
+            </div>
+            <div className="validation-modal-actions">
+              <button 
+                className="btn-go-to-section"
+                onClick={() => navigateToSection(validationPopup.section)}
+              >
+                Go to {validationPopup.section}
+              </button>
+              <button 
+                className="btn-close-validation"
+                onClick={closeValidationPopup}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Loading Overlay */}
+      {isSubmitting && (
+        <div className="loading-overlay">
+          <div className="loading-container">
+            <div className="loading-spinner-large"></div>
+            <div className="loading-text">
+              <h3>{isEditMode ? 'Updating JBR Record...' : 'Submitting JBR Record...'}</h3>
+              <p>Please wait while we process your data</p>
+              <div className="loading-progress">
+                <div className="progress-bar">
+                  <div className="progress-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Success Popup Modal */}
+      {successPopup.show && (
+        <div className="success-modal-overlay">
+          <div className="success-modal-content">
+            <div className={`success-modal-header ${successPopup.isError ? 'error' : 'success'}`}>
+              <div className="success-icon">
+                {successPopup.isError ? '❌' : '✅'}
+              </div>
+              <h3>{successPopup.title}</h3>
+            </div>
+            <div className="success-modal-body">
+              <p className="success-message">{successPopup.message}</p>
+            </div>
+            <div className="success-modal-actions">
+              <button 
+                className="btn-success-ok"
+                onClick={closeSuccessPopup}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
