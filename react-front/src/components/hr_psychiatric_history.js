@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 // ...existing code...
 import '../css/hr_psychiatric_history.css';
 
-function PsychiatricHistory({ values, onChange, onSubmit }) {
+function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) {
   const [formData, setFormData] = useState(values || {
     // Past Psychiatric History
     consultationWithPsychiatrist: '',

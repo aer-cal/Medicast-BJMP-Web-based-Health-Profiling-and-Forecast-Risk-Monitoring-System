@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 // ...existing code...
 import '../css/hr_medical_history.css';
 
-function InitialHealthAssessment({ values, onChange, onSubmit }) {
+function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = false }) {
   // Always provide all familyHistory keys, even if values is empty or missing fields
   const defaultFamilyHistory = {
     hypertension: false,
@@ -60,9 +60,6 @@ function InitialHealthAssessment({ values, onChange, onSubmit }) {
     // Convert boolean values to integers (0/1) instead of Yes/No strings
     const booleanToInt = (value) => value ? 1 : 0;
     
-    console.log('Form data before mapping:', formData);
-    console.log('transfusionHistory value:', formData.transfusionHistory);
-    
     // Map the form data to match the backend's expected format
     const mappedData = {
       hr_info_id: values?.hr_info_id, // Make sure hr_info_id is passed from the parent
@@ -73,22 +70,20 @@ function InitialHealthAssessment({ values, onChange, onSubmit }) {
       serious_physical_injuries: formData.seriousInjuries || '',
       limit_in_range_of_motion: formData.limitations || '',
       medications_history: formData.medicationsHistory || '',
-      history_of_transfussions: formData.transfusionHistory || '',
+  history_of_transfusions: formData.transfusionHistory || '',
       mental_emotional_problems: formData.mentalEmotionalProblems || '',
       blood_type: formData.bloodType || '',
       allergies: formData.allergies || '',
       // Convert boolean values directly to 0/1
       fm_hypertension: booleanToInt(formData.familyHistory.hypertension),
       fm_stroke: booleanToInt(formData.familyHistory.stroke),
-      fm_heartAttack: booleanToInt(formData.familyHistory.heartAttack),
+      fm_heartAttact: booleanToInt(formData.familyHistory.heartAttack),
       fm_diabetes: booleanToInt(formData.familyHistory.diabetes),
       fm_asthma: booleanToInt(formData.familyHistory.asthma),
       fm_kidneyDisease: booleanToInt(formData.familyHistory.kidneyDisease),
       fm_cancer: booleanToInt(formData.familyHistory.cancer),
       fm_others: formData.otherFamilyHistory || ''
     };
-    
-    console.log('Mapped data after transformation:', mappedData);
 
     if (onSubmit) onSubmit(mappedData);
   };
@@ -305,4 +300,4 @@ function InitialHealthAssessment({ values, onChange, onSubmit }) {
   );
 }
 
-export default InitialHealthAssessment;
+export default InitialHealthAssessment; 

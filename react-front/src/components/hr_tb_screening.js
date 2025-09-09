@@ -2,7 +2,7 @@ import React from 'react';
 import '../css/hr_tb_screening.css';
 
 
-function TBScreening({ values = {}, onChange }) {
+function TBScreening({ values = {}, onChange, isDarkMode = false }) {
   // Destructure or default the values for each section
   const checklist = values.checklist || {
     A: null,

@@ -1,7 +1,7 @@
 import React from 'react';
 import '../css/jbr_info.css';
 
-function JBRParentInfo({ data = {}, onChange, initialData = {} }) {
+function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = false }) {
   const formData = data;
   const handleInputChange = (e) => {
     const { name, value } = e.target;

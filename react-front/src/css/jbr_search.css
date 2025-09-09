@@ -339,7 +339,7 @@
 }
 
 .jbr-th-actions {
-  text-align: center;
+  text-align: center !important;
 }
 
 .jbr-td {

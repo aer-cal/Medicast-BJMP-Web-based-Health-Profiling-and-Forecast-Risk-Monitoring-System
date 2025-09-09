@@ -3,7 +3,7 @@ import React from 'react';
 import '../css/jbr_info.css';
 import '../css/jbr_criminal_records.css';
 
-function JBRCriminalRecords({ data = {}, onChange, initialData = {} }) {
+function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode = false }) {
   const records = data?.records && data.records.length > 0 ? data.records : [{ caseNo: '', offense: '', court: '', sentence: '', dateArrested: '', dateRelease: '', authority: '' }];
   const remanded = data?.remanded && data.remanded.length > 0 ? data.remanded : [{ letter: 'a', sc: '', br: '' }];
 

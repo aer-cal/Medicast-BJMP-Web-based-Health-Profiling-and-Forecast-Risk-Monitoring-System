@@ -2,7 +2,7 @@ import React from 'react';
 // import { useNavigate } from 'react-router-dom';
 import '../css/jbr_info.css';
 
-function JailBookingInfo({ data = {}, onChange, initialData = {} }) {
+function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = false }) {
   const formData = data;
   // const navigate = useNavigate();
   const handleInputChange = (e) => {
@@ -11,7 +11,7 @@ function JailBookingInfo({ data = {}, onChange, initialData = {} }) {
   };
 
   return (
-    <div className="form-container">
+    <div className={`form-container ${isDarkMode ? 'dark-mode' : ''}`}>
   {/* Removed internal Back button; handled by wizard */}
       <h3 className="section-title"><span className="section-accent"></span>Personal Information</h3>
       <div className="form-grid">

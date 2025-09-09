@@ -213,3 +213,52 @@
     padding: 6px 4px;
   }
 }
+
+/* Dark Mode Styles for JBR Criminal Records */
+.jbr-wizard-container.dark-mode .jbr-criminal-add-btn {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .jbr-criminal-add-btn:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+}
+
+.jbr-wizard-container.dark-mode .jbr-criminal-delete-btn {
+  background: rgba(71, 85, 105, 0.8);
+  color: #cbd5e1;
+  border: 1px solid rgba(100, 116, 139, 0.5);
+}
+
+.jbr-wizard-container.dark-mode .jbr-criminal-delete-btn:hover {
+  background: rgba(100, 116, 139, 0.9);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.6);
+}
+
+.jbr-wizard-container.dark-mode .jbr-criminal-table {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .jbr-criminal-table th {
+  background: rgba(30, 41, 59, 0.9);
+  color: #cbd5e1;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.5);
+}
+
+.jbr-wizard-container.dark-mode .jbr-criminal-table td {
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .jbr-criminal-table input {
+  background-color: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  color: #e2e8f0;
+}
+
+.jbr-wizard-container.dark-mode .jbr-criminal-table input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3);
+}

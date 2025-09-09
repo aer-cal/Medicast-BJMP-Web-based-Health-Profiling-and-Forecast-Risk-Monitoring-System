@@ -3,7 +3,7 @@ import React from 'react';
 import '../css/jbr_info.css';
 import '../css/jbr_offenses.css';
 
-function JBROffenses({ data = {}, onChange, initialData = {} }) {
+function JBROffenses({ data = {}, onChange, initialData = {}, isDarkMode = false }) {
   const rows = data?.rows && data.rows.length > 0 ? data.rows : [{ caseNo: '', offense: '' }];
   const courtOfOrigin = data?.courtOfOrigin || '';
 

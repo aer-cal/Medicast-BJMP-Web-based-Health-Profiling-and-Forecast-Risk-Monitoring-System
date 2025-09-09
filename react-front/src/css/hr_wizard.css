@@ -1,3 +1,224 @@
+/* HR Wizard Container Styles */
+.hr-wizard-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 50%, #EDE8F5 100%);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Dark Mode Container */
+.hr-wizard-container.dark-mode {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #475569 75%, #64748b 100%) !important;
+}
+
+/* Theme Toggle Styles */
+.theme-toggle-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1500;
+}
+
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  width: 60px;
+  height: 30px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1), 
+              0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  overflow: hidden;
+}
+
+.theme-toggle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.theme-toggle:hover::before {
+  left: 100%;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 
+              0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+.theme-toggle:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease;
+}
+
+/* Light mode specific styles for better visibility */
+.hr-wizard-container.light-mode .theme-toggle {
+  background: rgba(61, 82, 160, 0.1);
+  border: 2px solid rgba(61, 82, 160, 0.3);
+  box-shadow: 0 2px 8px rgba(61, 82, 160, 0.15), 
+              0 0 0 1px rgba(61, 82, 160, 0.1) inset,
+              0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hr-wizard-container.light-mode .theme-toggle::before {
+  background: linear-gradient(90deg, transparent, rgba(61, 82, 160, 0.3), transparent);
+}
+
+.hr-wizard-container.light-mode .theme-toggle:hover {
+  background: rgba(61, 82, 160, 0.15);
+  border-color: rgba(61, 82, 160, 0.4);
+  box-shadow: 0 4px 12px rgba(61, 82, 160, 0.2), 
+              0 0 0 1px rgba(61, 82, 160, 0.15) inset,
+              0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Dark mode specific styles */
+.hr-wizard-container.dark-mode .theme-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 
+              0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hr-wizard-container.dark-mode .theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 
+              0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+}
+
+.toggle-slider {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2),
+              0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.toggle-slider.light {
+  left: 2px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.4),
+              0 1px 3px rgba(0, 0, 0, 0.2),
+              0 0 15px rgba(251, 191, 36, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  animation: sunRotate 20s linear infinite, pulseGlow 2s ease-in-out infinite;
+}
+
+.toggle-slider.dark {
+  right: 2px;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4),
+              0 1px 3px rgba(0, 0, 0, 0.2),
+              0 0 15px rgba(99, 102, 241, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  animation: moonFloat 4s ease-in-out infinite, pulseGlow 2s ease-in-out infinite;
+}
+
+/* Animation keyframes */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2),
+                0 1px 3px rgba(0, 0, 0, 0.1),
+                0 0 5px rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2),
+                0 1px 3px rgba(0, 0, 0, 0.1),
+                0 0 20px rgba(255, 255, 255, 0.3);
+  }
+}
+
+@keyframes sunRotate {
+  from {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+@keyframes moonFloat {
+  0%, 100% {
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    transform: translateY(-52%) scale(1.05);
+  }
+}
+
+@keyframes toggleSlide {
+  0% {
+    transform: translateY(-50%) scale(0.8);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-50%) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Trigger slide animation on mode change */
+.toggle-slider.changing {
+  animation: toggleSlide 0.6s ease-out;
+}
+
+/* Light mode slider improvements with animations */
+.hr-wizard-container.light-mode .toggle-slider.light {
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.5),
+              0 1px 3px rgba(0, 0, 0, 0.3),
+              0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+              0 0 20px rgba(251, 191, 36, 0.4);
+  animation: sunRotate 20s linear infinite, pulseGlow 2s ease-in-out infinite, lightModeGlow 3s ease-in-out infinite;
+}
+
+.hr-wizard-container.light-mode .toggle-slider.dark {
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.5),
+              0 1px 3px rgba(0, 0, 0, 0.3),
+              0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+              0 0 20px rgba(99, 102, 241, 0.4);
+  animation: moonFloat 4s ease-in-out infinite, pulseGlow 2s ease-in-out infinite, lightModeGlow 3s ease-in-out infinite;
+}
+
+/* Additional animation for light mode */
+@keyframes lightModeGlow {
+  0%, 100% {
+    filter: brightness(1) saturate(1);
+  }
+  50% {
+    filter: brightness(1.1) saturate(1.2);
+  }
+}
+
 .hr-wizard-sidebar {
   width: 260px;
   background: linear-gradient(180deg, #5a7bdc 0%, #3d52a0 100%);
@@ -388,4 +609,450 @@
     margin: 1rem;
     padding: 2rem;
   }
+}
+
+/* Dark Mode Styles for HR Wizard */
+.hr-wizard-container.dark-mode .jbr-info-sidebar {
+  background: linear-gradient(180deg, #1e293b 0%, #334155 100%) !important;
+  border-right: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.hr-wizard-container.dark-mode .tab-button {
+  color: rgba(226, 232, 240, 0.9) !important;
+  background-color: transparent !important;
+}
+
+.hr-wizard-container.dark-mode .tab-button:hover:not(.active) {
+  background-color: rgba(71, 85, 105, 0.3) !important;
+  color: #e2e8f0 !important;
+}
+
+.hr-wizard-container.dark-mode .tab-button.active {
+  background: rgba(59, 130, 246, 0.2) !important;
+  color: #60a5fa !important;
+  border-left: 4px solid #3b82f6;
+}
+
+.hr-wizard-container.dark-mode .hrwizard-back-btn {
+  background: rgba(71, 85, 105, 0.9) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+}
+
+.hr-wizard-container.dark-mode .hrwizard-back-btn:hover {
+  background: rgba(100, 116, 139, 0.9) !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+.hr-wizard-container.dark-mode .next-button,
+.hr-wizard-container.dark-mode .submit-button {
+  background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+}
+
+.hr-wizard-container.dark-mode .next-button:hover,
+.hr-wizard-container.dark-mode .submit-button:hover {
+  background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%) !important;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.hr-wizard-container.dark-mode .header-card {
+  background-color: rgba(30, 41, 59, 0.9) !important;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.hr-wizard-container.dark-mode .main-title {
+  color: #e2e8f0 !important;
+  text-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+}
+
+.hr-wizard-container.dark-mode .sub-title {
+  color: #cbd5e1 !important;
+}
+
+.hr-wizard-container.dark-mode .form-container {
+  background-color: rgba(30, 41, 59, 0.95) !important;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.hr-wizard-container.dark-mode .section-title {
+  color: #60a5fa !important;
+}
+
+.hr-wizard-container.dark-mode .section-accent {
+  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%) !important;
+}
+
+.hr-wizard-container.dark-mode .form-label {
+  color: #cbd5e1 !important;
+}
+
+.hr-wizard-container.dark-mode .form-input,
+.hr-wizard-container.dark-mode input,
+.hr-wizard-container.dark-mode textarea,
+.hr-wizard-container.dark-mode select {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border: 2px solid rgba(71, 85, 105, 0.5) !important;
+  color: #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.hr-wizard-container.dark-mode .form-input:focus,
+.hr-wizard-container.dark-mode input:focus,
+.hr-wizard-container.dark-mode textarea:focus,
+.hr-wizard-container.dark-mode select:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+  background-color: rgba(15, 23, 42, 0.9) !important;
+}
+
+.hr-wizard-container.dark-mode .form-input::placeholder,
+.hr-wizard-container.dark-mode input::placeholder,
+.hr-wizard-container.dark-mode textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Dark Mode for Modals */
+.hr-wizard-container.dark-mode .validation-modal-content,
+.hr-wizard-container.dark-mode .loading-container {
+  background: #1e293b !important;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.hr-wizard-container.dark-mode .validation-modal-header {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+}
+
+.hr-wizard-container.dark-mode .validation-message,
+.hr-wizard-container.dark-mode .field-name {
+  color: #cbd5e1 !important;
+}
+
+.hr-wizard-container.dark-mode .missing-fields-container {
+  background: rgba(15, 23, 42, 0.8) !important;
+  border: 1px solid rgba(71, 85, 105, 0.3) !important;
+}
+
+.hr-wizard-container.dark-mode .missing-field-item {
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3) !important;
+}
+
+.hr-wizard-container.dark-mode .validation-section-info {
+  background: rgba(15, 23, 42, 0.8) !important;
+  border-left: 4px solid #3b82f6 !important;
+}
+
+.hr-wizard-container.dark-mode .section-label {
+  color: #94a3b8 !important;
+}
+
+.hr-wizard-container.dark-mode .section-name {
+  color: #60a5fa !important;
+}
+
+.hr-wizard-container.dark-mode .btn-go-to-section {
+  background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%) !important;
+}
+
+.hr-wizard-container.dark-mode .btn-go-to-section:hover {
+  background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%) !important;
+}
+
+.hr-wizard-container.dark-mode .btn-close-validation {
+  background: rgba(71, 85, 105, 0.8) !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(100, 116, 139, 0.5) !important;
+}
+
+.hr-wizard-container.dark-mode .btn-close-validation:hover {
+  background: rgba(100, 116, 139, 0.8) !important;
+  border-color: rgba(148, 163, 184, 0.6) !important;
+}
+
+.hr-wizard-container.dark-mode .loading-overlay {
+  background: rgba(0, 0, 0, 0.8) !important;
+}
+
+.hr-wizard-container.dark-mode .loading-text h3 {
+  color: #e2e8f0 !important;
+}
+
+.hr-wizard-container.dark-mode .loading-text p {
+  color: #cbd5e1 !important;
+}
+
+.hr-wizard-container.dark-mode .progress-bar {
+  background: rgba(71, 85, 105, 0.3) !important;
+}
+
+.hr-wizard-container.dark-mode .progress-fill {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa) !important;
+}
+
+/* Additional Dark Mode Styles for Form Elements */
+
+/* Radio Buttons */
+.hr-wizard-container.dark-mode input[type="radio"] {
+  background-color: #374151 !important;
+  border: 2px solid #4b5563 !important;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+}
+
+.hr-wizard-container.dark-mode input[type="radio"]:checked {
+  background-color: #3b82f6 !important;
+  border-color: #60a5fa !important;
+}
+
+.hr-wizard-container.dark-mode input[type="radio"]:checked::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Checkboxes */
+.hr-wizard-container.dark-mode input[type="checkbox"] {
+  background-color: #374151 !important;
+  border: 2px solid #4b5563 !important;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+}
+
+.hr-wizard-container.dark-mode input[type="checkbox"]:checked {
+  background-color: #3b82f6 !important;
+  border-color: #60a5fa !important;
+}
+
+.hr-wizard-container.dark-mode input[type="checkbox"]:checked::before {
+  content: '✓';
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Labels */
+.hr-wizard-container.dark-mode label {
+  color: #e2e8f0 !important;
+}
+
+/* Tables */
+.hr-wizard-container.dark-mode table {
+  background-color: #1e293b !important;
+  border: 1px solid #374151 !important;
+}
+
+.hr-wizard-container.dark-mode th {
+  background-color: #374151 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #4b5563 !important;
+}
+
+.hr-wizard-container.dark-mode td {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #374151 !important;
+}
+
+.hr-wizard-container.dark-mode tbody tr:nth-child(even) td {
+  background-color: #2d3748 !important;
+}
+
+/* Specific selectors for Drug Use Details table */
+.hr-wizard-container.dark-mode .drug-use-table,
+.hr-wizard-container.dark-mode .drug-use-table th,
+.hr-wizard-container.dark-mode .drug-use-table td {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #374151 !important;
+}
+
+.hr-wizard-container.dark-mode .drug-use-table input {
+  background-color: #374151 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #4b5563 !important;
+}
+
+/* Physical Examination Checklist */
+.hr-wizard-container.dark-mode .physical-checklist,
+.hr-wizard-container.dark-mode .checklist-row {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+  border: 1px solid #374151 !important;
+}
+
+.hr-wizard-container.dark-mode .checklist-header {
+  background-color: #374151 !important;
+  color: #e2e8f0 !important;
+}
+
+.hr-wizard-container.dark-mode .checklist-title {
+  color: #e2e8f0 !important;
+}
+
+.hr-wizard-container.dark-mode .checklist-note {
+  color: #94a3b8 !important;
+}
+
+.hr-wizard-container.dark-mode .checklist-other-input {
+  background-color: #374151 !important;
+  color: #e2e8f0 !important;
+  border: 2px solid #4b5563 !important;
+}
+
+.hr-wizard-container.dark-mode .checklist-other-input:focus {
+  border-color: #3b82f6 !important;
+  background-color: rgba(15, 23, 42, 0.9) !important;
+}
+
+/* Vitals Row */
+.hr-wizard-container.dark-mode .vitals-row {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+  border: 1px solid #374151 !important;
+}
+
+.hr-wizard-container.dark-mode .vitals-input {
+  background-color: #374151 !important;
+  color: #e2e8f0 !important;
+  border: 2px solid #4b5563 !important;
+}
+
+.hr-wizard-container.dark-mode .vitals-input:focus {
+  border-color: #3b82f6 !important;
+  background-color: rgba(15, 23, 42, 0.9) !important;
+}
+
+/* Detailed Findings Section */
+.hr-wizard-container.dark-mode .detailed-findings-section {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+  border: 1px solid #374151 !important;
+}
+
+.hr-wizard-container.dark-mode .detailed-findings-textarea {
+  background-color: #374151 !important;
+  color: #e2e8f0 !important;
+  border: 2px solid #4b5563 !important;
+}
+
+.hr-wizard-container.dark-mode .detailed-findings-textarea:focus {
+  border-color: #3b82f6 !important;
+  background-color: rgba(15, 23, 42, 0.9) !important;
+}
+
+/* Section Containers */
+.hr-wizard-container.dark-mode .section,
+.hr-wizard-container.dark-mode .form-section,
+.hr-wizard-container.dark-mode .assessment-section,
+.hr-wizard-container.dark-mode .drugs-section,
+.hr-wizard-container.dark-mode .psychiatric-section,
+.hr-wizard-container.dark-mode .tb-section,
+.hr-wizard-container.dark-mode .physical-section,
+.hr-wizard-container.dark-mode .vitals-section,
+.hr-wizard-container.dark-mode .examination-section {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+  border: 1px solid #374151 !important;
+}
+
+/* Section Titles */
+.hr-wizard-container.dark-mode .section-title,
+.hr-wizard-container.dark-mode h3,
+.hr-wizard-container.dark-mode h4 {
+  color: #e2e8f0 !important;
+}
+
+/* Photo Upload Section */
+.hr-wizard-container.dark-mode .photo-upload-container,
+.hr-wizard-container.dark-mode .photo-upload-area {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+  border: 2px dashed #4b5563 !important;
+}
+
+.hr-wizard-container.dark-mode .photo-upload-area:hover {
+  border-color: #3b82f6 !important;
+  background-color: rgba(15, 23, 42, 0.9) !important;
+}
+
+.hr-wizard-container.dark-mode .upload-text {
+  color: #94a3b8 !important;
+}
+
+/* Final Remarks Section */
+.hr-wizard-container.dark-mode .final-remarks-container {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+  border: 1px solid #374151 !important;
+}
+
+/* Radio Group Styling */
+.hr-wizard-container.dark-mode .radio-group label {
+  color: #e2e8f0 !important;
+}
+
+/* Checkbox Group Styling */
+.hr-wizard-container.dark-mode .checkbox-group label {
+  color: #e2e8f0 !important;
+}
+
+/* Text Field Styling */
+.hr-wizard-container.dark-mode .text-field,
+.hr-wizard-container.dark-mode .input-field {
+  background-color: #374151 !important;
+  color: #e2e8f0 !important;
+  border: 2px solid #4b5563 !important;
+}
+
+.hr-wizard-container.dark-mode .text-field:focus,
+.hr-wizard-container.dark-mode .input-field:focus {
+  border-color: #3b82f6 !important;
+  background-color: rgba(15, 23, 42, 0.9) !important;
+}
+
+/* Textarea Field Styling */
+.hr-wizard-container.dark-mode .textarea-field {
+  background-color: #374151 !important;
+  color: #e2e8f0 !important;
+  border: 2px solid #4b5563 !important;
+}
+
+.hr-wizard-container.dark-mode .textarea-field:focus {
+  border-color: #3b82f6 !important;
+  background-color: rgba(15, 23, 42, 0.9) !important;
+}
+
+/* Override inline styles for drug history table */
+.hr-wizard-container.dark-mode .drugs-grid div[style*="backgroundColor: #f8f9ff"] {
+  background-color: #374151 !important;
+}
+
+.hr-wizard-container.dark-mode .drugs-grid div[style*="color: #3D52A0"] {
+  color: #e2e8f0 !important;
+}
+
+.hr-wizard-container.dark-mode .drugs-grid div[style*="border: 2px solid #e8ecf5"],
+.hr-wizard-container.dark-mode .drugs-grid div[style*="borderBottom: 2px solid #e8ecf5"],
+.hr-wizard-container.dark-mode .drugs-grid div[style*="borderBottom: 1px solid #e8ecf5"],
+.hr-wizard-container.dark-mode .drugs-grid div[style*="borderRight: 1px solid #e8ecf5"] {
+  border-color: #4b5563 !important;
+}
+
+.hr-wizard-container.dark-mode .drugs-grid div[style*="color: #666"] {
+  color: #94a3b8 !important;
 }

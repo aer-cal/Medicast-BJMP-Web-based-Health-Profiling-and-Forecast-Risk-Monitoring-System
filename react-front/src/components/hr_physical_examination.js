@@ -2,7 +2,7 @@ import React from 'react';
 import '../css/hr_physical_examination.css';
 
 
-function PhysicalExamination({ values = {}, onChange }) {
+function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
   const defaultVitals = {
     temperature: '',
     bp: '',

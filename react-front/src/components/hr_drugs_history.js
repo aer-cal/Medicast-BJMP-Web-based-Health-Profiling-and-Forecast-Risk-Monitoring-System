@@ -2,7 +2,7 @@ import React from 'react';
 import '../css/hr_drugs_history.css';
 
 
-function DrugsHistory({ values = {}, onChange }) {
+function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
   const defaultFormData = {
     alcoholDrinker: '',
     alcoholAgeAtOnset: '',
@@ -74,7 +74,7 @@ function DrugsHistory({ values = {}, onChange }) {
   };
 
   return (
-    <div className="form-container">
+    <div className={`form-container${isDarkMode ? ' hr-wizard-container dark-mode' : ''}`}>
       <form onSubmit={handleSubmit} autoComplete="off">
           <div className="drugs-grid">
             {/* Left Column - Alcohol and Smoking */}
@@ -472,47 +472,19 @@ function DrugsHistory({ values = {}, onChange }) {
                   </div>
                   {/* Drug Use Table */}
                   <div>
-                    <h4 style={{
-                      color: '#3D52A0',
-                      marginBottom: '15px',
-                      fontWeight: '600',
-                      fontSize: '16px'
-                    }}>
+                    <h4 className="drug-details-title">
                       Drug Use Details:
                     </h4>
-                    <div style={{
-                      border: '2px solid #e8ecf5',
-                      borderRadius: '12px',
-                      overflow: 'hidden'
-                    }}>
+                    <div className="drug-details-table">
                       {/* Table Header */}
-                      <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: '1fr 1fr 1fr',
-                        backgroundColor: '#f8f9ff',
-                        borderBottom: '2px solid #e8ecf5'
-                      }}>
-                        <div style={{
-                          padding: '12px',
-                          fontWeight: '600',
-                          color: '#3D52A0',
-                          borderRight: '1px solid #e8ecf5'
-                        }}>
+                      <div className="drug-table-header">
+                        <div className="drug-table-cell drug-table-header-cell">
                           Drug Type
                         </div>
-                        <div style={{
-                          padding: '12px',
-                          fontWeight: '600',
-                          color: '#3D52A0',
-                          borderRight: '1px solid #e8ecf5'
-                        }}>
+                        <div className="drug-table-cell drug-table-header-cell">
                           Frequency
                         </div>
-                        <div style={{
-                          padding: '12px',
-                          fontWeight: '600',
-                          color: '#3D52A0'
-                        }}>
+                        <div className="drug-table-cell drug-table-header-cell drug-table-last-cell">
                           Last Intake
                         </div>
                       </div>
@@ -522,24 +494,11 @@ function DrugsHistory({ values = {}, onChange }) {
                         { key: 'secondaryUse', label: 'Secondary use' },
                         { key: 'otherUse', label: 'Other' }
                       ].map((drugType, index) => (
-                        <div key={drugType.key} style={{
-                          display: 'grid',
-                          gridTemplateColumns: '1fr 1fr 1fr',
-                          borderBottom: index < 2 ? '1px solid #e8ecf5' : 'none'
-                        }}>
-                          <div style={{
-                            padding: '12px',
-                            fontWeight: '500',
-                            color: '#3D52A0',
-                            backgroundColor: '#f8f9ff',
-                            borderRight: '1px solid #e8ecf5'
-                          }}>
+                        <div key={drugType.key} className={`drug-table-row ${index < 2 ? 'drug-table-row-border' : ''}`}>
+                          <div className="drug-table-cell drug-table-label-cell">
                             {drugType.label}
                           </div>
-                          <div style={{
-                            padding: '8px',
-                            borderRight: '1px solid #e8ecf5'
-                          }}>
+                          <div className="drug-table-cell drug-table-input-cell">
                             <input
                               type="text"
                               value={formData[drugType.key].frequency}
@@ -549,7 +508,7 @@ function DrugsHistory({ values = {}, onChange }) {
                               disabled={formData.useOfIllicitDrugs !== 'Yes'}
                             />
                           </div>
-                          <div style={{ padding: '8px' }}>
+                          <div className="drug-table-cell drug-table-input-cell drug-table-last-cell">
                             <input
                               type="text"
                               value={formData[drugType.key].lastIntake}

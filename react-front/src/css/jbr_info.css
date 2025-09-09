@@ -793,3 +793,172 @@
     padding: 2rem;
   }
 }
+
+/* Dark Mode Styles for JBR Forms */
+.jbr-wizard-container.dark-mode .jbr-container {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%);
+}
+
+.jbr-wizard-container.dark-mode .header-card {
+  background-color: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .main-title {
+  color: #e2e8f0;
+  text-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .sub-title {
+  color: #cbd5e1;
+}
+
+.jbr-wizard-container.dark-mode .form-container {
+  background-color: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.jbr-wizard-container.dark-mode .section-title {
+  color: #60a5fa;
+}
+
+.jbr-wizard-container.dark-mode .section-accent {
+  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+}
+
+.jbr-wizard-container.dark-mode .form-label {
+  color: #cbd5e1;
+}
+
+.jbr-wizard-container.dark-mode .form-input {
+  background-color: rgba(15, 23, 42, 0.8);
+  border: 2px solid rgba(71, 85, 105, 0.5);
+  color: #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.jbr-wizard-container.dark-mode .form-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+  background-color: rgba(15, 23, 42, 0.9);
+}
+
+.jbr-wizard-container.dark-mode .form-input::placeholder {
+  color: #64748b;
+}
+
+.jbr-wizard-container.dark-mode .next-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+
+.jbr-wizard-container.dark-mode .next-button:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  box-shadow: 0 12px 35px rgba(59, 130, 246, 0.5);
+}
+
+.jbr-wizard-container.dark-mode .submit-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+
+.jbr-wizard-container.dark-mode .submit-button:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  box-shadow: 0 12px 35px rgba(59, 130, 246, 0.5);
+}
+
+/* Dark Mode for Modals */
+.jbr-wizard-container.dark-mode .success-modal-content,
+.jbr-wizard-container.dark-mode .validation-modal-content {
+  background: #1e293b;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .success-modal-header.success {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.jbr-wizard-container.dark-mode .success-modal-header.error {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.jbr-wizard-container.dark-mode .validation-modal-header {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.jbr-wizard-container.dark-mode .success-message,
+.jbr-wizard-container.dark-mode .validation-message,
+.jbr-wizard-container.dark-mode .field-name {
+  color: #cbd5e1;
+}
+
+.jbr-wizard-container.dark-mode .missing-fields-container {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .missing-field-item {
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .validation-section-info {
+  background: rgba(15, 23, 42, 0.8);
+  border-left: 4px solid #3b82f6;
+}
+
+.jbr-wizard-container.dark-mode .section-label {
+  color: #94a3b8;
+}
+
+.jbr-wizard-container.dark-mode .section-name {
+  color: #60a5fa;
+}
+
+.jbr-wizard-container.dark-mode .btn-go-to-section,
+.jbr-wizard-container.dark-mode .btn-success-ok {
+  background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+.jbr-wizard-container.dark-mode .btn-go-to-section:hover,
+.jbr-wizard-container.dark-mode .btn-success-ok:hover {
+  background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%);
+}
+
+.jbr-wizard-container.dark-mode .btn-close-validation {
+  background: rgba(71, 85, 105, 0.8);
+  color: #cbd5e1;
+  border: 1px solid rgba(100, 116, 139, 0.5);
+}
+
+.jbr-wizard-container.dark-mode .btn-close-validation:hover {
+  background: rgba(100, 116, 139, 0.8);
+  border-color: rgba(148, 163, 184, 0.6);
+}
+
+/* Dark Mode for Loading Overlay */
+.jbr-wizard-container.dark-mode .loading-overlay {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.jbr-wizard-container.dark-mode .loading-container {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .loading-text h3 {
+  color: #e2e8f0;
+}
+
+.jbr-wizard-container.dark-mode .loading-text p {
+  color: #cbd5e1;
+}
+
+.jbr-wizard-container.dark-mode .progress-bar {
+  background: rgba(71, 85, 105, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .progress-fill {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}

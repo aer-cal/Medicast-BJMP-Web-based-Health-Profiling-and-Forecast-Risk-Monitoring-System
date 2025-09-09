@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+// Use the same shared styles as Jail Booking Report for tables/buttons first
+import '../css/jbr_search.css';
 import '../css/pdl_health_record_search.css';
 import '../css/pdl_health_record_modal.css';
 
@@ -232,35 +234,35 @@ function PdlHealthRecordSearch() {
           <table className="jbr-table">
             <thead>
               <tr>
-                <th>LAST NAME</th>
-                <th>FIRST NAME</th>
-                <th>MIDDLE NAME</th>
-                <th>AKA/NICKNAME</th>
-                <th>ACTIONS</th>
+                <th className="jbr-th">Last Name</th>
+                <th className="jbr-th">First Name</th>
+                <th className="jbr-th">Middle Name</th>
+                <th className="jbr-th">AKA/Nickname</th>
+                <th className="jbr-th jbr-th-actions">Actions</th>
               </tr>
             </thead>
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan="5" style={{textAlign:'center', padding: '2rem', color: '#666'}}>Loading...</td>
+                  <td colSpan="5" className="jbr-td" style={{textAlign:'center'}}>Loading...</td>
                 </tr>
               ) : searchResults.length > 0 ? (
                 searchResults.map((record) => (
                   <tr key={record.id}>
-                    <td>{record.last_name}</td>
-                    <td>{record.first_name}</td>
-                    <td>{record.middle_name}</td>
-                    <td>{record.alias_nickname}</td>
-                    <td>
-                      <button onClick={() => handleView(record)} className="jbr-action-btn jbr-view-btn">View</button>
-                      <button onClick={() => handleUpdate(record)} className="jbr-action-btn jbr-update-btn">Update</button>
-                      <button onClick={() => handleDelete(record)} className="jbr-action-btn jbr-delete-btn">Delete</button>
+                    <td className="jbr-td">{record.last_name}</td>
+                    <td className="jbr-td">{record.first_name}</td>
+                    <td className="jbr-td">{record.middle_name}</td>
+                    <td className="jbr-td">{record.alias_nickname}</td>
+                    <td className="jbr-actions">
+                      <button onClick={() => handleView(record)} className="btn-view">View</button>
+                      <button onClick={() => handleUpdate(record)} className="btn-update">Update</button>
+                      <button onClick={() => handleDelete(record)} className="btn-delete">Delete</button>
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="5" style={{textAlign:'center', fontStyle:'italic', color:'#6B7280', padding: '2rem'}}>
+                  <td colSpan="5" className="jbr-td" style={{textAlign:'center', fontStyle:'italic', color:'#6B7280'}}>
                     No records found. Use the search form above to find health records.
                   </td>
                 </tr>

@@ -370,4 +370,75 @@
   .sub-title {
     font-size: 20px;
   }
+}
+
+/* Dark Mode Styles */
+.dark-mode .physical-container {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.dark-mode .header-card {
+  background-color: rgba(45, 55, 72, 0.8);
+  border: 1px solid rgba(107, 114, 128, 0.3);
+}
+
+.dark-mode .main-title {
+  color: #e2e8f0;
+}
+
+.dark-mode .sub-title {
+  color: #a0aec0;
+}
+
+.dark-mode .tab-navigation {
+  background: linear-gradient(180deg, #2d3748 0%, #4a5568 100%);
+}
+
+.dark-mode .physical-form-container {
+  background-color: rgba(45, 55, 72, 0.95);
+  border: 1px solid rgba(107, 114, 128, 0.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode .vitals-section,
+.dark-mode .examination-section {
+  background: #2d3748;
+  border: 1px solid #4a5568;
+}
+
+.dark-mode .vitals-row input,
+.dark-mode .examination-row input,
+.dark-mode .examination-row textarea {
+  background: #374151;
+  border: 2px solid #4a5568;
+  color: #e2e8f0;
+}
+
+.dark-mode .vitals-row input:focus,
+.dark-mode .examination-row input:focus,
+.dark-mode .examination-row textarea:focus {
+  border-color: #63b3ed;
+}
+
+.dark-mode .examination-row label {
+  color: #e2e8f0;
+}
+
+.dark-mode .submit-button {
+  background: linear-gradient(135deg, #4299e1 0%, #63b3ed 100%);
+  box-shadow: 0 8px 25px rgba(66, 153, 225, 0.3);
+}
+
+.dark-mode .submit-button:hover {
+  box-shadow: 0 12px 35px rgba(66, 153, 225, 0.4);
+}
+
+.dark-mode .back-button {
+  background-color: rgba(66, 153, 225, 0.9);
+  box-shadow: 0 8px 25px rgba(66, 153, 225, 0.2);
+}
+
+.dark-mode .back-button:hover {
+  background-color: rgba(99, 179, 237, 0.9);
+  box-shadow: 0 12px 35px rgba(66, 153, 225, 0.3);
 } 

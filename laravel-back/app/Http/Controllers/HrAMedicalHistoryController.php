@@ -16,9 +16,6 @@ class HrAMedicalHistoryController extends Controller
     }
     public function store(Request $request) {
         try {
-            // Log the incoming request data
-            Log::info('Incoming medical history request data:', $request->all());
-            
             // Validate the request
             $validatedData = $request->validate([
                 'hr_info_id' => 'required|exists:hr_info,id',
@@ -29,21 +26,19 @@ class HrAMedicalHistoryController extends Controller
                 'serious_physical_injuries' => 'nullable|string',
                 'limit_in_range_of_motion' => 'nullable|string',
                 'medications_history' => 'nullable|string',
-                'history_of_transfussions' => 'nullable|string',
+                'history_of_transfusions' => 'nullable|string',
                 'mental_emotional_problems' => 'nullable|string',
                 'blood_type' => 'nullable|string',
                 'allergies' => 'nullable|string',
-                'fm_hypertension' => 'nullable|integer|in:0,1',
-                'fm_stroke' => 'nullable|integer|in:0,1',
-                'fm_heartAttack' => 'nullable|integer|in:0,1',
-                'fm_diabetes' => 'nullable|integer|in:0,1',
-                'fm_asthma' => 'nullable|integer|in:0,1',
-                'fm_kidneyDisease' => 'nullable|integer|in:0,1',
-                'fm_cancer' => 'nullable|integer|in:0,1',
+                'fm_hypertension' => 'nullable|string',
+                'fm_stroke' => 'nullable|string',
+                'fm_heartAttact' => 'nullable|string',
+                'fm_diabetes' => 'nullable|string',
+                'fm_asthma' => 'nullable|string',
+                'fm_kidneyDisease' => 'nullable|string',
+                'fm_cancer' => 'nullable|string',
                 'fm_others' => 'nullable|string'
             ]);
-            
-            Log::info('Validated data:', $validatedData);
             
             // Convert Yes/No strings to 1/0 for database
             $dataToSave = $validatedData;
@@ -62,7 +57,7 @@ class HrAMedicalHistoryController extends Controller
                 'serious_physical_injuries',
                 'limit_in_range_of_motion',
                 'medications_history',
-                'history_of_transfussions',
+                'history_of_transfusions',
                 'mental_emotional_problems',
                 'blood_type',
                 'allergies',
@@ -79,7 +74,7 @@ class HrAMedicalHistoryController extends Controller
             $booleanFields = [
                 'fm_hypertension',
                 'fm_stroke',
-                'fm_heartAttack',
+                'fm_heartAttact',
                 'fm_diabetes',
                 'fm_asthma',
                 'fm_kidneyDisease',
@@ -94,15 +89,11 @@ class HrAMedicalHistoryController extends Controller
                 $dataToSave[$field] = (int)$dataToSave[$field];
             }
 
-            Log::info('Final data to save:', $dataToSave);
-            
             $record = new HrAMedicalHistory();
             foreach ($dataToSave as $key => $value) {
                 $record->$key = $value;
             }
             $record->save(['timestamps' => false]);
-            
-            Log::info('Saved record:', $record->toArray());
             return response()->json($record, 201);
         } catch (\Exception $e) {
             Log::error('Failed to save Medical History: ' . $e->getMessage());

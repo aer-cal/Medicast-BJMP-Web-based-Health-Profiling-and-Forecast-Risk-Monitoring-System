@@ -332,4 +332,283 @@
   .sub-title {
     font-size: 20px;
   }
+}
+
+/* Dark Mode Styles */
+.hr-wizard-container.dark-mode .drugs-container {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.hr-wizard-container.dark-mode .header-card {
+  background-color: rgba(45, 55, 72, 0.8);
+  border: 1px solid rgba(107, 114, 128, 0.3);
+}
+
+.hr-wizard-container.dark-mode .main-title {
+  color: #e2e8f0;
+}
+
+.hr-wizard-container.dark-mode .sub-title {
+  color: #a0aec0;
+}
+
+.hr-wizard-container.dark-mode .tab-navigation {
+  background: linear-gradient(180deg, #2d3748 0%, #4a5568 100%);
+}
+
+.hr-wizard-container.dark-mode .drugs-form-container {
+  background-color: rgba(45, 55, 72, 0.95);
+  border: 1px solid rgba(107, 114, 128, 0.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.hr-wizard-container.dark-mode .drugs-section {
+  background: #2d3748;
+  border: 1px solid #4a5568;
+}
+
+.hr-wizard-container.dark-mode .drugs-title {
+  color: #e2e8f0;
+}
+
+.hr-wizard-container.dark-mode .drugs-field-label {
+  color: #e2e8f0;
+}
+
+.hr-wizard-container.dark-mode .drugs-input {
+  background: #374151;
+  border: 2px solid #4a5568;
+  color: #e2e8f0;
+}
+
+.hr-wizard-container.dark-mode .drugs-input:focus {
+  border-color: #63b3ed;
+  background-color: rgba(15, 23, 42, 0.9);
+}
+
+.hr-wizard-container.dark-mode .drugs-input::placeholder {
+  color: #64748b;
+}
+
+.hr-wizard-container.dark-mode .drugs-table-input {
+  background: #374151 !important;
+  border: 2px solid #4a5568 !important;
+  color: #e2e8f0 !important;
+}
+
+.hr-wizard-container.dark-mode .drugs-table-input:focus {
+  border-color: #63b3ed !important;
+  background-color: rgba(15, 23, 42, 0.9) !important;
+}
+
+.hr-wizard-container.dark-mode .drugs-table-input::placeholder {
+  color: #64748b !important;
+}
+
+.hr-wizard-container.dark-mode .radio-group input[type="radio"] {
+  background: #374151;
+  border: 2px solid #4a5568;
+}
+
+.hr-wizard-container.dark-mode .radio-group input[type="radio"]:checked {
+  background: #4299e1;
+  border-color: #63b3ed;
+}
+
+.hr-wizard-container.dark-mode .radio-group label {
+  color: #e2e8f0;
+}
+
+.hr-wizard-container.dark-mode .input-field {
+  background: #374151;
+  border: 2px solid #4a5568;
+  color: #e2e8f0;
+}
+
+.hr-wizard-container.dark-mode .input-field:focus {
+  border-color: #63b3ed;
+}
+
+.hr-wizard-container.dark-mode .section-title {
+  color: #e2e8f0;
+}
+
+.hr-wizard-container.dark-mode .submit-button {
+  background: linear-gradient(135deg, #4299e1 0%, #63b3ed 100%);
+  box-shadow: 0 8px 25px rgba(66, 153, 225, 0.3);
+}
+
+.hr-wizard-container.dark-mode .submit-button:hover {
+  box-shadow: 0 12px 35px rgba(66, 153, 225, 0.4);
+}
+
+.hr-wizard-container.dark-mode .back-button {
+  background-color: rgba(66, 153, 225, 0.9);
+  box-shadow: 0 8px 25px rgba(66, 153, 225, 0.2);
+}
+
+.hr-wizard-container.dark-mode .back-button:hover {
+  background-color: rgba(99, 179, 237, 0.9);
+  box-shadow: 0 12px 35px rgba(66, 153, 225, 0.3);
+}
+
+/* Table specific dark mode styles */
+.hr-wizard-container.dark-mode table {
+  background-color: #1e293b !important;
+  border: 1px solid #374151 !important;
+}
+
+.hr-wizard-container.dark-mode th {
+  background-color: #374151 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #4b5563 !important;
+}
+
+.hr-wizard-container.dark-mode td {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #374151 !important;
+}
+
+.hr-wizard-container.dark-mode tbody tr:nth-child(even) td {
+  background-color: #2d3748 !important;
+}
+
+/* Custom Drug Use Table Dark Mode Styles */
+.hr-wizard-container.dark-mode .drugs-grid > div > div:last-child > div:last-child > div:first-child {
+  background-color: #374151 !important;
+  border: 2px solid #4b5563 !important;
+}
+
+.hr-wizard-container.dark-mode .drugs-grid > div > div:last-child > div:last-child > div:first-child > div {
+  background-color: #2d3748 !important;
+  color: #e2e8f0 !important;
+  border-color: #4b5563 !important;
+}
+
+/* Drug Use Table Header Dark Mode */
+.hr-wizard-container.dark-mode .drugs-grid h4 {
+  color: #e2e8f0 !important;
+}
+
+/* Table container and rows */
+.hr-wizard-container.dark-mode div[style*="border: 2px solid #e8ecf5"] {
+  border-color: #4b5563 !important;
+  background-color: #1e293b !important;
+}
+
+.hr-wizard-container.dark-mode div[style*="backgroundColor: #f8f9ff"] {
+  background-color: #374151 !important;
+}
+
+.hr-wizard-container.dark-mode div[style*="borderBottom: 2px solid #e8ecf5"] {
+  border-color: #4b5563 !important;
+}
+
+.hr-wizard-container.dark-mode div[style*="borderBottom: 1px solid #e8ecf5"] {
+  border-color: #4b5563 !important;
+}
+
+.hr-wizard-container.dark-mode div[style*="borderRight: 1px solid #e8ecf5"] {
+  border-color: #4b5563 !important;
+}
+
+/* All text elements in the drug use section */
+.hr-wizard-container.dark-mode .drugs-grid label,
+.hr-wizard-container.dark-mode .drugs-grid div[style*="color: #3D52A0"] {
+  color: #e2e8f0 !important;
+}
+
+/* Hint text */
+.hr-wizard-container.dark-mode div[style*="color: #666"] {
+  color: #94a3b8 !important;
+} 
+
+/* Drug Details Table Styles */
+.drug-details-title {
+  color: #3D52A0;
+  margin-bottom: 15px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.drug-details-table {
+  border: 2px solid #e8ecf5;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.drug-table-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  background-color: #f8f9ff;
+  border-bottom: 2px solid #e8ecf5;
+}
+
+.drug-table-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.drug-table-row-border {
+  border-bottom: 1px solid #e8ecf5;
+}
+
+.drug-table-cell {
+  padding: 12px;
+}
+
+.drug-table-header-cell {
+  font-weight: 600;
+  color: #3D52A0;
+  border-right: 1px solid #e8ecf5;
+}
+
+.drug-table-last-cell {
+  border-right: none !important;
+}
+
+.drug-table-label-cell {
+  font-weight: 500;
+  color: #3D52A0;
+  background-color: #f8f9ff;
+  border-right: 1px solid #e8ecf5;
+}
+
+.drug-table-input-cell {
+  padding: 8px;
+  border-right: 1px solid #e8ecf5;
+}
+
+/* Dark Mode Styles for Drug Details Table */
+.hr-wizard-container.dark-mode .drug-details-title {
+  color: #e2e8f0;
+}
+
+.hr-wizard-container.dark-mode .drug-details-table {
+  border: 2px solid #4a5568;
+}
+
+.hr-wizard-container.dark-mode .drug-table-header {
+  background-color: #374151;
+  border-bottom: 2px solid #4a5568;
+}
+
+.hr-wizard-container.dark-mode .drug-table-header-cell {
+  color: #e2e8f0;
+  border-right: 1px solid #4a5568;
+}
+
+.hr-wizard-container.dark-mode .drug-table-row-border {
+  border-bottom: 1px solid #4a5568;
+}
+
+.hr-wizard-container.dark-mode .drug-table-label-cell {
+  color: #e2e8f0;
+  background-color: #374151;
+  border-right: 1px solid #4a5568;
+}
+
+.hr-wizard-container.dark-mode .drug-table-input-cell {
+  border-right: 1px solid #4a5568;
 } 

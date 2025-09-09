@@ -30,6 +30,15 @@ function JBRWizard() {
   const { mode, recordId, initialData } = location.state || {};
   const isEditMode = mode === 'edit';
   
+  // Dark mode state
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const savedTheme = localStorage.getItem('jbr-theme');
+    return savedTheme === 'dark';
+  });
+  
+  // Animation state for toggle
+  const [isToggling, setIsToggling] = useState(false);
+  
   // Loading state for form submission
   const [isSubmitting, setIsSubmitting] = useState(false);
   
@@ -47,6 +56,19 @@ function JBRWizard() {
     title: '',
     message: ''
   });
+  
+  // Toggle dark mode with animation
+  const toggleDarkMode = () => {
+    setIsToggling(true);
+    const newMode = !isDarkMode;
+    setIsDarkMode(newMode);
+    localStorage.setItem('jbr-theme', newMode ? 'dark' : 'light');
+    
+    // Remove animation class after animation completes
+    setTimeout(() => {
+      setIsToggling(false);
+    }, 600);
+  };
   
   console.log('JBRWizard - Location state:', location.state);
   console.log('JBRWizard - Is edit mode:', isEditMode);
@@ -529,7 +551,16 @@ function JBRWizard() {
   };
 
   return (
-    <div className="jbr-wizard-container">
+    <div className={`jbr-wizard-container ${isDarkMode ? 'dark-mode' : 'light-mode'}`}>
+      {/* Theme Toggle */}
+      <div className="theme-toggle-container">
+        <button className="theme-toggle" onClick={toggleDarkMode}>
+          <span className={`toggle-slider ${isDarkMode ? 'dark' : 'light'} ${isToggling ? 'changing' : ''}`}>
+            {isDarkMode ? '🌙' : '☀️'}
+          </span>
+        </button>
+      </div>
+      
       <div className="jbr-info-sidebar jbr-sidebar">
         <div className="jbr-sidebar-inner">
           {formSteps.map((stepObj, idx) => (
@@ -541,15 +572,6 @@ function JBRWizard() {
               {stepObj.label}
             </button>
           ))}
-        </div>
-        <div className="jbr-sidebar-bottom">
-          <button
-            className="tab-button jbr-home-button"
-            onClick={() => navigate('/')}
-          >
-            <span className="jbr-home-icon">🏠</span>
-            Home
-          </button>
         </div>
       </div>
       <div className="jbr-main-content">
@@ -575,6 +597,7 @@ function JBRWizard() {
           onChange={handleFormChange}
           initialData={formState[currentKey]}
           isEditMode={isEditMode}
+          isDarkMode={isDarkMode}
         />
           <div className="jbrwizard-nav-btns jbr-nav-buttons">
             {step < formSteps.length - 1 ? (

@@ -2,7 +2,7 @@ import React from 'react';
 import '../css/hr_tb_conclusion.css';
 
 
-function TBConclusion({ values = {}, onChange }) {
+function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
   const defaultFurtherExam = {
     sbirt: false,
     philpen: false,
