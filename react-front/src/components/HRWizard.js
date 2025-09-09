@@ -32,6 +32,13 @@ function HRWizard() {
   
   // Animation state for toggle
   const [isToggling, setIsToggling] = useState(false);
+  
+  // Validation modal state
+  const [showValidationModal, setShowValidationModal] = useState(false);
+  const [missingFields, setMissingFields] = useState([]);
+  
+  // Success modal state
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   // Toggle dark mode with animation
   const toggleDarkMode = () => {
@@ -57,6 +64,193 @@ function HRWizard() {
   // Data change handler
   const handleFormChange = (data) => {
     setFormState(prev => ({ ...prev, [currentKey]: data }));
+  };
+
+  // Validation functions - ALL fields are required
+  const validateFormSection = (sectionKey, data) => {
+    const missing = [];
+    
+    switch (sectionKey) {
+      case 'basic':
+        // PDL Information - ALL fields required
+        if (!data.surname?.trim()) missing.push({ field: 'Surname' });
+        if (!data.firstName?.trim()) missing.push({ field: 'First Name' });
+        if (!data.middleName?.trim()) missing.push({ field: 'Middle Name' });
+        if (!data.aka?.trim()) missing.push({ field: 'AKA' });
+        if (!data.sex?.trim()) missing.push({ field: 'Sex' });
+        if (!data.age) missing.push({ field: 'Age' });
+        if (!data.civilStatus?.trim()) missing.push({ field: 'Civil Status' });
+        if (!data.educationalAttainment?.trim()) missing.push({ field: 'Educational Attainment' });
+        if (!data.dateOfBirth) missing.push({ field: 'Date of Birth' });
+        if (!data.municipality?.trim()) missing.push({ field: 'Municipality/City' });
+        if (!data.province?.trim()) missing.push({ field: 'Province' });
+        if (!data.region?.trim()) missing.push({ field: 'Region' });
+        if (!data.country?.trim()) missing.push({ field: 'Country' });
+        if (!data.dateOfCommitment) missing.push({ field: 'Date of Commitment' });
+        if (!data.nameOfJail?.trim()) missing.push({ field: 'Name of Jail' });
+        if (!data.originLockup?.trim()) missing.push({ field: 'Origin Lock-up' });
+        if (!data.philHealthNo?.trim()) missing.push({ field: 'PhilHealth No.' });
+        if (!data.case?.trim()) missing.push({ field: 'Case' });
+        if (!data.caseNo?.trim()) missing.push({ field: 'Case No.' });
+        if (!data.contactPerson?.trim()) missing.push({ field: 'Name of Contact Person' });
+        if (!data.relationship?.trim()) missing.push({ field: 'Relationship' });
+        if (!data.contactAddress?.trim()) missing.push({ field: 'Address of Contact Person' });
+        if (!data.contactPhone?.trim()) missing.push({ field: 'Phone / Email' });
+        if (!data.finalRemarks?.trim()) missing.push({ field: 'Final Remarks' });
+        if (!data.photoUrl?.trim()) missing.push({ field: 'Photo of PDL' });
+        break;
+        
+      case 'assessment':
+        // Medical History - Only Present Health Condition and Blood Type are required
+        if (!data.presentHealthCondition?.trim()) missing.push({ field: 'Present Health Condition' });
+        if (!data.bloodType?.trim()) missing.push({ field: 'Blood Type' });
+        break;
+        
+      case 'psychiatric':
+        // Psychiatric History - Only Yes/No selections are required, related fields only if Yes is selected
+        if (!data.consultationWithPsychiatrist?.trim()) missing.push({ field: 'Consultation with Psychiatrist' });
+        if (data.consultationWithPsychiatrist === 'Yes') {
+          if (!data.consultationWhen?.trim()) missing.push({ field: 'Consultation When' });
+          if (!data.consultationWhere?.trim()) missing.push({ field: 'Consultation Where' });
+        }
+        
+        if (!data.confinementInPsychiatricFacility?.trim()) missing.push({ field: 'Confinement in Psychiatric Facility' });
+        if (data.confinementInPsychiatricFacility === 'Yes') {
+          if (!data.confinementWhen?.trim()) missing.push({ field: 'Confinement When' });
+          if (!data.diagnosis?.trim()) missing.push({ field: 'Diagnosis' });
+          if (!data.medicationTaken?.trim()) missing.push({ field: 'Medication Taken' });
+        }
+        
+        if (!data.arvTreatment?.trim()) missing.push({ field: 'ARV Treatment' });
+        if (data.arvTreatment === 'Yes') {
+          if (!data.arvTreatmentFrom?.trim()) missing.push({ field: 'ARV Treatment From' });
+          if (!data.arvTreatmentPlace?.trim()) missing.push({ field: 'ARV Treatment Place' });
+        }
+        
+        if (!data.obGyneApplicable?.trim()) missing.push({ field: 'OB/GYNE Applicable' });
+        if (data.obGyneApplicable === 'Yes') {
+          if (!data.lmp?.trim()) missing.push({ field: 'LMP (Last Menstrual Period)' });
+          if (!data.gravida?.trim()) missing.push({ field: 'Gravida' });
+          if (!data.parity?.trim()) missing.push({ field: 'Parity' });
+          if (!data.vaccines?.trim()) missing.push({ field: 'Vaccines' });
+        }
+        break;
+        
+      case 'drugs':
+        // Substance Use History - Only Yes/No selections are required, related fields only when applicable
+        if (!data.alcoholDrinker?.trim()) missing.push({ field: 'Alcohol Drinker' });
+        if (data.alcoholDrinker === 'Yes') {
+          if (!data.alcoholAgeAtOnset?.trim()) missing.push({ field: 'Alcohol Age at Onset' });
+          if (!data.alcoholFrequencyPerWeek?.trim()) missing.push({ field: 'Alcohol Frequency per Week' });
+          if (!data.alcoholVolumeConsumed?.trim()) missing.push({ field: 'Alcohol Volume Consumed' });
+          if (!data.alcoholTypeOfDrinks?.trim()) missing.push({ field: 'Alcohol Type of Drinks' });
+        }
+        
+        if (!data.smokingStatus?.trim()) missing.push({ field: 'Smoking Status' });
+        if (['Current smoker', 'Passive smoker', 'Stopped > a year', 'Stopped < a year'].includes(data.smokingStatus)) {
+          if (!data.smokingAgeAtOnset?.trim()) missing.push({ field: 'Smoking Age at Onset' });
+          if (!data.cigarettesPerDay?.trim()) missing.push({ field: 'Cigarettes per Day' });
+        }
+        
+        if (!data.useOfIllicitDrugs?.trim()) missing.push({ field: 'Use of Illicit Drugs' });
+        if (data.useOfIllicitDrugs === 'Yes') {
+          if (!data.drugsAgeAtOnset?.trim()) missing.push({ field: 'Drugs Age at Onset' });
+          if (!data.injectingDrugs?.trim()) missing.push({ field: 'Injecting Drugs' });
+          if (!data.multipleDrugsAtOnce?.trim()) missing.push({ field: 'Multiple Drugs at Once' });
+          
+          // Only require drug use details if user uses multiple drugs at once
+          if (data.multipleDrugsAtOnce === 'Yes') {
+            if (!data.primaryUse?.frequency?.trim()) missing.push({ field: 'Primary Use Frequency' });
+            if (!data.primaryUse?.lastIntake?.trim()) missing.push({ field: 'Primary Use Last Intake' });
+          }
+        }
+        break;
+        
+      case 'physical':
+        // Physical Examination - ALL fields required except "Other significant findings"
+        if (!data.vitals?.temperature) missing.push({ field: 'Temperature' });
+        if (!data.vitals?.bp?.trim()) missing.push({ field: 'Blood Pressure' });
+        if (!data.vitals?.hr) missing.push({ field: 'Heart Rate' });
+        if (!data.vitals?.rr) missing.push({ field: 'Respiratory Rate' });
+        if (!data.vitals?.height) missing.push({ field: 'Height' });
+        if (!data.vitals?.weight) missing.push({ field: 'Weight' });
+        if (!data.vitals?.bmi) missing.push({ field: 'BMI' });
+        // Check first 9 findings (excluding "Other significant findings" at index 9)
+        if (!data.findings || data.findings.length < 10) {
+          missing.push({ field: 'Physical Examination Findings (first 9 items)' });
+        } else {
+          data.findings.forEach((finding, index) => {
+            // Skip index 9 (Other significant findings) - it's optional
+            if (index !== 9 && (finding.value === null || finding.value === undefined)) {
+              missing.push({ field: `${finding.label} Finding` });
+            }
+          });
+        }
+        if (!data.detailedFindings?.trim()) missing.push({ field: 'Detailed Findings' });
+        break;
+        
+      case 'tb':
+        // TB Screening - ALL fields required
+        if (!data.checklist?.A) missing.push({ field: 'TB Checklist A' });
+        if (!data.checklist?.B) missing.push({ field: 'TB Checklist B' });
+        if (data.checklist?.B === 'Yes' && !data.checklist?.B_known) missing.push({ field: 'TB Checklist B Known' });
+        if (!data.checklist?.C_blood) missing.push({ field: 'TB Checklist C Blood' });
+        if (!data.checklist?.C_weight) missing.push({ field: 'TB Checklist C Weight' });
+        if (!data.checklist?.C_fever) missing.push({ field: 'TB Checklist C Fever' });
+        if (!data.checklist?.D) missing.push({ field: 'TB Checklist D' });
+        if (!data.checklist?.E) missing.push({ field: 'TB Checklist E' });
+        if (!data.checklist?.F) missing.push({ field: 'TB Checklist F' });
+        // Check remarks section
+        if (!data.remarks || Object.values(data.remarks).every(val => val === false || val === '')) {
+          missing.push({ field: 'TB Screening Remarks (at least one option)' });
+        }
+        if (!data.tbOutcome?.trim()) missing.push({ field: 'TB Outcome' });
+        if (!data.tbExposure?.trim()) missing.push({ field: 'TB Exposure' });
+        break;
+        
+      case 'tb_conclusion':
+        // TB Conclusion - Only Signature and Recommendation are required
+        if (!data.recommendation?.trim()) missing.push({ field: 'Recommendation' });
+        if (!data.signature?.trim()) missing.push({ field: 'Signature of PDL' });
+        break;
+        
+      default:
+        // No validation for unknown sections
+        break;
+    }
+    
+    return missing;
+  };
+
+  const validateAllSections = () => {
+    // Validate sections one by one, stopping at first section with missing fields
+    for (const stepObj of formSteps) {
+      const sectionData = formState[stepObj.key] || {};
+      const sectionMissing = validateFormSection(stepObj.key, sectionData);
+      
+      if (sectionMissing.length > 0) {
+        // Return only the missing fields from the first incomplete section
+        return sectionMissing.map(field => ({
+          ...field,
+          section: stepObj.label // Use the tab label from formSteps
+        }));
+      }
+    }
+    
+    return []; // All sections are complete
+  };
+
+  const showValidationError = (missing) => {
+    setMissingFields(missing);
+    setShowValidationModal(true);
+  };
+
+  const goToSection = (sectionName) => {
+    const sectionIndex = formSteps.findIndex(step => step.label === sectionName);
+    if (sectionIndex !== -1) {
+      setStep(sectionIndex);
+    }
+    setShowValidationModal(false);
   };
 
   const mapHrInfoFields = (data) => ({
@@ -85,7 +279,16 @@ function HRWizard() {
   });
 
   const handleFinalSubmit = async () => {
+    // Validate all sections before submitting
+    const missingFields = validateAllSections();
+    
+    if (missingFields.length > 0) {
+      showValidationError(missingFields);
+      return;
+    }
+
     try {
+      // All validation passed, proceed with submission
       // 1. Submit hr_info (PDL Information)
       console.log('Submitting PDL Info:', mapHrInfoFields(formState.basic));
       const hrInfoRes = await fetch('http://localhost:8000/api/hr-info', {
@@ -261,6 +464,76 @@ function HRWizard() {
           </div>
         </div>
       </div>
+
+      {/* Validation Modal */}
+      {showValidationModal && (
+        <div className="validation-modal-overlay">
+          <div className="validation-modal-content">
+            <div className="validation-modal-header">
+              <div className="validation-warning-icon">⚠️</div>
+              <h3>Required Fields Missing</h3>
+            </div>
+            <div className="validation-modal-body">
+              <div className="validation-message">
+                Please fill in the following required fields:
+              </div>
+              <div className="validation-section-info">
+                <span className="section-label">Section:</span>
+                <span className="section-name">{missingFields[0]?.section}</span>
+              </div>
+              <div className="missing-fields-container">
+                <ul className="missing-fields-list">
+                  {missingFields.map((field, index) => (
+                    <li key={index} className="missing-field-item">
+                      <span className="field-bullet">•</span>
+                      <span className="field-name">{field.field}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className="validation-modal-actions">
+              <button 
+                onClick={() => goToSection(missingFields[0]?.section)}
+                className="btn-go-to-section"
+              >
+                Go to {missingFields[0]?.section}
+              </button>
+              <button 
+                onClick={() => setShowValidationModal(false)}
+                className="btn-close-validation"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Success Modal */}
+      {showSuccessModal && (
+        <div className="validation-modal-overlay">
+          <div className="validation-modal-content">
+            <div className="validation-modal-header" style={{ background: 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)' }}>
+              <div className="validation-warning-icon">✅</div>
+              <h3>Success!</h3>
+            </div>
+            <div className="validation-modal-body">
+              <div className="validation-message">
+                HR Form has been submitted successfully!
+              </div>
+            </div>
+            <div className="validation-modal-actions">
+              <button 
+                onClick={() => setShowSuccessModal(false)}
+                className="btn-go-to-section"
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

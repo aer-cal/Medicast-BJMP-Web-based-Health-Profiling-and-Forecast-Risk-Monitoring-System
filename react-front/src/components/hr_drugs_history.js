@@ -54,6 +54,15 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
         otherUse: { frequency: '', lastIntake: '' }
       };
     }
+    // Clear drug use details if user selects 'No' for multiple drugs at once
+    if (name === 'multipleDrugsAtOnce' && value === 'No') {
+      updated = {
+        ...updated,
+        primaryUse: { frequency: '', lastIntake: '' },
+        secondaryUse: { frequency: '', lastIntake: '' },
+        otherUse: { frequency: '', lastIntake: '' }
+      };
+    }
     onChange && onChange(updated);
   };
 
@@ -505,7 +514,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                               onChange={(e) => handleDrugUseChange(drugType.key, 'frequency', e.target.value)}
                               className="drugs-table-input"
                               placeholder="Frequency"
-                              disabled={formData.useOfIllicitDrugs !== 'Yes'}
+                              disabled={formData.useOfIllicitDrugs !== 'Yes' || formData.multipleDrugsAtOnce !== 'Yes'}
                             />
                           </div>
                           <div className="drug-table-cell drug-table-input-cell drug-table-last-cell">
@@ -515,7 +524,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                               onChange={(e) => handleDrugUseChange(drugType.key, 'lastIntake', e.target.value)}
                               className="drugs-table-input"
                               placeholder="Last intake"
-                              disabled={formData.useOfIllicitDrugs !== 'Yes'}
+                              disabled={formData.useOfIllicitDrugs !== 'Yes' || formData.multipleDrugsAtOnce !== 'Yes'}
                             />
                           </div>
                         </div>
