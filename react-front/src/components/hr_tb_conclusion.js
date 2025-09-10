@@ -25,7 +25,6 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
   const findings = { ...defaultFindings, ...(values.findings || {}) };
   const impressions = values.impressions || defaultImpressions;
   // recommendation is now a string (the selected key)
-  const signature = values.signature || '';
 
   const handleFurtherExam = (key, value) => {
     onChange && onChange({ ...values, furtherExam: { ...furtherExam, [key]: value } });
@@ -39,9 +38,6 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
   };
   const handleRecommendation = (key) => {
     onChange && onChange({ ...values, recommendation: key });
-  };
-  const handleSignature = (e) => {
-    onChange && onChange({ ...values, signature: e.target.value });
   };
   const handleConclusion = (e) => {
     onChange && onChange({ ...values, conclusion: e.target.checked });
@@ -67,10 +63,6 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
               <div className="tb-figure-findings">
                 <label><input type="checkbox" checked={findings.noInjury} onChange={e => handleFindings('noInjury', e.target.checked)} /> No signs of external physical injury</label>
                 <label><input type="checkbox" checked={findings.noMarkings} onChange={e => handleFindings('noMarkings', e.target.checked)} /> No skin markings or unusual piercings</label>
-                <div className="tb-signature-row">
-                  <label>Signature of PDL:</label>
-                  <input type="text" className="tb-signature-input" value={signature} onChange={handleSignature} />
-                </div>
               </div>
             </div>
             <div className="tb-conclusion-details">

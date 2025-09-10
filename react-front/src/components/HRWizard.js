@@ -209,9 +209,8 @@ function HRWizard() {
         break;
         
       case 'tb_conclusion':
-        // TB Conclusion - Only Signature and Recommendation are required
+        // TB Conclusion - Only Recommendation is required
         if (!data.recommendation?.trim()) missing.push({ field: 'Recommendation' });
-        if (!data.signature?.trim()) missing.push({ field: 'Signature of PDL' });
         break;
         
       default:
