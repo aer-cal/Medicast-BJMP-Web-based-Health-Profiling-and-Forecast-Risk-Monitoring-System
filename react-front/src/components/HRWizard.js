@@ -63,6 +63,9 @@ function HRWizard() {
   // Animation state for toggle
   const [isToggling, setIsToggling] = useState(false);
   
+  // Loading state for form submission
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
   // Validation modal state
   const [showValidationModal, setShowValidationModal] = useState(false);
   const [missingFields, setMissingFields] = useState([]);
@@ -135,7 +138,7 @@ function HRWizard() {
         firstName: data.first_name || '',
         middleName: data.middle_name || '',
         aka: data.alias_nickname || '',
-        photoUrl: data.photo_of_pdl || '',
+        photoUrl: data.photo_of_pdl ? `http://localhost:8000/storage/${data.photo_of_pdl}` : '',
         sex: data.sex || '',
         age: data.age || '',
         civilStatus: data.civil_status || '',
@@ -190,12 +193,121 @@ function HRWizard() {
         },
         otherFamilyHistory: data.hr_a_medical_history?.fm_others || '',
       },
-      // Initialize other sections as empty for now
-      psychiatric: {},
-      drugs: {},
-      physical: {},
-      tb: {},
-      tb_conclusion: {}
+      psychiatric: {
+        consultationWithPsychiatrist: data.hr_a_psychiatric_history?.consulted_psychiatrist === 1 ? 'Yes' : data.hr_a_psychiatric_history?.consulted_psychiatrist === 0 ? 'No' : '',
+        consultationWhen: data.hr_a_psychiatric_history?.consultation_date || '',
+        consultationWhere: data.hr_a_psychiatric_history?.confinement_place || '',
+        confinementInPsychiatricFacility: data.hr_a_psychiatric_history?.confined === 1 ? 'Yes' : data.hr_a_psychiatric_history?.confined === 0 ? 'No' : '',
+        confinementWhen: data.hr_a_psychiatric_history?.confinement_date || '',
+        diagnosis: data.hr_a_psychiatric_history?.diagnosis || '',
+        medicationTaken: data.hr_a_psychiatric_history?.medication || '',
+        arvTreatment: data.hr_a_psychiatric_history?.arv_treatment === 1 ? 'Yes' : data.hr_a_psychiatric_history?.arv_treatment === 0 ? 'No' : '',
+        arvTreatmentFrom: data.hr_a_psychiatric_history?.arv_start || '',
+        arvTreatmentPlace: data.hr_a_psychiatric_history?.arv_place || '',
+        obGyneApplicable: data.hr_a_psychiatric_history?.obgyne === 1 ? 'Yes' : data.hr_a_psychiatric_history?.obgyne === 0 ? 'No' : '',
+        lmp: data.hr_a_psychiatric_history?.lmp || '',
+        gravida: data.hr_a_psychiatric_history?.g_gravida || '',
+        parity: data.hr_a_psychiatric_history?.p_para || '',
+        vaccines: data.hr_a_psychiatric_history?.vaccines || ''
+      },
+      // Drugs History (hr_a_drugs_history table)
+      drugs: {
+        alcoholDrinker: data.hr_a_drugs_history?.alcohol_drinker === 1 ? 'Yes' : data.hr_a_drugs_history?.alcohol_drinker === 0 ? 'No' : '',
+        alcoholAgeAtOnset: data.hr_a_drugs_history?.alcohol_age_at_onset || '',
+        alcoholFrequencyPerWeek: data.hr_a_drugs_history?.use_per_week || '',
+        alcoholTypeOfDrinks: data.hr_a_drugs_history?.type_of_drinks || '',
+        alcoholVolumeConsumed: data.hr_a_drugs_history?.volume_of_alcohol || '',
+        smokingStatus: data.hr_a_drugs_history?.smoking || '',
+        smokingAgeAtOnset: data.hr_a_drugs_history?.smoking_age_at_onset || '',
+        cigarettesPerDay: data.hr_a_drugs_history?.cigarette_a_day || '',
+        useOfIllicitDrugs: data.hr_a_drugs_history?.use_drugs === 1 ? 'Yes' : data.hr_a_drugs_history?.use_drugs === 0 ? 'No' : '',
+        drugsAgeAtOnset: data.hr_a_drugs_history?.drugs_age_at_onset || '',
+        injectingDrugs: data.hr_a_drugs_history?.injecting_drugs === 1 ? 'Yes' : data.hr_a_drugs_history?.injecting_drugs === 0 ? 'No' : '',
+        multipleDrugsAtOnce: data.hr_a_drugs_history?.use_more_than_one_drugs === 1 ? 'Yes' : data.hr_a_drugs_history?.use_more_than_one_drugs === 0 ? 'No' : '',
+        primaryUse: {
+          frequency: data.hr_a_drugs_history?.pri_frequency || '',
+          lastIntake: data.hr_a_drugs_history?.pri_last_intake || ''
+        },
+        secondaryUse: {
+          frequency: data.hr_a_drugs_history?.sec_frequency || '',
+          lastIntake: data.hr_a_drugs_history?.sec_last_intake || ''
+        },
+        otherUse: {
+          frequency: data.hr_a_drugs_history?.oth_frequency || '',
+          lastIntake: data.hr_a_drugs_history?.oth_last_intake || ''
+        }
+      },
+      physical: {
+        vitals: {
+          temperature: data.hr_b_physical_examination?.temp || '',
+          bp: data.hr_b_physical_examination?.bp || '',
+          hr: data.hr_b_physical_examination?.hr || '',
+          rr: data.hr_b_physical_examination?.rr || '',
+          height: data.hr_b_physical_examination?.height || '',
+          weight: data.hr_b_physical_examination?.weight || '',
+          bmi: data.hr_b_physical_examination?.bmi || ''
+        },
+        findings: [
+          { label: 'General appearance', note: 'upright with coordinated movement, no signs of distress', value: data.hr_b_physical_examination?.general_appearance === 1 ? true : data.hr_b_physical_examination?.general_appearance === 0 ? false : null },
+          { label: 'Head, eyes, ears, nose and throat', note: 'Normocephalic, pink palpebral conjunctiva, white and clear sclera, PERLA, no nasal/aural discharges, no tonsillo-pharyngeal congestion', value: data.hr_b_physical_examination?.head === 1 ? true : data.hr_b_physical_examination?.head === 0 ? false : null },
+          { label: 'Neck', note: 'no lymph nodes palpable', value: data.hr_b_physical_examination?.neck === 1 ? true : data.hr_b_physical_examination?.neck === 0 ? false : null },
+          { label: 'Chest/lungs', note: 'symmetrical chest and lung expansion, clear both sounds', value: data.hr_b_physical_examination?.chest === 1 ? true : data.hr_b_physical_examination?.chest === 0 ? false : null },
+          { label: 'Heart', note: 'regular rhythm, no abnormal heart sounds', value: data.hr_b_physical_examination?.heart === 1 ? true : data.hr_b_physical_examination?.heart === 0 ? false : null },
+          { label: 'Abdomen', note: 'flat, soft, no masses, normal bowel sounds', value: data.hr_b_physical_examination?.abdomen === 1 ? true : data.hr_b_physical_examination?.abdomen === 0 ? false : null },
+          { label: 'Genito-urinary', note: 'no lesions, no urethral discharges, no palpable hernia', value: data.hr_b_physical_examination?.genito_urinary === 1 ? true : data.hr_b_physical_examination?.genito_urinary === 0 ? false : null },
+          { label: 'Musculo-skeletal', note: 'no gross deformities, no limitation of movement', value: data.hr_b_physical_examination?.musculo_skeletal === 1 ? true : data.hr_b_physical_examination?.musculo_skeletal === 0 ? false : null },
+          { label: 'Extremities', note: 'no swelling/deformity, no weakness, good capillary refill, strong pulses, normal flexes', value: data.hr_b_physical_examination?.extremities === 1 ? true : data.hr_b_physical_examination?.extremities === 0 ? false : null },
+          { label: 'Other significant findings (specify)', note: '', value: data.hr_b_physical_examination?.other_findings || null }
+        ],
+        detailedFindings: data.hr_b_physical_examination?.detailed_findings || ''
+      },
+      // TB Screening (hr_c_tb_screening table)
+      tb: {
+        checklist: {
+          A: data.hr_c_tb_screening?.unexplained_cough === 1 ? true : data.hr_c_tb_screening?.unexplained_cough === 0 ? false : null,
+          B: data.hr_c_tb_screening?.bmi_low === 1 ? true : data.hr_c_tb_screening?.bmi_low === 0 ? false : null,
+          B_known: data.hr_c_tb_screening?.known_medical_condition === 1 ? true : data.hr_c_tb_screening?.known_medical_condition === 0 ? false : null,
+          C_blood: data.hr_c_tb_screening?.blood_streaked_sputum === 1 ? true : data.hr_c_tb_screening?.blood_streaked_sputum === 0 ? false : null,
+          C_weight: data.hr_c_tb_screening?.weight_loss === 1 ? true : data.hr_c_tb_screening?.weight_loss === 0 ? false : null,
+          C_fever: data.hr_c_tb_screening?.persistent_fever === 1 ? true : data.hr_c_tb_screening?.persistent_fever === 0 ? false : null,
+          D: data.hr_c_tb_screening?.xray_suggestion === 1 ? true : data.hr_c_tb_screening?.xray_suggestion === 0 ? false : null,
+          E: data.hr_c_tb_screening?.tb_treatment_history === 1 ? true : data.hr_c_tb_screening?.tb_treatment_history === 0 ? false : null,
+          F: data.hr_c_tb_screening?.exposure_to_tb === 1 ? true : data.hr_c_tb_screening?.exposure_to_tb === 0 ? false : null
+        },
+        tbOutcome: data.hr_c_tb_screening?.tb_tratment_specify || '',
+        tbExposure: data.hr_c_tb_screening?.exposure_specify || '',
+        remarks: {
+          presumptiveTB: data.hr_c_tb_screening?.remarks === 'Presumptive TB',
+          presumptiveDRTB: data.hr_c_tb_screening?.remarks === 'Presumptive DR-TB',
+          notTB: data.hr_c_tb_screening?.remarks === 'Not TB',
+          ongoing: data.hr_c_tb_screening?.remarks === 'On-going TB treatment',
+          other: data.hr_c_tb_screening?.remarks?.startsWith('Other follow-up:') || false,
+          otherText: data.hr_c_tb_screening?.remarks?.startsWith('Other follow-up:') ? 
+            data.hr_c_tb_screening.remarks.replace('Other follow-up: ', '') : ''
+        },
+        finalResult: {
+          newCase: data.hr_c_tb_screening?.final_result === 'New Case',
+          retreatment: data.hr_c_tb_screening?.final_result === 'Retreatment',
+          negative: data.hr_c_tb_screening?.final_result === 'Negative',
+          bc: data.hr_c_tb_screening?.final_result === 'BC',
+          cd: data.hr_c_tb_screening?.final_result === 'CD'
+        }
+      },
+      tb_conclusion: {
+        conclusion: data.hr_c_tb_conclusion?.practically_healthy === 1 ? true : false,
+        furtherExam: {
+          sbirt: data.hr_c_tb_conclusion?.require_sbirt === 1 ? true : false,
+          philpen: data.hr_c_tb_conclusion?.require_philpen === 1 ? true : false,
+          neuro: data.hr_c_tb_conclusion?.require_neuro_eval === 1 ? true : false,
+          allegation: data.hr_c_tb_conclusion?.require_ill_treatment_doc === 1 ? true : false
+        },
+        findings: {
+          noInjury: data.hr_c_tb_conclusion?.no_physical_injury === 1 ? true : false,
+          noMarkings: data.hr_c_tb_conclusion?.no_skin_markings === 1 ? true : false
+        },
+        impressions: [data.hr_c_tb_conclusion?.other_impressions || '', '', ''],
+        recommendation: data.hr_c_tb_conclusion?.recommendation || ''
+      }
     };
   };
 
@@ -412,6 +524,30 @@ function HRWizard() {
         if (data.checklist?.F === true && (!data.tbExposure || data.tbExposure.trim() === '')) {
           missing.push({ field: 'TB Exposure (required when Exposure to TB case is Yes)' });
         }
+        
+        // Check that at least one remark is selected
+        const remarksSelected = data.remarks && (
+          data.remarks.presumptiveTB || 
+          data.remarks.presumptiveDRTB || 
+          data.remarks.notTB || 
+          data.remarks.ongoing || 
+          data.remarks.other
+        );
+        if (!remarksSelected) {
+          missing.push({ field: 'Remarks (at least one option must be selected)' });
+        }
+        
+        // Check that at least one final result is selected
+        const finalResultSelected = data.finalResult && (
+          data.finalResult.newCase || 
+          data.finalResult.retreatment || 
+          data.finalResult.negative || 
+          data.finalResult.bc || 
+          data.finalResult.cd
+        );
+        if (!finalResultSelected) {
+          missing.push({ field: 'Final Result (at least one option must be selected)' });
+        }
         break;
         
       case 'tb_conclusion':
@@ -458,66 +594,170 @@ function HRWizard() {
     setShowValidationModal(false);
   };
 
-  const mapHrInfoFields = (data) => ({
-    last_name: data.surname,
-    first_name: data.firstName,
-    middle_name: data.middleName,
-    alias_nickname: data.aka,
-    photo_of_pdl: data.photoUrl,
-    sex: data.sex,
-    age: data.age,
-    civil_status: data.civilStatus,
-    educ_attainment: data.educationalAttainment,
-    date_of_birth: data.dateOfBirth,
-    place_of_birth: [data.municipality, data.province, data.region, data.country].filter(Boolean).join(', '),
-    date_of_commitment: data.dateOfCommitment,
-    name_of_jail: data.nameOfJail,
-    origin_lock_up: data.originLockup,
-    philhealth_no: data.philHealthNo,
-    case_: data.case,
-    case_no: data.caseNo,
-    name_of_contact_person: data.contactPerson,
-    relationship: data.relationship,
-    add_of_contact_person: data.contactAddress,
-    phone_email: data.contactPhone,
-    final_remarks: data.finalRemarks,
-  });
+  const mapHrInfoFields = (data) => {
+    // Extract file path from photo URL if it contains the full URL
+    const extractPhotoPath = (photoUrl) => {
+      if (!photoUrl) return null;
+      
+      // If it's already a relative path (starts with pdl_photos/), return as is
+      if (photoUrl.startsWith('pdl_photos/')) {
+        return photoUrl;
+      }
+      
+      // If it's a full URL, extract just the path after 'storage/'
+      if (photoUrl.includes('storage/')) {
+        const pathAfterStorage = photoUrl.split('storage/')[1];
+        return pathAfterStorage;
+      }
+      
+      // If it's a base64 image, return as is for the controller to handle
+      if (photoUrl.startsWith('data:image/')) {
+        return photoUrl;
+      }
+      
+      // Otherwise return as is
+      return photoUrl;
+    };
+
+    return {
+      last_name: data.surname,
+      first_name: data.firstName,
+      middle_name: data.middleName,
+      alias_nickname: data.aka,
+      photo_of_pdl: extractPhotoPath(data.photoUrl),
+      sex: data.sex,
+      age: data.age,
+      civil_status: data.civilStatus,
+      educ_attainment: data.educationalAttainment,
+      date_of_birth: data.dateOfBirth,
+      place_of_birth: [data.municipality, data.province, data.region, data.country].filter(Boolean).join(', '),
+      date_of_commitment: data.dateOfCommitment,
+      name_of_jail: data.nameOfJail,
+      origin_lock_up: data.originLockup,
+      philhealth_no: data.philHealthNo,
+      case_: data.case,
+      case_no: data.caseNo,
+      name_of_contact_person: data.contactPerson,
+      relationship: data.relationship,
+      add_of_contact_person: data.contactAddress,
+      phone_email: data.contactPhone,
+      final_remarks: data.finalRemarks,
+    };
+  };
+
+  // Function to map medical history data from frontend format to backend format
+  const mapMedicalHistoryFields = (data) => {
+    // Convert boolean values to integers (0/1)
+    const booleanToInt = (value) => value ? 1 : 0;
+    
+    return {
+      present_health_condition: data.presentHealthCondition || '',
+      pediatric_history: data.pediatricHistory || '',
+      major_adult_illnesses: data.majorAdultIllnesses || '',
+      major_surgeries: data.majorSurgeries || '',
+      serious_physical_injuries: data.seriousInjuries || '',
+      limit_in_range_of_motion: data.limitations || '',
+      medications_history: data.medicationsHistory || '',
+      history_of_transfussions: data.transfusionHistory || '',
+      mental_emotional_problems: data.mentalEmotionalProblems || '',
+      blood_type: data.bloodType || '',
+      allergies: data.allergies || '',
+      // Convert boolean values to 0/1 for family history
+      fm_hypertension: booleanToInt(data.familyHistory?.hypertension),
+      fm_stroke: booleanToInt(data.familyHistory?.stroke),
+      fm_heartAttack: booleanToInt(data.familyHistory?.heartAttack),
+      fm_diabetes: booleanToInt(data.familyHistory?.diabetes),
+      fm_asthma: booleanToInt(data.familyHistory?.asthma),
+      fm_kidneyDisease: booleanToInt(data.familyHistory?.kidneyDisease),
+      fm_cancer: booleanToInt(data.familyHistory?.cancer),
+      fm_others: data.otherFamilyHistory || ''
+    };
+  };
+
+  // Function to map psychiatric history data from frontend format to backend format
+  const mapPsychiatricHistoryFields = (data) => {
+    // Convert boolean strings to integers (0/1)
+    const booleanToInt = (value) => {
+      if (value === 'Yes') return 1;
+      if (value === 'No') return 0;
+      return null;
+    };
+
+    // Convert empty strings to null for date fields
+    const convertToDate = (value) => {
+      if (value === null || value === undefined) return null;
+      const stringValue = String(value).trim();
+      return stringValue !== '' ? stringValue : null;
+    };
+
+    // Convert empty strings to null for text fields
+    const convertToString = (value) => {
+      if (value === null || value === undefined) return null;
+      const stringValue = String(value).trim();
+      return stringValue !== '' ? stringValue : null;
+    };
+
+    return {
+      consulted_psychiatrist: booleanToInt(data.consultationWithPsychiatrist),
+      consultation_date: convertToDate(data.consultationWhen),
+      confined: booleanToInt(data.confinementInPsychiatricFacility),
+      confinement_date: convertToDate(data.confinementWhen),
+      confinement_place: convertToString(data.consultationWhere),
+      diagnosis: convertToString(data.diagnosis),
+      medication: convertToString(data.medicationTaken),
+      arv_treatment: booleanToInt(data.arvTreatment),
+      arv_start: convertToDate(data.arvTreatmentFrom),
+      arv_place: convertToString(data.arvTreatmentPlace),
+      obgyne: booleanToInt(data.obGyneApplicable),
+      lmp: convertToDate(data.lmp),
+      g_gravida: convertToString(data.gravida),
+      p_para: convertToString(data.parity),
+      vaccines: convertToString(data.vaccines)
+    };
+  };
 
   // Function to map drugs history data from frontend format to backend format
   const mapDrugsHistoryFields = (data) => {
     // Convert boolean strings to actual booleans for required fields
     const convertToBool = (value) => {
-      if (value === 'Yes' || value === 'Current smoker' || value === 'Former smoker') return true;
-      if (value === 'No' || value === 'Never smoked') return false;
+      if (value === 'Yes') return true;
+      if (value === 'No') return false;
       return null;
     };
 
     // Convert empty strings to null
     const convertToString = (value) => {
-      return (value && value.trim() !== '') ? value : null;
+      if (value === null || value === undefined) return null;
+      const stringValue = String(value).trim();
+      return stringValue !== '' ? stringValue : null;
+    };
+
+    // Handle smoking status - store the actual status string
+    const convertSmokingStatus = (value) => {
+      const validStatuses = ['Never smoked', 'Current smoker', 'Passive smoker', 'Stopped > a year', 'Stopped < a year'];
+      return validStatuses.includes(value) ? value : null;
     };
 
     return {
-      hr_info_id: data.hr_info_id,
       alcohol_drinker: convertToBool(data.alcoholDrinker),
       alcohol_age_at_onset: convertToString(data.alcoholAgeAtOnset),
       use_per_week: convertToString(data.alcoholFrequencyPerWeek),
       type_of_drinks: convertToString(data.alcoholTypeOfDrinks),
       volume_of_alcohol: convertToString(data.alcoholVolumeConsumed),
-      smoking: convertToString(data.smokingStatus),
+      smoking: convertSmokingStatus(data.smokingStatus),
       smoking_age_at_onset: convertToString(data.smokingAgeAtOnset),
       cigarette_a_day: convertToString(data.cigarettesPerDay),
       use_drugs: convertToBool(data.useOfIllicitDrugs),
       drugs_age_at_onset: convertToString(data.drugsAgeAtOnset),
       injecting_drugs: convertToBool(data.injectingDrugs),
       use_more_than_one_drugs: convertToBool(data.multipleDrugsAtOnce),
-      primary_use: null, // Will be set based on primaryUse.frequency if available
+      primary_use: convertToString(data.primaryUse?.frequency), // Set primary_use based on frequency availability
       pri_frequency: convertToString(data.primaryUse?.frequency),
       pri_last_intake: convertToString(data.primaryUse?.lastIntake),
-      secondary_use: null, // Will be set based on secondaryUse.frequency if available
+      secondary_use: convertToString(data.secondaryUse?.frequency), // Set secondary_use based on frequency availability
       sec_frequency: convertToString(data.secondaryUse?.frequency),
       sec_last_intake: convertToString(data.secondaryUse?.lastIntake),
-      other_use: null, // Will be set based on otherUse.frequency if available
+      other_use: convertToString(data.otherUse?.frequency), // Set other_use based on frequency availability
       oth_frequency: convertToString(data.otherUse?.frequency),
       oth_last_intake: convertToString(data.otherUse?.lastIntake),
     };
@@ -534,7 +774,9 @@ function HRWizard() {
 
     // Convert empty strings to null
     const convertToString = (value) => {
-      return (value && value.trim() !== '') ? value : null;
+      if (value === null || value === undefined) return null;
+      const stringValue = String(value).trim();
+      return stringValue !== '' ? stringValue : null;
     };
 
     // Process remarks - only one should be true
@@ -571,63 +813,158 @@ function HRWizard() {
     };
   };
 
+  // Function to map physical examination data from frontend format to backend format
+  const mapPhysicalExaminationFields = (data) => {
+    // Convert empty strings to null
+    const convertToString = (value) => {
+      if (value === null || value === undefined) return null;
+      const stringValue = String(value).trim();
+      return stringValue !== '' ? stringValue : null;
+    };
+
+    // Convert boolean to tinyint (0/1)
+    const convertToBoolInt = (value) => {
+      if (value === true) return 1;
+      if (value === false) return 0;
+      return null;
+    };
+
+    // Extract vitals data
+    const vitals = data.vitals || {};
+    
+    // Extract findings data - map array to individual fields
+    const findings = data.findings || [];
+    
+    return {
+      temp: convertToString(vitals.temperature),
+      bp: convertToString(vitals.bp),
+      hr: convertToString(vitals.hr),
+      rr: convertToString(vitals.rr),
+      height: convertToString(vitals.height),
+      weight: convertToString(vitals.weight),
+      bmi: convertToString(vitals.bmi),
+      general_appearance: findings[0] ? convertToBoolInt(findings[0].value) : null,
+      head: findings[1] ? convertToBoolInt(findings[1].value) : null,
+      neck: findings[2] ? convertToBoolInt(findings[2].value) : null,
+      chest: findings[3] ? convertToBoolInt(findings[3].value) : null,
+      heart: findings[4] ? convertToBoolInt(findings[4].value) : null,
+      abdomen: findings[5] ? convertToBoolInt(findings[5].value) : null,
+      genito_urinary: findings[6] ? convertToBoolInt(findings[6].value) : null,
+      musculo_skeletal: findings[7] ? convertToBoolInt(findings[7].value) : null,
+      extremities: findings[8] ? convertToBoolInt(findings[8].value) : null,
+      other_findings: findings[9] ? convertToString(findings[9].value) : null,
+      detailed_findings: convertToString(data.detailedFindings)
+    };
+  };
+
+  // Function to map TB conclusion data from frontend format to backend format
+  const mapTBConclusionFields = (data) => {
+    // Convert empty strings to null
+    const convertToString = (value) => {
+      if (value === null || value === undefined) return null;
+      const stringValue = String(value).trim();
+      return stringValue !== '' ? stringValue : null;
+    };
+
+    // Convert boolean to tinyint (0/1)
+    const convertToBoolInt = (value) => {
+      if (value === true) return 1;
+      if (value === false) return 0;
+      return null;
+    };
+
+    // Extract nested objects
+    const findings = data.findings || {};
+    const furtherExam = data.furtherExam || {};
+    const impressions = data.impressions || [];
+
+    return {
+      no_physical_injury: convertToBoolInt(findings.noInjury),
+      no_skin_markings: convertToBoolInt(findings.noMarkings),
+      practically_healthy: convertToBoolInt(data.conclusion),
+      require_sbirt: convertToBoolInt(furtherExam.sbirt),
+      require_philpen: convertToBoolInt(furtherExam.philpen),
+      require_neuro_eval: convertToBoolInt(furtherExam.neuro),
+      require_ill_treatment_doc: convertToBoolInt(furtherExam.allegation),
+      other_impressions: convertToString(impressions[0] || ''),
+      recommendation: convertToString(data.recommendation)
+    };
+  };
+
   const handleFinalSubmit = async () => {
+    if (isSubmitting) return; // Prevent double submission
+    setIsSubmitting(true);
+    
     // Validate all sections before submitting
     const missingFields = validateAllSections();
     
     if (missingFields.length > 0) {
       showValidationError(missingFields);
+      setIsSubmitting(false);
       return;
     }
 
     try {
-      // All validation passed, proceed with submission
-      // 1. Submit hr_info (PDL Information)
-      console.log('Submitting PDL Info:', mapHrInfoFields(formState.basic));
-      const hrInfoRes = await fetch('http://localhost:8000/api/hr-info', {
-        method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-          'X-Requested-With': 'XMLHttpRequest'
-        },
-        mode: 'cors',
-        body: JSON.stringify(mapHrInfoFields(formState.basic))
-      });
+      let hr_info_id;
       
-      let jsonResponse;
-      try {
-        const responseData = await hrInfoRes.text();
-        console.log('Response status:', hrInfoRes.status);
-        console.log('Raw response data:', responseData);
+      if (isEditMode) {
+        // Update existing HR info record
+        console.log('Updating PDL Info:', mapHrInfoFields(formState.basic));
+        const hrInfoRes = await fetch(`http://localhost:8000/api/hr-info/${initialData.id}`, {
+          method: 'PUT',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          mode: 'cors',
+          body: JSON.stringify(mapHrInfoFields(formState.basic))
+        });
         
-        // Try to parse the response, log any issues
-        try {
-          jsonResponse = JSON.parse(responseData);
-          console.log('Parsed response:', jsonResponse);
-        } catch (parseError) {
-          console.error('JSON Parse Error:', parseError);
-          console.error('Response that failed to parse:', responseData);
-          throw new Error(`Server response is not valid JSON: ${responseData.substr(0, 100)}...`);
+        if (!hrInfoRes.ok) {
+          const errorText = await hrInfoRes.text();
+          console.error('Failed to update PDL Information:', errorText);
+          throw new Error('Failed to update PDL Information: ' + errorText);
         }
-      } catch (fetchError) {
-        console.error('Fetch Error:', fetchError);
-        throw new Error(`Network error: ${fetchError.message}`);
-      }
-      
-      if (!hrInfoRes.ok) {
-        const errorMessage = jsonResponse.error || jsonResponse.message || 'Unknown error occurred';
-        console.error('Failed to save PDL Information:', errorMessage);
-        throw new Error('Failed to save PDL Information: ' + errorMessage);
-      }
-      
-      const hrInfo = jsonResponse;
-      const hr_info_id = hrInfo.id;
-
-      // Helper function for making API calls
-      const submitData = async (endpoint, data) => {
-        const response = await fetch(`http://localhost:8000/api/${endpoint}`, {
+        
+        const jsonResponse = await hrInfoRes.json();
+        hr_info_id = initialData.id; // Use the existing ID
+        console.log('Updated PDL Info response:', jsonResponse);
+      } else {
+        // Create new HR info record
+        console.log('Creating PDL Info:', mapHrInfoFields(formState.basic));
+        const hrInfoRes = await fetch('http://localhost:8000/api/hr-info', {
           method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+          },
+          mode: 'cors',
+          body: JSON.stringify(mapHrInfoFields(formState.basic))
+        });
+        
+        if (!hrInfoRes.ok) {
+          const errorText = await hrInfoRes.text();
+          console.error('Failed to create PDL Information:', errorText);
+          throw new Error('Failed to create PDL Information: ' + errorText);
+        }
+        
+        const jsonResponse = await hrInfoRes.json();
+        hr_info_id = jsonResponse.id;
+        console.log('Created PDL Info response:', jsonResponse);
+      }
+
+      // Helper function for making API calls (both create and update)
+      const submitData = async (endpoint, data, recordId = null) => {
+        const url = recordId 
+          ? `http://localhost:8000/api/${endpoint}/${recordId}`
+          : `http://localhost:8000/api/${endpoint}`;
+        
+        const method = recordId ? 'PUT' : 'POST';
+        
+        const response = await fetch(url, {
+          method: method,
           headers: { 
             'Content-Type': 'application/json',
             'Accept': 'application/json',
@@ -639,54 +976,67 @@ function HRWizard() {
         
         if (!response.ok) {
           const text = await response.text();
-          console.error(`Error submitting to ${endpoint}:`, text);
-          throw new Error(`Failed to submit ${endpoint}: ${response.status} ${response.statusText}`);
+          console.error(`Error ${method === 'PUT' ? 'updating' : 'creating'} ${endpoint}:`, text);
+          throw new Error(`Failed to ${method === 'PUT' ? 'update' : 'create'} ${endpoint}: ${response.status} ${response.statusText}`);
         }
         return response.json();
       };
 
-      // 2. Submit Medical History
+      // 2. Submit/Update Medical History
       if (formState.assessment) {
         console.log('Submitting Medical History:', formState.assessment);
-        try {
-          const medicalHistoryResponse = await submitData('hr-a-medical-history', formState.assessment);
-          console.log('Medical History Response:', medicalHistoryResponse);
-        } catch (error) {
-          console.error('Error submitting Medical History:', error);
-          throw new Error('Failed to submit Medical History: ' + error.message);
-        }
+        const mappedMedicalData = mapMedicalHistoryFields(formState.assessment);
+        console.log('Mapped Medical History Data:', mappedMedicalData);
+        
+        const medicalHistoryId = isEditMode ? initialData.hr_a_medical_history?.id : null;
+        const medicalHistoryResponse = await submitData('hr-a-medical-history', mappedMedicalData, medicalHistoryId);
+        console.log('Medical History Response:', medicalHistoryResponse);
       }
 
-      // 3. Submit Psychiatric History
+      // 3. Submit/Update Psychiatric History
       if (formState.psychiatric) {
         console.log('Submitting Psychiatric History:', formState.psychiatric);
-        await submitData('hr-a-psychiatric-history', formState.psychiatric);
+        const mappedPsychiatricData = mapPsychiatricHistoryFields(formState.psychiatric);
+        console.log('Mapped Psychiatric History Data:', mappedPsychiatricData);
+        
+        const psychiatricHistoryId = isEditMode ? initialData.hr_a_psychiatric_history?.id : null;
+        await submitData('hr-a-psychiatric-history', mappedPsychiatricData, psychiatricHistoryId);
       }
 
-      // 4. Submit Drugs History
+      // 4. Submit/Update Drugs History
       if (formState.drugs) {
-        const mappedDrugsData = { ...mapDrugsHistoryFields(formState.drugs), hr_info_id: jsonResponse.id };
+        const mappedDrugsData = mapDrugsHistoryFields(formState.drugs);
         console.log('Submitting Drugs History:', mappedDrugsData);
-        await submitData('hr-a-drugs-history', mappedDrugsData);
+        
+        const drugsHistoryId = isEditMode ? initialData.hr_a_drugs_history?.id : null;
+        await submitData('hr-a-drugs-history', mappedDrugsData, drugsHistoryId);
       }
 
-      // 5. Submit Physical Exam
+      // 5. Submit/Update Physical Exam
       if (formState.physical) {
-        console.log('Submitting Physical Exam:', formState.physical);
-        await submitData('hr-b-physical-examination', formState.physical);
+        const mappedPhysicalData = mapPhysicalExaminationFields(formState.physical);
+        console.log('Submitting Physical Exam:', mappedPhysicalData);
+        
+        const physicalExamId = isEditMode ? initialData.hr_b_physical_examination?.id : null;
+        await submitData('hr-b-physical-examination', mappedPhysicalData, physicalExamId);
       }
 
-      // 6. Submit TB Screening
+      // 6. Submit/Update TB Screening
       if (formState.tb) {
-        const mappedTBData = { ...mapTBScreeningFields(formState.tb), hr_info_id: jsonResponse.id };
+        const mappedTBData = mapTBScreeningFields(formState.tb);
         console.log('Submitting TB Screening:', mappedTBData);
-        await submitData('hr-c-tb-screening', mappedTBData);
+        
+        const tbScreeningId = isEditMode ? initialData.hr_c_tb_screening?.id : null;
+        await submitData('hr-c-tb-screening', mappedTBData, tbScreeningId);
       }
 
-      // 7. Submit TB Conclusion
+      // 7. Submit/Update TB Conclusion
       if (formState.tb_conclusion) {
-        console.log('Submitting TB Conclusion:', formState.tb_conclusion);
-        await submitData('hr-c-tb-conclusion', formState.tb_conclusion);
+        const mappedTBConclusionData = mapTBConclusionFields(formState.tb_conclusion);
+        console.log('Submitting TB Conclusion:', mappedTBConclusionData);
+        
+        const tbConclusionId = isEditMode ? initialData.hr_c_tb_conclusion?.id : null;
+        await submitData('hr-c-tb-conclusion', mappedTBConclusionData, tbConclusionId);
       }
 
       // Clear localStorage data after successful submission (only for new records)
@@ -700,14 +1050,12 @@ function HRWizard() {
       setSuccessMessage(isEditMode ? 'The Health Record has been updated successfully.' : 'All Health Record data has been submitted successfully!');
       setShowSuccessModal(true);
       
-      // Navigate after showing success popup
-      setTimeout(() => {
-        navigate(isEditMode ? '/health-record-search' : '/');
-      }, 2500);
     } catch (err) {
       setSuccessTitle('Error Occurred');
       setSuccessMessage('Error submitting Health Record: ' + err.message);
       setShowSuccessModal(true);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -747,6 +1095,15 @@ function HRWizard() {
   // Cancel clear form data
   const cancelClearFormData = () => {
     setClearFormModal({ show: false });
+  };
+
+  // Handle success modal OK button click
+  const handleSuccessModalOk = () => {
+    setShowSuccessModal(false);
+    // Only navigate if this was a successful submission (not an error or clear form message)
+    if (successTitle.includes('Successfully') && !successTitle.includes('Form Cleared')) {
+      navigate(isEditMode ? '/pdl-health-record-search' : '/');
+    }
   };
 
   return (
@@ -824,13 +1181,36 @@ function HRWizard() {
             {step < formSteps.length - 1 ? (
               <button onClick={handleNext} className="next-button" style={{ marginLeft: 'auto' }}>Next</button>
             ) : (
-              <button onClick={handleFinalSubmit} className="submit-button" style={{ marginLeft: 'auto' }}>
-                {isEditMode ? 'Update Record' : 'Submit All'}
+              <button 
+                onClick={handleFinalSubmit} 
+                className="submit-button" 
+                style={{ marginLeft: 'auto' }}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
               </button>
             )}
           </div>
         </div>
       </div>
+
+      {/* Loading Overlay */}
+      {isSubmitting && (
+        <div className="loading-overlay">
+          <div className="loading-container">
+            <div className="loading-spinner-large"></div>
+            <div className="loading-text">
+              <h3>{isEditMode ? 'Updating Health Record...' : 'Submitting Health Record...'}</h3>
+              <p>Please wait while we process your data</p>
+              <div className="loading-progress">
+                <div className="progress-bar">
+                  <div className="progress-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Validation Modal */}
       {showValidationModal && (
@@ -891,7 +1271,7 @@ function HRWizard() {
             <div className="success-modal-actions">
               <button 
                 className="btn-success-ok"
-                onClick={() => setShowSuccessModal(false)}
+                onClick={handleSuccessModalOk}
               >
                 OK
               </button>

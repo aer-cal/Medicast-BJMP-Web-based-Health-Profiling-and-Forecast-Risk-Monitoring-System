@@ -30,13 +30,13 @@ class HrAMedicalHistoryController extends Controller
                 'mental_emotional_problems' => 'nullable|string',
                 'blood_type' => 'nullable|string',
                 'allergies' => 'nullable|string',
-                'fm_hypertension' => 'nullable|string',
-                'fm_stroke' => 'nullable|string',
-                'fm_heartAttack' => 'nullable|string',
-                'fm_diabetes' => 'nullable|string',
-                'fm_asthma' => 'nullable|string',
-                'fm_kidneyDisease' => 'nullable|string',
-                'fm_cancer' => 'nullable|string',
+                'fm_hypertension' => 'nullable|integer|in:0,1',
+                'fm_stroke' => 'nullable|integer|in:0,1',
+                'fm_heartAttack' => 'nullable|integer|in:0,1',
+                'fm_diabetes' => 'nullable|integer|in:0,1',
+                'fm_asthma' => 'nullable|integer|in:0,1',
+                'fm_kidneyDisease' => 'nullable|integer|in:0,1',
+                'fm_cancer' => 'nullable|integer|in:0,1',
                 'fm_others' => 'nullable|string'
             ]);
             
@@ -101,9 +101,43 @@ class HrAMedicalHistoryController extends Controller
         }
     }
     public function update(Request $request, $id) {
-        $record = HrAMedicalHistory::findOrFail($id);
-        $record->update($request->all());
-        return response()->json($record);
+        try {
+            // Validate the request with same rules as store
+            $validatedData = $request->validate([
+                'hr_info_id' => 'required|exists:hr_info,id',
+                'present_health_condition' => 'nullable|string',
+                'pediatric_history' => 'nullable|string',
+                'major_adult_illnesses' => 'nullable|string',
+                'major_surgeries' => 'nullable|string',
+                'serious_physical_injuries' => 'nullable|string',
+                'limit_in_range_of_motion' => 'nullable|string',
+                'medications_history' => 'nullable|string',
+                'history_of_transfussions' => 'nullable|string',
+                'mental_emotional_problems' => 'nullable|string',
+                'blood_type' => 'nullable|string',
+                'allergies' => 'nullable|string',
+                'fm_hypertension' => 'nullable|integer|in:0,1',
+                'fm_stroke' => 'nullable|integer|in:0,1',
+                'fm_heartAttack' => 'nullable|integer|in:0,1',
+                'fm_diabetes' => 'nullable|integer|in:0,1',
+                'fm_asthma' => 'nullable|integer|in:0,1',
+                'fm_kidneyDisease' => 'nullable|integer|in:0,1',
+                'fm_cancer' => 'nullable|integer|in:0,1',
+                'fm_others' => 'nullable|string'
+            ]);
+            
+            // Set default value for fm_others if not provided
+            if (!isset($validatedData['fm_others'])) {
+                $validatedData['fm_others'] = '';
+            }
+            
+            $record = HrAMedicalHistory::findOrFail($id);
+            $record->update($validatedData);
+            return response()->json($record);
+        } catch (\Exception $e) {
+            Log::error('Failed to update Medical History: ' . $e->getMessage());
+            return response()->json(['error' => $e->getMessage()], 400);
+        }
     }
     public function destroy($id) {
         $record = HrAMedicalHistory::findOrFail($id);

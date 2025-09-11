@@ -41,9 +41,31 @@ class HrCTbScreeningController extends Controller
         }
     }
     public function update(Request $request, $id) {
-        $record = HrCTbScreening::findOrFail($id);
-        $record->update($request->all());
-        return response()->json($record);
+        $validatedData = $request->validate([
+            'hr_info_id' => 'required|integer|exists:hr_info,id',
+            'unexplained_cough' => 'nullable|integer|in:0,1',
+            'bmi_low' => 'nullable|integer|in:0,1',
+            'known_medical_condition' => 'nullable|integer|in:0,1',
+            'blood_streaked_sputum' => 'nullable|integer|in:0,1',
+            'weight_loss' => 'nullable|integer|in:0,1',
+            'persistent_fever' => 'nullable|integer|in:0,1',
+            'xray_suggestion' => 'nullable|integer|in:0,1',
+            'tb_treatment_history' => 'nullable|integer|in:0,1',
+            'tb_tratment_specify' => 'nullable|string|max:255',
+            'exposure_to_tb' => 'nullable|integer|in:0,1',
+            'exposure_specify' => 'nullable|string|max:255',
+            'remarks' => 'nullable|string|max:255',
+            'final_result' => 'nullable|string|max:255',
+        ]);
+
+        try {
+            $record = HrCTbScreening::findOrFail($id);
+            $record->update($validatedData);
+            return response()->json($record);
+        } catch (\Exception $e) {
+            Log::error('TB Screening Update Error: ' . $e->getMessage());
+            return response()->json(['error' => 'Failed to update TB screening record'], 500);
+        }
     }
     public function destroy($id) {
         $record = HrCTbScreening::findOrFail($id);

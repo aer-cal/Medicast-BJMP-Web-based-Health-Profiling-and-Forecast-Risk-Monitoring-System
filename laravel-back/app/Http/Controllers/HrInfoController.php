@@ -31,9 +31,9 @@ class HrInfoController extends Controller
         $tbConclusion = HrCTbConclusion::where('hr_info_id', $id)->first();
         
         // Add related data to the response
-        $hrInfo->medical_history = $medicalHistory;
-        $hrInfo->drugs_history = $drugsHistory;
-        $hrInfo->psychiatric_history = $psychiatricHistory;
+        $hrInfo->hr_a_medical_history = $medicalHistory;
+        $hrInfo->hr_a_drugs_history = $drugsHistory;
+        $hrInfo->hr_a_psychiatric_history = $psychiatricHistory;
         $hrInfo->hr_b_physical_examination = $physicalExamination;
         $hrInfo->hr_c_tb_screening = $tbScreening;
         $hrInfo->hr_c_tb_conclusion = $tbConclusion;
@@ -133,13 +133,42 @@ class HrInfoController extends Controller
     public function update(Request $request, $id) {
         try {
             $hrInfo = HrInfo::findOrFail($id);
-            $requestData = $request->all();
+            
+            // Validate the request with the same rules as store method
+            $validatedData = $request->validate([
+                'last_name' => 'nullable|string',
+                'first_name' => 'nullable|string',
+                'middle_name' => 'nullable|string',
+                'alias_nickname' => 'nullable|string',
+                'photo_of_pdl' => 'nullable|string',
+                'sex' => 'required|string',
+                'age' => 'nullable|string',
+                'civil_status' => 'nullable|string',
+                'educ_attainment' => 'nullable|string',
+                'date_of_birth' => 'nullable|date',
+                'place_of_birth' => 'nullable|string',
+                'date_of_commitment' => 'nullable|date',
+                'name_of_jail' => 'nullable|string',
+                'origin_lock_up' => 'nullable|string',
+                'philhealth_no' => 'nullable|string',
+                'case_' => 'nullable|string',
+                'case_no' => 'nullable|string',
+                'pob_municipality' => 'nullable|string',
+                'pob_province' => 'nullable|string',
+                'pob_region' => 'nullable|string',
+                'pob_country' => 'nullable|string',
+                'name_of_contact_person' => 'nullable|string',
+                'relationship' => 'nullable|string',
+                'add_of_contact_person' => 'nullable|string',
+                'phone_email' => 'nullable|string',
+                'final_remarks' => 'nullable|string',
+            ]);
             
             // Handle image upload if present
-            if (isset($requestData['photo_of_pdl']) && preg_match('/^data:image\/(\w+);base64,/', $requestData['photo_of_pdl'])) {
+            if (isset($validatedData['photo_of_pdl']) && preg_match('/^data:image\/(\w+);base64,/', $validatedData['photo_of_pdl'])) {
                 try {
                     // Extract the base64 data
-                    $imageData = substr($requestData['photo_of_pdl'], strpos($requestData['photo_of_pdl'], ',') + 1);
+                    $imageData = substr($validatedData['photo_of_pdl'], strpos($validatedData['photo_of_pdl'], ',') + 1);
                     $imageData = base64_decode($imageData);
                     
                     if ($imageData === false) {
@@ -160,15 +189,22 @@ class HrInfoController extends Controller
                     }
                     
                     // Update the data array with the file path
-                    $requestData['photo_of_pdl'] = 'pdl_photos/' . $filename;
+                    $validatedData['photo_of_pdl'] = 'pdl_photos/' . $filename;
                 } catch (\Exception $e) {
                     Log::error('Image processing failed during update: ' . $e->getMessage());
                     // Continue without updating the image if there's an error
-                    unset($requestData['photo_of_pdl']);
+                    unset($validatedData['photo_of_pdl']);
                 }
             }
             
-            $hrInfo->update($requestData);
+            // Convert empty strings to null for nullable fields
+            foreach ($validatedData as $key => $value) {
+                if ($value === '' && $key !== 'sex') { // Keep 'sex' as required field
+                    $validatedData[$key] = null;
+                }
+            }
+            
+            $hrInfo->update($validatedData);
             return response()->json($hrInfo);
         } catch (\Exception $e) {
             Log::error('Failed to update HR Info: ' . $e->getMessage());
