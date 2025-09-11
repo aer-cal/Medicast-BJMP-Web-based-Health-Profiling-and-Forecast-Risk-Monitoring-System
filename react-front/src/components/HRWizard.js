@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import PDLHealthRecord from './hr_info';
 import InitialHealthAssessment from './hr_medical_history';
 import PsychiatricHistory from './hr_psychiatric_history';
@@ -20,9 +20,39 @@ const formSteps = [
 ];
 
 function HRWizard() {
-  const [step, setStep] = useState(0);
-  const [formState, setFormState] = useState({});
   const navigate = useNavigate();
+  const location = useLocation();
+  
+  // Get edit mode data from navigation state
+  const { mode, initialData } = location.state || {};
+  const isEditMode = mode === 'edit';
+
+  // Load step from localStorage or default to 0
+  const [step, setStep] = useState(() => {
+    if (isEditMode) return 0; // Always start from step 0 in edit mode
+    const savedStep = localStorage.getItem('hr-current-step');
+    return savedStep ? parseInt(savedStep, 10) : 0;
+  });
+
+  // Load form state from localStorage or default empty state
+  const [formState, setFormState] = useState(() => {
+    if (isEditMode) {
+      // In edit mode, don't load from localStorage initially
+      return {};
+    }
+    
+    // Load from localStorage for new forms
+    const savedFormState = localStorage.getItem('hr-form-state');
+    if (savedFormState) {
+      try {
+        return JSON.parse(savedFormState);
+      } catch (error) {
+        console.error('Error parsing saved HR form state:', error);
+      }
+    }
+    
+    return {};
+  });
 
   // Dark mode state
   const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -39,6 +69,86 @@ function HRWizard() {
   
   // Success modal state
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
+  const [successTitle, setSuccessTitle] = useState('');
+
+  // Clear form confirmation modal state
+  const [clearFormModal, setClearFormModal] = useState({
+    show: false
+  });
+
+  // Check if we have saved data on component mount (only for new forms)
+  useEffect(() => {
+    if (!isEditMode) {
+      const savedFormState = localStorage.getItem('hr-form-state');
+      if (savedFormState) {
+        try {
+          const parsedData = JSON.parse(savedFormState);
+          // Check if there's any meaningful data in any section
+          const hasData = Object.values(parsedData).some(section => {
+            if (Array.isArray(section)) return section.length > 0;
+            if (typeof section === 'object' && section !== null) {
+              return Object.values(section).some(value => {
+                if (Array.isArray(value)) return value.length > 0;
+                return value && value.toString().trim() !== '';
+              });
+            }
+            return false;
+          });
+          
+          if (hasData) {
+            // Show notification that data was restored
+            setTimeout(() => {
+              setSuccessTitle('Form Data Restored');
+              setSuccessMessage('Your previously entered data has been restored from your last session.');
+              setShowSuccessModal(true);
+            }, 500);
+          }
+        } catch (error) {
+          console.error('Error checking saved HR form state:', error);
+        }
+      }
+    }
+  }, [isEditMode]);
+
+  // Initialize form state with data if in edit mode
+  useEffect(() => {
+    if (isEditMode && initialData) {
+      console.log('Setting HR form state with edit data:', initialData);
+      setFormState(initialData);
+      // Clear localStorage for edit mode to prevent conflicts
+      localStorage.removeItem('hr-form-state');
+      localStorage.removeItem('hr-current-step');
+    }
+  }, [isEditMode, initialData]);
+
+  // Save form state to localStorage whenever it changes (except in edit mode)
+  useEffect(() => {
+    if (!isEditMode) {
+      localStorage.setItem('hr-form-state', JSON.stringify(formState));
+    }
+  }, [formState, isEditMode]);
+
+  // Save current step to localStorage whenever it changes (except in edit mode)
+  useEffect(() => {
+    if (!isEditMode) {
+      localStorage.setItem('hr-current-step', step.toString());
+    }
+  }, [step, isEditMode]);
+
+  // Auto-save notification state
+  const [showAutoSaveIndicator, setShowAutoSaveIndicator] = useState(false);
+
+  // Show auto-save indicator when form data changes
+  useEffect(() => {
+    if (!isEditMode) {
+      setShowAutoSaveIndicator(true);
+      const timer = setTimeout(() => {
+        setShowAutoSaveIndicator(false);
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [formState, isEditMode]);
 
   // Toggle dark mode with animation
   const toggleDarkMode = () => {
@@ -393,11 +503,64 @@ function HRWizard() {
         await submitData('hr-c-tb-conclusion', formState.tb_conclusion);
       }
 
-      alert('All Health Record data submitted!');
-      navigate('/');
+      // Clear localStorage data after successful submission (only for new records)
+      if (!isEditMode) {
+        localStorage.removeItem('hr-form-state');
+        localStorage.removeItem('hr-current-step');
+      }
+
+      // Show success message
+      setSuccessTitle(isEditMode ? 'Record Updated Successfully!' : 'Record Saved Successfully!');
+      setSuccessMessage(isEditMode ? 'The Health Record has been updated successfully.' : 'All Health Record data has been submitted successfully!');
+      setShowSuccessModal(true);
+      
+      // Navigate after showing success popup
+      setTimeout(() => {
+        navigate(isEditMode ? '/health-record-search' : '/');
+      }, 2500);
     } catch (err) {
-      alert('Error submitting Health Record: ' + err.message);
+      setSuccessTitle('Error Occurred');
+      setSuccessMessage('Error submitting Health Record: ' + err.message);
+      setShowSuccessModal(true);
     }
+  };
+
+  // Clear form data function
+  const clearFormData = () => {
+    setClearFormModal({ show: true });
+  };
+
+  // Confirm clear form data
+  const confirmClearFormData = () => {
+    // Reset form state with proper structure to ensure all fields are cleared
+    const emptyState = {
+      basic: {},
+      assessment: {},
+      psychiatric: {},
+      drugs: {},
+      physical: {},
+      tb: {},
+      tb_conclusion: {}
+    };
+    setFormState(emptyState);
+    setStep(0);
+    
+    // Clear localStorage
+    localStorage.removeItem('hr-form-state');
+    localStorage.removeItem('hr-current-step');
+    
+    // Close modal
+    setClearFormModal({ show: false });
+    
+    // Show success message
+    setSuccessTitle('Form Cleared');
+    setSuccessMessage('All form data has been cleared successfully.');
+    setShowSuccessModal(true);
+  };
+
+  // Cancel clear form data
+  const cancelClearFormData = () => {
+    setClearFormModal({ show: false });
   };
 
   return (
@@ -410,6 +573,14 @@ function HRWizard() {
           </span>
         </button>
       </div>
+
+      {/* Auto-save indicator */}
+      {!isEditMode && showAutoSaveIndicator && (
+        <div className="auto-save-indicator">
+          <span className="auto-save-icon">💾</span>
+          <span className="auto-save-text">Auto-saved</span>
+        </div>
+      )}
       
       <div className="jbr-info-sidebar" style={{ display: 'flex', flexDirection: 'column', height: '100vh', justifyContent: 'space-between', zIndex: 1200, overflow: 'visible' }}>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -454,11 +625,22 @@ function HRWizard() {
             onChange={handleFormChange}
             isDarkMode={isDarkMode}
           />
-          <div className="hrwizard-nav-btns" style={{ marginTop: 32, display: 'flex', justifyContent: 'flex-end' }}>
+          <div className="hrwizard-nav-btns" style={{ marginTop: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
+            {!isEditMode && (
+              <button 
+                onClick={clearFormData} 
+                className="clear-form-button"
+                title="Clear all form data"
+              >
+                Clear Form
+              </button>
+            )}
             {step < formSteps.length - 1 ? (
-              <button onClick={handleNext} className="next-button">Next</button>
+              <button onClick={handleNext} className="next-button" style={{ marginLeft: 'auto' }}>Next</button>
             ) : (
-              <button onClick={handleFinalSubmit} className="submit-button">Submit All</button>
+              <button onClick={handleFinalSubmit} className="submit-button" style={{ marginLeft: 'auto' }}>
+                {isEditMode ? 'Update Record' : 'Submit All'}
+              </button>
             )}
           </div>
         </div>
@@ -511,23 +693,60 @@ function HRWizard() {
 
       {/* Success Modal */}
       {showSuccessModal && (
-        <div className="validation-modal-overlay">
-          <div className="validation-modal-content">
-            <div className="validation-modal-header" style={{ background: 'linear-gradient(135deg, #4CAF50 0%, #45a049 100%)' }}>
-              <div className="validation-warning-icon">✅</div>
-              <h3>Success!</h3>
+        <div className="success-modal-overlay">
+          <div className="success-modal-content">
+            <div className="success-modal-header">
+              <div className="success-icon">✅</div>
+              <h3>{successTitle}</h3>
             </div>
-            <div className="validation-modal-body">
-              <div className="validation-message">
-                HR Form has been submitted successfully!
-              </div>
+            <div className="success-modal-body">
+              <p className="success-message">{successMessage}</p>
             </div>
-            <div className="validation-modal-actions">
+            <div className="success-modal-actions">
               <button 
+                className="btn-success-ok"
                 onClick={() => setShowSuccessModal(false)}
-                className="btn-go-to-section"
               >
                 OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Clear Form Confirmation Modal */}
+      {clearFormModal.show && (
+        <div className="clear-form-modal-overlay">
+          <div className="clear-form-modal-content">
+            <div className="clear-form-modal-header">
+              <div className="clear-form-warning-icon">⚠️</div>
+              <h3>Clear All Form Data</h3>
+            </div>
+            <div className="clear-form-modal-body">
+              <p className="clear-form-message">
+                Are you sure you want to clear all form data? This action cannot be undone.
+              </p>
+              <div className="clear-form-warning">
+                <span className="warning-bullet">•</span>
+                <span>All entered information will be permanently lost</span>
+              </div>
+              <div className="clear-form-warning">
+                <span className="warning-bullet">•</span>
+                <span>You will need to start over from the beginning</span>
+              </div>
+            </div>
+            <div className="clear-form-modal-actions">
+              <button 
+                className="btn-cancel-clear"
+                onClick={cancelClearFormData}
+              >
+                Cancel
+              </button>
+              <button 
+                className="btn-confirm-clear"
+                onClick={confirmClearFormData}
+              >
+                Clear Form
               </button>
             </div>
           </div>

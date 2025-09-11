@@ -20,6 +20,56 @@
   z-index: 1500;
 }
 
+/* Auto-save Indicator */
+.auto-save-indicator {
+  position: fixed;
+  top: 20px;
+  right: 100px;
+  z-index: 1400;
+  background: rgba(34, 197, 94, 0.9);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+  backdrop-filter: blur(10px);
+  animation: slideInRight 0.3s ease-out, fadeOut 0.3s ease-in 1.7s;
+  animation-fill-mode: both;
+}
+
+.auto-save-icon {
+  font-size: 16px;
+}
+
+.auto-save-text {
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 .theme-toggle {
   background: rgba(255, 255, 255, 0.15);
   border: 2px solid rgba(255, 255, 255, 0.3);
@@ -323,7 +373,43 @@
 .jbr-nav-buttons {
   margin-top: 32px;
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Clear Form Button */
+.clear-form-button {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.25);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.clear-form-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
+  background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+}
+
+.clear-form-button:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
+}
+
+/* Navigation buttons flex adjustment */
+.jbr-nav-buttons .next-button,
+.jbr-nav-buttons .submit-button {
+  margin-left: auto;
 }
 
 /* Step Button Spacing */
@@ -381,4 +467,199 @@
 .jbr-wizard-container.dark-mode .jbr-back-button:hover {
   background-color: rgba(100, 116, 139, 0.9);
   border-color: rgba(148, 163, 184, 0.4);
+}
+
+/* Dark Mode Clear Form Button */
+.jbr-wizard-container.dark-mode .clear-form-button {
+  background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .clear-form-button:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+/* Dark Mode Auto-save Indicator */
+.jbr-wizard-container.dark-mode .auto-save-indicator {
+  background: rgba(34, 197, 94, 0.8);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+/* Clear Form Confirmation Modal */
+.clear-form-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.clear-form-modal-content {
+  background: white;
+  border-radius: 20px;
+  padding: 0;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.clear-form-modal-header {
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  color: white;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.clear-form-warning-icon {
+  font-size: 32px;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
+
+.clear-form-modal-header h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.clear-form-modal-body {
+  padding: 32px;
+}
+
+.clear-form-message {
+  font-size: 18px;
+  color: #374151;
+  margin: 0 0 24px 0;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.clear-form-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #6b7280;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.warning-bullet {
+  color: #dc2626;
+  font-weight: bold;
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+.clear-form-modal-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+  padding: 24px 32px 32px 32px;
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+}
+
+.btn-cancel-clear {
+  padding: 14px 28px;
+  background: #6b7280;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+}
+
+.btn-cancel-clear:hover {
+  background: #4b5563;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
+}
+
+.btn-confirm-clear {
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.25);
+}
+
+.btn-confirm-clear:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dark Mode Styles for Clear Form Modal */
+.jbr-wizard-container.dark-mode .clear-form-modal-content {
+  background: #1f2937;
+  border: 1px solid rgba(75, 85, 99, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .clear-form-modal-header {
+  background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+}
+
+.jbr-wizard-container.dark-mode .clear-form-message {
+  color: #e5e7eb;
+}
+
+.jbr-wizard-container.dark-mode .clear-form-warning {
+  color: #9ca3af;
+}
+
+.jbr-wizard-container.dark-mode .clear-form-modal-actions {
+  background: #111827;
+  border-top: 1px solid rgba(75, 85, 99, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .btn-cancel-clear {
+  background: #4b5563;
+  border: 1px solid rgba(107, 114, 128, 0.3);
+}
+
+.jbr-wizard-container.dark-mode .btn-cancel-clear:hover {
+  background: #6b7280;
+  border-color: rgba(156, 163, 175, 0.4);
 }

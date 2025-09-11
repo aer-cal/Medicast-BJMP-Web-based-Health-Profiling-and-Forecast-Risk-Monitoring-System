@@ -382,7 +382,7 @@
 }
 
 .success-modal-header.success {
-  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
   color: white;
 }
 
@@ -425,7 +425,7 @@
 }
 
 .btn-success-ok {
-  background: linear-gradient(90deg, #7091E6 0%, #3D52A0 100%);
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
   color: white;
   border: none;
   border-radius: 12px;
@@ -435,12 +435,13 @@
   transition: all 0.3s ease;
   font-size: 1.1rem;
   min-width: 120px;
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.25);
 }
 
 .btn-success-ok:hover {
-  background: linear-gradient(90deg, #3D52A0 0%, #2A386B 100%);
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(61, 82, 160, 0.3);
+  box-shadow: 0 8px 25px rgba(34, 197, 94, 0.35);
 }
 
 /* Validation Modal Styles for JBRWizard */
@@ -876,8 +877,18 @@
   border: 1px solid rgba(71, 85, 105, 0.3);
 }
 
+.jbr-wizard-container.dark-mode .success-modal-body {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+.jbr-wizard-container.dark-mode .success-modal-actions {
+  background: #0f172a;
+  border-top: 1px solid rgba(71, 85, 105, 0.3);
+}
+
 .jbr-wizard-container.dark-mode .success-modal-header.success {
-  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
 }
 
 .jbr-wizard-container.dark-mode .success-modal-header.error {
@@ -918,12 +929,14 @@
 
 .jbr-wizard-container.dark-mode .btn-go-to-section,
 .jbr-wizard-container.dark-mode .btn-success-ok {
-  background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%);
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.25);
 }
 
 .jbr-wizard-container.dark-mode .btn-go-to-section:hover,
 .jbr-wizard-container.dark-mode .btn-success-ok:hover {
-  background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%);
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
 }
 
 .jbr-wizard-container.dark-mode .btn-close-validation {

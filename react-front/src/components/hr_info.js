@@ -23,10 +23,13 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
   // Image upload state and handler
   const [photoPreview, setPhotoPreview] = React.useState(values.photoUrl || null);
 
-  // Update photo preview when values.photoUrl changes (for edit mode)
+  // Update photo preview when values.photoUrl changes (for edit mode and clear form)
   React.useEffect(() => {
     if (values.photoUrl) {
       setPhotoPreview(values.photoUrl);
+    } else {
+      // Reset photo preview when photoUrl is cleared (e.g., form clear)
+      setPhotoPreview(null);
     }
   }, [values.photoUrl]);
 
