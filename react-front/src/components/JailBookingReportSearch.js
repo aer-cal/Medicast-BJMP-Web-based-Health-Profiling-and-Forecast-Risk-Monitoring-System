@@ -15,12 +15,17 @@ function JailBookingReportSearch() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteSuccess, setDeleteSuccess] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
     middleName: '',
     akaNickname: ''
   });
+
+  const toggleDarkMode = () => {
+    setIsDarkMode(!isDarkMode);
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -148,13 +153,19 @@ function JailBookingReportSearch() {
   };
 
   return (
-    <div className="jbr-search-page">
+    <div className={`jbr-search-page ${isDarkMode ? 'dark-mode' : ''}`}>
       {/* Header */}
       <div className="jbr-header">
         <button onClick={() => navigate('/')} className="jbr-back-btn">
           <span>←</span> Back to Home
         </button>
         <h1 className="jbr-title">Search Jail Booking Report</h1>
+        <div className="jbr-theme-toggle">
+          <button onClick={toggleDarkMode} className="theme-toggle-btn">
+            <span className="theme-icon">{isDarkMode ? '☀️' : '🌙'}</span>
+            <span className="theme-text">{isDarkMode ? 'Light' : 'Dark'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Search Form */}
@@ -262,7 +273,7 @@ function JailBookingReportSearch() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="5" className="jbr-td" style={{textAlign:'center', fontStyle:'italic', color:'#6B7280'}}>
+                  <td colSpan="5" className={`jbr-td ${isDarkMode ? 'no-records-dark' : 'no-records-light'}`} style={{textAlign:'center', fontStyle:'italic'}}>
                     No records found. Use the search form above to find jail booking reports.
                   </td>
                 </tr>
@@ -275,7 +286,7 @@ function JailBookingReportSearch() {
       {/* View Modal */}
       {showViewModal && (
         <div className="jbr-modal-overlay" onClick={closeModal}>
-          <div className="jbr-modal-content" onClick={(e) => e.stopPropagation()}>
+          <div className={`jbr-modal-content ${isDarkMode ? 'dark-mode' : ''}`} onClick={(e) => e.stopPropagation()}>
             <div className="jbr-modal-header">
               <div className="jbr-header-left">
                 <div className="jbr-logo">🏛️</div>

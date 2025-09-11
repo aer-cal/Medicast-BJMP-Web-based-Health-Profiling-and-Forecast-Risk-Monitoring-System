@@ -342,83 +342,220 @@
 }
 
 /* Dark Mode Styles */
-.dark-mode .psychiatric-container {
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+.hr-wizard-container.dark-mode .psychiatric-container {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%) !important;
 }
 
-.dark-mode .header-card {
-  background-color: rgba(45, 55, 72, 0.8);
-  border: 1px solid rgba(107, 114, 128, 0.3);
+.hr-wizard-container.dark-mode .header-card {
+  background-color: rgba(30, 41, 59, 0.9) !important;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
-.dark-mode .main-title {
-  color: #e2e8f0;
+.hr-wizard-container.dark-mode .main-title {
+  color: #e2e8f0 !important;
+  text-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
 }
 
-.dark-mode .sub-title {
-  color: #a0aec0;
+.hr-wizard-container.dark-mode .sub-title {
+  color: #cbd5e1 !important;
 }
 
-.dark-mode .tab-navigation {
-  background: linear-gradient(180deg, #2d3748 0%, #4a5568 100%);
+.hr-wizard-container.dark-mode .tab-navigation {
+  background: linear-gradient(180deg, #3D52A0 0%, #7091E6 100%);
 }
 
-.dark-mode .psychiatric-form-container {
-  background-color: rgba(45, 55, 72, 0.95);
-  border: 1px solid rgba(107, 114, 128, 0.25);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 25px rgba(0, 0, 0, 0.2);
+.hr-wizard-container.dark-mode .psychiatric-form-container {
+  background-color: rgba(30, 41, 59, 0.95) !important;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
 
-.dark-mode .psychiatric-section {
-  background: #2d3748;
-  border: 1px solid #4a5568;
+.hr-wizard-container.dark-mode .psychiatric-title,
+.hr-wizard-container.dark-mode .psychiatric-field-label {
+  color: #cbd5e1 !important;
 }
 
-.dark-mode .radio-group input[type="radio"] {
-  background: #374151;
-  border: 2px solid #4a5568;
+.hr-wizard-container.dark-mode .psychiatric-input,
+.hr-wizard-container.dark-mode .psychiatric-textarea {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border: 2px solid rgba(71, 85, 105, 0.5) !important;
+  color: #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-.dark-mode .radio-group input[type="radio"]:checked {
-  background: #4299e1;
-  border-color: #63b3ed;
+.hr-wizard-container.dark-mode .psychiatric-input:focus,
+.hr-wizard-container.dark-mode .psychiatric-textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+  background-color: rgba(15, 23, 42, 0.9) !important;
 }
 
-.dark-mode .radio-group label {
-  color: #e2e8f0;
+.hr-wizard-container.dark-mode .psychiatric-input::placeholder,
+.hr-wizard-container.dark-mode .psychiatric-textarea::placeholder {
+  color: #64748b !important;
 }
 
-.dark-mode .input-field,
-.dark-mode .textarea-field {
-  background: #374151;
-  border: 2px solid #4a5568;
-  color: #e2e8f0;
+.hr-wizard-container.dark-mode .radio-group input[type="radio"] {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border: 2px solid rgba(71, 85, 105, 0.5) !important;
 }
 
-.dark-mode .input-field:focus,
-.dark-mode .textarea-field:focus {
-  border-color: #63b3ed;
+.hr-wizard-container.dark-mode .radio-group input[type="radio"]:checked {
+  background-color: #3b82f6 !important;
+  border-color: #60a5fa !important;
 }
 
-.dark-mode .section-title {
-  color: #e2e8f0;
+.hr-wizard-container.dark-mode .radio-group label {
+  color: #e2e8f0 !important;
 }
 
-.dark-mode .submit-button {
-  background: linear-gradient(135deg, #4299e1 0%, #63b3ed 100%);
-  box-shadow: 0 8px 25px rgba(66, 153, 225, 0.3);
+.hr-wizard-container.dark-mode .submit-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
 }
 
-.dark-mode .submit-button:hover {
-  box-shadow: 0 12px 35px rgba(66, 153, 225, 0.4);
+.hr-wizard-container.dark-mode .submit-button:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%) !important;
+  box-shadow: 0 12px 35px rgba(59, 130, 246, 0.5);
 }
 
-.dark-mode .back-button {
-  background-color: rgba(66, 153, 225, 0.9);
-  box-shadow: 0 8px 25px rgba(66, 153, 225, 0.2);
+.hr-wizard-container.dark-mode .back-button {
+  background-color: rgba(71, 85, 105, 0.9) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  box-shadow: 0 8px 25px rgba(61, 82, 160, 0.2);
 }
 
-.dark-mode .back-button:hover {
-  background-color: rgba(99, 179, 237, 0.9);
-  box-shadow: 0 12px 35px rgba(66, 153, 225, 0.3);
+.hr-wizard-container.dark-mode .back-button:hover {
+  background-color: rgba(100, 116, 139, 0.9) !important;
+  border-color: rgba(148, 163, 184, 0.4);
+  box-shadow: 0 12px 35px rgba(61, 82, 160, 0.3);
+}
+
+/* Additional psychiatric history styles */
+.psychiatric-section-main {
+  margin-bottom: 30px;
+}
+
+.psychiatric-section-title {
+  color: #3D52A0;
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.psychiatric-section-accent {
+  width: 6px;
+  height: 24px;
+  background: linear-gradient(135deg, #3D52A0 0%, #7091E6 100%);
+  border-radius: 3px;
+}
+
+.psychiatric-fields-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.psychiatric-radio-container {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.psychiatric-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.psychiatric-radio-option input[type="radio"] {
+  transform: scale(1.2);
+}
+
+.psychiatric-sub-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.psychiatric-single-field {
+  margin-top: 10px;
+}
+
+.psychiatric-sub-label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  font-size: 14px;
+  color: #3D52A0;
+}
+
+.arv-section {
+  margin-bottom: 25px;
+}
+
+.arv-section-title {
+  color: #3D52A0;
+  margin-bottom: 15px;
+  font-weight: 600;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arv-section-accent {
+  width: 4px;
+  height: 20px;
+  background-color: #7091E6;
+  border-radius: 2px;
+}
+
+.arv-fields-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.obgyne-section {
+  margin-bottom: 25px;
+}
+
+.obgyne-section-title {
+  color: #3D52A0;
+  margin-bottom: 15px;
+  font-weight: 600;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.obgyne-section-accent {
+  width: 4px;
+  height: 20px;
+  background-color: #7091E6;
+  border-radius: 2px;
+}
+
+.obgyne-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.vaccines-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #3D52A0;
+  font-size: 15px;
 } 

@@ -18,12 +18,17 @@ function PdlHealthRecordSearch() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteSuccess, setDeleteSuccess] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
     middleName: '',
     akaNickname: ''
   });
+
+  const toggleDarkMode = () => {
+    setIsDarkMode(!isDarkMode);
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -150,11 +155,17 @@ function PdlHealthRecordSearch() {
   };
 
   return (
-    <div className="phr-search-page">
+    <div className={`phr-search-page ${isDarkMode ? 'dark-mode' : ''}`}>
       {/* Header */}
       <div className="phr-search-header">
         <button onClick={() => navigate(-1)} className="phr-search-back-btn">← Back to Home</button>
         <h1 className="pdl-hr-title">Search PDL Health Record</h1>
+        <div className="phr-theme-toggle">
+          <button onClick={toggleDarkMode} className="theme-toggle-btn">
+            <span className="theme-icon">{isDarkMode ? '☀️' : '🌙'}</span>
+            <span className="theme-text">{isDarkMode ? 'Light' : 'Dark'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Search Form */}
@@ -275,7 +286,7 @@ function PdlHealthRecordSearch() {
       {/* View Modal */}
       {showViewModal && (
         <div className="phr-modal-overlay">
-          <div className="phr-modal-content">
+          <div className={`phr-modal-content ${isDarkMode ? 'dark-mode' : ''}`}>
             <div className="phr-modal-header">
               <div className="phr-header-left">
                 <div className="phr-logo">🏛️</div>

@@ -238,33 +238,15 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                   { name: 'kidneyDisease', label: 'Kidney Disease' },
                   { name: 'cancer', label: 'Cancer' }
                 ].map(condition => (
-                  <label key={condition.name} style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    cursor: 'pointer',
-                    padding: '8px 12px',
-                    borderRadius: '8px',
-                    transition: 'all 0.2s ease',
-                    backgroundColor: 'rgba(112, 145, 230, 0.05)'
-                  }}
-                  onMouseOver={(e) => e.target.style.backgroundColor = 'rgba(112, 145, 230, 0.1)'}
-                  onMouseOut={(e) => e.target.style.backgroundColor = 'rgba(112, 145, 230, 0.05)'}>
+                  <label key={condition.name} className="family-history-option">
                     <input
                       type="checkbox"
                       name={condition.name}
                       checked={formData.familyHistory[condition.name]}
                       onChange={handleInputChange}
-                      style={{ 
-                        transform: 'scale(1.2)',
-                        accentColor: '#3D52A0'
-                      }}
+                      className="family-history-checkbox"
                     />
-                    <span style={{ 
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '14px'
-                    }}>
+                    <span className="family-history-label">
                       {condition.label}
                     </span>
                   </label>

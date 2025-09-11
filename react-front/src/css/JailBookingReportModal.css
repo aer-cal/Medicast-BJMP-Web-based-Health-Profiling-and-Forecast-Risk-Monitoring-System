@@ -294,3 +294,110 @@
     font-size: 0.9rem;
   }
 }
+
+/* Dark Mode Styles */
+.jbr-modal-content.dark-mode {
+  background: #1e293b !important;
+  border: 1px solid rgba(71, 85, 105, 0.3) !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-modal-header {
+  background: rgba(30, 41, 59, 0.95) !important;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3) !important;
+  color: #e2e8f0;
+}
+
+.jbr-modal-content.dark-mode .jbr-header-text h4,
+.jbr-modal-content.dark-mode .jbr-header-text h5 {
+  color: #cbd5e1 !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-logo {
+  color: #60a5fa !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-close-btn {
+  background: rgba(71, 85, 105, 0.8) !important;
+  border: 1px solid rgba(100, 116, 139, 0.3) !important;
+  color: #cbd5e1 !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-close-btn:hover {
+  background: rgba(100, 116, 139, 0.8) !important;
+  color: #e2e8f0 !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-modal-body {
+  background: #1e293b !important;
+  color: #cbd5e1;
+}
+
+.jbr-modal-content.dark-mode .jbr-modal-body::-webkit-scrollbar-track {
+  background: rgba(71, 85, 105, 0.3) !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-modal-body::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.8) !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-modal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.8) !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-form-title {
+  color: #60a5fa !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-section {
+  background: rgba(15, 23, 42, 0.6) !important;
+  border: 1px solid rgba(71, 85, 105, 0.3) !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-section:hover {
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15) !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-section-title {
+  color: #60a5fa !important;
+  border-bottom: 2px solid #60a5fa !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-field-group label {
+  color: #94a3b8 !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-field-value {
+  background: rgba(30, 41, 59, 0.8) !important;
+  border: 1px solid rgba(71, 85, 105, 0.3) !important;
+  color: #e2e8f0 !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-field-value:hover {
+  background: rgba(51, 65, 85, 0.8) !important;
+  border-color: rgba(100, 116, 139, 0.5) !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-table {
+  background: rgba(15, 23, 42, 0.8) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-table th {
+  background: rgba(51, 65, 85, 0.8) !important;
+  color: #cbd5e1 !important;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.5) !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-table td {
+  background: rgba(30, 41, 59, 0.6) !important;
+  color: #e2e8f0 !important;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3) !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-table tbody tr:hover td {
+  background: rgba(71, 85, 105, 0.6) !important;
+}
+
+.jbr-modal-content.dark-mode .jbr-gradient-text {
+  color: #60a5fa !important;
+}

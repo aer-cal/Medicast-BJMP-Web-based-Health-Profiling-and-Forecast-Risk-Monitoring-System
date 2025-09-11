@@ -149,6 +149,9 @@
 
 .drugs-section {
   margin-bottom: 30px;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
 }
 
 .drugs-title {
@@ -356,15 +359,31 @@
   background: linear-gradient(180deg, #2d3748 0%, #4a5568 100%);
 }
 
-.hr-wizard-container.dark-mode .drugs-form-container {
-  background-color: rgba(45, 55, 72, 0.95);
-  border: 1px solid rgba(107, 114, 128, 0.25);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 25px rgba(0, 0, 0, 0.2);
+/* Ensure this overrides any other styles */
+.hr-wizard-container.dark-mode .drugs-form-container,
+.dark-mode .drugs-form-container,
+div.hr-wizard-container.dark-mode .drugs-form-container {
+  background-color: rgba(30, 41, 59, 0.95) !important;
+  background-image: none !important;
+  border: 1px solid rgba(71, 85, 105, 0.3) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2) !important;
 }
 
 .hr-wizard-container.dark-mode .drugs-section {
   background: #2d3748;
   border: 1px solid #4a5568;
+}
+
+.hr-wizard-container.dark-mode .drugs-section {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.hr-wizard-container.dark-mode .drugs-section-main {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
 }
 
 .hr-wizard-container.dark-mode .drugs-title {
@@ -611,4 +630,75 @@
 
 .hr-wizard-container.dark-mode .drug-table-input-cell {
   border-right: 1px solid #4a5568;
+}
+
+/* Additional drugs history styles */
+.drugs-section-main {
+  margin-bottom: 30px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.drugs-section-title {
+  color: #3D52A0;
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid #7091E6;
+  padding-bottom: 8px;
+}
+
+.drugs-section-accent {
+  width: 6px;
+  height: 24px;
+  background: linear-gradient(135deg, #3D52A0 0%, #7091E6 100%);
+  border-radius: 3px;
+}
+
+.drugs-fields-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.drugs-radio-container {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.drugs-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.drugs-radio-option input[type="radio"] {
+  transform: scale(1.2);
+}
+
+.smoking-radio-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.volume-hint {
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
 } 
+
+/* Final override to ensure dark mode container styling */
+.hr-wizard-container.dark-mode .drugs-form-container {
+  background: rgba(30, 41, 59, 0.95) !important;
+  background-color: rgba(30, 41, 59, 0.95) !important;
+  background-image: none !important;
+  border: 1px solid rgba(71, 85, 105, 0.3) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2) !important;
+}

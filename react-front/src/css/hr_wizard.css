@@ -823,33 +823,7 @@
   transform: translate(-50%, -50%);
 }
 
-/* Checkboxes */
-.hr-wizard-container.dark-mode input[type="checkbox"] {
-  background-color: #374151 !important;
-  border: 2px solid #4b5563 !important;
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  position: relative;
-  cursor: pointer;
-}
-
-.hr-wizard-container.dark-mode input[type="checkbox"]:checked {
-  background-color: #3b82f6 !important;
-  border-color: #60a5fa !important;
-}
-
-.hr-wizard-container.dark-mode input[type="checkbox"]:checked::before {
-  content: '✓';
-  color: white;
-  font-size: 12px;
-  font-weight: bold;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
+/* Global checkbox styles removed - moved to specific component CSS files */
 
 /* Labels */
 .hr-wizard-container.dark-mode label {
@@ -1006,10 +980,7 @@
   color: #e2e8f0 !important;
 }
 
-/* Checkbox Group Styling */
-.hr-wizard-container.dark-mode .checkbox-group label {
-  color: #e2e8f0 !important;
-}
+/* Global checkbox group styles removed - moved to specific component CSS files */
 
 /* Text Field Styling */
 .hr-wizard-container.dark-mode .text-field,

@@ -83,59 +83,32 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
   };
 
   return (
-    <div className={`form-container${isDarkMode ? ' hr-wizard-container dark-mode' : ''}`}>
+    <div className={`drugs-form-container${isDarkMode ? ' hr-wizard-container dark-mode' : ''}`}>
       <form onSubmit={handleSubmit} autoComplete="off">
           <div className="drugs-grid">
             {/* Left Column - Alcohol and Smoking */}
             <div>
               {/* Alcohol History */}
-              <div style={{ marginBottom: '30px' }}>
-                <h3 style={{
-                  color: '#3D52A0',
-                  marginBottom: '20px',
-                  fontWeight: '600',
-                  fontSize: '20px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  borderBottom: '2px solid #7091E6',
-                  paddingBottom: '8px'
-                }}>
-                  <div style={{
-                    width: '6px',
-                    height: '24px',
-                    background: 'linear-gradient(135deg, #3D52A0 0%, #7091E6 100%)',
-                    borderRadius: '3px'
-                  }}></div>
+              <div className="drugs-section-main">
+                <h3 className="drugs-section-title">
+                  <div className="drugs-section-accent"></div>
                   ALCOHOL HISTORY
                 </h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                <div className="drugs-fields-container">
                   {/* Alcohol Drinker */}
                   <div>
-                    <label style={{
-                      display: 'block',
-                      marginBottom: '8px',
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '15px'
-                    }}>
+                    <label className="drugs-field-label">
                       Alcohol drinker:
                     </label>
-                    <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+                    <div className="drugs-radio-container">
                       {['Yes', 'No'].map(option => (
-                        <label key={option} style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          cursor: 'pointer'
-                        }}>
+                        <label key={option} className="drugs-radio-option">
                           <input
                             type="radio"
                             name="alcoholDrinker"
                             value={option}
                             checked={formData.alcoholDrinker === option}
                             onChange={handleInputChange}
-                            style={{ transform: 'scale(1.2)' }}
                           />
                           <span>{option}</span>
                         </label>
@@ -144,13 +117,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Age at onset */}
                   <div>
-                    <label style={{
-                      display: 'block',
-                      marginBottom: '8px',
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '15px'
-                    }}>
+                    <label className="drugs-field-label">
                       Age at onset:
                     </label>
                     <input
@@ -165,13 +132,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Frequency per week */}
                   <div>
-                    <label style={{
-                      display: 'block',
-                      marginBottom: '8px',
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '15px'
-                    }}>
+                    <label className="drugs-field-label">
                       Frequency of use per week:
                     </label>
                     <input
@@ -186,13 +147,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Volume consumed */}
                   <div>
-                    <label style={{
-                      display: 'block',
-                      marginBottom: '8px',
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '15px'
-                    }}>
+                    <label className="drugs-field-label">
                       Approximate volume of alcohol consumed:
                     </label>
                     <input
@@ -204,19 +159,13 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       placeholder="e.g., 2 bottles, 3 glasses"
                       disabled={formData.alcoholDrinker !== 'Yes'}
                     />
-                    <div style={{ fontSize: '12px', color: '#666', marginTop: '4px' }}>
+                    <div className="volume-hint">
                       (bottle, glass, shots, etc.)
                     </div>
                   </div>
                   {/* Type of drinks */}
                   <div>
-                    <label style={{
-                      display: 'block',
-                      marginBottom: '8px',
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '15px'
-                    }}>
+                    <label className="drugs-field-label">
                       Type of drinks containing alcohol:
                     </label>
                     <input
@@ -232,39 +181,18 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                 </div>
               </div>
               {/* Smoking History */}
-              <div style={{ marginBottom: '30px' }}>
-                <h3 style={{
-                  color: '#3D52A0',
-                  marginBottom: '20px',
-                  fontWeight: '600',
-                  fontSize: '20px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  borderBottom: '2px solid #7091E6',
-                  paddingBottom: '8px'
-                }}>
-                  <div style={{
-                    width: '6px',
-                    height: '24px',
-                    background: 'linear-gradient(135deg, #3D52A0 0%, #7091E6 100%)',
-                    borderRadius: '3px'
-                  }}></div>
+              <div className="drugs-section-main">
+                <h3 className="drugs-section-title">
+                  <div className="drugs-section-accent"></div>
                   SMOKING (Tobacco/Cigarette/Vape)
                 </h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                <div className="drugs-fields-container">
                   {/* Smoking Status */}
                   <div>
-                    <label style={{
-                      display: 'block',
-                      marginBottom: '8px',
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '15px'
-                    }}>
+                    <label className="drugs-field-label">
                       Smoking Status:
                     </label>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <div className="smoking-radio-container">
                       {[
                         'Never smoked',
                         'Current smoker',
@@ -272,19 +200,13 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                         'Stopped > a year',
                         'Stopped < a year'
                       ].map(option => (
-                        <label key={option} style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          cursor: 'pointer'
-                        }}>
+                        <label key={option} className="drugs-radio-option">
                           <input
                             type="radio"
                             name="smokingStatus"
                             value={option}
                             checked={formData.smokingStatus === option}
                             onChange={handleInputChange}
-                            style={{ transform: 'scale(1.2)' }}
                           />
                           <span>{option}</span>
                         </label>
@@ -293,13 +215,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Age at onset */}
                   <div>
-                    <label style={{
-                      display: 'block',
-                      marginBottom: '8px',
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '15px'
-                    }}>
+                    <label className="drugs-field-label">
                       Age at onset:
                     </label>
                     <input
@@ -314,13 +230,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Cigarettes per day */}
                   <div>
-                    <label style={{
-                      display: 'block',
-                      marginBottom: '8px',
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '15px'
-                    }}>
+                    <label className="drugs-field-label">
                       Number of cigarette sticks consumed in a day:
                     </label>
                     <input
@@ -339,53 +249,26 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
             {/* Right Column - Drugs */}
             <div>
               {/* Drugs History */}
-              <div style={{ marginBottom: '30px' }}>
-                <h3 style={{
-                  color: '#3D52A0',
-                  marginBottom: '20px',
-                  fontWeight: '600',
-                  fontSize: '20px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  borderBottom: '2px solid #7091E6',
-                  paddingBottom: '8px'
-                }}>
-                  <div style={{
-                    width: '6px',
-                    height: '24px',
-                    background: 'linear-gradient(135deg, #3D52A0 0%, #7091E6 100%)',
-                    borderRadius: '3px'
-                  }}></div>
+              <div className="drugs-section-main">
+                <h3 className="drugs-section-title">
+                  <div className="drugs-section-accent"></div>
                   DRUGS
                 </h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                <div className="drugs-fields-container">
                   {/* Use of illicit drugs */}
                   <div>
-                    <label style={{
-                      display: 'block',
-                      marginBottom: '8px',
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '15px'
-                    }}>
+                    <label className="drugs-field-label">
                       Use of illicit drugs:
                     </label>
-                    <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+                    <div className="drugs-radio-container">
                       {['Yes', 'No'].map(option => (
-                        <label key={option} style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          cursor: 'pointer'
-                        }}>
+                        <label key={option} className="drugs-radio-option">
                           <input
                             type="radio"
                             name="useOfIllicitDrugs"
                             value={option}
                             checked={formData.useOfIllicitDrugs === option}
                             onChange={handleInputChange}
-                            style={{ transform: 'scale(1.2)' }}
                           />
                           <span>{option}</span>
                         </label>
@@ -394,13 +277,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Age at onset */}
                   <div>
-                    <label style={{
-                      display: 'block',
-                      marginBottom: '8px',
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '15px'
-                    }}>
+                    <label className="drugs-field-label">
                       Age at onset:
                     </label>
                     <input
@@ -415,30 +292,18 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Injecting drugs */}
                   <div>
-                    <label style={{
-                      display: 'block',
-                      marginBottom: '8px',
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '15px'
-                    }}>
+                    <label className="drugs-field-label">
                       Injecting drugs for non-medical use:
                     </label>
-                    <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+                    <div className="drugs-radio-container">
                       {['Yes', 'No'].map(option => (
-                        <label key={option} style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          cursor: 'pointer'
-                        }}>
+                        <label key={option} className="drugs-radio-option">
                           <input
                             type="radio"
                             name="injectingDrugs"
                             value={option}
                             checked={formData.injectingDrugs === option}
                             onChange={handleInputChange}
-                            style={{ transform: 'scale(1.2)' }}
                             disabled={formData.useOfIllicitDrugs !== 'Yes'}
                           />
                           <span>{option}</span>
@@ -448,30 +313,18 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Multiple drugs */}
                   <div>
-                    <label style={{
-                      display: 'block',
-                      marginBottom: '8px',
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '15px'
-                    }}>
+                    <label className="drugs-field-label">
                       Uses more than one drug at a time:
                     </label>
-                    <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+                    <div className="drugs-radio-container">
                       {['Yes', 'No'].map(option => (
-                        <label key={option} style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          cursor: 'pointer'
-                        }}>
+                        <label key={option} className="drugs-radio-option">
                           <input
                             type="radio"
                             name="multipleDrugsAtOnce"
                             value={option}
                             checked={formData.multipleDrugsAtOnce === option}
                             onChange={handleInputChange}
-                            style={{ transform: 'scale(1.2)' }}
                             disabled={formData.useOfIllicitDrugs !== 'Yes'}
                           />
                           <span>{option}</span>

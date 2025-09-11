@@ -1,3 +1,4 @@
+ 
  import React from 'react';
 import '../css/hr_info.css';
 
@@ -71,7 +72,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
       <form onSubmit={onSubmit} autoComplete="off">
         {/* Final Remarks & Confidential Section */}
         <div className="final-remarks-section">
-          <div style={{ flex: 1 }}>
+          <div className="final-remarks-flex">
             <h3 className="final-remarks-title">
               <span className="final-remarks-accent"></span>
               Final Remarks
@@ -98,7 +99,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
         </div>
 
         {/* Personal Information Section */}
-        <div style={{ marginBottom: '40px' }}>
+        <div className="personal-info-section">
           <h3 className="section-title">
             <div className="section-accent"></div>
             Personal Information
@@ -187,7 +188,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
         </div>
 
         {/* Commitment Information Section */}
-        <div style={{ marginBottom: '40px' }}>
+        <div className="commitment-info-section">
           <h3 className="section-title">
             <div className="section-accent"></div>
             Commitment Information
@@ -213,7 +214,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
         </div>
 
         {/* Case and Contact Information Section */}
-        <div style={{ marginBottom: '40px' }}>
+        <div className="case-contact-info-section">
           <h3 className="section-title">
             <div className="section-accent"></div>
             Case and Contact Information
@@ -235,7 +236,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
               <label className="form-label">Relationship</label>
               <input type="text" name="relationship" value={values.relationship || ''} onChange={handleChange} className="form-input" />
             </div>
-            <div style={{ gridColumn: '1 / -1' }}>
+            <div className="contact-address-full">
               <label className="form-label">Address of Contact Person</label>
               <input type="text" name="contactAddress" value={values.contactAddress || ''} onChange={handleChange} className="form-input" />
             </div>
@@ -248,31 +249,23 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
 
 
         {/* Photo Section */}
-        <div style={{ marginBottom: '40px' }}>
+        <div className="photo-section">
           <h3 className="section-title">
             <div className="section-accent"></div>
             Photo of PDL
           </h3>
           <div
-            className="photo-upload-area"
+            className="photo-upload-area photo-upload-relative"
             tabIndex={0}
             onClick={() => document.getElementById('photo-upload-input').click()}
             onDrop={handleDrop}
             onDragOver={handleDragOver}
-            style={{ position: 'relative' }}
           >
             {photoPreview ? (
               <img
                 src={photoPreview}
                 alt="PDL Preview"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  borderRadius: '16px',
-                  zIndex: 2,
-                  position: 'relative',
-                }}
+                className="photo-preview-img"
               />
             ) : (
               <div className="photo-content">
@@ -285,20 +278,10 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
               id="photo-upload-input"
               type="file"
               accept="image/*"
-              style={{ display: 'none' }}
+              className="photo-upload-input"
               onChange={handlePhotoChange}
             />
-            <div style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              background: 'linear-gradient(135deg, rgba(112, 145, 230, 0.05) 0%, rgba(173, 187, 212, 0.05) 100%)',
-              opacity: 0,
-              transition: 'opacity 0.3s ease',
-              pointerEvents: 'none',
-            }}></div>
+            <div className="photo-upload-overlay"></div>
           </div>
         </div>
 

@@ -159,7 +159,6 @@
   margin-right: 2px;
   background: #fff;
   color: #3D52A0;
-  outline: none;
   font-weight: 400;
   box-shadow: 0 2px 8px rgba(61, 82, 160, 0.05);
   transition: border-color 0.2s;
@@ -211,7 +210,6 @@
   font-size: 15px;
   background: #fff;
   color: #3D52A0;
-  outline: none;
   font-weight: 400;
   box-shadow: 0 1px 4px rgba(61, 82, 160, 0.04);
   transition: border-color 0.2s;
@@ -286,7 +284,6 @@
   font-size: 16px;
   background: #fff;
   color: #3D52A0;
-  outline: none;
   font-weight: 400;
   box-shadow: 0 2px 8px rgba(61, 82, 160, 0.05);
   margin-top: 6px;
@@ -296,6 +293,18 @@
 
 .detailed-findings-textarea:focus {
   border-color: #7091E6;
+  box-shadow: 0 4px 12px rgba(112, 145, 230, 0.2);
+}
+
+/* Basic outline removal for form elements in physical examination */
+.form-container input,
+.form-container textarea {
+  outline: none;
+}
+
+.form-container input:focus,
+.form-container textarea:focus {
+  outline: none;
 }
 
 .submit-button {
@@ -373,72 +382,136 @@
 }
 
 /* Dark Mode Styles */
-.dark-mode .physical-container {
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+.hr-wizard-container.dark-mode .physical-container {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%) !important;
 }
 
-.dark-mode .header-card {
-  background-color: rgba(45, 55, 72, 0.8);
-  border: 1px solid rgba(107, 114, 128, 0.3);
+.hr-wizard-container.dark-mode .header-card {
+  background-color: rgba(30, 41, 59, 0.9) !important;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
-.dark-mode .main-title {
-  color: #e2e8f0;
+.hr-wizard-container.dark-mode .main-title {
+  color: #e2e8f0 !important;
+  text-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
 }
 
-.dark-mode .sub-title {
-  color: #a0aec0;
+.hr-wizard-container.dark-mode .sub-title {
+  color: #cbd5e1 !important;
 }
 
-.dark-mode .tab-navigation {
-  background: linear-gradient(180deg, #2d3748 0%, #4a5568 100%);
+.hr-wizard-container.dark-mode .tab-navigation {
+  background: linear-gradient(180deg, #3D52A0 0%, #7091E6 100%);
 }
 
-.dark-mode .physical-form-container {
-  background-color: rgba(45, 55, 72, 0.95);
-  border: 1px solid rgba(107, 114, 128, 0.25);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 25px rgba(0, 0, 0, 0.2);
+.hr-wizard-container.dark-mode .physical-form-container {
+  background-color: rgba(30, 41, 59, 0.95) !important;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
 
-.dark-mode .vitals-section,
-.dark-mode .examination-section {
-  background: #2d3748;
-  border: 1px solid #4a5568;
+.hr-wizard-container.dark-mode .vitals-input,
+.hr-wizard-container.dark-mode .checklist-other-input,
+.hr-wizard-container.dark-mode .detailed-findings-textarea {
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border: 2px solid rgba(71, 85, 105, 0.5) !important;
+  color: #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-.dark-mode .vitals-row input,
-.dark-mode .examination-row input,
-.dark-mode .examination-row textarea {
-  background: #374151;
-  border: 2px solid #4a5568;
-  color: #e2e8f0;
+.hr-wizard-container.dark-mode .vitals-input:focus,
+.hr-wizard-container.dark-mode .checklist-other-input:focus,
+.hr-wizard-container.dark-mode .detailed-findings-textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+  background-color: rgba(15, 23, 42, 0.9) !important;
 }
 
-.dark-mode .vitals-row input:focus,
-.dark-mode .examination-row input:focus,
-.dark-mode .examination-row textarea:focus {
-  border-color: #63b3ed;
+.hr-wizard-container.dark-mode .physical-checklist,
+.hr-wizard-container.dark-mode .checklist-row {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+  border: 1px solid rgba(71, 85, 105, 0.3);
 }
 
-.dark-mode .examination-row label {
-  color: #e2e8f0;
+.hr-wizard-container.dark-mode .checklist-header {
+  background-color: rgba(71, 85, 105, 0.5) !important;
+  color: #cbd5e1 !important;
 }
 
-.dark-mode .submit-button {
-  background: linear-gradient(135deg, #4299e1 0%, #63b3ed 100%);
-  box-shadow: 0 8px 25px rgba(66, 153, 225, 0.3);
+.hr-wizard-container.dark-mode .checklist-title,
+.hr-wizard-container.dark-mode .detailed-findings-section label {
+  color: #cbd5e1 !important;
 }
 
-.dark-mode .submit-button:hover {
-  box-shadow: 0 12px 35px rgba(66, 153, 225, 0.4);
+.hr-wizard-container.dark-mode .checklist-note {
+  color: #94a3b8 !important;
 }
 
-.dark-mode .back-button {
-  background-color: rgba(66, 153, 225, 0.9);
-  box-shadow: 0 8px 25px rgba(66, 153, 225, 0.2);
+.hr-wizard-container.dark-mode .submit-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
 }
 
-.dark-mode .back-button:hover {
-  background-color: rgba(99, 179, 237, 0.9);
-  box-shadow: 0 12px 35px rgba(66, 153, 225, 0.3);
-} 
+.hr-wizard-container.dark-mode .submit-button:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%) !important;
+  box-shadow: 0 12px 35px rgba(59, 130, 246, 0.5);
+}
+
+.hr-wizard-container.dark-mode .back-button {
+  background-color: rgba(71, 85, 105, 0.9) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  box-shadow: 0 8px 25px rgba(61, 82, 160, 0.2);
+}
+
+.hr-wizard-container.dark-mode .back-button:hover {
+  background-color: rgba(100, 116, 139, 0.9) !important;
+  border-color: rgba(148, 163, 184, 0.4);
+  box-shadow: 0 12px 35px rgba(61, 82, 160, 0.3);
+}
+
+/* Additional styles for form elements */
+.checklist-other-label-full {
+  width: 100%;
+}
+
+/* Specific outline removal for physical examination only */
+.physical-form-container input,
+.physical-form-container textarea,
+.physical-form-container input[type="text"],
+.physical-form-container input[type="radio"] {
+  outline: none !important;
+  -webkit-focus-ring-color: transparent !important;
+  outline-color: transparent !important;
+  outline-style: none !important;
+  outline-width: 0 !important;
+}
+
+.physical-form-container input:focus,
+.physical-form-container textarea:focus,
+.physical-form-container input[type="text"]:focus,
+.physical-form-container input[type="radio"]:focus {
+  outline: none !important;
+  -webkit-focus-ring-color: transparent !important;
+  outline-color: transparent !important;
+  outline-style: none !important;
+  outline-width: 0 !important;
+}
+
+/* Basic radio button styling for physical examination */
+.checklist-radio input[type="radio"],
+.checklist-radio input[type="radio"]:focus,
+.physical-checklist input[type="radio"],
+.physical-checklist input[type="radio"]:focus,
+.physical-form-container .checklist-radio input,
+.physical-form-container .checklist-radio input:focus {
+  outline: none !important;
+  -webkit-focus-ring-color: transparent !important;
+  outline-color: transparent !important;
+  outline-style: none !important;
+  outline-width: 0 !important;
+}
+
+/* Remove custom radio button appearance - use browser default */
+ 

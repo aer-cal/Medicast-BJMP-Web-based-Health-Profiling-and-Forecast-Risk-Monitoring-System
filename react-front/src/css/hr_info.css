@@ -572,9 +572,10 @@
 .hr-wizard-container.dark-mode input[type="email"],
 .hr-wizard-container.dark-mode textarea,
 .hr-wizard-container.dark-mode select {
-  background-color: #374151 !important;
-  border: 2px solid #4b5563 !important;
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border: 2px solid rgba(71, 85, 105, 0.5) !important;
   color: #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .hr-wizard-container.dark-mode .form-input:focus,
@@ -608,8 +609,8 @@
 }
 
 .hr-wizard-container.dark-mode .radio-input {
-  background-color: #374151 !important;
-  border: 2px solid #4b5563 !important;
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border: 2px solid rgba(71, 85, 105, 0.5) !important;
 }
 
 .hr-wizard-container.dark-mode .radio-input:checked {
@@ -618,8 +619,8 @@
 }
 
 .hr-wizard-container.dark-mode .remark-radio {
-  background-color: #374151 !important;
-  border: 2px solid #4b5563 !important;
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border: 2px solid rgba(71, 85, 105, 0.5) !important;
 }
 
 .hr-wizard-container.dark-mode .remark-radio:checked {
@@ -652,4 +653,58 @@
 
 .hr-wizard-container.dark-mode .remark-option:hover {
   background-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Additional form section styles */
+.personal-info-section {
+  margin-bottom: 40px;
+}
+
+.commitment-info-section {
+  margin-bottom: 40px;
+}
+
+.case-contact-info-section {
+  margin-bottom: 40px;
+}
+
+.photo-section {
+  margin-bottom: 40px;
+}
+
+.final-remarks-flex {
+  flex: 1;
+}
+
+.contact-address-full {
+  grid-column: 1 / -1;
+}
+
+.photo-upload-relative {
+  position: relative;
+}
+
+.photo-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  z-index: 2;
+  position: relative;
+}
+
+.photo-upload-input {
+  display: none;
+}
+
+.photo-upload-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(112, 145, 230, 0.05) 0%, rgba(173, 187, 212, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
 }

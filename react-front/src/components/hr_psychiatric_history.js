@@ -86,59 +86,34 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
           {/* Left Column - Psychiatric History */}
           <div>
             {/* Past Psychiatric History */}
-            <div style={{ marginBottom: '30px' }}>
-              <h3 style={{
-                color: '#3D52A0',
-                marginBottom: '20px',
-                fontWeight: '600',
-                fontSize: '20px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px'
-              }}>
-                <div style={{
-                  width: '6px',
-                  height: '24px',
-                  background: 'linear-gradient(135deg, #3D52A0 0%, #7091E6 100%)',
-                  borderRadius: '3px'
-                }}></div>
+            <div className="psychiatric-section-main">
+              <h3 className="psychiatric-section-title">
+                <div className="psychiatric-section-accent"></div>
                 Past Psychiatric History
               </h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <div className="psychiatric-fields-container">
                 {/* Consultation with Psychiatrist */}
                 <div>
-                  <label style={{
-                    display: 'block',
-                    marginBottom: '8px',
-                    fontWeight: '500',
-                    color: '#3D52A0',
-                    fontSize: '15px'
-                  }}>
+                  <label className="psychiatric-field-label">
                     Consultation with Psychiatrist
                   </label>
-                  <div style={{ display: 'flex', gap: '20px', alignItems: 'center', marginBottom: '10px' }}>
+                  <div className="psychiatric-radio-container">
                     {['Yes', 'No'].map(option => (
-                      <label key={option} style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        cursor: 'pointer'
-                      }}>
+                      <label key={option} className="psychiatric-radio-option">
                         <input
                           type="radio"
                           name="consultationWithPsychiatrist"
                           value={option}
                           checked={formData.consultationWithPsychiatrist === option}
                           onChange={handleInputChange}
-                          style={{ transform: 'scale(1.2)' }}
                         />
                         <span>{option}</span>
                       </label>
                     ))}
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginTop: '10px' }}>
+                  <div className="psychiatric-sub-fields">
                     <div>
-                      <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                      <label className="psychiatric-sub-label">
                         If yes, when?
                       </label>
                       <input
@@ -151,7 +126,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                       />
                     </div>
                     <div>
-                      <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                      <label className="psychiatric-sub-label">
                         Where?
                       </label>
                       <input
@@ -167,37 +142,25 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                   </div>
                 </div>
                 <div>
-                  <label style={{
-                    display: 'block',
-                    marginBottom: '8px',
-                    fontWeight: '500',
-                    color: '#3D52A0',
-                    fontSize: '15px'
-                  }}>
+                  <label className="psychiatric-field-label">
                     Confinement in a psychiatric facility
                   </label>
-                  <div style={{ display: 'flex', gap: '20px', alignItems: 'center', marginBottom: '10px' }}>
+                  <div className="psychiatric-radio-container">
                     {['Yes', 'No'].map(option => (
-                      <label key={option} style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        cursor: 'pointer'
-                      }}>
+                      <label key={option} className="psychiatric-radio-option">
                         <input
                           type="radio"
                           name="confinementInPsychiatricFacility"
                           value={option}
                           checked={formData.confinementInPsychiatricFacility === option}
                           onChange={handleInputChange}
-                          style={{ transform: 'scale(1.2)' }}
                         />
                         <span>{option}</span>
                       </label>
                     ))}
                   </div>
-                  <div style={{ marginTop: '10px' }}>
-                    <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                  <div className="psychiatric-single-field">
+                    <label className="psychiatric-sub-label">
                       If yes, when?
                     </label>
                     <input
@@ -209,8 +172,8 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                       disabled={formData.confinementInPsychiatricFacility !== 'Yes'}
                     />
                   </div>
-                  <div style={{ marginTop: '10px' }}>
-                    <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                  <div className="psychiatric-single-field">
+                    <label className="psychiatric-sub-label">
                       Diagnosis (during/after confinement)
                     </label>
                     <textarea
@@ -222,8 +185,8 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                       disabled={formData.confinementInPsychiatricFacility !== 'Yes'}
                     />
                   </div>
-                  <div style={{ marginTop: '10px' }}>
-                    <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                  <div className="psychiatric-single-field">
+                    <label className="psychiatric-sub-label">
                       Medication taken (related to confinement)
                     </label>
                     <textarea
@@ -244,47 +207,28 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
           {/* Right Column - Additional History */}
           <div>
             {/* ARV Treatment */}
-            <div style={{ marginBottom: '25px' }}>
-              <h3 style={{
-                color: '#3D52A0',
-                marginBottom: '15px',
-                fontWeight: '600',
-                fontSize: '18px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px'
-              }}>
-                <span style={{
-                  width: '4px',
-                  height: '20px',
-                  backgroundColor: '#7091E6',
-                  borderRadius: '2px'
-                }}></span>
+            <div className="arv-section">
+              <h3 className="arv-section-title">
+                <span className="arv-section-accent"></span>
                 ARV Treatment
               </h3>
-              <div style={{ display: 'flex', gap: '20px', alignItems: 'center', marginBottom: '10px' }}>
+              <div className="psychiatric-radio-container">
                 {['Yes', 'No'].map(option => (
-                  <label key={option} style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    cursor: 'pointer'
-                  }}>
+                  <label key={option} className="psychiatric-radio-option">
                     <input
                       type="radio"
                       name="arvTreatment"
                       value={option}
                       checked={formData.arvTreatment === option}
                       onChange={handleInputChange}
-                      style={{ transform: 'scale(1.2)' }}
                     />
                     <span>{option}</span>
                   </label>
                 ))}
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div className="arv-fields-container">
                 <div>
-                  <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                  <label className="psychiatric-sub-label">
                     If yes, from (MM/DD/YY)
                   </label>
                   <input
@@ -297,7 +241,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                  <label className="psychiatric-sub-label">
                     Place
                   </label>
                   <input
@@ -314,47 +258,28 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
             </div>
 
             {/* OB/GYNE History */}
-            <div style={{ marginBottom: '25px' }}>
-              <h3 style={{
-                color: '#3D52A0',
-                marginBottom: '15px',
-                fontWeight: '600',
-                fontSize: '18px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px'
-              }}>
-                <span style={{
-                  width: '4px',
-                  height: '20px',
-                  backgroundColor: '#7091E6',
-                  borderRadius: '2px'
-                }}></span>
+            <div className="obgyne-section">
+              <h3 className="obgyne-section-title">
+                <span className="obgyne-section-accent"></span>
                 OB/GYNE History
               </h3>
-              <div style={{ display: 'flex', gap: '20px', alignItems: 'center', marginBottom: '10px' }}>
+              <div className="psychiatric-radio-container">
                 {['Yes', 'No'].map(option => (
-                  <label key={option} style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    cursor: 'pointer'
-                  }}>
+                  <label key={option} className="psychiatric-radio-option">
                     <input
                       type="radio"
                       name="obGyneApplicable"
                       value={option}
                       checked={formData.obGyneApplicable === option}
                       onChange={handleInputChange}
-                      style={{ transform: 'scale(1.2)' }}
                     />
                     <span>{option}</span>
                   </label>
                 ))}
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '15px' }}>
+              <div className="obgyne-fields-grid">
                 <div>
-                  <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                  <label className="psychiatric-sub-label">
                     LMP (MM/DD/YY)
                   </label>
                   <input
@@ -367,7 +292,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                  <label className="psychiatric-sub-label">
                     G
                   </label>
                   <input
@@ -381,7 +306,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', marginBottom: '5px', fontWeight: '500', fontSize: '14px', color: '#3D52A0' }}>
+                  <label className="psychiatric-sub-label">
                     P
                   </label>
                   <input
@@ -399,13 +324,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
 
             {/* Vaccines */}
             <div>
-              <label style={{
-                display: 'block',
-                marginBottom: '8px',
-                fontWeight: '500',
-                color: '#3D52A0',
-                fontSize: '15px'
-              }}>
+              <label className="vaccines-label">
                 Vaccines (if known)
               </label>
               <textarea

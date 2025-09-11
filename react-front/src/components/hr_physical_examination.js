@@ -62,7 +62,7 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
   // Tab navigation removed for wizard compatibility
 
   return (
-    <div className="form-container">
+    <div className="physical-form-container">
       <form onSubmit={handleSubmit} autoComplete="off">
         {/* Header */}
 
@@ -87,7 +87,7 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
           {findings.map((item, idx) => (
             idx === 9 ? (
               <div className="checklist-row checklist-other-row" key={item.label}>
-                <div className="checklist-label" style={{ width: '100%' }}>
+                <div className="checklist-label checklist-other-label-full">
                   <span className="checklist-title">{idx + 1}. {item.label}</span>
                   {item.note && <span className="checklist-note"> ({item.note})</span>}
                   <input
