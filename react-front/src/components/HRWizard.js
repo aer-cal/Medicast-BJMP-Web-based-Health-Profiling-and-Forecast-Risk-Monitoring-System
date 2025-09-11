@@ -115,12 +115,89 @@ function HRWizard() {
   useEffect(() => {
     if (isEditMode && initialData) {
       console.log('Setting HR form state with edit data:', initialData);
-      setFormState(initialData);
+      // Convert backend data to frontend format
+      const convertedData = convertBackendToFrontend(initialData);
+      setFormState(convertedData);
       // Clear localStorage for edit mode to prevent conflicts
       localStorage.removeItem('hr-form-state');
       localStorage.removeItem('hr-current-step');
     }
   }, [isEditMode, initialData]);
+
+  // Function to convert backend data to frontend format
+  const convertBackendToFrontend = (data) => {
+    if (!data) return {};
+
+    return {
+      basic: {
+        // Personal Information
+        surname: data.last_name || '',
+        firstName: data.first_name || '',
+        middleName: data.middle_name || '',
+        aka: data.alias_nickname || '',
+        photoUrl: data.photo_of_pdl || '',
+        sex: data.sex || '',
+        age: data.age || '',
+        civilStatus: data.civil_status || '',
+        educationalAttainment: data.educ_attainment || '',
+        dateOfBirth: data.date_of_birth || '',
+        
+        // Place of Birth - assuming it's stored as comma-separated string
+        municipality: data.place_of_birth ? data.place_of_birth.split(', ')[0] || '' : '',
+        province: data.place_of_birth ? data.place_of_birth.split(', ')[1] || '' : '',
+        region: data.place_of_birth ? data.place_of_birth.split(', ')[2] || '' : '',
+        country: data.place_of_birth ? data.place_of_birth.split(', ')[3] || '' : '',
+        
+        // Commitment Information
+        dateOfCommitment: data.date_of_commitment || '',
+        nameOfJail: data.name_of_jail || '',
+        originLockup: data.origin_lock_up || '',
+        philHealthNo: data.philhealth_no || '',
+        
+        // Case and Contact Information
+        case: data.case_ || '',
+        caseNo: data.case_no || '',
+        contactPerson: data.name_of_contact_person || '',
+        relationship: data.relationship || '',
+        contactAddress: data.add_of_contact_person || '',
+        contactPhone: data.phone_email || '',
+        
+        // Final Remarks
+        finalRemarks: data.final_remarks || '',
+      },
+      // Medical History (hr_a_medical_history table)
+      assessment: {
+        presentHealthCondition: data.hr_a_medical_history?.present_health_condition || '',
+        pediatricHistory: data.hr_a_medical_history?.pediatric_history || '',
+        majorAdultIllnesses: data.hr_a_medical_history?.major_adult_illnesses || '',
+        majorSurgeries: data.hr_a_medical_history?.major_surgeries || '',
+        seriousInjuries: data.hr_a_medical_history?.serious_physical_injuries || '',
+        limitations: data.hr_a_medical_history?.limit_in_range_of_motion || '',
+        medicationsHistory: data.hr_a_medical_history?.medications_history || '',
+        transfusionHistory: data.hr_a_medical_history?.history_of_transfussions || '',
+        mentalEmotionalProblems: data.hr_a_medical_history?.mental_emotional_problems || '',
+        bloodType: data.hr_a_medical_history?.blood_type || '',
+        allergies: data.hr_a_medical_history?.allergies || '',
+        // Family History - convert tinyint(4) values to booleans
+        familyHistory: {
+          hypertension: Boolean(data.hr_a_medical_history?.fm_hypertension),
+          stroke: Boolean(data.hr_a_medical_history?.fm_stroke),
+          heartAttack: Boolean(data.hr_a_medical_history?.fm_heartAttack),
+          diabetes: Boolean(data.hr_a_medical_history?.fm_diabetes),
+          asthma: Boolean(data.hr_a_medical_history?.fm_asthma),
+          kidneyDisease: Boolean(data.hr_a_medical_history?.fm_kidneyDisease),
+          cancer: Boolean(data.hr_a_medical_history?.fm_cancer)
+        },
+        otherFamilyHistory: data.hr_a_medical_history?.fm_others || '',
+      },
+      // Initialize other sections as empty for now
+      psychiatric: {},
+      drugs: {},
+      physical: {},
+      tb: {},
+      tb_conclusion: {}
+    };
+  };
 
   // Save form state to localStorage whenever it changes (except in edit mode)
   useEffect(() => {
@@ -300,22 +377,41 @@ function HRWizard() {
         break;
         
       case 'tb':
-        // TB Screening - ALL fields required
-        if (!data.checklist?.A) missing.push({ field: 'TB Checklist A' });
-        if (!data.checklist?.B) missing.push({ field: 'TB Checklist B' });
-        if (data.checklist?.B === 'Yes' && !data.checklist?.B_known) missing.push({ field: 'TB Checklist B Known' });
-        if (!data.checklist?.C_blood) missing.push({ field: 'TB Checklist C Blood' });
-        if (!data.checklist?.C_weight) missing.push({ field: 'TB Checklist C Weight' });
-        if (!data.checklist?.C_fever) missing.push({ field: 'TB Checklist C Fever' });
-        if (!data.checklist?.D) missing.push({ field: 'TB Checklist D' });
-        if (!data.checklist?.E) missing.push({ field: 'TB Checklist E' });
-        if (!data.checklist?.F) missing.push({ field: 'TB Checklist F' });
-        // Check remarks section
-        if (!data.remarks || Object.values(data.remarks).every(val => val === false || val === '')) {
-          missing.push({ field: 'TB Screening Remarks (at least one option)' });
+        // TB Screening - ALL fields required (accept both true and false as valid boolean answers)
+        if (data.checklist?.A === null || data.checklist?.A === undefined) {
+          missing.push({ field: 'TB Checklist A' });
         }
-        if (!data.tbOutcome?.trim()) missing.push({ field: 'TB Outcome' });
-        if (!data.tbExposure?.trim()) missing.push({ field: 'TB Exposure' });
+        if (data.checklist?.B === null || data.checklist?.B === undefined) {
+          missing.push({ field: 'TB Checklist B' });
+        }
+        if (data.checklist?.B_known === null || data.checklist?.B_known === undefined) {
+          missing.push({ field: 'Known medical conditions' });
+        }
+        if (data.checklist?.C_blood === null || data.checklist?.C_blood === undefined) {
+          missing.push({ field: 'TB Checklist C Blood' });
+        }
+        if (data.checklist?.C_weight === null || data.checklist?.C_weight === undefined) {
+          missing.push({ field: 'TB Checklist C Weight' });
+        }
+        if (data.checklist?.C_fever === null || data.checklist?.C_fever === undefined) {
+          missing.push({ field: 'TB Checklist C Fever' });
+        }
+        if (data.checklist?.D === null || data.checklist?.D === undefined) {
+          missing.push({ field: 'TB Checklist D' });
+        }
+        if (data.checklist?.E === null || data.checklist?.E === undefined) {
+          missing.push({ field: 'TB Checklist E' });
+        }
+        if (data.checklist?.F === null || data.checklist?.F === undefined) {
+          missing.push({ field: 'TB Checklist F' });
+        }
+        // Check that TB Outcome and TB Exposure have content when true is selected
+        if (data.checklist?.E === true && (!data.tbOutcome || data.tbOutcome.trim() === '')) {
+          missing.push({ field: 'TB Outcome (required when History of previous TB treatment is Yes)' });
+        }
+        if (data.checklist?.F === true && (!data.tbExposure || data.tbExposure.trim() === '')) {
+          missing.push({ field: 'TB Exposure (required when Exposure to TB case is Yes)' });
+        }
         break;
         
       case 'tb_conclusion':
@@ -386,6 +482,94 @@ function HRWizard() {
     phone_email: data.contactPhone,
     final_remarks: data.finalRemarks,
   });
+
+  // Function to map drugs history data from frontend format to backend format
+  const mapDrugsHistoryFields = (data) => {
+    // Convert boolean strings to actual booleans for required fields
+    const convertToBool = (value) => {
+      if (value === 'Yes' || value === 'Current smoker' || value === 'Former smoker') return true;
+      if (value === 'No' || value === 'Never smoked') return false;
+      return null;
+    };
+
+    // Convert empty strings to null
+    const convertToString = (value) => {
+      return (value && value.trim() !== '') ? value : null;
+    };
+
+    return {
+      hr_info_id: data.hr_info_id,
+      alcohol_drinker: convertToBool(data.alcoholDrinker),
+      alcohol_age_at_onset: convertToString(data.alcoholAgeAtOnset),
+      use_per_week: convertToString(data.alcoholFrequencyPerWeek),
+      type_of_drinks: convertToString(data.alcoholTypeOfDrinks),
+      volume_of_alcohol: convertToString(data.alcoholVolumeConsumed),
+      smoking: convertToString(data.smokingStatus),
+      smoking_age_at_onset: convertToString(data.smokingAgeAtOnset),
+      cigarette_a_day: convertToString(data.cigarettesPerDay),
+      use_drugs: convertToBool(data.useOfIllicitDrugs),
+      drugs_age_at_onset: convertToString(data.drugsAgeAtOnset),
+      injecting_drugs: convertToBool(data.injectingDrugs),
+      use_more_than_one_drugs: convertToBool(data.multipleDrugsAtOnce),
+      primary_use: null, // Will be set based on primaryUse.frequency if available
+      pri_frequency: convertToString(data.primaryUse?.frequency),
+      pri_last_intake: convertToString(data.primaryUse?.lastIntake),
+      secondary_use: null, // Will be set based on secondaryUse.frequency if available
+      sec_frequency: convertToString(data.secondaryUse?.frequency),
+      sec_last_intake: convertToString(data.secondaryUse?.lastIntake),
+      other_use: null, // Will be set based on otherUse.frequency if available
+      oth_frequency: convertToString(data.otherUse?.frequency),
+      oth_last_intake: convertToString(data.otherUse?.lastIntake),
+    };
+  };
+
+  // Function to map TB screening data from frontend format to backend format
+  const mapTBScreeningFields = (data) => {
+    // Convert boolean strings to actual booleans or integers based on database requirements
+    const convertToBoolInt = (value) => {
+      if (value === true) return 1;
+      if (value === false) return 0;
+      return null;
+    };
+
+    // Convert empty strings to null
+    const convertToString = (value) => {
+      return (value && value.trim() !== '') ? value : null;
+    };
+
+    // Process remarks - only one should be true
+    let remarks = null;
+    if (data.remarks?.presumptiveTB) remarks = 'Presumptive TB';
+    else if (data.remarks?.presumptiveDRTB) remarks = 'Presumptive DR-TB';
+    else if (data.remarks?.notTB) remarks = 'Not TB';
+    else if (data.remarks?.ongoing) remarks = 'On-going TB treatment';
+    else if (data.remarks?.other && data.remarks?.otherText) remarks = `Other follow-up: ${data.remarks.otherText}`;
+
+    // Process final result - only one should be true
+    let finalResult = null;
+    if (data.finalResult?.newCase) finalResult = 'New Case';
+    else if (data.finalResult?.retreatment) finalResult = 'Retreatment';
+    else if (data.finalResult?.negative) finalResult = 'Negative';
+    else if (data.finalResult?.bc) finalResult = 'BC';
+    else if (data.finalResult?.cd) finalResult = 'CD';
+
+    return {
+      hr_info_id: data.hr_info_id,
+      unexplained_cough: convertToBoolInt(data.checklist?.A),
+      bmi_low: convertToBoolInt(data.checklist?.B),
+      known_medical_condition: convertToBoolInt(data.checklist?.B_known),
+      blood_streaked_sputum: convertToBoolInt(data.checklist?.C_blood),
+      weight_loss: convertToBoolInt(data.checklist?.C_weight),
+      persistent_fever: convertToBoolInt(data.checklist?.C_fever),
+      xray_suggestion: convertToBoolInt(data.checklist?.D),
+      tb_treatment_history: convertToBoolInt(data.checklist?.E),
+      tb_tratment_specify: convertToString(data.tbOutcome),
+      exposure_to_tb: convertToBoolInt(data.checklist?.F),
+      exposure_specify: convertToString(data.tbExposure),
+      remarks: remarks,
+      final_result: finalResult
+    };
+  };
 
   const handleFinalSubmit = async () => {
     // Validate all sections before submitting
@@ -481,8 +665,9 @@ function HRWizard() {
 
       // 4. Submit Drugs History
       if (formState.drugs) {
-        console.log('Submitting Drugs History:', formState.drugs);
-        await submitData('hr-a-drugs-history', formState.drugs);
+        const mappedDrugsData = { ...mapDrugsHistoryFields(formState.drugs), hr_info_id: jsonResponse.id };
+        console.log('Submitting Drugs History:', mappedDrugsData);
+        await submitData('hr-a-drugs-history', mappedDrugsData);
       }
 
       // 5. Submit Physical Exam
@@ -493,8 +678,9 @@ function HRWizard() {
 
       // 6. Submit TB Screening
       if (formState.tb) {
-        console.log('Submitting TB Screening:', formState.tb);
-        await submitData('hr-c-tb-screening', formState.tb);
+        const mappedTBData = { ...mapTBScreeningFields(formState.tb), hr_info_id: jsonResponse.id };
+        console.log('Submitting TB Screening:', mappedTBData);
+        await submitData('hr-c-tb-screening', mappedTBData);
       }
 
       // 7. Submit TB Conclusion

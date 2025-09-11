@@ -20,15 +20,15 @@ class HrADrugsHistoryController extends Controller
 
         $validator = Validator::make($request->all(), [
             'hr_info_id' => 'required|integer|exists:hr_info,id',
-            'alcohol_drinker' => 'required|boolean',
+            'alcohol_drinker' => 'nullable|boolean',
             'alcohol_age_at_onset' => 'nullable|string|max:150',
             'use_per_week' => 'nullable|string|max:150',
             'type_of_drinks' => 'nullable|string|max:150',
             'volume_of_alcohol' => 'nullable|string|max:150',
-            'smoking' => 'required|string|max:150',
+            'smoking' => 'nullable|string|max:150',
             'smoking_age_at_onset' => 'nullable|string|max:150',
             'cigarette_a_day' => 'nullable|string|max:150',
-            'use_drugs' => 'required|boolean',
+            'use_drugs' => 'nullable|boolean',
             'drugs_age_at_onset' => 'nullable|string|max:150',
             'injecting_drugs' => 'nullable|boolean',
             'use_more_than_one_drugs' => 'nullable|boolean',

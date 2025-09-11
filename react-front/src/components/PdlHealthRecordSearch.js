@@ -745,10 +745,6 @@ function PdlHealthRecordSearch() {
                             <label>Final Result</label>
                             <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.final_result || 'N/A'}</div>
                           </div>
-                          <div className="phr-field-group">
-                            <label>Health Staff Name</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.healht_staff_name || 'N/A'}</div>
-                          </div>
                         </div>
                       </div>
 
@@ -790,10 +786,6 @@ function PdlHealthRecordSearch() {
                           <div className="phr-field-group" style={{ gridColumn: '1 / -1' }}>
                             <label>Recommendation</label>
                             <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.recommendation || 'N/A'}</div>
-                          </div>
-                          <div className="phr-field-group">
-                            <label>PDL Signature</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.pdl_signiture ? 'Signed' : 'Not Signed'}</div>
                           </div>
                         </div>
                       </div>
