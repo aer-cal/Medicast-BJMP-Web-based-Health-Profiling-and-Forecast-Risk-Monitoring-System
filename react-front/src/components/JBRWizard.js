@@ -6,6 +6,7 @@ import JBRParentInfo from './jbr_parent';
 import JBRArrestInfo from './jbr_arrest_info';
 import JBRCriminalRecords from './jbr_criminal_records';
 import '../css/jbr_wizard.css';
+import '../App.css';
   // Map arrest info fields to backend keys
   const mapArrestToApi = (arrest) => ({
     place_of_arrest: arrest.placeOfArrest,
@@ -30,14 +31,16 @@ function JBRWizard() {
   const { mode, recordId, initialData } = location.state || {};
   const isEditMode = mode === 'edit';
   
-  // Dark mode state
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const savedTheme = localStorage.getItem('jbr-theme');
-    return savedTheme === 'dark';
-  });
-  
-  // Animation state for toggle
-  const [isToggling, setIsToggling] = useState(false);
+  // System header time state
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  // Update time every second for system header
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
   
   // Loading state for form submission
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -61,19 +64,6 @@ function JBRWizard() {
   const [clearFormModal, setClearFormModal] = useState({
     show: false
   });
-  
-  // Toggle dark mode with animation
-  const toggleDarkMode = () => {
-    setIsToggling(true);
-    const newMode = !isDarkMode;
-    setIsDarkMode(newMode);
-    localStorage.setItem('jbr-theme', newMode ? 'dark' : 'light');
-    
-    // Remove animation class after animation completes
-    setTimeout(() => {
-      setIsToggling(false);
-    }, 600);
-  };
   
   console.log('JBRWizard - Location state:', location.state);
   console.log('JBRWizard - Is edit mode:', isEditMode);
@@ -697,15 +687,33 @@ function JBRWizard() {
   };
 
   return (
-    <div className={`jbr-wizard-container ${isDarkMode ? 'dark-mode' : 'light-mode'}`}>
-      {/* Theme Toggle */}
-      <div className="theme-toggle-container">
-        <button className="theme-toggle" onClick={toggleDarkMode}>
-          <span className={`toggle-slider ${isDarkMode ? 'dark' : 'light'} ${isToggling ? 'changing' : ''}`}>
-            {isDarkMode ? '🌙' : '☀️'}
-          </span>
-        </button>
-      </div>
+    <div className="jbr-wizard-container dark-mode">
+      {/* System Header - Same as App.js */}
+      <header className="system-header">
+        <div className="header-left">
+          <div className="system-logo">
+            <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className="system-logo-img" />
+            <div className="system-title">
+              <h1>BJMP Management System</h1>
+              <p>Bureau of Jail Management and Penology</p>
+            </div>
+          </div>
+        </div>
+        <div className="header-right">
+          <div className="system-info">
+            <div className="system-time">{currentTime.toLocaleTimeString()}</div>
+            <div className="system-user">Administrator</div>
+          </div>
+          <div className="profile-section">
+            <div className="profile-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16 14 12 14Z" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </header>
 
       {/* Auto-save indicator */}
       {!isEditMode && showAutoSaveIndicator && (
@@ -715,43 +723,37 @@ function JBRWizard() {
         </div>
       )}
       
-      <div className="jbr-info-sidebar jbr-sidebar">
-        <div className="jbr-sidebar-inner">
-          {formSteps.map((stepObj, idx) => (
+      {/* JBR Content Wrapper */}
+      <div className="jbr-content-wrapper">
+        <div className="jbr-info-sidebar jbr-sidebar">
+          <div className="jbr-sidebar-inner">
             <button
-              key={stepObj.key}
-              className={`tab-button${step === idx ? ' active' : ''} ${idx !== formSteps.length - 1 ? 'jbr-step-button' : ''}`}
-              onClick={() => setStep(idx)}
+              className="tab-button home-tab-button"
+              onClick={() => navigate('/')}
+              title="Home"
             >
-              {stepObj.label}
+              Home
             </button>
-          ))}
-        </div>
-      </div>
-      <div className="jbr-main-content">
-        {/* Sticky Back Button (always visible, but only in first step it appears beside sidebar) */}
-        {(step === 0 || step > 0) && (
-          <button
-            onClick={() => navigate('/')}
-            className="back-button jbrwizard-back-btn jbr-back-button"
-          >
-            <span className="jbr-back-icon">←</span>Back
-          </button>
-        )}
-        <div className="header-container">
-          <div className="header-card">
-            <h1 className="main-title">BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h1>
-            <div className="sub-title">JAIL BOOKING REPORT</div>
+            {formSteps.map((stepObj, idx) => (
+              <button
+                key={stepObj.key}
+                className={`tab-button${step === idx ? ' active' : ''} ${idx !== formSteps.length - 1 ? 'jbr-step-button' : ''}`}
+                onClick={() => setStep(idx)}
+              >
+                {stepObj.label}
+              </button>
+            ))}
           </div>
         </div>
-        <div className="form-container">
-          {/* Only render the form fields, not any internal Back button */}
-          <CurrentForm
-          data={formState[currentKey]}
+        <div className="jbr-main-content">
+          <div className="form-container">
+            {/* Only render the form fields, not any internal Back button */}
+            <CurrentForm
+            data={formState[currentKey]}
           onChange={handleFormChange}
           initialData={formState[currentKey]}
           isEditMode={isEditMode}
-          isDarkMode={isDarkMode}
+          isDarkMode={true}
         />
           <div className="jbrwizard-nav-btns jbr-nav-buttons">
             {!isEditMode && (
@@ -776,6 +778,8 @@ function JBRWizard() {
             )}
           </div>
         </div>
+      </div>
+      {/* End of jbr-content-wrapper */}
       </div>
 
       {/* Validation Popup Modal */}
