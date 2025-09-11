@@ -36,9 +36,9 @@ body {
 .header-content {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 -7rem;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
 }
 
@@ -46,11 +46,20 @@ body {
   display: flex;
   align-items: center;
   gap: 1rem;
+  margin-left: -7rem;
 }
 
 .shield-icon {
   font-size: 2.5rem;
   filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5));
+}
+
+.bjmp-logo-img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.5));
+  transform: translateY(9px);
 }
 
 .logo-text h1 {

@@ -21,18 +21,15 @@ function FrontPage() {
         <div className="header-content">
           <div className="logo-section">
             <div className="bjmp-logo">
-              <div className="shield-icon">🛡️</div>
+              <div className="shield-icon">
+                <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className="bjmp-logo-img" />
+              </div>
               <div className="logo-text">
                 <h1>BJMP</h1>
                 <p>Bureau of Jail Management and Penology</p>
               </div>
             </div>
           </div>
-          <nav className="nav-menu">
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#contact">Contact</a>
-          </nav>
         </div>
       </header>
 
@@ -44,26 +41,8 @@ function FrontPage() {
               Professional Jail Management
               <span className="highlight"> & Penology Services</span>
             </h1>
-            <p className="hero-subtitle">
-              Comprehensive digital platform for efficient jail administration, 
-              inmate health records, and booking management systems.
-            </p>
-            <div className="hero-stats">
-              <div className="stat-item">
-                <div className="stat-number">24/7</div>
-                <div className="stat-label">Operations</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-number">100%</div>
-                <div className="stat-label">Secure</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-number">Digital</div>
-                <div className="stat-label">Platform</div>
-              </div>
-            </div>
           </div>
-          <div className="hero-image">
+          {/* <div className="hero-image">
             <div className="floating-card card-1">
               <div className="card-icon">📋</div>
               <div className="card-text">Digital Records</div>
@@ -76,7 +55,7 @@ function FrontPage() {
               <div className="card-icon">🔒</div>
               <div className="card-text">Secure Access</div>
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
 
@@ -118,26 +97,6 @@ function FrontPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="footer">
-        <div className="footer-content">
-          <div className="footer-section">
-            <h4>BJMP Digital Platform</h4>
-            <p>Modernizing jail management through technology</p>
-          </div>
-          <div className="footer-section">
-            <h4>Quick Links</h4>
-            <a href="#services">Services</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-          </div>
-          <div className="footer-section">
-            <h4>Contact Information</h4>
-            <p>Bureau of Jail Management and Penology</p>
-            <p>© 2025 BJMP. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
