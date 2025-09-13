@@ -6,7 +6,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: rgba(0, 0, 0, 0.8);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -25,17 +25,17 @@
 }
 
 .jbr-modal-content {
-  background: #ffffff;
+  background: #1e293b;
   border-radius: 12px;
   width: 90%;
   max-width: 1200px;
   max-height: 90vh;
   overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
   position: relative;
   display: flex;
   flex-direction: column;
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgba(71, 85, 105, 0.3);
   animation: modalSlideIn 0.3s ease-out;
 }
 
@@ -55,8 +55,9 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 2rem;
-  border-bottom: 1px solid #e2e8f0;
-  background: #ffffff;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  background: rgba(30, 41, 59, 0.95);
+  color: #e2e8f0;
   border-top-left-radius: 12px;
   border-top-right-radius: 12px;
 }
@@ -69,13 +70,13 @@
 
 .jbr-logo {
   font-size: 2rem;
-  color: #3D52A0;
+  color: #60a5fa;
 }
 
 .jbr-header-text h4, .jbr-header-text h5 {
   margin: 0;
   font-weight: 600;
-  color: #2d3748;
+  color: #cbd5e1;
 }
 
 .jbr-header-text h4 {
@@ -85,18 +86,18 @@
 
 .jbr-header-text h5 {
   font-size: 0.9rem;
-  color: #718096;
+  color: #94a3b8;
   font-weight: 500;
 }
 
 .jbr-close-btn {
-  background: #f7fafc;
-  border: 1px solid #e2e8f0;
+  background: rgba(71, 85, 105, 0.8);
+  border: 1px solid rgba(100, 116, 139, 0.3);
   border-radius: 6px;
   width: 36px;
   height: 36px;
   font-size: 1.2rem;
-  color: #718096;
+  color: #cbd5e1;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -105,13 +106,14 @@
 }
 
 .jbr-close-btn:hover {
-  background: #e2e8f0;
-  color: #2d3748;
+  background: rgba(100, 116, 139, 0.8);
+  color: #e2e8f0;
 }
 
 .jbr-modal-body {
   padding: 2rem;
-  background: #ffffff;
+  background: #1e293b;
+  color: #cbd5e1;
   overflow-y: auto;
   max-height: calc(90vh - 100px);
 }
@@ -121,17 +123,17 @@
 }
 
 .jbr-modal-body::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: rgba(71, 85, 105, 0.3);
   border-radius: 3px;
 }
 
 .jbr-modal-body::-webkit-scrollbar-thumb {
-  background: #cbd5e0;
+  background: rgba(100, 116, 139, 0.8);
   border-radius: 3px;
 }
 
 .jbr-modal-body::-webkit-scrollbar-thumb:hover {
-  background: #a0aec0;
+  background: rgba(148, 163, 184, 0.8);
 }
 
 .jbr-form-title {
@@ -139,32 +141,32 @@
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 2rem;
-  color: #3D52A0;
+  color: #60a5fa;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
 .jbr-section {
   margin-bottom: 2rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgba(71, 85, 105, 0.3);
   border-radius: 8px;
   padding: 1.5rem;
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  background: rgba(15, 23, 42, 0.6);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   transition: all 0.2s ease;
 }
 
 .jbr-section:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
 }
 
 .jbr-section-title {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #3D52A0;
+  color: #60a5fa;
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid #3D52A0;
+  border-bottom: 2px solid #60a5fa;
   display: inline-block;
 }
 
@@ -182,17 +184,17 @@
 
 .jbr-field-group label {
   font-size: 0.9rem;
-  color: #4a5568;
+  color: #94a3b8;
   font-weight: 600;
   margin-bottom: 2px;
 }
 
 .jbr-field-value {
   font-size: 1rem;
-  color: #2d3748;
+  color: #e2e8f0;
   padding: 0.75rem;
-  background: #f7fafc;
-  border: 1px solid #e2e8f0;
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid rgba(71, 85, 105, 0.3);
   border-radius: 6px;
   min-height: 40px;
   display: flex;
@@ -201,8 +203,8 @@
 }
 
 .jbr-field-value:hover {
-  background: #edf2f7;
-  border-color: #cbd5e0;
+  background: rgba(51, 65, 85, 0.8);
+  border-color: rgba(100, 116, 139, 0.5);
 }
 
 /* Table Styles */
@@ -210,31 +212,31 @@
   width: 100%;
   border-collapse: collapse;
   margin-top: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   border-radius: 8px;
   overflow: hidden;
-  background: #ffffff;
+  background: rgba(15, 23, 42, 0.8);
 }
 
 .jbr-table th, .jbr-table td {
   border: none;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.5);
   padding: 1rem 1.25rem;
   text-align: left;
   font-size: 0.95rem;
 }
 
 .jbr-table th {
-  background: #f7fafc;
+  background: rgba(51, 65, 85, 0.8);
   font-weight: 600;
-  color: #4a5568;
+  color: #cbd5e1;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
 .jbr-table td {
-  background: #ffffff;
-  color: #2d3748;
+  background: rgba(30, 41, 59, 0.6);
+  color: #e2e8f0;
 }
 
 .jbr-table tbody tr:last-child td {
@@ -242,7 +244,7 @@
 }
 
 .jbr-table tbody tr:hover td {
-  background: #f7fafc;
+  background: rgba(71, 85, 105, 0.6);
 }
 
 /* Interactive Elements */
@@ -264,7 +266,7 @@
 
 /* Clean gradient text */
 .jbr-gradient-text {
-  color: #3D52A0;
+  color: #60a5fa;
   font-weight: 600;
 }
 
@@ -295,109 +297,4 @@
   }
 }
 
-/* Dark Mode Styles */
-.jbr-modal-content.dark-mode {
-  background: #1e293b !important;
-  border: 1px solid rgba(71, 85, 105, 0.3) !important;
-}
 
-.jbr-modal-content.dark-mode .jbr-modal-header {
-  background: rgba(30, 41, 59, 0.95) !important;
-  border-bottom: 1px solid rgba(71, 85, 105, 0.3) !important;
-  color: #e2e8f0;
-}
-
-.jbr-modal-content.dark-mode .jbr-header-text h4,
-.jbr-modal-content.dark-mode .jbr-header-text h5 {
-  color: #cbd5e1 !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-logo {
-  color: #60a5fa !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-close-btn {
-  background: rgba(71, 85, 105, 0.8) !important;
-  border: 1px solid rgba(100, 116, 139, 0.3) !important;
-  color: #cbd5e1 !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-close-btn:hover {
-  background: rgba(100, 116, 139, 0.8) !important;
-  color: #e2e8f0 !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-modal-body {
-  background: #1e293b !important;
-  color: #cbd5e1;
-}
-
-.jbr-modal-content.dark-mode .jbr-modal-body::-webkit-scrollbar-track {
-  background: rgba(71, 85, 105, 0.3) !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-modal-body::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.8) !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-modal-body::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.8) !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-form-title {
-  color: #60a5fa !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-section {
-  background: rgba(15, 23, 42, 0.6) !important;
-  border: 1px solid rgba(71, 85, 105, 0.3) !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-section:hover {
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15) !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-section-title {
-  color: #60a5fa !important;
-  border-bottom: 2px solid #60a5fa !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-field-group label {
-  color: #94a3b8 !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-field-value {
-  background: rgba(30, 41, 59, 0.8) !important;
-  border: 1px solid rgba(71, 85, 105, 0.3) !important;
-  color: #e2e8f0 !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-field-value:hover {
-  background: rgba(51, 65, 85, 0.8) !important;
-  border-color: rgba(100, 116, 139, 0.5) !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-table {
-  background: rgba(15, 23, 42, 0.8) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-table th {
-  background: rgba(51, 65, 85, 0.8) !important;
-  color: #cbd5e1 !important;
-  border-bottom: 1px solid rgba(71, 85, 105, 0.5) !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-table td {
-  background: rgba(30, 41, 59, 0.6) !important;
-  color: #e2e8f0 !important;
-  border-bottom: 1px solid rgba(71, 85, 105, 0.3) !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-table tbody tr:hover td {
-  background: rgba(71, 85, 105, 0.6) !important;
-}
-
-.jbr-modal-content.dark-mode .jbr-gradient-text {
-  color: #60a5fa !important;
-}

@@ -11,10 +11,13 @@ import JBRCriminalRecords from './components/jbr_criminal_records';
 import JBRWizard from './components/JBRWizard';
 import PdlHealthRecordSearch from './components/PdlHealthRecordSearch'; // New
 import JailBookingReportSearch from './components/JailBookingReportSearch'; // New
+import Login from './components/login';
+import Register from './components/register';
 
 function FrontPage() {
   const navigate = useNavigate();
   const [currentTime, setCurrentTime] = React.useState(new Date());
+  const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
 
   React.useEffect(() => {
     const timer = setInterval(() => {
@@ -22,6 +25,30 @@ function FrontPage() {
     }, 1000);
     return () => clearInterval(timer);
   }, []);
+
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const handleLogout = () => {
+    // Clear any stored authentication data here if needed
+    // localStorage.removeItem('authToken'); // Example
+    navigate('/login');
+  };
+
+  // Close dropdown when clicking outside
+  React.useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (isDropdownOpen && !event.target.closest('.profile-section')) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isDropdownOpen]);
 
   return (
     <div className="system-app">
@@ -42,12 +69,31 @@ function FrontPage() {
             <div className="system-user">Administrator</div>
           </div>
           <div className="profile-section">
-            <div className="profile-icon">
+            <div className="profile-icon" onClick={toggleDropdown}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
                 <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16 14 12 14Z" fill="currentColor"/>
               </svg>
             </div>
+            {isDropdownOpen && (
+              <div className="profile-dropdown">
+                <div className="dropdown-header">
+                  <div className="user-info">
+                    <div className="user-name">Administrator</div>
+                    <div className="user-role">System Admin</div>
+                  </div>
+                </div>
+                <div className="dropdown-divider"></div>
+                <button className="dropdown-item" onClick={handleLogout}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="16,17 21,12 16,7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Logout
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </header>
@@ -276,14 +322,17 @@ function App() {
     <Router>
       <Routes>
         <Route path="/" element={<FrontPage />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/dashboard" element={<FrontPage />} />
         <Route path="/jbr-info" element={<JailBookingInfo />} />
         <Route path="/jbr-offenses" element={<JBROffenses />} />
         <Route path="/jbr-criminal-records" element={<JBRCriminalRecords />} />
         <Route path="/jbr-parent" element={<JBRParentInfo />} />
         <Route path="/jbr-arrest-info" element={<JBRArrestInfo />} />
-    <Route path="/jbr-wizard" element={<JBRWizard />} />
-  <Route path="/pdl-health-record" element={<PDLHealthRecord />} />
-  <Route path="/pdl-health-wizard" element={<HRWizard />} />
+        <Route path="/jbr-wizard" element={<JBRWizard />} />
+        <Route path="/pdl-health-record" element={<PDLHealthRecord />} />
+        <Route path="/pdl-health-wizard" element={<HRWizard />} />
         <Route path="/pdl-health-record-search" element={<PdlHealthRecordSearch />} />
         <Route path="/jail-booking-report-search" element={<JailBookingReportSearch />} />
       </Routes>

@@ -1,4 +1,4 @@
-  import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import JailBookingInfo from './jbr_info';
 import JBROffenses from './jbr_offenses';
@@ -10,10 +10,14 @@ import '../App.css';
   // Map arrest info fields to backend keys
   const mapArrestToApi = (arrest) => ({
     place_of_arrest: arrest.placeOfArrest,
-    arrest_datetime: arrest.timeDateOfArrest,
+    arrest_datetime: arrest.timeDateOfArrest instanceof Date ? 
+      arrest.timeDateOfArrest.toISOString().slice(0, 19).replace('T', ' ') : 
+      arrest.timeDateOfArrest,
     arresting_officer: arrest.arrestingOfficer,
     circumstances: arrest.circumstances,
-    received_datetime: arrest.timeDateReceived,
+    received_datetime: arrest.timeDateReceived instanceof Date ? 
+      arrest.timeDateReceived.toISOString().slice(0, 19).replace('T', ' ') : 
+      arrest.timeDateReceived,
   });
 const formSteps = [
   { key: 'info', label: 'Jail Booking Report', component: JailBookingInfo },
@@ -82,7 +86,11 @@ function JBRWizard() {
         presentAddress: data.present_address || '',
         cityProvincialAddress: data.city_prov_address || '',
         telephone: data.telephone_no || '',
-        dateOfBirth: data.date_of_birth || '',
+        dateOfBirth: data.date_of_birth && data.date_of_birth.includes('-') ? 
+          (() => {
+            const parts = data.date_of_birth.split('-');
+            return parts.length === 3 ? `${parts[1]}-${parts[2]}-${parts[0]}` : data.date_of_birth;
+          })() : data.date_of_birth || '',
         placeOfBirth: data.place_of_birth || '',
         occupation: data.occupation || '',
         nearestRelative: data.nearest_relative || '',
@@ -180,8 +188,8 @@ function JBRWizard() {
       offense: row.offense,
       court: row.court,
       sentence: row.sentence,
-      date_arrested: row.dateArrested,
-      date_released: row.dateRelease,
+      date_arrested: row.dateArrested instanceof Date ? row.dateArrested.toISOString().split('T')[0] : row.dateArrested,
+      date_released: row.dateRelease instanceof Date ? row.dateRelease.toISOString().split('T')[0] : row.dateRelease,
       authority_release: row.authority,
     }));
 
@@ -201,7 +209,11 @@ function JBRWizard() {
     present_address: info.presentAddress,
     city_prov_address: info.cityProvincialAddress,
     telephone_no: info.telephone,
-    date_of_birth: info.dateOfBirth,
+    date_of_birth: info.dateOfBirth && info.dateOfBirth.includes('-') ? 
+      (() => {
+        const parts = info.dateOfBirth.split('-');
+        return parts.length === 3 ? `${parts[2]}-${parts[0]}-${parts[1]}` : info.dateOfBirth;
+      })() : info.dateOfBirth,
     place_of_birth: info.placeOfBirth,
     occupation: info.occupation,
     nearest_relative: info.nearestRelative,
@@ -363,6 +375,10 @@ function JBRWizard() {
     if (step < formSteps.length - 1) setStep(step + 1);
   };
 
+  const handleBack = () => {
+    if (step > 0) setStep(step - 1);
+  };
+
   // Final submit: send all JBR data to backend in correct order
 
   const handleFinalSubmit = async () => {
@@ -374,16 +390,40 @@ function JBRWizard() {
       const requiredInfoFields = [
         { field: 'lastName', label: 'Last Name' },
         { field: 'firstName', label: 'First Name' },
-        { field: 'dateOfBirth', label: 'Date of Birth' },
-        { field: 'sex', label: 'Sex' },
-        { field: 'age', label: 'Age' },
+        { field: 'middleName', label: 'Middle Name' },
+        { field: 'alias', label: 'Alias/Nickname' },
         { field: 'presentAddress', label: 'Present Address' },
+        { field: 'cityProvincialAddress', label: 'City/Provincial Address' },
+        { field: 'telephone', label: 'Telephone No/s' },
+        { field: 'dateOfBirth', label: 'Date of Birth' },
         { field: 'placeOfBirth', label: 'Place of Birth' },
         { field: 'occupation', label: 'Occupation' },
+        { field: 'nearestRelative', label: 'Nearest Relative' },
+        { field: 'addressOfRelative', label: 'Address of Relative' },
         { field: 'citizenship', label: 'Citizenship' },
+        { field: 'noOfChildren', label: 'No. of Children' },
+        { field: 'husbandWife', label: 'Husband/Wife' },
+        { field: 'spouseOccupation', label: 'Occupation (Spouse)' },
+        { field: 'spouseAddress', label: 'Address (Spouse)' },
+        { field: 'spousePlaceOfBirth', label: 'Place of Birth (Spouse)' },
+        { field: 'govIds', label: 'GSIS/SSS/PAG-IBIG/TAN/TIN/CTC No' },
         { field: 'civilStatus', label: 'Civil Status' },
+        { field: 'prisonNo', label: 'Prison No' },
+        { field: 'sex', label: 'Sex' },
+        { field: 'age', label: 'Age' },
+        { field: 'race', label: 'Race' },
+        { field: 'hair', label: 'Hair' },
+        { field: 'height', label: 'Height' },
+        { field: 'weight', label: 'Weight' },
+        { field: 'eyes', label: 'Eyes' },
+        { field: 'bloodType', label: 'Blood Type' },
+        { field: 'complexion', label: 'Complexion' },
+        { field: 'build', label: 'Build' },
         { field: 'religion', label: 'Religion' },
-        { field: 'education', label: 'Educational Attainment' }
+        { field: 'dialectSpoken', label: 'Dialect Spoken' },
+        { field: 'education', label: 'Highest Educ\'l Attainment' },
+        { field: 'skills', label: 'Skill/s' },
+        { field: 'gangAffiliation', label: 'Gang Affiliation' }
       ];
       
       const missingInfoFields = [];
@@ -470,7 +510,9 @@ function JBRWizard() {
       
       const missingArrestFields = [];
       for (const { field, label } of arrestFields) {
-        if (!formState.arrest[field] || formState.arrest[field].toString().trim() === '') {
+        const value = formState.arrest[field];
+        const isEmpty = !value || (typeof value === 'string' && value.trim() === '');
+        if (isEmpty) {
           missingArrestFields.push(label);
         }
       }
@@ -492,7 +534,13 @@ function JBRWizard() {
       
       if (criminalRows.length === 0) {
         missingCriminalFields.push('At least one criminal record');
-      } else if (criminalRows.some(row => !row.caseNo || !row.offense || !row.court || !row.sentence || !row.dateArrested || !row.dateRelease || !row.authority || row.caseNo.toString().trim() === '' || row.offense.toString().trim() === '' || row.court.toString().trim() === '' || row.sentence.toString().trim() === '' || row.dateArrested.toString().trim() === '' || row.dateRelease.toString().trim() === '' || row.authority.toString().trim() === '')) {
+      } else if (criminalRows.some(row => {
+        const dateArrestedEmpty = !row.dateArrested || (typeof row.dateArrested === 'string' && row.dateArrested.trim() === '');
+        const dateReleaseEmpty = !row.dateRelease || (typeof row.dateRelease === 'string' && row.dateRelease.trim() === '');
+        return !row.caseNo || !row.offense || !row.court || !row.sentence || dateArrestedEmpty || dateReleaseEmpty || !row.authority || 
+               row.caseNo.toString().trim() === '' || row.offense.toString().trim() === '' || row.court.toString().trim() === '' || 
+               row.sentence.toString().trim() === '' || row.authority.toString().trim() === '';
+      })) {
         missingCriminalFields.push('Complete all fields in criminal records (Case No., Offense, Court, Sentence, Date Arrested, Date Released, Authority)');
       }
       
@@ -606,10 +654,7 @@ function JBRWizard() {
         message: isEditMode ? 'The JBR record has been updated successfully.' : 'The JBR record has been saved successfully.'
       });
       
-      // Navigate after showing success popup
-      setTimeout(() => {
-        navigate(isEditMode ? '/jail-booking-report-search' : '/');
-      }, 2500);
+      // Don't auto-navigate, wait for user to click OK button
     } catch (err) {
       setSuccessPopup({
         show: true,
@@ -630,6 +675,11 @@ function JBRWizard() {
   // Close success popup
   const closeSuccessPopup = () => {
     setSuccessPopup({ show: false, title: '', message: '' });
+    
+    // Navigate to appropriate page after closing success popup
+    if (successPopup.title.includes('Successfully') && !successPopup.isError) {
+      navigate(isEditMode ? '/jail-booking-report-search' : '/');
+    }
   };
 
   // Navigate to specific section from validation popup
@@ -765,17 +815,54 @@ function JBRWizard() {
                 Clear Form
               </button>
             )}
-            {step < formSteps.length - 1 ? (
-              <button onClick={handleNext} className="next-button">Next</button>
-            ) : (
-              <button 
-                onClick={handleFinalSubmit} 
-                className="submit-button"
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
-              </button>
-            )}
+            
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0' }}>
+              {/* Back Button - Only show when not on first step, positioned right beside next button */}
+              {step > 0 && (
+                <button 
+                  onClick={handleBack} 
+                  className="back-button"
+                  title="Go to previous step"
+                  style={{ 
+                    borderTopRightRadius: 0, 
+                    borderBottomRightRadius: 0,
+                    marginRight: 0
+                  }}
+                >
+                  <span style={{ marginRight: 6, fontSize: 16 }}>←</span>
+                  Back
+                </button>
+              )}
+              
+              {/* Next/Submit Button */}
+              {step < formSteps.length - 1 ? (
+                <button 
+                  onClick={handleNext} 
+                  className="next-button"
+                  style={{ 
+                    borderTopLeftRadius: step > 0 ? 0 : 14, 
+                    borderBottomLeftRadius: step > 0 ? 0 : 14,
+                    marginLeft: 0
+                  }}
+                >
+                  Next
+                  <span style={{ marginLeft: 6, fontSize: 16 }}>→</span>
+                </button>
+              ) : (
+                <button 
+                  onClick={handleFinalSubmit} 
+                  className="submit-button"
+                  disabled={isSubmitting}
+                  style={{ 
+                    borderTopLeftRadius: step > 0 ? 0 : 14, 
+                    borderBottomLeftRadius: step > 0 ? 0 : 14,
+                    marginLeft: 0
+                  }}
+                >
+                  {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

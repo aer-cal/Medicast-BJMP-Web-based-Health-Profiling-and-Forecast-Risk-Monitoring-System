@@ -711,64 +711,7 @@
   left: 100%;
 }
 
-/* Back Button Styles - System styling */
-.jbr-back-button {
-  position: absolute;
-  top: -0.5rem;
-  right: 2rem;
-  z-index: 1100;
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(51, 65, 85, 0.9) 100%);
-  color: #e2e8f0;
-  border: 1px solid rgba(6, 182, 212, 0.4);
-  padding: 0.75rem 1.5rem;
-  border-radius: 16px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  backdrop-filter: blur(15px);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  box-shadow: 
-    0 4px 15px rgba(0, 0, 0, 0.3),
-    0 2px 8px rgba(6, 182, 212, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  position: relative;
-  overflow: hidden;
-}
 
-.jbr-back-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.3), transparent);
-  transition: left 0.6s ease;
-}
-
-.jbr-back-button:hover::before {
-  left: 100%;
-}
-
-.jbr-back-button:hover {
-  background: linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(8, 145, 178, 0.15) 100%);
-  border-color: rgba(6, 182, 212, 0.6);
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 
-    0 8px 25px rgba(0, 0, 0, 0.4),
-    0 4px 15px rgba(6, 182, 212, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.jbr-back-button:active {
-  transform: translateY(-1px) scale(0.98);
-  transition: transform 0.1s ease;
-}
-
-/* Home Button Icon Styles */
 .home-button {
   padding: 1rem;
   width: 56px;
@@ -804,13 +747,7 @@
   height: 24px;
 }
 
-.jbr-back-button:hover .home-icon {
-  color: #67e8f9;
-  transform: scale(1.1);
-  filter: drop-shadow(0 4px 8px rgba(6, 182, 212, 0.5));
-}
 
-/* Pulsing animation for better visibility */
 .home-button {
   animation: homePulse 3s ease-in-out infinite;
 }
@@ -852,6 +789,14 @@
   gap: 1rem;
   padding-top: 2rem;
   border-top: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+/* Ensure the button group stays on the right */
+.jbr-nav-buttons > div:last-child {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0;
 }
 
 /* Clear Form Button - System styling */
@@ -896,7 +841,7 @@
   transition: all 0.3s ease;
   box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3);
   letter-spacing: 0.5px;
-  margin-left: auto;
+  margin-left: 0;
 }
 
 .next-button:hover,
@@ -915,6 +860,41 @@
 .submit-button:disabled:hover {
   transform: none;
   box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3);
+}
+
+/* Back Button - Same style as Next Button - Connected Design */
+/* More specific selector to override global .back-button styles */
+.jbr-nav-buttons .back-button {
+  padding: 0.75rem 2rem !important;
+  background: linear-gradient(135deg, #64748b, #475569) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 20px rgba(100, 116, 139, 0.3) !important;
+  letter-spacing: 0.5px !important;
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  position: static !important; /* Override any absolute positioning */
+  left: auto !important; /* Override any left positioning */
+  top: auto !important; /* Override any top positioning */
+}
+
+.jbr-nav-buttons .back-button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 30px rgba(100, 116, 139, 0.4) !important;
+  background: linear-gradient(135deg, #475569, #334155) !important;
+}
+
+/* Ensure connected buttons have no gap */
+.jbr-nav-buttons > div:last-child {
+  margin-left: auto;
+  display: flex;
+  gap: 0;
 }
 
 /* Remove old sidebar styles - replaced with new system styling above */
@@ -958,24 +938,7 @@
   border: 1px solid rgba(6, 182, 212, 0.2);
 }
 
-.jbr-wizard-container.dark-mode .jbr-back-button {
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(51, 65, 85, 0.9) 100%);
-  color: #e2e8f0;
-  border: 2px solid rgba(6, 182, 212, 0.4);
-  box-shadow: 
-    0 4px 15px rgba(0, 0, 0, 0.4),
-    0 2px 8px rgba(6, 182, 212, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
 
-.jbr-wizard-container.dark-mode .jbr-back-button:hover {
-  background: linear-gradient(135deg, rgba(6, 182, 212, 0.25) 0%, rgba(8, 145, 178, 0.2) 100%);
-  border-color: rgba(6, 182, 212, 0.7);
-  box-shadow: 
-    0 8px 25px rgba(0, 0, 0, 0.5),
-    0 4px 15px rgba(6, 182, 212, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
 
 .jbr-wizard-container.dark-mode .home-button {
   background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(8, 145, 178, 0.1) 100%);
@@ -987,10 +950,7 @@
   filter: drop-shadow(0 2px 6px rgba(6, 182, 212, 0.4));
 }
 
-.jbr-wizard-container.dark-mode .jbr-back-button:hover .home-icon {
-  color: #67e8f9;
-  filter: drop-shadow(0 4px 12px rgba(6, 182, 212, 0.6));
-}
+
 
 .jbr-wizard-container.dark-mode .clear-form-button {
   background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);

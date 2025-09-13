@@ -360,6 +360,10 @@ function HRWizard() {
     if (step < formSteps.length - 1) setStep(step + 1);
   };
 
+  const handleBack = () => {
+    if (step > 0) setStep(step - 1);
+  };
+
   // Data change handler
   const handleFormChange = (data) => {
     setFormState(prev => ({ ...prev, [currentKey]: data }));
@@ -1154,7 +1158,7 @@ function HRWizard() {
             boxShadow: '0 8px 25px rgba(61, 82, 160, 0.2)'
           }}
         >
-          <span style={{ marginRight: 8, fontSize: 18 }}>←</span>Back
+          <span style={{ marginRight: 8, fontSize: 18 }}>←</span>Home
         </button>
   <div className="header-container">
           <div className="header-card">
@@ -1169,27 +1173,58 @@ function HRWizard() {
             isDarkMode={isDarkMode}
           />
           <div className="hrwizard-nav-btns" style={{ marginTop: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
-            {!isEditMode && (
-              <button 
-                onClick={clearFormData} 
-                className="clear-form-button"
-                title="Clear all form data"
-              >
-                Clear Form
-              </button>
-            )}
-            {step < formSteps.length - 1 ? (
-              <button onClick={handleNext} className="next-button" style={{ marginLeft: 'auto' }}>Next</button>
-            ) : (
-              <button 
-                onClick={handleFinalSubmit} 
-                className="submit-button" 
-                style={{ marginLeft: 'auto' }}
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
-              </button>
-            )}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              {!isEditMode && (
+                <button 
+                  onClick={clearFormData} 
+                  className="clear-form-button"
+                  title="Clear all form data"
+                >
+                  Clear Form
+                </button>
+              )}
+            </div>
+            
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              {/* Navigation buttons - Back and Next should be connected */}
+              {step > 0 && (
+                <button 
+                  onClick={handleBack} 
+                  className="back-button"
+                  title="Go to previous step"
+                  style={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
+                >
+                  <span style={{ marginRight: 6, fontSize: 16 }}>←</span>
+                  Back
+                </button>
+              )}
+              
+              {step < formSteps.length - 1 ? (
+                <button 
+                  onClick={handleNext} 
+                  className="next-button"
+                  style={{ 
+                    borderTopLeftRadius: step > 0 ? 0 : 14, 
+                    borderBottomLeftRadius: step > 0 ? 0 : 14 
+                  }}
+                >
+                  Next
+                  <span style={{ marginLeft: 6, fontSize: 16 }}>→</span>
+                </button>
+              ) : (
+                <button 
+                  onClick={handleFinalSubmit} 
+                  className="submit-button" 
+                  disabled={isSubmitting}
+                  style={{ 
+                    borderTopLeftRadius: step > 0 ? 0 : 14, 
+                    borderBottomLeftRadius: step > 0 ? 0 : 14 
+                  }}
+                >
+                  {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </div>

@@ -12,6 +12,11 @@ use App\Http\Controllers\HrADrugsHistoryController;
 use App\Http\Controllers\HrBPhysicalExaminationController;
 use App\Http\Controllers\HrCTbScreeningController;
 use App\Http\Controllers\HrCTbConclusionController;
+use App\Http\Controllers\AuthController;
+
+// Authentication routes
+Route::post('auth/register', [AuthController::class, 'register']);
+Route::post('auth/login', [AuthController::class, 'login']);
 
 Route::apiResource('jbr-info', JbrInfoController::class);
 Route::apiResource('jbr-offenses', JbrOffenseController::class);

@@ -60,7 +60,124 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
         </div>
         <div>
           <label className="form-label">Date of Birth</label>
-          <input type="date" name="dateOfBirth" value={formData.dateOfBirth || ''} onChange={handleInputChange} className="form-input" />
+          <div style={{ 
+            display: 'flex', 
+            gap: '12px', 
+            alignItems: 'center',
+            flexWrap: 'wrap'
+          }}>
+            {/* Month Dropdown */}
+            <div style={{ flex: '1' }}>
+              <select 
+                name="birthMonth"
+                value={formData.dateOfBirth && formData.dateOfBirth.includes('-') ? formData.dateOfBirth.split('-')[0] : ''}
+                onChange={(e) => {
+                  const month = e.target.value;
+                  const currentDate = formData.dateOfBirth || '';
+                  const parts = currentDate.includes('-') ? currentDate.split('-') : ['', '', ''];
+                  const day = parts[1] || '';
+                  const year = parts[2] || '';
+                  
+                  // Update with new month, keep existing day and year
+                  let newDate = '';
+                  if (month || day || year) {
+                    newDate = `${month || ''}-${day || ''}-${year || ''}`;
+                  }
+                  handleInputChange({ target: { name: 'dateOfBirth', value: newDate } });
+                }}
+                className="form-input"
+                style={{ width: '100%' }}
+              >
+                <option value="">Select Month</option>
+                <option value="01">01 - January</option>
+                <option value="02">02 - February</option>
+                <option value="03">03 - March</option>
+                <option value="04">04 - April</option>
+                <option value="05">05 - May</option>
+                <option value="06">06 - June</option>
+                <option value="07">07 - July</option>
+                <option value="08">08 - August</option>
+                <option value="09">09 - September</option>
+                <option value="10">10 - October</option>
+                <option value="11">11 - November</option>
+                <option value="12">12 - December</option>
+              </select>
+            </div>
+            
+            {/* Day Dropdown */}
+            <div style={{ flex: '1' }}>
+              <select 
+                name="birthDay"
+                value={formData.dateOfBirth && formData.dateOfBirth.includes('-') ? formData.dateOfBirth.split('-')[1] : ''}
+                onChange={(e) => {
+                  const day = e.target.value;
+                  const currentDate = formData.dateOfBirth || '';
+                  const parts = currentDate.includes('-') ? currentDate.split('-') : ['', '', ''];
+                  const month = parts[0] || '';
+                  const year = parts[2] || '';
+                  
+                  // Update with new day, keep existing month and year
+                  let newDate = '';
+                  if (month || day || year) {
+                    newDate = `${month || ''}-${day || ''}-${year || ''}`;
+                  }
+                  handleInputChange({ target: { name: 'dateOfBirth', value: newDate } });
+                }}
+                className="form-input"
+                style={{ width: '100%' }}
+              >
+                <option value="">Day</option>
+                {Array.from({ length: 31 }, (_, i) => {
+                  const day = (i + 1).toString().padStart(2, '0');
+                  return <option key={day} value={day}>{day}</option>;
+                })}
+              </select>
+            </div>
+            
+            {/* Year Dropdown */}
+            <div style={{ flex: '1' }}>
+              <select 
+                name="birthYear"
+                value={formData.dateOfBirth && formData.dateOfBirth.includes('-') ? formData.dateOfBirth.split('-')[2] : ''}
+                onChange={(e) => {
+                  const year = e.target.value;
+                  const currentDate = formData.dateOfBirth || '';
+                  const parts = currentDate.includes('-') ? currentDate.split('-') : ['', '', ''];
+                  const month = parts[0] || '';
+                  const day = parts[1] || '';
+                  
+                  // Update with new year, keep existing month and day
+                  let newDate = '';
+                  if (month || day || year) {
+                    newDate = `${month || ''}-${day || ''}-${year || ''}`;
+                  }
+                  handleInputChange({ target: { name: 'dateOfBirth', value: newDate } });
+                }}
+                className="form-input"
+                style={{ width: '100%' }}
+              >
+                <option value="">Year</option>
+                {Array.from({ length: 126 }, (_, i) => {
+                  const year = 2025 - i; // From 2025 down to 1900
+                  return <option key={year} value={year}>{year}</option>;
+                })}
+              </select>
+            </div>
+          </div>
+          {formData.dateOfBirth && formData.dateOfBirth.includes('-') && (
+            <div style={{ 
+              fontSize: '13px', 
+              color: '#10b981', 
+              marginTop: '6px',
+              fontWeight: '500',
+              padding: '4px 8px',
+              backgroundColor: 'rgba(16, 185, 129, 0.1)',
+              borderRadius: '4px',
+              display: 'inline-block'
+            }}>
+              ✓ Selected: {formData.dateOfBirth}
+            </div>
+          )}
         </div>
         <div>
           <label className="form-label">Place of Birth</label>
@@ -84,7 +201,17 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
         </div>
         <div>
           <label className="form-label">No. of Children</label>
-          <input type="number" name="noOfChildren" value={formData.noOfChildren || ''} onChange={handleInputChange} className="form-input" />
+          <input
+            type="text"
+            name="noOfChildren"
+            value={formData.noOfChildren || ''}
+            onChange={e => {
+              // Only allow positive numbers
+              let val = e.target.value.replace(/[^0-9]/g, '');
+              handleInputChange({ target: { name: 'noOfChildren', value: val } });
+            }}
+            className="form-input"
+          />
         </div>
         <div>
           <label className="form-label">Husband/Wife</label>
@@ -128,7 +255,17 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
         </div>
         <div>
           <label className="form-label">Age</label>
-          <input type="number" name="age" value={formData.age || ''} onChange={handleInputChange} className="form-input" />
+          <input
+            type="text"
+            name="age"
+            value={formData.age || ''}
+            onChange={e => {
+              // Only allow positive numbers
+              let val = e.target.value.replace(/[^0-9]/g, '');
+              handleInputChange({ target: { name: 'age', value: val } });
+            }}
+            className="form-input"
+          />
         </div>
         <div>
           <label className="form-label">Race</label>

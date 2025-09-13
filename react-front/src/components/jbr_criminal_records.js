@@ -1,9 +1,26 @@
 
 import React from 'react';
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
 import '../css/jbr_info.css';
 import '../css/jbr_criminal_records.css';
 
 function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode = false }) {
+  // Helper to convert yyyy-mm-dd string to Date object
+  const parseDate = (str) => {
+    if (!str) return null;
+    const [year, month, day] = str.split('-');
+    if (!year || !month || !day) return null;
+    return new Date(`${month}/${day}/${year}`);
+  };
+  // Helper to format Date object to yyyy-mm-dd string
+  const formatDate = (date) => {
+    if (!date) return '';
+    const mm = String(date.getMonth() + 1).padStart(2, '0');
+    const dd = String(date.getDate()).padStart(2, '0');
+    const yyyy = date.getFullYear();
+    return `${yyyy}-${mm}-${dd}`;
+  };
   const records = data?.records && data.records.length > 0 ? data.records : [{ caseNo: '', offense: '', court: '', sentence: '', dateArrested: '', dateRelease: '', authority: '' }];
   const remanded = data?.remanded && data.remanded.length > 0 ? data.remanded : [{ letter: 'a', sc: '', br: '' }];
 
@@ -27,6 +44,7 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
     const updated = remanded.filter((_, i) => i !== idx);
     if (onChange) onChange({ records, remanded: updated });
   };
+
 
   const handleRecordChange = (idx, e) => {
     const { name, value } = e.target;
@@ -64,8 +82,40 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
                 <td><input type="text" name="offense" value={rec.offense} onChange={e => handleRecordChange(idx, e)} className="form-input" /></td>
                 <td><input type="text" name="court" value={rec.court} onChange={e => handleRecordChange(idx, e)} className="form-input" /></td>
                 <td><input type="text" name="sentence" value={rec.sentence} onChange={e => handleRecordChange(idx, e)} className="form-input" /></td>
-                <td><input type="date" name="dateArrested" value={rec.dateArrested} onChange={e => handleRecordChange(idx, e)} className="form-input" /></td>
-                <td><input type="date" name="dateRelease" value={rec.dateRelease} onChange={e => handleRecordChange(idx, e)} className="form-input" /></td>
+                <td>
+                  <DatePicker
+                    selected={parseDate(rec.dateArrested)}
+                    onChange={date => {
+                      const updated = records.map((r, i) => i === idx ? { ...r, dateArrested: formatDate(date) } : r);
+                      if (onChange) onChange({ records: updated, remanded });
+                    }}
+                    dateFormat="MM/dd/yyyy"
+                    placeholderText="MM/DD/YYYY"
+                    className="form-input"
+                    showMonthDropdown
+                    showYearDropdown
+                    dropdownMode="select"
+                    autoComplete="off"
+                    customInput={<input className="form-input" style={{ textAlign: 'center' }} readOnly />}
+                  />
+                </td>
+                <td>
+                  <DatePicker
+                    selected={parseDate(rec.dateRelease)}
+                    onChange={date => {
+                      const updated = records.map((r, i) => i === idx ? { ...r, dateRelease: formatDate(date) } : r);
+                      if (onChange) onChange({ records: updated, remanded });
+                    }}
+                    dateFormat="MM/dd/yyyy"
+                    placeholderText="MM/DD/YYYY"
+                    className="form-input"
+                    showMonthDropdown
+                    showYearDropdown
+                    dropdownMode="select"
+                    autoComplete="off"
+                    customInput={<input className="form-input" style={{ textAlign: 'center' }} readOnly />}
+                  />
+                </td>
                 <td><input type="text" name="authority" value={rec.authority} onChange={e => handleRecordChange(idx, e)} className="form-input" /></td>
                 <td>
                   {records.length > 1 && (
