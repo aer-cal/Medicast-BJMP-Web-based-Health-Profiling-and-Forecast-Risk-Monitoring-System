@@ -65,15 +65,6 @@ function HRWizard() {
     return {};
   });
 
-  // Dark mode state
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const savedTheme = localStorage.getItem('hr-theme');
-    return savedTheme === 'dark';
-  });
-  
-  // Animation state for toggle
-  const [isToggling, setIsToggling] = useState(false);
-  
   // Loading state for form submission
   const [isSubmitting, setIsSubmitting] = useState(false);
   
@@ -128,7 +119,6 @@ function HRWizard() {
   // Initialize form state with data if in edit mode
   useEffect(() => {
     if (isEditMode && initialData) {
-      console.log('Setting HR form state with edit data:', initialData);
       // Convert backend data to frontend format
       const convertedData = convertBackendToFrontend(initialData);
       setFormState(convertedData);
@@ -349,19 +339,6 @@ function HRWizard() {
       return () => clearTimeout(timer);
     }
   }, [formState, isEditMode]);
-
-  // Toggle dark mode with animation
-  const toggleDarkMode = () => {
-    setIsToggling(true);
-    const newMode = !isDarkMode;
-    setIsDarkMode(newMode);
-    localStorage.setItem('hr-theme', newMode ? 'dark' : 'light');
-    
-    // Remove animation class after animation completes
-    setTimeout(() => {
-      setIsToggling(false);
-    }, 600);
-  };
 
   const CurrentForm = formSteps[step].component;
   const currentKey = formSteps[step].key;
@@ -924,7 +901,6 @@ function HRWizard() {
       
       if (isEditMode) {
         // Update existing HR info record
-        console.log('Updating PDL Info:', mapHrInfoFields(formState.basic));
         const hrInfoRes = await fetch(`http://localhost:8000/api/hr-info/${initialData.id}`, {
           method: 'PUT',
           headers: { 
@@ -942,12 +918,9 @@ function HRWizard() {
           throw new Error('Failed to update PDL Information: ' + errorText);
         }
         
-        const jsonResponse = await hrInfoRes.json();
         hr_info_id = initialData.id; // Use the existing ID
-        console.log('Updated PDL Info response:', jsonResponse);
       } else {
         // Create new HR info record
-        console.log('Creating PDL Info:', mapHrInfoFields(formState.basic));
         const hrInfoRes = await fetch('http://localhost:8000/api/hr-info', {
           method: 'POST',
           headers: { 
@@ -967,7 +940,6 @@ function HRWizard() {
         
         const jsonResponse = await hrInfoRes.json();
         hr_info_id = jsonResponse.id;
-        console.log('Created PDL Info response:', jsonResponse);
       }
 
       // Helper function for making API calls (both create and update)
@@ -999,20 +971,15 @@ function HRWizard() {
 
       // 2. Submit/Update Medical History
       if (formState.assessment) {
-        console.log('Submitting Medical History:', formState.assessment);
         const mappedMedicalData = mapMedicalHistoryFields(formState.assessment);
-        console.log('Mapped Medical History Data:', mappedMedicalData);
         
         const medicalHistoryId = isEditMode ? initialData.hr_a_medical_history?.id : null;
-        const medicalHistoryResponse = await submitData('hr-a-medical-history', mappedMedicalData, medicalHistoryId);
-        console.log('Medical History Response:', medicalHistoryResponse);
+        await submitData('hr-a-medical-history', mappedMedicalData, medicalHistoryId);
       }
 
       // 3. Submit/Update Psychiatric History
       if (formState.psychiatric) {
-        console.log('Submitting Psychiatric History:', formState.psychiatric);
         const mappedPsychiatricData = mapPsychiatricHistoryFields(formState.psychiatric);
-        console.log('Mapped Psychiatric History Data:', mappedPsychiatricData);
         
         const psychiatricHistoryId = isEditMode ? initialData.hr_a_psychiatric_history?.id : null;
         await submitData('hr-a-psychiatric-history', mappedPsychiatricData, psychiatricHistoryId);
@@ -1021,7 +988,6 @@ function HRWizard() {
       // 4. Submit/Update Drugs History
       if (formState.drugs) {
         const mappedDrugsData = mapDrugsHistoryFields(formState.drugs);
-        console.log('Submitting Drugs History:', mappedDrugsData);
         
         const drugsHistoryId = isEditMode ? initialData.hr_a_drugs_history?.id : null;
         await submitData('hr-a-drugs-history', mappedDrugsData, drugsHistoryId);
@@ -1030,7 +996,6 @@ function HRWizard() {
       // 5. Submit/Update Physical Exam
       if (formState.physical) {
         const mappedPhysicalData = mapPhysicalExaminationFields(formState.physical);
-        console.log('Submitting Physical Exam:', mappedPhysicalData);
         
         const physicalExamId = isEditMode ? initialData.hr_b_physical_examination?.id : null;
         await submitData('hr-b-physical-examination', mappedPhysicalData, physicalExamId);
@@ -1039,7 +1004,6 @@ function HRWizard() {
       // 6. Submit/Update TB Screening
       if (formState.tb) {
         const mappedTBData = mapTBScreeningFields(formState.tb);
-        console.log('Submitting TB Screening:', mappedTBData);
         
         const tbScreeningId = isEditMode ? initialData.hr_c_tb_screening?.id : null;
         await submitData('hr-c-tb-screening', mappedTBData, tbScreeningId);
@@ -1048,7 +1012,6 @@ function HRWizard() {
       // 7. Submit/Update TB Conclusion
       if (formState.tb_conclusion) {
         const mappedTBConclusionData = mapTBConclusionFields(formState.tb_conclusion);
-        console.log('Submitting TB Conclusion:', mappedTBConclusionData);
         
         const tbConclusionId = isEditMode ? initialData.hr_c_tb_conclusion?.id : null;
         await submitData('hr-c-tb-conclusion', mappedTBConclusionData, tbConclusionId);
@@ -1122,7 +1085,7 @@ function HRWizard() {
   };
 
   return (
-    <div className={`hr-wizard-container ${isDarkMode ? 'dark-mode' : 'light-mode'}`} style={{ display: 'flex', minHeight: '100vh' }}>
+    <div className="hr-wizard-container dark-mode">
       {/* System Header - Same as JBR Wizard */}
       <header className="system-header">
         <div className="header-left">
@@ -1149,15 +1112,6 @@ function HRWizard() {
           </div>
         </div>
       </header>
-
-      {/* Theme Toggle */}
-      <div className="theme-toggle-container">
-        <button className="theme-toggle" onClick={toggleDarkMode}>
-          <span className={`toggle-slider ${isDarkMode ? 'dark' : 'light'} ${isToggling ? 'changing' : ''}`}>
-            {isDarkMode ? '🌙' : '☀️'}
-          </span>
-        </button>
-      </div>
 
       {/* Auto-save indicator */}
       {!isEditMode && showAutoSaveIndicator && (
@@ -1194,7 +1148,7 @@ function HRWizard() {
             <CurrentForm
               values={formState[currentKey] || {}}
               onChange={handleFormChange}
-              isDarkMode={isDarkMode}
+              isDarkMode={true}
             />
             <div className="hrwizard-nav-btns jbr-nav-buttons">
               {!isEditMode && (
