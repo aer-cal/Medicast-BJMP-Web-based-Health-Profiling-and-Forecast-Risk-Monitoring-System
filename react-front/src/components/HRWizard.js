@@ -26,6 +26,17 @@ function HRWizard() {
   // Get edit mode data from navigation state
   const { mode, initialData } = location.state || {};
   const isEditMode = mode === 'edit';
+  
+  // System header time state
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  // Update time every second for system header
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   // Load step from localStorage or default to 0
   const [step, setStep] = useState(() => {
@@ -1112,6 +1123,33 @@ function HRWizard() {
 
   return (
     <div className={`hr-wizard-container ${isDarkMode ? 'dark-mode' : 'light-mode'}`} style={{ display: 'flex', minHeight: '100vh' }}>
+      {/* System Header - Same as JBR Wizard */}
+      <header className="system-header">
+        <div className="header-left">
+          <div className="system-logo">
+            <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className="system-logo-img" />
+            <div className="system-title">
+              <h1>BJMP Management System</h1>
+              <p>Bureau of Jail Management and Penology</p>
+            </div>
+          </div>
+        </div>
+        <div className="header-right">
+          <div className="system-info">
+            <div className="system-time">{currentTime.toLocaleTimeString()}</div>
+            <div className="system-user">Administrator</div>
+          </div>
+          <div className="profile-section">
+            <div className="profile-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16 14 12 14Z" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </header>
+
       {/* Theme Toggle */}
       <div className="theme-toggle-container">
         <button className="theme-toggle" onClick={toggleDarkMode}>
@@ -1129,51 +1167,36 @@ function HRWizard() {
         </div>
       )}
       
-      <div className="jbr-info-sidebar" style={{ display: 'flex', flexDirection: 'column', height: '100vh', justifyContent: 'space-between', zIndex: 1200, overflow: 'visible' }}>
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          {formSteps.map((stepObj, idx) => (
+      {/* HR Content Wrapper */}
+      <div className="hr-content-wrapper">
+        <div className="jbr-info-sidebar jbr-sidebar">
+          <div className="jbr-sidebar-inner">
             <button
-              key={stepObj.key}
-              className={`tab-button${step === idx ? ' active' : ''}`}
-              onClick={() => setStep(idx)}
-              style={{ marginBottom: idx !== formSteps.length - 1 ? 12 : 0 }}
+              className="tab-button home-tab-button"
+              onClick={() => navigate('/')}
+              title="Home"
             >
-              {stepObj.label}
+              Home
             </button>
-          ))}
-        </div>
-      </div>
-      <div style={{ flex: 1, padding: '40px 0 40px 0', minHeight: '100vh', paddingLeft: 280, position: 'relative' }}>
-        {/* Fixed Back Button (like JBR) */}
-        <button
-          onClick={() => navigate('/')}
-          className="back-button jbrwizard-back-btn"
-          style={{
-            position: 'fixed',
-            top: 32,
-            left: 300,
-            zIndex: 1100,
-            marginLeft: 0,
-            marginTop: 0,
-            boxShadow: '0 8px 25px rgba(61, 82, 160, 0.2)'
-          }}
-        >
-          <span style={{ marginRight: 8, fontSize: 18 }}>←</span>Home
-        </button>
-  <div className="header-container">
-          <div className="header-card">
-            <h1 className="main-title">BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h1>
-            <div className="sub-title">PDL HEALTH RECORD</div>
+            {formSteps.map((stepObj, idx) => (
+              <button
+                key={stepObj.key}
+                className={`tab-button${step === idx ? ' active' : ''} ${idx !== formSteps.length - 1 ? 'jbr-step-button' : ''}`}
+                onClick={() => setStep(idx)}
+              >
+                {stepObj.label}
+              </button>
+            ))}
           </div>
         </div>
-  <div className="form-container">
-          <CurrentForm
-            values={formState[currentKey] || {}}
-            onChange={handleFormChange}
-            isDarkMode={isDarkMode}
-          />
-          <div className="hrwizard-nav-btns" style={{ marginTop: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <div className="jbr-main-content">
+          <div className="form-container">
+            <CurrentForm
+              values={formState[currentKey] || {}}
+              onChange={handleFormChange}
+              isDarkMode={isDarkMode}
+            />
+            <div className="hrwizard-nav-btns jbr-nav-buttons">
               {!isEditMode && (
                 <button 
                   onClick={clearFormData} 
@@ -1183,47 +1206,54 @@ function HRWizard() {
                   Clear Form
                 </button>
               )}
-            </div>
-            
-            <div style={{ display: 'flex', alignItems: 'center' }}>
-              {/* Navigation buttons - Back and Next should be connected */}
-              {step > 0 && (
-                <button 
-                  onClick={handleBack} 
-                  className="back-button"
-                  title="Go to previous step"
-                  style={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
-                >
-                  <span style={{ marginRight: 6, fontSize: 16 }}>←</span>
-                  Back
-                </button>
-              )}
               
-              {step < formSteps.length - 1 ? (
-                <button 
-                  onClick={handleNext} 
-                  className="next-button"
-                  style={{ 
-                    borderTopLeftRadius: step > 0 ? 0 : 14, 
-                    borderBottomLeftRadius: step > 0 ? 0 : 14 
-                  }}
-                >
-                  Next
-                  <span style={{ marginLeft: 6, fontSize: 16 }}>→</span>
-                </button>
-              ) : (
-                <button 
-                  onClick={handleFinalSubmit} 
-                  className="submit-button" 
-                  disabled={isSubmitting}
-                  style={{ 
-                    borderTopLeftRadius: step > 0 ? 0 : 14, 
-                    borderBottomLeftRadius: step > 0 ? 0 : 14 
-                  }}
-                >
-                  {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
-                </button>
-              )}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0' }}>
+                {/* Back Button - Only show when not on first step, positioned right beside next button */}
+                {step > 0 && (
+                  <button 
+                    onClick={handleBack} 
+                    className="back-button"
+                    title="Go to previous step"
+                    style={{ 
+                      borderTopRightRadius: 0, 
+                      borderBottomRightRadius: 0,
+                      marginRight: 0
+                    }}
+                  >
+                    <span style={{ marginRight: 6, fontSize: 16 }}>←</span>
+                    Back
+                  </button>
+                )}
+                
+                {/* Next/Submit Button */}
+                {step < formSteps.length - 1 ? (
+                  <button 
+                    onClick={handleNext} 
+                    className="next-button"
+                    style={{ 
+                      borderTopLeftRadius: step > 0 ? 0 : 14, 
+                      borderBottomLeftRadius: step > 0 ? 0 : 14,
+                      marginLeft: 0
+                    }}
+                  >
+                    Next
+                    <span style={{ marginLeft: 6, fontSize: 16 }}>→</span>
+                  </button>
+                ) : (
+                  <button 
+                    onClick={handleFinalSubmit} 
+                    className="submit-button"
+                    disabled={isSubmitting}
+                    style={{ 
+                      borderTopLeftRadius: step > 0 ? 0 : 14, 
+                      borderBottomLeftRadius: step > 0 ? 0 : 14,
+                      marginLeft: 0
+                    }}
+                  >
+                    {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>
