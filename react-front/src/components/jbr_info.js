@@ -11,317 +11,438 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
   };
 
   return (
-    <div className={`form-container ${isDarkMode ? 'dark-mode' : ''}`}>
-  {/* Removed internal Back button; handled by wizard */}
-      <h3 className="section-title"><span className="section-accent"></span>Personal Information</h3>
-      <div className="form-grid">
-        <div>
-          <label className="form-label">Last Name</label>
-          <input type="text" name="lastName" value={formData.lastName || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">First Name</label>
-          <input type="text" name="firstName" value={formData.firstName || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Middle Name</label>
-          <input type="text" name="middleName" value={formData.middleName || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Alias/Nickname</label>
-          <input type="text" name="alias" value={formData.alias || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div style={{ gridColumn: '1 / -1' }}>
-          <label className="form-label">Present Address</label>
-          <input type="text" name="presentAddress" value={formData.presentAddress || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div style={{ gridColumn: '1 / -1' }}>
-          <label className="form-label">City/Provincial Address</label>
-          <input type="text" name="cityProvincialAddress" value={formData.cityProvincialAddress || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Telephone No/s</label>
-          <input
-            type="text"
-            name="telephone"
-            value={formData.telephone || ''}
-            onChange={e => {
-              // Only allow up to 12 digits
-              let val = e.target.value.replace(/[^0-9]/g, '');
-              if (val.length > 12) val = val.slice(0, 12);
-              handleInputChange({ target: { name: 'telephone', value: val } });
-            }}
-            className="form-input"
-            inputMode="numeric"
-            pattern="[0-9]*"
-            maxLength={12}
-            placeholder="Up to 12 digits"
-          />
-        </div>
-        <div>
-          <label className="form-label">Date of Birth</label>
-          <div style={{ 
-            display: 'flex', 
-            gap: '12px', 
-            alignItems: 'center',
-            flexWrap: 'wrap'
-          }}>
-            {/* Month Dropdown */}
-            <div style={{ flex: '1' }}>
-              <select 
-                name="birthMonth"
-                value={formData.dateOfBirth && formData.dateOfBirth.includes('-') ? formData.dateOfBirth.split('-')[0] : ''}
-                onChange={(e) => {
-                  const month = e.target.value;
-                  const currentDate = formData.dateOfBirth || '';
-                  const parts = currentDate.includes('-') ? currentDate.split('-') : ['', '', ''];
-                  const day = parts[1] || '';
-                  const year = parts[2] || '';
-                  
-                  // Update with new month, keep existing day and year
-                  let newDate = '';
-                  if (month || day || year) {
-                    newDate = `${month || ''}-${day || ''}-${year || ''}`;
-                  }
-                  handleInputChange({ target: { name: 'dateOfBirth', value: newDate } });
-                }}
-                className="form-input"
-                style={{ width: '100%' }}
-              >
-                <option value="">Select Month</option>
-                <option value="01">01 - January</option>
-                <option value="02">02 - February</option>
-                <option value="03">03 - March</option>
-                <option value="04">04 - April</option>
-                <option value="05">05 - May</option>
-                <option value="06">06 - June</option>
-                <option value="07">07 - July</option>
-                <option value="08">08 - August</option>
-                <option value="09">09 - September</option>
-                <option value="10">10 - October</option>
-                <option value="11">11 - November</option>
-                <option value="12">12 - December</option>
-              </select>
+    <div className="jail-booking-container">
+      <div className="content-wrapper">
+        {/* Header */}
+        
+
+        {/* Personal Information Section */}
+        <div className="form-section">
+          <div className="section-header">
+            <div className="section-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
             </div>
-            
-            {/* Day Dropdown */}
-            <div style={{ flex: '1' }}>
-              <select 
-                name="birthDay"
-                value={formData.dateOfBirth && formData.dateOfBirth.includes('-') ? formData.dateOfBirth.split('-')[1] : ''}
-                onChange={(e) => {
-                  const day = e.target.value;
-                  const currentDate = formData.dateOfBirth || '';
-                  const parts = currentDate.includes('-') ? currentDate.split('-') : ['', '', ''];
-                  const month = parts[0] || '';
-                  const year = parts[2] || '';
-                  
-                  // Update with new day, keep existing month and year
-                  let newDate = '';
-                  if (month || day || year) {
-                    newDate = `${month || ''}-${day || ''}-${year || ''}`;
-                  }
-                  handleInputChange({ target: { name: 'dateOfBirth', value: newDate } });
-                }}
-                className="form-input"
-                style={{ width: '100%' }}
-              >
-                <option value="">Day</option>
-                {Array.from({ length: 31 }, (_, i) => {
-                  const day = (i + 1).toString().padStart(2, '0');
-                  return <option key={day} value={day}>{day}</option>;
-                })}
-              </select>
+            <h2 className="section-title">Personal Information</h2>
+          </div>
+
+          <div className="form-grid">
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Last Name</label>
+                <input type="text" name="lastName" value={formData.lastName || ''} onChange={handleInputChange} className="form-input" placeholder="Enter last name" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">First Name</label>
+                <input type="text" name="firstName" value={formData.firstName || ''} onChange={handleInputChange} className="form-input" placeholder="Enter first name" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Middle Name</label>
+                <input type="text" name="middleName" value={formData.middleName || ''} onChange={handleInputChange} className="form-input" placeholder="Enter middle name" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Alias/Nickname</label>
+                <input type="text" name="alias" value={formData.alias || ''} onChange={handleInputChange} className="form-input" placeholder="Enter alias or nickname" />
+              </div>
             </div>
-            
-            {/* Year Dropdown */}
-            <div style={{ flex: '1' }}>
-              <select 
-                name="birthYear"
-                value={formData.dateOfBirth && formData.dateOfBirth.includes('-') ? formData.dateOfBirth.split('-')[2] : ''}
-                onChange={(e) => {
-                  const year = e.target.value;
-                  const currentDate = formData.dateOfBirth || '';
-                  const parts = currentDate.includes('-') ? currentDate.split('-') : ['', '', ''];
-                  const month = parts[0] || '';
-                  const day = parts[1] || '';
+
+            <div className="form-separator"></div>
+
+            <div className="form-row two-columns">
+              <div className="form-group">
+                <label className="form-label with-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" strokeWidth="2"/>
+                    <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Present Address
+                </label>
+                <input type="text" name="presentAddress" value={formData.presentAddress || ''} onChange={handleInputChange} className="form-input" placeholder="Enter current address" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">City/Provincial Address</label>
+                <input type="text" name="cityProvincialAddress" value={formData.cityProvincialAddress || ''} onChange={handleInputChange} className="form-input" placeholder="Enter city/provincial address" />
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label with-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Telephone No/s
+                </label>
+                <input
+                  type="text"
+                  name="telephone"
+                  value={formData.telephone || ''}
+                  onChange={e => {
+                    let val = e.target.value.replace(/[^0-9]/g, '');
+                    if (val.length > 12) val = val.slice(0, 12);
+                    handleInputChange({ target: { name: 'telephone', value: val } });
+                  }}
+                  className="form-input"
+                  placeholder="Up to 12 digits"
+                  maxLength={12}
+                />
+              </div>
+              
+              <div className="form-group date-group">
+                <label className="form-label with-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Date of Birth
+                </label>
+                <div className="date-inputs">
+                  <div className="select-wrapper">
+                    <select 
+                      name="birthMonth"
+                      value={formData.dateOfBirth && formData.dateOfBirth.includes('-') ? formData.dateOfBirth.split('-')[0] : ''}
+                      onChange={(e) => {
+                        const month = e.target.value;
+                        const currentDate = formData.dateOfBirth || '';
+                        const parts = currentDate.includes('-') ? currentDate.split('-') : ['', '', ''];
+                        const day = parts[1] || '';
+                        const year = parts[2] || '';
+                        
+                        let newDate = '';
+                        if (month || day || year) {
+                          newDate = `${month || ''}-${day || ''}-${year || ''}`;
+                        }
+                        handleInputChange({ target: { name: 'dateOfBirth', value: newDate } });
+                      }}
+                      className="form-select"
+                    >
+                      <option value="">Month</option>
+                      <option value="01">01 - January</option>
+                      <option value="02">02 - February</option>
+                      <option value="03">03 - March</option>
+                      <option value="04">04 - April</option>
+                      <option value="05">05 - May</option>
+                      <option value="06">06 - June</option>
+                      <option value="07">07 - July</option>
+                      <option value="08">08 - August</option>
+                      <option value="09">09 - September</option>
+                      <option value="10">10 - October</option>
+                      <option value="11">11 - November</option>
+                      <option value="12">12 - December</option>
+                    </select>
+                  </div>
                   
-                  // Update with new year, keep existing month and day
-                  let newDate = '';
-                  if (month || day || year) {
-                    newDate = `${month || ''}-${day || ''}-${year || ''}`;
-                  }
-                  handleInputChange({ target: { name: 'dateOfBirth', value: newDate } });
-                }}
-                className="form-input"
-                style={{ width: '100%' }}
-              >
-                <option value="">Year</option>
-                {Array.from({ length: 126 }, (_, i) => {
-                  const year = 2025 - i; // From 2025 down to 1900
-                  return <option key={year} value={year}>{year}</option>;
-                })}
-              </select>
+                  <div className="select-wrapper">
+                    <select 
+                      name="birthDay"
+                      value={formData.dateOfBirth && formData.dateOfBirth.includes('-') ? formData.dateOfBirth.split('-')[1] : ''}
+                      onChange={(e) => {
+                        const day = e.target.value;
+                        const currentDate = formData.dateOfBirth || '';
+                        const parts = currentDate.includes('-') ? currentDate.split('-') : ['', '', ''];
+                        const month = parts[0] || '';
+                        const year = parts[2] || '';
+                        
+                        let newDate = '';
+                        if (month || day || year) {
+                          newDate = `${month || ''}-${day || ''}-${year || ''}`;
+                        }
+                        handleInputChange({ target: { name: 'dateOfBirth', value: newDate } });
+                      }}
+                      className="form-select"
+                    >
+                      <option value="">Day</option>
+                      {Array.from({ length: 31 }, (_, i) => {
+                        const day = (i + 1).toString().padStart(2, '0');
+                        return <option key={day} value={day}>{day}</option>;
+                      })}
+                    </select>
+                  </div>
+                  
+                  <div className="select-wrapper">
+                    <select 
+                      name="birthYear"
+                      value={formData.dateOfBirth && formData.dateOfBirth.includes('-') ? formData.dateOfBirth.split('-')[2] : ''}
+                      onChange={(e) => {
+                        const year = e.target.value;
+                        const currentDate = formData.dateOfBirth || '';
+                        const parts = currentDate.includes('-') ? currentDate.split('-') : ['', '', ''];
+                        const month = parts[0] || '';
+                        const day = parts[1] || '';
+                        
+                        let newDate = '';
+                        if (month || day || year) {
+                          newDate = `${month || ''}-${day || ''}-${year || ''}`;
+                        }
+                        handleInputChange({ target: { name: 'dateOfBirth', value: newDate } });
+                      }}
+                      className="form-select"
+                    >
+                      <option value="">Year</option>
+                      {Array.from({ length: 126 }, (_, i) => {
+                        const year = 2025 - i;
+                        return <option key={year} value={year}>{year}</option>;
+                      })}
+                    </select>
+                  </div>
+                </div>
+                {formData.dateOfBirth && formData.dateOfBirth.includes('-') && (
+                  <div className="date-confirmation">
+                    <div className="confirmation-dot"></div>
+                    <span>Selected: {formData.dateOfBirth}</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="form-row three-columns">
+              <div className="form-group">
+                <label className="form-label">Place of Birth</label>
+                <input type="text" name="placeOfBirth" value={formData.placeOfBirth || ''} onChange={handleInputChange} className="form-input" placeholder="Enter place of birth" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label with-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="12" y1="17" x2="12" y2="21" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Occupation
+                </label>
+                <input type="text" name="occupation" value={formData.occupation || ''} onChange={handleInputChange} className="form-input" placeholder="Enter occupation" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Citizenship</label>
+                <input type="text" name="citizenship" value={formData.citizenship || ''} onChange={handleInputChange} className="form-input" placeholder="Enter citizenship" />
+              </div>
+            </div>
+
+            <div className="form-separator"></div>
+
+            <div className="form-row two-columns">
+              <div className="form-group">
+                <label className="form-label with-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Nearest Relative
+                </label>
+                <input type="text" name="nearestRelative" value={formData.nearestRelative || ''} onChange={handleInputChange} className="form-input" placeholder="Enter nearest relative" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Address of Relative</label>
+                <input type="text" name="addressOfRelative" value={formData.addressOfRelative || ''} onChange={handleInputChange} className="form-input" placeholder="Enter relative's address" />
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">No. of Children</label>
+                <input
+                  type="text"
+                  name="noOfChildren"
+                  value={formData.noOfChildren || ''}
+                  onChange={e => {
+                    let val = e.target.value.replace(/[^0-9]/g, '');
+                    handleInputChange({ target: { name: 'noOfChildren', value: val } });
+                  }}
+                  className="form-input"
+                  placeholder="0"
+                />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label with-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Husband/Wife
+                </label>
+                <input type="text" name="husbandWife" value={formData.husbandWife || ''} onChange={handleInputChange} className="form-input" placeholder="Enter spouse name" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Occupation (Spouse)</label>
+                <input type="text" name="spouseOccupation" value={formData.spouseOccupation || ''} onChange={handleInputChange} className="form-input" placeholder="Enter spouse occupation" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Address (Spouse)</label>
+                <input type="text" name="spouseAddress" value={formData.spouseAddress || ''} onChange={handleInputChange} className="form-input" placeholder="Enter spouse address" />
+              </div>
+            </div>
+
+            <div className="form-row two-columns">
+              <div className="form-group">
+                <label className="form-label">Place of Birth (Spouse)</label>
+                <input type="text" name="spousePlaceOfBirth" value={formData.spousePlaceOfBirth || ''} onChange={handleInputChange} className="form-input" placeholder="Enter spouse place of birth" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label with-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeWidth="2"/>
+                    <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" strokeWidth="2"/>
+                    <polyline points="10,9 9,9 8,9" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  GSIS/SSS/PAG-IBIG/TAN/TIN/CTC No
+                </label>
+                <input type="text" name="govIds" value={formData.govIds || ''} onChange={handleInputChange} className="form-input" placeholder="Enter government IDs" />
+              </div>
             </div>
           </div>
-          {formData.dateOfBirth && formData.dateOfBirth.includes('-') && (
-            <div style={{ 
-              fontSize: '13px', 
-              color: '#10b981', 
-              marginTop: '6px',
-              fontWeight: '500',
-              padding: '4px 8px',
-              backgroundColor: 'rgba(16, 185, 129, 0.1)',
-              borderRadius: '4px',
-              display: 'inline-block'
-            }}>
-              ✓ Selected: {formData.dateOfBirth}
+        </div>
+
+        {/* Physical & Demographic Information Section */}
+        <div className="form-section">
+          <div className="section-header">
+            <div className="section-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="2"/>
+              </svg>
             </div>
-          )}
-        </div>
-        <div>
-          <label className="form-label">Place of Birth</label>
-          <input type="text" name="placeOfBirth" value={formData.placeOfBirth || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Occupation</label>
-          <input type="text" name="occupation" value={formData.occupation || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Nearest Relative</label>
-          <input type="text" name="nearestRelative" value={formData.nearestRelative || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div style={{ gridColumn: '1 / -1' }}>
-          <label className="form-label">Address of Relative</label>
-          <input type="text" name="addressOfRelative" value={formData.addressOfRelative || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Citizenship</label>
-          <input type="text" name="citizenship" value={formData.citizenship || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">No. of Children</label>
-          <input
-            type="text"
-            name="noOfChildren"
-            value={formData.noOfChildren || ''}
-            onChange={e => {
-              // Only allow positive numbers
-              let val = e.target.value.replace(/[^0-9]/g, '');
-              handleInputChange({ target: { name: 'noOfChildren', value: val } });
-            }}
-            className="form-input"
-          />
-        </div>
-        <div>
-          <label className="form-label">Husband/Wife</label>
-          <input type="text" name="husbandWife" value={formData.husbandWife || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Occupation (Spouse)</label>
-          <input type="text" name="spouseOccupation" value={formData.spouseOccupation || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Address (Spouse)</label>
-          <input type="text" name="spouseAddress" value={formData.spouseAddress || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Place of Birth (Spouse)</label>
-          <input type="text" name="spousePlaceOfBirth" value={formData.spousePlaceOfBirth || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div style={{ gridColumn: '1 / -1' }}>
-          <label className="form-label">GSIS/SSS/PAG-IBIG/TAN/TIN/CTC No</label>
-          <input type="text" name="govIds" value={formData.govIds || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-      </div>
+            <h2 className="section-title">Physical & Demographic Information</h2>
+          </div>
 
-      <h3 className="section-title"><span className="section-accent"></span>Physical & Demographic Information</h3>
-      <div className="form-grid">
-        <div>
-          <label className="form-label">Civil Status</label>
-          <input type="text" name="civilStatus" value={formData.civilStatus || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Prison No</label>
-          <input type="text" name="prisonNo" value={formData.prisonNo || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Sex</label>
-          <select name="sex" value={formData.sex || ''} onChange={handleInputChange} className="form-input">
-            <option value="">Select</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-          </select>
-        </div>
-        <div>
-          <label className="form-label">Age</label>
-          <input
-            type="text"
-            name="age"
-            value={formData.age || ''}
-            onChange={e => {
-              // Only allow positive numbers
-              let val = e.target.value.replace(/[^0-9]/g, '');
-              handleInputChange({ target: { name: 'age', value: val } });
-            }}
-            className="form-input"
-          />
-        </div>
-        <div>
-          <label className="form-label">Race</label>
-          <input type="text" name="race" value={formData.race || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Hair</label>
-          <input type="text" name="hair" value={formData.hair || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Height</label>
-          <input type="text" name="height" value={formData.height || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Weight</label>
-          <input type="text" name="weight" value={formData.weight || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Eyes</label>
-          <input type="text" name="eyes" value={formData.eyes || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Blood Type</label>
-          <input type="text" name="bloodType" value={formData.bloodType || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Complexion</label>
-          <input type="text" name="complexion" value={formData.complexion || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Build</label>
-          <input type="text" name="build" value={formData.build || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div style={{ gridColumn: '1 / -1' }}>
-          <label className="form-label">Religion</label>
-          <input type="text" name="religion" value={formData.religion || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-      </div>
+          <div className="form-grid">
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Civil Status</label>
+                <input type="text" name="civilStatus" value={formData.civilStatus || ''} onChange={handleInputChange} className="form-input" placeholder="Enter civil status" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Prison No</label>
+                <input type="text" name="prisonNo" value={formData.prisonNo || ''} onChange={handleInputChange} className="form-input" placeholder="Enter prison number" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Sex</label>
+                <div className="select-wrapper">
+                  <select name="sex" value={formData.sex || ''} onChange={handleInputChange} className="form-select">
+                    <option value="">Select sex</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Age</label>
+                <input
+                  type="text"
+                  name="age"
+                  value={formData.age || ''}
+                  onChange={e => {
+                    let val = e.target.value.replace(/[^0-9]/g, '');
+                    handleInputChange({ target: { name: 'age', value: val } });
+                  }}
+                  className="form-input"
+                  placeholder="Enter age"
+                />
+              </div>
+            </div>
 
-      <h3 className="section-title"><span className="section-accent"></span>Other Information</h3>
-      <div className="form-grid">
-        <div>
-          <label className="form-label">Dialect Spoken</label>
-          <input type="text" name="dialectSpoken" value={formData.dialectSpoken || ''} onChange={handleInputChange} className="form-input" />
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Race</label>
+                <input type="text" name="race" value={formData.race || ''} onChange={handleInputChange} className="form-input" placeholder="Enter race" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Hair</label>
+                <input type="text" name="hair" value={formData.hair || ''} onChange={handleInputChange} className="form-input" placeholder="Enter hair description" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Height</label>
+                <input type="text" name="height" value={formData.height || ''} onChange={handleInputChange} className="form-input" placeholder="e.g., 5'8&quot;" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Weight</label>
+                <input type="text" name="weight" value={formData.weight || ''} onChange={handleInputChange} className="form-input" placeholder="e.g., 150 lbs" />
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Eyes</label>
+                <input type="text" name="eyes" value={formData.eyes || ''} onChange={handleInputChange} className="form-input" placeholder="Enter eye color" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Blood Type</label>
+                <input type="text" name="bloodType" value={formData.bloodType || ''} onChange={handleInputChange} className="form-input" placeholder="e.g., A+" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Complexion</label>
+                <input type="text" name="complexion" value={formData.complexion || ''} onChange={handleInputChange} className="form-input" placeholder="Enter complexion" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Build</label>
+                <input type="text" name="build" value={formData.build || ''} onChange={handleInputChange} className="form-input" placeholder="Enter body build" />
+              </div>
+            </div>
+
+            <div className="form-row single-column">
+              <div className="form-group">
+                <label className="form-label">Religion</label>
+                <input type="text" name="religion" value={formData.religion || ''} onChange={handleInputChange} className="form-input" placeholder="Enter religion" />
+              </div>
+            </div>
+          </div>
         </div>
-        <div>
-          <label className="form-label">Highest Educ'l Attainment</label>
-          <input type="text" name="education" value={formData.education || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Skill/s</label>
-          <input type="text" name="skills" value={formData.skills || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Gang Affiliation</label>
-          <input type="text" name="gangAffiliation" value={formData.gangAffiliation || ''} onChange={handleInputChange} className="form-input" />
+
+        {/* Other Information Section */}
+        <div className="form-section">
+          <div className="section-header">
+            <div className="section-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" stroke="currentColor" strokeWidth="2"/>
+                <path d="M6 12v5c3 0 5-1 7-5" stroke="currentColor" strokeWidth="2"/>
+              </svg>
+            </div>
+            <h2 className="section-title">Other Information</h2>
+          </div>
+
+          <div className="form-grid">
+            <div className="form-row">
+              <div className="form-group">
+                <label className="form-label">Dialect Spoken</label>
+                <input type="text" name="dialectSpoken" value={formData.dialectSpoken || ''} onChange={handleInputChange} className="form-input" placeholder="Enter dialect" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Highest Educ'l Attainment</label>
+                <input type="text" name="education" value={formData.education || ''} onChange={handleInputChange} className="form-input" placeholder="Enter education level" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Skill/s</label>
+                <input type="text" name="skills" value={formData.skills || ''} onChange={handleInputChange} className="form-input" placeholder="Enter skills" />
+              </div>
+              
+              <div className="form-group">
+                <label className="form-label">Gang Affiliation</label>
+                <input type="text" name="gangAffiliation" value={formData.gangAffiliation || ''} onChange={handleInputChange} className="form-input" placeholder="Enter gang affiliation" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

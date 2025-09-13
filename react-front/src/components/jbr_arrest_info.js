@@ -2,13 +2,7 @@ import React from 'react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import '../css/jbr_info.css';
-function formatDate(date) {
-  if (!date) return '';
-  const mm = String(date.getMonth() + 1).padStart(2, '0');
-  const dd = String(date.getDate()).padStart(2, '0');
-  const yyyy = date.getFullYear();
-  return `${mm}/${dd}/${yyyy}`;
-}
+import '../css/jbr_arrest_info.css';
 
 function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = false }) {
   const formData = data;
@@ -25,54 +19,183 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
   };
 
   return (
-    <div className="form-container">
-      <h3 className="section-title"><span className="section-accent"></span>Apprehension Data</h3>
-      <div className="form-grid">
-        <div>
-          <label className="form-label">Place of Arrest</label>
-          <input type="text" name="placeOfArrest" value={formData.placeOfArrest || ''} onChange={handleInputChange} className="form-input" />
+    <div className="jail-booking-container">
+      <div className="content-wrapper">
+        {/* Arrest Details Section */}
+        <div className="form-section">
+          <div className="section-header">
+            <div className="section-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="2"/>
+                <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2"/>
+              </svg>
+            </div>
+            <h2 className="section-title">Arrest Information</h2>
+          </div>
+
+          <div className="form-grid">
+            <div className="form-row two-columns">
+              <div className="form-group">
+                <label className="form-label with-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" strokeWidth="2"/>
+                    <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Place of Arrest
+                </label>
+                <input 
+                  type="text" 
+                  name="placeOfArrest" 
+                  value={formData.placeOfArrest || ''} 
+                  onChange={handleInputChange} 
+                  className="form-input"
+                  placeholder="Enter location where arrest occurred"
+                />
+              </div>
+              
+              <div className="form-group date-picker-group">
+                <label className="form-label with-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+                    <circle cx="8" cy="14" r="1" stroke="currentColor" strokeWidth="2"/>
+                    <circle cx="12" cy="14" r="1" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Time and Date of Arrest
+                </label>
+                <div className="modern-datepicker-wrapper">
+                  <DatePicker
+                    selected={formData.timeDateOfArrest ? new Date(formData.timeDateOfArrest) : null}
+                    onChange={date => handleDateChange('timeDateOfArrest', date)}
+                    showTimeSelect
+                    dateFormat="MM/dd/yyyy h:mm aa"
+                    wrapperClassName="form-input-wrapper"
+                    placeholderText="Select date and time"
+                    name="timeDateOfArrest"
+                    className="form-input modern-datepicker"
+                    showMonthDropdown
+                    showYearDropdown
+                    dropdownMode="select"
+                  />
+                  <div className="datepicker-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                      <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2"/>
+                      <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2"/>
+                      <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="form-row single-column">
+              <div className="form-group">
+                <label className="form-label with-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Arresting Officer/Unit
+                </label>
+                <input 
+                  type="text" 
+                  name="arrestingOfficer" 
+                  value={formData.arrestingOfficer || ''} 
+                  onChange={handleInputChange} 
+                  className="form-input"
+                  placeholder="Enter name of arresting officer or unit"
+                />
+              </div>
+            </div>
+
+            <div className="form-row single-column">
+              <div className="form-group">
+                <label className="form-label with-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeWidth="2"/>
+                    <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Circumstances Surrounding Arrest
+                </label>
+                <textarea 
+                  name="circumstances" 
+                  value={formData.circumstances || ''} 
+                  onChange={handleInputChange} 
+                  className="form-input form-textarea"
+                  placeholder="Describe the circumstances leading to the arrest"
+                  rows="3"
+                />
+              </div>
+            </div>
+          </div>
         </div>
-        <div>
-          <label className="form-label">Time and Date of Arrest</label>
-          <DatePicker
-            selected={formData.timeDateOfArrest ? new Date(formData.timeDateOfArrest) : null}
-            onChange={date => handleDateChange('timeDateOfArrest', date)}
-            showTimeSelect
-            dateFormat="MM/dd/yyyy h:mm aa"
-            wrapperClassName="form-input-wrapper"
-            placeholderText="MM/DD/YYYY HH:MM AM/PM"
-            name="timeDateOfArrest"
-            customInput={<input className="form-input" style={{width: '100%'}} value={formatDate(formData.timeDateOfArrest ? new Date(formData.timeDateOfArrest) : null)} readOnly />}
-            showMonthDropdown
-            showYearDropdown
-            dropdownMode="select"
-          />
-        </div>
-        <div>
-          <label className="form-label">Arresting Officer/Unit</label>
-          <input type="text" name="arrestingOfficer" value={formData.arrestingOfficer || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Circumstances Surrounding Arrest</label>
-          <input type="text" name="circumstances" value={formData.circumstances || ''} onChange={handleInputChange} className="form-input" />
-        </div>
-        <div>
-          <label className="form-label">Time and Date Received for Confinement</label>
-          <DatePicker
-            selected={formData.timeDateReceived ? new Date(formData.timeDateReceived) : null}
-            onChange={date => handleDateChange('timeDateReceived', date)}
-            showTimeSelect
-            dateFormat="MM/dd/yyyy h:mm aa"
-            wrapperClassName="form-input-wrapper"
-            placeholderText="MM/DD/YYYY HH:MM AM/PM"
-            name="timeDateReceived"
-            customInput={<input className="form-input" style={{width: '100%'}} value={formatDate(formData.timeDateReceived ? new Date(formData.timeDateReceived) : null)} readOnly />}
-            showMonthDropdown
-            showYearDropdown
-            dropdownMode="select"
-            popperPlacement="top"
-            portalId="confinement-datepicker-portal"
-          />
+
+        {/* Confinement Details Section */}
+        <div className="form-section">
+          <div className="section-header">
+            <div className="section-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="11" width="18" height="10" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                <circle cx="12" cy="16" r="1" stroke="currentColor" strokeWidth="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="2"/>
+              </svg>
+            </div>
+            <h2 className="section-title">Confinement Details</h2>
+          </div>
+
+          <div className="form-grid">
+            <div className="form-row single-column">
+              <div className="form-group date-picker-group">
+                <label className="form-label with-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+                    <circle cx="16" cy="14" r="1" stroke="currentColor" strokeWidth="2"/>
+                    <circle cx="12" cy="18" r="1" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Time and Date Received for Confinement
+                </label>
+                <div className="modern-datepicker-wrapper">
+                  <DatePicker
+                    selected={formData.timeDateReceived ? new Date(formData.timeDateReceived) : null}
+                    onChange={date => handleDateChange('timeDateReceived', date)}
+                    showTimeSelect
+                    dateFormat="MM/dd/yyyy h:mm aa"
+                    wrapperClassName="form-input-wrapper"
+                    placeholderText="Select date and time of confinement"
+                    name="timeDateReceived"
+                    className="form-input modern-datepicker"
+                    showMonthDropdown
+                    showYearDropdown
+                    dropdownMode="select"
+                    popperPlacement="top"
+                    portalId="confinement-datepicker-portal"
+                  />
+                  <div className="datepicker-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                      <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2"/>
+                      <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2"/>
+                      <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+                    </svg>
+                  </div>
+                </div>
+                {formData.timeDateReceived && (
+                  <div className="date-confirmation">
+                    <div className="confirmation-dot"></div>
+                    <span>Confinement time recorded</span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

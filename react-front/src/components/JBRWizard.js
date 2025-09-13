@@ -773,100 +773,127 @@ function JBRWizard() {
         </div>
       )}
       
-      {/* JBR Content Wrapper */}
-      <div className="jbr-content-wrapper">
-        <div className="jbr-info-sidebar jbr-sidebar">
-          <div className="jbr-sidebar-inner">
-            <button
-              className="tab-button home-tab-button"
-              onClick={() => navigate('/')}
-              title="Home"
-            >
-              Home
-            </button>
-            {formSteps.map((stepObj, idx) => (
-              <button
-                key={stepObj.key}
-                className={`tab-button${step === idx ? ' active' : ''} ${idx !== formSteps.length - 1 ? 'jbr-step-button' : ''}`}
-                onClick={() => setStep(idx)}
-              >
-                {stepObj.label}
-              </button>
-            ))}
+      {/* Dashboard Layout */}
+      <div className="dashboard-container">
+        {/* Sidebar Navigation */}
+        <aside className="sidebar">
+          <div className="sidebar-section">
+            <div className="sidebar-title">Navigation</div>
+            <ul className="sidebar-menu">
+              <li className="sidebar-item">
+                <button
+                  type="button"
+                  className="sidebar-link"
+                  onClick={() => navigate('/')}
+                  title="Home"
+                >
+                  <svg className="sidebar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.5523 5.44772 21 6 21H9M19 10L21 12M19 10V20C19 20.5523 18.5523 21 18 21H15M9 21C9.55228 21 10 20.5523 10 20V16C10 15.4477 10.4477 15 11 15H13C13.5523 15 14 15.4477 14 16V20C14 20.5523 14.4477 21 15 21M9 21H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Home
+                </button>
+              </li>
+            </ul>
           </div>
-        </div>
-        <div className="jbr-main-content">
+          
+          <div className="sidebar-section">
+            <div className="sidebar-title">Booking Steps</div>
+            <ul className="sidebar-menu">
+              {formSteps.map((stepObj, idx) => (
+                <li key={stepObj.key} className="sidebar-item">
+                  <button
+                    type="button"
+                    className={`sidebar-link${step === idx ? ' active' : ''}`}
+                    onClick={() => setStep(idx)}
+                  >
+                    <svg className="sidebar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      {idx === 0 && (
+                        <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12ZM12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" stroke="currentColor" strokeWidth="2"/>
+                      )}
+                      {idx === 1 && (
+                        <path d="M14 13L10 17L8 15M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      )}
+                      {idx === 2 && (
+                        <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21M23 21V19C23 18.1645 22.7155 17.3541 22.2094 16.7007C21.7033 16.0473 20.9941 15.5899 20.2 15.4M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 18.9972 6.11683 18.9972 7.005C18.9972 7.89317 18.7122 8.75608 18.1676 9.45768C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      )}
+                      {idx === 3 && (
+                        <path d="M12 22S8 18 8 12V7L12 5L16 7V12C16 18 12 22 12 22Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      )}
+                      {idx === 4 && (
+                        <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2ZM14 2L14 8L20 8M16 13L8 13M16 17L8 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      )}
+                    </svg>
+                    {stepObj.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+
+        {/* Main Content Area */}
+        <main className="main-content">
+          <div className="content-header">
+            <h1 className="page-title">Jail Booking Report - {formSteps[step].label}</h1>
+            <p className="page-subtitle">Complete the booking information step by step</p>
+          </div>
+
           <div className="form-container">
             {/* Only render the form fields, not any internal Back button */}
             <CurrentForm
-            data={formState[currentKey]}
-          onChange={handleFormChange}
-          initialData={formState[currentKey]}
-          isEditMode={isEditMode}
-          isDarkMode={true}
-        />
-          <div className="jbrwizard-nav-btns jbr-nav-buttons">
-            {!isEditMode && (
-              <button 
-                onClick={clearFormData} 
-                className="clear-form-button"
-                title="Clear all form data"
-              >
-                Clear Form
-              </button>
-            )}
+              data={formState[currentKey]}
+              onChange={handleFormChange}
+              initialData={formState[currentKey]}
+              isEditMode={isEditMode}
+              isDarkMode={true}
+            />
             
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0' }}>
-              {/* Back Button - Only show when not on first step, positioned right beside next button */}
-              {step > 0 && (
+            <div className="navigation-buttons">
+              {!isEditMode && (
                 <button 
-                  onClick={handleBack} 
-                  className="back-button"
-                  title="Go to previous step"
-                  style={{ 
-                    borderTopRightRadius: 0, 
-                    borderBottomRightRadius: 0,
-                    marginRight: 0
-                  }}
+                  onClick={clearFormData} 
+                  className="clear-form-button"
+                  title="Clear all form data"
                 >
-                  <span style={{ marginRight: 6, fontSize: 16 }}>←</span>
-                  Back
+                  Clear Form
                 </button>
               )}
               
-              {/* Next/Submit Button */}
-              {step < formSteps.length - 1 ? (
-                <button 
-                  onClick={handleNext} 
-                  className="next-button"
-                  style={{ 
-                    borderTopLeftRadius: step > 0 ? 0 : 14, 
-                    borderBottomLeftRadius: step > 0 ? 0 : 14,
-                    marginLeft: 0
-                  }}
-                >
-                  Next
-                  <span style={{ marginLeft: 6, fontSize: 16 }}>→</span>
-                </button>
-              ) : (
-                <button 
-                  onClick={handleFinalSubmit} 
-                  className="submit-button"
-                  disabled={isSubmitting}
-                  style={{ 
-                    borderTopLeftRadius: step > 0 ? 0 : 14, 
-                    borderBottomLeftRadius: step > 0 ? 0 : 14,
-                    marginLeft: 0
-                  }}
-                >
-                  {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
-                </button>
-              )}
+              <div className="nav-button-group">
+                {/* Back Button - Only show when not on first step */}
+                {step > 0 && (
+                  <button 
+                    onClick={handleBack} 
+                    className="nav-button secondary back-btn"
+                    title="Go to previous step"
+                  >
+                    <span style={{ marginRight: 6, fontSize: 16 }}>←</span>
+                    Back
+                  </button>
+                )}
+                
+                {/* Next/Submit Button */}
+                {step < formSteps.length - 1 ? (
+                  <button 
+                    onClick={handleNext} 
+                    className="nav-button primary next-btn"
+                  >
+                    Next
+                    <span style={{ marginLeft: 6, fontSize: 16 }}>→</span>
+                  </button>
+                ) : (
+                  <button 
+                    onClick={handleFinalSubmit} 
+                    className="nav-button primary submit-btn"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
+                  </button>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-      {/* End of jbr-content-wrapper */}
+        </main>
       </div>
 
       {/* Validation Popup Modal */}
