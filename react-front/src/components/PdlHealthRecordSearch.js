@@ -170,6 +170,7 @@ function PdlHealthRecordSearch() {
                 onChange={handleInputChange}
                 className="jbr-input"
                 placeholder="Enter last name"
+                autoComplete="off"
               />
             </div>
 
@@ -182,6 +183,7 @@ function PdlHealthRecordSearch() {
                 onChange={handleInputChange}
                 className="jbr-input"
                 placeholder="Enter first name"
+                autoComplete="off"
               />
             </div>
 
@@ -194,6 +196,7 @@ function PdlHealthRecordSearch() {
                 onChange={handleInputChange}
                 className="jbr-input"
                 placeholder="Enter middle name"
+                autoComplete="off"
               />
             </div>
 
@@ -206,6 +209,7 @@ function PdlHealthRecordSearch() {
                 onChange={handleInputChange}
                 className="jbr-input"
                 placeholder="Enter AKA/nickname"
+                autoComplete="off"
               />
             </div>
           </div>
