@@ -1121,29 +1121,77 @@ function HRWizard() {
         </div>
       )}
       
-      {/* HR Content Wrapper */}
+      {/* HR Content Wrapper - Match JBR wizard layout */}
       <div className="hr-content-wrapper">
-        <div className="jbr-info-sidebar jbr-sidebar">
-          <div className="jbr-sidebar-inner">
-            <button
-              className="tab-button home-tab-button"
-              onClick={() => navigate('/')}
-              title="Home"
-            >
-              Home
-            </button>
-            {formSteps.map((stepObj, idx) => (
-              <button
-                key={stepObj.key}
-                className={`tab-button${step === idx ? ' active' : ''} ${idx !== formSteps.length - 1 ? 'jbr-step-button' : ''}`}
-                onClick={() => setStep(idx)}
-              >
-                {stepObj.label}
-              </button>
-            ))}
+        {/* Sidebar Navigation - Match JBR wizard structure */}
+        <aside className="sidebar">
+          <div className="sidebar-section">
+            <div className="sidebar-title">Navigation</div>
+            <ul className="sidebar-menu">
+              <li className="sidebar-item">
+                <button
+                  type="button"
+                  className="sidebar-link"
+                  onClick={() => navigate('/')}
+                  title="Home"
+                >
+                  <svg className="sidebar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.5523 5.44772 21 6 21H9M19 10L21 12M19 10V20C19 20.5523 18.5523 21 18 21H15M9 21C9.55228 21 10 20.5523 10 20V16C10 15.4477 10.4477 15 11 15H13C13.5523 15 14 15.4477 14 16V20C14 20.5523 14.4477 21 15 21M9 21H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Home
+                </button>
+              </li>
+            </ul>
           </div>
-        </div>
-        <div className="jbr-main-content">
+          
+          <div className="sidebar-section">
+            <div className="sidebar-title">Health Record Steps</div>
+            <ul className="sidebar-menu">
+              {formSteps.map((stepObj, idx) => (
+                <li key={stepObj.key} className="sidebar-item">
+                  <button
+                    type="button"
+                    className={`sidebar-link${step === idx ? ' active' : ''}`}
+                    onClick={() => setStep(idx)}
+                  >
+                    <svg className="sidebar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      {idx === 0 && (
+                        <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12ZM12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" stroke="currentColor" strokeWidth="2"/>
+                      )}
+                      {idx === 1 && (
+                        <path d="M20.84 4.61C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.61L12 5.67L10.94 4.61C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.61C2.1283 5.6417 1.5487 7.04097 1.5487 8.5C1.5487 9.95903 2.1283 11.3583 3.16 12.39L12 21.23L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.9379 22.4518 9.2225 22.4518 8.5C22.4518 7.7775 22.3095 7.0621 22.0329 6.3947C21.7563 5.7272 21.351 5.1208 20.84 4.61Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      )}
+                      {idx === 2 && (
+                        <path d="M9.5 2C10.4 2 11.2 2.2 11.9 2.6C12.7 2.1 13.6 1.9 14.5 2C16.4 2.2 17.9 3.5 18.4 5.3C19.2 5.1 20.1 5.3 20.8 5.9C22.1 7 22.3 8.9 21.3 10.3C21.7 10.9 22 11.6 22 12.5C22 14.4 20.6 16 18.7 16.2C18.4 17.1 17.8 17.8 17 18.2C16.2 18.6 15.3 18.7 14.5 18.5C13.9 19.3 13 19.8 12 19.8C11 19.8 10.1 19.3 9.5 18.5C8.7 18.7 7.8 18.6 7 18.2C6.2 17.8 5.6 17.1 5.3 16.2C3.4 16 2 14.4 2 12.5C2 11.6 2.3 10.9 2.7 10.3C1.7 8.9 1.9 7 3.2 5.9C3.9 5.3 4.8 5.1 5.6 5.3C6.1 3.5 7.6 2.2 9.5 2ZM12 8V16M8 12H16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      )}
+                      {idx === 3 && (
+                        <path d="M4.5 16.5C3 15 3 12.5 4.5 11L11 4.5C12.5 3 15 3 16.5 4.5C18 6 18 8.5 16.5 10L15 11.5M12 7.5L16.5 12M9 12.5L12.5 16M7.5 19.5C6 18 6 15.5 7.5 14L9 12.5C10.5 11 13 11 14.5 12.5C16 14 16 16.5 14.5 18L8 19.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      )}
+                      {idx === 4 && (
+                        <path d="M11 2V6C11 7.1 10.1 8 9 8H7C5.9 8 5 7.1 5 6V2M19 2V6C19 7.1 18.1 8 17 8H15C13.9 8 13 7.1 13 6V2M8 8V12C8 15.314 10.686 18 14 18H16C16.552 18 17 17.552 17 17C17 16.448 16.552 16 16 16C15.448 16 15 15.552 15 15C15 14.448 15.448 14 16 14C17.105 14 18 14.895 18 16C18 18.209 16.209 20 14 20H12C8.134 20 5 16.866 5 13V8M20 16C20 18 18 20 16 20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      )}
+                      {idx === 5 && (
+                        <path d="M9 12C9 13.3807 7.88071 14.5 6.5 14.5C5.11929 14.5 4 13.3807 4 12C4 10.6193 5.11929 9.5 6.5 9.5C7.88071 9.5 9 10.6193 9 12ZM20 12C20 13.3807 18.8807 14.5 17.5 14.5C16.1193 14.5 15 13.3807 15 12C15 10.6193 16.1193 9.5 17.5 9.5C18.8807 9.5 20 10.6193 20 12ZM6.5 9.5C6.5 7.567 6.5 6.5 6.5 5C6.5 3.34315 7.84315 2 9.5 2H14.5C16.1569 2 17.5 3.34315 17.5 5C17.5 6.5 17.5 7.567 17.5 9.5M6.5 14.5C6.5 16.433 6.5 17.5 6.5 19C6.5 20.6569 7.84315 22 9.5 22H14.5C16.1569 22 17.5 20.6569 17.5 19C17.5 17.5 17.5 16.433 17.5 14.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                      )}
+                      {idx === 6 && (
+                        <path d="M16 4H18C18.5304 4 19.0391 4.21071 19.4142 4.58579C19.7893 4.96086 20 5.46957 20 6V20C20 20.5304 19.7893 21.0391 19.4142 21.4142C19.0391 21.7893 18.5304 22 18 22H6C5.46957 22 4.96086 21.7893 4.58579 21.4142C4.21071 21.0391 4 20.5304 4 20V6C4 5.46957 4.21071 4.96086 4.58579 4.58579C4.96086 4.21071 5.46957 4 6 4H8M8 2H16V6H8V2ZM9 14L11 16L15 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      )}
+                    </svg>
+                    {stepObj.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+
+        {/* Main Content Area - Match JBR wizard */}
+        <main className="main-content">
+          <div className="content-header">
+            <h1 className="page-title">PDL Health Record - {formSteps[step].label}</h1>
+            <p className="page-subtitle">Complete the health record information step by step</p>
+          </div>
+
           <div className="form-container">
             <CurrentForm
               values={formState[currentKey] || {}}
@@ -1210,7 +1258,7 @@ function HRWizard() {
               </div>
             </div>
           </div>
-        </div>
+        </main>
       </div>
 
       {/* Loading Overlay */}
