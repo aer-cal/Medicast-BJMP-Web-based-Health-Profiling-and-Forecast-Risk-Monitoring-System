@@ -79,6 +79,7 @@ function JBROffenses({ data = {}, onChange, initialData = {}, isDarkMode = false
                       onChange={e => handleRowChange(idx, 'caseNo', e.target.value)}
                       className="form-input"
                       placeholder="Enter case number"
+                      autoComplete="off"
                     />
                   </div>
                   
@@ -97,6 +98,7 @@ function JBROffenses({ data = {}, onChange, initialData = {}, isDarkMode = false
                       onChange={e => handleRowChange(idx, 'offense', e.target.value)}
                       className="form-input"
                       placeholder="Enter offense description"
+                      autoComplete="off"
                     />
                   </div>
                 </div>
@@ -150,6 +152,7 @@ function JBROffenses({ data = {}, onChange, initialData = {}, isDarkMode = false
                   onChange={handleCourtChange} 
                   className="form-input"
                   placeholder="Enter court name or jurisdiction"
+                  autoComplete="off"
                 />
               </div>
             </div>

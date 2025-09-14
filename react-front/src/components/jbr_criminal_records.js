@@ -89,10 +89,10 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
           <tbody>
             {records.map((rec, idx) => (
               <tr key={idx}>
-                <td><input type="text" name="caseNo" value={rec.caseNo} onChange={e => handleRecordChange(idx, e)} className="form-input" /></td>
-                <td><input type="text" name="offense" value={rec.offense} onChange={e => handleRecordChange(idx, e)} className="form-input" /></td>
-                <td><input type="text" name="court" value={rec.court} onChange={e => handleRecordChange(idx, e)} className="form-input" /></td>
-                <td><input type="text" name="sentence" value={rec.sentence} onChange={e => handleRecordChange(idx, e)} className="form-input" /></td>
+                <td><input type="text" name="caseNo" value={rec.caseNo} onChange={e => handleRecordChange(idx, e)} className="form-input" autoComplete="off" /></td>
+                <td><input type="text" name="offense" value={rec.offense} onChange={e => handleRecordChange(idx, e)} className="form-input" autoComplete="off" /></td>
+                <td><input type="text" name="court" value={rec.court} onChange={e => handleRecordChange(idx, e)} className="form-input" autoComplete="off" /></td>
+                <td><input type="text" name="sentence" value={rec.sentence} onChange={e => handleRecordChange(idx, e)} className="form-input" autoComplete="off" /></td>
                 <td>
                   <div className="modern-datepicker-wrapper">
                     <DatePicker
@@ -139,7 +139,7 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
                     </div>
                   </div>
                 </td>
-                <td><input type="text" name="authority" value={rec.authority} onChange={e => handleRecordChange(idx, e)} className="form-input" /></td>
+                <td><input type="text" name="authority" value={rec.authority} onChange={e => handleRecordChange(idx, e)} className="form-input" autoComplete="off" /></td>
                 <td>
                   {records.length > 1 && (
                     <button
@@ -196,8 +196,8 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
             {remanded.map((row, idx) => (
               <tr key={row.letter}>
                 <td>{row.letter}</td>
-                <td><input type="text" name="sc" value={row.sc} onChange={e => handleRemandedChange(idx, e)} className="form-input" /></td>
-                <td><input type="text" name="br" value={row.br} onChange={e => handleRemandedChange(idx, e)} className="form-input" /></td>
+                <td><input type="text" name="sc" value={row.sc} onChange={e => handleRemandedChange(idx, e)} className="form-input" autoComplete="off" /></td>
+                <td><input type="text" name="br" value={row.br} onChange={e => handleRemandedChange(idx, e)} className="form-input" autoComplete="off" /></td>
                 <td>
                   {remanded.length > 1 && (
                     <button

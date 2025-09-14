@@ -41,6 +41,7 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   onChange={handleInputChange} 
                   className="form-input"
                   placeholder="Enter father's complete name"
+                  autoComplete="off"
                 />
               </div>
               
@@ -59,6 +60,7 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   onChange={handleInputChange} 
                   className="form-input"
                   placeholder="City, Province/State, Country"
+                  autoComplete="off"
                 />
               </div>
             </div>
@@ -80,6 +82,7 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   onChange={handleInputChange} 
                   className="form-input"
                   placeholder="Enter father's occupation"
+                  autoComplete="off"
                 />
               </div>
               
@@ -98,6 +101,7 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   onChange={handleInputChange} 
                   className="form-input"
                   placeholder="Complete address"
+                  autoComplete="off"
                 />
               </div>
             </div>
@@ -134,6 +138,7 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   onChange={handleInputChange} 
                   className="form-input"
                   placeholder="Enter mother's complete name"
+                  autoComplete="off"
                 />
               </div>
               
@@ -152,6 +157,7 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   onChange={handleInputChange} 
                   className="form-input"
                   placeholder="City, Province/State, Country"
+                  autoComplete="off"
                 />
               </div>
             </div>
@@ -173,6 +179,7 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   onChange={handleInputChange} 
                   className="form-input"
                   placeholder="Enter mother's occupation"
+                  autoComplete="off"
                 />
               </div>
               
@@ -191,6 +198,7 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   onChange={handleInputChange} 
                   className="form-input"
                   placeholder="Complete address"
+                  autoComplete="off"
                 />
               </div>
             </div>

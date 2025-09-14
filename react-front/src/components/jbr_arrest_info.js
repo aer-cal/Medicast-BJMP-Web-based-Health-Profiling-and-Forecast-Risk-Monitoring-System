@@ -50,6 +50,7 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   onChange={handleInputChange} 
                   className="form-input"
                   placeholder="Enter location where arrest occurred"
+                  autoComplete="off"
                 />
               </div>
               
@@ -78,6 +79,7 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                     showMonthDropdown
                     showYearDropdown
                     dropdownMode="select"
+                    autoComplete="off"
                   />
                   <div className="datepicker-icon">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -107,6 +109,7 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   onChange={handleInputChange} 
                   className="form-input"
                   placeholder="Enter name of arresting officer or unit"
+                  autoComplete="off"
                 />
               </div>
             </div>
@@ -129,6 +132,7 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   className="form-input form-textarea"
                   placeholder="Describe the circumstances leading to the arrest"
                   rows="3"
+                  autoComplete="off"
                 />
               </div>
             </div>
@@ -177,6 +181,7 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                     dropdownMode="select"
                     popperPlacement="top"
                     portalId="confinement-datepicker-portal"
+                    autoComplete="off"
                   />
                   <div className="datepicker-icon">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
