@@ -236,14 +236,6 @@
   border-radius: 0 25px 25px 0;
 }
 
-/* Sidebar Icon - Removed specific color rule to match JBR wizard inheritance */
-.hr-wizard-container .sidebar-icon {
-  margin-right: 0.75rem;
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
 /* Hover and Active States */
 .hr-wizard-container .sidebar-link:hover:not(.active) {
   background: rgba(6, 182, 212, 0.1);
