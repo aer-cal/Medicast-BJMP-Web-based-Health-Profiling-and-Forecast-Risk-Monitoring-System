@@ -195,6 +195,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 onChange={handleInputChange}
                 className="summary-input"
                 placeholder="e.g., A+, B-, O+, AB+"
+                autoComplete='off'
               />
             </div>
 

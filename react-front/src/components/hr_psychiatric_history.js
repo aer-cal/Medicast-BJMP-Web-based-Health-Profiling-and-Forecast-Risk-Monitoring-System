@@ -137,6 +137,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                         className="psychiatric-input"
                         placeholder="Location/facility"
                         disabled={formData.consultationWithPsychiatrist !== 'Yes'}
+                        autoComplete='off'
                       />
                     </div>
                   </div>
@@ -252,6 +253,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                     className="psychiatric-input"
                     placeholder="Treatment facility"
                     disabled={formData.arvTreatment !== 'Yes'}
+                    autoComplete='off'
                   />
                 </div>
               </div>
@@ -303,6 +305,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                     className="psychiatric-input"
                     placeholder="Gravida"
                     disabled={formData.obGyneApplicable !== 'Yes'}
+                    autoComplete='off'
                   />
                 </div>
                 <div>
@@ -317,6 +320,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                     className="psychiatric-input"
                     placeholder="Parity"
                     disabled={formData.obGyneApplicable !== 'Yes'}
+                    autoComplete='off'
                   />
                 </div>
               </div>
