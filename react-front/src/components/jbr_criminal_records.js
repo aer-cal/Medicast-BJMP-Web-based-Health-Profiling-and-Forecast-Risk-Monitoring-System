@@ -42,7 +42,12 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
   const deleteRemandedRow = (idx) => {
     if (remanded.length === 1) return;
     const updated = remanded.filter((_, i) => i !== idx);
-    if (onChange) onChange({ records, remanded: updated });
+    // Reassign letters sequentially after deletion
+    const reassigned = updated.map((row, i) => ({
+      ...row,
+      letter: String.fromCharCode(97 + i) // 'a', 'b', 'c', etc.
+    }));
+    if (onChange) onChange({ records, remanded: reassigned });
   };
 
 

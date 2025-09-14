@@ -481,7 +481,7 @@
 /* Navigation Buttons - Match HR Wizard Layout */
 .navigation-buttons {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
   margin-top: 2rem;
   gap: 1rem;
