@@ -31,22 +31,22 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
             <div className="form-row">
               <div className="form-group">
                 <label className="form-label">Last Name</label>
-                <input type="text" name="lastName" value={formData.lastName || ''} onChange={handleInputChange} className="form-input" placeholder="Enter last name" />
+                <input type="text" name="lastName" value={formData.lastName || ''} onChange={handleInputChange} className="form-input" placeholder="Enter last name" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">First Name</label>
-                <input type="text" name="firstName" value={formData.firstName || ''} onChange={handleInputChange} className="form-input" placeholder="Enter first name" />
+                <input type="text" name="firstName" value={formData.firstName || ''} onChange={handleInputChange} className="form-input" placeholder="Enter first name" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Middle Name</label>
-                <input type="text" name="middleName" value={formData.middleName || ''} onChange={handleInputChange} className="form-input" placeholder="Enter middle name" />
+                <input type="text" name="middleName" value={formData.middleName || ''} onChange={handleInputChange} className="form-input" placeholder="Enter middle name" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Alias/Nickname</label>
-                <input type="text" name="alias" value={formData.alias || ''} onChange={handleInputChange} className="form-input" placeholder="Enter alias or nickname" />
+                <input type="text" name="alias" value={formData.alias || ''} onChange={handleInputChange} className="form-input" placeholder="Enter alias or nickname" autoComplete="off" />
               </div>
             </div>
 
@@ -61,12 +61,12 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
                   </svg>
                   Present Address
                 </label>
-                <input type="text" name="presentAddress" value={formData.presentAddress || ''} onChange={handleInputChange} className="form-input" placeholder="Enter current address" />
+                <input type="text" name="presentAddress" value={formData.presentAddress || ''} onChange={handleInputChange} className="form-input" placeholder="Enter current address" autoComplete="new-password" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">City/Provincial Address</label>
-                <input type="text" name="cityProvincialAddress" value={formData.cityProvincialAddress || ''} onChange={handleInputChange} className="form-input" placeholder="Enter city/provincial address" />
+                <input type="text" name="cityProvincialAddress" value={formData.cityProvincialAddress || ''} onChange={handleInputChange} className="form-input" placeholder="Enter city/provincial address" autoComplete="new-password" />
               </div>
             </div>
 
@@ -90,6 +90,7 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
                   className="form-input"
                   placeholder="Up to 12 digits"
                   maxLength={12}
+                  autoComplete="new-password"
                 />
               </div>
               
@@ -122,6 +123,7 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
                         handleInputChange({ target: { name: 'dateOfBirth', value: newDate } });
                       }}
                       className="form-select"
+                      autoComplete="off"
                     >
                       <option value="">Month</option>
                       <option value="01">01 - January</option>
@@ -157,6 +159,7 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
                         handleInputChange({ target: { name: 'dateOfBirth', value: newDate } });
                       }}
                       className="form-select"
+                      autoComplete="off"
                     >
                       <option value="">Day</option>
                       {Array.from({ length: 31 }, (_, i) => {
@@ -184,6 +187,7 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
                         handleInputChange({ target: { name: 'dateOfBirth', value: newDate } });
                       }}
                       className="form-select"
+                      autoComplete="off"
                     >
                       <option value="">Year</option>
                       {Array.from({ length: 126 }, (_, i) => {
@@ -205,7 +209,7 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
             <div className="form-row three-columns">
               <div className="form-group">
                 <label className="form-label">Place of Birth</label>
-                <input type="text" name="placeOfBirth" value={formData.placeOfBirth || ''} onChange={handleInputChange} className="form-input" placeholder="Enter place of birth" />
+                <input type="text" name="placeOfBirth" value={formData.placeOfBirth || ''} onChange={handleInputChange} className="form-input" placeholder="Enter place of birth" autoComplete="off" />
               </div>
               
               <div className="form-group">
@@ -217,12 +221,12 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
                   </svg>
                   Occupation
                 </label>
-                <input type="text" name="occupation" value={formData.occupation || ''} onChange={handleInputChange} className="form-input" placeholder="Enter occupation" />
+                <input type="text" name="occupation" value={formData.occupation || ''} onChange={handleInputChange} className="form-input" placeholder="Enter occupation" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Citizenship</label>
-                <input type="text" name="citizenship" value={formData.citizenship || ''} onChange={handleInputChange} className="form-input" placeholder="Enter citizenship" />
+                <input type="text" name="citizenship" value={formData.citizenship || ''} onChange={handleInputChange} className="form-input" placeholder="Enter citizenship" autoComplete="off" />
               </div>
             </div>
 
@@ -236,12 +240,12 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
                   </svg>
                   Nearest Relative
                 </label>
-                <input type="text" name="nearestRelative" value={formData.nearestRelative || ''} onChange={handleInputChange} className="form-input" placeholder="Enter nearest relative" />
+                <input type="text" name="nearestRelative" value={formData.nearestRelative || ''} onChange={handleInputChange} className="form-input" placeholder="Enter nearest relative" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Address of Relative</label>
-                <input type="text" name="addressOfRelative" value={formData.addressOfRelative || ''} onChange={handleInputChange} className="form-input" placeholder="Enter relative's address" />
+                <input type="text" name="addressOfRelative" value={formData.addressOfRelative || ''} onChange={handleInputChange} className="form-input" placeholder="Enter relative's address" autoComplete="new-password" />
               </div>
             </div>
 
@@ -258,6 +262,7 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
                   }}
                   className="form-input"
                   placeholder="0"
+                  autoComplete="off"
                 />
               </div>
               
@@ -268,24 +273,24 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
                   </svg>
                   Husband/Wife
                 </label>
-                <input type="text" name="husbandWife" value={formData.husbandWife || ''} onChange={handleInputChange} className="form-input" placeholder="Enter spouse name" />
+                <input type="text" name="husbandWife" value={formData.husbandWife || ''} onChange={handleInputChange} className="form-input" placeholder="Enter spouse name" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Occupation (Spouse)</label>
-                <input type="text" name="spouseOccupation" value={formData.spouseOccupation || ''} onChange={handleInputChange} className="form-input" placeholder="Enter spouse occupation" />
+                <input type="text" name="spouseOccupation" value={formData.spouseOccupation || ''} onChange={handleInputChange} className="form-input" placeholder="Enter spouse occupation" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Address (Spouse)</label>
-                <input type="text" name="spouseAddress" value={formData.spouseAddress || ''} onChange={handleInputChange} className="form-input" placeholder="Enter spouse address" />
+                <input type="text" name="spouseAddress" value={formData.spouseAddress || ''} onChange={handleInputChange} className="form-input" placeholder="Enter spouse address" autoComplete="new-password" />
               </div>
             </div>
 
             <div className="form-row two-columns">
               <div className="form-group">
                 <label className="form-label">Place of Birth (Spouse)</label>
-                <input type="text" name="spousePlaceOfBirth" value={formData.spousePlaceOfBirth || ''} onChange={handleInputChange} className="form-input" placeholder="Enter spouse place of birth" />
+                <input type="text" name="spousePlaceOfBirth" value={formData.spousePlaceOfBirth || ''} onChange={handleInputChange} className="form-input" placeholder="Enter spouse place of birth" autoComplete="off" />
               </div>
               
               <div className="form-group">
@@ -299,7 +304,7 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
                   </svg>
                   GSIS/SSS/PAG-IBIG/TAN/TIN/CTC No
                 </label>
-                <input type="text" name="govIds" value={formData.govIds || ''} onChange={handleInputChange} className="form-input" placeholder="Enter government IDs" />
+                <input type="text" name="govIds" value={formData.govIds || ''} onChange={handleInputChange} className="form-input" placeholder="Enter government IDs" autoComplete="off" />
               </div>
             </div>
           </div>
@@ -320,18 +325,18 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
             <div className="form-row">
               <div className="form-group">
                 <label className="form-label">Civil Status</label>
-                <input type="text" name="civilStatus" value={formData.civilStatus || ''} onChange={handleInputChange} className="form-input" placeholder="Enter civil status" />
+                <input type="text" name="civilStatus" value={formData.civilStatus || ''} onChange={handleInputChange} className="form-input" placeholder="Enter civil status" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Prison No</label>
-                <input type="text" name="prisonNo" value={formData.prisonNo || ''} onChange={handleInputChange} className="form-input" placeholder="Enter prison number" />
+                <input type="text" name="prisonNo" value={formData.prisonNo || ''} onChange={handleInputChange} className="form-input" placeholder="Enter prison number" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Sex</label>
                 <div className="select-wrapper">
-                  <select name="sex" value={formData.sex || ''} onChange={handleInputChange} className="form-select">
+                  <select name="sex" value={formData.sex || ''} onChange={handleInputChange} className="form-select" autoComplete="off">
                     <option value="">Select sex</option>
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
@@ -351,6 +356,7 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
                   }}
                   className="form-input"
                   placeholder="Enter age"
+                  autoComplete="off"
                 />
               </div>
             </div>
@@ -358,51 +364,51 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
             <div className="form-row">
               <div className="form-group">
                 <label className="form-label">Race</label>
-                <input type="text" name="race" value={formData.race || ''} onChange={handleInputChange} className="form-input" placeholder="Enter race" />
+                <input type="text" name="race" value={formData.race || ''} onChange={handleInputChange} className="form-input" placeholder="Enter race" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Hair</label>
-                <input type="text" name="hair" value={formData.hair || ''} onChange={handleInputChange} className="form-input" placeholder="Enter hair description" />
+                <input type="text" name="hair" value={formData.hair || ''} onChange={handleInputChange} className="form-input" placeholder="Enter hair description" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Height</label>
-                <input type="text" name="height" value={formData.height || ''} onChange={handleInputChange} className="form-input" placeholder="e.g., 5'8&quot;" />
+                <input type="text" name="height" value={formData.height || ''} onChange={handleInputChange} className="form-input" placeholder="e.g., 5'8&quot;" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Weight</label>
-                <input type="text" name="weight" value={formData.weight || ''} onChange={handleInputChange} className="form-input" placeholder="e.g., 150 lbs" />
+                <input type="text" name="weight" value={formData.weight || ''} onChange={handleInputChange} className="form-input" placeholder="e.g., 150 lbs" autoComplete="off" />
               </div>
             </div>
 
             <div className="form-row">
               <div className="form-group">
                 <label className="form-label">Eyes</label>
-                <input type="text" name="eyes" value={formData.eyes || ''} onChange={handleInputChange} className="form-input" placeholder="Enter eye color" />
+                <input type="text" name="eyes" value={formData.eyes || ''} onChange={handleInputChange} className="form-input" placeholder="Enter eye color" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Blood Type</label>
-                <input type="text" name="bloodType" value={formData.bloodType || ''} onChange={handleInputChange} className="form-input" placeholder="e.g., A+" />
+                <input type="text" name="bloodType" value={formData.bloodType || ''} onChange={handleInputChange} className="form-input" placeholder="e.g., A+" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Complexion</label>
-                <input type="text" name="complexion" value={formData.complexion || ''} onChange={handleInputChange} className="form-input" placeholder="Enter complexion" />
+                <input type="text" name="complexion" value={formData.complexion || ''} onChange={handleInputChange} className="form-input" placeholder="Enter complexion" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Build</label>
-                <input type="text" name="build" value={formData.build || ''} onChange={handleInputChange} className="form-input" placeholder="Enter body build" />
+                <input type="text" name="build" value={formData.build || ''} onChange={handleInputChange} className="form-input" placeholder="Enter body build" autoComplete="off" />
               </div>
             </div>
 
             <div className="form-row single-column">
               <div className="form-group">
                 <label className="form-label">Religion</label>
-                <input type="text" name="religion" value={formData.religion || ''} onChange={handleInputChange} className="form-input" placeholder="Enter religion" />
+                <input type="text" name="religion" value={formData.religion || ''} onChange={handleInputChange} className="form-input" placeholder="Enter religion" autoComplete="off" />
               </div>
             </div>
           </div>
@@ -424,22 +430,22 @@ function JailBookingInfo({ data = {}, onChange, initialData = {}, isDarkMode = f
             <div className="form-row">
               <div className="form-group">
                 <label className="form-label">Dialect Spoken</label>
-                <input type="text" name="dialectSpoken" value={formData.dialectSpoken || ''} onChange={handleInputChange} className="form-input" placeholder="Enter dialect" />
+                <input type="text" name="dialectSpoken" value={formData.dialectSpoken || ''} onChange={handleInputChange} className="form-input" placeholder="Enter dialect" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Highest Educ'l Attainment</label>
-                <input type="text" name="education" value={formData.education || ''} onChange={handleInputChange} className="form-input" placeholder="Enter education level" />
+                <input type="text" name="education" value={formData.education || ''} onChange={handleInputChange} className="form-input" placeholder="Enter education level" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Skill/s</label>
-                <input type="text" name="skills" value={formData.skills || ''} onChange={handleInputChange} className="form-input" placeholder="Enter skills" />
+                <input type="text" name="skills" value={formData.skills || ''} onChange={handleInputChange} className="form-input" placeholder="Enter skills" autoComplete="off" />
               </div>
               
               <div className="form-group">
                 <label className="form-label">Gang Affiliation</label>
-                <input type="text" name="gangAffiliation" value={formData.gangAffiliation || ''} onChange={handleInputChange} className="form-input" placeholder="Enter gang affiliation" />
+                <input type="text" name="gangAffiliation" value={formData.gangAffiliation || ''} onChange={handleInputChange} className="form-input" placeholder="Enter gang affiliation" autoComplete="off" />
               </div>
             </div>
           </div>

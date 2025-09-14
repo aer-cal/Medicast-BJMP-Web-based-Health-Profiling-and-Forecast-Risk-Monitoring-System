@@ -112,19 +112,19 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
             <div className="name-grid">
               <div>
                 <label className="form-label">Surname</label>
-                <input type="text" name="surname" value={values.surname || ''} onChange={handleChange} className="form-input" />
+                <input type="text" name="surname" value={values.surname || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
               </div>
               <div>
                 <label className="form-label">First Name</label>
-                <input type="text" name="firstName" value={values.firstName || ''} onChange={handleChange} className="form-input" />
+                <input type="text" name="firstName" value={values.firstName || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
               </div>
               <div>
                 <label className="form-label">Middle Name</label>
-                <input type="text" name="middleName" value={values.middleName || ''} onChange={handleChange} className="form-input" />
+                <input type="text" name="middleName" value={values.middleName || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
               </div>
               <div>
                 <label className="form-label">AKA</label>
-                <input type="text" name="aka" value={values.aka || ''} onChange={handleChange} className="form-input" placeholder="Also Known As" />
+                <input type="text" name="aka" value={values.aka || ''} onChange={handleChange} className="form-input" placeholder="Also Known As" autoComplete="new-password" />
               </div>
             </div>
             {/* Sex and Age */}
@@ -148,43 +148,43 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
             </div>
             <div>
               <label className="form-label">Age</label>
-              <input type="number" name="age" value={values.age || ''} onChange={handleChange} className="form-input" />
+              <input type="number" name="age" value={values.age || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
             {/* Civil Status and Education */}
             <div>
               <label className="form-label">
                 Civil Status <span className="form-label-hint">(single/married/widow/others, specify)</span>
               </label>
-              <input type="text" name="civilStatus" value={values.civilStatus || ''} onChange={handleChange} className="form-input" />
+              <input type="text" name="civilStatus" value={values.civilStatus || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
             <div>
               <label className="form-label">
                 Educational Attainment <span className="form-label-hint">(grade/year/degree)</span>
               </label>
-              <input type="text" name="educationalAttainment" value={values.educationalAttainment || ''} onChange={handleChange} className="form-input" />
+              <input type="text" name="educationalAttainment" value={values.educationalAttainment || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
             {/* Date of Birth */}
             <div>
               <label className="form-label">Date of Birth</label>
-              <input type="date" name="dateOfBirth" value={values.dateOfBirth || ''} onChange={handleChange} className="form-input" />
+              <input type="date" name="dateOfBirth" value={values.dateOfBirth || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
             {/* Place of Birth */}
             <div className="place-of-birth-grid">
               <div>
                 <label className="form-label">Municipality/City</label>
-                <input type="text" name="municipality" value={values.municipality || ''} onChange={handleChange} className="form-input" />
+                <input type="text" name="municipality" value={values.municipality || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
               </div>
               <div>
                 <label className="form-label">Province</label>
-                <input type="text" name="province" value={values.province || ''} onChange={handleChange} className="form-input" />
+                <input type="text" name="province" value={values.province || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
               </div>
               <div>
                 <label className="form-label">Region</label>
-                <input type="text" name="region" value={values.region || ''} onChange={handleChange} className="form-input" />
+                <input type="text" name="region" value={values.region || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
               </div>
               <div>
                 <label className="form-label">Country</label>
-                <input type="text" name="country" value={values.country || ''} onChange={handleChange} className="form-input" />
+                <input type="text" name="country" value={values.country || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
               </div>
             </div>
           </div>
@@ -199,19 +199,19 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
           <div className="form-grid">
             <div>
               <label className="form-label">Date of Commitment</label>
-              <input type="date" name="dateOfCommitment" value={values.dateOfCommitment || ''} onChange={handleChange} className="form-input" />
+              <input type="date" name="dateOfCommitment" value={values.dateOfCommitment || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
             <div>
               <label className="form-label">Name of Jail</label>
-              <input type="text" name="nameOfJail" value={values.nameOfJail || ''} onChange={handleChange} className="form-input" />
+              <input type="text" name="nameOfJail" value={values.nameOfJail || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
             <div>
               <label className="form-label">Origin Lock-up</label>
-              <input type="text" name="originLockup" value={values.originLockup || ''} onChange={handleChange} className="form-input" />
+              <input type="text" name="originLockup" value={values.originLockup || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
             <div>
               <label className="form-label">PhilHealth No.</label>
-              <input type="text" name="philHealthNo" value={values.philHealthNo || ''} onChange={handleChange} className="form-input" />
+              <input type="text" name="philHealthNo" value={values.philHealthNo || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
           </div>
         </div>
@@ -225,27 +225,27 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
           <div className="form-grid">
             <div>
               <label className="form-label">Case</label>
-              <input type="text" name="case" value={values.case || ''} onChange={handleChange} className="form-input" />
+              <input type="text" name="case" value={values.case || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
             <div>
               <label className="form-label">Case No.</label>
-              <input type="text" name="caseNo" value={values.caseNo || ''} onChange={handleChange} className="form-input" />
+              <input type="text" name="caseNo" value={values.caseNo || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
             <div>
               <label className="form-label">Name of Contact Person</label>
-              <input type="text" name="contactPerson" value={values.contactPerson || ''} onChange={handleChange} className="form-input" />
+              <input type="text" name="contactPerson" value={values.contactPerson || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
             <div>
               <label className="form-label">Relationship</label>
-              <input type="text" name="relationship" value={values.relationship || ''} onChange={handleChange} className="form-input" />
+              <input type="text" name="relationship" value={values.relationship || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
             <div className="contact-address-full">
               <label className="form-label">Address of Contact Person</label>
-              <input type="text" name="contactAddress" value={values.contactAddress || ''} onChange={handleChange} className="form-input" />
+              <input type="text" name="contactAddress" value={values.contactAddress || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
             <div>
               <label className="form-label">Phone / Email</label>
-              <input type="text" name="contactPhone" value={values.contactPhone || ''} onChange={handleChange} className="form-input" />
+              <input type="text" name="contactPhone" value={values.contactPhone || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
             </div>
           </div>
         </div>
