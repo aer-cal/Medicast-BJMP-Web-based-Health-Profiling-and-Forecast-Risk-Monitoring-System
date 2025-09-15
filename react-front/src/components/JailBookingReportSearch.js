@@ -232,125 +232,178 @@ function JailBookingReportSearch() {
       </header>
 
       <div className="jbr-search-page">
-        {/* Header */}
+        {/* Header with home button */}
         <div className="jbr-header">
           <button onClick={() => navigate('/')} className="jbr-back-btn">
-            <span>←</span> Back to Home
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
           </button>
-          <h1 className="jbr-title">Search Jail Booking Report</h1>
         </div>
 
-      {/* Search Form */}
-      <div className="jbr-card">
-        <form onSubmit={handleSearch}>
-          <div className="jbr-form-grid">
-            <div>
-              <label className="jbr-label">Last Name</label>
-              <input
-                type="text"
-                name="lastName"
-                value={searchData.lastName}
-                onChange={handleInputChange}
-                className="jbr-input"
-                placeholder="Enter last name"
-                autoComplete="off"
-              />
+      {/* Search Form Container */}
+      <div className="glass-card modern-search-card">
+        <div className="search-header-integrated">
+          <h1 className="jbr-title">Search Jail Booking Report</h1>
+          <form onSubmit={handleSearch} className="modern-form">
+            <div className="jbr-input-grid">
+              <div className="jbr-input-group">
+                <label className="jbr-label">Last Name</label>
+                <input
+                  type="text"
+                  name="lastName"
+                  value={searchData.lastName}
+                  onChange={handleInputChange}
+                  className="jbr-input"
+                  placeholder="Enter last name"
+                  autoComplete="off"
+                />
+              </div>
+
+              <div className="jbr-input-group">
+                <label className="jbr-label">First Name</label>
+                <input
+                  type="text"
+                  name="firstName"
+                  value={searchData.firstName}
+                  onChange={handleInputChange}
+                  className="jbr-input"
+                  placeholder="Enter first name"
+                  autoComplete="off"
+                />
+              </div>
+
+              <div className="jbr-input-group">
+                <label className="jbr-label">Middle Name</label>
+                <input
+                  type="text"
+                  name="middleName"
+                  value={searchData.middleName}
+                  onChange={handleInputChange}
+                  className="jbr-input"
+                  placeholder="Enter middle name"
+                  autoComplete="off"
+                />
+              </div>
+
+              <div className="jbr-input-group">
+                <label className="jbr-label">AKA/Nickname</label>
+                <input
+                  type="text"
+                  name="akaNickname"
+                  value={searchData.akaNickname}
+                  onChange={handleInputChange}
+                  className="jbr-input"
+                  placeholder="Enter AKA/nickname"
+                  autoComplete="off"
+                />
+              </div>
             </div>
 
-            <div>
-              <label className="jbr-label">First Name</label>
-              <input
-                type="text"
-                name="firstName"
-                value={searchData.firstName}
-                onChange={handleInputChange}
-                className="jbr-input"
-                placeholder="Enter first name"
-                autoComplete="off"
-              />
-            </div>
-
-            <div>
-              <label className="jbr-label">Middle Name</label>
-              <input
-                type="text"
-                name="middleName"
-                value={searchData.middleName}
-                onChange={handleInputChange}
-                className="jbr-input"
-                placeholder="Enter middle name"
-                autoComplete="off"
-              />
-            </div>
-
-            <div>
-              <label className="jbr-label">AKA/Nickname</label>
-              <input
-                type="text"
-                name="akaNickname"
-                value={searchData.akaNickname}
-                onChange={handleInputChange}
-                className="jbr-input"
-                placeholder="Enter AKA/nickname"
-                autoComplete="off"
-              />
-            </div>
-          </div>
-
-          <button type="submit" className="jbr-submit" disabled={isLoading}>
-            {isLoading ? (
-              <>
-                <span className="search-spinner"></span>
-                Searching...
-              </>
-            ) : (
-              <>
-                <span className="search-icon">🔍</span>
-                Search
-              </>
-            )}
-          </button>
-        </form>
+            <button type="submit" className="jbr-search-btn" disabled={isLoading}>
+              {isLoading ? (
+                <>
+                  <span className="search-spinner"></span>
+                  <span>Searching...</span>
+                </>
+              ) : (
+                <>
+                  <svg className="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2"/>
+                    <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  <span>SEARCH</span>
+                </>
+              )}
+            </button>
+          </form>
+        </div>
       </div>
 
-      {/* Search Results Table */}
-      <div className="jbr-results">
-        <h3>Search Results</h3>
+      {/* Search Results */}
+      <div className="glass-card modern-results-card">
+        <div className="card-header-modern">
+          <div className="header-icon-modern">
+            <svg className="results-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <div className="header-content-modern">
+            <h3 className="card-title-modern">Search Results</h3>
+            <p className="card-subtitle-modern">
+              {searchResults.length > 0 
+                ? `Found ${searchResults.length} record${searchResults.length === 1 ? '' : 's'}`
+                : 'Search for jail booking reports above'
+              }
+            </p>
+          </div>
+        </div>
         
-        <div className="jbr-table-container">
-          <table className="jbr-table">
+        <div className="modern-table-container">
+          <table className="modern-table">
             <thead>
-              <tr>
-                <th className="jbr-th">Last Name</th>
-                <th className="jbr-th">First Name</th>
-                <th className="jbr-th">Middle Name</th>
-                <th className="jbr-th">AKA/Nickname</th>
-                <th className="jbr-th jbr-th-actions">Actions</th>
+              <tr className="table-header-row">
+                <th className="modern-th">Last Name</th>
+                <th className="modern-th">First Name</th>
+                <th className="modern-th">Middle Name</th>
+                <th className="modern-th">AKA/Nickname</th>
+                <th className="modern-th actions-header">Actions</th>
               </tr>
             </thead>
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan="5" className="jbr-td" style={{textAlign:'center'}}>Loading...</td>
+                  <td colSpan="5" className="modern-td loading-cell">
+                    <div className="loading-container">
+                      <div className="loading-spinner-modern"></div>
+                      <span>Loading records...</span>
+                    </div>
+                  </td>
                 </tr>
               ) : searchResults.length > 0 ? (
-                searchResults.map((record) => (
-                  <tr key={record.id}>
-                    <td className="jbr-td">{record.last_name}</td>
-                    <td className="jbr-td">{record.first_name}</td>
-                    <td className="jbr-td">{record.middle_name}</td>
-                    <td className="jbr-td">{record.alias_nickname}</td>
-                    <td className="jbr-actions">
-                      <button onClick={() => handleView(record)} className="btn-view">View</button>
-                      <button onClick={() => handleUpdate(record)} className="btn-update">Update</button>
-                      <button onClick={() => handleDelete(record)} className="btn-delete">Delete</button>
+                searchResults.map((record, index) => (
+                  <tr key={record.id} className="table-row-modern" style={{animationDelay: `${index * 0.1}s`}}>
+                    <td className="modern-td">{record.last_name}</td>
+                    <td className="modern-td">{record.first_name}</td>
+                    <td className="modern-td">{record.middle_name}</td>
+                    <td className="modern-td">{record.alias_nickname}</td>
+                    <td className="modern-actions">
+                      <button onClick={() => handleView(record)} className="skeumorphic-btn btn-view-modern">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M1 12S5 4 12 4C19 4 23 12 23 12S19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" strokeWidth="2"/>
+                          <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
+                        </svg>
+                        <span>View</span>
+                      </button>
+                      <button onClick={() => handleUpdate(record)} className="skeumorphic-btn btn-update-modern">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="currentColor" strokeWidth="2"/>
+                          <path d="M18.5 2.50023C18.8978 2.1024 19.4374 1.87891 20 1.87891C20.5626 1.87891 21.1022 2.1024 21.5 2.50023C21.8978 2.89805 22.1213 3.43762 22.1213 4.00023C22.1213 4.56284 21.8978 5.1024 21.5 5.50023L12 15.0002L8 16.0002L9 12.0002L18.5 2.50023Z" stroke="currentColor" strokeWidth="2"/>
+                        </svg>
+                        <span>Update</span>
+                      </button>
+                      <button onClick={() => handleDelete(record)} className="skeumorphic-btn btn-delete-modern">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M3 6H5H21" stroke="currentColor" strokeWidth="2"/>
+                          <path d="M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="currentColor" strokeWidth="2"/>
+                        </svg>
+                        <span>Delete</span>
+                      </button>
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="5" className="jbr-td no-records-dark" style={{textAlign:'center', fontStyle:'italic'}}>
-                    No records found. Use the search form above to find jail booking reports.
+                  <td colSpan="5" className="modern-td no-records-modern">
+                    <div className="no-records-container">
+                      <svg className="no-records-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2"/>
+                        <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="2"/>
+                        <line x1="8" y1="11" x2="14" y2="11" stroke="currentColor" strokeWidth="2"/>
+                      </svg>
+                      <p>No records found. Use the search form above to find jail booking reports.</p>
+                    </div>
                   </td>
                 </tr>
               )}

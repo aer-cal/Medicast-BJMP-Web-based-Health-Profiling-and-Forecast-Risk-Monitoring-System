@@ -188,12 +188,449 @@ function FrontPage() {
         {/* Main Content Area */}
         <main className="main-content">
           <div className="content-header">
-            <h1 className="page-title">System Dashboard</h1>
-            <p className="page-subtitle">Jail Management & Penology System Overview</p>
+            <div className="header-content">
+              <div className="header-text">
+                <h1 className="page-title">Analytics Dashboard</h1>
+                <p className="page-subtitle">Comprehensive Jail Management Analytics & Insights</p>
+              </div>
+              <div className="header-controls">
+                <select className="date-filter">
+                  <option>Last 7 days</option>
+                  <option>Last 30 days</option>
+                  <option>Last 90 days</option>
+                  <option>Last year</option>
+                </select>
+                <button className="export-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 2.58579 20.4142C2.21071 20.0391 2 19.5304 2 19V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="7,10 12,15 17,10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Export
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div className="modules-grid">
-            {/* All dashboard cards removed as requested */}
+          {/* Key Performance Indicators */}
+          <div className="kpi-grid">
+            <div className="kpi-card primary">
+              <div className="kpi-header">
+                <div className="kpi-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M23 21V19C23 18.1645 22.7155 17.3541 22.2094 16.7007C21.7033 16.0473 20.9941 15.5899 20.2 15.4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <div className="kpi-trend">
+                  <span className="trend-value positive">+2.3%</span>
+                </div>
+              </div>
+              <div className="kpi-content">
+                <div className="kpi-value">722</div>
+                <div className="kpi-label">Total Population</div>
+                <div className="kpi-sublabel">Current inmates in facility</div>
+              </div>
+              <div className="kpi-chart">
+                <div className="mini-chart">
+                  <div className="chart-line" style={{background: 'linear-gradient(90deg, rgba(59,130,246,0.3) 0%, rgba(59,130,246,1) 100%)'}}></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="kpi-card secondary">
+              <div className="kpi-header">
+                <div className="kpi-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2V22M17 7H7M17 17H7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
+                  </svg>
+                </div>
+                <div className="kpi-trend">
+                  <span className="trend-value positive">+1.8%</span>
+                </div>
+              </div>
+              <div className="kpi-content">
+                <div className="kpi-value">698</div>
+                <div className="kpi-label">Health Records</div>
+                <div className="kpi-sublabel">Medical assessments completed</div>
+              </div>
+              <div className="kpi-chart">
+                <div className="mini-chart">
+                  <div className="chart-line" style={{background: 'linear-gradient(90deg, rgba(16,185,129,0.3) 0%, rgba(16,185,129,1) 100%)'}}></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="kpi-card tertiary">
+              <div className="kpi-header">
+                <div className="kpi-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                    <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                  </svg>
+                </div>
+                <div className="kpi-trend">
+                  <span className="trend-value neutral">0.0%</span>
+                </div>
+              </div>
+              <div className="kpi-content">
+                <div className="kpi-value">84.9%</div>
+                <div className="kpi-label">Capacity Utilization</div>
+                <div className="kpi-sublabel">722 of 850 total capacity</div>
+              </div>
+              <div className="kpi-chart">
+                <div className="capacity-indicator">
+                  <div className="capacity-fill" style={{width: '84.9%'}}></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="kpi-card quaternary">
+              <div className="kpi-header">
+                <div className="kpi-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 4H18C18.5304 4 19.0391 4.21071 19.4142 4.58579C19.7893 4.96086 20 5.46957 20 6V20C20 20.5304 19.7893 21.0391 19.4142 21.4142C19.0391 21.7893 18.5304 22 18 22H6C5.46957 22 4.96086 21.7893 4.58579 21.4142C4.21071 21.0391 4 20.5304 4 20V6C4 5.46957 4.21071 4.96086 4.58579 4.58579C4.96086 4.21071 5.46957 4 6 4H8M16 4C16 2.89543 15.1046 2 14 2H10C8.89543 2 8 2.89543 8 4M16 4C16 5.10457 15.1046 6 14 6H10C8.89543 6 8 5.10457 8 4M9 12L11 14L15 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <div className="kpi-trend">
+                  <span className="trend-value positive">+5.2%</span>
+                </div>
+              </div>
+              <div className="kpi-content">
+                <div className="kpi-value">12</div>
+                <div className="kpi-label">Daily Bookings</div>
+                <div className="kpi-sublabel">New admissions today</div>
+              </div>
+              <div className="kpi-chart">
+                <div className="mini-chart">
+                  <div className="chart-line" style={{background: 'linear-gradient(90deg, rgba(245,158,11,0.3) 0%, rgba(245,158,11,1) 100%)'}}></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Analytics Dashboard Grid */}
+          <div className="analytics-grid">
+            {/* Population Trends Chart */}
+            <div className="analytics-card large-chart">
+              <div className="card-header">
+                <div className="header-left">
+                  <h3>Population Trends</h3>
+                  <p className="chart-subtitle">Inmate population over time with projections</p>
+                </div>
+                <div className="header-right">
+                  <div className="chart-controls">
+                    <button className="chart-period active">7D</button>
+                    <button className="chart-period">30D</button>
+                    <button className="chart-period">90D</button>
+                    <button className="chart-period">1Y</button>
+                  </div>
+                  <button className="chart-action">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="1" stroke="currentColor" strokeWidth="2"/>
+                      <circle cx="19" cy="12" r="1" stroke="currentColor" strokeWidth="2"/>
+                      <circle cx="5" cy="12" r="1" stroke="currentColor" strokeWidth="2"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div className="chart-container large">
+                <div className="trend-chart">
+                  <div className="chart-grid">
+                    <div className="grid-line" style={{bottom: '0%'}}><span>600</span></div>
+                    <div className="grid-line" style={{bottom: '25%'}}><span>650</span></div>
+                    <div className="grid-line" style={{bottom: '50%'}}><span>700</span></div>
+                    <div className="grid-line" style={{bottom: '75%'}}><span>750</span></div>
+                    <div className="grid-line" style={{bottom: '100%'}}><span>800</span></div>
+                  </div>
+                  <svg className="trend-line" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <path d="M0,60 L15,55 L30,50 L45,45 L60,40 L75,35 L90,30 L100,25" 
+                          stroke="#3b82f6" strokeWidth="2" fill="none" strokeLinecap="round"/>
+                    <path d="M0,60 L15,55 L30,50 L45,45 L60,40 L75,35 L90,30 L100,25 L100,100 L0,100 Z" 
+                          fill="url(#trendGradient)" opacity="0.3"/>
+                    <defs>
+                      <linearGradient id="trendGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#3b82f6"/>
+                        <stop offset="100%" stopColor="transparent"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div className="chart-points">
+                    <div className="chart-point" style={{left: '0%', bottom: '60%'}} data-value="640"></div>
+                    <div className="chart-point" style={{left: '15%', bottom: '55%'}} data-value="660"></div>
+                    <div className="chart-point" style={{left: '30%', bottom: '50%'}} data-value="680"></div>
+                    <div className="chart-point" style={{left: '45%', bottom: '45%'}} data-value="700"></div>
+                    <div className="chart-point active" style={{left: '60%', bottom: '40%'}} data-value="722"></div>
+                    <div className="chart-point projected" style={{left: '75%', bottom: '35%'}} data-value="740"></div>
+                    <div className="chart-point projected" style={{left: '90%', bottom: '30%'}} data-value="760"></div>
+                  </div>
+                </div>
+                <div className="chart-legend horizontal">
+                  <div className="legend-item">
+                    <span className="legend-dot actual"></span>
+                    <span>Actual</span>
+                  </div>
+                  <div className="legend-item">
+                    <span className="legend-dot projected"></span>
+                    <span>Projected</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Demographics Breakdown */}
+            <div className="analytics-card medium-chart">
+              <div className="card-header">
+                <h3>Demographics Analysis</h3>
+                <p className="chart-subtitle">Age and gender distribution</p>
+              </div>
+              <div className="chart-container">
+                <div className="demographics-chart">
+                  <div className="age-distribution">
+                    <h4>Age Groups</h4>
+                    <div className="age-bars">
+                      <div className="age-bar">
+                        <div className="bar-info">
+                          <span className="age-label">18-25</span>
+                          <span className="age-value">185</span>
+                        </div>
+                        <div className="bar-container">
+                          <div className="bar-fill age-18-25" style={{width: '74%'}}></div>
+                        </div>
+                        <span className="bar-percentage">25.6%</span>
+                      </div>
+                      <div className="age-bar">
+                        <div className="bar-info">
+                          <span className="age-label">26-35</span>
+                          <span className="age-value">230</span>
+                        </div>
+                        <div className="bar-container">
+                          <div className="bar-fill age-26-35" style={{width: '92%'}}></div>
+                        </div>
+                        <span className="bar-percentage">31.9%</span>
+                      </div>
+                      <div className="age-bar">
+                        <div className="bar-info">
+                          <span className="age-label">36-45</span>
+                          <span className="age-value">158</span>
+                        </div>
+                        <div className="bar-container">
+                          <div className="bar-fill age-36-45" style={{width: '63%'}}></div>
+                        </div>
+                        <span className="bar-percentage">21.9%</span>
+                      </div>
+                      <div className="age-bar">
+                        <div className="bar-info">
+                          <span className="age-label">46+</span>
+                          <span className="age-value">149</span>
+                        </div>
+                        <div className="bar-container">
+                          <div className="bar-fill age-46-plus" style={{width: '60%'}}></div>
+                        </div>
+                        <span className="bar-percentage">20.6%</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="gender-distribution">
+                    <h4>Gender Split</h4>
+                    <div className="gender-visual">
+                      <div className="gender-arc">
+                        <div className="arc-segment male" style={{'--percentage': 78}}>
+                          <div className="arc-label">
+                            <span className="gender-count">563</span>
+                            <span className="gender-type">Male</span>
+                            <span className="gender-percent">78%</span>
+                          </div>
+                        </div>
+                        <div className="arc-segment female" style={{'--percentage': 22}}>
+                          <div className="arc-label">
+                            <span className="gender-count">159</span>
+                            <span className="gender-type">Female</span>
+                            <span className="gender-percent">22%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* System Activity Timeline */}
+            <div className="analytics-card activity-timeline">
+              <div className="card-header">
+                <h3>System Activity</h3>
+                <p className="chart-subtitle">Real-time operations monitoring</p>
+                <button className="auto-refresh">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M23 4V10H17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M20.49 15C19.9828 16.8412 18.8504 18.4205 17.3214 19.4721C15.7923 20.5237 13.9730 20.9762 12.1654 20.7513C10.3578 20.5264 8.6902 19.6394 7.46249 18.2417C6.23477 16.8441 5.53693 15.0296 5.49075 13.1411C5.44457 11.2525 6.05282 9.40588 7.21431 7.94374C8.3758 6.48159 10.0026 5.49492 11.7913 5.15195C13.5801 4.80898 15.4221 5.12842 17.0166 6.05711C18.6112 6.98581 19.8505 8.46225 20.49 10.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Auto-refresh
+                </button>
+              </div>
+              <div className="timeline-container">
+                <div className="timeline-items">
+                  <div className="timeline-item priority-high">
+                    <div className="timeline-marker"></div>
+                    <div className="timeline-content">
+                      <div className="activity-header">
+                        <span className="activity-type">New Booking</span>
+                        <span className="activity-time">5 min ago</span>
+                      </div>
+                      <div className="activity-description">John Doe - Case #2024-0156</div>
+                      <div className="activity-details">Charge: Theft • Location: Block A</div>
+                    </div>
+                  </div>
+                  <div className="timeline-item priority-medium">
+                    <div className="timeline-marker"></div>
+                    <div className="timeline-content">
+                      <div className="activity-header">
+                        <span className="activity-type">Health Update</span>
+                        <span className="activity-time">12 min ago</span>
+                      </div>
+                      <div className="activity-description">Medical examination completed</div>
+                      <div className="activity-details">Patient: Jane Smith • Status: Cleared</div>
+                    </div>
+                  </div>
+                  <div className="timeline-item priority-low">
+                    <div className="timeline-marker"></div>
+                    <div className="timeline-content">
+                      <div className="activity-header">
+                        <span className="activity-type">Release</span>
+                        <span className="activity-time">25 min ago</span>
+                      </div>
+                      <div className="activity-description">Inmate released</div>
+                      <div className="activity-details">Case #2024-0142 • Duration: 30 days</div>
+                    </div>
+                  </div>
+                  <div className="timeline-item priority-low">
+                    <div className="timeline-marker"></div>
+                    <div className="timeline-content">
+                      <div className="activity-header">
+                        <span className="activity-type">System Access</span>
+                        <span className="activity-time">1 hour ago</span>
+                      </div>
+                      <div className="activity-description">Officer Martinez logged in</div>
+                      <div className="activity-details">Session: Active • Location: Station 3</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Facility Analytics */}
+            <div className="analytics-card facility-status">
+              <div className="card-header">
+                <h3>Facility Analytics</h3>
+                <p className="chart-subtitle">Capacity and resource utilization</p>
+              </div>
+              <div className="facility-metrics">
+                <div className="capacity-overview">
+                  <div className="capacity-visual">
+                    <div className="facility-layout">
+                      <div className="block male-block">
+                        <div className="block-header">
+                          <span className="block-name">Male Block</span>
+                          <span className="block-capacity">563/650</span>
+                        </div>
+                        <div className="capacity-meter">
+                          <div className="meter-fill male" style={{height: '86.6%'}}>
+                            <span className="meter-label">86.6%</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="block female-block">
+                        <div className="block-header">
+                          <span className="block-name">Female Block</span>
+                          <span className="block-capacity">159/200</span>
+                        </div>
+                        <div className="capacity-meter">
+                          <div className="meter-fill female" style={{height: '79.5%'}}>
+                            <span className="meter-label">79.5%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="facility-stats">
+                  <div className="stat-row">
+                    <span className="stat-label">Total Capacity</span>
+                    <span className="stat-value">850</span>
+                  </div>
+                  <div className="stat-row">
+                    <span className="stat-label">Available Beds</span>
+                    <span className="stat-value highlight">128</span>
+                  </div>
+                  <div className="stat-row">
+                    <span className="stat-label">Utilization Rate</span>
+                    <span className="stat-value warning">84.9%</span>
+                  </div>
+                  <div className="stat-row">
+                    <span className="stat-label">Critical Threshold</span>
+                    <span className="stat-value">90%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Analytics Actions */}
+            <div className="analytics-card quick-actions">
+              <div className="card-header">
+                <h3>Quick Actions</h3>
+                <p className="chart-subtitle">Rapid access to key functions</p>
+              </div>
+              <div className="actions-grid">
+                <button className="action-card primary" onClick={() => navigate('/jbr-wizard')}>
+                  <div className="action-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 5V19M5 12H19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </div>
+                  <div className="action-content">
+                    <span className="action-title">New Booking</span>
+                    <span className="action-subtitle">Add inmate record</span>
+                  </div>
+                </button>
+                <button className="action-card secondary" onClick={() => navigate('/pdl-health-wizard')}>
+                  <div className="action-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 2V22M17 7H7M17 17H7" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    </svg>
+                  </div>
+                  <div className="action-content">
+                    <span className="action-title">Health Record</span>
+                    <span className="action-subtitle">Medical assessment</span>
+                  </div>
+                </button>
+                <button className="action-card tertiary" onClick={() => navigate('/jail-booking-report-search')}>
+                  <div className="action-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2"/>
+                      <path d="M21 21L16.65 16.65" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </div>
+                  <div className="action-content">
+                    <span className="action-title">Search Records</span>
+                    <span className="action-subtitle">Find inmate data</span>
+                  </div>
+                </button>
+                <button className="action-card quaternary">
+                  <div className="action-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </div>
+                  <div className="action-content">
+                    <span className="action-title">Generate Report</span>
+                    <span className="action-subtitle">Export analytics</span>
+                  </div>
+                </button>
+              </div>
+            </div>
           </div>
         </main>
       </div>
