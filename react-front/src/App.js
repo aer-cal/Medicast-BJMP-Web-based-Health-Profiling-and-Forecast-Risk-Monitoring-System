@@ -13,17 +13,61 @@ import PdlHealthRecordSearch from './components/PdlHealthRecordSearch'; // New
 import JailBookingReportSearch from './components/JailBookingReportSearch'; // New
 import Login from './components/login';
 import Register from './components/register';
+import analyticsService from './services/analyticsService';
 
 function FrontPage() {
   const navigate = useNavigate();
   const [currentTime, setCurrentTime] = React.useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
+  
+  // Analytics data state
+  const [analyticsData, setAnalyticsData] = React.useState({
+    kpis: null,
+    demographics: null,
+    ageDistribution: null,
+    genderDistribution: null,
+    activities: null,
+    facility: null
+  });
+  const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
     const timer = setInterval(() => {
       setCurrentTime(new Date());
     }, 1000);
     return () => clearInterval(timer);
+  }, []);
+
+  // Load analytics data
+  React.useEffect(() => {
+    const loadAnalyticsData = async () => {
+      try {
+        setLoading(true);
+        
+        // Load data in parallel for better performance
+        const [dashboardData, ageData, genderData] = await Promise.all([
+          analyticsService.getDashboardData(),
+          analyticsService.getAgeDistribution(),
+          analyticsService.getGenderDistribution()
+        ]);
+        
+        setAnalyticsData({
+          kpis: dashboardData.kpis,
+          demographics: dashboardData.demographics,
+          ageDistribution: ageData,
+          genderDistribution: genderData,
+          activities: dashboardData.activities,
+          facility: dashboardData.facility
+        });
+      } catch (error) {
+        console.error('Failed to load analytics data:', error);
+        // Keep default values if API fails
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadAnalyticsData();
   }, []);
 
   const toggleDropdown = () => {
@@ -224,11 +268,13 @@ function FrontPage() {
                   </svg>
                 </div>
                 <div className="kpi-trend">
-                  <span className="trend-value positive">+2.3%</span>
+                  <span className={`trend-value ${analyticsData.kpis?.totalPopulation?.trendDirection || 'neutral'}`}>
+                    {analyticsData.kpis?.totalPopulation?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.totalPopulation?.trend || 0}%
+                  </span>
                 </div>
               </div>
               <div className="kpi-content">
-                <div className="kpi-value">722</div>
+                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.totalPopulation?.value || 0)}</div>
                 <div className="kpi-label">Total Population</div>
                 <div className="kpi-sublabel">Current inmates in facility</div>
               </div>
@@ -247,11 +293,13 @@ function FrontPage() {
                   </svg>
                 </div>
                 <div className="kpi-trend">
-                  <span className="trend-value positive">+1.8%</span>
+                  <span className={`trend-value ${analyticsData.kpis?.healthRecords?.trendDirection || 'neutral'}`}>
+                    {analyticsData.kpis?.healthRecords?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.healthRecords?.trend || 0}%
+                  </span>
                 </div>
               </div>
               <div className="kpi-content">
-                <div className="kpi-value">698</div>
+                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.healthRecords?.value || 0)}</div>
                 <div className="kpi-label">Health Records</div>
                 <div className="kpi-sublabel">Medical assessments completed</div>
               </div>
@@ -271,17 +319,21 @@ function FrontPage() {
                   </svg>
                 </div>
                 <div className="kpi-trend">
-                  <span className="trend-value neutral">0.0%</span>
+                  <span className={`trend-value ${analyticsData.kpis?.capacityUtilization?.trendDirection || 'neutral'}`}>
+                    {analyticsData.kpis?.capacityUtilization?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.capacityUtilization?.trend || 0}%
+                  </span>
                 </div>
               </div>
               <div className="kpi-content">
-                <div className="kpi-value">84.9%</div>
+                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.capacityUtilization?.value || 0)}%</div>
                 <div className="kpi-label">Capacity Utilization</div>
-                <div className="kpi-sublabel">722 of 850 total capacity</div>
+                <div className="kpi-sublabel">
+                  {analyticsData.kpis?.capacityUtilization?.current || 0} of {analyticsData.kpis?.capacityUtilization?.total || 850} total capacity
+                </div>
               </div>
               <div className="kpi-chart">
                 <div className="capacity-indicator">
-                  <div className="capacity-fill" style={{width: '84.9%'}}></div>
+                  <div className="capacity-fill" style={{width: `${analyticsData.kpis?.capacityUtilization?.value || 0}%`}}></div>
                 </div>
               </div>
             </div>
@@ -294,11 +346,13 @@ function FrontPage() {
                   </svg>
                 </div>
                 <div className="kpi-trend">
-                  <span className="trend-value positive">+5.2%</span>
+                  <span className={`trend-value ${analyticsData.kpis?.dailyBookings?.trendDirection || 'neutral'}`}>
+                    {analyticsData.kpis?.dailyBookings?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.dailyBookings?.trend || 0}%
+                  </span>
                 </div>
               </div>
               <div className="kpi-content">
-                <div className="kpi-value">12</div>
+                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.dailyBookings?.value || 0)}</div>
                 <div className="kpi-label">Daily Bookings</div>
                 <div className="kpi-sublabel">New admissions today</div>
               </div>
@@ -346,7 +400,7 @@ function FrontPage() {
                   </div>
                   <svg className="trend-line" viewBox="0 0 100 100" preserveAspectRatio="none">
                     <path d="M0,60 L15,55 L30,50 L45,45 L60,40 L75,35 L90,30 L100,25" 
-                          stroke="#3b82f6" strokeWidth="2" fill="none" strokeLinecap="round"/>
+                          stroke="#3b82f6" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
                     <path d="M0,60 L15,55 L30,50 L45,45 L60,40 L75,35 L90,30 L100,25 L100,100 L0,100 Z" 
                           fill="url(#trendGradient)" opacity="0.3"/>
                     <defs>
@@ -379,77 +433,140 @@ function FrontPage() {
               </div>
             </div>
 
-            {/* Demographics Breakdown */}
+            {/* Age Demographics */}
             <div className="analytics-card medium-chart">
               <div className="card-header">
-                <h3>Demographics Analysis</h3>
-                <p className="chart-subtitle">Age and gender distribution</p>
+                <h3>Age Distribution</h3>
+                <p className="chart-subtitle">Inmate age demographics</p>
               </div>
-              <div className="chart-container">
+              <div className="chart-container medium">
                 <div className="demographics-chart">
                   <div className="age-distribution">
-                    <h4>Age Groups</h4>
                     <div className="age-bars">
-                      <div className="age-bar">
-                        <div className="bar-info">
-                          <span className="age-label">18-25</span>
-                          <span className="age-value">185</span>
+                      {analyticsData.ageDistribution?.ageGroups?.map((ageGroup) => (
+                        <div key={ageGroup.label} className="age-bar">
+                          <div className="bar-info">
+                            <span className="age-label">{ageGroup.label}</span>
+                            <span className="age-value">{ageGroup.count}</span>
+                          </div>
+                          <div className="bar-container">
+                            <div 
+                              className={`bar-fill age-${ageGroup.label.replace('+', '-plus')}`} 
+                              style={{width: `${ageGroup.width}%`}}
+                            ></div>
+                          </div>
+                          <span className="bar-percentage">{ageGroup.percentage}%</span>
                         </div>
-                        <div className="bar-container">
-                          <div className="bar-fill age-18-25" style={{width: '74%'}}></div>
-                        </div>
-                        <span className="bar-percentage">25.6%</span>
-                      </div>
-                      <div className="age-bar">
-                        <div className="bar-info">
-                          <span className="age-label">26-35</span>
-                          <span className="age-value">230</span>
-                        </div>
-                        <div className="bar-container">
-                          <div className="bar-fill age-26-35" style={{width: '92%'}}></div>
-                        </div>
-                        <span className="bar-percentage">31.9%</span>
-                      </div>
-                      <div className="age-bar">
-                        <div className="bar-info">
-                          <span className="age-label">36-45</span>
-                          <span className="age-value">158</span>
-                        </div>
-                        <div className="bar-container">
-                          <div className="bar-fill age-36-45" style={{width: '63%'}}></div>
-                        </div>
-                        <span className="bar-percentage">21.9%</span>
-                      </div>
-                      <div className="age-bar">
-                        <div className="bar-info">
-                          <span className="age-label">46+</span>
-                          <span className="age-value">149</span>
-                        </div>
-                        <div className="bar-container">
-                          <div className="bar-fill age-46-plus" style={{width: '60%'}}></div>
-                        </div>
-                        <span className="bar-percentage">20.6%</span>
-                      </div>
+                      )) || (
+                        // Fallback content when data is loading or unavailable
+                        <>
+                          <div className="age-bar">
+                            <div className="bar-info">
+                              <span className="age-label">18-25</span>
+                              <span className="age-value">185</span>
+                            </div>
+                            <div className="bar-container">
+                              <div className="bar-fill age-18-25" style={{width: '74%'}}></div>
+                            </div>
+                            <span className="bar-percentage">25.6%</span>
+                          </div>
+                          <div className="age-bar">
+                            <div className="bar-info">
+                              <span className="age-label">26-35</span>
+                              <span className="age-value">230</span>
+                            </div>
+                            <div className="bar-container">
+                              <div className="bar-fill age-26-35" style={{width: '92%'}}></div>
+                            </div>
+                            <span className="bar-percentage">31.9%</span>
+                          </div>
+                          <div className="age-bar">
+                            <div className="bar-info">
+                              <span className="age-label">36-45</span>
+                              <span className="age-value">158</span>
+                            </div>
+                            <div className="bar-container">
+                              <div className="bar-fill age-36-45" style={{width: '63%'}}></div>
+                            </div>
+                            <span className="bar-percentage">21.9%</span>
+                          </div>
+                          <div className="age-bar">
+                            <div className="bar-info">
+                              <span className="age-label">46+</span>
+                              <span className="age-value">149</span>
+                            </div>
+                            <div className="bar-container">
+                              <div className="bar-fill age-46-plus" style={{width: '60%'}}></div>
+                            </div>
+                            <span className="bar-percentage">20.6%</span>
+                          </div>
+                        </>
+                      )}
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Gender Demographics */}
+            <div className="analytics-card medium-chart">
+              <div className="card-header">
+                <h3>Gender Distribution</h3>
+                <p className="chart-subtitle">Male vs Female breakdown</p>
+              </div>
+              <div className="chart-container medium">
+                <div className="demographics-chart">
                   <div className="gender-distribution">
-                    <h4>Gender Split</h4>
                     <div className="gender-visual">
                       <div className="gender-arc">
-                        <div className="arc-segment male" style={{'--percentage': 78}}>
+                        <div 
+                          className="arc-segment male" 
+                          style={{'--percentage': analyticsData.genderDistribution?.distribution?.male?.percentage || 78}}
+                        >
                           <div className="arc-label">
-                            <span className="gender-count">563</span>
+                            <span className="gender-count">
+                              {analyticsData.genderDistribution?.distribution?.male?.count || 563}
+                            </span>
                             <span className="gender-type">Male</span>
-                            <span className="gender-percent">78%</span>
+                            <span className="gender-percent">
+                              {analyticsData.genderDistribution?.distribution?.male?.percentage || 78}%
+                            </span>
                           </div>
                         </div>
-                        <div className="arc-segment female" style={{'--percentage': 22}}>
+                        <div 
+                          className="arc-segment female" 
+                          style={{'--percentage': analyticsData.genderDistribution?.distribution?.female?.percentage || 22}}
+                        >
                           <div className="arc-label">
-                            <span className="gender-count">159</span>
+                            <span className="gender-count">
+                              {analyticsData.genderDistribution?.distribution?.female?.count || 159}
+                            </span>
                             <span className="gender-type">Female</span>
-                            <span className="gender-percent">22%</span>
+                            <span className="gender-percent">
+                              {analyticsData.genderDistribution?.distribution?.female?.percentage || 22}%
+                            </span>
                           </div>
                         </div>
+                      </div>
+                    </div>
+                    <div className="gender-stats">
+                      <div className="stat-item">
+                        <span className="stat-label">Total Male</span>
+                        <span className="stat-value male">
+                          {analyticsData.genderDistribution?.distribution?.male?.count || 563}
+                        </span>
+                      </div>
+                      <div className="stat-item">
+                        <span className="stat-label">Total Female</span>
+                        <span className="stat-value female">
+                          {analyticsData.genderDistribution?.distribution?.female?.count || 159}
+                        </span>
+                      </div>
+                      <div className="stat-item">
+                        <span className="stat-label">Total Inmates</span>
+                        <span className="stat-value total">
+                          {analyticsData.genderDistribution?.total || 722}
+                        </span>
                       </div>
                     </div>
                   </div>

@@ -13,6 +13,7 @@ use App\Http\Controllers\HrBPhysicalExaminationController;
 use App\Http\Controllers\HrCTbScreeningController;
 use App\Http\Controllers\HrCTbConclusionController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AnalyticsController;
 
 // Authentication routes
 Route::post('auth/register', [AuthController::class, 'register']);
@@ -45,6 +46,18 @@ Route::apiResource('jbr-rtc', JbrRtcController::class);
 
 Route::get('/greeting', function () {
     return response()->json(['message' => 'Hello from Laravel!']);
+});
+
+// Analytics API endpoints for dashboard
+Route::prefix('analytics')->group(function () {
+    Route::get('kpis', [AnalyticsController::class, 'getKpis']);
+    Route::get('population-trends', [AnalyticsController::class, 'getPopulationTrends']);
+    Route::get('demographics', [AnalyticsController::class, 'getDemographics']);
+    Route::get('age-distribution', [AnalyticsController::class, 'getAgeDistribution']);
+    Route::get('gender-distribution', [AnalyticsController::class, 'getGenderDistribution']);
+    Route::get('activities', [AnalyticsController::class, 'getSystemActivities']);
+    Route::get('facility', [AnalyticsController::class, 'getFacilityAnalytics']);
+    Route::get('dashboard', [AnalyticsController::class, 'getDashboardData']);
 });
 
 // Route to serve stored images
