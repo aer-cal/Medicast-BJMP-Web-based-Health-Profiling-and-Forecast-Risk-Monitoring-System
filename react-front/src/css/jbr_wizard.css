@@ -1,3 +1,58 @@
+/* Force Next button to be blue, even if .next-button is used */
+.jbr-nav-btn.jbr-nav-btn-blue,
+.next-button {
+  background: linear-gradient(135deg, #06b6d4, #2563eb) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.2);
+}
+
+.jbr-nav-btn.jbr-nav-btn-blue:hover:not(:disabled),
+.next-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb, #1e40af) !important;
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.3);
+}
+/* Blue Next Button */
+.jbr-nav-btn-blue {
+  background: linear-gradient(135deg, #06b6d4, #2563eb);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(37, 99, 235, 0.2);
+}
+
+.jbr-nav-btn-blue:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.3);
+}
+/* Force Back/Next buttons to be identical */
+.jbr-nav-btn {
+  min-width: 120px;
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #64748b, #475569);
+  color: white;
+  box-shadow: 0 4px 20px rgba(100, 116, 139, 0.3);
+}
+
+.jbr-nav-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(100, 116, 139, 0.4);
+  background: linear-gradient(135deg, #475569, #334155);
+}
+
+.jbr-nav-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
 /* JBR Wizard Container - Modern Design System */
 .jbr-wizard-container {
   display: flex;

@@ -858,49 +858,31 @@ function JBRWizard() {
                   Clear Form
                 </button>
               )}
-              
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0' }}>
-                {/* Back Button - Only show when not on first step, positioned right beside next button */}
+              <div className="jbr-nav-btn-group">
                 {step > 0 && (
                   <button 
                     onClick={handleBack} 
-                    className="back-button"
+                    className="jbr-nav-btn"
                     title="Go to previous step"
-                    style={{ 
-                      borderTopRightRadius: 0, 
-                      borderBottomRightRadius: 0,
-                      marginRight: 0
-                    }}
+                    style={{ marginRight: '16px' }}
                   >
-                    <span style={{ marginRight: 6, fontSize: 16 }}>←</span>
+                    <span className="nav-arrow nav-arrow-left">&#8592;</span>
                     Back
                   </button>
                 )}
-                
-                {/* Next/Submit Button */}
                 {step < formSteps.length - 1 ? (
                   <button 
                     onClick={handleNext} 
-                    className="next-button"
-                    style={{ 
-                      borderTopLeftRadius: step > 0 ? 0 : 14, 
-                      borderBottomLeftRadius: step > 0 ? 0 : 14,
-                      marginLeft: 0
-                    }}
+                    className="jbr-nav-btn jbr-nav-btn-blue"
                   >
                     Next
-                    <span style={{ marginLeft: 6, fontSize: 16 }}>→</span>
+                    <span className="nav-arrow nav-arrow-right">&#8594;</span>
                   </button>
                 ) : (
                   <button 
                     onClick={handleFinalSubmit} 
-                    className="submit-button"
+                    className="jbr-nav-btn jbr-nav-btn-blue"
                     disabled={isSubmitting}
-                    style={{ 
-                      borderTopLeftRadius: step > 0 ? 0 : 14, 
-                      borderBottomLeftRadius: step > 0 ? 0 : 14,
-                      marginLeft: 0
-                    }}
                   >
                     {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
                   </button>
