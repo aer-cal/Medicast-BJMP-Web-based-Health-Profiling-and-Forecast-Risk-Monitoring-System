@@ -42,8 +42,8 @@ body {
   50% { opacity: 1; }
 }
 
-/* System Header Styles */
-.system-header {
+/* System Header Styles - Match Wizard Design with specificity */
+.system-app .system-header {
   background: #1e293b;
   color: white;
   padding: 0.75rem 1.5rem;
@@ -52,11 +52,15 @@ body {
   align-items: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   border-bottom: 1px solid #334155;
-  position: relative;
-  z-index: 10;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  z-index: 1500;
 }
 
-.system-header::before {
+.system-app .system-header::before {
   content: '';
   position: absolute;
   top: 0;
@@ -72,101 +76,94 @@ body {
   100% { left: 100%; }
 }
 
-.header-left {
+.system-app .header-left {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.system-logo {
+.system-app .system-logo {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
-.system-logo-img {
+.system-app .system-logo-img {
   width: 40px;
   height: 40px;
   object-fit: contain;
 }
 
-.system-title {
+.system-app .system-title {
   display: flex;
   flex-direction: column;
 }
 
-.system-title h1 {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #ffffff;
+.system-app .system-title h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
   margin: 0;
-}
-
-.system-title p {
-  font-size: 0.7rem;
   color: #e2e8f0;
-  margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
-.header-right {
+.system-app .system-title p {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0;
+  font-weight: 500;
+}
+
+.system-app .header-right {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.system-info {
+.system-app .system-info {
   text-align: right;
-  font-size: 0.8rem;
 }
 
-.system-time {
-  color: #8b949e;
+.system-app .system-time {
+  font-size: 0.875rem;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.system-app .system-user {
+  font-size: 0.75rem;
+  color: #94a3b8;
   font-weight: 500;
 }
 
-.system-user {
-  color: #8b949e;
-}
-
 /* Profile Section */
-.profile-section {
+.system-app .profile-section {
   display: flex;
   align-items: center;
   position: relative;
 }
 
-.profile-icon {
+.system-app .profile-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(6, 182, 212, 0.2);
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #06b6d4, #0891b2);
-  border: 1px solid rgba(6, 182, 212, 0.5);
-  cursor: pointer;
+  color: #06b6d4;
+  border: 2px solid rgba(6, 182, 212, 0.3);
   transition: all 0.3s ease;
-  color: #ffffff;
-  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
-  animation: profilePulse 4s ease-in-out infinite;
+  cursor: pointer;
 }
 
-.profile-icon:hover {
-  background: linear-gradient(135deg, #0891b2, #0e7490);
+.system-app .profile-icon:hover {
+  background: rgba(6, 182, 212, 0.3);
   border-color: #06b6d4;
-  transform: scale(1.1);
-  box-shadow: 0 6px 25px rgba(6, 182, 212, 0.5);
-}
-
-@keyframes profilePulse {
-  0%, 100% { box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3); }
-  50% { box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5); }
+  transform: scale(1.05);
 }
 
 /* Profile Dropdown */
-.profile-dropdown {
+.system-app .profile-dropdown {
   position: absolute;
   top: 100%;
   right: 0;
@@ -289,10 +286,11 @@ body {
 }
 
 /* Main Dashboard Layout */
-.dashboard-container {
+.system-app .dashboard-container {
   display: flex;
   flex: 1;
-  min-height: calc(100vh - 60px);
+  min-height: calc(100vh - 70px);
+  margin-top: 70px;
 }
 
 .sidebar {
@@ -1041,7 +1039,7 @@ body {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .dashboard-container {
+  .system-app .dashboard-container {
     flex-direction: column;
   }
   

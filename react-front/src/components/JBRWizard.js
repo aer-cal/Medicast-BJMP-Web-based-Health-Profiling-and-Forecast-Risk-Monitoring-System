@@ -738,7 +738,7 @@ function JBRWizard() {
 
   return (
     <div className="jbr-wizard-container dark-mode">
-      {/* System Header - Same as App.js */}
+      {/* System Header - Same as HR Wizard */}
       <header className="system-header">
         <div className="header-left">
           <div className="system-logo">
@@ -773,9 +773,9 @@ function JBRWizard() {
         </div>
       )}
       
-      {/* Dashboard Layout */}
-      <div className="dashboard-container">
-        {/* Sidebar Navigation */}
+      {/* JBR Content Wrapper - Match HR wizard layout */}
+      <div className="hr-content-wrapper">
+        {/* Sidebar Navigation - Match HR wizard structure */}
         <aside className="sidebar">
           <div className="sidebar-section">
             <div className="sidebar-title">Navigation</div>
@@ -831,7 +831,7 @@ function JBRWizard() {
           </div>
         </aside>
 
-        {/* Main Content Area */}
+        {/* Main Content Area - Match HR wizard */}
         <main className="main-content">
           <div className="content-header">
             <h1 className="page-title">Jail Booking Report - {formSteps[step].label}</h1>
@@ -848,7 +848,7 @@ function JBRWizard() {
               isDarkMode={true}
             />
             
-            <div className="navigation-buttons">
+            <div className="hrwizard-nav-btns jbr-nav-buttons">
               {!isEditMode && (
                 <button 
                   onClick={clearFormData} 
@@ -859,13 +859,18 @@ function JBRWizard() {
                 </button>
               )}
               
-              <div className="nav-button-group">
-                {/* Back Button - Only show when not on first step */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0' }}>
+                {/* Back Button - Only show when not on first step, positioned right beside next button */}
                 {step > 0 && (
                   <button 
                     onClick={handleBack} 
-                    className="nav-button secondary back-btn"
+                    className="back-button"
                     title="Go to previous step"
+                    style={{ 
+                      borderTopRightRadius: 0, 
+                      borderBottomRightRadius: 0,
+                      marginRight: 0
+                    }}
                   >
                     <span style={{ marginRight: 6, fontSize: 16 }}>←</span>
                     Back
@@ -876,7 +881,12 @@ function JBRWizard() {
                 {step < formSteps.length - 1 ? (
                   <button 
                     onClick={handleNext} 
-                    className="nav-button primary next-btn"
+                    className="next-button"
+                    style={{ 
+                      borderTopLeftRadius: step > 0 ? 0 : 14, 
+                      borderBottomLeftRadius: step > 0 ? 0 : 14,
+                      marginLeft: 0
+                    }}
                   >
                     Next
                     <span style={{ marginLeft: 6, fontSize: 16 }}>→</span>
@@ -884,8 +894,13 @@ function JBRWizard() {
                 ) : (
                   <button 
                     onClick={handleFinalSubmit} 
-                    className="nav-button primary submit-btn"
+                    className="submit-button"
                     disabled={isSubmitting}
+                    style={{ 
+                      borderTopLeftRadius: step > 0 ? 0 : 14, 
+                      borderBottomLeftRadius: step > 0 ? 0 : 14,
+                      marginLeft: 0
+                    }}
                   >
                     {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
                   </button>

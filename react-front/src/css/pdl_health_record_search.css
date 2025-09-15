@@ -22,7 +22,7 @@ html, body {
   max-width: 100%;
 }
 
-/* System Header Styles */
+/* System Header Styles - Match Wizard Design */
 .system-header {
   background: #1e293b;
   color: white;
@@ -32,8 +32,12 @@ html, body {
   align-items: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   border-bottom: 1px solid #334155;
-  position: relative;
-  z-index: 1000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  z-index: 1500;
   width: 100%;
   max-width: 100vw;
   box-sizing: border-box;
@@ -244,7 +248,8 @@ html, body {
   max-width: 100vw;
   box-sizing: border-box;
   color: #e2e8f0;
-  height: calc(100vh - 80px);
+  height: calc(100vh - 70px);
+  margin-top: 70px;
 }
 
 .phr-search-page::before {
