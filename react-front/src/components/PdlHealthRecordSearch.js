@@ -18,6 +18,8 @@ function PdlHealthRecordSearch() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteSuccess, setDeleteSuccess] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+  const [currentTime, setCurrentTime] = useState(new Date());
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -32,6 +34,40 @@ function PdlHealthRecordSearch() {
       [name]: value
     }));
   };
+
+  // Update time every second
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const handleLogout = () => {
+    console.log('Logout clicked');
+    navigate('/');
+  };
+
+  // Close dropdown when clicking outside
+  React.useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (isDropdownOpen && !event.target.closest('.profile-section')) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    if (isDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isDropdownOpen]);
 
   const handleSearch = async (e) => {
     e.preventDefault();
@@ -150,12 +186,59 @@ function PdlHealthRecordSearch() {
   };
 
   return (
-    <div className={`phr-search-page dark-mode`}>
-      {/* Header */}
-      <div className="phr-search-header">
-        <button onClick={() => navigate(-1)} className="phr-search-back-btn">← Back to Home</button>
-        <h1 className="pdl-hr-title">Search PDL Health Record</h1>
-      </div>
+    <div className="system-app">
+      {/* System Header */}
+      <header className="system-header">
+        <div className="header-left">
+          <div className="system-logo">
+            <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className="system-logo-img" />
+            <div className="system-title">
+              <h1>BJMP Management System</h1>
+              <p>Bureau of Jail Management and Penology</p>
+            </div>
+          </div>
+        </div>
+        <div className="header-right">
+          <div className="system-info">
+            <div className="system-time">{currentTime.toLocaleTimeString()}</div>
+            <div className="system-user">Administrator</div>
+          </div>
+          <div className="profile-section">
+            <div className="profile-icon" onClick={toggleDropdown}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16 14 12 14Z" fill="currentColor"/>
+              </svg>
+            </div>
+            {isDropdownOpen && (
+              <div className="profile-dropdown">
+                <div className="dropdown-header">
+                  <div className="user-info">
+                    <div className="user-name">Administrator</div>
+                    <div className="user-role">System Admin</div>
+                  </div>
+                </div>
+                <div className="dropdown-divider"></div>
+                <button className="dropdown-item" onClick={handleLogout}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="16,17 21,12 16,7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Logout
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <div className={`phr-search-page dark-mode`}>
+        {/* Header */}
+        <div className="phr-search-header">
+          <button onClick={() => navigate(-1)} className="phr-search-back-btn">← Back to Home</button>
+          <h1 className="pdl-hr-title">Search PDL Health Record</h1>
+        </div>
 
       {/* Search Form */}
       <div className="jbr-card">
@@ -231,33 +314,33 @@ function PdlHealthRecordSearch() {
       </div>
 
       {/* Search Results Table */}
-      <div className="jbr-results">
+      <div className="pdl-hr-results">
         <h3>Search Results</h3>
         
-        <div style={{ overflowX: 'auto' }}>
-          <table className="jbr-table">
+        <div className="pdl-hr-table-container">
+          <table className="pdl-hr-table">
             <thead>
               <tr>
-                <th className="jbr-th">Last Name</th>
-                <th className="jbr-th">First Name</th>
-                <th className="jbr-th">Middle Name</th>
-                <th className="jbr-th">AKA/Nickname</th>
-                <th className="jbr-th jbr-th-actions">Actions</th>
+                <th className="pdl-hr-th">Last Name</th>
+                <th className="pdl-hr-th">First Name</th>
+                <th className="pdl-hr-th">Middle Name</th>
+                <th className="pdl-hr-th">AKA/Nickname</th>
+                <th className="pdl-hr-th">Actions</th>
               </tr>
             </thead>
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan="5" className="jbr-td" style={{textAlign:'center'}}>Loading...</td>
+                  <td colSpan="5" className="pdl-hr-td" style={{textAlign:'center'}}>Loading...</td>
                 </tr>
               ) : searchResults.length > 0 ? (
                 searchResults.map((record) => (
                   <tr key={record.id}>
-                    <td className="jbr-td">{record.last_name}</td>
-                    <td className="jbr-td">{record.first_name}</td>
-                    <td className="jbr-td">{record.middle_name}</td>
-                    <td className="jbr-td">{record.alias_nickname}</td>
-                    <td className="jbr-actions">
+                    <td className="pdl-hr-td">{record.last_name}</td>
+                    <td className="pdl-hr-td">{record.first_name}</td>
+                    <td className="pdl-hr-td">{record.middle_name}</td>
+                    <td className="pdl-hr-td">{record.alias_nickname}</td>
+                    <td className="pdl-hr-actions">
                       <button onClick={() => handleView(record)} className="btn-view">View</button>
                       <button onClick={() => handleUpdate(record)} className="btn-update">Update</button>
                       <button onClick={() => handleDelete(record)} className="btn-delete">Delete</button>
@@ -266,7 +349,7 @@ function PdlHealthRecordSearch() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="5" className="jbr-td" style={{textAlign:'center', fontStyle:'italic', color:'#6B7280'}}>
+                  <td colSpan="5" className="pdl-hr-td" style={{textAlign:'center', fontStyle:'italic', color:'#6B7280'}}>
                     No records found. Use the search form above to find health records.
                   </td>
                 </tr>
@@ -857,6 +940,7 @@ function PdlHealthRecordSearch() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

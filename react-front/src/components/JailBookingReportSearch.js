@@ -15,6 +15,8 @@ function JailBookingReportSearch() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteSuccess, setDeleteSuccess] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+  const [currentTime, setCurrentTime] = useState(new Date());
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -29,6 +31,40 @@ function JailBookingReportSearch() {
       [name]: value
     }));
   };
+
+  // Update time every second
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const handleLogout = () => {
+    console.log('Logout clicked');
+    navigate('/');
+  };
+
+  // Close dropdown when clicking outside
+  React.useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (isDropdownOpen && !event.target.closest('.profile-section')) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    if (isDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isDropdownOpen]);
 
   const handleSearch = async (e) => {
     e.preventDefault();
@@ -148,14 +184,61 @@ function JailBookingReportSearch() {
   };
 
   return (
-    <div className="jbr-search-page">
-      {/* Header */}
-      <div className="jbr-header">
-        <button onClick={() => navigate('/')} className="jbr-back-btn">
-          <span>←</span> Back to Home
-        </button>
-        <h1 className="jbr-title">Search Jail Booking Report</h1>
-      </div>
+    <div className="system-app">
+      {/* System Header */}
+      <header className="system-header">
+        <div className="header-left">
+          <div className="system-logo">
+            <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className="system-logo-img" />
+            <div className="system-title">
+              <h1>BJMP Management System</h1>
+              <p>Bureau of Jail Management and Penology</p>
+            </div>
+          </div>
+        </div>
+        <div className="header-right">
+          <div className="system-info">
+            <div className="system-time">{currentTime.toLocaleTimeString()}</div>
+            <div className="system-user">Administrator</div>
+          </div>
+          <div className="profile-section">
+            <div className="profile-icon" onClick={toggleDropdown}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16 14 12 14Z" fill="currentColor"/>
+              </svg>
+            </div>
+            {isDropdownOpen && (
+              <div className="profile-dropdown">
+                <div className="dropdown-header">
+                  <div className="user-info">
+                    <div className="user-name">Administrator</div>
+                    <div className="user-role">System Admin</div>
+                  </div>
+                </div>
+                <div className="dropdown-divider"></div>
+                <button className="dropdown-item" onClick={handleLogout}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="16,17 21,12 16,7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Logout
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <div className="jbr-search-page">
+        {/* Header */}
+        <div className="jbr-header">
+          <button onClick={() => navigate('/')} className="jbr-back-btn">
+            <span>←</span> Back to Home
+          </button>
+          <h1 className="jbr-title">Search Jail Booking Report</h1>
+        </div>
 
       {/* Search Form */}
       <div className="jbr-card">
@@ -234,7 +317,7 @@ function JailBookingReportSearch() {
       <div className="jbr-results">
         <h3>Search Results</h3>
         
-        <div style={{ overflowX: 'auto' }}>
+        <div className="jbr-table-container">
           <table className="jbr-table">
             <thead>
               <tr>
@@ -709,6 +792,7 @@ function JailBookingReportSearch() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

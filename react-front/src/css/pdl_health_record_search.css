@@ -1,13 +1,250 @@
 /* PDL Health Record Search CSS */
 
-.phr-search-page {
+/* System Application Layout */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+.system-app {
   min-height: 100vh;
+  height: 100vh;
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  width: 100vw;
+  max-width: 100%;
+}
+
+/* System Header Styles */
+.system-header {
+  background: #1e293b;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid #334155;
+  position: relative;
+  z-index: 1000;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.system-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  animation: headerShimmer 4s ease-in-out infinite;
+}
+
+@keyframes headerShimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.system-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.system-logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.system-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.system-title h1 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.system-title p {
+  font-size: 0.7rem;
+  color: #e2e8f0;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.system-info {
+  text-align: right;
+  font-size: 0.8rem;
+}
+
+.system-time {
+  color: #8b949e;
+  font-weight: 500;
+}
+
+.system-user {
+  color: #8b949e;
+}
+
+/* Profile Section */
+.profile-section {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #06b6d4, #0891b2);
+  border: 1px solid rgba(6, 182, 212, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+  animation: profilePulse 2s ease-in-out infinite;
+}
+
+.profile-icon:hover {
+  background: linear-gradient(135deg, #0891b2, #0e7490);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+}
+
+@keyframes profilePulse {
+  0%, 100% { box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3); }
+  50% { box-shadow: 0 4px 20px rgba(6, 182, 212, 0.5); }
+}
+
+/* Profile Dropdown */
+.profile-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 0.5rem;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  min-width: 200px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  z-index: 1000;
+  animation: dropdownFadeIn 0.2s ease-out;
+}
+
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-header {
+  padding: 1rem;
+  border-bottom: 1px solid #334155;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.user-name {
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.user-role {
+  font-size: 0.8rem;
+  color: #8b949e;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #334155;
+  margin: 0;
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dropdown-item:hover {
+  background: #334155;
+  color: #ffffff;
+}
+
+.dropdown-item svg {
+  width: 16px;
+  height: 16px;
+}
+
+.dropdown-item:hover svg {
+  color: #06b6d4;
+}
+
+.phr-search-page {
+  flex: 1;
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
-  padding: 40px;
+  padding: 40px 40px 60px 40px;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   position: relative;
+  overflow-y: auto;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
   color: #e2e8f0;
+  height: calc(100vh - 80px);
 }
 
 .phr-search-page::before {
@@ -286,6 +523,19 @@
   z-index: 1;
   animation: slideInFromRight 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.pdl-hr-table-container {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  border-radius: 8px;
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 .pdl-hr-results:hover {
@@ -312,6 +562,8 @@
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  table-layout: fixed;
+  max-width: 100%;
 }
 
 .pdl-hr-table thead tr {
@@ -336,6 +588,8 @@
   border-bottom: 1px solid rgba(71, 85, 105, 0.3);
   font-size: 0.95rem;
   background: transparent;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .pdl-hr-table tbody tr:hover .pdl-hr-td {
