@@ -243,172 +243,304 @@ function JailBookingReportSearch() {
         </div>
 
       {/* Search Form Container */}
-      <div className="glass-card modern-search-card">
-        <div className="search-header-integrated">
-          <h1 className="jbr-title">Search Jail Booking Report</h1>
-          <form onSubmit={handleSearch} className="modern-form">
-            <div className="jbr-input-grid">
-              <div className="jbr-input-group">
-                <label className="jbr-label">Last Name</label>
-                <input
-                  type="text"
-                  name="lastName"
-                  value={searchData.lastName}
-                  onChange={handleInputChange}
-                  className="jbr-input"
-                  placeholder="Enter last name"
-                  autoComplete="off"
-                />
+      <div className="vision-glass-card premium-search-card">
+        <div className="search-hero-section">
+          <div className="search-title-container">
+            <div className="search-icon-hero">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2.5"/>
+                <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="2.5"/>
+              </svg>
+            </div>
+            <div className="search-title-content">
+              <h1 className="vision-title">Search Jail Booking Report</h1>
+              <p className="vision-subtitle">Enter search criteria to find jail booking records</p>
+            </div>
+          </div>
+          
+          <form onSubmit={handleSearch} className="vision-form">
+            <div className="vision-input-grid">
+              <div className="vision-input-group">
+                <label className="vision-label">
+                  <svg className="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
+                    <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Last Name
+                </label>
+                <div className="input-wrapper">
+                  <input
+                    type="text"
+                    name="lastName"
+                    value={searchData.lastName}
+                    onChange={handleInputChange}
+                    className="vision-input"
+                    placeholder="Enter last name"
+                    autoComplete="off"
+                  />
+                  <div className="input-glow"></div>
+                </div>
               </div>
 
-              <div className="jbr-input-group">
-                <label className="jbr-label">First Name</label>
-                <input
-                  type="text"
-                  name="firstName"
-                  value={searchData.firstName}
-                  onChange={handleInputChange}
-                  className="jbr-input"
-                  placeholder="Enter first name"
-                  autoComplete="off"
-                />
+              <div className="vision-input-group">
+                <label className="vision-label">
+                  <svg className="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
+                    <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  First Name
+                </label>
+                <div className="input-wrapper">
+                  <input
+                    type="text"
+                    name="firstName"
+                    value={searchData.firstName}
+                    onChange={handleInputChange}
+                    className="vision-input"
+                    placeholder="Enter first name"
+                    autoComplete="off"
+                  />
+                  <div className="input-glow"></div>
+                </div>
               </div>
 
-              <div className="jbr-input-group">
-                <label className="jbr-label">Middle Name</label>
-                <input
-                  type="text"
-                  name="middleName"
-                  value={searchData.middleName}
-                  onChange={handleInputChange}
-                  className="jbr-input"
-                  placeholder="Enter middle name"
-                  autoComplete="off"
-                />
+              <div className="vision-input-group">
+                <label className="vision-label">
+                  <svg className="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
+                    <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Middle Name
+                </label>
+                <div className="input-wrapper">
+                  <input
+                    type="text"
+                    name="middleName"
+                    value={searchData.middleName}
+                    onChange={handleInputChange}
+                    className="vision-input"
+                    placeholder="Enter middle name"
+                    autoComplete="off"
+                  />
+                  <div className="input-glow"></div>
+                </div>
               </div>
 
-              <div className="jbr-input-group">
-                <label className="jbr-label">AKA/Nickname</label>
-                <input
-                  type="text"
-                  name="akaNickname"
-                  value={searchData.akaNickname}
-                  onChange={handleInputChange}
-                  className="jbr-input"
-                  placeholder="Enter AKA/nickname"
-                  autoComplete="off"
-                />
+              <div className="vision-input-group">
+                <label className="vision-label">
+                  <svg className="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  AKA/Nickname
+                </label>
+                <div className="input-wrapper">
+                  <input
+                    type="text"
+                    name="akaNickname"
+                    value={searchData.akaNickname}
+                    onChange={handleInputChange}
+                    className="vision-input"
+                    placeholder="Enter AKA/nickname"
+                    autoComplete="off"
+                  />
+                  <div className="input-glow"></div>
+                </div>
               </div>
             </div>
 
-            <button type="submit" className="jbr-search-btn" disabled={isLoading}>
-              {isLoading ? (
-                <>
-                  <span className="search-spinner"></span>
-                  <span>Searching...</span>
-                </>
-              ) : (
-                <>
-                  <svg className="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2"/>
-                    <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                  <span>SEARCH</span>
-                </>
-              )}
-            </button>
+            <div className="search-action-container">
+              <button type="submit" className="vision-search-btn" disabled={isLoading}>
+                <div className="btn-content">
+                  {isLoading ? (
+                    <>
+                      <div className="vision-spinner"></div>
+                      <span className="btn-text">Searching...</span>
+                    </>
+                  ) : (
+                    <>
+                      <svg className="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2.5"/>
+                        <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="2.5"/>
+                      </svg>
+                      <span className="btn-text">SEARCH RECORDS</span>
+                    </>
+                  )}
+                </div>
+                <div className="btn-shimmer"></div>
+              </button>
+            </div>
           </form>
         </div>
       </div>
 
       {/* Search Results */}
-      <div className="glass-card modern-results-card">
-        <div className="card-header-modern">
-          <div className="header-icon-modern">
-            <svg className="results-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </div>
-          <div className="header-content-modern">
-            <h3 className="card-title-modern">Search Results</h3>
-            <p className="card-subtitle-modern">
-              {searchResults.length > 0 
-                ? `Found ${searchResults.length} record${searchResults.length === 1 ? '' : 's'}`
-                : 'Search for jail booking reports above'
-              }
-            </p>
+      <div className="vision-glass-card premium-results-card">
+        <div className="results-hero-section">
+          <div className="results-header-container">
+            <div className="results-icon-hero">
+              <svg className="results-hero-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2.5"/>
+              </svg>
+              <div className="icon-pulse"></div>
+            </div>
+            <div className="results-header-content">
+              <h2 className="vision-results-title">Search Results</h2>
+              <div className="results-stats">
+                {searchResults.length > 0 ? (
+                  <div className="stats-container">
+                    <span className="stats-number">{searchResults.length}</span>
+                    <span className="stats-label">record{searchResults.length === 1 ? '' : 's'} found</span>
+                  </div>
+                ) : (
+                  <p className="no-search-message">Enter search criteria above to find records</p>
+                )}
+              </div>
+            </div>
           </div>
         </div>
         
-        <div className="modern-table-container">
-          <table className="modern-table">
-            <thead>
-              <tr className="table-header-row">
-                <th className="modern-th">Last Name</th>
-                <th className="modern-th">First Name</th>
-                <th className="modern-th">Middle Name</th>
-                <th className="modern-th">AKA/Nickname</th>
-                <th className="modern-th actions-header">Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {isLoading ? (
-                <tr>
-                  <td colSpan="5" className="modern-td loading-cell">
-                    <div className="loading-container">
-                      <div className="loading-spinner-modern"></div>
-                      <span>Loading records...</span>
+        <div className="vision-table-container">
+          <div className="table-wrapper">
+            <table className="vision-table">
+              <thead>
+                <tr className="vision-table-header">
+                  <th className="vision-th">
+                    <div className="th-content">
+                      <svg className="th-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
+                        <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                      </svg>
+                      <span>Last Name</span>
                     </div>
-                  </td>
+                  </th>
+                  <th className="vision-th">
+                    <div className="th-content">
+                      <svg className="th-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
+                        <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                      </svg>
+                      <span>First Name</span>
+                    </div>
+                  </th>
+                  <th className="vision-th">
+                    <div className="th-content">
+                      <svg className="th-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
+                        <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                      </svg>
+                      <span>Middle Name</span>
+                    </div>
+                  </th>
+                  <th className="vision-th">
+                    <div className="th-content">
+                      <svg className="th-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" strokeWidth="2"/>
+                        <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="currentColor" strokeWidth="2"/>
+                      </svg>
+                      <span>AKA/Nickname</span>
+                    </div>
+                  </th>
+                  <th className="vision-th actions-header">
+                    <div className="th-content">
+                      <svg className="th-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
+                        <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" strokeWidth="2"/>
+                      </svg>
+                      <span>Actions</span>
+                    </div>
+                  </th>
                 </tr>
-              ) : searchResults.length > 0 ? (
-                searchResults.map((record, index) => (
-                  <tr key={record.id} className="table-row-modern" style={{animationDelay: `${index * 0.1}s`}}>
-                    <td className="modern-td">{record.last_name}</td>
-                    <td className="modern-td">{record.first_name}</td>
-                    <td className="modern-td">{record.middle_name}</td>
-                    <td className="modern-td">{record.alias_nickname}</td>
-                    <td className="modern-actions">
-                      <button onClick={() => handleView(record)} className="skeumorphic-btn btn-view-modern">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M1 12S5 4 12 4C19 4 23 12 23 12S19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" strokeWidth="2"/>
-                          <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
-                        </svg>
-                        <span>View</span>
-                      </button>
-                      <button onClick={() => handleUpdate(record)} className="skeumorphic-btn btn-update-modern">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="currentColor" strokeWidth="2"/>
-                          <path d="M18.5 2.50023C18.8978 2.1024 19.4374 1.87891 20 1.87891C20.5626 1.87891 21.1022 2.1024 21.5 2.50023C21.8978 2.89805 22.1213 3.43762 22.1213 4.00023C22.1213 4.56284 21.8978 5.1024 21.5 5.50023L12 15.0002L8 16.0002L9 12.0002L18.5 2.50023Z" stroke="currentColor" strokeWidth="2"/>
-                        </svg>
-                        <span>Update</span>
-                      </button>
-                      <button onClick={() => handleDelete(record)} className="skeumorphic-btn btn-delete-modern">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M3 6H5H21" stroke="currentColor" strokeWidth="2"/>
-                          <path d="M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="currentColor" strokeWidth="2"/>
-                        </svg>
-                        <span>Delete</span>
-                      </button>
+              </thead>
+              <tbody>
+                {isLoading ? (
+                  <tr>
+                    <td colSpan="5" className="vision-td loading-cell">
+                      <div className="vision-loading-container">
+                        <div className="vision-loading-spinner"></div>
+                        <div className="loading-text">
+                          <span className="loading-title">Searching Records</span>
+                          <span className="loading-subtitle">Please wait while we find matching records...</span>
+                        </div>
+                      </div>
                     </td>
                   </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan="5" className="modern-td no-records-modern">
-                    <div className="no-records-container">
-                      <svg className="no-records-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2"/>
-                        <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="2"/>
-                        <line x1="8" y1="11" x2="14" y2="11" stroke="currentColor" strokeWidth="2"/>
-                      </svg>
-                      <p>No records found. Use the search form above to find jail booking reports.</p>
-                    </div>
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
+                ) : searchResults.length > 0 ? (
+                  searchResults.map((record, index) => (
+                    <tr key={record.id} className="vision-table-row" style={{animationDelay: `${index * 0.1}s`}}>
+                      <td className="vision-td">
+                        <div className="cell-content">
+                          <span className="cell-value">{record.last_name}</span>
+                        </div>
+                      </td>
+                      <td className="vision-td">
+                        <div className="cell-content">
+                          <span className="cell-value">{record.first_name}</span>
+                        </div>
+                      </td>
+                      <td className="vision-td">
+                        <div className="cell-content">
+                          <span className="cell-value">{record.middle_name}</span>
+                        </div>
+                      </td>
+                      <td className="vision-td">
+                        <div className="cell-content">
+                          <span className="cell-value">{record.alias_nickname}</span>
+                        </div>
+                      </td>
+                      <td className="vision-td">
+                        <div className="vision-actions">
+                          <button onClick={() => handleView(record)} className="vision-btn vision-btn-view">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M1 12S5 4 12 4C19 4 23 12 23 12S19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" strokeWidth="2"/>
+                              <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
+                            </svg>
+                            <span>View</span>
+                            <div className="btn-ripple"></div>
+                          </button>
+                          <button onClick={() => handleUpdate(record)} className="vision-btn vision-btn-update">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="currentColor" strokeWidth="2"/>
+                              <path d="M18.5 2.50023C18.8978 2.1024 19.4374 1.87891 20 1.87891C20.5626 1.87891 21.1022 2.1024 21.5 2.50023C21.8978 2.89805 22.1213 3.43762 22.1213 4.00023C22.1213 4.56284 21.8978 5.1024 21.5 5.50023L12 15.0002L8 16.0002L9 12.0002L18.5 2.50023Z" stroke="currentColor" strokeWidth="2"/>
+                            </svg>
+                            <span>Update</span>
+                            <div className="btn-ripple"></div>
+                          </button>
+                          <button onClick={() => handleDelete(record)} className="vision-btn vision-btn-delete">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M3 6H5H21" stroke="currentColor" strokeWidth="2"/>
+                              <path d="M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="currentColor" strokeWidth="2"/>
+                            </svg>
+                            <span>Delete</span>
+                            <div className="btn-ripple"></div>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td colSpan="5" className="vision-td no-records-cell">
+                      <div className="vision-no-records">
+                        <div className="no-records-icon-container">
+                          <svg className="no-records-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2"/>
+                            <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="2"/>
+                            <line x1="8" y1="11" x2="14" y2="11" stroke="currentColor" strokeWidth="2"/>
+                          </svg>
+                          <div className="icon-glow"></div>
+                        </div>
+                        <div className="no-records-content">
+                          <h3 className="no-records-title">No Records Found</h3>
+                          <p className="no-records-message">Use the search form above to find jail booking reports</p>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
