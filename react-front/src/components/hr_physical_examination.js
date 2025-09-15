@@ -68,13 +68,13 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
 
         {/* Vitals */}
         <div className="vitals-row">
-          <label>T: <input type="text" name="temperature" value={vitals.temperature} onChange={handleVitalsChange} className="vitals-input" /> °C</label>
-          <label>BP: <input type="text" name="bp" value={vitals.bp} onChange={handleVitalsChange} className="vitals-input" /> mmHg</label>
-          <label>HR: <input type="text" name="hr" value={vitals.hr} onChange={handleVitalsChange} className="vitals-input" /> bpm</label>
-          <label>RR: <input type="text" name="rr" value={vitals.rr} onChange={handleVitalsChange} className="vitals-input" /> cpm</label>
-          <label>Height: <input type="text" name="height" value={vitals.height} onChange={handleVitalsChange} className="vitals-input" /> m</label>
-          <label>Weight: <input type="text" name="weight" value={vitals.weight} onChange={handleVitalsChange} className="vitals-input" /> kg</label>
-          <label>BMI: <input type="text" name="bmi" value={vitals.bmi} onChange={handleVitalsChange} className="vitals-input" /> kg/m²</label>
+         <label>T: <input type="number" name="temperature" value={vitals.temperature} onChange={handleVitalsChange} className="vitals-input" step="any" /> °C</label>
+         <label>BP: <input type="number" name="bp" value={vitals.bp} onChange={handleVitalsChange} className="vitals-input" step="any" /> mmHg</label>
+         <label>HR: <input type="number" name="hr" value={vitals.hr} onChange={handleVitalsChange} className="vitals-input" step="any" /> bpm</label>
+         <label>RR: <input type="number" name="rr" value={vitals.rr} onChange={handleVitalsChange} className="vitals-input" step="any" /> cpm</label>
+         <label>Height: <input type="number" name="height" value={vitals.height} onChange={handleVitalsChange} className="vitals-input" step="any" /> m</label>
+         <label>Weight: <input type="number" name="weight" value={vitals.weight} onChange={handleVitalsChange} className="vitals-input" step="any" /> kg</label>
+         <label>BMI: <input type="number" name="bmi" value={vitals.bmi} onChange={handleVitalsChange} className="vitals-input" step="any" /> kg/m²</label>
         </div>
 
         {/* Checklist */}

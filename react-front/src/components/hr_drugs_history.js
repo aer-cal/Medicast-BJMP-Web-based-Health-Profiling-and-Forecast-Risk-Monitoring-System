@@ -121,13 +121,14 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       Age at onset:
                     </label>
                     <input
-                      type="text"
+                      type="number"
                       name="alcoholAgeAtOnset"
                       value={formData.alcoholAgeAtOnset}
                       onChange={handleInputChange}
                       className="drugs-input"
                       placeholder="Enter age"
                       disabled={formData.alcoholDrinker !== 'Yes'}
+                      step="1"
                     />
                   </div>
                   {/* Frequency per week */}
@@ -219,13 +220,14 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       Age at onset:
                     </label>
                     <input
-                      type="text"
+                      type="number"
                       name="smokingAgeAtOnset"
                       value={formData.smokingAgeAtOnset}
                       onChange={handleInputChange}
                       className="drugs-input"
                       placeholder="Enter age"
                       disabled={!['Current smoker','Passive smoker','Stopped > a year','Stopped < a year'].includes(formData.smokingStatus)}
+                      step="1"
                     />
                   </div>
                   {/* Cigarettes per day */}
@@ -281,13 +283,14 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       Age at onset:
                     </label>
                     <input
-                      type="text"
+                      type="number"
                       name="drugsAgeAtOnset"
                       value={formData.drugsAgeAtOnset}
                       onChange={handleInputChange}
                       className="drugs-input"
                       placeholder="Enter age"
                       disabled={formData.useOfIllicitDrugs !== 'Yes'}
+                      step="1"
                     />
                   </div>
                   {/* Injecting drugs */}
