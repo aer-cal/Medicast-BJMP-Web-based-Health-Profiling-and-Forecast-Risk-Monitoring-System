@@ -102,7 +102,7 @@ function FrontPage() {
           <div className="system-logo">
             <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className="system-logo-img" />
             <div className="system-title">
-              <h1>BJMP Management System</h1>
+              <h1>BJMP Management System123</h1>
               <p>Bureau of Jail Management and Penology</p>
             </div>
           </div>
