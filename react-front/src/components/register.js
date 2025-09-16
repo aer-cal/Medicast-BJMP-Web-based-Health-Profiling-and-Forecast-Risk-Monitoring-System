@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import '../css/register.css';
+import styles from '../css-isolated/register.module.css';
 
 function Register() {
   const navigate = useNavigate();
@@ -132,44 +132,44 @@ function Register() {
   };
 
   return (
-    <div className="register-container">
-      <div className="register-background">
-        <div className="animated-bg">
-          <div className="floating-element element-1"></div>
-          <div className="floating-element element-2"></div>
-          <div className="floating-element element-3"></div>
-          <div className="floating-element element-4"></div>
-          <div className="floating-element element-5"></div>
+    <div className={styles.registerContainer}>
+      <div className={styles.registerBackground}>
+        <div className={styles.animatedBg}>
+          <div className={`${styles.floatingElement} ${styles.element1}`}></div>
+          <div className={`${styles.floatingElement} ${styles.element2}`}></div>
+          <div className={`${styles.floatingElement} ${styles.element3}`}></div>
+          <div className={`${styles.floatingElement} ${styles.element4}`}></div>
+          <div className={`${styles.floatingElement} ${styles.element5}`}></div>
         </div>
       </div>
 
-      <div className="register-content">
-        <div className="register-header">
-          <div className="logo-section">
-            <img src="/BJMPRO-CAR.png" alt="BJMP Logo" className="register-logo" />
-            <div className="register-title">
+      <div className={styles.registerContent}>
+        <div className={styles.registerHeader}>
+          <div className={styles.logoSection}>
+            <img src="/BJMPRO-CAR.png" alt="BJMP Logo" className={styles.registerLogo} />
+            <div className={styles.registerTitle}>
               <h1>BJMP Management System</h1>
               <p>Bureau of Jail Management and Penology</p>
             </div>
           </div>
         </div>
 
-        <div className="register-form-container">
-          <div className="register-card">
-            <div className="register-header-text">
+        <div className={styles.registerFormContainer}>
+          <div className={styles.registerCard}>
+            <div className={styles.registerHeaderText}>
               <h2>Create Account</h2>
               <p>Join the BJMP Management System</p>
             </div>
 
             {errors.general && (
-              <div className="error-message general-error">
+              <div className={`${styles.errorMessage} ${styles.generalError}`}>
                 {errors.general}
               </div>
             )}
 
-            <form className="register-form" onSubmit={handleSubmit}>
-              <div className="form-row">
-                <div className="form-group">
+            <form className={styles.registerForm} onSubmit={handleSubmit}>
+              <div className={styles.formRow}>
+                <div className={styles.formGroup}>
                   <label htmlFor="first_name">First Name *</label>
                   <input
                     type="text"
@@ -177,15 +177,15 @@ function Register() {
                     name="first_name"
                     value={formData.first_name}
                     onChange={handleInputChange}
-                    className={errors.first_name ? 'error' : ''}
+                    className={errors.first_name ? styles.error : ''}
                     placeholder="Enter your first name"
                   />
                   {errors.first_name && (
-                    <span className="error-message">{errors.first_name}</span>
+                    <span className={styles.errorMessage}>{errors.first_name}</span>
                   )}
                 </div>
 
-                <div className="form-group">
+                <div className={styles.formGroup}>
                   <label htmlFor="middle_name">Middle Name</label>
                   <input
                     type="text"
@@ -198,7 +198,7 @@ function Register() {
                 </div>
               </div>
 
-              <div className="form-group">
+              <div className={styles.formGroup}>
                 <label htmlFor="last_name">Last Name *</label>
                 <input
                   type="text"
@@ -206,15 +206,15 @@ function Register() {
                   name="last_name"
                   value={formData.last_name}
                   onChange={handleInputChange}
-                  className={errors.last_name ? 'error' : ''}
+                  className={errors.last_name ? styles.error : ''}
                   placeholder="Enter your last name"
                 />
                 {errors.last_name && (
-                  <span className="error-message">{errors.last_name}</span>
+                  <span className={styles.errorMessage}>{errors.last_name}</span>
                 )}
               </div>
 
-              <div className="form-group">
+              <div className={styles.formGroup}>
                 <label htmlFor="email">Email Address *</label>
                 <input
                   type="email"
@@ -222,30 +222,30 @@ function Register() {
                   name="email"
                   value={formData.email}
                   onChange={handleInputChange}
-                  className={errors.email ? 'error' : ''}
+                  className={errors.email ? styles.error : ''}
                   placeholder="Enter your email address"
                 />
                 {errors.email && (
-                  <span className="error-message">{errors.email}</span>
+                  <span className={styles.errorMessage}>{errors.email}</span>
                 )}
               </div>
 
-              <div className="form-row">
-                <div className="form-group">
+              <div className={styles.formRow}>
+                <div className={styles.formGroup}>
                   <label htmlFor="password">Password *</label>
-                  <div className="password-input-container">
+                  <div className={styles.passwordInputContainer}>
                     <input
                       type={showPassword ? "text" : "password"}
                       id="password"
                       name="password"
                       value={formData.password}
                       onChange={handleInputChange}
-                      className={errors.password ? 'error' : ''}
+                      className={errors.password ? styles.error : ''}
                       placeholder="Create a password"
                     />
                     <button
                       type="button"
-                      className="password-toggle"
+                      className={styles.passwordToggle}
                       onClick={() => setShowPassword(!showPassword)}
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
@@ -263,25 +263,25 @@ function Register() {
                     </button>
                   </div>
                   {errors.password && (
-                    <span className="error-message">{errors.password}</span>
+                    <span className={styles.errorMessage}>{errors.password}</span>
                   )}
                 </div>
 
-                <div className="form-group">
+                <div className={styles.formGroup}>
                   <label htmlFor="confirm_password">Confirm Password *</label>
-                  <div className="password-input-container">
+                  <div className={styles.passwordInputContainer}>
                     <input
                       type={showConfirmPassword ? "text" : "password"}
                       id="confirm_password"
                       name="confirm_password"
                       value={formData.confirm_password}
                       onChange={handleInputChange}
-                      className={errors.confirm_password ? 'error' : ''}
+                      className={errors.confirm_password ? styles.error : ''}
                       placeholder="Confirm your password"
                     />
                     <button
                       type="button"
-                      className="password-toggle"
+                      className={styles.passwordToggle}
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                       aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
                     >
@@ -299,29 +299,29 @@ function Register() {
                     </button>
                   </div>
                   {errors.confirm_password && (
-                    <span className="error-message">{errors.confirm_password}</span>
+                    <span className={styles.errorMessage}>{errors.confirm_password}</span>
                   )}
                 </div>
               </div>
 
               <button 
                 type="submit" 
-                className={`register-btn ${isLoading ? 'loading' : ''}`}
+                className={`${styles.registerBtn} ${isLoading ? styles.loading : ''}`}
                 disabled={isLoading}
               >
-                <span className="button-text">Create Account</span>
+                <span className={styles.buttonText}>Create Account</span>
                 {isLoading && (
-                  <div className="loading-spinner">
-                    <div className="spinner"></div>
+                  <div className={styles.loadingSpinner}>
+                    <div className={styles.spinner}></div>
                   </div>
                 )}
               </button>
             </form>
 
-            <div className="register-footer">
+            <div className={styles.registerFooter}>
               <p>
                 Already have an account? 
-                <Link to="/login" className="login-link">Sign In</Link>
+                <Link to="/login" className={styles.loginLink}>Sign In</Link>
               </p>
             </div>
           </div>

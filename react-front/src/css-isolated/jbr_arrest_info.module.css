@@ -1,0 +1,837 @@
+/* Modern DatePicker Styles */
+.modern-datepicker-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.modern-datepicker {
+  width: 100%;
+  padding: 0.875rem 2.5rem 0.875rem 1rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px solid rgba(71, 85, 105, 0.5);
+  border-radius: 0.75rem;
+  color: #e2e8f0;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  outline: none;
+  cursor: pointer;
+}
+
+.modern-datepicker:hover {
+  border-color: rgba(59, 130, 246, 0.7);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.modern-datepicker:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2), 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px);
+}
+
+.datepicker-icon {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.modern-datepicker-wrapper:hover .datepicker-icon {
+  color: #60a5fa;
+}
+
+.modern-datepicker:focus + .datepicker-icon {
+  color: #3b82f6;
+}
+
+/* Enhanced Form Textarea */
+.form-textarea {
+  min-height: 80px;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.form-textarea:hover {
+  border-color: rgba(59, 130, 246, 0.7);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.form-textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2), 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px);
+}
+
+/* Date Picker Group Styling */
+.date-picker-group {
+  position: relative;
+}
+
+/* React DatePicker Custom Styling */
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+.react-datepicker__input-container {
+  width: 100%;
+}
+
+.react-datepicker {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(20px);
+  color: #e2e8f0;
+  font-family: inherit;
+}
+
+.react-datepicker__header {
+  background: rgba(59, 130, 246, 0.1);
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.react-datepicker__current-month,
+.react-datepicker__day-name {
+  color: #e2e8f0;
+}
+
+.react-datepicker__day {
+  color: #cbd5e1;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+}
+
+.react-datepicker__day:hover {
+  background: rgba(59, 130, 246, 0.2);
+  color: #e2e8f0;
+}
+
+.react-datepicker__day--selected {
+  background: #3b82f6;
+  color: white;
+}
+
+.react-datepicker__day--today {
+  background: rgba(16, 185, 129, 0.2);
+  color: #10b981;
+}
+
+.react-datepicker__time-container {
+  border-left: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.react-datepicker__time-list-item {
+  color: #cbd5e1;
+  transition: all 0.2s ease;
+}
+
+.react-datepicker__time-list-item:hover {
+  background: rgba(59, 130, 246, 0.2);
+  color: #e2e8f0;
+}
+
+.react-datepicker__time-list-item--selected {
+  background: #3b82f6;
+  color: white;
+}
+
+/* Light Mode DatePicker Support */
+.app-container:not(.dark-mode) .modern-datepicker {
+  background: rgba(248, 250, 252, 0.8);
+  border: 2px solid rgba(203, 213, 225, 0.5);
+  color: #1e293b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.app-container:not(.dark-mode) .modern-datepicker:focus {
+  background: rgba(248, 250, 252, 0.9);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1), 0 0 0 3px rgba(59, 130, 246, 0.05);
+}
+
+.app-container:not(.dark-mode) .datepicker-icon {
+  color: #64748b;
+}
+
+.app-container:not(.dark-mode) .modern-datepicker-wrapper:hover .datepicker-icon {
+  color: #3b82f6;
+}
+
+.app-container:not(.dark-mode) .react-datepicker {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(203, 213, 225, 0.5);
+  color: #1e293b;
+}
+
+.app-container:not(.dark-mode) .react-datepicker__header {
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.app-container:not(.dark-mode) .react-datepicker__current-month,
+.app-container:not(.dark-mode) .react-datepicker__day-name {
+  color: #1e293b;
+}
+
+.app-container:not(.dark-mode) .react-datepicker__day {
+  color: #475569;
+}
+
+.app-container:not(.dark-mode) .react-datepicker__day:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: #1e293b;
+}
+
+.app-container:not(.dark-mode) .react-datepicker__time-list-item {
+  color: #475569;
+}
+
+.app-container:not(.dark-mode) .react-datepicker__time-list-item:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: #1e293b;
+}
+
+/* Enhanced Form Textarea Light Mode */
+.app-container:not(.dark-mode) .form-textarea {
+  background: rgba(248, 250, 252, 0.8);
+  border: 2px solid rgba(203, 213, 225, 0.5);
+  color: #1e293b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.app-container:not(.dark-mode) .form-textarea:focus {
+  background: rgba(248, 250, 252, 0.9);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1), 0 0 0 3px rgba(59, 130, 246, 0.05);
+}
+
+/* Modern Jail Booking Form Styles */
+
+
+
+.content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Header Styles */
+.header-section {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.header-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2.5rem;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 1rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.header-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+.header-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-radius: 0.75rem;
+  color: white;
+  box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
+}
+
+.main-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  color: #e2e8f0;
+  text-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
+}
+
+.sub-title {
+  margin-top: 0.75rem;
+  font-size: 1.1rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Form Section Styles */
+.form-section {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(20px);
+  transition: all 0.3s ease;
+  animation: slideUp 0.6s ease-out;
+}
+
+.form-section:hover {
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+}
+
+.section-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 0.75rem;
+  color: #60a5fa;
+  transition: all 0.3s ease;
+}
+
+.section-header:hover .section-icon {
+  background: rgba(59, 130, 246, 0.2);
+  transform: scale(1.05);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  color: #60a5fa;
+}
+
+/* Form Grid Layout */
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-row {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.form-row.two-columns {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.form-row.three-columns {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.form-row.single-column {
+  grid-template-columns: 1fr;
+}
+
+.form-separator {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+  margin: 1rem 0;
+}
+
+/* Form Group Styles */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group.date-group {
+  grid-column: span 3;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.form-label.with-icon {
+  color: #cbd5e1;
+}
+
+.form-label.with-icon svg {
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+/* Form Input Styles */
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px solid rgba(71, 85, 105, 0.5);
+  border-radius: 0.75rem;
+  color: #e2e8f0;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  outline: none;
+}
+
+.form-input:hover,
+.form-select:hover {
+  border-color: rgba(59, 130, 246, 0.7);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.form-input:focus,
+.form-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2), 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px);
+}
+
+.form-input::placeholder {
+  color: #64748b;
+}
+
+/* Select Wrapper Styles */
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select-wrapper::after {
+  content: '▼';
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  pointer-events: none;
+  font-size: 0.75rem;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.select-wrapper:hover::after {
+  color: #60a5fa;
+}
+
+.form-select {
+  cursor: pointer;
+  padding-right: 2.5rem;
+  appearance: none;
+  width: 100%;
+}
+
+.form-select option {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 0.5rem;
+}
+
+/* Date Input Styles */
+.date-inputs {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.date-confirmation {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #10b981;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 0.5rem;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.confirmation-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #10b981;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+/* Enhanced Input Focus Effects */
+.form-input:focus-within,
+.form-select:focus-within {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Legacy Sidebar Styles (kept for compatibility) */
+.jbr-info-sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 280px;
+  background: linear-gradient(180deg, #3D52A0 0%, #7091E6 100%);
+  padding: 120px 0 40px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 4px 0 20px rgba(61, 82, 160, 0.15);
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.jbr-info-sidebar .tab-button {
+  margin: 0 20px;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: transparent;
+  color: rgba(255,255,255,0.8);
+  box-shadow: none;
+}
+
+.jbr-info-sidebar .tab-button::before {
+  content: '';
+  width: 4px;
+  height: 0;
+  background-color: white;
+  border-radius: 2px;
+  transition: height 0.3s ease;
+  position: absolute;
+  left: 0;
+}
+
+.jbr-info-sidebar .tab-button.active {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.jbr-info-sidebar .tab-button.active::before {
+  height: 100%;
+}
+
+.jbr-info-sidebar .tab-button:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  transform: translateX(4px);
+}
+
+.jbr-arrest-sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 280px;
+  background: linear-gradient(180deg, #3D52A0 0%, #7091E6 100%);
+  padding: 120px 0 40px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 4px 0 20px rgba(61, 82, 160, 0.15);
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.jbr-arrest-sidebar .tab-button {
+  margin: 0 20px;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: transparent;
+  color: rgba(255,255,255,0.8);
+  box-shadow: none;
+}
+
+.jbr-arrest-sidebar .tab-button::before {
+  content: '';
+  width: 4px;
+  height: 0;
+  background-color: white;
+  border-radius: 2px;
+  transition: height 0.3s ease;
+  position: absolute;
+  left: 0;
+}
+
+.jbr-arrest-sidebar .tab-button.active {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.jbr-arrest-sidebar .tab-button.active::before {
+  height: 100%;
+}
+
+.jbr-arrest-sidebar .tab-button:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  transform: translateX(4px);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .form-row.three-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .form-group.date-group {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .jail-booking-container {
+    padding: 1rem;
+  }
+  
+  .form-section {
+    padding: 1.5rem;
+  }
+  
+  .header-card {
+    padding: 1rem 1.5rem;
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  
+  .main-title {
+    font-size: 1.5rem;
+  }
+  
+  .form-row,
+  .form-row.two-columns,
+  .form-row.three-columns {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-group.date-group {
+    grid-column: span 1;
+  }
+  
+  .date-inputs {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  
+  .section-title {
+    font-size: 1.25rem;
+  }
+
+  .jbr-arrest-sidebar {
+    width: 100px;
+    padding: 80px 0 20px 0;
+  }
+  .jbr-arrest-sidebar .tab-button {
+    font-size: 13px;
+    padding: 12px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-wrapper {
+    gap: 1rem;
+  }
+  
+  .form-section {
+    padding: 1rem;
+  }
+  
+  .header-card {
+    padding: 0.75rem 1rem;
+  }
+  
+  .main-title {
+    font-size: 1.25rem;
+  }
+  
+  .sub-title {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .jbr-arrest-container {
+    padding: 20px;
+  }
+}
+
+/* Light Mode Support */
+.app-container:not(.dark-mode) .jail-booking-container {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 25%, #cbd5e1 50%, #94a3b8 100%);
+  color: #334155;
+}
+
+.app-container:not(.dark-mode) .form-section {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(203, 213, 225, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
+.app-container:not(.dark-mode) .header-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(203, 213, 225, 0.3);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.app-container:not(.dark-mode) .main-title {
+  color: #1e293b;
+  text-shadow: 0 2px 10px rgba(59, 130, 246, 0.2);
+}
+
+.app-container:not(.dark-mode) .sub-title {
+  color: #64748b;
+}
+
+.app-container:not(.dark-mode) .section-title {
+  color: #3b82f6;
+}
+
+.app-container:not(.dark-mode) .form-label {
+  color: #475569;
+}
+
+.app-container:not(.dark-mode) .form-input,
+.app-container:not(.dark-mode) .form-select {
+  background: rgba(248, 250, 252, 0.8);
+  border: 2px solid rgba(203, 213, 225, 0.5);
+  color: #1e293b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.app-container:not(.dark-mode) .form-input:focus,
+.app-container:not(.dark-mode) .form-select:focus {
+  background: rgba(248, 250, 252, 0.9);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1), 0 0 0 3px rgba(59, 130, 246, 0.05);
+}
+
+.app-container:not(.dark-mode) .form-input::placeholder {
+  color: #94a3b8;
+}
+
+.app-container:not(.dark-mode) .section-icon {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.app-container:not(.dark-mode) .date-confirmation {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: #059669;
+}
+
+/* Animation Keyframes */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Focus ring for accessibility */
+.form-input:focus-visible,
+.form-select:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Enhanced transitions */
+* {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scrollbar styling for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(71, 85, 105, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.7);
+}

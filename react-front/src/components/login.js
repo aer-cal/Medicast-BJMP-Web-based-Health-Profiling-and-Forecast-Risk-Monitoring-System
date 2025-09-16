@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
-import '../css/login.css';
+import styles from '../css-isolated/login.module.css';
 
 function Login() {
   const navigate = useNavigate();
@@ -112,49 +112,49 @@ function Login() {
   };
 
   return (
-    <div className="login-container">
-      <div className="login-background">
-        <div className="animated-bg">
-          <div className="floating-element element-1"></div>
-          <div className="floating-element element-2"></div>
-          <div className="floating-element element-3"></div>
-          <div className="floating-element element-4"></div>
-          <div className="floating-element element-5"></div>
+    <div className={styles.loginContainer}>
+      <div className={styles.loginBackground}>
+        <div className={styles.animatedBg}>
+          <div className={`${styles.floatingElement} ${styles.element1}`}></div>
+          <div className={`${styles.floatingElement} ${styles.element2}`}></div>
+          <div className={`${styles.floatingElement} ${styles.element3}`}></div>
+          <div className={`${styles.floatingElement} ${styles.element4}`}></div>
+          <div className={`${styles.floatingElement} ${styles.element5}`}></div>
         </div>
       </div>
 
-      <div className="login-content">
-        <div className="login-header">
-          <div className="logo-section">
-            <img src="/BJMPRO-CAR.png" alt="BJMP Logo" className="login-logo" />
-            <div className="login-title">
+      <div className={styles.loginContent}>
+        <div className={styles.loginHeader}>
+          <div className={styles.logoSection}>
+            <img src="/BJMPRO-CAR.png" alt="BJMP Logo" className={styles.loginLogo} />
+            <div className={styles.loginTitle}>
               <h1>BJMP Management System</h1>
               <p>Bureau of Jail Management and Penology</p>
             </div>
           </div>
         </div>
 
-        <div className="login-form-container">
-          <div className="login-card">
-            <div className="login-header-text">
+        <div className={styles.loginFormContainer}>
+          <div className={styles.loginCard}>
+            <div className={styles.loginHeaderText}>
               <h2>Welcome Back</h2>
               <p>Sign in to your account</p>
             </div>
 
             {successMessage && (
-              <div className="success-message">
+              <div className={styles.successMessage}>
                 {successMessage}
               </div>
             )}
 
             {errors.general && (
-              <div className="error-message general-error">
+              <div className={`${styles.errorMessage} ${styles.generalError}`}>
                 {errors.general}
               </div>
             )}
 
-            <form className="login-form" onSubmit={handleSubmit}>
-              <div className="form-group">
+            <form className={styles.loginForm} onSubmit={handleSubmit}>
+              <div className={styles.formGroup}>
                 <label htmlFor="email">Email Address</label>
                 <input
                   type="email"
@@ -162,31 +162,31 @@ function Login() {
                   name="email"
                   value={formData.email}
                   onChange={handleInputChange}
-                  className={errors.email ? 'error' : ''}
+                  className={errors.email ? styles.error : ''}
                   placeholder="Enter your email address"
                   autoComplete="email"
                 />
                 {errors.email && (
-                  <span className="error-message">{errors.email}</span>
+                  <span className={styles.errorMessage}>{errors.email}</span>
                 )}
               </div>
 
-              <div className="form-group">
+              <div className={styles.formGroup}>
                 <label htmlFor="password">Password</label>
-                <div className="password-input-container">
+                <div className={styles.passwordInputContainer}>
                   <input
                     type={showPassword ? "text" : "password"}
                     id="password"
                     name="password"
                     value={formData.password}
                     onChange={handleInputChange}
-                    className={errors.password ? 'error' : ''}
+                    className={errors.password ? styles.error : ''}
                     placeholder="Enter your password"
                     autoComplete="current-password"
                   />
                   <button
                     type="button"
-                    className="password-toggle"
+                    className={styles.passwordToggle}
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
@@ -204,20 +204,20 @@ function Login() {
                   </button>
                 </div>
                 {errors.password && (
-                  <span className="error-message">{errors.password}</span>
+                  <span className={styles.errorMessage}>{errors.password}</span>
                 )}
               </div>
 
-              <div className="form-options">
-                <label className="remember-me">
+              <div className={styles.formOptions}>
+                <label className={styles.rememberMe}>
                   <input type="checkbox" name="remember" />
-                  <span className="checkmark"></span>
+                  <span className={styles.checkmark}></span>
                   Remember me
                 </label>
                 
                 <button 
                   type="button" 
-                  className="forgot-password"
+                  className={styles.forgotPassword}
                   onClick={handleForgotPassword}
                 >
                   Forgot Password?
@@ -226,22 +226,22 @@ function Login() {
 
               <button 
                 type="submit" 
-                className={`login-btn ${isLoading ? 'loading' : ''}`}
+                className={`${styles.loginBtn} ${isLoading ? styles.loading : ''}`}
                 disabled={isLoading}
               >
-                <span className="button-text">Sign In</span>
+                <span className={styles.buttonText}>Sign In</span>
                 {isLoading && (
-                  <div className="loading-spinner">
-                    <div className="spinner"></div>
+                  <div className={styles.loadingSpinner}>
+                    <div className={styles.spinner}></div>
                   </div>
                 )}
               </button>
             </form>
 
-            <div className="login-footer">
+            <div className={styles.loginFooter}>
               <p>
                 Don't have an account? 
-                <Link to="/register" className="register-link">Create Account</Link>
+                <Link to="/register" className={styles.registerLink}>Create Account</Link>
               </p>
             </div>
           </div>
