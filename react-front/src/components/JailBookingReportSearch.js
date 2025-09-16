@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf';
 import '../css/jbr_search.css';
 import '../css/JailBookingReportModal.css';
 
@@ -65,6 +67,23 @@ function JailBookingReportSearch() {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [isDropdownOpen]);
+
+  // Prevent body scroll when modal is open
+  React.useEffect(() => {
+    if (showViewModal || showDeleteModal) {
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+      document.documentElement.style.overflow = 'unset';
+    }
+
+    // Cleanup function to restore scroll when component unmounts
+    return () => {
+      document.body.style.overflow = 'unset';
+      document.documentElement.style.overflow = 'unset';
+    };
+  }, [showViewModal, showDeleteModal]);
 
   const handleSearch = async (e) => {
     e.preventDefault();
@@ -181,6 +200,129 @@ function JailBookingReportSearch() {
     setRecordToDelete(null);
     setDeleteError('');
     setDeleteSuccess(false);
+  };
+
+  const handleExportToPDF = async () => {
+    try {
+      const modalBody = document.querySelector('.jbr-modal-body');
+      if (!modalBody) return;
+
+      // Create a temporary container with better styling for PDF
+      const printContainer = document.createElement('div');
+      printContainer.style.position = 'absolute';
+      printContainer.style.top = '-9999px';
+      printContainer.style.left = '-9999px';
+      printContainer.style.width = '210mm'; // A4 width
+      printContainer.style.backgroundColor = 'white';
+      printContainer.style.color = 'black';
+      printContainer.style.fontFamily = 'Arial, sans-serif';
+      printContainer.style.fontSize = '12px';
+      printContainer.style.lineHeight = '1.4';
+      printContainer.style.padding = '20px';
+
+      // Clone the modal content
+      const clone = modalBody.cloneNode(true);
+      
+      // Style adjustments for PDF
+      const sections = clone.querySelectorAll('.jbr-section');
+      sections.forEach(section => {
+        section.style.backgroundColor = 'white';
+        section.style.border = '1px solid #333';
+        section.style.borderRadius = '4px';
+        section.style.marginBottom = '15px';
+        section.style.padding = '15px';
+      });
+
+      const fieldValues = clone.querySelectorAll('.jbr-field-value');
+      fieldValues.forEach(field => {
+        field.style.backgroundColor = '#f8f9fa';
+        field.style.border = '1px solid #ddd';
+        field.style.color = 'black';
+        field.style.padding = '8px';
+        field.style.borderRadius = '3px';
+      });
+
+      const labels = clone.querySelectorAll('label');
+      labels.forEach(label => {
+        label.style.color = 'black';
+        label.style.fontWeight = 'bold';
+        label.style.marginBottom = '5px';
+      });
+
+      const titles = clone.querySelectorAll('.jbr-section-title, .jbr-form-title');
+      titles.forEach(title => {
+        title.style.color = 'black';
+        title.style.borderBottom = '2px solid #333';
+        title.style.paddingBottom = '5px';
+      });
+
+      printContainer.appendChild(clone);
+      document.body.appendChild(printContainer);
+
+      // Generate canvas
+      const canvas = await html2canvas(printContainer, {
+        scale: 2,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: 'white'
+      });
+
+      // Remove temporary container
+      document.body.removeChild(printContainer);
+
+      // Create PDF
+      const imgData = canvas.toDataURL('image/png');
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
+      const imgWidth = canvas.width;
+      const imgHeight = canvas.height;
+      const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
+      const imgX = (pdfWidth - imgWidth * ratio) / 2;
+      const imgY = 10;
+
+      // If content is too long, split into multiple pages
+      const maxHeight = pdfHeight - 20; // Leave some margin
+      const scaledImgHeight = imgHeight * ratio;
+
+      if (scaledImgHeight <= maxHeight) {
+        // Single page
+        pdf.addImage(imgData, 'PNG', imgX, imgY, imgWidth * ratio, scaledImgHeight);
+      } else {
+        // Multiple pages
+        let yPosition = 0;
+        const pageHeight = imgHeight * (maxHeight / scaledImgHeight);
+
+        while (yPosition < imgHeight) {
+          const canvasPage = document.createElement('canvas');
+          const ctxPage = canvasPage.getContext('2d');
+          canvasPage.width = imgWidth;
+          canvasPage.height = Math.min(pageHeight, imgHeight - yPosition);
+
+          ctxPage.drawImage(canvas, 0, yPosition, imgWidth, canvasPage.height, 0, 0, imgWidth, canvasPage.height);
+          
+          const pageData = canvasPage.toDataURL('image/png');
+          
+          if (yPosition > 0) pdf.addPage();
+          
+          pdf.addImage(pageData, 'PNG', imgX, imgY, imgWidth * ratio, (canvasPage.height * ratio));
+          yPosition += pageHeight;
+        }
+      }
+
+      // Generate filename with record name and date
+      const recordName = selectedRecord ? 
+        `${selectedRecord.last_name || 'Unknown'}_${selectedRecord.first_name || ''}`.replace(/[^a-zA-Z0-9]/g, '_') : 
+        'JailBookingReport';
+      const currentDate = new Date().toISOString().split('T')[0];
+      const filename = `${recordName}_JailBookingReport_${currentDate}.pdf`;
+
+      pdf.save(filename);
+    } catch (error) {
+      console.error('Error generating PDF:', error);
+      alert('Failed to generate PDF. Please try again.');
+    }
   };
 
   return (
@@ -556,7 +698,19 @@ function JailBookingReportSearch() {
                   <h5 className="jbr-gradient-text">BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h5>
                 </div>
               </div>
-              <button className="jbr-close-btn" onClick={closeModal}>×</button>
+              <div className="jbr-header-actions">
+                <button className="jbr-pdf-btn" onClick={handleExportToPDF} title="Save as PDF">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="10,9 9,9 8,9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  PDF
+                </button>
+                <button className="jbr-close-btn" onClick={closeModal}>×</button>
+              </div>
             </div>
 
             <div className="jbr-modal-body">

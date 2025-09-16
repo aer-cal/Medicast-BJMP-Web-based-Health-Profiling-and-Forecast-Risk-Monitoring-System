@@ -90,6 +90,47 @@
   font-weight: 500;
 }
 
+.jbr-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.jbr-pdf-btn {
+  background: rgba(59, 130, 246, 0.8);
+  border: 1px solid rgba(59, 130, 246, 0.5);
+  border-radius: 6px;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.jbr-pdf-btn:hover {
+  background: rgba(59, 130, 246, 1);
+  border-color: rgba(59, 130, 246, 0.8);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.jbr-pdf-btn:active {
+  transform: translateY(0);
+}
+
+.jbr-pdf-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
 .jbr-close-btn {
   background: rgba(71, 85, 105, 0.8);
   border: 1px solid rgba(100, 116, 139, 0.3);
@@ -282,6 +323,28 @@
     padding: 1rem 1.5rem;
   }
   
+  .jbr-header-actions {
+    gap: 0.5rem;
+  }
+  
+  .jbr-pdf-btn {
+    height: 32px;
+    padding: 0 8px;
+    font-size: 0.75rem;
+    gap: 4px;
+  }
+  
+  .jbr-pdf-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .jbr-close-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+  
   .jbr-modal-body {
     padding: 1.5rem;
   }
@@ -295,6 +358,21 @@
     padding: 0.75rem;
     font-size: 0.9rem;
   }
+}
+
+/* Body scroll prevention when modal is open */
+html.modal-open,
+body.modal-open {
+  overflow: hidden !important;
+}
+
+/* Additional modal interaction prevention */
+.jbr-modal-overlay {
+  overflow: hidden;
+}
+
+.jbr-modal-content {
+  position: relative;
 }
 
 
