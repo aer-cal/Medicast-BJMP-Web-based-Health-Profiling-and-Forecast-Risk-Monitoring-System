@@ -1,10 +1,19 @@
+/* Jail Booking Container */
+.jailBookingContainer {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 2rem;
+}
+
 /* Modern DatePicker Styles */
-.modern-datepicker-wrapper {
+.modernDatepickerWrapper {
   position: relative;
   width: 100%;
 }
 
-.modern-datepicker {
+.modernDatepicker {
   width: 100%;
   padding: 0.875rem 2.5rem 0.875rem 1rem;
   background: rgba(15, 23, 42, 0.8);
@@ -31,7 +40,7 @@
   transform: translateY(-1px);
 }
 
-.datepicker-icon {
+.datepickerIcon {
   position: absolute;
   right: 0.75rem;
   top: 50%;
@@ -41,29 +50,29 @@
   transition: all 0.3s ease;
 }
 
-.modern-datepicker-wrapper:hover .datepicker-icon {
+.modernDatepickerWrapper:hover .datepickerIcon {
   color: #60a5fa;
 }
 
-.modern-datepicker:focus + .datepicker-icon {
+.modern-datepicker:focus + .datepickerIcon {
   color: #3b82f6;
 }
 
 /* Enhanced Form Textarea */
-.form-textarea {
+.formTextarea {
   min-height: 80px;
   resize: vertical;
   font-family: inherit;
   line-height: 1.5;
 }
 
-.form-textarea:hover {
+.formTextarea:hover {
   border-color: rgba(59, 130, 246, 0.7);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-.form-textarea:focus {
+.formTextarea:focus {
   border-color: #3b82f6;
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2), 0 0 0 3px rgba(59, 130, 246, 0.1);
   background: rgba(15, 23, 42, 0.9);
@@ -71,7 +80,7 @@
 }
 
 /* Date Picker Group Styling */
-.date-picker-group {
+.datePickerGroup {
   position: relative;
 }
 
@@ -146,7 +155,7 @@
 }
 
 /* Light Mode DatePicker Support */
-.app-container:not(.dark-mode) .modern-datepicker {
+.app-container:not(.dark-mode) .modernDatepicker {
   background: rgba(248, 250, 252, 0.8);
   border: 2px solid rgba(203, 213, 225, 0.5);
   color: #1e293b;
@@ -158,11 +167,11 @@
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1), 0 0 0 3px rgba(59, 130, 246, 0.05);
 }
 
-.app-container:not(.dark-mode) .datepicker-icon {
+.app-container:not(.dark-mode) .datepickerIcon {
   color: #64748b;
 }
 
-.app-container:not(.dark-mode) .modern-datepicker-wrapper:hover .datepicker-icon {
+.app-container:not(.dark-mode) .modernDatepickerWrapper:hover .datepickerIcon {
   color: #3b82f6;
 }
 
@@ -200,14 +209,14 @@
 }
 
 /* Enhanced Form Textarea Light Mode */
-.app-container:not(.dark-mode) .form-textarea {
+.app-container:not(.dark-mode) .formTextarea {
   background: rgba(248, 250, 252, 0.8);
   border: 2px solid rgba(203, 213, 225, 0.5);
   color: #1e293b;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.app-container:not(.dark-mode) .form-textarea:focus {
+.app-container:not(.dark-mode) .formTextarea:focus {
   background: rgba(248, 250, 252, 0.9);
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1), 0 0 0 3px rgba(59, 130, 246, 0.05);
 }
@@ -216,7 +225,7 @@
 
 
 
-.content-wrapper {
+.contentWrapper {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
@@ -225,12 +234,12 @@
 }
 
 /* Header Styles */
-.header-section {
+.headerSection {
   text-align: center;
   margin-bottom: 1rem;
 }
 
-.header-card {
+.headerCard {
   display: inline-flex;
   align-items: center;
   gap: 1rem;
@@ -243,12 +252,12 @@
   transition: all 0.3s ease;
 }
 
-.header-card:hover {
+.headerCard:hover {
   transform: translateY(-2px);
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
 }
 
-.header-icon {
+.headerIcon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -260,7 +269,7 @@
   box-shadow: 0 8px 16px rgba(59, 130, 246, 0.3);
 }
 
-.main-title {
+.mainTitle {
   font-size: 2rem;
   font-weight: 700;
   margin: 0;
@@ -268,7 +277,7 @@
   text-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
 }
 
-.sub-title {
+.subTitle {
   margin-top: 0.75rem;
   font-size: 1.1rem;
   color: #94a3b8;
@@ -276,7 +285,7 @@
 }
 
 /* Form Section Styles */
-.form-section {
+.formSection {
   background: rgba(30, 41, 59, 0.95);
   border: 1px solid rgba(71, 85, 105, 0.3);
   border-radius: 1.5rem;
@@ -287,12 +296,12 @@
   animation: slideUp 0.6s ease-out;
 }
 
-.form-section:hover {
+.formSection:hover {
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
   transform: translateY(-1px);
 }
 
-.section-header {
+.sectionHeader {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -301,7 +310,7 @@
   border-bottom: 2px solid rgba(59, 130, 246, 0.2);
 }
 
-.section-icon {
+.sectionIcon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -313,12 +322,12 @@
   transition: all 0.3s ease;
 }
 
-.section-header:hover .section-icon {
+.sectionHeader:hover .sectionIcon {
   background: rgba(59, 130, 246, 0.2);
   transform: scale(1.05);
 }
 
-.section-title {
+.sectionTitle {
   font-size: 1.5rem;
   font-weight: 600;
   margin: 0;
@@ -326,48 +335,48 @@
 }
 
 /* Form Grid Layout */
-.form-grid {
+.formGrid {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.form-row {
+.formRow {
   display: grid;
   gap: 1.5rem;
   grid-template-columns: repeat(4, 1fr);
 }
 
-.form-row.two-columns {
+.formRow.twoColumns {
   grid-template-columns: repeat(2, 1fr);
 }
 
-.form-row.three-columns {
+.formRow.threeColumns {
   grid-template-columns: repeat(3, 1fr);
 }
 
-.form-row.single-column {
+.formRow.singleColumn {
   grid-template-columns: 1fr;
 }
 
-.form-separator {
+.formSeparator {
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
   margin: 1rem 0;
 }
 
 /* Form Group Styles */
-.form-group {
+.formGroup {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.form-group.date-group {
+.formGroup.dateGroup {
   grid-column: span 3;
 }
 
-.form-label {
+.formLabel {
   font-size: 0.875rem;
   font-weight: 500;
   color: #cbd5e1;
@@ -377,18 +386,18 @@
   margin-bottom: 0.25rem;
 }
 
-.form-label.with-icon {
+.formLabel.withIcon {
   color: #cbd5e1;
 }
 
-.form-label.with-icon svg {
+.formLabel.withIcon svg {
   color: #60a5fa;
   flex-shrink: 0;
 }
 
 /* Form Input Styles */
-.form-input,
-.form-select {
+.formInput,
+.formSelect {
   width: 100%;
   padding: 0.875rem 1rem;
   background: rgba(15, 23, 42, 0.8);
@@ -401,32 +410,32 @@
   outline: none;
 }
 
-.form-input:hover,
-.form-select:hover {
+.formInputWrapper,
+.formSelect:hover {
   border-color: rgba(59, 130, 246, 0.7);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-.form-input:focus,
-.form-select:focus {
+.formInput:focus,
+.formSelect:focus {
   border-color: #3b82f6;
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2), 0 0 0 3px rgba(59, 130, 246, 0.1);
   background: rgba(15, 23, 42, 0.9);
   transform: translateY(-1px);
 }
 
-.form-input::placeholder {
+.formInput::placeholder {
   color: #64748b;
 }
 
 /* Select Wrapper Styles */
-.select-wrapper {
+.selectWrapper {
   position: relative;
   width: 100%;
 }
 
-.select-wrapper::after {
+.selectWrapper::after {
   content: '▼';
   position: absolute;
   right: 0.75rem;
@@ -439,31 +448,31 @@
   transition: all 0.3s ease;
 }
 
-.select-wrapper:hover::after {
+.selectWrapper:hover::after {
   color: #60a5fa;
 }
 
-.form-select {
+.formSelect {
   cursor: pointer;
   padding-right: 2.5rem;
   appearance: none;
   width: 100%;
 }
 
-.form-select option {
+.formSelect option {
   background: #1e293b;
   color: #e2e8f0;
   padding: 0.5rem;
 }
 
 /* Date Input Styles */
-.date-inputs {
+.dateInputs {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   gap: 0.75rem;
 }
 
-.date-confirmation {
+.dateConfirmation {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -477,7 +486,7 @@
   border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
-.confirmation-dot {
+.confirmationDot {
   width: 0.5rem;
   height: 0.5rem;
   background: #10b981;
@@ -486,8 +495,8 @@
 }
 
 /* Enhanced Input Focus Effects */
-.form-input:focus-within,
-.form-select:focus-within {
+.formInput:focus-within,
+.formSelect:focus-within {
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
 }
 
@@ -620,15 +629,15 @@
 
 /* Responsive Design */
 @media (max-width: 1024px) {
-  .form-row {
+  .formRow {
     grid-template-columns: repeat(2, 1fr);
   }
   
-  .form-row.three-columns {
+  .formRow.threeColumns {
     grid-template-columns: repeat(2, 1fr);
   }
   
-  .form-group.date-group {
+  .formGroup.dateGroup {
     grid-column: span 2;
   }
 }
@@ -638,43 +647,43 @@
     padding: 1rem;
   }
   
-  .form-section {
+  .formSection {
     padding: 1.5rem;
   }
   
-  .header-card {
+  .headerCard {
     padding: 1rem 1.5rem;
     flex-direction: column;
     text-align: center;
     gap: 0.75rem;
   }
   
-  .main-title {
+  .mainTitle {
     font-size: 1.5rem;
   }
   
-  .form-row,
-  .form-row.two-columns,
-  .form-row.three-columns {
+  .formRow,
+  .formRow.twoColumns,
+  .formRow.threeColumns {
     grid-template-columns: 1fr;
   }
   
-  .form-group.date-group {
+  .formGroup.dateGroup {
     grid-column: span 1;
   }
   
-  .date-inputs {
+  .dateInputs {
     grid-template-columns: 1fr;
     gap: 0.5rem;
   }
 
-  .section-header {
+  .sectionHeader {
     flex-direction: column;
     text-align: center;
     gap: 0.5rem;
   }
   
-  .section-title {
+  .sectionTitle {
     font-size: 1.25rem;
   }
 
@@ -689,29 +698,29 @@
 }
 
 @media (max-width: 480px) {
-  .content-wrapper {
+  .contentWrapper {
     gap: 1rem;
   }
   
-  .form-section {
+  .formSection {
     padding: 1rem;
   }
   
-  .header-card {
+  .headerCard {
     padding: 0.75rem 1rem;
   }
   
-  .main-title {
+  .mainTitle {
     font-size: 1.25rem;
   }
   
-  .sub-title {
+  .subTitle {
     font-size: 1rem;
   }
 }
 
 @media (max-width: 900px) {
-  .form-grid {
+  .formGrid {
     grid-template-columns: 1fr;
     gap: 20px;
   }
@@ -726,59 +735,59 @@
   color: #334155;
 }
 
-.app-container:not(.dark-mode) .form-section {
+.app-container:not(.dark-mode) .formSection {
   background: rgba(255, 255, 255, 0.95);
   border: 1px solid rgba(203, 213, 225, 0.3);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
 }
 
-.app-container:not(.dark-mode) .header-card {
+.app-container:not(.dark-mode) .headerCard {
   background: rgba(255, 255, 255, 0.9);
   border: 1px solid rgba(203, 213, 225, 0.3);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
 }
 
-.app-container:not(.dark-mode) .main-title {
+.app-container:not(.dark-mode) .mainTitle {
   color: #1e293b;
   text-shadow: 0 2px 10px rgba(59, 130, 246, 0.2);
 }
 
-.app-container:not(.dark-mode) .sub-title {
+.app-container:not(.dark-mode) .subTitle {
   color: #64748b;
 }
 
-.app-container:not(.dark-mode) .section-title {
+.app-container:not(.dark-mode) .sectionTitle {
   color: #3b82f6;
 }
 
-.app-container:not(.dark-mode) .form-label {
+.app-container:not(.dark-mode) .formLabel {
   color: #475569;
 }
 
-.app-container:not(.dark-mode) .form-input,
-.app-container:not(.dark-mode) .form-select {
+.app-container:not(.dark-mode) .formInput,
+.app-container:not(.dark-mode) .formSelect {
   background: rgba(248, 250, 252, 0.8);
   border: 2px solid rgba(203, 213, 225, 0.5);
   color: #1e293b;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.app-container:not(.dark-mode) .form-input:focus,
-.app-container:not(.dark-mode) .form-select:focus {
+.app-container:not(.dark-mode) .formInput:focus,
+.app-container:not(.dark-mode) .formSelect:focus {
   background: rgba(248, 250, 252, 0.9);
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1), 0 0 0 3px rgba(59, 130, 246, 0.05);
 }
 
-.app-container:not(.dark-mode) .form-input::placeholder {
+.app-container:not(.dark-mode) .formInput::placeholder {
   color: #94a3b8;
 }
 
-.app-container:not(.dark-mode) .section-icon {
+.app-container:not(.dark-mode) .sectionIcon {
   background: rgba(59, 130, 246, 0.1);
   color: #3b82f6;
 }
 
-.app-container:not(.dark-mode) .date-confirmation {
+.app-container:not(.dark-mode) .dateConfirmation {
   background: rgba(16, 185, 129, 0.1);
   border: 1px solid rgba(16, 185, 129, 0.2);
   color: #059669;
@@ -806,8 +815,8 @@
 }
 
 /* Focus ring for accessibility */
-.form-input:focus-visible,
-.form-select:focus-visible {
+.formInput:focus-visible,
+.formSelect:focus-visible {
   outline: 2px solid #3b82f6;
   outline-offset: 2px;
 }

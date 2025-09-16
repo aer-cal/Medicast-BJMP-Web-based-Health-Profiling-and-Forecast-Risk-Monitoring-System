@@ -1,7 +1,86 @@
 /* Modern Criminal Records Styling */
 
+/* Shared Layout Styles */
+.jailBookingContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(61, 82, 160, 0.08), 0 8px 25px rgba(0, 0, 0, 0.05);
+  padding: 40px;
+  padding-left: 300px;
+  border: 1px solid rgba(173, 187, 212, 0.15);
+  backdrop-filter: blur(20px);
+  margin-bottom: 40px;
+}
+
+.contentWrapper {
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.formSection {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(173, 187, 212, 0.15);
+  backdrop-filter: blur(20px);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(59, 130, 246, 0.1);
+}
+
+.sectionIcon {
+  width: 3rem;
+  height: 3rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.sectionTitle {
+  color: #1e293b;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+.formInput {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e8ecf5;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+  background-color: #ffffff;
+  color: #3D52A0;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(61, 82, 160, 0.05);
+  margin-bottom: 8px;
+}
+
+.formInput:focus {
+  border-color: #7091E6;
+  box-shadow: 0 4px 12px rgba(61, 82, 160, 0.1);
+}
+
 /* Add/Delete Buttons for Dynamic Rows */
-.jbr-criminal-add-btn {
+.jbrCriminalAddBtn {
   width: 100%;
   padding: 1rem 1.5rem;
   background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
@@ -21,18 +100,18 @@
   gap: 0.5rem;
 }
 
-.jbr-criminal-add-btn:hover {
+.jbrCriminalAddBtn:hover {
   background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
   box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
   transform: translateY(-2px);
 }
 
-.jbr-criminal-add-btn:active {
+.jbrCriminalAddBtn:active {
   transform: translateY(0);
   box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
 }
 
-.jbr-criminal-delete-btn {
+.jbrCriminalDeleteBtn {
   padding: 0.5rem;
   background: rgba(239, 68, 68, 0.1);
   color: #ef4444;
@@ -50,7 +129,7 @@
   height: 2.5rem;
 }
 
-.jbr-criminal-delete-btn:hover {
+.jbrCriminalDeleteBtn:hover {
   background: rgba(239, 68, 68, 0.2);
   color: #dc2626;
   border-color: rgba(239, 68, 68, 0.4);
@@ -58,12 +137,12 @@
   box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
 }
 
-.jbr-criminal-delete-btn:active {
+.jbrCriminalDeleteBtn:active {
   transform: translateY(0);
 }
 
 /* Modern Table Container */
-.jbr-criminal-table-container {
+.jbrCriminalTableContainer {
   overflow-x: auto;
   margin-bottom: 1rem;
   border-radius: 1rem;
@@ -73,7 +152,7 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-.jbr-criminal-table {
+.jbrCriminalTable {
   width: 100%;
   border-collapse: collapse;
   background: transparent;
@@ -81,7 +160,7 @@
   overflow: hidden;
 }
 
-.jbr-criminal-table th {
+.jbrCriminalTable th {
   background: rgba(30, 41, 59, 0.9);
   color: #cbd5e1;
   font-weight: 600;
@@ -93,26 +172,26 @@
   text-align: left;
 }
 
-.jbr-criminal-table td {
+.jbrCriminalTable td {
   padding: 0.875rem 0.75rem;
   border-bottom: 1px solid rgba(71, 85, 105, 0.2);
   vertical-align: middle;
 }
 
-.jbr-criminal-table tbody tr {
+.jbrCriminalTable tbody tr {
   transition: all 0.3s ease;
 }
 
-.jbr-criminal-table tbody tr:hover {
+.jbrCriminalTable tbody tr:hover {
   background: rgba(59, 130, 246, 0.05);
 }
 
-.jbr-criminal-table tbody tr:last-child td {
+.jbrCriminalTable tbody tr:last-child td {
   border-bottom: none;
 }
 
 /* Form Input Styling within Tables */
-.jbr-criminal-table input.form-input {
+.jbrCriminalTable input.formInput {
   width: 100%;
   padding: 0.75rem;
   background: rgba(15, 23, 42, 0.8);
@@ -126,30 +205,30 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.jbr-criminal-table input.form-input:hover {
+.jbrCriminalTable input.formInput:hover {
   border-color: rgba(59, 130, 246, 0.7);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.jbr-criminal-table input.form-input:focus {
+.jbrCriminalTable input.formInput:focus {
   border-color: #3b82f6;
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2), 0 0 0 3px rgba(59, 130, 246, 0.1);
   background: rgba(15, 23, 42, 0.9);
   transform: translateY(-1px);
 }
 
-.jbr-criminal-table input.form-input::placeholder {
+.jbrCriminalTable input.formInput::placeholder {
   color: #64748b;
 }
 
 /* DatePicker Integration */
-.jbr-criminal-table .modern-datepicker-wrapper {
+.jbrCriminalTable .modernDatepickerWrapper {
   position: relative;
   width: 100%;
 }
 
-.jbr-criminal-table .modern-datepicker {
+.jbrCriminalTable .modernDatepicker {
   width: 100%;
   padding: 0.75rem 2.5rem 0.75rem 0.75rem;
   background: rgba(15, 23, 42, 0.8);
@@ -164,20 +243,20 @@
   text-align: center;
 }
 
-.jbr-criminal-table .modern-datepicker:hover {
+.jbrCriminalTable .modernDatepicker:hover {
   border-color: rgba(59, 130, 246, 0.7);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.jbr-criminal-table .modern-datepicker:focus {
+.jbrCriminalTable .modernDatepicker:focus {
   border-color: #3b82f6;
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2), 0 0 0 3px rgba(59, 130, 246, 0.1);
   background: rgba(15, 23, 42, 0.9);
   transform: translateY(-1px);
 }
 
-.jbr-criminal-table .datepicker-icon {
+.jbrCriminalTable .datepickerIcon {
   position: absolute;
   right: 0.75rem;
   top: 50%;
@@ -187,62 +266,62 @@
   transition: all 0.3s ease;
 }
 
-.jbr-criminal-table .modern-datepicker-wrapper:hover .datepicker-icon {
+.jbrCriminalTable .modernDatepickerWrapper:hover .datepickerIcon {
   color: #60a5fa;
 }
 
-.jbr-criminal-table .modern-datepicker:focus + .datepicker-icon {
+.jbrCriminalTable .modernDatepicker:focus + .datepickerIcon {
   color: #3b82f6;
 }
 
 /* Light Mode Support */
-.app-container:not(.dark-mode) .jbr-criminal-table-container {
+.app-container:not(.dark-mode) .jbrCriminalTableContainer {
   background: rgba(255, 255, 255, 0.95);
   border: 1px solid rgba(203, 213, 225, 0.3);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
-.app-container:not(.dark-mode) .jbr-criminal-table th {
+.app-container:not(.dark-mode) .jbrCriminalTable th {
   background: rgba(248, 250, 252, 0.9);
   color: #475569;
   border-bottom: 2px solid rgba(59, 130, 246, 0.2);
 }
 
-.app-container:not(.dark-mode) .jbr-criminal-table tbody tr:hover {
+.app-container:not(.dark-mode) .jbrCriminalTable tbody tr:hover {
   background: rgba(59, 130, 246, 0.05);
 }
 
-.app-container:not(.dark-mode) .jbr-criminal-table input.form-input {
+.app-container:not(.dark-mode) .jbrCriminalTable input.formInput {
   background: rgba(248, 250, 252, 0.8);
   border: 2px solid rgba(203, 213, 225, 0.5);
   color: #1e293b;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.app-container:not(.dark-mode) .jbr-criminal-table input.form-input:focus {
+.app-container:not(.dark-mode) .jbrCriminalTable input.formInput:focus {
   background: rgba(248, 250, 252, 0.9);
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1), 0 0 0 3px rgba(59, 130, 246, 0.05);
 }
 
-.app-container:not(.dark-mode) .jbr-criminal-table .modern-datepicker {
+.app-container:not(.dark-mode) .jbrCriminalTable .modernDatepicker {
   background: rgba(248, 250, 252, 0.8);
   border: 2px solid rgba(203, 213, 225, 0.5);
   color: #1e293b;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.app-container:not(.dark-mode) .jbr-criminal-table .modern-datepicker:focus {
+.app-container:not(.dark-mode) .jbrCriminalTable .modernDatepicker:focus {
   background: rgba(248, 250, 252, 0.9);
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1), 0 0 0 3px rgba(59, 130, 246, 0.05);
 }
 
-.app-container:not(.dark-mode) .jbr-criminal-delete-btn {
+.app-container:not(.dark-mode) .jbrCriminalDeleteBtn {
   background: rgba(239, 68, 68, 0.1);
   color: #ef4444;
   border: 2px solid rgba(239, 68, 68, 0.2);
 }
 
-.app-container:not(.dark-mode) .jbr-criminal-delete-btn:hover {
+.app-container:not(.dark-mode) .jbrCriminalDeleteBtn:hover {
   background: rgba(239, 68, 68, 0.15);
   color: #dc2626;
   border-color: rgba(239, 68, 68, 0.3);
@@ -250,14 +329,14 @@
 
 /* Responsive Design */
 @media (max-width: 1024px) {
-  .jbr-criminal-table th,
-  .jbr-criminal-table td {
+  .jbrCriminalTable th,
+  .jbrCriminalTable td {
     padding: 0.75rem 0.5rem;
     font-size: 0.8rem;
   }
   
-  .jbr-criminal-table input.form-input,
-  .jbr-criminal-table .modern-datepicker {
+  .jbrCriminalTable input.formInput,
+  .jbrCriminalTable .modernDatepicker {
     padding: 0.625rem;
     font-size: 0.8rem;
   }
@@ -293,34 +372,34 @@
     font-size: 1.25rem;
   }
   
-  .jbr-criminal-table-container {
+  .jbrCriminalTableContainer {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
   
-  .jbr-criminal-table {
+  .jbrCriminalTable {
     min-width: 800px;
   }
   
-  .jbr-criminal-table th,
-  .jbr-criminal-table td {
+  .jbrCriminalTable th,
+  .jbrCriminalTable td {
     padding: 0.5rem 0.375rem;
     font-size: 0.75rem;
   }
   
-  .jbr-criminal-table input.form-input,
-  .jbr-criminal-table .modern-datepicker {
+  .jbrCriminalTable input.formInput,
+  .jbrCriminalTable .modernDatepicker {
     padding: 0.5rem;
     font-size: 0.75rem;
   }
   
-  .jbr-criminal-delete-btn {
+  .jbrCriminalDeleteBtn {
     width: 2rem;
     height: 2rem;
     padding: 0.25rem;
   }
   
-  .jbr-criminal-add-btn {
+  .jbrCriminalAddBtn {
     padding: 0.875rem 1rem;
     font-size: 0.875rem;
   }
@@ -343,27 +422,27 @@
     font-size: 1rem;
   }
   
-  .jbr-criminal-table {
+  .jbrCriminalTable {
     min-width: 700px;
   }
 }
 
 /* Enhanced scrollbar for table container */
-.jbr-criminal-table-container::-webkit-scrollbar {
+.jbrCriminalTableContainer::-webkit-scrollbar {
   height: 8px;
 }
 
-.jbr-criminal-table-container::-webkit-scrollbar-track {
+.jbrCriminalTableContainer::-webkit-scrollbar-track {
   background: rgba(71, 85, 105, 0.2);
   border-radius: 4px;
 }
 
-.jbr-criminal-table-container::-webkit-scrollbar-thumb {
+.jbrCriminalTableContainer::-webkit-scrollbar-thumb {
   background: rgba(59, 130, 246, 0.5);
   border-radius: 4px;
 }
 
-.jbr-criminal-table-container::-webkit-scrollbar-thumb:hover {
+.jbrCriminalTableContainer::-webkit-scrollbar-thumb:hover {
   background: rgba(59, 130, 246, 0.7);
 }
 
@@ -385,8 +464,8 @@
 }
 
 /* Focus ring for accessibility */
-.jbr-criminal-table input:focus-visible,
-.jbr-criminal-table .modern-datepicker:focus-visible {
+.jbrCriminalTable input:focus-visible,
+.jbrCriminalTable .modernDatepicker:focus-visible {
   outline: 2px solid #3b82f6;
   outline-offset: 2px;
 }

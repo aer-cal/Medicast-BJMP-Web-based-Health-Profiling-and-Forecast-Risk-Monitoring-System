@@ -1,5 +1,5 @@
 /* Sidebar style matches jbr_criminal_records.css */
-.jbr-info-sidebar {
+.jbrInfoSidebar {
   position: fixed;
   left: 0;
   top: 0;
@@ -16,7 +16,7 @@
 }
 
 
-.jbr-info-sidebar .tab-button {
+.jbrInfoSidebar .tabButton {
   margin: 0 20px;
   padding: 16px 20px;
   border: none;
@@ -35,7 +35,7 @@
   box-shadow: none;
 }
 
-.jbr-info-sidebar .tab-button::before {
+.jbrInfoSidebar .tabButton::before {
   content: '';
   width: 4px;
   height: 0;
@@ -46,26 +46,26 @@
   left: 0;
 }
 
-.jbr-info-sidebar .tab-button.active {
+.jbrInfoSidebar .tabButton.active {
   background-color: rgba(255, 255, 255, 0.15);
   color: white;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(10px);
 }
 
-.jbr-info-sidebar .tab-button.active::before {
+.jbrInfoSidebar .tabButton.active::before {
   height: 100%;
 }
 
-.jbr-info-sidebar .tab-button:hover:not(.active),
-.jbr-info-sidebar .tab-button.inactive:hover {
+.jbrInfoSidebar .tabButton:hover:not(.active),
+.jbrInfoSidebar .tabButton.inactive:hover {
   background-color: rgba(255, 255, 255, 0.1);
   color: white;
   transform: translateX(4px);
 }
 /* Jail Booking Report - Parent Information Styles */
 
-.jbr-parent-container {
+.jbrParentContainer {
   max-width: 1400px;
   margin: 0 auto;
   background-color: rgba(255, 255, 255, 0.95);
@@ -78,7 +78,7 @@
   margin-bottom: 40px;
 }
 
-.section-title {
+.sectionTitle {
   color: #3D52A0;
   padding-bottom: 12px;
   margin-bottom: 24px;
@@ -89,21 +89,21 @@
   gap: 12px;
 }
 
-.section-accent {
+.sectionAccent {
   width: 6px;
   height: 24px;
   background: linear-gradient(135deg, #3D52A0 0%, #7091E6 100%);
   border-radius: 3px;
 }
 
-.form-grid {
+.formGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   margin-bottom: 40px;
 }
 
-.form-label {
+.formLabel {
   display: block;
   margin-bottom: 5px;
   font-weight: 500;
@@ -112,7 +112,7 @@
   margin-top: 18px;
 }
 
-.form-input {
+.formInput {
   width: 100%;
   padding: 14px 16px;
   border: 2px solid #e8ecf5;
@@ -128,12 +128,12 @@
   margin-bottom: 8px;
 }
 
-.form-input:focus {
+.formInput:focus {
   border-color: #7091E6;
   box-shadow: 0 4px 12px rgba(61, 82, 160, 0.1);
 }
 
-.jbr-parent-sidebar {
+.jbrParentSidebar {
   position: fixed;
   left: 0;
   top: 0;
@@ -149,7 +149,7 @@
   overflow-y: auto;
 }
 
-  .jbr-parent-sidebar .tab-button {
+  .jbrParentSidebar .tabButton {
     margin: 0 20px;
     padding: 16px 20px;
     border: none;
@@ -168,7 +168,7 @@
     box-shadow: none;
   }
 
-  .jbr-parent-sidebar .tab-button::before {
+  .jbrParentSidebar .tabButton::before {
     content: '';
     width: 4px;
     height: 0;
@@ -179,19 +179,19 @@
     left: 0;
   }
 
-  .jbr-parent-sidebar .tab-button.active {
+  .jbrParentSidebar .tabButton.active {
     background-color: rgba(255, 255, 255, 0.15);
     color: white;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     backdrop-filter: blur(10px);
   }
 
-  .jbr-parent-sidebar .tab-button.active::before {
+  .jbrParentSidebar .tabButton.active::before {
     height: 100%;
   }
 
-  .jbr-parent-sidebar .tab-button:hover:not(.active),
-  .jbr-parent-sidebar .tab-button.inactive:hover {
+  .jbrParentSidebar .tabButton:hover:not(.active),
+  .jbrParentSidebar .tabButton.inactive:hover {
     background-color: rgba(255, 255, 255, 0.1);
     color: white;
     transform: translateX(4px);
@@ -200,18 +200,18 @@
 
 
 @media (max-width: 900px) {
-  .form-grid {
+  .formGrid {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  .jbr-parent-container {
+  .jbrParentContainer {
     padding: 20px;
   }
-  .jbr-parent-sidebar {
+  .jbrParentSidebar {
     width: 100px;
     padding: 80px 0 20px 0;
   }
-  .jbr-parent-sidebar .tab-button {
+  .jbrParentSidebar .tabButton {
     font-size: 13px;
     padding: 12px 10px;
   }

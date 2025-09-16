@@ -1,8 +1,7 @@
 import React from 'react';
-import DatePicker from 'react-datepicker';
+import styles from '../css-isolated/jbr_arrest_info.module.css';
 import 'react-datepicker/dist/react-datepicker.css';
-import '../css/jbr_info.css';
-import '../css/jbr_arrest_info.css';
+import DatePicker from 'react-datepicker';
 
 function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = false }) {
   const formData = data;
@@ -19,24 +18,24 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
   };
 
   return (
-    <div className="jail-booking-container">
-      <div className="content-wrapper">
+    <div className={styles.jailBookingContainer}>
+      <div className={styles.contentWrapper}>
         {/* Arrest Details Section */}
-        <div className="form-section">
-          <div className="section-header">
-            <div className="section-icon">
+        <div className={styles.formSection}>
+          <div className={styles.sectionHeader}>
+            <div className={styles.sectionIcon}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="2"/>
                 <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2"/>
               </svg>
             </div>
-            <h2 className="section-title">Arrest Information</h2>
+            <h2 className={styles.sectionTitle}>Arrest Information</h2>
           </div>
 
-          <div className="form-grid">
-            <div className="form-row two-columns">
-              <div className="form-group">
-                <label className="form-label with-icon">
+          <div className={styles.formGrid}>
+            <div className={`${styles.formRow} ${styles.twoColumns}`}>
+              <div className={styles.formGroup}>
+                <label className={`${styles.formLabel} ${styles.withIcon}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" strokeWidth="2"/>
                     <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="2"/>
@@ -48,14 +47,14 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   name="placeOfArrest" 
                   value={formData.placeOfArrest || ''} 
                   onChange={handleInputChange} 
-                  className="form-input"
+                  className={styles.formInput}
                   placeholder="Enter location where arrest occurred"
                   autoComplete="off"
                 />
               </div>
               
-              <div className="form-group date-picker-group">
-                <label className="form-label with-icon">
+              <div className={`${styles.formGroup} ${styles.datePickerGroup}`}>
+                <label className={`${styles.formLabel} ${styles.withIcon}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
                     <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2"/>
@@ -66,22 +65,22 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   </svg>
                   Time and Date of Arrest
                 </label>
-                <div className="modern-datepicker-wrapper">
+                <div className={styles.modernDatepickerWrapper}>
                   <DatePicker
                     selected={formData.timeDateOfArrest ? new Date(formData.timeDateOfArrest) : null}
                     onChange={date => handleDateChange('timeDateOfArrest', date)}
                     showTimeSelect
                     dateFormat="MM/dd/yyyy h:mm aa"
-                    wrapperClassName="form-input-wrapper"
+                    wrapperClassName={styles.formInputWrapper}
                     placeholderText="Select date and time"
                     name="timeDateOfArrest"
-                    className="form-input modern-datepicker"
+                    className={`${styles.formInput} ${styles.modernDatepicker}`}
                     showMonthDropdown
                     showYearDropdown
                     dropdownMode="select"
                     autoComplete="off"
                   />
-                  <div className="datepicker-icon">
+                  <div className={styles.datepickerIcon}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
                       <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2"/>
@@ -93,9 +92,9 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
               </div>
             </div>
 
-            <div className="form-row single-column">
-              <div className="form-group">
-                <label className="form-label with-icon">
+            <div className={`${styles.formRow} ${styles.singleColumn}`}>
+              <div className={styles.formGroup}>
+                <label className={`${styles.formLabel} ${styles.withIcon}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="2"/>
                     <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2"/>
@@ -107,16 +106,16 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   name="arrestingOfficer" 
                   value={formData.arrestingOfficer || ''} 
                   onChange={handleInputChange} 
-                  className="form-input"
+                  className={styles.formInput}
                   placeholder="Enter name of arresting officer or unit"
                   autoComplete="off"
                 />
               </div>
             </div>
 
-            <div className="form-row single-column">
-              <div className="form-group">
-                <label className="form-label with-icon">
+            <div className={`${styles.formRow} ${styles.singleColumn}`}>
+              <div className={styles.formGroup}>
+                <label className={`${styles.formLabel} ${styles.withIcon}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeWidth="2"/>
                     <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2"/>
@@ -129,7 +128,7 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   name="circumstances" 
                   value={formData.circumstances || ''} 
                   onChange={handleInputChange} 
-                  className="form-input form-textarea"
+                  className={`${styles.formInput} ${styles.formTextarea}`}
                   placeholder="Describe the circumstances leading to the arrest"
                   rows="3"
                   autoComplete="off"
@@ -140,22 +139,22 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
         </div>
 
         {/* Confinement Details Section */}
-        <div className="form-section">
-          <div className="section-header">
-            <div className="section-icon">
+        <div className={styles.formSection}>
+          <div className={styles.sectionHeader}>
+            <div className={styles.sectionIcon}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect x="3" y="11" width="18" height="10" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
                 <circle cx="12" cy="16" r="1" stroke="currentColor" strokeWidth="2"/>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="2"/>
               </svg>
             </div>
-            <h2 className="section-title">Confinement Details</h2>
+            <h2 className={styles.sectionTitle}>Confinement Details</h2>
           </div>
 
-          <div className="form-grid">
-            <div className="form-row single-column">
-              <div className="form-group date-picker-group">
-                <label className="form-label with-icon">
+          <div className={styles.formGrid}>
+            <div className={`${styles.formRow} ${styles.singleColumn}`}>
+              <div className={`${styles.formGroup} ${styles.datePickerGroup}`}>
+                <label className={`${styles.formLabel} ${styles.withIcon}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
                     <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2"/>
@@ -166,16 +165,16 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   </svg>
                   Time and Date Received for Confinement
                 </label>
-                <div className="modern-datepicker-wrapper">
+                <div className={styles.modernDatepickerWrapper}>
                   <DatePicker
                     selected={formData.timeDateReceived ? new Date(formData.timeDateReceived) : null}
                     onChange={date => handleDateChange('timeDateReceived', date)}
                     showTimeSelect
                     dateFormat="MM/dd/yyyy h:mm aa"
-                    wrapperClassName="form-input-wrapper"
+                    wrapperClassName={styles.formInputWrapper}
                     placeholderText="Select date and time of confinement"
                     name="timeDateReceived"
-                    className="form-input modern-datepicker"
+                    className={`${styles.formInput} ${styles.modernDatepicker}`}
                     showMonthDropdown
                     showYearDropdown
                     dropdownMode="select"
@@ -183,7 +182,7 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                     portalId="confinement-datepicker-portal"
                     autoComplete="off"
                   />
-                  <div className="datepicker-icon">
+                  <div className={styles.datepickerIcon}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
                       <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2"/>
@@ -193,8 +192,8 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   </div>
                 </div>
                 {formData.timeDateReceived && (
-                  <div className="date-confirmation">
-                    <div className="confirmation-dot"></div>
+                  <div className={styles.dateConfirmation}>
+                    <div className={styles.confirmationDot}></div>
                     <span>Confinement time recorded</span>
                   </div>
                 )}

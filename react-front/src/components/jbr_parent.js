@@ -1,5 +1,5 @@
 import React from 'react';
-import '../css/jbr_info.css';
+import styles from '../css-isolated/jbr_parent.module.css';
 
 function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = false }) {
   const formData = data;
@@ -9,25 +9,25 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
   };
 
   return (
-    <div className="jail-booking-container">
-      <div className="content-wrapper">
+    <div className={styles.jailBookingContainer}>
+      <div className={styles.contentWrapper}>
         {/* Father Information Section */}
-        <div className="form-section">
-          <div className="section-header">
-            <div className="section-icon">
+        <div className={styles.formSection}>
+          <div className={styles.sectionHeader}>
+            <div className={styles.sectionIcon}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
                 <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
                 <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2"/>
               </svg>
             </div>
-            <h2 className="section-title">Father's Information</h2>
+            <h2 className={styles.sectionTitle}>Father's Information</h2>
           </div>
 
-          <div className="form-grid">
-            <div className="form-row">
-              <div className="form-group">
-                <label className="form-label with-icon">
+          <div className={styles.formGrid}>
+            <div className={styles.formRow}>
+              <div className={styles.formGroup}>
+                <label className={`${styles.formLabel} ${styles.withIcon}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
                     <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
@@ -39,14 +39,14 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   name="fatherName" 
                   value={formData.fatherName || ''} 
                   onChange={handleInputChange} 
-                  className="form-input"
+                  className={styles.formInput}
                   placeholder="Enter father's complete name"
                   autoComplete="off"
                 />
               </div>
               
-              <div className="form-group">
-                <label className="form-label with-icon">
+              <div className={styles.formGroup}>
+                <label className={`${styles.formLabel} ${styles.withIcon}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" strokeWidth="2"/>
                     <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="2"/>
@@ -58,16 +58,16 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   name="fatherPlaceOfBirth" 
                   value={formData.fatherPlaceOfBirth || ''} 
                   onChange={handleInputChange} 
-                  className="form-input"
+                  className={styles.formInput}
                   placeholder="City, Province/State, Country"
                   autoComplete="off"
                 />
               </div>
             </div>
 
-            <div className="form-row">
-              <div className="form-group">
-                <label className="form-label with-icon">
+            <div className={styles.formRow}>
+              <div className={styles.formGroup}>
+                <label className={`${styles.formLabel} ${styles.withIcon}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="2" y="3" width="20" height="14" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
                     <line x1="8" y1="21" x2="16" y2="21" stroke="currentColor" strokeWidth="2"/>
@@ -80,14 +80,14 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   name="fatherOccupation" 
                   value={formData.fatherOccupation || ''} 
                   onChange={handleInputChange} 
-                  className="form-input"
+                  className={styles.formInput}
                   placeholder="Enter father's occupation"
                   autoComplete="off"
                 />
               </div>
               
-              <div className="form-group">
-                <label className="form-label with-icon">
+              <div className={styles.formGroup}>
+                <label className={`${styles.formLabel} ${styles.withIcon}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" strokeWidth="2"/>
                     <polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" strokeWidth="2"/>
@@ -99,7 +99,7 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   name="fatherAddress" 
                   value={formData.fatherAddress || ''} 
                   onChange={handleInputChange} 
-                  className="form-input"
+                  className={styles.formInput}
                   placeholder="Complete address"
                   autoComplete="off"
                 />
@@ -109,22 +109,22 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
         </div>
 
         {/* Mother Information Section */}
-        <div className="form-section">
-          <div className="section-header">
-            <div className="section-icon">
+        <div className={styles.formSection}>
+          <div className={styles.sectionHeader}>
+            <div className={styles.sectionIcon}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
                 <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
                 <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2"/>
               </svg>
             </div>
-            <h2 className="section-title">Mother's Information</h2>
+            <h2 className={styles.sectionTitle}>Mother's Information</h2>
           </div>
 
-          <div className="form-grid">
-            <div className="form-row">
-              <div className="form-group">
-                <label className="form-label with-icon">
+          <div className={styles.formGrid}>
+            <div className={styles.formRow}>
+              <div className={styles.formGroup}>
+                <label className={`${styles.formLabel} ${styles.withIcon}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
                     <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
@@ -136,14 +136,14 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   name="motherName" 
                   value={formData.motherName || ''} 
                   onChange={handleInputChange} 
-                  className="form-input"
+                  className={styles.formInput}
                   placeholder="Enter mother's complete name"
                   autoComplete="off"
                 />
               </div>
               
-              <div className="form-group">
-                <label className="form-label with-icon">
+              <div className={styles.formGroup}>
+                <label className={`${styles.formLabel} ${styles.withIcon}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" strokeWidth="2"/>
                     <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="2"/>
@@ -155,16 +155,16 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   name="motherPlaceOfBirth" 
                   value={formData.motherPlaceOfBirth || ''} 
                   onChange={handleInputChange} 
-                  className="form-input"
+                  className={styles.formInput}
                   placeholder="City, Province/State, Country"
                   autoComplete="off"
                 />
               </div>
             </div>
 
-            <div className="form-row">
-              <div className="form-group">
-                <label className="form-label with-icon">
+            <div className={styles.formRow}>
+              <div className={styles.formGroup}>
+                <label className={`${styles.formLabel} ${styles.withIcon}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect x="2" y="3" width="20" height="14" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
                     <line x1="8" y1="21" x2="16" y2="21" stroke="currentColor" strokeWidth="2"/>
@@ -177,14 +177,14 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   name="motherOccupation" 
                   value={formData.motherOccupation || ''} 
                   onChange={handleInputChange} 
-                  className="form-input"
+                  className={styles.formInput}
                   placeholder="Enter mother's occupation"
                   autoComplete="off"
                 />
               </div>
               
-              <div className="form-group">
-                <label className="form-label with-icon">
+              <div className={styles.formGroup}>
+                <label className={`${styles.formLabel} ${styles.withIcon}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" strokeWidth="2"/>
                     <polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" strokeWidth="2"/>
@@ -196,7 +196,7 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                   name="motherAddress" 
                   value={formData.motherAddress || ''} 
                   onChange={handleInputChange} 
-                  className="form-input"
+                  className={styles.formInput}
                   placeholder="Complete address"
                   autoComplete="off"
                 />

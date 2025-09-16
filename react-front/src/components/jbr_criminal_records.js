@@ -2,8 +2,7 @@
 import React from 'react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import '../css/jbr_info.css';
-import '../css/jbr_criminal_records.css';
+import styles from '../css-isolated/jbr_criminal_records.module.css';
 
 function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode = false }) {
   // Helper to convert yyyy-mm-dd string to Date object
@@ -64,21 +63,21 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
   };
 
   return (
-    <div className="jail-booking-container">
-      <div className="content-wrapper">
+    <div className={styles.jailBookingContainer}>
+      <div className={styles.contentWrapper}>
         {/* Previous Criminal Records Section */}
-        <div className="form-section">
-          <div className="section-header">
-            <div className="section-icon">
+        <div className={styles.formSection}>
+          <div className={styles.sectionHeader}>
+            <div className={styles.sectionIcon}>
               <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <h2 className="section-title">Previous Criminal Records</h2>
+            <h2 className={styles.sectionTitle}>Previous Criminal Records</h2>
           </div>
           
-          <div className="jbr-criminal-table-container">
-        <table className="jbr-criminal-table">
+          <div className={styles.jbrCriminalTableContainer}>
+        <table className={styles.jbrCriminalTable}>
           <thead>
             <tr>
               <th>Criminal Case No/s</th>
@@ -94,12 +93,12 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
           <tbody>
             {records.map((rec, idx) => (
               <tr key={idx}>
-                <td><input type="text" name="caseNo" value={rec.caseNo} onChange={e => handleRecordChange(idx, e)} className="form-input" autoComplete="off" /></td>
-                <td><input type="text" name="offense" value={rec.offense} onChange={e => handleRecordChange(idx, e)} className="form-input" autoComplete="off" /></td>
-                <td><input type="text" name="court" value={rec.court} onChange={e => handleRecordChange(idx, e)} className="form-input" autoComplete="off" /></td>
-                <td><input type="text" name="sentence" value={rec.sentence} onChange={e => handleRecordChange(idx, e)} className="form-input" autoComplete="off" /></td>
+                <td><input type="text" name="caseNo" value={rec.caseNo} onChange={e => handleRecordChange(idx, e)} className={styles.formInput} autoComplete="off" /></td>
+                <td><input type="text" name="offense" value={rec.offense} onChange={e => handleRecordChange(idx, e)} className={styles.formInput} autoComplete="off" /></td>
+                <td><input type="text" name="court" value={rec.court} onChange={e => handleRecordChange(idx, e)} className={styles.formInput} autoComplete="off" /></td>
+                <td><input type="text" name="sentence" value={rec.sentence} onChange={e => handleRecordChange(idx, e)} className={styles.formInput} autoComplete="off" /></td>
                 <td>
-                  <div className="modern-datepicker-wrapper">
+                  <div className={styles.modernDatepickerWrapper}>
                     <DatePicker
                       selected={parseDate(rec.dateArrested)}
                       onChange={date => {
@@ -108,13 +107,13 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
                       }}
                       dateFormat="MM/dd/yyyy"
                       placeholderText="MM/DD/YYYY"
-                      className="modern-datepicker"
+                      className={styles.modernDatepicker}
                       showMonthDropdown
                       showYearDropdown
                       dropdownMode="select"
                       autoComplete="off"
                     />
-                    <div className="datepicker-icon">
+                    <div className={styles.datepickerIcon}>
                       <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                       </svg>
@@ -122,7 +121,7 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
                   </div>
                 </td>
                 <td>
-                  <div className="modern-datepicker-wrapper">
+                  <div className={styles.modernDatepickerWrapper}>
                     <DatePicker
                       selected={parseDate(rec.dateRelease)}
                       onChange={date => {
@@ -131,25 +130,25 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
                       }}
                       dateFormat="MM/dd/yyyy"
                       placeholderText="MM/DD/YYYY"
-                      className="modern-datepicker"
+                      className={styles.modernDatepicker}
                       showMonthDropdown
                       showYearDropdown
                       dropdownMode="select"
                       autoComplete="off"
                     />
-                    <div className="datepicker-icon">
+                    <div className={styles.datepickerIcon}>
                       <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                       </svg>
                     </div>
                   </div>
                 </td>
-                <td><input type="text" name="authority" value={rec.authority} onChange={e => handleRecordChange(idx, e)} className="form-input" autoComplete="off" /></td>
+                <td><input type="text" name="authority" value={rec.authority} onChange={e => handleRecordChange(idx, e)} className={styles.formInput} autoComplete="off" /></td>
                 <td>
                   {records.length > 1 && (
                     <button
                       type="button"
-                      className="jbr-criminal-delete-btn"
+                      className={styles.jbrCriminalDeleteBtn}
                       onClick={() => deleteRecordRow(idx)}
                       title="Delete this record"
                     >
@@ -165,7 +164,7 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
             </table>
             <button
               type="button"
-              className="jbr-criminal-add-btn"
+              className={styles.jbrCriminalAddBtn}
               onClick={addRecordRow}
             >
               <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ marginRight: '8px' }}>
@@ -177,18 +176,18 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
         </div>
 
         {/* Remanded to RTC Section */}
-        <div className="form-section">
-          <div className="section-header">
-            <div className="section-icon">
+        <div className={styles.formSection}>
+          <div className={styles.sectionHeader}>
+            <div className={styles.sectionIcon}>
               <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
               </svg>
             </div>
-            <h2 className="section-title">Remanded to RTC</h2>
+            <h2 className={styles.sectionTitle}>Remanded to RTC</h2>
           </div>
           
-          <div className="jbr-criminal-table-container">
-        <table className="jbr-criminal-table">
+          <div className={styles.jbrCriminalTableContainer}>
+        <table className={styles.jbrCriminalTable}>
           <thead>
             <tr>
               <th style={{width:'40px'}}> </th>
@@ -201,13 +200,13 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
             {remanded.map((row, idx) => (
               <tr key={row.letter}>
                 <td>{row.letter}</td>
-                <td><input type="text" name="sc" value={row.sc} onChange={e => handleRemandedChange(idx, e)} className="form-input" autoComplete="off" /></td>
-                <td><input type="text" name="br" value={row.br} onChange={e => handleRemandedChange(idx, e)} className="form-input" autoComplete="off" /></td>
+                <td><input type="text" name="sc" value={row.sc} onChange={e => handleRemandedChange(idx, e)} className={styles.formInput} autoComplete="off" /></td>
+                <td><input type="text" name="br" value={row.br} onChange={e => handleRemandedChange(idx, e)} className={styles.formInput} autoComplete="off" /></td>
                 <td>
                   {remanded.length > 1 && (
                     <button
                       type="button"
-                      className="jbr-criminal-delete-btn"
+                      className={styles.jbrCriminalDeleteBtn}
                       onClick={() => deleteRemandedRow(idx)}
                       title="Delete this entry"
                     >
@@ -223,7 +222,7 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
             </table>
             <button
               type="button"
-              className="jbr-criminal-add-btn"
+              className={styles.jbrCriminalAddBtn}
               onClick={addRemandedRow}
             >
               <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ marginRight: '8px' }}>
