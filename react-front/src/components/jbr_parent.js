@@ -9,10 +9,9 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
   };
 
   return (
-    <div className={styles.jailBookingContainer}>
-      <div className={styles.contentWrapper}>
-        {/* Father Information Section */}
-        <div className={styles.formSection}>
+    <>
+      {/* Father Information Section */}
+      <div className={styles.formSection}>
           <div className={styles.sectionHeader}>
             <div className={styles.sectionIcon}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -108,8 +107,8 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
           </div>
         </div>
 
-        {/* Mother Information Section */}
-        <div className={styles.formSection}>
+      {/* Mother Information Section */}
+      <div className={styles.formSection}>
           <div className={styles.sectionHeader}>
             <div className={styles.sectionIcon}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -204,8 +203,7 @@ function JBRParentInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
             </div>
           </div>
         </div>
-      </div>
-    </div>
+    </>
   );
 }
 

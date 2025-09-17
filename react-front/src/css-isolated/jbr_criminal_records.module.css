@@ -1,82 +1,88 @@
 /* Modern Criminal Records Styling */
 
-/* Shared Layout Styles */
-.jailBookingContainer {
-  max-width: 1400px;
-  margin: 0 auto;
-  background-color: rgba(255, 255, 255, 0.95);
-  border-radius: 24px;
-  box-shadow: 0 20px 60px rgba(61, 82, 160, 0.08), 0 8px 25px rgba(0, 0, 0, 0.05);
-  padding: 40px;
-  padding-left: 300px;
-  border: 1px solid rgba(173, 187, 212, 0.15);
-  backdrop-filter: blur(20px);
-  margin-bottom: 40px;
-}
+/* Remove gradient container - form sections will be direct children */
 
-.contentWrapper {
-  padding: 2rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
-}
 
 .formSection {
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 20px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(173, 187, 212, 0.15);
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(20px);
+  transition: all 0.3s ease;
+  animation: slideUp 0.6s ease-out;
+  max-width: 1200px;
+  margin: 0 auto 2rem auto;
+}
+
+.formSection:hover {
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
 }
 
 .sectionHeader {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid rgba(59, 130, 246, 0.1);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
 }
 
 .sectionIcon {
-  width: 3rem;
-  height: 3rem;
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 0.75rem;
+  color: #60a5fa;
+  transition: all 0.3s ease;
+}
+
+.sectionHeader:hover .sectionIcon {
+  background: rgba(59, 130, 246, 0.2);
+  transform: scale(1.05);
 }
 
 .sectionTitle {
-  color: #1e293b;
   font-size: 1.5rem;
   font-weight: 700;
+  color: #f1f5f9;
   margin: 0;
-  letter-spacing: -0.025em;
 }
 
 .formInput {
   width: 100%;
-  padding: 14px 16px;
-  border: 2px solid #e8ecf5;
-  border-radius: 12px;
-  font-size: 16px;
+  padding: 0.875rem 1rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px solid rgba(71, 85, 105, 0.5);
+  border-radius: 0.75rem;
+  color: #e2e8f0;
+  font-size: 1rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-sizing: border-box;
-  background-color: #ffffff;
-  color: #3D52A0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   outline: none;
-  box-shadow: 0 2px 8px rgba(61, 82, 160, 0.05);
   margin-bottom: 8px;
 }
 
+.formInput:hover {
+  border-color: rgba(59, 130, 246, 0.7);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
 .formInput:focus {
-  border-color: #7091E6;
-  box-shadow: 0 4px 12px rgba(61, 82, 160, 0.1);
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2), 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px);
+}
+
+.formInput::placeholder {
+  color: #64748b;
 }
 
 /* Add/Delete Buttons for Dynamic Rows */

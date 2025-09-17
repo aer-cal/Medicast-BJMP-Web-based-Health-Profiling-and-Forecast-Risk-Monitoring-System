@@ -63,10 +63,9 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
   };
 
   return (
-    <div className={styles.jailBookingContainer}>
-      <div className={styles.contentWrapper}>
-        {/* Previous Criminal Records Section */}
-        <div className={styles.formSection}>
+    <>
+      {/* Previous Criminal Records Section */}
+      <div className={styles.formSection}>
           <div className={styles.sectionHeader}>
             <div className={styles.sectionIcon}>
               <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -175,8 +174,8 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
           </div>
         </div>
 
-        {/* Remanded to RTC Section */}
-        <div className={styles.formSection}>
+      {/* Remanded to RTC Section */}
+      <div className={styles.formSection}>
           <div className={styles.sectionHeader}>
             <div className={styles.sectionIcon}>
               <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -231,9 +230,8 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
               Add Remanded to RTC
             </button>
           </div>
-        </div>
       </div>
-    </div>
+    </>
   );
 }
 

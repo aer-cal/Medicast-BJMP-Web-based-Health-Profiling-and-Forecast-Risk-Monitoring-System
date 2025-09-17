@@ -25,10 +25,9 @@ function JBROffenses({ data = {}, onChange, initialData = {}, isDarkMode = false
   };
 
   return (
-    <div className={styles.jailBookingContainer}>
-      <div className={styles.contentWrapper}>
-        {/* Criminal Cases Section */}
-        <div className={styles.formSection}>
+    <>
+      {/* Criminal Cases Section */}
+      <div className={styles.formSection}>
           <div className={styles.sectionHeader}>
             <div className={styles.sectionIcon}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -121,8 +120,8 @@ function JBROffenses({ data = {}, onChange, initialData = {}, isDarkMode = false
           </div>
         </div>
 
-        {/* Court Information Section */}
-        <div className={styles.formSection}>
+      {/* Court Information Section */}
+      <div className={styles.formSection}>
           <div className={styles.sectionHeader}>
             <div className={styles.sectionIcon}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -155,9 +154,8 @@ function JBROffenses({ data = {}, onChange, initialData = {}, isDarkMode = false
               </div>
             </div>
           </div>
-        </div>
       </div>
-    </div>
+    </>
   );
 }
 

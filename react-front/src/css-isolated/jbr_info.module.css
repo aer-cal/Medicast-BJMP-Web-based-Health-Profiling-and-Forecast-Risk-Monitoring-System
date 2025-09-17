@@ -1,97 +1,3 @@
-/* Next button style for wizard */
-.nextButton {
-  padding: 18px 48px;
-  background: linear-gradient(135deg, #3D52A0 0%, #7091E6 100%);
-  color: white;
-  border: none;
-  border-radius: 16px;
-  font-size: 18px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 8px 25px rgba(61, 82, 160, 0.3);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  letter-spacing: 0.5px;
-  position: relative;
-  overflow: hidden;
-  margin-left: 16px;
-}
-
-.nextButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 35px rgba(61, 82, 160, 0.4);
-  background: linear-gradient(135deg, #7091E6 0%, #3D52A0 100%);
-}
-/* Sidebar style matches jbr_criminal_records.css */
-.jbrInfoSidebar {
-  position: fixed;
-  left: 0;
-  height: 100vh;
-  width: 280px;
-  background: linear-gradient(180deg, #3D52A0 0%, #7091E6 100%);
-  padding: 120px 0 40px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  box-shadow: 4px 0 20px rgba(61, 82, 160, 0.15);
-  z-index: 1000;
-  overflow-y: auto;
-}
-
-
-  .jbrInfoSidebar .tabButton {
-    margin: 0 20px;
-    padding: 16px 20px;
-    border: none;
-    border-radius: 12px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    text-align: left;
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background-color: transparent;
-    color: rgba(255,255,255,0.8);
-    box-shadow: none;
-  }
-
-  .jbrInfoSidebar .tabButton::before {
-    content: '';
-    width: 4px;
-    height: 0;
-    background-color: white;
-    border-radius: 2px;
-    transition: height 0.3s ease;
-    position: absolute;
-    left: 0;
-  }
-
-  .jbrInfoSidebar .tabButton.active {
-    background-color: rgba(255, 255, 255, 0.15);
-    color: white;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    backdrop-filter: blur(10px);
-  }
-
-  .jbrInfoSidebar .tabButton.active::before {
-    height: 100%;
-  }
-
-  .jbrInfoSidebar .tabButton:hover:not(.active),
-  .jbrInfoSidebar .tabButton.inactive:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: white;
-    transform: translateX(4px);
-  }
-
-/* Only highlight on hover if not active */
-.jbrInfoSidebar .tabButton:hover:not(.active) {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: white;
-  transform: translateX(4px);
-}
 
 /* Jail Booking Report Styles */
 
@@ -100,29 +6,7 @@
   background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 50%, #EDE8F5 100%);
   padding: 20px 20px 20px 300px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-
-.backButton {
-  padding: 14px 20px;
-  background-color: rgba(61, 82, 160, 0.9);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  font-size: 15px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 8px 25px rgba(61, 82, 160, 0.2);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  backdrop-filter: blur(10px);
-  font-weight: 500;
-}
-
-.backButton:hover {
-  background-color: rgba(112, 145, 230, 0.9);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 35px rgba(61, 82, 160, 0.3);
+  
 }
 
 .headerContainer {
@@ -212,103 +96,6 @@
   border-color: #7091E6;
   box-shadow: 0 4px 12px rgba(61, 82, 160, 0.1);
 }
-
-.submitButtonContainer {
-  text-align: center;
-  margin-top: 50px;
-}
-
-.submitButton {
-  padding: 18px 48px;
-  background: linear-gradient(135deg, #3D52A0 0%, #7091E6 100%);
-  color: white;
-  border: none;
-  border-radius: 16px;
-  font-size: 18px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 8px 25px rgba(61, 82, 160, 0.3);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  letter-spacing: 0.5px;
-  position: relative;
-  overflow: hidden;
-}
-
-.submitButton:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 35px rgba(61, 82, 160, 0.4);
-}
-
-.submitButtonText {
-  position: relative;
-  z-index: 2;
-}
-
-.jbrInfoSidebar {
-  position: fixed;
-  left: 0;
-  top: 0;
-  height: 100vh;
-  width: 280px;
-  background: linear-gradient(180deg, #3D52A0 0%, #7091E6 100%);
-  padding: 120px 0 40px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  box-shadow: 4px 0 20px rgba(61, 82, 160, 0.15);
-  z-index: 1000;
-  overflow-y: auto;
-}
-
-
-.jbrInfoSidebar .tabButton {
-  margin: 0 20px;
-  padding: 16px 20px;
-  border: none;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  text-align: left;
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background-color: transparent;
-  color: rgba(255,255,255,0.8);
-  box-shadow: none;
-}
-
-.jbrInfoSidebar .tabButton::before {
-  content: '';
-  width: 4px;
-  height: 0;
-  background-color: white;
-  border-radius: 2px;
-  transition: height 0.3s ease;
-  position: absolute;
-  left: 0;
-}
-
-.jbrInfoSidebar .tabButton.active {
-  background-color: rgba(255, 255, 255, 0.15);
-  color: white;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(10px);
-}
-
-.jbrInfoSidebar .tabButton.active::before {
-  height: 100%;
-}
-
-.jbrInfoSidebar .tabButton:hover:not(.active),
-.jbrInfoSidebar .tabButton.inactive:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: white;
-  transform: translateX(4px);
-}
-
 
 
 @media (max-width: 1200px) {
@@ -1370,26 +1157,48 @@
 
 /* Form Section */
 .formSection {
-  background: rgba(30, 41, 59, 0.8);
-  border-radius: 16px;
-  padding: 2rem;
-  margin-bottom: 2rem;
-  border: 1px solid rgba(6, 182, 212, 0.2);
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(20px);
+  transition: all 0.3s ease;
+  animation: slideUp 0.6s ease-out;
+  max-width: 1200px;
+  margin: 0 auto 2rem auto;
+}
+
+.formSection:hover {
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
 }
 
 /* Section Header */
 .sectionHeader {
   display: flex;
   align-items: center;
+  gap: 1rem;
   margin-bottom: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(6, 182, 212, 0.3);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
 }
 
 .sectionIcon {
-  margin-right: 0.75rem;
-  color: #06b6d4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 0.75rem;
+  color: #60a5fa;
+  transition: all 0.3s ease;
+}
+
+.sectionHeader:hover .sectionIcon {
+  background: rgba(59, 130, 246, 0.2);
+  transform: scale(1.05);
 }
 
 /* Form Grid - Two Column Layout */
@@ -1499,4 +1308,86 @@
 .singleColumnRow {
   display: grid;
   grid-template-columns: 1fr;
+}
+
+/* Form Grid and Row Layouts */
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Form Labels with Icons */
+.formLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.formLabel.withIcon {
+  color: #cbd5e1;
+}
+
+.formLabel.withIcon svg {
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+/* Form Inputs */
+.formInput {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px solid rgba(71, 85, 105, 0.5);
+  border-radius: 0.75rem;
+  color: #e2e8f0;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  outline: none;
+}
+
+.formInput:hover {
+  border-color: rgba(59, 130, 246, 0.7);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.formInput:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2), 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px);
+}
+
+.formInput::placeholder {
+  color: #64748b;
+}
+
+/* Animation Keyframes */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
