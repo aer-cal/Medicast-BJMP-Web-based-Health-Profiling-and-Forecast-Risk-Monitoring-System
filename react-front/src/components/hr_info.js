@@ -70,7 +70,9 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
     e.preventDefault();
   };
   return (
-    <div className={styles.formContainer}>
+    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
+      <div className={styles.pdlContainer}>
+      <div className={styles.formContainer}>
       <form onSubmit={onSubmit} autoComplete="off">
         {/* Final Remarks & Confidential Section */}
         <div className={styles.finalRemarksSection}>
@@ -289,6 +291,8 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
 
   {/* Submit Button removed as requested */}
       </form>
+      </div>
+      </div>
     </div>
   );
 }

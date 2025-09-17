@@ -65,7 +65,9 @@ function TBScreening({ values = {}, onChange, isDarkMode = false }) {
   };
 
   return (
-    <div className={styles.formContainer}>
+    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
+      <div className={styles.tbContainer}>
+      <div className={styles['tb-formContainer']}>
       <form onSubmit={handleSubmit} autoComplete="off">
           <div className={styles.tbChecklist}>
             {/* Checklist Header */}
@@ -183,6 +185,8 @@ function TBScreening({ values = {}, onChange, isDarkMode = false }) {
 
 
     </form>
+  </div>
+  </div>
   </div>
   );
 }

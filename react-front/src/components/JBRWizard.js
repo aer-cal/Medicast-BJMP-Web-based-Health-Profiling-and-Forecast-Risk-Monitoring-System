@@ -6,7 +6,6 @@ import JBRParentInfo from './jbr_parent';
 import JBRArrestInfo from './jbr_arrest_info';
 import JBRCriminalRecords from './jbr_criminal_records';
 import styles from '../css-isolated/jbr_wizard.module.css';
-import '../App.css';
   // Map arrest info fields to backend keys
   const mapArrestToApi = (arrest) => ({
     place_of_arrest: arrest.placeOfArrest,
@@ -69,9 +68,7 @@ function JBRWizard() {
     show: false
   });
   
-  console.log('JBRWizard - Location state:', location.state);
-  console.log('JBRWizard - Is edit mode:', isEditMode);
-  console.log('JBRWizard - Initial data:', initialData);
+  // Removed console.log statements to prevent layout shifts
 
   // Function to convert backend data to frontend format
   const convertBackendToFrontend = (data) => {
@@ -323,7 +320,7 @@ function JBRWizard() {
   useEffect(() => {
     if (isEditMode && initialData) {
       const convertedData = convertBackendToFrontend(initialData);
-      console.log('Setting form state with converted data:', convertedData);
+      // Setting form state with converted data
       setFormState(convertedData);
       // Clear localStorage for edit mode to prevent conflicts
       localStorage.removeItem('jbr-form-state');
@@ -359,10 +356,7 @@ function JBRWizard() {
     }
   }, [formState, isEditMode]);
 
-  // Debug: Log current form state
-  useEffect(() => {
-    console.log('Current form state:', formState);
-  }, [formState]);
+  // Removed debug useEffect to prevent layout shifts
 
   const CurrentForm = formSteps[step].component;
   const currentKey = formSteps[step].key;
@@ -834,8 +828,12 @@ function JBRWizard() {
         {/* Main Content Area - Match HR wizard */}
         <main className={styles.mainContent}>
           <div className={styles.contentHeader}>
-            <h1 className={styles.pageTitle}>Jail Booking Report - {formSteps[step].label}</h1>
-            <p className={styles.pageSubtitle}>Complete the booking information step by step</p>
+            <div className={styles.headerContent}>
+              <div className={styles.headerText}>
+                <h1 className={styles.pageTitle}>Jail Booking Report - {formSteps[step].label}</h1>
+                <p className={styles.pageSubtitle}>Complete the booking information step by step</p>
+              </div>
+            </div>
           </div>
 
           <div className={styles.formContainer}>

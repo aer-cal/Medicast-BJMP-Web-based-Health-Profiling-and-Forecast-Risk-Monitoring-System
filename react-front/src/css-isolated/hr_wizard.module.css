@@ -24,6 +24,10 @@
   right: 0;
   height: 70px;
   z-index: 1500;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+  flex-shrink: 0;
 }
 
 .hrWizardContainer .systemHeader::before {
@@ -54,7 +58,7 @@
   gap: 0.75rem;
 }
 
-.hrWizardContainer .systemLogo-img {
+.hrWizardContainer .systemLogoImg {
   width: 40px;
   height: 40px;
   object-fit: contain;
@@ -130,23 +134,7 @@
   50% { box-shadow: 0 6px 20px rgba(6, 182, 212, 0.5); }
 }
 
-.hrWizardContainer::before {
-  content: '';
-  position: absolute;
-  top: 70px;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
-  pointer-events: none;
-  animation: gradientShift 8s ease-in-out infinite;
-}
-
-@keyframes gradientShift {
-  0%, 100% { opacity: 0.8; }
-  50% { opacity: 1; }
-}
+/* Removed large background overlay that was causing display issues */
 
 /* HR Content Area - Match JBR wizard layout */
 .hrContentWrapper {
@@ -155,15 +143,15 @@
   height: calc(100vh - 70px);
   margin-top: 70px;
   background: linear-gradient(135deg, 
-    rgba(30, 41, 59, 0.85) 0%, 
-    rgba(15, 23, 42, 0.9) 50%, 
+    rgba(15, 23, 42, 0.95) 0%,
+    rgba(30, 41, 59, 0.9) 50%,
     rgba(51, 65, 85, 0.85) 100%);
   backdrop-filter: blur(20px);
   position: relative;
 }
 
 /* Sidebar Styles - Match JBR wizard exactly */
-.hrWizardContainer .sidebar {
+.sidebar {
   width: 280px;
   background: rgba(30, 41, 59, 0.95);
   border-right: 1px solid rgba(148, 163, 184, 0.2);
@@ -178,12 +166,12 @@
 }
 
 /* Sidebar Section */
-.hrWizardContainer .sidebarSection {
+.sidebarSection {
   padding: 0.75rem 0;
   border-bottom: 1px solid rgba(148, 163, 184, 0.1);
 }
 
-.hrWizardContainer .sidebarTitle {
+.sidebarTitle {
   font-size: 0.75rem;
   font-weight: 700;
   color: #94a3b8;
@@ -193,19 +181,28 @@
   margin-bottom: 0.5rem;
 }
 
-.hrWizardContainer .sidebarMenu {
+.sidebarMenu {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.hrWizardContainer .sidebarItem {
+.sidebarItem {
   margin: 0;
-  padding: 0;
+}
+
+.sidebarIcon {
+  width: 18px;
+  height: 18px;
+  color: #3b82f6;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
+  flex-shrink: 0;
+  margin-right: 0.75rem;
 }
 
 /* Sidebar Links - Match JBR wizard exactly */
-.hrWizardContainer .sidebarIconk {
+.sidebarLink {
   display: flex;
   align-items: center;
   padding: 0.75rem 1.5rem;
@@ -224,7 +221,7 @@
   text-decoration: none;
 }
 
-.hrWizardContainer .sidebarIconk::before {
+.sidebarLink::before {
   content: '';
   position: absolute;
   left: 0;
@@ -237,17 +234,17 @@
 }
 
 /* Hover and Active States */
-.hrWizardContainer .sidebarIconk:hover:not(.active) {
+.sidebarLink:hover:not(.active) {
   background: rgba(6, 182, 212, 0.1);
   color: #06b6d4;
   transform: translateX(8px);
 }
 
-.hrWizardContainer .sidebarIconk:hover:not(.active)::before {
+.sidebarLink:hover:not(.active)::before {
   width: 4px;
 }
 
-.hrWizardContainer .sidebarIconk.active {
+.sidebarLink.active {
   background: rgba(6, 182, 212, 0.2);
   color: #06b6d4;
   border-right: none;
@@ -255,7 +252,7 @@
   animation: activeGlow 2s ease-in-out infinite;
 }
 
-.hrWizardContainer .sidebarIconk.active::before {
+.sidebarLink.active::before {
   width: 4px;
 }
 
@@ -265,7 +262,7 @@
 }
 
 /* Main Content - Match JBR wizard exactly */
-.hrWizardContainer .mainContent {
+.mainContent {
   flex: 1;
   background: rgba(15, 23, 42, 0.3);
   padding: 2rem;
@@ -274,20 +271,73 @@
   position: relative;
 }
 
-/* Main Content Area - Match JBR wizard exactly */
-.hrWizardContainer .mainContent {
-  flex: 1;
-  background: rgba(15, 23, 42, 0.3);
+/* Content Header - Match App.css home page design exactly */
+.contentHeader {
+  background: rgba(30, 41, 59, 0.1);
   padding: 2rem;
-  overflow-y: auto;
-  backdrop-filter: blur(10px);
-  position: relative;
-}
-
-/* Header Container - Match JBR wizard exactly */
-.hrWizardContainer .headerContainer,
-.hrWizardContainer .contentHeader {
+  border-radius: 20px;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   margin-bottom: 2rem;
+  border-left: 4px solid rgba(6, 182, 212, 0.6);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+}
+
+.contentHeader::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+  animation: contentShimmer 4s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes contentShimmer {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.headerText {
+  flex: 1;
+}
+
+.pageTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.pageSubtitle {
+  color: #cbd5e1;
+  margin: 0.25rem 0 0 0;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 1;
 }
 
 .hrWizardContainer .headerCard {
@@ -740,13 +790,6 @@
   }
 }
 
-.hr-wizard-sidebar {
-  width: 260px;
-  background: linear-gradient(180deg, #5a7bdc 0%, #3d52a0 100%);
-  color: #fff;
-  padding-top: 32px;
-  box-shadow: 2px 0 16px rgba(61,82,160,0.08);
-}
 .tab-button {
   background: none;
   border: none;
@@ -1186,10 +1229,7 @@
 }
 
 /* Dark Mode Styles for HR Wizard */
-.hrWizardContainer.darkMode .jbr-info-sidebar {
-  background: linear-gradient(180deg, #1e293b 0%, #334155 100%) !important;
-  border-right: 1px solid rgba(71, 85, 105, 0.3);
-}
+/* Removed old jbr-info-sidebar styles - now using modern sidebar design */
 
 .hrWizardContainer.darkMode .tab-button {
   color: rgba(226, 232, 240, 0.9) !important;

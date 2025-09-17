@@ -62,7 +62,9 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
   // Tab navigation removed for wizard compatibility
 
   return (
-    <div className={styles.physicalFormContainer}>
+    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
+      <div className={styles.physicalContainer}>
+      <div className={styles.physicalFormContainer}>
       <form onSubmit={handleSubmit} autoComplete="off">
         {/* Header */}
 
@@ -130,6 +132,8 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
 
 
       </form>
+    </div>
+    </div>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 // ...existing code...
 import styles from '../css-isolated/hr_psychiatric_history.module.css';
 
-function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) {
+function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true }) {
   const [formData, setFormData] = useState(values || {
     // Past Psychiatric History
     consultationWithPsychiatrist: '',
@@ -80,7 +80,9 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
   };
 
   return (
-    <div className={styles.psychiatricFormContainer}>
+    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
+      <div className={styles.psychiatricContainer}>
+      <div className={styles.psychiatricFormContainer}>
       <form onSubmit={handleSubmit}>
         <div className={styles.psychiatricGrid}>
           {/* Left Column - Psychiatric History */}
@@ -345,6 +347,8 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
 
   {/* Submit Button removed as requested */}
       </form>
+      </div>
+      </div>
     </div>
   );
 }

@@ -49,7 +49,9 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
   };
 
   return (
-    <div className={styles.formContainer}>
+    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
+      <div className={styles.tbConclusionContainer}>
+      <div className={styles.tbConclusionFormContainer}>
       <form onSubmit={handleSubmit} autoComplete="off">
         {/* Header (keep only one instance) */}
         {/* The header is rendered by the wizard, so remove it here */}
@@ -102,6 +104,8 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
           </div>
 
     </form>
+  </div>
+  </div>
   </div>
   );
 }

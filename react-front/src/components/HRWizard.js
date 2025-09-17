@@ -1188,8 +1188,12 @@ function HRWizard() {
         {/* Main Content Area - Match JBR wizard */}
         <main className={styles.mainContent}>
           <div className={styles.contentHeader}>
-            <h1 className={styles.pageTitle}>PDL Health Record - {formSteps[step].label}</h1>
-            <p className={styles.pageSubtitle}>Complete the health record information step by step</p>
+            <div className={styles.headerContent}>
+              <div className={styles.headerText}>
+                <h1 className={styles.pageTitle}>PDL Health Record - {formSteps[step].label}</h1>
+                <p className={styles.pageSubtitle}>Complete the health record information step by step</p>
+              </div>
+            </div>
           </div>
 
           <div className={styles.formContainer}>

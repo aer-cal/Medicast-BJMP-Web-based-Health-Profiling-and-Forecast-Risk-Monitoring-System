@@ -83,7 +83,9 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
   };
 
   return (
-    <div className={`${styles.drugsFormContainer}${isDarkMode ? ` ${styles.hrWizardContainer} ${styles.darkMode}` : ''}`}>
+    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
+      <div className={styles.drugsContainer}>
+      <div className={styles.drugsFormContainer}>
       <form onSubmit={handleSubmit} autoComplete="off">
           <div className={styles.drugsGrid}>
             {/* Left Column - Alcohol and Smoking */}
@@ -393,6 +395,8 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
           </div>
 
     </form>
+  </div>
+  </div>
   </div>
   );
 }

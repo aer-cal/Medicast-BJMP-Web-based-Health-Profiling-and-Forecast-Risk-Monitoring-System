@@ -1,9 +1,9 @@
 /* TB Conclusion Styles */
 
 .tbConclusionContainer {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 50%, #EDE8F5 100%);
-    padding: 20px 20px 20px 300px;
+    min-height: auto;
+    background: transparent;
+    padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   
@@ -131,8 +131,8 @@
   }
   
   .tbConclusionFormContainer {
-    max-width: 1400px;
-    margin: 0 auto;
+    max-width: 100%;
+    margin: 0;
     background-color: rgba(255, 255, 255, 0.95);
     border-radius: 24px;
     box-shadow: 0 20px 60px rgba(61, 82, 160, 0.08), 0 8px 25px rgba(0, 0, 0, 0.05);
@@ -336,7 +336,8 @@
   
   /* Dark Mode Styles */
   .hr-wizard-container.dark-mode .tbConclusionContainer {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%) !important;
+    background: transparent !important;
+    padding: 0 !important;
   }
   
   .hr-wizard-container.dark-mode .headerCard {

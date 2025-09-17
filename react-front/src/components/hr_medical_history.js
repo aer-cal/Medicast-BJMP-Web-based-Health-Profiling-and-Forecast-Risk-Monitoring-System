@@ -89,7 +89,9 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
   };
 
   return (
-    <div className={styles.assessmentFormContainer}>
+    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
+      <div className={styles.assessmentContainer}>
+      <div className={styles.assessmentFormContainer}>
       <form onSubmit={handleSubmit}>
         <div className={styles.assessmentGrid}>
           {/* Left Column - Detailed Medical History */}
@@ -279,6 +281,8 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
 
   {/* Submit Button removed as requested */}
       </form>
+      </div>
+      </div>
     </div>
   );
 }

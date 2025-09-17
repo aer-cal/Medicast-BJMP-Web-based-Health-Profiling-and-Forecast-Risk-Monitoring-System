@@ -99,15 +99,9 @@
   flex-shrink: 0;
 }
 
+/* Temporarily disabled header shimmer animation to fix layout shift */
 .jbrWizardContainer .systemHeader::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-  animation: headerShimmer 4s ease-in-out infinite;
+  display: none;
 }
 
 @keyframes headerShimmer {
@@ -218,8 +212,13 @@
 }
 
 .sidebarIcon {
-  margin-right: 0.75rem;
+  width: 18px;
+  height: 18px;
+  color: #3b82f6;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
   flex-shrink: 0;
+  margin-right: 0.75rem;
 }
 
 .sidebarLink {
@@ -684,7 +683,7 @@
 }
 
 /* JBR Content Wrapper - Match HR wizard layout */
-.jbrWizardContainer .hrContentWrapper {
+.hrContentWrapper {
   display: flex;
   width: 100%;
   height: calc(100vh - 70px);
@@ -697,7 +696,7 @@
   position: relative;
 }
 
-/* Main Content - Match App.js */
+/* Main Content - Match HR wizard exactly */
 .mainContent {
   flex: 1;
   background: rgba(15, 23, 42, 0.3);
@@ -707,31 +706,122 @@
   position: relative;
 }
 
-/* Content Header */
+/* Content Header - Match App.css home page design exactly */
 .contentHeader {
+  background: rgba(30, 41, 59, 0.1);
+  padding: 2rem;
+  border-radius: 20px;
+  max-width: 1800px;
+  margin: 0 auto;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   margin-bottom: 2rem;
+  border-left: 4px solid rgba(6, 182, 212, 0.6);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+}
+
+.contentHeader::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(139, 92, 246, 0.1), transparent);
+  animation: contentShimmer 4s linear infinite;
+}
+
+@keyframes contentShimmer {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.headerText {
+  flex: 1;
 }
 
 .pageTitle {
-  color: #e2e8f0;
-  font-size: 2rem;
-  font-weight: 700;
-  margin: 0 0 0.5rem 0;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  position: relative;
+  z-index: 1;
 }
 
 .pageSubtitle {
-  color: #94a3b8;
-  font-size: 1rem;
-  margin: 0;
-  opacity: 0.9;
+  color: #cbd5e1;
+  margin: 0.25rem 0 0 0;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 1;
 }
+
+/* Auto-save indicator - positioned to not affect layout */
+.autoSaveIndicator {
+  position: fixed;
+  top: 90px;
+  right: 20px;
+  background: rgba(34, 197, 94, 0.9);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 1000;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(10px);
+  animation: slideInRight 0.3s ease-out;
+}
+
+.autoSaveIcon {
+  font-size: 1rem;
+}
+
+.autoSaveText {
+  margin: 0;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Removed duplicate content header styles - using the ones above */
 
 /* Form Container */
 .formContainer {
   background: rgba(30, 41, 59, 0.6);
   border-radius: 16px;
   padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
   border: 1px solid rgba(6, 182, 212, 0.2);
   backdrop-filter: blur(20px);
