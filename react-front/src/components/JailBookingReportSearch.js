@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
-import '../css/jbr_search.css';
-import '../css/JailBookingReportModal.css';
+import searchStyles from '../css-isolated/jbr_search.module.css';
+import modalStyles from '../css-isolated/JailBookingReportModal.module.css';
 
 function JailBookingReportSearch() {
   const navigate = useNavigate();
@@ -326,40 +326,40 @@ function JailBookingReportSearch() {
   };
 
   return (
-    <div className="system-app">
+    <div className={searchStyles.systemApp}>
       {/* System Header */}
-      <header className="system-header">
-        <div className="header-left">
-          <div className="system-logo">
-            <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className="system-logo-img" />
-            <div className="system-title">
+      <header className={searchStyles.systemHeader}>
+        <div className={searchStyles.headerLeft}>
+          <div className={searchStyles.systemLogo}>
+            <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className={searchStyles.systemLogoImg} />
+            <div className={searchStyles.systemTitle}>
               <h1>BJMP Management System</h1>
               <p>Bureau of Jail Management and Penology</p>
             </div>
           </div>
         </div>
-        <div className="header-right">
-          <div className="system-info">
-            <div className="system-time">{currentTime.toLocaleTimeString()}</div>
-            <div className="system-user">Administrator</div>
+        <div className={searchStyles.headerRight}>
+          <div className={searchStyles.systemInfo}>
+            <div className={searchStyles.systemTime}>{currentTime.toLocaleTimeString()}</div>
+            <div className={searchStyles.systemUser}>Administrator</div>
           </div>
-          <div className="profile-section">
-            <div className="profile-icon" onClick={toggleDropdown}>
+          <div className={searchStyles.profileSection}>
+            <div className={searchStyles.profileIcon} onClick={toggleDropdown}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
                 <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16 14 12 14Z" fill="currentColor"/>
               </svg>
             </div>
             {isDropdownOpen && (
-              <div className="profile-dropdown">
-                <div className="dropdown-header">
-                  <div className="user-info">
-                    <div className="user-name">Administrator</div>
-                    <div className="user-role">System Admin</div>
+              <div className={searchStyles.profileDropdown}>
+                <div className={searchStyles.dropdownHeader}>
+                  <div className={searchStyles.userInfo}>
+                    <div className={searchStyles.userName}>Administrator</div>
+                    <div className={searchStyles.userRole}>System Admin</div>
                   </div>
                 </div>
-                <div className="dropdown-divider"></div>
-                <button className="dropdown-item" onClick={handleLogout}>
+                <div className={searchStyles.dropdownDivider}></div>
+                <button className={searchStyles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <polyline points="16,17 21,12 16,7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -373,10 +373,10 @@ function JailBookingReportSearch() {
         </div>
       </header>
 
-      <div className="jbr-search-page">
+      <div className={searchStyles.jbrSearchPage}>
         {/* Header with home button */}
-        <div className="jbr-header">
-          <button onClick={() => navigate('/')} className="jbr-back-btn">
+        <div className={searchStyles.jbrHeader}>
+          <button onClick={() => navigate('/')} className={searchStyles.jbrBackBtn}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               <polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -385,131 +385,131 @@ function JailBookingReportSearch() {
         </div>
 
       {/* Search Form Container */}
-      <div className="vision-glass-card premium-search-card">
-        <div className="search-hero-section">
-          <div className="search-title-container">
-            <div className="search-icon-hero">
+      <div className={`${searchStyles.visionGlassCard} ${searchStyles.premiumSearchCard}`}>
+        <div className={searchStyles.searchHeroSection}>
+          <div className={searchStyles.searchTitleContainer}>
+            <div className={searchStyles.searchIconHero}>
               <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2.5"/>
                 <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="2.5"/>
               </svg>
             </div>
-            <div className="search-title-content">
-              <h1 className="vision-title">Search Jail Booking Report</h1>
-              <p className="vision-subtitle">Enter search criteria to find jail booking records</p>
+            <div className={searchStyles.searchTitleContent}>
+              <h1 className={searchStyles.visionTitle}>Search Jail Booking Report</h1>
+              <p className={searchStyles.visionSubtitle}>Enter search criteria to find jail booking records</p>
             </div>
           </div>
           
-          <form onSubmit={handleSearch} className="vision-form">
-            <div className="vision-input-grid">
-              <div className="vision-input-group">
-                <label className="vision-label">
-                  <svg className="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <form onSubmit={handleSearch} className={searchStyles.visionForm}>
+            <div className={searchStyles.visionInputGrid}>
+              <div className={searchStyles.visionInputGroup}>
+                <label className={searchStyles.visionLabel}>
+                  <svg className={searchStyles.labelIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
                     <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
                   </svg>
                   Last Name
                 </label>
-                <div className="input-wrapper">
+                <div className={searchStyles.inputWrapper}>
                   <input
                     type="text"
                     name="lastName"
                     value={searchData.lastName}
                     onChange={handleInputChange}
-                    className="vision-input"
+                    className={searchStyles.visionInput}
                     placeholder="Enter last name"
                     autoComplete="off"
                   />
-                  <div className="input-glow"></div>
+                  <div className={searchStyles.inputGlow}></div>
                 </div>
               </div>
 
-              <div className="vision-input-group">
-                <label className="vision-label">
-                  <svg className="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <div className={searchStyles.visionInputGroup}>
+                <label className={searchStyles.visionLabel}>
+                  <svg className={searchStyles.labelIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
                     <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
                   </svg>
                   First Name
                 </label>
-                <div className="input-wrapper">
+                <div className={searchStyles.inputWrapper}>
                   <input
                     type="text"
                     name="firstName"
                     value={searchData.firstName}
                     onChange={handleInputChange}
-                    className="vision-input"
+                    className={searchStyles.visionInput}
                     placeholder="Enter first name"
                     autoComplete="off"
                   />
-                  <div className="input-glow"></div>
+                  <div className={searchStyles.inputGlow}></div>
                 </div>
               </div>
 
-              <div className="vision-input-group">
-                <label className="vision-label">
-                  <svg className="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <div className={searchStyles.visionInputGroup}>
+                <label className={searchStyles.visionLabel}>
+                  <svg className={searchStyles.labelIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
                     <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
                   </svg>
                   Middle Name
                 </label>
-                <div className="input-wrapper">
+                <div className={searchStyles.inputWrapper}>
                   <input
                     type="text"
                     name="middleName"
                     value={searchData.middleName}
                     onChange={handleInputChange}
-                    className="vision-input"
+                    className={searchStyles.visionInput}
                     placeholder="Enter middle name"
                     autoComplete="off"
                   />
-                  <div className="input-glow"></div>
+                  <div className={searchStyles.inputGlow}></div>
                 </div>
               </div>
 
-              <div className="vision-input-group">
-                <label className="vision-label">
-                  <svg className="label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <div className={searchStyles.visionInputGroup}>
+                <label className={searchStyles.visionLabel}>
+                  <svg className={searchStyles.labelIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" strokeWidth="2"/>
                     <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="currentColor" strokeWidth="2"/>
                   </svg>
                   AKA/Nickname
                 </label>
-                <div className="input-wrapper">
+                <div className={searchStyles.inputWrapper}>
                   <input
                     type="text"
                     name="akaNickname"
                     value={searchData.akaNickname}
                     onChange={handleInputChange}
-                    className="vision-input"
+                    className={searchStyles.visionInput}
                     placeholder="Enter AKA/nickname"
                     autoComplete="off"
                   />
-                  <div className="input-glow"></div>
+                  <div className={searchStyles.inputGlow}></div>
                 </div>
               </div>
             </div>
 
-            <div className="search-action-container">
-              <button type="submit" className="vision-search-btn" disabled={isLoading}>
-                <div className="btn-content">
+            <div className={searchStyles.searchActionContainer}>
+              <button type="submit" className={searchStyles.visionSearchBtn} disabled={isLoading}>
+                <div className={searchStyles.btnContent}>
                   {isLoading ? (
                     <>
-                      <div className="vision-spinner"></div>
-                      <span className="btn-text">Searching...</span>
+                      <div className={searchStyles.visionSpinner}></div>
+                      <span className={searchStyles.btnText}>Searching...</span>
                     </>
                   ) : (
                     <>
-                      <svg className="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <svg className={searchStyles.btnIcon} width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2.5"/>
                         <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="2.5"/>
                       </svg>
-                      <span className="btn-text">SEARCH RECORDS</span>
+                      <span className={searchStyles.btnText}>SEARCH RECORDS</span>
                     </>
                   )}
                 </div>
-                <div className="btn-shimmer"></div>
+                <div className={searchStyles.btnShimmer}></div>
               </button>
             </div>
           </form>
@@ -517,75 +517,75 @@ function JailBookingReportSearch() {
       </div>
 
       {/* Search Results */}
-      <div className="vision-glass-card premium-results-card">
-        <div className="results-hero-section">
-          <div className="results-header-container">
-            <div className="results-icon-hero">
-              <svg className="results-hero-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <div className={`${searchStyles.visionGlassCard} ${searchStyles.premiumResultsCard}`}>
+        <div className={searchStyles.resultsHeroSection}>
+          <div className={searchStyles.resultsHeaderContainer}>
+            <div className={searchStyles.resultsIconHero}>
+              <svg className={searchStyles.resultsHeroIcon} width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2.5"/>
               </svg>
-              <div className="icon-pulse"></div>
+              <div className={searchStyles.iconPulse}></div>
             </div>
-            <div className="results-header-content">
-              <h2 className="vision-results-title">Search Results</h2>
-              <div className="results-stats">
+            <div className={searchStyles.resultsHeaderContent}>
+              <h2 className={searchStyles.visionResultsTitle}>Search Results</h2>
+              <div className={searchStyles.resultsStats}>
                 {searchResults.length > 0 ? (
-                  <div className="stats-container">
-                    <span className="stats-number">{searchResults.length}</span>
-                    <span className="stats-label">record{searchResults.length === 1 ? '' : 's'} found</span>
+                  <div className={searchStyles.statsContainer}>
+                    <span className={searchStyles.statsNumber}>{searchResults.length}</span>
+                    <span className={searchStyles.statsLabel}>record{searchResults.length === 1 ? '' : 's'} found</span>
                   </div>
                 ) : (
-                  <p className="no-search-message">Enter search criteria above to find records</p>
+                  <p className={searchStyles.noSearchMessage}>Enter search criteria above to find records</p>
                 )}
               </div>
             </div>
           </div>
         </div>
         
-        <div className="vision-table-container">
-          <div className="table-wrapper">
-            <table className="vision-table">
+        <div className={searchStyles.visionTableContainer}>
+          <div className={searchStyles.tableWrapper}>
+            <table className={searchStyles.visionTable}>
               <thead>
-                <tr className="vision-table-header">
-                  <th className="vision-th">
-                    <div className="th-content">
-                      <svg className="th-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <tr className={searchStyles.visionTableHeader}>
+                  <th className={searchStyles.visionTh}>
+                    <div className={searchStyles.thContent}>
+                      <svg className={searchStyles.thIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
                         <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
                       </svg>
                       <span>Last Name</span>
                     </div>
                   </th>
-                  <th className="vision-th">
-                    <div className="th-content">
-                      <svg className="th-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <th className={searchStyles.visionTh}>
+                    <div className={searchStyles.thContent}>
+                      <svg className={searchStyles.thIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
                         <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
                       </svg>
                       <span>First Name</span>
                     </div>
                   </th>
-                  <th className="vision-th">
-                    <div className="th-content">
-                      <svg className="th-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <th className={searchStyles.visionTh}>
+                    <div className={searchStyles.thContent}>
+                      <svg className={searchStyles.thIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
                         <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
                       </svg>
                       <span>Middle Name</span>
                     </div>
                   </th>
-                  <th className="vision-th">
-                    <div className="th-content">
-                      <svg className="th-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <th className={searchStyles.visionTh}>
+                    <div className={searchStyles.thContent}>
+                      <svg className={searchStyles.thIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" strokeWidth="2"/>
                         <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="currentColor" strokeWidth="2"/>
                       </svg>
                       <span>AKA/Nickname</span>
                     </div>
                   </th>
-                  <th className="vision-th actions-header">
-                    <div className="th-content">
-                      <svg className="th-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <th className={`${searchStyles.visionTh} ${searchStyles.actionsHeader}`}>
+                    <div className={searchStyles.thContent}>
+                      <svg className={searchStyles.thIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
                         <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" strokeWidth="2"/>
                       </svg>
@@ -688,18 +688,18 @@ function JailBookingReportSearch() {
 
       {/* View Modal */}
       {showViewModal && (
-        <div className="jbr-modal-overlay" onClick={closeModal}>
-          <div className="jbr-modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="jbr-modal-header">
-              <div className="jbr-header-left">
-                <div className="jbr-logo">🏛️</div>
-                <div className="jbr-header-text">
-                  <h4 className="jbr-gradient-text">Republic of the Philippines</h4>
-                  <h5 className="jbr-gradient-text">BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h5>
+        <div className={modalStyles.jbrModalOverlay} onClick={closeModal}>
+          <div className={modalStyles.jbrModalContent} onClick={(e) => e.stopPropagation()}>
+            <div className={modalStyles.jbrModalHeader}>
+              <div className={modalStyles.jbrHeaderLeft}>
+                <div className={modalStyles.jbrLogo}>🏛️</div>
+                <div className={modalStyles.jbrHeaderText}>
+                  <h4 className={modalStyles.jbrGradientText}>Republic of the Philippines</h4>
+                  <h5 className={modalStyles.jbrGradientText}>BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h5>
                 </div>
               </div>
-              <div className="jbr-header-actions">
-                <button className="jbr-pdf-btn" onClick={handleExportToPDF} title="Save as PDF">
+              <div className={modalStyles.jbrHeaderActions}>
+                <button className={modalStyles.jbrPdfBtn} onClick={handleExportToPDF} title="Save as PDF">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -709,33 +709,33 @@ function JailBookingReportSearch() {
                   </svg>
                   PDF
                 </button>
-                <button className="jbr-close-btn" onClick={closeModal}>×</button>
+                <button className={modalStyles.jbrCloseBtn} onClick={closeModal}>×</button>
               </div>
             </div>
 
-            <div className="jbr-modal-body">
+            <div className={modalStyles.jbrModalBody}>
               {isModalLoading ? (
                 <div style={{ textAlign: 'center', padding: '50px' }}>
-                  <div className="jbr-interactive-icon">⏳</div>
-                  <span className="jbr-gradient-text">Loading...</span>
+                  <div className={modalStyles.jbrInteractiveIcon}>⏳</div>
+                  <span className={modalStyles.jbrGradientText}>Loading...</span>
                 </div>
               ) : selectedRecord && (
                 <>
-                  <h2 className="jbr-form-title">
-                    <span className="jbr-interactive-icon">📋</span>
+                  <h2 className={modalStyles.jbrFormTitle}>
+                    <span className={modalStyles.jbrInteractiveIcon}>📋</span>
                     Jail Booking Report
                   </h2>
 
                   {/* Personal Information Section */}
-                  <div className="jbr-section jbr-hover-lift">
-                    <h3 className="jbr-section-title">
-                      <span className="jbr-interactive-icon">👤</span>
+                  <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                    <h3 className={modalStyles.jbrSectionTitle}>
+                      <span className={modalStyles.jbrInteractiveIcon}>👤</span>
                       Personal Information
                     </h3>
-                    <div className="jbr-grid">
-                      <div className="jbr-field-group" style={{ gridColumn: '1 / -1' }}>
+                    <div className={modalStyles.jbrGrid}>
+                      <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                         <label>Name (Last, First, Middle)</label>
-                        <div className="jbr-field-value">{`${selectedRecord.last_name || ''}, ${selectedRecord.first_name || ''}, ${selectedRecord.middle_name || ''}`}</div>
+                        <div className={modalStyles.jbrFieldValue}>{`${selectedRecord.last_name || ''}, ${selectedRecord.first_name || ''}, ${selectedRecord.middle_name || ''}`}</div>
                       </div>
                       <div className="jbr-field-group">
                         <label>Alias/Nickname</label>

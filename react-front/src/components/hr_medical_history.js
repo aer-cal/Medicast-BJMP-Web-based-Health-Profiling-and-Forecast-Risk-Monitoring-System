@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 // ...existing code...
-import '../css/hr_medical_history.css';
+import styles from '../css-isolated/hr_medical_history.module.css';
 
 function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = false }) {
   // Always provide all familyHistory keys, even if values is empty or missing fields
@@ -89,9 +89,9 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
   };
 
   return (
-    <div className="assessment-form-container">
+    <div className={styles.assessmentFormContainer}>
       <form onSubmit={handleSubmit}>
-        <div className="assessment-grid">
+        <div className={styles.assessmentGrid}>
           {/* Left Column - Detailed Medical History */}
           <div>
             {/* Present Health Condition */}
@@ -117,7 +117,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 name="presentHealthCondition"
                 value={formData.presentHealthCondition}
                 onChange={handleInputChange}
-                className="medical-textarea present-health-textarea"
+                className={`${styles.medicalTextarea} ${styles.presentHealthTextarea}`}
                 placeholder="Describe current health condition..."
               />
             </div>
@@ -166,7 +166,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                       name={field.name}
                       value={formData[field.name]}
                       onChange={handleInputChange}
-                      className="medical-textarea"
+                      className={styles.medicalTextarea}
                       placeholder={`Enter ${field.label.toLowerCase()}...`}
                     />
                   </div>
@@ -193,7 +193,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 name="bloodType"
                 value={formData.bloodType}
                 onChange={handleInputChange}
-                className="summary-input"
+                className={styles.summaryInput}
                 placeholder="e.g., A+, B-, O+, AB+"
                 autoComplete='off'
               />
@@ -214,7 +214,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 name="allergies"
                 value={formData.allergies}
                 onChange={handleInputChange}
-                className="medical-textarea allergies-textarea"
+                className={`${styles.medicalTextarea} ${styles.allergiesTextarea}`}
                 placeholder="List any allergies (medications, food, environmental)..."
               />
             </div>
@@ -239,15 +239,15 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                   { name: 'kidneyDisease', label: 'Kidney Disease' },
                   { name: 'cancer', label: 'Cancer' }
                 ].map(condition => (
-                  <label key={condition.name} className="family-history-option">
+                  <label key={condition.name} className={styles.familyHistoryOption}>
                     <input
                       type="checkbox"
                       name={condition.name}
                       checked={formData.familyHistory[condition.name]}
                       onChange={handleInputChange}
-                      className="family-history-checkbox"
+                      className={styles.familyHistoryCheckbox}
                     />
-                    <span className="family-history-label">
+                    <span className={styles.familyHistoryLabel}>
                       {condition.label}
                     </span>
                   </label>
@@ -270,7 +270,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 name="otherFamilyHistory"
                 value={formData.otherFamilyHistory}
                 onChange={handleInputChange}
-                className="medical-textarea other-family-textarea"
+                className={`${styles.medicalTextarea} ${styles.otherFamilyTextarea}`}
                 placeholder="Additional family history details..."
               />
             </div>

@@ -1,13 +1,13 @@
 /* PDL Health Record Styles */
 
-.pdl-container {
+.pdlContainer {
     min-height: 100vh;
     background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 50%, #EDE8F5 100%);
     padding: 20px 40px 20px 40px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   
-  .back-button {
+  .backButton {
     position: absolute;
     top: 24px;
     left: 300px;
@@ -27,19 +27,19 @@
     font-weight: 500;
   }
   
-  .back-button:hover {
+  .backButton:hover {
     background-color: rgba(112, 145, 230, 0.9);
     transform: translateY(-2px);
     box-shadow: 0 12px 35px rgba(61, 82, 160, 0.3);
   }
   
-  .header-container {
+  .headerContainer {
     text-align: center;
     margin-bottom: 16px;
     padding-top: 0;
   }
   
-  .header-card {
+  .headerCard {
     display: inline-block;
     padding: 20px 40px;
     background-color: rgba(255, 255, 255, 0.8);
@@ -49,7 +49,7 @@
     border: 1px solid rgba(173, 187, 212, 0.2);
   }
   
-  .main-title {
+  .mainTitle {
     color: #3D52A0;
     margin: 0 0 8px 0;
     font-size: 32px;
@@ -57,7 +57,7 @@
     letter-spacing: -0.5px;
   }
   
-  .sub-title {
+  .subTitle {
     color: #7091E6;
     margin: 0;
     font-size: 26px;
@@ -65,7 +65,7 @@
     opacity: 0.9;
   }
   
-  .tab-navigation {
+  .tabNavigation {
     position: fixed;
     left: 0;
     top: 0;
@@ -81,7 +81,7 @@
     overflow-y: auto;
   }
   
-  .tab-button {
+  .tabButton {
     margin: 0 20px;
     padding: 16px 20px;
     border: none;
@@ -97,7 +97,7 @@
     gap: 12px;
   }
   
-  .tab-button::before {
+  .tabButton::before {
     content: '';
     width: 4px;
     height: 0;
@@ -108,29 +108,29 @@
     left: 0;
   }
   
-  .tab-button.active {
+  .tabButton.active {
     background-color: rgba(255, 255, 255, 0.15);
     color: white;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     backdrop-filter: blur(10px);
   }
   
-  .tab-button.active::before {
+  .tabButton.active::before {
     height: 100%;
   }
   
-  .tab-button.inactive {
+  .tabButton.inactive {
     background-color: transparent;
     color: rgba(255, 255, 255, 0.8);
   }
   
-  .tab-button.inactive:hover {
+  .tabButton.inactive:hover {
     background-color: rgba(255, 255, 255, 0.1);
     color: white;
     transform: translateX(4px);
   }
   
-  .form-container {
+  .formContainer {
     max-width: 1400px;
     margin: 0 auto;
     background-color: rgba(255, 255, 255, 0.95);
@@ -141,7 +141,7 @@
     backdrop-filter: blur(20px);
   }
   
-  .final-remarks-section {
+  .finalRemarksSection {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -153,7 +153,7 @@
     box-shadow: 0 4px 20px rgba(61, 82, 160, 0.05);
   }
   
-  .final-remarks-title {
+  .finalRemarksTitle {
     color: #3D52A0;
     margin-bottom: 20px;
     font-weight: 600;
@@ -163,19 +163,19 @@
     gap: 8px;
   }
   
-  .final-remarks-accent {
+  .finalRemarksAccent {
     width: 4px;
     height: 20px;
     background-color: #7091E6;
     border-radius: 2px;
   }
   
-  .final-remarks-options {
+  .finalRemarksOptions {
     display: flex;
     gap: 24px;
   }
   
-  .remark-option {
+  .remarkOption {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -186,23 +186,23 @@
     background-color: rgba(112, 145, 230, 0.05);
   }
   
-  .remark-option:hover {
+  .remarkOption:hover {
     background-color: rgba(112, 145, 230, 0.1);
   }
   
-  .remark-checkbox {
+  .remarkCheckbox {
     transform: scale(1.3);
     accent-color: #3D52A0;
   }
   
-  .remark-label {
+  .remarkLabel {
     text-transform: capitalize;
     font-weight: 500;
     color: #3D52A0;
     font-size: 15px;
   }
   
-  .confidential-notice {
+  .confidentialNotice {
     background: linear-gradient(135deg, #3D52A0 0%, #7091E6 100%);
     color: white;
     padding: 14px 20px;
@@ -213,7 +213,7 @@
     letter-spacing: 0.5px;
   }
   
-  .section-title {
+  .sectionTitle {
     color: #3D52A0;
     padding-bottom: 12px;
     margin-bottom: 24px;
@@ -224,31 +224,31 @@
     gap: 12px;
   }
   
-  .section-accent {
+  .sectionAccent {
     width: 6px;
     height: 24px;
     background: linear-gradient(135deg, #3D52A0 0%, #7091E6 100%);
     border-radius: 3px;
   }
   
-  .form-grid {
+  .formGrid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
   }
   
-  .name-grid {
+  .nameGrid {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 15px;
   }
   
-  .form-field {
+  .formField {
     margin-bottom: 20px;
   }
   
-  .form-label {
+  .formLabel {
     display: block;
     margin-bottom: 5px;
     font-weight: 500;
@@ -256,12 +256,12 @@
     font-size: 15px;
   }
   
-  .form-label-hint {
+  .formLabelHint {
     font-size: 12px;
     color: #666;
   }
   
-  .form-input {
+  .formInput {
     width: 100%;
     padding: 14px 16px;
     border: 2px solid #e8ecf5;
@@ -276,35 +276,35 @@
     box-shadow: 0 2px 8px rgba(61, 82, 160, 0.05);
   }
   
-  .form-input:focus {
+  .formInput:focus {
     border-color: #7091E6;
     box-shadow: 0 4px 12px rgba(61, 82, 160, 0.1);
   }
   
-  .radio-group {
+  .radioGroup {
     display: flex;
     gap: 20px;
   }
   
-  .radio-option {
+  .radioOption {
     display: flex;
     align-items: center;
     gap: 8px;
     cursor: pointer;
   }
   
-  .radio-input {
+  .radioInput {
     transform: scale(1.2);
     accent-color: #3D52A0;
   }
   
-  .place-of-birth-grid {
+  .placeOfBirthGrid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
   }
   
-  .photo-upload-area {
+  .photoUploadArea {
     width: 220px;
     height: 280px;
     border: 2px dashed #ADBBD4;
@@ -319,38 +319,38 @@
     overflow: hidden;
   }
   
-  .photo-upload-area:hover {
+  .photoUploadArea:hover {
     border-color: #7091E6;
     background-color: #EDE8F5;
     transform: scale(1.02);
     box-shadow: 0 8px 25px rgba(61, 82, 160, 0.15);
   }
   
-  .photo-content {
+  .photoContent {
     text-align: center;
     color: #3D52A0;
     position: relative;
     z-index: 2;
   }
   
-  .photo-icon {
+  .photoIcon {
     font-size: 56px;
     margin-bottom: 16px;
     filter: drop-shadow(0 2px 4px rgba(61, 82, 160, 0.1));
   }
   
-  .photo-text {
+  .photoText {
     font-size: 16px;
     font-weight: 500;
     margin-bottom: 8px;
   }
   
-  .photo-subtext {
+  .photoSubtext {
     font-size: 14px;
     opacity: 0.7;
   }
   
-  .submit-button-container {
+  .submitButtonContainer {
     text-align: center;
     margin-top: 50px;
   }
@@ -376,28 +376,28 @@
     box-shadow: 0 12px 35px rgba(61, 82, 160, 0.4);
   }
   
-  .submit-button-text {
+  .submitButtonText {
     position: relative;
     z-index: 2;
   }
   
   /* Responsive Design */
   @media (max-width: 1200px) {
-    .form-container {
+    .formContainer {
       padding: 30px;
     }
   }
   
   @media (max-width: 768px) {
-    .pdl-container {
+    .pdlContainer {
       padding: 20px;
     }
     
-    .back-button {
+    .backButton {
       left: 20px;
     }
     
-    .tab-navigation {
+    .tabNavigation {
       position: fixed;
       left: -280px;
       top: 0;
@@ -414,79 +414,79 @@
       transition: left 0.3s ease;
     }
     
-    .tab-navigation.open {
+    .tabNavigation.open {
       left: 0;
     }
     
-    .form-container {
+    .formContainer {
       padding: 20px;
       margin: 10px;
     }
     
-    .header-card {
+    .headerCard {
       padding: 15px 25px;
     }
     
-    .main-title {
+    .mainTitle {
       font-size: 24px;
     }
     
-    .sub-title {
+    .subTitle {
       font-size: 20px;
     }
   }
   
   /* Dark Mode Styles for HR Components */
-  .hr-wizard-container.dark-mode .pdl-container {
+  .hr-wizard-container.dark-mode .pdlContainer {
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%) !important;
   }
   
-  .hr-wizard-container.dark-mode .back-button {
+  .hr-wizard-container.dark-mode .backButton {
     background-color: rgba(71, 85, 105, 0.9) !important;
     color: #e2e8f0 !important;
     border: 1px solid rgba(100, 116, 139, 0.3);
   }
   
-  .hr-wizard-container.dark-mode .back-button:hover {
+  .hr-wizard-container.dark-mode .backButton:hover {
     background-color: rgba(100, 116, 139, 0.9) !important;
     border-color: rgba(148, 163, 184, 0.4);
   }
   
-  .hr-wizard-container.dark-mode .header-card {
+  .hr-wizard-container.dark-mode .headerCard {
     background-color: rgba(30, 41, 59, 0.9) !important;
     border: 1px solid rgba(71, 85, 105, 0.3);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   }
   
-  .hr-wizard-container.dark-mode .main-title {
+  .hr-wizard-container.dark-mode .mainTitle {
     color: #e2e8f0 !important;
     text-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
   }
   
-  .hr-wizard-container.dark-mode .sub-title {
+  .hr-wizard-container.dark-mode .subTitle {
     color: #cbd5e1 !important;
   }
   
-  .hr-wizard-container.dark-mode .form-container {
+  .hr-wizard-container.dark-mode .formContainer {
     background-color: rgba(30, 41, 59, 0.95) !important;
     border: 1px solid rgba(71, 85, 105, 0.3);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
   }
   
-  .hr-wizard-container.dark-mode .section-title {
+  .hr-wizard-container.dark-mode .sectionTitle {
     color: #60a5fa !important;
   }
   
-  .hr-wizard-container.dark-mode .section-accent {
+  .hr-wizard-container.dark-mode .sectionAccent {
     background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%) !important;
   }
   
-  .hr-wizard-container.dark-mode .form-label,
+  .hr-wizard-container.dark-mode .formLabel,
   .hr-wizard-container.dark-mode label {
     color: #cbd5e1 !important;
   }
   
-  .hr-wizard-container.dark-mode .form-input,
+  .hr-wizard-container.dark-mode .formInput,
   .hr-wizard-container.dark-mode input,
   .hr-wizard-container.dark-mode textarea,
   .hr-wizard-container.dark-mode select {
@@ -496,7 +496,7 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   }
   
-  .hr-wizard-container.dark-mode .form-input:focus,
+  .hr-wizard-container.dark-mode .formInput:focus,
   .hr-wizard-container.dark-mode input:focus,
   .hr-wizard-container.dark-mode textarea:focus,
   .hr-wizard-container.dark-mode select:focus {
@@ -505,7 +505,7 @@
     background-color: rgba(15, 23, 42, 0.9) !important;
   }
   
-  .hr-wizard-container.dark-mode .form-input::placeholder,
+  .hr-wizard-container.dark-mode .formInput::placeholder,
   .hr-wizard-container.dark-mode input::placeholder,
   .hr-wizard-container.dark-mode textarea::placeholder {
     color: #64748b !important;
@@ -529,22 +529,22 @@
     box-shadow: 0 12px 35px rgba(59, 130, 246, 0.5);
   }
   
-  .hr-wizard-container.dark-mode .photo-upload-area {
+  .hr-wizard-container.dark-mode .photoUploadArea {
     background: rgba(15, 23, 42, 0.6) !important;
     border: 2px dashed rgba(71, 85, 105, 0.5) !important;
     color: #cbd5e1 !important;
   }
   
-  .hr-wizard-container.dark-mode .photo-upload-area:hover {
+  .hr-wizard-container.dark-mode .photoUploadArea:hover {
     background: rgba(15, 23, 42, 0.8) !important;
     border-color: #3b82f6 !important;
   }
   
-  .hr-wizard-container.dark-mode .radio-group label {
+  .hr-wizard-container.dark-mode .radioGroup label {
     color: #cbd5e1 !important;
   }
   
-  .hr-wizard-container.dark-mode .radio-group input:checked + label {
+  .hr-wizard-container.dark-mode .radioGroup input:checked + label {
     color: #60a5fa !important;
   }
   
@@ -565,7 +565,7 @@
   }
   
   /* Additional specific dark mode styles for form elements */
-  .hr-wizard-container.dark-mode .form-input,
+  .hr-wizard-container.dark-mode .formInput,
   .hr-wizard-container.dark-mode input[type="text"],
   .hr-wizard-container.dark-mode input[type="number"],
   .hr-wizard-container.dark-mode input[type="date"],
@@ -578,7 +578,7 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   }
   
-  .hr-wizard-container.dark-mode .form-input:focus,
+  .hr-wizard-container.dark-mode .formInput:focus,
   .hr-wizard-container.dark-mode input[type="text"]:focus,
   .hr-wizard-container.dark-mode input[type="number"]:focus,
   .hr-wizard-container.dark-mode input[type="date"]:focus,
@@ -590,101 +590,101 @@
     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
   }
   
-  .hr-wizard-container.dark-mode .form-input::placeholder,
+  .hr-wizard-container.dark-mode .formInput::placeholder,
   .hr-wizard-container.dark-mode input::placeholder,
   .hr-wizard-container.dark-mode textarea::placeholder {
     color: #64748b !important;
   }
   
-  .hr-wizard-container.dark-mode .form-label {
+  .hr-wizard-container.dark-mode .formLabel {
     color: #e2e8f0 !important;
   }
   
-  .hr-wizard-container.dark-mode .form-label-hint {
+  .hr-wizard-container.dark-mode .formLabelHint {
     color: #94a3b8 !important;
   }
   
-  .hr-wizard-container.dark-mode .section-title {
+  .hr-wizard-container.dark-mode .sectionTitle {
     color: #e2e8f0 !important;
   }
   
-  .hr-wizard-container.dark-mode .radio-input {
+  .hr-wizard-container.dark-mode .radioInput {
     background-color: rgba(15, 23, 42, 0.8) !important;
     border: 2px solid rgba(71, 85, 105, 0.5) !important;
   }
   
-  .hr-wizard-container.dark-mode .radio-input:checked {
+  .hr-wizard-container.dark-mode .radioInput:checked {
     background-color: #3b82f6 !important;
     border-color: #60a5fa !important;
   }
   
-  .hr-wizard-container.dark-mode .remark-radio {
+  .hr-wizard-container.dark-mode .remarkRadio {
     background-color: rgba(15, 23, 42, 0.8) !important;
     border: 2px solid rgba(71, 85, 105, 0.5) !important;
   }
   
-  .hr-wizard-container.dark-mode .remark-radio:checked {
+  .hr-wizard-container.dark-mode .remarkRadio:checked {
     background-color: #3b82f6 !important;
     border-color: #60a5fa !important;
   }
   
-  .hr-wizard-container.dark-mode .remark-label {
+  .hr-wizard-container.dark-mode .remarkLabel {
     color: #e2e8f0 !important;
     text-transform: capitalize;
   }
   
-  .hr-wizard-container.dark-mode .final-remarks-title {
+  .hr-wizard-container.dark-mode .finalRemarksTitle {
     color: #e2e8f0 !important;
   }
   
-  .hr-wizard-container.dark-mode .confidential-notice {
+  .hr-wizard-container.dark-mode .confidentialNotice {
     background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
     color: white !important;
   }
   
-  .hr-wizard-container.dark-mode .final-remarks-section {
+  .hr-wizard-container.dark-mode .finalRemarksSection {
     background: rgba(30, 41, 59, 0.8) !important;
     border: 1px solid rgba(71, 85, 105, 0.3) !important;
   }
   
-  .hr-wizard-container.dark-mode .remark-option {
+  .hr-wizard-container.dark-mode .remarkOption {
     background-color: rgba(59, 130, 246, 0.1) !important;
   }
   
-  .hr-wizard-container.dark-mode .remark-option:hover {
+  .hr-wizard-container.dark-mode .remarkOption:hover {
     background-color: rgba(59, 130, 246, 0.2) !important;
   }
   
   /* Additional form section styles */
-  .personal-info-section {
+  .personalInfoSection {
     margin-bottom: 40px;
   }
   
-  .commitment-info-section {
+  .commitmentInfoSection {
     margin-bottom: 40px;
   }
   
-  .case-contact-info-section {
+  .caseContactInfoSection {
     margin-bottom: 40px;
   }
   
-  .photo-section {
+  .photoSection {
     margin-bottom: 40px;
   }
   
-  .final-remarks-flex {
+  .finalRemarksFlex {
     flex: 1;
   }
   
-  .contact-address-full {
+  .contactAddressFull {
     grid-column: 1 / -1;
   }
   
-  .photo-upload-relative {
+  .photoUploadRelative {
     position: relative;
   }
   
-  .photo-preview-img {
+  .photoPreviewImg {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -693,11 +693,11 @@
     position: relative;
   }
   
-  .photo-upload-input {
+  .photoUploadInput {
     display: none;
   }
   
-  .photo-upload-overlay {
+  .photoUploadOverlay {
     position: absolute;
     top: 0;
     left: 0;

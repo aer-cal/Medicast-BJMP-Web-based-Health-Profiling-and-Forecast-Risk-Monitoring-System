@@ -1,13 +1,13 @@
 /* Initial Health Assessment Styles */
 
-.assessment-container {
+.assessmentContainer {
     min-height: 100vh;
     background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 50%, #EDE8F5 100%);
     padding: 20px 20px 20px 300px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   
-  .back-button {
+  .backButton {
     position: absolute;
     top: 24px;
     left: 300px;
@@ -27,19 +27,19 @@
     font-weight: 500;
   }
   
-  .back-button:hover {
+  .backButton:hover {
     background-color: rgba(112, 145, 230, 0.9);
     transform: translateY(-2px);
     box-shadow: 0 12px 35px rgba(61, 82, 160, 0.3);
   }
   
-  .header-container {
+  .headerContainer {
     text-align: center;
     margin-bottom: 40px;
     padding-top: 40px;
   }
   
-  .header-card {
+  .headerCard {
     display: inline-block;
     padding: 20px 40px;
     background-color: rgba(255, 255, 255, 0.8);
@@ -49,7 +49,7 @@
     border: 1px solid rgba(173, 187, 212, 0.2);
   }
   
-  .main-title {
+  .mainTitle {
     color: #3D52A0;
     margin: 0 0 8px 0;
     font-size: 32px;
@@ -57,7 +57,7 @@
     letter-spacing: -0.5px;
   }
   
-  .sub-title {
+  .subTitle {
     color: #7091E6;
     margin: 0;
     font-size: 26px;
@@ -65,7 +65,7 @@
     opacity: 0.9;
   }
   
-  .tab-navigation {
+  .tabNavigation {
     position: fixed;
     left: 0;
     top: 0;
@@ -81,7 +81,7 @@
     overflow-y: auto;
   }
   
-  .tab-button {
+  .tabButton {
     margin: 0 20px;
     padding: 16px 20px;
     border: none;
@@ -97,7 +97,7 @@
     gap: 12px;
   }
   
-  .tab-button::before {
+  .tabButton::before {
     content: '';
     width: 4px;
     height: 0;
@@ -108,29 +108,29 @@
     left: 0;
   }
   
-  .tab-button.active {
+  .tabButton.active {
     background-color: rgba(255, 255, 255, 0.15);
     color: white;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     backdrop-filter: blur(10px);
   }
   
-  .tab-button.active::before {
+  .tabButton.active::before {
     height: 100%;
   }
   
-  .tab-button.inactive {
+  .tabButton.inactive {
     background-color: transparent;
     color: rgba(255, 255, 255, 0.8);
   }
   
-  .tab-button.inactive:hover {
+  .tabButton.inactive:hover {
     background-color: rgba(255, 255, 255, 0.1);
     color: white;
     transform: translateX(4px);
   }
   
-  .assessment-form-container {
+  .assessmentFormContainer {
     max-width: 1400px;
     margin: 0 auto;
     background-color: rgba(255, 255, 255, 0.95);
@@ -141,17 +141,17 @@
     backdrop-filter: blur(20px);
   }
   
-  .assessment-grid {
+  .assessmentGrid {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 40px;
   }
   
-  .medical-history-section {
+  .medicalHistorySection {
     margin-bottom: 30px;
   }
   
-  .present-health-title {
+  .presentHealthTitle {
     color: #3D52A0;
     margin-bottom: 15px;
     font-weight: 600;
@@ -161,14 +161,14 @@
     gap: 8px;
   }
   
-  .present-health-accent {
+  .presentHealthAccent {
     width: 4px;
     height: 20px;
     background-color: #7091E6;
     border-radius: 2px;
   }
   
-  .past-medical-title {
+  .pastMedicalTitle {
     color: #3D52A0;
     margin-bottom: 20px;
     font-weight: 600;
@@ -178,14 +178,14 @@
     gap: 12px;
   }
   
-  .past-medical-accent {
+  .pastMedicalAccent {
     width: 6px;
     height: 24px;
     background: linear-gradient(135deg, #3D52A0 0%, #7091E6 100%);
     border-radius: 3px;
   }
   
-  .medical-fields {
+  .medicalFields {
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -195,7 +195,7 @@
     margin-bottom: 0;
   }
   
-  .medical-field-label {
+  .medicalFieldLabel {
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
@@ -203,7 +203,7 @@
     font-size: 15px;
   }
   
-  .medical-textarea {
+  .medicalTextarea {
     width: 100%;
     padding: 14px 16px;
     border: 2px solid #e8ecf5;
@@ -220,28 +220,28 @@
     resize: vertical;
   }
   
-  .medical-textarea:focus {
+  .medicalTextarea:focus {
     border-color: #7091E6;
     box-shadow: 0 4px 12px rgba(61, 82, 160, 0.1);
   }
   
-  .present-health-textarea {
+  .presentHealthTextarea {
     min-height: 80px;
   }
   
-  .allergies-textarea {
+  .allergiesTextarea {
     min-height: 100px;
   }
   
-  .other-family-textarea {
+  .otherFamilyTextarea {
     min-height: 80px;
   }
   
-  .summary-section {
+  .summarySection {
     margin-bottom: 25px;
   }
   
-  .summary-label {
+  .summaryLabel {
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
@@ -249,7 +249,7 @@
     font-size: 15px;
   }
   
-  .summary-input {
+  .summaryInput {
     width: 100%;
     padding: 14px 16px;
     border: 2px solid #e8ecf5;
@@ -264,25 +264,25 @@
     box-shadow: 0 2px 8px rgba(61, 82, 160, 0.05);
   }
   
-  .summary-input:focus {
+  .summaryInput:focus {
     border-color: #7091E6;
     box-shadow: 0 4px 12px rgba(61, 82, 160, 0.1);
   }
   
-  .family-history-title {
+  .familyHistoryTitle {
     color: #3D52A0;
     margin-bottom: 15px;
     font-weight: 600;
     font-size: 16px;
   }
   
-  .family-history-options {
+  .familyHistoryOptions {
     display: flex;
     flex-direction: column;
     gap: 12px;
   }
   
-  .family-history-option {
+  .familyHistoryOption {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -293,12 +293,12 @@
     background-color: rgba(112, 145, 230, 0.05);
   }
   
-  .family-history-option:hover {
+  .familyHistoryOption:hover {
     background-color: rgba(112, 145, 230, 0.1);
   }
   
   /* Complete checkbox reset and override for family history checkboxes */
-  .family-history-option input[type="checkbox"] {
+  .familyHistoryOption input[type="checkbox"] {
     all: revert !important;
     width: 18px !important;
     height: 18px !important;
@@ -323,7 +323,7 @@
     flex-shrink: 0 !important;
   }
   
-  .family-history-checkbox {
+  .familyHistoryCheckbox {
     accent-color: #3D52A0 !important;
     transform: none !important;
     width: 18px !important;
@@ -343,11 +343,11 @@
   }
   
   /* More specific selectors to override any global styles */
-  .assessment-form-container .family-history-checkbox,
-  .family-history-option .family-history-checkbox,
-  input[type="checkbox"].family-history-checkbox,
-  .family-history-option input[type="checkbox"],
-  .assessment-form-container input[type="checkbox"].family-history-checkbox {
+  .assessmentFormContainer .familyHistoryCheckbox,
+  .familyHistoryOption .familyHistoryCheckbox,
+  input[type="checkbox"].familyHistoryCheckbox,
+  .familyHistoryOption input[type="checkbox"],
+  .assessmentFormContainer input[type="checkbox"].familyHistoryCheckbox {
     width: 18px !important;
     height: 18px !important;
     transform: none !important;
@@ -371,13 +371,13 @@
     flex-shrink: 0 !important;
   }
   
-  .family-history-label {
+  .familyHistoryLabel {
     font-weight: 500;
     color: #3D52A0;
     font-size: 14px;
   }
   
-  .submit-button-container {
+  .submitButtonContainer {
     text-align: center;
     margin-top: 50px;
   }
@@ -403,33 +403,33 @@
     box-shadow: 0 12px 35px rgba(61, 82, 160, 0.4);
   }
   
-  .submit-button-text {
+  .submitButtonText {
     position: relative;
     z-index: 2;
   }
   
   /* Responsive Design */
   @media (max-width: 1200px) {
-    .assessment-grid {
+    .assessmentGrid {
       grid-template-columns: 1fr;
       gap: 30px;
     }
     
-    .assessment-form-container {
+    .assessmentFormContainer {
       padding: 30px;
     }
   }
   
   @media (max-width: 768px) {
-    .assessment-container {
+    .assessmentContainer {
       padding: 20px 20px 20px 20px;
     }
     
-    .back-button {
+    .backButton {
       left: 20px;
     }
     
-    .tab-navigation {
+    .tabNavigation {
       position: fixed;
       left: -280px;
       top: 0;
@@ -446,87 +446,87 @@
       transition: left 0.3s ease;
     }
     
-    .tab-navigation.open {
+    .tabNavigation.open {
       left: 0;
     }
     
-    .assessment-form-container {
+    .assessmentFormContainer {
       padding: 20px;
       margin: 10px;
     }
     
-    .header-card {
+    .headerCard {
       padding: 15px 25px;
     }
     
-    .main-title {
+    .mainTitle {
       font-size: 24px;
     }
     
-    .sub-title {
+    .subTitle {
       font-size: 20px;
     }
   }
   
   /* Dark Mode Styles */
-  .hr-wizard-container.dark-mode .assessment-container {
+  .hr-wizard-container.dark-mode .assessmentContainer {
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%) !important;
   }
   
-  .hr-wizard-container.dark-mode .header-card {
+  .hr-wizard-container.dark-mode .headerCard {
     background-color: rgba(30, 41, 59, 0.9) !important;
     border: 1px solid rgba(71, 85, 105, 0.3);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   }
   
-  .hr-wizard-container.dark-mode .main-title {
+  .hr-wizard-container.dark-mode .mainTitle {
     color: #e2e8f0 !important;
     text-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
   }
   
-  .hr-wizard-container.dark-mode .sub-title {
+  .hr-wizard-container.dark-mode .subTitle {
     color: #cbd5e1 !important;
   }
   
-  .hr-wizard-container.dark-mode .tab-navigation {
+  .hr-wizard-container.dark-mode .tabNavigation {
     background: linear-gradient(180deg, #3D52A0 0%, #7091E6 100%);
   }
   
-  .hr-wizard-container.dark-mode .assessment-form-container {
+  .hr-wizard-container.dark-mode .assessmentFormContainer {
     background-color: rgba(30, 41, 59, 0.95) !important;
     border: 1px solid rgba(71, 85, 105, 0.3);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
   }
   
-  .hr-wizard-container.dark-mode .medical-field-label,
-  .hr-wizard-container.dark-mode .summary-label,
-  .hr-wizard-container.dark-mode .present-health-title,
-  .hr-wizard-container.dark-mode .past-medical-title,
-  .hr-wizard-container.dark-mode .family-history-title {
+  .hr-wizard-container.dark-mode .medicalFieldLabel,
+  .hr-wizard-container.dark-mode .summaryLabel,
+  .hr-wizard-container.dark-mode .presentHealthTitle,
+  .hr-wizard-container.dark-mode .pastMedicalTitle,
+  .hr-wizard-container.dark-mode .familyHistoryTitle {
     color: #cbd5e1 !important;
   }
   
-  .hr-wizard-container.dark-mode .medical-textarea,
-  .hr-wizard-container.dark-mode .summary-input {
+  .hr-wizard-container.dark-mode .medicalTextarea,
+  .hr-wizard-container.dark-mode .summaryInput {
     background-color: rgba(15, 23, 42, 0.8) !important;
     border: 2px solid rgba(71, 85, 105, 0.5) !important;
     color: #e2e8f0 !important;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   }
   
-  .hr-wizard-container.dark-mode .medical-textarea:focus,
-  .hr-wizard-container.dark-mode .summary-input:focus {
+  .hr-wizard-container.dark-mode .medicalTextarea:focus,
+  .hr-wizard-container.dark-mode .summaryInput:focus {
     border-color: #3b82f6 !important;
     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
     background-color: rgba(15, 23, 42, 0.9) !important;
   }
   
-  .hr-wizard-container.dark-mode .medical-textarea::placeholder,
-  .hr-wizard-container.dark-mode .summary-input::placeholder {
+  .hr-wizard-container.dark-mode .medicalTextarea::placeholder,
+  .hr-wizard-container.dark-mode .summaryInput::placeholder {
     color: #64748b !important;
   }
   
-  .hr-wizard-container.dark-mode .family-history-checkbox {
+  .hr-wizard-container.dark-mode .familyHistoryCheckbox {
     accent-color: #60a5fa !important;
     transform: none !important;
     width: 18px !important;
@@ -547,7 +547,7 @@
   }
   
   /* Complete checkbox reset for dark mode family history checkboxes */
-  .hr-wizard-container.dark-mode .family-history-option input[type="checkbox"] {
+  .hr-wizard-container.dark-mode .familyHistoryOption input[type="checkbox"] {
     all: revert !important;
     width: 18px !important;
     height: 18px !important;
@@ -574,11 +574,11 @@
   }
   
   /* Ultra-specific selectors for dark mode to override any remaining global styles */
-  .hr-wizard-container.dark-mode .assessment-form-container .family-history-checkbox,
-  .hr-wizard-container.dark-mode .family-history-option .family-history-checkbox,
-  .hr-wizard-container.dark-mode input[type="checkbox"].family-history-checkbox,
-  .hr-wizard-container.dark-mode .family-history-option input[type="checkbox"],
-  .hr-wizard-container.dark-mode .assessment-form-container input[type="checkbox"].family-history-checkbox {
+  .hr-wizard-container.dark-mode .assessmentFormContainer .familyHistoryCheckbox,
+  .hr-wizard-container.dark-mode .familyHistoryOption .familyHistoryCheckbox,
+  .hr-wizard-container.dark-mode input[type="checkbox"].familyHistoryCheckbox,
+  .hr-wizard-container.dark-mode .familyHistoryOption input[type="checkbox"],
+  .hr-wizard-container.dark-mode .assessmentFormContainer input[type="checkbox"].familyHistoryCheckbox {
     width: 18px !important;
     height: 18px !important;
     transform: none !important;
@@ -604,32 +604,32 @@
     flex-shrink: 0 !important;
   }
   
-  .hr-wizard-container.dark-mode .family-history-label {
+  .hr-wizard-container.dark-mode .familyHistoryLabel {
     color: #ffffff !important;
     font-weight: 700 !important;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7) !important;
     font-size: 15px !important;
   }
   
-  .hr-wizard-container.dark-mode .family-history-option .family-history-label {
+  .hr-wizard-container.dark-mode .familyHistoryOption .familyHistoryLabel {
     color: #ffffff !important;
     font-weight: 700 !important;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7) !important;
   }
   
-  .hr-wizard-container.dark-mode .family-history-option {
+  .hr-wizard-container.dark-mode .familyHistoryOption {
     background-color: rgba(59, 130, 246, 0.2) !important;
     border: 1px solid rgba(100, 116, 139, 0.5) !important;
     padding: 12px 16px !important;
   }
   
-  .hr-wizard-container.dark-mode .family-history-option:hover {
+  .hr-wizard-container.dark-mode .familyHistoryOption:hover {
     background-color: rgba(59, 130, 246, 0.35) !important;
     border-color: rgba(59, 130, 246, 0.6) !important;
   }
   
   /* More specific selectors to override inline styles */
-  .hr-wizard-container.dark-mode .family-history-option span {
+  .hr-wizard-container.dark-mode .familyHistoryOption span {
     color: #ffffff !important;
   }
   
@@ -647,14 +647,14 @@
     box-shadow: 0 12px 35px rgba(59, 130, 246, 0.5);
   }
   
-  .hr-wizard-container.dark-mode .back-button {
+  .hr-wizard-container.dark-mode .backButton {
     background-color: rgba(71, 85, 105, 0.9) !important;
     color: #e2e8f0 !important;
     border: 1px solid rgba(100, 116, 139, 0.3);
     box-shadow: 0 8px 25px rgba(61, 82, 160, 0.2);
   }
   
-  .hr-wizard-container.dark-mode .back-button:hover {
+  .hr-wizard-container.dark-mode .backButton:hover {
     background-color: rgba(100, 116, 139, 0.9) !important;
     border-color: rgba(148, 163, 184, 0.4);
     box-shadow: 0 12px 35px rgba(61, 82, 160, 0.3);

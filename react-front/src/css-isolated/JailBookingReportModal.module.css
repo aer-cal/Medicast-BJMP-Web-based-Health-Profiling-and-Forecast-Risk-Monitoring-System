@@ -1,6 +1,6 @@
 /* JailBookingReportModal.css */
 
-.jbr-modal-overlay {
+.jbrModalOverlay {
     position: fixed;
     top: 0;
     left: 0;
@@ -24,7 +24,7 @@
     }
   }
   
-  .jbr-modal-content {
+  .jbrModalContent {
     background: #1e293b;
     border-radius: 12px;
     width: 90%;
@@ -50,7 +50,7 @@
     }
   }
   
-  .jbr-modal-header {
+  .jbrModalHeader {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -62,41 +62,41 @@
     border-top-right-radius: 12px;
   }
   
-  .jbr-header-left {
+  .jbrHeaderLeft {
     display: flex;
     align-items: center;
     gap: 1rem;
   }
   
-  .jbr-logo {
+  .jbrLogo {
     font-size: 2rem;
     color: #60a5fa;
   }
   
-  .jbr-header-text h4, .jbr-header-text h5 {
+  .jbrHeaderText h4, .jbrHeaderText h5 {
     margin: 0;
     font-weight: 600;
     color: #cbd5e1;
   }
   
-  .jbr-header-text h4 {
+  .jbrHeaderText h4 {
     font-size: 1.1rem;
     margin-bottom: 2px;
   }
   
-  .jbr-header-text h5 {
+  .jbrHeaderText h5 {
     font-size: 0.9rem;
     color: #94a3b8;
     font-weight: 500;
   }
   
-  .jbr-header-actions {
+  .jbrHeaderActions {
     display: flex;
     align-items: center;
     gap: 0.75rem;
   }
   
-  .jbr-pdf-btn {
+  .jbrPdfBtn {
     background: rgba(59, 130, 246, 0.8);
     border: 1px solid rgba(59, 130, 246, 0.5);
     border-radius: 6px;
@@ -115,23 +115,23 @@
     letter-spacing: 0.5px;
   }
   
-  .jbr-pdf-btn:hover {
+  .jbrPdfBtn:hover {
     background: rgba(59, 130, 246, 1);
     border-color: rgba(59, 130, 246, 0.8);
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
   }
   
-  .jbr-pdf-btn:active {
+  .jbrPdfBtn:active {
     transform: translateY(0);
   }
   
-  .jbr-pdf-btn svg {
+  .jbrPdfBtn svg {
     width: 16px;
     height: 16px;
   }
   
-  .jbr-close-btn {
+  .jbrCloseBtn {
     background: rgba(71, 85, 105, 0.8);
     border: 1px solid rgba(100, 116, 139, 0.3);
     border-radius: 6px;
@@ -146,12 +146,12 @@
     transition: all 0.2s ease;
   }
   
-  .jbr-close-btn:hover {
+  .jbrCloseBtn:hover {
     background: rgba(100, 116, 139, 0.8);
     color: #e2e8f0;
   }
   
-  .jbr-modal-body {
+  .jbrModalBody {
     padding: 2rem;
     background: #1e293b;
     color: #cbd5e1;
@@ -159,25 +159,25 @@
     max-height: calc(90vh - 100px);
   }
   
-  .jbr-modal-body::-webkit-scrollbar {
+  .jbrModalBody::-webkit-scrollbar {
     width: 6px;
   }
   
-  .jbr-modal-body::-webkit-scrollbar-track {
+  .jbrModalBody::-webkit-scrollbar-track {
     background: rgba(71, 85, 105, 0.3);
     border-radius: 3px;
   }
   
-  .jbr-modal-body::-webkit-scrollbar-thumb {
+  .jbrModalBody::-webkit-scrollbar-thumb {
     background: rgba(100, 116, 139, 0.8);
     border-radius: 3px;
   }
   
-  .jbr-modal-body::-webkit-scrollbar-thumb:hover {
+  .jbrModalBody::-webkit-scrollbar-thumb:hover {
     background: rgba(148, 163, 184, 0.8);
   }
   
-  .jbr-form-title {
+  .jbrFormTitle {
     text-align: center;
     font-size: 1.5rem;
     font-weight: 700;
@@ -187,7 +187,7 @@
     letter-spacing: 1px;
   }
   
-  .jbr-section {
+  .jbrSection {
     margin-bottom: 2rem;
     border: 1px solid rgba(71, 85, 105, 0.3);
     border-radius: 8px;
@@ -197,11 +197,11 @@
     transition: all 0.2s ease;
   }
   
-  .jbr-section:hover {
+  .jbrSection:hover {
     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
   }
   
-  .jbr-section-title {
+  .jbrSectionTitle {
     font-size: 1.1rem;
     font-weight: 600;
     color: #60a5fa;
@@ -211,26 +211,26 @@
     display: inline-block;
   }
   
-  .jbr-grid {
+  .jbrGrid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 1.5rem;
   }
   
-  .jbr-field-group {
+  .jbrFieldGroup {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
   }
   
-  .jbr-field-group label {
+  .jbrFieldGroup label {
     font-size: 0.9rem;
     color: #94a3b8;
     font-weight: 600;
     margin-bottom: 2px;
   }
   
-  .jbr-field-value {
+  .jbrFieldValue {
     font-size: 1rem;
     color: #e2e8f0;
     padding: 0.75rem;
@@ -243,13 +243,13 @@
     transition: all 0.2s ease;
   }
   
-  .jbr-field-value:hover {
+  .jbrFieldValue:hover {
     background: rgba(51, 65, 85, 0.8);
     border-color: rgba(100, 116, 139, 0.5);
   }
   
   /* Table Styles */
-  .jbr-table {
+  .jbrTable {
     width: 100%;
     border-collapse: collapse;
     margin-top: 1.5rem;
@@ -259,7 +259,7 @@
     background: rgba(15, 23, 42, 0.8);
   }
   
-  .jbr-table th, .jbr-table td {
+  .jbrTable th, .jbrTable td {
     border: none;
     border-bottom: 1px solid rgba(71, 85, 105, 0.5);
     padding: 1rem 1.25rem;
@@ -267,7 +267,7 @@
     font-size: 0.95rem;
   }
   
-  .jbr-table th {
+  .jbrTable th {
     background: rgba(51, 65, 85, 0.8);
     font-weight: 600;
     color: #cbd5e1;
@@ -275,21 +275,21 @@
     letter-spacing: 0.5px;
   }
   
-  .jbr-table td {
+  .jbrTable td {
     background: rgba(30, 41, 59, 0.6);
     color: #e2e8f0;
   }
   
-  .jbr-table tbody tr:last-child td {
+  .jbrTable tbody tr:last-child td {
     border-bottom: none;
   }
   
-  .jbr-table tbody tr:hover td {
+  .jbrTable tbody tr:hover td {
     background: rgba(71, 85, 105, 0.6);
   }
   
   /* Interactive Elements */
-  .jbr-interactive-icon {
+  .jbrInteractiveIcon {
     display: inline-block;
     margin-right: 0.5rem;
     font-size: 1rem;
@@ -297,64 +297,64 @@
   }
   
   /* Simple hover effects */
-  .jbr-hover-lift {
+  .jbrHoverLift {
     transition: all 0.2s ease;
   }
   
-  .jbr-hover-lift:hover {
+  .jbrHoverLift:hover {
     transform: translateY(-1px);
   }
   
   /* Clean gradient text */
-  .jbr-gradient-text {
+  .jbrGradientText {
     color: #60a5fa;
     font-weight: 600;
   }
   
   /* Responsive Design */
   @media (max-width: 768px) {
-    .jbr-modal-content {
+    .jbrModalContent {
       width: 95%;
       margin: 0.5rem;
       border-radius: 8px;
     }
     
-    .jbr-modal-header {
+    .jbrModalHeader {
       padding: 1rem 1.5rem;
     }
     
-    .jbr-header-actions {
+    .jbrHeaderActions {
       gap: 0.5rem;
     }
     
-    .jbr-pdf-btn {
+    .jbrPdfBtn {
       height: 32px;
       padding: 0 8px;
       font-size: 0.75rem;
       gap: 4px;
     }
     
-    .jbr-pdf-btn svg {
+    .jbrPdfBtn svg {
       width: 14px;
       height: 14px;
     }
     
-    .jbr-close-btn {
+    .jbrCloseBtn {
       width: 32px;
       height: 32px;
       font-size: 1rem;
     }
     
-    .jbr-modal-body {
+    .jbrModalBody {
       padding: 1.5rem;
     }
     
-    .jbr-grid {
+    .jbrGrid {
       grid-template-columns: 1fr;
       gap: 1rem;
     }
     
-    .jbr-table th, .jbr-table td {
+    .jbrTable th, .jbrTable td {
       padding: 0.75rem;
       font-size: 0.9rem;
     }
@@ -367,11 +367,11 @@
   }
   
   /* Additional modal interaction prevention */
-  .jbr-modal-overlay {
+  .jbrModalOverlay {
     overflow: hidden;
   }
   
-  .jbr-modal-content {
+  .jbrModalContent {
     position: relative;
   }
   

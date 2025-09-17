@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-// Use the same shared styles as Jail Booking Report for tables/buttons first
-import '../css/jbr_search.css';
-import '../css/pdl_health_record_search.css';
-import '../css/pdl_health_record_modal.css';
+// Use CSS modules for isolated styling
+import searchStyles from '../css-isolated/jbr_search.module.css';
+import pdlSearchStyles from '../css-isolated/pdl_health_record_search.module.css';
+import modalStyles from '../css-isolated/pdl_health_record_modal.module.css';
 
 function PdlHealthRecordSearch() {
   const navigate = useNavigate();
@@ -186,40 +186,40 @@ function PdlHealthRecordSearch() {
   };
 
   return (
-    <div className="system-app">
+    <div className={searchStyles.systemApp}>
       {/* System Header */}
-      <header className="system-header">
-        <div className="header-left">
-          <div className="system-logo">
-            <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className="system-logo-img" />
-            <div className="system-title">
+      <header className={searchStyles.systemHeader}>
+        <div className={searchStyles.headerLeft}>
+          <div className={searchStyles.systemLogo}>
+            <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className={searchStyles.systemLogoImg} />
+            <div className={searchStyles.systemTitle}>
               <h1>BJMP Management System</h1>
               <p>Bureau of Jail Management and Penology</p>
             </div>
           </div>
         </div>
-        <div className="header-right">
-          <div className="system-info">
-            <div className="system-time">{currentTime.toLocaleTimeString()}</div>
-            <div className="system-user">Administrator</div>
+        <div className={searchStyles.headerRight}>
+          <div className={searchStyles.systemInfo}>
+            <div className={searchStyles.systemTime}>{currentTime.toLocaleTimeString()}</div>
+            <div className={searchStyles.systemUser}>Administrator</div>
           </div>
-          <div className="profile-section">
-            <div className="profile-icon" onClick={toggleDropdown}>
+          <div className={searchStyles.profileSection}>
+            <div className={searchStyles.profileIcon} onClick={toggleDropdown}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
                 <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16 14 12 14Z" fill="currentColor"/>
               </svg>
             </div>
             {isDropdownOpen && (
-              <div className="profile-dropdown">
-                <div className="dropdown-header">
-                  <div className="user-info">
-                    <div className="user-name">Administrator</div>
-                    <div className="user-role">System Admin</div>
+              <div className={searchStyles.profileDropdown}>
+                <div className={searchStyles.dropdownHeader}>
+                  <div className={searchStyles.userInfo}>
+                    <div className={searchStyles.userName}>Administrator</div>
+                    <div className={searchStyles.userRole}>System Admin</div>
                   </div>
                 </div>
-                <div className="dropdown-divider"></div>
-                <button className="dropdown-item" onClick={handleLogout}>
+                <div className={searchStyles.dropdownDivider}></div>
+                <button className={searchStyles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <polyline points="16,17 21,12 16,7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -233,79 +233,79 @@ function PdlHealthRecordSearch() {
         </div>
       </header>
 
-      <div className={`phr-search-page dark-mode`}>
+      <div className={pdlSearchStyles.phrSearchPage}>
         {/* Header */}
-        <div className="phr-search-header">
-          <button onClick={() => navigate(-1)} className="phr-search-back-btn">← Back to Home</button>
-          <h1 className="pdl-hr-title">Search PDL Health Record</h1>
+        <div className={pdlSearchStyles.phrSearchHeader}>
+          <button onClick={() => navigate(-1)} className={pdlSearchStyles.phrSearchBackBtn}>← Back to Home</button>
+          <h1 className={pdlSearchStyles.pdlHrTitle}>Search PDL Health Record</h1>
         </div>
 
       {/* Search Form */}
-      <div className="jbr-card">
+      <div className={pdlSearchStyles.jbrCard}>
         <form onSubmit={handleSearch}>
-          <div className="jbr-form-grid">
+          <div className={pdlSearchStyles.jbrFormGrid}>
             <div>
-              <label className="jbr-label">Last Name</label>
+              <label className={pdlSearchStyles.jbrLabel}>Last Name</label>
               <input
                 type="text"
                 name="lastName"
                 value={searchData.lastName}
                 onChange={handleInputChange}
-                className="jbr-input"
+                className={pdlSearchStyles.jbrInput}
                 placeholder="Enter last name"
                 autoComplete="off"
               />
             </div>
 
             <div>
-              <label className="jbr-label">First Name</label>
+              <label className={pdlSearchStyles.jbrLabel}>First Name</label>
               <input
                 type="text"
                 name="firstName"
                 value={searchData.firstName}
                 onChange={handleInputChange}
-                className="jbr-input"
+                className={pdlSearchStyles.jbrInput}
                 placeholder="Enter first name"
                 autoComplete="off"
               />
             </div>
 
             <div>
-              <label className="jbr-label">Middle Name</label>
+              <label className={pdlSearchStyles.jbrLabel}>Middle Name</label>
               <input
                 type="text"
                 name="middleName"
                 value={searchData.middleName}
                 onChange={handleInputChange}
-                className="jbr-input"
+                className={pdlSearchStyles.jbrInput}
                 placeholder="Enter middle name"
                 autoComplete="off"
               />
             </div>
 
             <div>
-              <label className="jbr-label">AKA/Nickname</label>
+              <label className={pdlSearchStyles.jbrLabel}>AKA/Nickname</label>
               <input
                 type="text"
                 name="akaNickname"
                 value={searchData.akaNickname}
                 onChange={handleInputChange}
-                className="jbr-input"
+                className={pdlSearchStyles.jbrInput}
                 placeholder="Enter AKA/nickname"
                 autoComplete="off"
               />
             </div>
           </div>
 
-          <button type="submit" className="jbr-submit" disabled={isLoading}>
+          <button type="submit" className={pdlSearchStyles.phrHrSubmit} disabled={isLoading}>
             {isLoading ? (
               <>
-                <span className="search-spinner"></span>
+                <span className={pdlSearchStyles.searchSpinner}></span>
                 Searching...
               </>
             ) : (
               <>
-                <span className="search-icon">🔍</span>
+                <span className={pdlSearchStyles.searchIcon}>🔍</span>
                 Search
               </>
             )}
@@ -314,42 +314,42 @@ function PdlHealthRecordSearch() {
       </div>
 
       {/* Search Results Table */}
-      <div className="pdl-hr-results">
+      <div className={pdlSearchStyles.pdlHrResults}>
         <h3>Search Results</h3>
         
-        <div className="pdl-hr-table-container">
-          <table className="pdl-hr-table">
+        <div className={pdlSearchStyles.pdlHrTableContainer}>
+          <table className={pdlSearchStyles.pdlHrTable}>
             <thead>
               <tr>
-                <th className="pdl-hr-th">Last Name</th>
-                <th className="pdl-hr-th">First Name</th>
-                <th className="pdl-hr-th">Middle Name</th>
-                <th className="pdl-hr-th">AKA/Nickname</th>
-                <th className="pdl-hr-th">Actions</th>
+                <th className={pdlSearchStyles.pdlHrTh}>Last Name</th>
+                <th className={pdlSearchStyles.pdlHrTh}>First Name</th>
+                <th className={pdlSearchStyles.pdlHrTh}>Middle Name</th>
+                <th className={pdlSearchStyles.pdlHrTh}>AKA/Nickname</th>
+                <th className={pdlSearchStyles.pdlHrTh}>Actions</th>
               </tr>
             </thead>
             <tbody>
               {isLoading ? (
                 <tr>
-                  <td colSpan="5" className="pdl-hr-td" style={{textAlign:'center'}}>Loading...</td>
+                  <td colSpan="5" className={pdlSearchStyles.pdlHrTd} style={{textAlign:'center'}}>Loading...</td>
                 </tr>
               ) : searchResults.length > 0 ? (
                 searchResults.map((record) => (
                   <tr key={record.id}>
-                    <td className="pdl-hr-td">{record.last_name}</td>
-                    <td className="pdl-hr-td">{record.first_name}</td>
-                    <td className="pdl-hr-td">{record.middle_name}</td>
-                    <td className="pdl-hr-td">{record.alias_nickname}</td>
-                    <td className="pdl-hr-actions">
-                      <button onClick={() => handleView(record)} className="btn-view">View</button>
-                      <button onClick={() => handleUpdate(record)} className="btn-update">Update</button>
-                      <button onClick={() => handleDelete(record)} className="btn-delete">Delete</button>
+                    <td className={pdlSearchStyles.pdlHrTd}>{record.last_name}</td>
+                    <td className={pdlSearchStyles.pdlHrTd}>{record.first_name}</td>
+                    <td className={pdlSearchStyles.pdlHrTd}>{record.middle_name}</td>
+                    <td className={pdlSearchStyles.pdlHrTd}>{record.alias_nickname}</td>
+                    <td className={pdlSearchStyles.pdlHrActions}>
+                      <button onClick={() => handleView(record)} className={searchStyles.visionBtnView}>View</button>
+                      <button onClick={() => handleUpdate(record)} className={searchStyles.visionBtnUpdate}>Update</button>
+                      <button onClick={() => handleDelete(record)} className={searchStyles.visionBtnDelete}>Delete</button>
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan="5" className="pdl-hr-td" style={{textAlign:'center', fontStyle:'italic', color:'#6B7280'}}>
+                  <td colSpan="5" className={pdlSearchStyles.pdlHrTd} style={{textAlign:'center', fontStyle:'italic', color:'#6B7280'}}>
                     No records found. Use the search form above to find health records.
                   </td>
                 </tr>
@@ -361,36 +361,36 @@ function PdlHealthRecordSearch() {
 
       {/* View Modal */}
       {showViewModal && (
-        <div className="phr-modal-overlay">
-          <div className={`phr-modal-content dark-mode`}>
-            <div className="phr-modal-header">
-              <div className="phr-header-left">
-                <div className="phr-logo">🏛️</div>
-                <div className="phr-header-text">
+        <div className={modalStyles.phrModalOverlay}>
+          <div className={modalStyles.phrModalContent}>
+            <div className={modalStyles.phrModalHeader}>
+              <div className={modalStyles.phrHeaderLeft}>
+                <div className={modalStyles.phrLogo}>🏛️</div>
+                <div className={modalStyles.phrHeaderText}>
                   <h4>Republic of the Philippines</h4>
                   <h5>BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h5>
                 </div>
               </div>
-              <button className="phr-close-btn" onClick={closeModal}>×</button>
+              <button className={modalStyles.phrCloseBtn} onClick={closeModal}>×</button>
             </div>
 
-            <div className="phr-modal-body">
+            <div className={modalStyles.phrModalBody}>
               {isModalLoading ? (
                 <div style={{ textAlign: 'center', padding: '50px' }}>Loading...</div>
               ) : selectedRecord && (
                 <>
-                  <div className="phr-form-title">PDL HEALTH RECORD</div>
+                  <div className={modalStyles.phrModalTitle}>PDL HEALTH RECORD</div>
                   
                   {/* Page Navigation */}
-                  <div className="phr-page-navigation">
+                  <div className={modalStyles.phrPageNavigation}>
                     <button 
-                      className={`phr-page-btn ${currentPage === 1 ? 'active' : ''}`}
+                      className={`${modalStyles.phrPageBtn} ${currentPage === 1 ? modalStyles.active : ''}`}
                       onClick={() => setCurrentPage(1)}
                     >
                       Page 1
                     </button>
                     <button 
-                      className={`phr-page-btn ${currentPage === 2 ? 'active' : ''}`}
+                      className={`${modalStyles.phrPageBtn} ${currentPage === 2 ? modalStyles.active : ''}`}
                       onClick={() => setCurrentPage(2)}
                     >
                       Page 2

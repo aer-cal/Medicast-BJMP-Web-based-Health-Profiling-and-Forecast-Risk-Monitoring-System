@@ -1,6 +1,5 @@
- 
  import React from 'react';
-import '../css/hr_info.css';
+import styles from '../css-isolated/hr_info.module.css';
 
 // Stateless, wizard-compatible HR Info step
 function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
@@ -71,75 +70,75 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
     e.preventDefault();
   };
   return (
-    <div className="form-container">
+    <div className={styles.formContainer}>
       <form onSubmit={onSubmit} autoComplete="off">
         {/* Final Remarks & Confidential Section */}
-        <div className="final-remarks-section">
-          <div className="final-remarks-flex">
-            <h3 className="final-remarks-title">
-              <span className="final-remarks-accent"></span>
+        <div className={styles.finalRemarksSection}>
+          <div className={styles.finalRemarksFlex}>
+            <h3 className={styles.finalRemarksTitle}>
+              <span className={styles.finalRemarksAccent}></span>
               Final Remarks
             </h3>
-            <div className="final-remarks-options">
+            <div className={styles.finalRemarksOptions}>
               {['release', 'transfer', 'death'].map(remark => (
-                <label key={remark} className="remark-option">
+                <label key={remark} className={styles.remarkOption}>
                   <input
                     type="radio"
                     name="finalRemarks"
                     value={remark}
                     checked={values.finalRemarks === remark}
                     onChange={handleChange}
-                    className="remark-radio"
+                    className={styles.remarkRadio}
                   />
-                  <span className="remark-label">{remark}</span>
+                  <span className={styles.remarkLabel}>{remark}</span>
                 </label>
               ))}
             </div>
           </div>
-          <div className="confidential-notice">
+          <div className={styles.confidentialNotice}>
             CONFIDENTIAL - Authorized Health Personnel only
           </div>
         </div>
 
         {/* Personal Information Section */}
-        <div className="personal-info-section">
-          <h3 className="section-title">
-            <div className="section-accent"></div>
+        <div className={styles.personalInfoSection}>
+          <h3 className={styles.sectionTitle}>
+            <div className={styles.sectionAccent}></div>
             Personal Information
           </h3>
-          <div className="form-grid">
+          <div className={styles.formGrid}>
             {/* Name Fields */}
-            <div className="name-grid">
+            <div className={styles.nameGrid}>
               <div>
-                <label className="form-label">Surname</label>
-                <input type="text" name="surname" value={values.surname || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+                <label className={styles.formLabel}>Surname</label>
+                <input type="text" name="surname" value={values.surname || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
               </div>
               <div>
-                <label className="form-label">First Name</label>
-                <input type="text" name="firstName" value={values.firstName || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+                <label className={styles.formLabel}>First Name</label>
+                <input type="text" name="firstName" value={values.firstName || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
               </div>
               <div>
-                <label className="form-label">Middle Name</label>
-                <input type="text" name="middleName" value={values.middleName || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+                <label className={styles.formLabel}>Middle Name</label>
+                <input type="text" name="middleName" value={values.middleName || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
               </div>
               <div>
-                <label className="form-label">AKA</label>
-                <input type="text" name="aka" value={values.aka || ''} onChange={handleChange} className="form-input" placeholder="Also Known As" autoComplete="off" />
+                <label className={styles.formLabel}>AKA</label>
+                <input type="text" name="aka" value={values.aka || ''} onChange={handleChange} className={styles.formInput} placeholder="Also Known As" autoComplete="off" />
               </div>
             </div>
             {/* Sex and Age */}
             <div>
-              <label className="form-label">Sex</label>
-              <div className="radio-group">
+              <label className={styles.formLabel}>Sex</label>
+              <div className={styles.radioGroup}>
                 {['M', 'F'].map(sex => (
-                  <label key={sex} className="radio-option">
+                  <label key={sex} className={styles.radioOption}>
                     <input
                       type="radio"
                       name="sex"
                       value={sex}
                       checked={values.sex === sex}
                       onChange={handleChange}
-                      className="radio-input"
+                      className={styles.radioInput}
                     />
                     <span>{sex}</span>
                   </label>
@@ -147,118 +146,118 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
               </div>
             </div>
             <div>
-              <label className="form-label">Age</label>
-              <input type="number" name="age" value={values.age || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+              <label className={styles.formLabel}>Age</label>
+              <input type="number" name="age" value={values.age || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
             </div>
             {/* Civil Status and Education */}
             <div>
-              <label className="form-label">
-                Civil Status <span className="form-label-hint">(single/married/widow/others, specify)</span>
+              <label className={styles.formLabel}>
+                Civil Status <span className={styles.formLabelHint}>(single/married/widow/others, specify)</span>
               </label>
-              <input type="text" name="civilStatus" value={values.civilStatus || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+              <input type="text" name="civilStatus" value={values.civilStatus || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
             </div>
             <div>
-              <label className="form-label">
-                Educational Attainment <span className="form-label-hint">(grade/year/degree)</span>
+              <label className={styles.formLabel}>
+                Educational Attainment <span className={styles.formLabelHint}>(grade/year/degree)</span>
               </label>
-              <input type="text" name="educationalAttainment" value={values.educationalAttainment || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+              <input type="text" name="educationalAttainment" value={values.educationalAttainment || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
             </div>
             {/* Date of Birth */}
             <div>
-              <label className="form-label">Date of Birth</label>
-              <input type="date" name="dateOfBirth" value={values.dateOfBirth || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+              <label className={styles.formLabel}>Date of Birth</label>
+              <input type="date" name="dateOfBirth" value={values.dateOfBirth || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
             </div>
             {/* Place of Birth */}
-            <div className="place-of-birth-grid">
+            <div className={styles.placeOfBirthGrid}>
               <div>
-                <label className="form-label">Municipality/City</label>
-                <input type="text" name="municipality" value={values.municipality || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
+                <label className={styles.formLabel}>Municipality/City</label>
+                <input type="text" name="municipality" value={values.municipality || ''} onChange={handleChange} className={styles.formInput} autoComplete="new-password" />
               </div>
               <div>
-                <label className="form-label">Province</label>
-                <input type="text" name="province" value={values.province || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
+                <label className={styles.formLabel}>Province</label>
+                <input type="text" name="province" value={values.province || ''} onChange={handleChange} className={styles.formInput} autoComplete="new-password" />
               </div>
               <div>
-                <label className="form-label">Region</label>
-                <input type="text" name="region" value={values.region || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
+                <label className={styles.formLabel}>Region</label>
+                <input type="text" name="region" value={values.region || ''} onChange={handleChange} className={styles.formInput} autoComplete="new-password" />
               </div>
               <div>
-                <label className="form-label">Country</label>
-                <input type="text" name="country" value={values.country || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
+                <label className={styles.formLabel}>Country</label>
+                <input type="text" name="country" value={values.country || ''} onChange={handleChange} className={styles.formInput} autoComplete="new-password" />
               </div>
             </div>
           </div>
         </div>
 
         {/* Commitment Information Section */}
-        <div className="commitment-info-section">
-          <h3 className="section-title">
-            <div className="section-accent"></div>
+        <div className={styles.commitmentInfoSection}>
+          <h3 className={styles.sectionTitle}>
+            <div className={styles.sectionAccent}></div>
             Commitment Information
           </h3>
-          <div className="form-grid">
+          <div className={styles.formGrid}>
             <div>
-              <label className="form-label">Date of Commitment</label>
-              <input type="date" name="dateOfCommitment" value={values.dateOfCommitment || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+              <label className={styles.formLabel}>Date of Commitment</label>
+              <input type="date" name="dateOfCommitment" value={values.dateOfCommitment || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
             </div>
             <div>
-              <label className="form-label">Name of Jail</label>
-              <input type="text" name="nameOfJail" value={values.nameOfJail || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+              <label className={styles.formLabel}>Name of Jail</label>
+              <input type="text" name="nameOfJail" value={values.nameOfJail || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
             </div>
             <div>
-              <label className="form-label">Origin Lock-up</label>
-              <input type="text" name="originLockup" value={values.originLockup || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+              <label className={styles.formLabel}>Origin Lock-up</label>
+              <input type="text" name="originLockup" value={values.originLockup || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
             </div>
             <div>
-              <label className="form-label">PhilHealth No.</label>
-              <input type="text" name="philHealthNo" value={values.philHealthNo || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+              <label className={styles.formLabel}>PhilHealth No.</label>
+              <input type="text" name="philHealthNo" value={values.philHealthNo || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
             </div>
           </div>
         </div>
 
         {/* Case and Contact Information Section */}
-        <div className="case-contact-info-section">
-          <h3 className="section-title">
-            <div className="section-accent"></div>
+        <div className={styles.caseContactInfoSection}>
+          <h3 className={styles.sectionTitle}>
+            <div className={styles.sectionAccent}></div>
             Case and Contact Information
           </h3>
-          <div className="form-grid">
+          <div className={styles.formGrid}>
             <div>
-              <label className="form-label">Case</label>
-              <input type="text" name="case" value={values.case || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+              <label className={styles.formLabel}>Case</label>
+              <input type="text" name="case" value={values.case || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
             </div>
             <div>
-              <label className="form-label">Case No.</label>
-              <input type="text" name="caseNo" value={values.caseNo || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+              <label className={styles.formLabel}>Case No.</label>
+              <input type="text" name="caseNo" value={values.caseNo || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
             </div>
             <div>
-              <label className="form-label">Name of Contact Person</label>
-              <input type="text" name="contactPerson" value={values.contactPerson || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+              <label className={styles.formLabel}>Name of Contact Person</label>
+              <input type="text" name="contactPerson" value={values.contactPerson || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
             </div>
             <div>
-              <label className="form-label">Relationship</label>
-              <input type="text" name="relationship" value={values.relationship || ''} onChange={handleChange} className="form-input" autoComplete="off" />
+              <label className={styles.formLabel}>Relationship</label>
+              <input type="text" name="relationship" value={values.relationship || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
             </div>
-            <div className="contact-address-full">
-              <label className="form-label">Address of Contact Person</label>
-              <input type="text" name="contactAddress" value={values.contactAddress || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
+            <div className={styles.contactAddressFull}>
+              <label className={styles.formLabel}>Address of Contact Person</label>
+              <input type="text" name="contactAddress" value={values.contactAddress || ''} onChange={handleChange} className={styles.formInput} autoComplete="new-password" />
             </div>
             <div>
-              <label className="form-label">Phone / Email</label>
-              <input type="text" name="contactPhone" value={values.contactPhone || ''} onChange={handleChange} className="form-input" autoComplete="new-password" />
+              <label className={styles.formLabel}>Phone / Email</label>
+              <input type="text" name="contactPhone" value={values.contactPhone || ''} onChange={handleChange} className={styles.formInput} autoComplete="new-password" />
             </div>
           </div>
         </div>
 
 
         {/* Photo Section */}
-        <div className="photo-section">
-          <h3 className="section-title">
-            <div className="section-accent"></div>
+        <div className={styles.photoSection}>
+          <h3 className={styles.sectionTitle}>
+            <div className={styles.sectionAccent}></div>
             Photo of PDL
           </h3>
           <div
-            className="photo-upload-area photo-upload-relative"
+            className={`${styles.photoUploadArea} ${styles.photoUploadRelative}`}
             tabIndex={0}
             onClick={() => document.getElementById('photo-upload-input').click()}
             onDrop={handleDrop}
@@ -268,23 +267,23 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
               <img
                 src={photoPreview}
                 alt="PDL Preview"
-                className="photo-preview-img"
+                className={styles.photoPreviewImg}
               />
             ) : (
-              <div className="photo-content">
-                <div className="photo-icon">📷</div>
-                <div className="photo-text">Click to upload photo</div>
-                <div className="photo-subtext">or drag and drop</div>
+              <div className={styles.photoContent}>
+                <div className={styles.photoIcon}>📷</div>
+                <div className={styles.photoText}>Click to upload photo</div>
+                <div className={styles.photoSubtext}>or drag and drop</div>
               </div>
             )}
             <input
               id="photo-upload-input"
               type="file"
               accept="image/*"
-              className="photo-upload-input"
+              className={styles.photoUploadInput}
               onChange={handlePhotoChange}
             />
-            <div className="photo-upload-overlay"></div>
+            <div className={styles.photoUploadOverlay}></div>
           </div>
         </div>
 

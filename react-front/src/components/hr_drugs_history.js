@@ -1,5 +1,5 @@
 import React from 'react';
-import '../css/hr_drugs_history.css';
+import styles from '../css-isolated/hr_drugs_history.module.css';
 
 
 function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
@@ -83,26 +83,26 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
   };
 
   return (
-    <div className={`drugs-form-container${isDarkMode ? ' hr-wizard-container dark-mode' : ''}`}>
+    <div className={`${styles.drugsFormContainer}${isDarkMode ? ` ${styles.hrWizardContainer} ${styles.darkMode}` : ''}`}>
       <form onSubmit={handleSubmit} autoComplete="off">
-          <div className="drugs-grid">
+          <div className={styles.drugsGrid}>
             {/* Left Column - Alcohol and Smoking */}
             <div>
               {/* Alcohol History */}
-              <div className="drugs-section-main">
-                <h3 className="drugs-section-title">
-                  <div className="drugs-section-accent"></div>
+              <div className={styles.drugsSectionMain}>
+                <h3 className={styles.drugsSectionTitle}>
+                  <div className={styles.drugsSectionAccent}></div>
                   ALCOHOL HISTORY
                 </h3>
-                <div className="drugs-fields-container">
+                <div className={styles.drugsFieldsContainer}>
                   {/* Alcohol Drinker */}
                   <div>
-                    <label className="drugs-field-label">
+                    <label className={styles.drugsFieldLabel}>
                       Alcohol drinker:
                     </label>
-                    <div className="drugs-radio-container">
+                    <div className={styles.drugsRadioContainer}>
                       {['Yes', 'No'].map(option => (
-                        <label key={option} className="drugs-radio-option">
+                        <label key={option} className={styles.drugsRadioOption}>
                           <input
                             type="radio"
                             name="alcoholDrinker"
@@ -117,7 +117,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Age at onset */}
                   <div>
-                    <label className="drugs-field-label">
+                    <label className={styles.drugsFieldLabel}>
                       Age at onset:
                     </label>
                     <input
@@ -125,7 +125,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="alcoholAgeAtOnset"
                       value={formData.alcoholAgeAtOnset}
                       onChange={handleInputChange}
-                      className="drugs-input"
+                      className={styles.drugsInput}
                       placeholder="Enter age"
                       disabled={formData.alcoholDrinker !== 'Yes'}
                       step="1"
@@ -133,7 +133,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Frequency per week */}
                   <div>
-                    <label className="drugs-field-label">
+                    <label className={styles.drugsFieldLabel}>
                       Frequency of use per week:
                     </label>
                     <input
@@ -141,14 +141,14 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="alcoholFrequencyPerWeek"
                       value={formData.alcoholFrequencyPerWeek}
                       onChange={handleInputChange}
-                      className="drugs-input"
+                      className={styles.drugsInput}
                       placeholder="e.g., 3 times per week"
                       disabled={formData.alcoholDrinker !== 'Yes'}
                     />
                   </div>
                   {/* Volume consumed */}
                   <div>
-                    <label className="drugs-field-label">
+                    <label className={styles.drugsFieldLabel}>
                       Approximate volume of alcohol consumed:
                     </label>
                     <input
@@ -156,17 +156,17 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="alcoholVolumeConsumed"
                       value={formData.alcoholVolumeConsumed}
                       onChange={handleInputChange}
-                      className="drugs-input"
+                      className={styles.drugsInput}
                       placeholder="e.g., 2 bottles, 3 glasses"
                       disabled={formData.alcoholDrinker !== 'Yes'}
                     />
-                    <div className="volume-hint">
+                    <div className={styles.volumeHint}>
                       (bottle, glass, shots, etc.)
                     </div>
                   </div>
                   {/* Type of drinks */}
                   <div>
-                    <label className="drugs-field-label">
+                    <label className={styles.drugsFieldLabel}>
                       Type of drinks containing alcohol:
                     </label>
                     <input
@@ -174,7 +174,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="alcoholTypeOfDrinks"
                       value={formData.alcoholTypeOfDrinks}
                       onChange={handleInputChange}
-                      className="drugs-input"
+                      className={styles.drugsInput}
                       placeholder="e.g., beer, wine, whiskey"
                       disabled={formData.alcoholDrinker !== 'Yes'}
                     />
@@ -182,18 +182,18 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                 </div>
               </div>
               {/* Smoking History */}
-              <div className="drugs-section-main">
-                <h3 className="drugs-section-title">
-                  <div className="drugs-section-accent"></div>
+              <div className={styles.drugsSectionMain}>
+                <h3 className={styles.drugsSectionTitle}>
+                  <div className={styles.drugsSectionAccent}></div>
                   SMOKING (Tobacco/Cigarette/Vape)
                 </h3>
-                <div className="drugs-fields-container">
+                <div className={styles.drugsFieldsContainer}>
                   {/* Smoking Status */}
                   <div>
-                    <label className="drugs-field-label">
+                    <label className={styles.drugsFieldLabel}>
                       Smoking Status:
                     </label>
-                    <div className="smoking-radio-container">
+                    <div className={styles.smokingRadioContainer}>
                       {[
                         'Never smoked',
                         'Current smoker',
@@ -201,7 +201,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                         'Stopped > a year',
                         'Stopped < a year'
                       ].map(option => (
-                        <label key={option} className="drugs-radio-option">
+                        <label key={option} className={styles.drugsRadioOption}>
                           <input
                             type="radio"
                             name="smokingStatus"
@@ -216,7 +216,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Age at onset */}
                   <div>
-                    <label className="drugs-field-label">
+                    <label className={styles.drugsFieldLabel}>
                       Age at onset:
                     </label>
                     <input
@@ -224,7 +224,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="smokingAgeAtOnset"
                       value={formData.smokingAgeAtOnset}
                       onChange={handleInputChange}
-                      className="drugs-input"
+                      className={styles.drugsInput}
                       placeholder="Enter age"
                       disabled={!['Current smoker','Passive smoker','Stopped > a year','Stopped < a year'].includes(formData.smokingStatus)}
                       step="1"
@@ -232,7 +232,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Cigarettes per day */}
                   <div>
-                    <label className="drugs-field-label">
+                    <label className={styles.drugsFieldLabel}>
                       Number of cigarette sticks consumed in a day:
                     </label>
                     <input
@@ -240,7 +240,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="cigarettesPerDay"
                       value={formData.cigarettesPerDay}
                       onChange={handleInputChange}
-                      className="drugs-input"
+                      className={styles.drugsInput}
                       placeholder="e.g., 10 sticks"
                       disabled={!['Current smoker','Passive smoker','Stopped > a year','Stopped < a year'].includes(formData.smokingStatus)}
                     />
@@ -251,20 +251,20 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
             {/* Right Column - Drugs */}
             <div>
               {/* Drugs History */}
-              <div className="drugs-section-main">
-                <h3 className="drugs-section-title">
-                  <div className="drugs-section-accent"></div>
+              <div className={styles.drugsSectionMain}>
+                <h3 className={styles.drugsSectionTitle}>
+                  <div className={styles.drugsSectionAccent}></div>
                   DRUGS
                 </h3>
-                <div className="drugs-fields-container">
+                <div className={styles.drugsFieldsContainer}>
                   {/* Use of illicit drugs */}
                   <div>
-                    <label className="drugs-field-label">
+                    <label className={styles.drugsFieldLabel}>
                       Use of illicit drugs:
                     </label>
-                    <div className="drugs-radio-container">
+                    <div className={styles.drugsRadioContainer}>
                       {['Yes', 'No'].map(option => (
-                        <label key={option} className="drugs-radio-option">
+                        <label key={option} className={styles.drugsRadioOption}>
                           <input
                             type="radio"
                             name="useOfIllicitDrugs"
@@ -279,7 +279,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Age at onset */}
                   <div>
-                    <label className="drugs-field-label">
+                    <label className={styles.drugsFieldLabel}>
                       Age at onset:
                     </label>
                     <input
@@ -287,7 +287,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="drugsAgeAtOnset"
                       value={formData.drugsAgeAtOnset}
                       onChange={handleInputChange}
-                      className="drugs-input"
+                      className={styles.drugsInput}
                       placeholder="Enter age"
                       disabled={formData.useOfIllicitDrugs !== 'Yes'}
                       step="1"
@@ -295,12 +295,12 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Injecting drugs */}
                   <div>
-                    <label className="drugs-field-label">
+                    <label className={styles.drugsFieldLabel}>
                       Injecting drugs for non-medical use:
                     </label>
-                    <div className="drugs-radio-container">
+                    <div className={styles.drugsRadioContainer}>
                       {['Yes', 'No'].map(option => (
-                        <label key={option} className="drugs-radio-option">
+                        <label key={option} className={styles.drugsRadioOption}>
                           <input
                             type="radio"
                             name="injectingDrugs"
@@ -316,12 +316,12 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Multiple drugs */}
                   <div>
-                    <label className="drugs-field-label">
+                    <label className={styles.drugsFieldLabel}>
                       Uses more than one drug at a time:
                     </label>
-                    <div className="drugs-radio-container">
+                    <div className={styles.drugsRadioContainer}>
                       {['Yes', 'No'].map(option => (
-                        <label key={option} className="drugs-radio-option">
+                        <label key={option} className={styles.drugsRadioOption}>
                           <input
                             type="radio"
                             name="multipleDrugsAtOnce"
@@ -337,19 +337,19 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </div>
                   {/* Drug Use Table */}
                   <div>
-                    <h4 className="drug-details-title">
+                    <h4 className={styles.drugDetailsTitle}>
                       Drug Use Details:
                     </h4>
-                    <div className="drug-details-table">
+                    <div className={styles.drugDetailsTable}>
                       {/* Table Header */}
-                      <div className="drug-table-header">
-                        <div className="drug-table-cell drug-table-header-cell">
+                      <div className={styles.drugTableHeader}>
+                        <div className={`${styles.drugTableCell} ${styles.drugTableHeaderCell}`}>
                           Drug Type
                         </div>
-                        <div className="drug-table-cell drug-table-header-cell">
+                        <div className={`${styles.drugTableCell} ${styles.drugTableHeaderCell}`}>
                           Frequency
                         </div>
-                        <div className="drug-table-cell drug-table-header-cell drug-table-last-cell">
+                        <div className={`${styles.drugTableCell} ${styles.drugTableHeaderCell} ${styles.drugTableLastCell}`}>
                           Last Intake
                         </div>
                       </div>
@@ -359,26 +359,26 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                         { key: 'secondaryUse', label: 'Secondary use' },
                         { key: 'otherUse', label: 'Other' }
                       ].map((drugType, index) => (
-                        <div key={drugType.key} className={`drug-table-row ${index < 2 ? 'drug-table-row-border' : ''}`}>
-                          <div className="drug-table-cell drug-table-label-cell">
+                        <div key={drugType.key} className={`${styles.drugTableRow} ${index < 2 ? styles.drugTableRowBorder : ''}`}>
+                          <div className={`${styles.drugTableCell} ${styles.drugTableLabelCell}`}>
                             {drugType.label}
                           </div>
-                          <div className="drug-table-cell drug-table-input-cell">
+                          <div className={`${styles.drugTableCell} ${styles.drugTableInputCell}`}>
                             <input
                               type="text"
                               value={formData[drugType.key].frequency}
                               onChange={(e) => handleDrugUseChange(drugType.key, 'frequency', e.target.value)}
-                              className="drugs-table-input"
+                              className={styles.drugsTableInput}
                               placeholder="Frequency"
                               disabled={formData.useOfIllicitDrugs !== 'Yes' || formData.multipleDrugsAtOnce !== 'Yes'}
                             />
                           </div>
-                          <div className="drug-table-cell drug-table-input-cell drug-table-last-cell">
+                          <div className={`${styles.drugTableCell} ${styles.drugTableInputCell} ${styles.drugTableLastCell}`}>
                             <input
                               type="text"
                               value={formData[drugType.key].lastIntake}
                               onChange={(e) => handleDrugUseChange(drugType.key, 'lastIntake', e.target.value)}
-                              className="drugs-table-input"
+                              className={styles.drugsTableInput}
                               placeholder="Last intake"
                               disabled={formData.useOfIllicitDrugs !== 'Yes' || formData.multipleDrugsAtOnce !== 'Yes'}
                             />

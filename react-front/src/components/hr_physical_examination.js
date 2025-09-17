@@ -1,5 +1,5 @@
 import React from 'react';
-import '../css/hr_physical_examination.css';
+import styles from '../css-isolated/hr_physical_examination.module.css';
 
 
 function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
@@ -62,36 +62,36 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
   // Tab navigation removed for wizard compatibility
 
   return (
-    <div className="physical-form-container">
+    <div className={styles.physicalFormContainer}>
       <form onSubmit={handleSubmit} autoComplete="off">
         {/* Header */}
 
         {/* Vitals */}
-        <div className="vitals-row">
-         <label>T: <input type="number" name="temperature" value={vitals.temperature} onChange={handleVitalsChange} className="vitals-input" step="any" /> °C</label>
-         <label>BP: <input type="number" name="bp" value={vitals.bp} onChange={handleVitalsChange} className="vitals-input" step="any" /> mmHg</label>
-         <label>HR: <input type="number" name="hr" value={vitals.hr} onChange={handleVitalsChange} className="vitals-input" step="any" /> bpm</label>
-         <label>RR: <input type="number" name="rr" value={vitals.rr} onChange={handleVitalsChange} className="vitals-input" step="any" /> cpm</label>
-         <label>Height: <input type="number" name="height" value={vitals.height} onChange={handleVitalsChange} className="vitals-input" step="any" /> m</label>
-         <label>Weight: <input type="number" name="weight" value={vitals.weight} onChange={handleVitalsChange} className="vitals-input" step="any" /> kg</label>
-         <label>BMI: <input type="number" name="bmi" value={vitals.bmi} onChange={handleVitalsChange} className="vitals-input" step="any" /> kg/m²</label>
+        <div className={styles.vitalsRow}>
+         <label>T: <input type="number" name="temperature" value={vitals.temperature} onChange={handleVitalsChange} className={styles.vitalsInput} step="any" /> °C</label>
+         <label>BP: <input type="number" name="bp" value={vitals.bp} onChange={handleVitalsChange} className={styles.vitalsInput} step="any" /> mmHg</label>
+         <label>HR: <input type="number" name="hr" value={vitals.hr} onChange={handleVitalsChange} className={styles.vitalsInput} step="any" /> bpm</label>
+         <label>RR: <input type="number" name="rr" value={vitals.rr} onChange={handleVitalsChange} className={styles.vitalsInput} step="any" /> cpm</label>
+         <label>Height: <input type="number" name="height" value={vitals.height} onChange={handleVitalsChange} className={styles.vitalsInput} step="any" /> m</label>
+         <label>Weight: <input type="number" name="weight" value={vitals.weight} onChange={handleVitalsChange} className={styles.vitalsInput} step="any" /> kg</label>
+         <label>BMI: <input type="number" name="bmi" value={vitals.bmi} onChange={handleVitalsChange} className={styles.vitalsInput} step="any" /> kg/m²</label>
         </div>
 
         {/* Checklist */}
-        <div className="physical-checklist">
-          <div className="checklist-row checklist-header">
-            <div className="checklist-label"></div>
-            <div className="checklist-radio checklist-radio-header">Yes</div>
-            <div className="checklist-radio checklist-radio-header">No</div>
+        <div className={styles.physicalChecklist}>
+          <div className={`${styles.checklistRow} ${styles.checklistHeader}`}>
+            <div className={styles.checklistLabel}></div>
+            <div className={`${styles.checklistRadio} ${styles.checklistRadioHeader}`}>Yes</div>
+            <div className={`${styles.checklistRadio} ${styles.checklistRadioHeader}`}>No</div>
           </div>
           {findings.map((item, idx) => (
             idx === 9 ? (
-              <div className="checklist-row checklist-other-row" key={item.label}>
-                <div className="checklist-label checklist-other-label-full">
-                  <span className="checklist-title">{idx + 1}. {item.label}</span>
-                  {item.note && <span className="checklist-note"> ({item.note})</span>}
+              <div className={`${styles.checklistRow} ${styles.checklistOtherRow}`} key={item.label}>
+                <div className={`${styles.checklistLabel} ${styles.checklistOtherLabelFull}`}>
+                  <span className={styles.checklistTitle}>{idx + 1}. {item.label}</span>
+                  {item.note && <span className={styles.checklistNote}> ({item.note})</span>}
                   <input
-                    className="checklist-other-input"
+                    className={styles.checklistOtherInput}
                     type="text"
                     name={`finding${idx}`}
                     value={item.value || ''}
@@ -101,15 +101,15 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
                 </div>
               </div>
             ) : (
-              <div className="checklist-row" key={item.label}>
-                <div className="checklist-label">
-                  <span className="checklist-title">{idx + 1}. {item.label}</span>
-                  {item.note && <span className="checklist-note"> ({item.note})</span>}
+              <div className={styles.checklistRow} key={item.label}>
+                <div className={styles.checklistLabel}>
+                  <span className={styles.checklistTitle}>{idx + 1}. {item.label}</span>
+                  {item.note && <span className={styles.checklistNote}> ({item.note})</span>}
                 </div>
-                <div className="checklist-radio">
+                <div className={styles.checklistRadio}>
                   <input type="radio" name={`finding${idx}`} checked={item.value === true} onChange={() => handleFindingChange(idx, true)} />
                 </div>
-                <div className="checklist-radio">
+                <div className={styles.checklistRadio}>
                   <input type="radio" name={`finding${idx}`} checked={item.value === false} onChange={() => handleFindingChange(idx, false)} />
                 </div>
               </div>
@@ -118,10 +118,10 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
         </div>
 
         {/* Detailed Findings */}
-        <div className="detailed-findings-section">
+        <div className={styles.detailedFindingsSection}>
           <label>Detailed findings</label>
           <textarea
-            className="detailed-findings-textarea"
+            className={styles.detailedFindingsTextarea}
             value={detailedFindings}
             onChange={handleDetailedFindingsChange}
             placeholder="Enter details here..."

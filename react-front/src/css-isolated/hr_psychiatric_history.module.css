@@ -1,13 +1,13 @@
 /* Psychiatric History Styles */
 
-.psychiatric-container {
+.psychiatricContainer {
     min-height: 100vh;
     background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 50%, #EDE8F5 100%);
     padding: 20px 20px 20px 300px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   
-  .back-button {
+  .backButton {
     position: absolute;
     top: 24px;
     left: 300px;
@@ -27,19 +27,19 @@
     font-weight: 500;
   }
   
-  .back-button:hover {
+  .backButton:hover {
     background-color: rgba(112, 145, 230, 0.9);
     transform: translateY(-2px);
     box-shadow: 0 12px 35px rgba(61, 82, 160, 0.3);
   }
   
-  .header-container {
+  .headerContainer {
     text-align: center;
     margin-bottom: 40px;
     padding-top: 40px;
   }
   
-  .header-card {
+  .headerCard {
     display: inline-block;
     padding: 20px 40px;
     background-color: rgba(255, 255, 255, 0.8);
@@ -49,7 +49,7 @@
     border: 1px solid rgba(173, 187, 212, 0.2);
   }
   
-  .main-title {
+  .mainTitle {
     color: #3D52A0;
     margin: 0 0 8px 0;
     font-size: 32px;
@@ -57,7 +57,7 @@
     letter-spacing: -0.5px;
   }
   
-  .sub-title {
+  .subTitle {
     color: #7091E6;
     margin: 0;
     font-size: 26px;
@@ -65,7 +65,7 @@
     opacity: 0.9;
   }
   
-  .tab-navigation {
+  .tabNavigation {
     position: fixed;
     left: 0;
     top: 0;
@@ -81,7 +81,7 @@
     overflow-y: auto;
   }
   
-  .tab-button {
+  .tabButton {
     margin: 0 20px;
     padding: 16px 20px;
     border: none;
@@ -97,7 +97,7 @@
     gap: 12px;
   }
   
-  .tab-button::before {
+  .tabButton::before {
     content: '';
     width: 4px;
     height: 0;
@@ -108,29 +108,29 @@
     left: 0;
   }
   
-  .tab-button.active {
+  .tabButton.active {
     background-color: rgba(255, 255, 255, 0.15);
     color: white;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     backdrop-filter: blur(10px);
   }
   
-  .tab-button.active::before {
+  .tabButton.active::before {
     height: 100%;
   }
   
-  .tab-button.inactive {
+  .tabButton.inactive {
     background-color: transparent;
     color: rgba(255, 255, 255, 0.8);
   }
   
-  .tab-button.inactive:hover {
+  .tabButton.inactive:hover {
     background-color: rgba(255, 255, 255, 0.1);
     color: white;
     transform: translateX(4px);
   }
   
-  .psychiatric-form-container {
+  .psychiatricFormContainer {
     max-width: 1400px;
     margin: 0 auto;
     background-color: rgba(255, 255, 255, 0.95);
@@ -141,17 +141,17 @@
     backdrop-filter: blur(20px);
   }
   
-  .psychiatric-grid {
+  .psychiatricGrid {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 40px;
   }
   
-  .psychiatric-section {
+  .psychiatricSection {
     margin-bottom: 30px;
   }
   
-  .psychiatric-title {
+  .psychiatricTitle {
     color: #3D52A0;
     margin-bottom: 15px;
     font-weight: '600';
@@ -178,7 +178,7 @@
     margin-bottom: 0;
   }
   
-  .psychiatric-field-label {
+  .psychiatricFieldLabel {
     display: block;
     margin-bottom: 8px;
     font-weight: 500;
@@ -186,7 +186,7 @@
     font-size: 15px;
   }
   
-  .psychiatric-input {
+  .psychiatricInput {
     width: 100%;
     padding: 14px 16px;
     border: 2px solid #e8ecf5;
@@ -201,12 +201,12 @@
     box-shadow: 0 2px 8px rgba(61, 82, 160, 0.05);
   }
   
-  .psychiatric-input:focus {
+  .psychiatricInput:focus {
     border-color: #7091E6;
     box-shadow: 0 4px 12px rgba(61, 82, 160, 0.1);
   }
   
-  .psychiatric-textarea {
+  .psychiatricTextarea {
     width: 100%;
     padding: 14px 16px;
     border: 2px solid #e8ecf5;
@@ -223,12 +223,12 @@
     resize: vertical;
   }
   
-  .psychiatric-textarea:focus {
+  .psychiatricTextarea:focus {
     border-color: #7091E6;
     box-shadow: 0 4px 12px rgba(61, 82, 160, 0.1);
   }
   
-  .vaccines-textarea {
+  .vaccinesTextarea {
     min-height: 100px;
   }
   
@@ -250,7 +250,7 @@
     accent-color: #3D52A0;
   }
   
-  .submit-button-container {
+  .submitButtonContainer {
     text-align: center;
     margin-top: 50px;
   }
@@ -276,33 +276,33 @@
     box-shadow: 0 12px 35px rgba(61, 82, 160, 0.4);
   }
   
-  .submit-button-text {
+  .submitButtonText {
     position: relative;
     z-index: 2;
   }
   
   /* Responsive Design */
   @media (max-width: 1200px) {
-    .psychiatric-grid {
+    .psychiatricGrid {
       grid-template-columns: 1fr;
       gap: 30px;
     }
     
-    .psychiatric-form-container {
+    .psychiatricFormContainer {
       padding: 30px;
     }
   }
   
   @media (max-width: 768px) {
-    .psychiatric-container {
+    .psychiatricContainer {
       padding: 20px 20px 20px 20px;
     }
     
-    .back-button {
+    .backButton {
       left: 20px;
     }
     
-    .tab-navigation {
+    .tabNavigation {
       position: fixed;
       left: -280px;
       top: 0;
@@ -319,80 +319,80 @@
       transition: left 0.3s ease;
     }
     
-    .tab-navigation.open {
+    .tabNavigation.open {
       left: 0;
     }
     
-    .psychiatric-form-container {
+    .psychiatricFormContainer {
       padding: 20px;
       margin: 10px;
     }
     
-    .header-card {
+    .headerCard {
       padding: 15px 25px;
     }
     
-    .main-title {
+    .mainTitle {
       font-size: 24px;
     }
     
-    .sub-title {
+    .subTitle {
       font-size: 20px;
     }
   }
   
   /* Dark Mode Styles */
-  .hr-wizard-container.dark-mode .psychiatric-container {
+  .hr-wizard-container.dark-mode .psychiatricContainer {
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%) !important;
   }
   
-  .hr-wizard-container.dark-mode .header-card {
+  .hr-wizard-container.dark-mode .headerCard {
     background-color: rgba(30, 41, 59, 0.9) !important;
     border: 1px solid rgba(71, 85, 105, 0.3);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   }
   
-  .hr-wizard-container.dark-mode .main-title {
+  .hr-wizard-container.dark-mode .mainTitle {
     color: #e2e8f0 !important;
     text-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
   }
   
-  .hr-wizard-container.dark-mode .sub-title {
+  .hr-wizard-container.dark-mode .subTitle {
     color: #cbd5e1 !important;
   }
   
-  .hr-wizard-container.dark-mode .tab-navigation {
+  .hr-wizard-container.dark-mode .tabNavigation {
     background: linear-gradient(180deg, #3D52A0 0%, #7091E6 100%);
   }
   
-  .hr-wizard-container.dark-mode .psychiatric-form-container {
+  .hr-wizard-container.dark-mode .psychiatricFormContainer {
     background-color: rgba(30, 41, 59, 0.95) !important;
     border: 1px solid rgba(71, 85, 105, 0.3);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
   }
   
-  .hr-wizard-container.dark-mode .psychiatric-title,
-  .hr-wizard-container.dark-mode .psychiatric-field-label {
+  .hr-wizard-container.dark-mode .psychiatricTitle,
+  .hr-wizard-container.dark-mode .psychiatricFieldLabel {
     color: #cbd5e1 !important;
   }
   
-  .hr-wizard-container.dark-mode .psychiatric-input,
-  .hr-wizard-container.dark-mode .psychiatric-textarea {
+  .hr-wizard-container.dark-mode .psychiatricInput,
+  .hr-wizard-container.dark-mode .psychiatricTextarea {
     background-color: rgba(15, 23, 42, 0.8) !important;
     border: 2px solid rgba(71, 85, 105, 0.5) !important;
     color: #e2e8f0 !important;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   }
   
-  .hr-wizard-container.dark-mode .psychiatric-input:focus,
-  .hr-wizard-container.dark-mode .psychiatric-textarea:focus {
+  .hr-wizard-container.dark-mode .psychiatricInput:focus,
+  .hr-wizard-container.dark-mode .psychiatricTextarea:focus {
     border-color: #3b82f6 !important;
     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
     background-color: rgba(15, 23, 42, 0.9) !important;
   }
   
-  .hr-wizard-container.dark-mode .psychiatric-input::placeholder,
-  .hr-wizard-container.dark-mode .psychiatric-textarea::placeholder {
+  .hr-wizard-container.dark-mode .psychiatricInput::placeholder,
+  .hr-wizard-container.dark-mode .psychiatricTextarea::placeholder {
     color: #64748b !important;
   }
   
@@ -420,25 +420,25 @@
     box-shadow: 0 12px 35px rgba(59, 130, 246, 0.5);
   }
   
-  .hr-wizard-container.dark-mode .back-button {
+  .hr-wizard-container.dark-mode .backButton {
     background-color: rgba(71, 85, 105, 0.9) !important;
     color: #e2e8f0 !important;
     border: 1px solid rgba(100, 116, 139, 0.3);
     box-shadow: 0 8px 25px rgba(61, 82, 160, 0.2);
   }
   
-  .hr-wizard-container.dark-mode .back-button:hover {
+  .hr-wizard-container.dark-mode .backButton:hover {
     background-color: rgba(100, 116, 139, 0.9) !important;
     border-color: rgba(148, 163, 184, 0.4);
     box-shadow: 0 12px 35px rgba(61, 82, 160, 0.3);
   }
   
   /* Additional psychiatric history styles */
-  .psychiatric-section-main {
+  .psychiatricSection-main {
     margin-bottom: 30px;
   }
   
-  .psychiatric-section-title {
+  .psychiatricSection-title {
     color: #3D52A0;
     margin-bottom: 20px;
     font-weight: 600;
@@ -448,49 +448,49 @@
     gap: 12px;
   }
   
-  .psychiatric-section-accent {
+  .psychiatricSection-accent {
     width: 6px;
     height: 24px;
     background: linear-gradient(135deg, #3D52A0 0%, #7091E6 100%);
     border-radius: 3px;
   }
   
-  .psychiatric-fields-container {
+  .psychiatricFieldsContainer {
     display: flex;
     flex-direction: column;
     gap: 20px;
   }
   
-  .psychiatric-radio-container {
+  .psychiatricRadioContainer {
     display: flex;
     gap: 20px;
     align-items: center;
     margin-bottom: 10px;
   }
   
-  .psychiatric-radio-option {
+  .psychiatricRadioOption {
     display: flex;
     align-items: center;
     gap: 8px;
     cursor: pointer;
   }
   
-  .psychiatric-radio-option input[type="radio"] {
+  .psychiatricRadioOption input[type="radio"] {
     transform: scale(1.2);
   }
   
-  .psychiatric-sub-fields {
+  .psychiatricSubFields {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
     margin-top: 10px;
   }
   
-  .psychiatric-single-field {
+  .psychiatricSingleField {
     margin-top: 10px;
   }
   
-  .psychiatric-sub-label {
+  .psychiatricSubLabel {
     display: block;
     margin-bottom: 5px;
     font-weight: 500;
@@ -498,11 +498,11 @@
     color: #3D52A0;
   }
   
-  .arv-section {
+  .arvSection {
     margin-bottom: 25px;
   }
   
-  .arv-section-title {
+  .arvSection-title {
     color: #3D52A0;
     margin-bottom: 15px;
     font-weight: 600;
@@ -512,24 +512,24 @@
     gap: 8px;
   }
   
-  .arv-section-accent {
+  .arvSection-accent {
     width: 4px;
     height: 20px;
     background-color: #7091E6;
     border-radius: 2px;
   }
   
-  .arv-fields-container {
+  .arvFieldsContainer {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
   
-  .obgyne-section {
+  .obgyneSection {
     margin-bottom: 25px;
   }
   
-  .obgyne-section-title {
+  .obgyneSection-title {
     color: #3D52A0;
     margin-bottom: 15px;
     font-weight: 600;
@@ -539,20 +539,20 @@
     gap: 8px;
   }
   
-  .obgyne-section-accent {
+  .obgyneSectionAccent {
     width: 4px;
     height: 20px;
     background-color: #7091E6;
     border-radius: 2px;
   }
   
-  .obgyne-fields-grid {
+  .obgyneFieldsGrid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 15px;
   }
   
-  .vaccines-label {
+  .vaccinesLabel {
     display: block;
     margin-bottom: 8px;
     font-weight: 500;

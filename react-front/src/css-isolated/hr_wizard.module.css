@@ -1,5 +1,5 @@
 /* HR Wizard Container Styles */
-.hr-wizard-container {
+.hrWizardContainer {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -9,7 +9,7 @@
 }
 
 /* System Header - Top bar with BJMP logo - Match JBR wizard design */
-.hr-wizard-container .system-header {
+.hrWizardContainer .systemHeader {
   background: #1e293b;
   color: white;
   padding: 0.75rem 1.5rem;
@@ -26,7 +26,7 @@
   z-index: 1500;
 }
 
-.hr-wizard-container .system-header::before {
+.hrWizardContainer .systemHeader::before {
   content: '';
   position: absolute;
   top: 0;
@@ -42,71 +42,71 @@
   100% { left: 100%; }
 }
 
-.hr-wizard-container .header-left {
+.hrWizardContainer .headerLeft {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.hr-wizard-container .system-logo {
+.hrWizardContainer .systemLogo {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
-.hr-wizard-container .system-logo-img {
+.hrWizardContainer .systemLogo-img {
   width: 40px;
   height: 40px;
   object-fit: contain;
 }
 
-.hr-wizard-container .system-title {
+.hrWizardContainer .systemTitle {
   display: flex;
   flex-direction: column;
 }
 
-.hr-wizard-container .system-title h1 {
+.hrWizardContainer .systemTitle h1 {
   font-size: 1.25rem;
   font-weight: 700;
   margin: 0;
   color: #e2e8f0;
 }
 
-.hr-wizard-container .system-title p {
+.hrWizardContainer .systemTitle p {
   font-size: 0.75rem;
   color: #94a3b8;
   margin: 0;
   font-weight: 500;
 }
 
-.hr-wizard-container .header-right {
+.hrWizardContainer .headerRight {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.hr-wizard-container .system-info {
+.hrWizardContainer .systemInfo {
   text-align: right;
 }
 
-.hr-wizard-container .system-time {
+.hrWizardContainer .systemTime {
   font-size: 0.875rem;
   color: #e2e8f0;
   font-weight: 600;
 }
 
-.hr-wizard-container .system-user {
+.hrWizardContainer .systemUser {
   font-size: 0.75rem;
   color: #94a3b8;
   font-weight: 500;
 }
 
-.hr-wizard-container .profile-section {
+.hrWizardContainer .profileSection {
   display: flex;
   align-items: center;
 }
 
-.hr-wizard-container .profile-icon {
+.hrWizardContainer .profileIcon {
   width: 36px;
   height: 36px;
   background: rgba(6, 182, 212, 0.2);
@@ -120,7 +120,7 @@
   cursor: pointer;
 }
 
-.hr-wizard-container .profile-icon:hover {
+.hrWizardContainer .profileIcon:hover {
   background: rgba(6, 182, 212, 0.3);
   border-color: rgba(6, 182, 212, 0.5);
 }
@@ -130,7 +130,7 @@
   50% { box-shadow: 0 6px 20px rgba(6, 182, 212, 0.5); }
 }
 
-.hr-wizard-container::before {
+.hrWizardContainer::before {
   content: '';
   position: absolute;
   top: 70px;
@@ -149,7 +149,7 @@
 }
 
 /* HR Content Area - Match JBR wizard layout */
-.hr-content-wrapper {
+.hrContentWrapper {
   display: flex;
   width: 100%;
   height: calc(100vh - 70px);
@@ -163,7 +163,7 @@
 }
 
 /* Sidebar Styles - Match JBR wizard exactly */
-.hr-wizard-container .sidebar {
+.hrWizardContainer .sidebar {
   width: 280px;
   background: rgba(30, 41, 59, 0.95);
   border-right: 1px solid rgba(148, 163, 184, 0.2);
@@ -178,12 +178,12 @@
 }
 
 /* Sidebar Section */
-.hr-wizard-container .sidebar-section {
+.hrWizardContainer .sidebarSection {
   padding: 0.75rem 0;
   border-bottom: 1px solid rgba(148, 163, 184, 0.1);
 }
 
-.hr-wizard-container .sidebar-title {
+.hrWizardContainer .sidebarTitle {
   font-size: 0.75rem;
   font-weight: 700;
   color: #94a3b8;
@@ -193,19 +193,19 @@
   margin-bottom: 0.5rem;
 }
 
-.hr-wizard-container .sidebar-menu {
+.hrWizardContainer .sidebarMenu {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.hr-wizard-container .sidebar-item {
+.hrWizardContainer .sidebarItem {
   margin: 0;
   padding: 0;
 }
 
 /* Sidebar Links - Match JBR wizard exactly */
-.hr-wizard-container .sidebar-link {
+.hrWizardContainer .sidebarIconk {
   display: flex;
   align-items: center;
   padding: 0.75rem 1.5rem;
@@ -224,7 +224,7 @@
   text-decoration: none;
 }
 
-.hr-wizard-container .sidebar-link::before {
+.hrWizardContainer .sidebarIconk::before {
   content: '';
   position: absolute;
   left: 0;
@@ -237,17 +237,17 @@
 }
 
 /* Hover and Active States */
-.hr-wizard-container .sidebar-link:hover:not(.active) {
+.hrWizardContainer .sidebarIconk:hover:not(.active) {
   background: rgba(6, 182, 212, 0.1);
   color: #06b6d4;
   transform: translateX(8px);
 }
 
-.hr-wizard-container .sidebar-link:hover:not(.active)::before {
+.hrWizardContainer .sidebarIconk:hover:not(.active)::before {
   width: 4px;
 }
 
-.hr-wizard-container .sidebar-link.active {
+.hrWizardContainer .sidebarIconk.active {
   background: rgba(6, 182, 212, 0.2);
   color: #06b6d4;
   border-right: none;
@@ -255,7 +255,7 @@
   animation: activeGlow 2s ease-in-out infinite;
 }
 
-.hr-wizard-container .sidebar-link.active::before {
+.hrWizardContainer .sidebarIconk.active::before {
   width: 4px;
 }
 
@@ -265,7 +265,7 @@
 }
 
 /* Main Content - Match JBR wizard exactly */
-.hr-wizard-container .main-content {
+.hrWizardContainer .mainContent {
   flex: 1;
   background: rgba(15, 23, 42, 0.3);
   padding: 2rem;
@@ -275,7 +275,7 @@
 }
 
 /* Main Content Area - Match JBR wizard exactly */
-.hr-wizard-container .main-content {
+.hrWizardContainer .mainContent {
   flex: 1;
   background: rgba(15, 23, 42, 0.3);
   padding: 2rem;
@@ -285,12 +285,12 @@
 }
 
 /* Header Container - Match JBR wizard exactly */
-.hr-wizard-container .header-container,
-.hr-wizard-container .content-header {
+.hrWizardContainer .headerContainer,
+.hrWizardContainer .contentHeader {
   margin-bottom: 2rem;
 }
 
-.hr-wizard-container .header-card {
+.hrWizardContainer .headerCard {
   background: rgba(30, 41, 59, 0.8);
   padding: 1.5rem 2rem;
   border-radius: 16px;
@@ -304,7 +304,7 @@
 }
 
 /* Page title and subtitle styles - Match JBR wizard */
-.hr-wizard-container .page-title {
+.hrWizardContainer .pageTitle {
   font-size: 1.5rem;
   font-weight: 600;
   color: #ffffff;
@@ -313,7 +313,7 @@
   z-index: 1;
 }
 
-.hr-wizard-container .page-subtitle {
+.hrWizardContainer .pageSubtitle {
   color: #cbd5e1;
   font-size: 0.9rem;
   margin: 0;
@@ -322,7 +322,7 @@
   z-index: 1;
 }
 
-.hr-wizard-container .header-card::before {
+.hrWizardContainer .headerCard::before {
   content: '';
   position: absolute;
   top: -50%;
@@ -338,7 +338,7 @@
   100% { transform: rotate(360deg); }
 }
 
-.hr-wizard-container .main-title {
+.hrWizardContainer .main-title {
   font-size: 1.5rem;
   font-weight: 600;
   color: #ffffff;
@@ -347,7 +347,7 @@
   z-index: 1;
 }
 
-.hr-wizard-container .sub-title {
+.hrWizardContainer .sub-title {
   color: #cbd5e1;
   margin: 0.25rem 0 0 0;
   font-size: 0.9rem;
@@ -356,7 +356,7 @@
 }
 
 /* Form Container - Match JBR wizard exactly */
-.hr-wizard-container .form-container {
+.hrWizardContainer .formContainer {
   background: rgba(30, 41, 59, 0.6);
   border: 1px solid rgba(6, 182, 212, 0.2);
   border-radius: 16px;
@@ -366,7 +366,7 @@
   overflow: hidden;
 }
 
-.hr-wizard-container .form-container::before {
+.hrWizardContainer .formContainer::before {
   content: '';
   position: absolute;
   top: 0;
@@ -377,12 +377,12 @@
   transition: left 0.6s;
 }
 
-.hr-wizard-container .form-container:hover::before {
+.hrWizardContainer .formContainer:hover::before {
   left: 100%;
 }
 
 /* Navigation Buttons - Match JBR wizard exactly */
-.hr-wizard-container .jbr-nav-buttons {
+.hrWizardContainer .jbrNavButtons {
   margin-top: 2rem;
   display: flex;
   justify-content: space-between;
@@ -393,7 +393,7 @@
 }
 
 /* Ensure the button group stays on the right */
-.hr-wizard-container .jbr-nav-buttons > div:last-child {
+.hrWizardContainer .jbrNavButtons > div:last-child {
   margin-left: auto;
   display: flex;
   align-items: center;
@@ -401,7 +401,7 @@
 }
 
 /* Clear Form Button - Match JBR wizard exactly */
-.hr-wizard-container .clear-form-button {
+.hrWizardContainer .clearFormButton {
   padding: 0.75rem 1.5rem;
   background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
   color: white;
@@ -417,20 +417,20 @@
   overflow: hidden;
 }
 
-.hr-wizard-container .clear-form-button:hover {
+.hrWizardContainer .clearFormButton:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
   background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
 }
 
-.hr-wizard-container .clear-form-button:active {
+.hrWizardContainer .clearFormButton:active {
   transform: translateY(0);
   box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
 }
 
 /* Next and Submit buttons - Match JBR wizard exactly */
-.hr-wizard-container .next-button,
-.hr-wizard-container .submit-button {
+.hrWizardContainer .nextButton,
+.hrWizardContainer .submitButton {
   padding: 0.75rem 2rem;
   background: linear-gradient(135deg, #06b6d4, #0891b2);
   color: white;
@@ -445,26 +445,26 @@
   margin-left: 0;
 }
 
-.hr-wizard-container .next-button:hover,
-.hr-wizard-container .submit-button:hover {
+.hrWizardContainer .nextButton:hover,
+.hrWizardContainer .submitButton:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 30px rgba(6, 182, 212, 0.4);
   background: linear-gradient(135deg, #0891b2, #0e7490);
 }
 
-.hr-wizard-container .submit-button:disabled {
+.hrWizardContainer .submitButton:disabled {
   opacity: 0.7;
   cursor: not-allowed;
   transform: none;
 }
 
-.hr-wizard-container .submit-button:disabled:hover {
+.hrWizardContainer .submitButton:disabled:hover {
   transform: none;
   box-shadow: 0 4px 20px rgba(6, 182, 212, 0.3);
 }
 
 /* Back Button - Match JBR wizard exactly */
-.hr-wizard-container .jbr-nav-buttons .back-button {
+.hrWizardContainer .jbrNavButtons .backButton {
   padding: 0.75rem 2rem !important;
   background: linear-gradient(135deg, #64748b, #475569) !important;
   color: white !important;
@@ -484,14 +484,14 @@
   top: auto !important;
 }
 
-.hr-wizard-container .jbr-nav-buttons .back-button:hover {
+.hrWizardContainer .jbrNavButtons .backButton:hover {
   transform: translateY(-2px) !important;
   box-shadow: 0 8px 30px rgba(100, 116, 139, 0.4) !important;
   background: linear-gradient(135deg, #475569, #334155) !important;
 }
 
 /* Auto-save Indicator - System positioning */
-.auto-save-indicator {
+.autoSaveIndicator {
   position: fixed;
   top: 15px;
   right: 6rem;
@@ -512,11 +512,11 @@
   border: 1px solid rgba(34, 197, 94, 0.4);
 }
 
-.auto-save-icon {
+.autoSaveIcon {
   font-size: 16px;
 }
 
-.auto-save-text {
+.autoSaveText {
   font-size: 13px;
   letter-spacing: 0.3px;
 }
@@ -586,7 +586,7 @@
 }
 
 /* Light mode specific styles for better visibility */
-.hr-wizard-container.light-mode .theme-toggle {
+.hrWizardContainer.light-mode .theme-toggle {
   background: rgba(61, 82, 160, 0.1);
   border: 2px solid rgba(61, 82, 160, 0.3);
   box-shadow: 0 2px 8px rgba(61, 82, 160, 0.15), 
@@ -595,11 +595,11 @@
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.hr-wizard-container.light-mode .theme-toggle::before {
+.hrWizardContainer.light-mode .theme-toggle::before {
   background: linear-gradient(90deg, transparent, rgba(61, 82, 160, 0.3), transparent);
 }
 
-.hr-wizard-container.light-mode .theme-toggle:hover {
+.hrWizardContainer.light-mode .theme-toggle:hover {
   background: rgba(61, 82, 160, 0.15);
   border-color: rgba(61, 82, 160, 0.4);
   box-shadow: 0 4px 12px rgba(61, 82, 160, 0.2), 
@@ -608,7 +608,7 @@
 }
 
 /* Dark mode specific styles */
-.hr-wizard-container.dark-mode .theme-toggle {
+.hrWizardContainer.darkMode .theme-toggle {
   background: rgba(255, 255, 255, 0.1);
   border: 2px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 
@@ -616,7 +616,7 @@
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.hr-wizard-container.dark-mode .theme-toggle:hover {
+.hrWizardContainer.darkMode .theme-toggle:hover {
   background: rgba(255, 255, 255, 0.15);
   border-color: rgba(255, 255, 255, 0.3);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 
@@ -714,7 +714,7 @@
 }
 
 /* Light mode slider improvements with animations */
-.hr-wizard-container.light-mode .toggle-slider.light {
+.hrWizardContainer.light-mode .toggle-slider.light {
   box-shadow: 0 2px 8px rgba(251, 191, 36, 0.5),
               0 1px 3px rgba(0, 0, 0, 0.3),
               0 0 0 1px rgba(255, 255, 255, 0.8) inset,
@@ -722,7 +722,7 @@
   animation: sunRotate 20s linear infinite, pulseGlow 2s ease-in-out infinite, lightModeGlow 3s ease-in-out infinite;
 }
 
-.hr-wizard-container.light-mode .toggle-slider.dark {
+.hrWizardContainer.light-mode .toggle-slider.dark {
   box-shadow: 0 2px 8px rgba(99, 102, 241, 0.5),
               0 1px 3px rgba(0, 0, 0, 0.3),
               0 0 0 1px rgba(255, 255, 255, 0.8) inset,
@@ -780,7 +780,7 @@
   background: #e3e9f7;
   color: #2a386b;
 }
-.next-button, .submit-button {
+.nextButton, .submitButton {
   background: linear-gradient(90deg, #7091E6 0%, #3D52A0 100%);
   color: white;
   font-weight: 700;
@@ -793,13 +793,13 @@
   letter-spacing: 1px;
   transition: background 0.2s, color 0.2s;
 }
-.next-button:hover, .submit-button:hover {
+.nextButton:hover, .submitButton:hover {
   background: #3d52a0;
 }
 
 /* Back Button - Same style as Next Button - Connected Design */
-/* More specific selector to override global .back-button styles */
-.hrwizard-nav-btns .back-button {
+/* More specific selector to override global .backButton styles */
+.hrwizardNavBtns .backButton {
   background: linear-gradient(90deg, #7091E6 0%, #3D52A0 100%) !important;
   color: white !important;
   font-weight: 700 !important;
@@ -819,12 +819,12 @@
   margin: 0 !important;
 }
 
-.hrwizard-nav-btns .back-button:hover {
+.hrwizardNavBtns .backButton:hover {
   background: #3d52a0 !important;
 }
 
 /* Clear Form Button */
-.clear-form-button {
+.clearFormButton {
   padding: 12px 24px;
   background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
   color: white;
@@ -840,19 +840,19 @@
   overflow: hidden;
 }
 
-.clear-form-button:hover {
+.clearFormButton:hover {
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
   background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
 }
 
-.clear-form-button:active {
+.clearFormButton:active {
   transform: translateY(0);
   box-shadow: 0 3px 10px rgba(220, 38, 38, 0.3);
 }
 
 /* Validation Modal Styles */
-.validation-modal-overlay {
+.validationModalOverlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -867,7 +867,7 @@
   animation: fadeIn 0.3s ease-out;
 }
 
-.validation-modal-content {
+.validationModalContent {
   background: white;
   border-radius: 20px;
   padding: 0;
@@ -880,7 +880,7 @@
   position: relative;
 }
 
-.validation-modal-header {
+.validationModalHeader {
   background: linear-gradient(135deg, #FF6B6B 0%, #EE5A52 100%);
   color: white;
   padding: 2rem;
@@ -889,25 +889,25 @@
   position: relative;
 }
 
-.validation-warning-icon {
+.validationWarningIcon {
   font-size: 3.5rem;
   margin-bottom: 1rem;
   animation: bounce 2s infinite;
   display: block;
 }
 
-.validation-modal-header h3 {
+.validationModalHeader h3 {
   margin: 0;
   font-size: 1.4rem;
   font-weight: 600;
   line-height: 1.3;
 }
 
-.validation-modal-body {
+.validationModalBody {
   padding: 2rem;
 }
 
-.validation-message {
+.validationMessage {
   font-size: 1.1rem;
   color: #374151;
   margin-bottom: 1.5rem;
@@ -915,7 +915,7 @@
   font-weight: 500;
 }
 
-.missing-fields-container {
+.missingFieldsContainer {
   background: #FEF2F2;
   border: 1px solid #FECACA;
   border-radius: 12px;
@@ -925,37 +925,37 @@
   overflow-y: auto;
 }
 
-.missing-fields-list {
+.missingFieldsList {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.missing-field-item {
+.missingFieldItem {
   display: flex;
   align-items: center;
   padding: 0.5rem 0;
   border-bottom: 1px solid #FEE2E2;
 }
 
-.missing-field-item:last-child {
+.missingFieldItem:last-child {
   border-bottom: none;
 }
 
-.field-bullet {
+.fieldBullet {
   color: #EF4444;
   font-weight: bold;
   margin-right: 0.75rem;
   font-size: 1.2rem;
 }
 
-.field-name {
+.fieldName {
   color: #374151;
   font-weight: 500;
   flex: 1;
 }
 
-.validation-section-info {
+.validationSectionInfo {
   background: #F3F4F6;
   padding: 1rem;
   border-radius: 8px;
@@ -963,26 +963,26 @@
   border-left: 4px solid #7091E6;
 }
 
-.section-label {
+.sectionLabel {
   color: #6B7280;
   font-weight: 500;
   margin-right: 0.5rem;
 }
 
-.section-name {
+.sectionName {
   color: #3D52A0;
   font-weight: 700;
   font-size: 1.1rem;
 }
 
-.validation-modal-actions {
+.validationModalActions {
   display: flex;
   gap: 1rem;
   justify-content: center;
   padding: 0 2rem 2rem;
 }
 
-.btn-go-to-section {
+.btnGoToSection {
   background: linear-gradient(90deg, #7091E6 0%, #3D52A0 100%);
   color: white;
   border: none;
@@ -995,13 +995,13 @@
   min-width: 140px;
 }
 
-.btn-go-to-section:hover {
+.btnGoToSection:hover {
   background: linear-gradient(90deg, #3D52A0 0%, #2A386B 100%);
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(61, 82, 160, 0.3);
 }
 
-.btn-close-validation {
+.btnCloseValidation {
   background: #F3F4F6;
   color: #374151;
   border: 1px solid #D1D5DB;
@@ -1014,14 +1014,14 @@
   min-width: 100px;
 }
 
-.btn-close-validation:hover {
+.btnCloseValidation:hover {
   background: #E5E7EB;
   border-color: #9CA3AF;
   transform: translateY(-1px);
 }
 
 /* Loading Overlay Styles */
-.loading-overlay {
+.loadingOverlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -1036,7 +1036,7 @@
   animation: fadeIn 0.3s ease-out;
 }
 
-.loading-container {
+.loadingContainer {
   background: white;
   border-radius: 24px;
   padding: 3rem;
@@ -1047,7 +1047,7 @@
   width: 90%;
 }
 
-.loading-spinner-large {
+.loadingSpinnerLarge {
   width: 80px;
   height: 80px;
   border: 6px solid #E5E7EB;
@@ -1057,25 +1057,25 @@
   margin: 0 auto 2rem;
 }
 
-.loading-text h3 {
+.loadingText h3 {
   color: #3D52A0;
   font-size: 1.5rem;
   font-weight: 700;
   margin: 0 0 0.5rem;
 }
 
-.loading-text p {
+.loadingText p {
   color: #6B7280;
   font-size: 1rem;
   margin: 0 0 2rem;
   font-weight: 500;
 }
 
-.loading-progress {
+.loadingProgress {
   width: 100%;
 }
 
-.progress-bar {
+.progressBar {
   width: 100%;
   height: 8px;
   background: #E5E7EB;
@@ -1084,7 +1084,7 @@
   position: relative;
 }
 
-.progress-fill {
+.progressFill {
   height: 100%;
   background: linear-gradient(90deg, #7091E6 0%, #3D52A0 100%);
   border-radius: 4px;
@@ -1155,223 +1155,223 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .validation-modal-content {
+  .validationModalContent {
     margin: 1rem;
     width: calc(100% - 2rem);
   }
   
-  .validation-modal-header {
+  .validationModalHeader {
     padding: 1.5rem;
   }
   
-  .validation-modal-body {
+  .validationModalBody {
     padding: 1.5rem;
   }
   
-  .validation-modal-actions {
+  .validationModalActions {
     flex-direction: column;
     padding: 0 1.5rem 1.5rem;
   }
   
-  .btn-go-to-section,
-  .btn-close-validation {
+  .btnGoToSection,
+  .btnCloseValidation {
     width: 100%;
     margin-bottom: 0.5rem;
   }
   
-  .loading-container {
+  .loadingContainer {
     margin: 1rem;
     padding: 2rem;
   }
 }
 
 /* Dark Mode Styles for HR Wizard */
-.hr-wizard-container.dark-mode .jbr-info-sidebar {
+.hrWizardContainer.darkMode .jbr-info-sidebar {
   background: linear-gradient(180deg, #1e293b 0%, #334155 100%) !important;
   border-right: 1px solid rgba(71, 85, 105, 0.3);
 }
 
-.hr-wizard-container.dark-mode .tab-button {
+.hrWizardContainer.darkMode .tab-button {
   color: rgba(226, 232, 240, 0.9) !important;
   background-color: transparent !important;
 }
 
-.hr-wizard-container.dark-mode .tab-button:hover:not(.active) {
+.hrWizardContainer.darkMode .tab-button:hover:not(.active) {
   background-color: rgba(71, 85, 105, 0.3) !important;
   color: #e2e8f0 !important;
 }
 
-.hr-wizard-container.dark-mode .tab-button.active {
+.hrWizardContainer.darkMode .tab-button.active {
   background: rgba(59, 130, 246, 0.2) !important;
   color: #60a5fa !important;
   border-left: 4px solid #3b82f6;
 }
 
-.hr-wizard-container.dark-mode .hrwizard-back-btn {
+.hrWizardContainer.darkMode .hrwizard-back-btn {
   background: rgba(71, 85, 105, 0.9) !important;
   color: #e2e8f0 !important;
   border: 1px solid rgba(100, 116, 139, 0.3);
 }
 
-.hr-wizard-container.dark-mode .hrwizard-back-btn:hover {
+.hrWizardContainer.darkMode .hrwizard-back-btn:hover {
   background: rgba(100, 116, 139, 0.9) !important;
   color: #f1f5f9 !important;
   border-color: rgba(148, 163, 184, 0.4);
 }
 
-.hr-wizard-container.dark-mode .next-button,
-.hr-wizard-container.dark-mode .submit-button,
-.hr-wizard-container.dark-mode .back-button {
+.hrWizardContainer.darkMode .nextButton,
+.hrWizardContainer.darkMode .submitButton,
+.hrWizardContainer.darkMode .backButton {
   background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%) !important;
   box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
 }
 
-.hr-wizard-container.dark-mode .next-button:hover,
-.hr-wizard-container.dark-mode .submit-button:hover,
-.hr-wizard-container.dark-mode .back-button:hover {
+.hrWizardContainer.darkMode .nextButton:hover,
+.hrWizardContainer.darkMode .submitButton:hover,
+.hrWizardContainer.darkMode .backButton:hover {
   background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%) !important;
   box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
 }
 
-.hr-wizard-container.dark-mode .header-card {
+.hrWizardContainer.darkMode .headerCard {
   background-color: rgba(30, 41, 59, 0.9) !important;
   border: 1px solid rgba(71, 85, 105, 0.3);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
-.hr-wizard-container.dark-mode .main-title {
+.hrWizardContainer.darkMode .main-title {
   color: #e2e8f0 !important;
   text-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
 }
 
-.hr-wizard-container.dark-mode .sub-title {
+.hrWizardContainer.darkMode .sub-title {
   color: #cbd5e1 !important;
 }
 
-.hr-wizard-container.dark-mode .form-container {
+.hrWizardContainer.darkMode .formContainer {
   background-color: rgba(30, 41, 59, 0.95) !important;
   border: 1px solid rgba(71, 85, 105, 0.3);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
 
-.hr-wizard-container.dark-mode .section-title {
+.hrWizardContainer.darkMode .section-title {
   color: #60a5fa !important;
 }
 
-.hr-wizard-container.dark-mode .section-accent {
+.hrWizardContainer.darkMode .section-accent {
   background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%) !important;
 }
 
-.hr-wizard-container.dark-mode .form-label {
+.hrWizardContainer.darkMode .form-label {
   color: #cbd5e1 !important;
 }
 
-.hr-wizard-container.dark-mode .form-input,
-.hr-wizard-container.dark-mode input,
-.hr-wizard-container.dark-mode textarea,
-.hr-wizard-container.dark-mode select {
+.hrWizardContainer.darkMode .form-input,
+.hrWizardContainer.darkMode input,
+.hrWizardContainer.darkMode textarea,
+.hrWizardContainer.darkMode select {
   background-color: rgba(15, 23, 42, 0.8) !important;
   border: 2px solid rgba(71, 85, 105, 0.5) !important;
   color: #e2e8f0 !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-.hr-wizard-container.dark-mode .form-input:focus,
-.hr-wizard-container.dark-mode input:focus,
-.hr-wizard-container.dark-mode textarea:focus,
-.hr-wizard-container.dark-mode select:focus {
+.hrWizardContainer.darkMode .form-input:focus,
+.hrWizardContainer.darkMode input:focus,
+.hrWizardContainer.darkMode textarea:focus,
+.hrWizardContainer.darkMode select:focus {
   border-color: #3b82f6 !important;
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
   background-color: rgba(15, 23, 42, 0.9) !important;
 }
 
-.hr-wizard-container.dark-mode .form-input::placeholder,
-.hr-wizard-container.dark-mode input::placeholder,
-.hr-wizard-container.dark-mode textarea::placeholder {
+.hrWizardContainer.darkMode .form-input::placeholder,
+.hrWizardContainer.darkMode input::placeholder,
+.hrWizardContainer.darkMode textarea::placeholder {
   color: #64748b !important;
 }
 
 /* Dark Mode for Modals */
-.hr-wizard-container.dark-mode .validation-modal-content,
-.hr-wizard-container.dark-mode .loading-container {
+.hrWizardContainer.darkMode .validationModalContent,
+.hrWizardContainer.darkMode .loadingContainer {
   background: #1e293b !important;
   border: 1px solid rgba(71, 85, 105, 0.3);
 }
 
-.hr-wizard-container.dark-mode .validation-modal-header {
+.hrWizardContainer.darkMode .validationModalHeader {
   background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
 }
 
-.hr-wizard-container.dark-mode .validation-message,
-.hr-wizard-container.dark-mode .field-name {
+.hrWizardContainer.darkMode .validationMessage,
+.hrWizardContainer.darkMode .fieldName {
   color: #cbd5e1 !important;
 }
 
-.hr-wizard-container.dark-mode .missing-fields-container {
+.hrWizardContainer.darkMode .missingFieldsContainer {
   background: rgba(15, 23, 42, 0.8) !important;
   border: 1px solid rgba(71, 85, 105, 0.3) !important;
 }
 
-.hr-wizard-container.dark-mode .missing-field-item {
+.hrWizardContainer.darkMode .missingFieldItem {
   border-bottom: 1px solid rgba(71, 85, 105, 0.3) !important;
 }
 
-.hr-wizard-container.dark-mode .validation-section-info {
+.hrWizardContainer.darkMode .validationSectionInfo {
   background: rgba(15, 23, 42, 0.8) !important;
   border-left: 4px solid #3b82f6 !important;
 }
 
-.hr-wizard-container.dark-mode .section-label {
+.hrWizardContainer.darkMode .sectionLabel {
   color: #94a3b8 !important;
 }
 
-.hr-wizard-container.dark-mode .section-name {
+.hrWizardContainer.darkMode .sectionName {
   color: #60a5fa !important;
 }
 
-.hr-wizard-container.dark-mode .btn-go-to-section {
+.hrWizardContainer.darkMode .btnGoToSection {
   background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%) !important;
 }
 
-.hr-wizard-container.dark-mode .btn-go-to-section:hover {
+.hrWizardContainer.darkMode .btnGoToSection:hover {
   background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%) !important;
 }
 
-.hr-wizard-container.dark-mode .btn-close-validation {
+.hrWizardContainer.darkMode .btnCloseValidation {
   background: rgba(71, 85, 105, 0.8) !important;
   color: #cbd5e1 !important;
   border: 1px solid rgba(100, 116, 139, 0.5) !important;
 }
 
-.hr-wizard-container.dark-mode .btn-close-validation:hover {
+.hrWizardContainer.darkMode .btnCloseValidation:hover {
   background: rgba(100, 116, 139, 0.8) !important;
   border-color: rgba(148, 163, 184, 0.6) !important;
 }
 
-.hr-wizard-container.dark-mode .loading-overlay {
+.hrWizardContainer.darkMode .loadingOverlay {
   background: rgba(0, 0, 0, 0.8) !important;
 }
 
-.hr-wizard-container.dark-mode .loading-text h3 {
+.hrWizardContainer.darkMode .loadingText h3 {
   color: #e2e8f0 !important;
 }
 
-.hr-wizard-container.dark-mode .loading-text p {
+.hrWizardContainer.darkMode .loadingText p {
   color: #cbd5e1 !important;
 }
 
-.hr-wizard-container.dark-mode .progress-bar {
+.hrWizardContainer.darkMode .progressBar {
   background: rgba(71, 85, 105, 0.3) !important;
 }
 
-.hr-wizard-container.dark-mode .progress-fill {
+.hrWizardContainer.darkMode .progressFill {
   background: linear-gradient(90deg, #3b82f6, #60a5fa) !important;
 }
 
 /* Additional Dark Mode Styles for Form Elements */
 
 /* Radio Buttons */
-.hr-wizard-container.dark-mode input[type="radio"] {
+.hrWizardContainer.darkMode input[type="radio"] {
   background-color: #374151 !important;
   border: 2px solid #4b5563 !important;
   appearance: none;
@@ -1382,12 +1382,12 @@
   cursor: pointer;
 }
 
-.hr-wizard-container.dark-mode input[type="radio"]:checked {
+.hrWizardContainer.darkMode input[type="radio"]:checked {
   background-color: #3b82f6 !important;
   border-color: #60a5fa !important;
 }
 
-.hr-wizard-container.dark-mode input[type="radio"]:checked::before {
+.hrWizardContainer.darkMode input[type="radio"]:checked::before {
   content: '';
   width: 8px;
   height: 8px;
@@ -1402,210 +1402,210 @@
 /* Global checkbox styles removed - moved to specific component CSS files */
 
 /* Labels */
-.hr-wizard-container.dark-mode label {
+.hrWizardContainer.darkMode label {
   color: #e2e8f0 !important;
 }
 
 /* Tables */
-.hr-wizard-container.dark-mode table {
+.hrWizardContainer.darkMode table {
   background-color: #1e293b !important;
   border: 1px solid #374151 !important;
 }
 
-.hr-wizard-container.dark-mode th {
+.hrWizardContainer.darkMode th {
   background-color: #374151 !important;
   color: #e2e8f0 !important;
   border: 1px solid #4b5563 !important;
 }
 
-.hr-wizard-container.dark-mode td {
+.hrWizardContainer.darkMode td {
   background-color: #1e293b !important;
   color: #e2e8f0 !important;
   border: 1px solid #374151 !important;
 }
 
-.hr-wizard-container.dark-mode tbody tr:nth-child(even) td {
+.hrWizardContainer.darkMode tbody tr:nth-child(even) td {
   background-color: #2d3748 !important;
 }
 
 /* Specific selectors for Drug Use Details table */
-.hr-wizard-container.dark-mode .drug-use-table,
-.hr-wizard-container.dark-mode .drug-use-table th,
-.hr-wizard-container.dark-mode .drug-use-table td {
+.hrWizardContainer.darkMode .drug-use-table,
+.hrWizardContainer.darkMode .drug-use-table th,
+.hrWizardContainer.darkMode .drug-use-table td {
   background-color: #1e293b !important;
   color: #e2e8f0 !important;
   border: 1px solid #374151 !important;
 }
 
-.hr-wizard-container.dark-mode .drug-use-table input {
+.hrWizardContainer.darkMode .drug-use-table input {
   background-color: #374151 !important;
   color: #e2e8f0 !important;
   border: 1px solid #4b5563 !important;
 }
 
 /* Physical Examination Checklist */
-.hr-wizard-container.dark-mode .physical-checklist,
-.hr-wizard-container.dark-mode .checklist-row {
+.hrWizardContainer.darkMode .physical-checklist,
+.hrWizardContainer.darkMode .checklist-row {
   background-color: rgba(30, 41, 59, 0.8) !important;
   border: 1px solid #374151 !important;
 }
 
-.hr-wizard-container.dark-mode .checklist-header {
+.hrWizardContainer.darkMode .checklist-header {
   background-color: #374151 !important;
   color: #e2e8f0 !important;
 }
 
-.hr-wizard-container.dark-mode .checklist-title {
+.hrWizardContainer.darkMode .checklist-title {
   color: #e2e8f0 !important;
 }
 
-.hr-wizard-container.dark-mode .checklist-note {
+.hrWizardContainer.darkMode .checklist-note {
   color: #94a3b8 !important;
 }
 
-.hr-wizard-container.dark-mode .checklist-other-input {
+.hrWizardContainer.darkMode .checklist-other-input {
   background-color: #374151 !important;
   color: #e2e8f0 !important;
   border: 2px solid #4b5563 !important;
 }
 
-.hr-wizard-container.dark-mode .checklist-other-input:focus {
+.hrWizardContainer.darkMode .checklist-other-input:focus {
   border-color: #3b82f6 !important;
   background-color: rgba(15, 23, 42, 0.9) !important;
 }
 
 /* Vitals Row */
-.hr-wizard-container.dark-mode .vitals-row {
+.hrWizardContainer.darkMode .vitals-row {
   background-color: rgba(30, 41, 59, 0.8) !important;
   border: 1px solid #374151 !important;
 }
 
-.hr-wizard-container.dark-mode .vitals-input {
+.hrWizardContainer.darkMode .vitals-input {
   background-color: #374151 !important;
   color: #e2e8f0 !important;
   border: 2px solid #4b5563 !important;
 }
 
-.hr-wizard-container.dark-mode .vitals-input:focus {
+.hrWizardContainer.darkMode .vitals-input:focus {
   border-color: #3b82f6 !important;
   background-color: rgba(15, 23, 42, 0.9) !important;
 }
 
 /* Detailed Findings Section */
-.hr-wizard-container.dark-mode .detailed-findings-section {
+.hrWizardContainer.darkMode .detailed-findings-section {
   background-color: rgba(30, 41, 59, 0.8) !important;
   border: 1px solid #374151 !important;
 }
 
-.hr-wizard-container.dark-mode .detailed-findings-textarea {
+.hrWizardContainer.darkMode .detailed-findings-textarea {
   background-color: #374151 !important;
   color: #e2e8f0 !important;
   border: 2px solid #4b5563 !important;
 }
 
-.hr-wizard-container.dark-mode .detailed-findings-textarea:focus {
+.hrWizardContainer.darkMode .detailed-findings-textarea:focus {
   border-color: #3b82f6 !important;
   background-color: rgba(15, 23, 42, 0.9) !important;
 }
 
 /* Section Containers */
-.hr-wizard-container.dark-mode .section,
-.hr-wizard-container.dark-mode .form-section,
-.hr-wizard-container.dark-mode .assessment-section,
-.hr-wizard-container.dark-mode .drugs-section,
-.hr-wizard-container.dark-mode .psychiatric-section,
-.hr-wizard-container.dark-mode .tb-section,
-.hr-wizard-container.dark-mode .physical-section,
-.hr-wizard-container.dark-mode .vitals-section,
-.hr-wizard-container.dark-mode .examination-section {
+.hrWizardContainer.darkMode .section,
+.hrWizardContainer.darkMode .form-section,
+.hrWizardContainer.darkMode .assessment-section,
+.hrWizardContainer.darkMode .drugs-section,
+.hrWizardContainer.darkMode .psychiatric-section,
+.hrWizardContainer.darkMode .tb-section,
+.hrWizardContainer.darkMode .physical-section,
+.hrWizardContainer.darkMode .vitals-section,
+.hrWizardContainer.darkMode .examination-section {
   background-color: rgba(30, 41, 59, 0.8) !important;
   border: 1px solid #374151 !important;
 }
 
 /* Section Titles */
-.hr-wizard-container.dark-mode .section-title,
-.hr-wizard-container.dark-mode h3,
-.hr-wizard-container.dark-mode h4 {
+.hrWizardContainer.darkMode .section-title,
+.hrWizardContainer.darkMode h3,
+.hrWizardContainer.darkMode h4 {
   color: #e2e8f0 !important;
 }
 
 /* Photo Upload Section */
-.hr-wizard-container.dark-mode .photo-upload-container,
-.hr-wizard-container.dark-mode .photo-upload-area {
+.hrWizardContainer.darkMode .photo-upload-container,
+.hrWizardContainer.darkMode .photo-upload-area {
   background-color: rgba(30, 41, 59, 0.8) !important;
   border: 2px dashed #4b5563 !important;
 }
 
-.hr-wizard-container.dark-mode .photo-upload-area:hover {
+.hrWizardContainer.darkMode .photo-upload-area:hover {
   border-color: #3b82f6 !important;
   background-color: rgba(15, 23, 42, 0.9) !important;
 }
 
-.hr-wizard-container.dark-mode .upload-text {
+.hrWizardContainer.darkMode .upload-text {
   color: #94a3b8 !important;
 }
 
 /* Final Remarks Section */
-.hr-wizard-container.dark-mode .final-remarks-container {
+.hrWizardContainer.darkMode .final-remarks-container {
   background-color: rgba(30, 41, 59, 0.8) !important;
   border: 1px solid #374151 !important;
 }
 
 /* Radio Group Styling */
-.hr-wizard-container.dark-mode .radio-group label {
+.hrWizardContainer.darkMode .radio-group label {
   color: #e2e8f0 !important;
 }
 
 /* Global checkbox group styles removed - moved to specific component CSS files */
 
 /* Text Field Styling */
-.hr-wizard-container.dark-mode .text-field,
-.hr-wizard-container.dark-mode .input-field {
+.hrWizardContainer.darkMode .text-field,
+.hrWizardContainer.darkMode .input-field {
   background-color: #374151 !important;
   color: #e2e8f0 !important;
   border: 2px solid #4b5563 !important;
 }
 
-.hr-wizard-container.dark-mode .text-field:focus,
-.hr-wizard-container.dark-mode .input-field:focus {
+.hrWizardContainer.darkMode .text-field:focus,
+.hrWizardContainer.darkMode .input-field:focus {
   border-color: #3b82f6 !important;
   background-color: rgba(15, 23, 42, 0.9) !important;
 }
 
 /* Textarea Field Styling */
-.hr-wizard-container.dark-mode .textarea-field {
+.hrWizardContainer.darkMode .textarea-field {
   background-color: #374151 !important;
   color: #e2e8f0 !important;
   border: 2px solid #4b5563 !important;
 }
 
-.hr-wizard-container.dark-mode .textarea-field:focus {
+.hrWizardContainer.darkMode .textarea-field:focus {
   border-color: #3b82f6 !important;
   background-color: rgba(15, 23, 42, 0.9) !important;
 }
 
 /* Override inline styles for drug history table */
-.hr-wizard-container.dark-mode .drugs-grid div[style*="backgroundColor: #f8f9ff"] {
+.hrWizardContainer.darkMode .drugs-grid div[style*="backgroundColor: #f8f9ff"] {
   background-color: #374151 !important;
 }
 
-.hr-wizard-container.dark-mode .drugs-grid div[style*="color: #3D52A0"] {
+.hrWizardContainer.darkMode .drugs-grid div[style*="color: #3D52A0"] {
   color: #e2e8f0 !important;
 }
 
-.hr-wizard-container.dark-mode .drugs-grid div[style*="border: 2px solid #e8ecf5"],
-.hr-wizard-container.dark-mode .drugs-grid div[style*="borderBottom: 2px solid #e8ecf5"],
-.hr-wizard-container.dark-mode .drugs-grid div[style*="borderBottom: 1px solid #e8ecf5"],
-.hr-wizard-container.dark-mode .drugs-grid div[style*="borderRight: 1px solid #e8ecf5"] {
+.hrWizardContainer.darkMode .drugs-grid div[style*="border: 2px solid #e8ecf5"],
+.hrWizardContainer.darkMode .drugs-grid div[style*="borderBottom: 2px solid #e8ecf5"],
+.hrWizardContainer.darkMode .drugs-grid div[style*="borderBottom: 1px solid #e8ecf5"],
+.hrWizardContainer.darkMode .drugs-grid div[style*="borderRight: 1px solid #e8ecf5"] {
   border-color: #4b5563 !important;
 }
 
-.hr-wizard-container.dark-mode .drugs-grid div[style*="color: #666"] {
+.hrWizardContainer.darkMode .drugs-grid div[style*="color: #666"] {
   color: #94a3b8 !important;
 }
 
 /* Clear Form Confirmation Modal */
-.clear-form-modal-overlay {
+.clearFormModalOverlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -1620,7 +1620,7 @@
   animation: fadeIn 0.3s ease-out;
 }
 
-.clear-form-modal-content {
+.clearFormModalContent {
   background: white;
   border-radius: 20px;
   padding: 0;
@@ -1631,7 +1631,7 @@
   overflow: hidden;
 }
 
-.clear-form-modal-header {
+.clearFormModalHeader {
   background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
   color: white;
   padding: 24px 32px;
@@ -1640,23 +1640,23 @@
   gap: 16px;
 }
 
-.clear-form-warning-icon {
+.clearFormWarningIcon {
   font-size: 32px;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
 }
 
-.clear-form-modal-header h3 {
+.clearFormModalHeader h3 {
   margin: 0;
   font-size: 24px;
   font-weight: 700;
   letter-spacing: 0.5px;
 }
 
-.clear-form-modal-body {
+.clearFormModalBody {
   padding: 32px;
 }
 
-.clear-form-message {
+.clearFormMessage {
   font-size: 18px;
   color: #374151;
   margin: 0 0 24px 0;
@@ -1664,7 +1664,7 @@
   font-weight: 500;
 }
 
-.clear-form-warning {
+.clearFormWarning {
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -1674,14 +1674,14 @@
   line-height: 1.5;
 }
 
-.warning-bullet {
+.warningBullet {
   color: #dc2626;
   font-weight: bold;
   font-size: 18px;
   margin-top: 2px;
 }
 
-.clear-form-modal-actions {
+.clearFormModalActions {
   display: flex;
   gap: 16px;
   justify-content: flex-end;
@@ -1690,7 +1690,7 @@
   border-top: 1px solid #e5e7eb;
 }
 
-.btn-cancel-clear {
+.btnCancelClear {
   padding: 14px 28px;
   background: #6b7280;
   color: white;
@@ -1703,13 +1703,13 @@
   letter-spacing: 0.3px;
 }
 
-.btn-cancel-clear:hover {
+.btnCancelClear:hover {
   background: #4b5563;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
 }
 
-.btn-confirm-clear {
+.btnConfirmClear {
   padding: 14px 28px;
   background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
   color: white;
@@ -1723,14 +1723,14 @@
   box-shadow: 0 4px 15px rgba(220, 38, 38, 0.25);
 }
 
-.btn-confirm-clear:hover {
+.btnConfirmClear:hover {
   background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
 }
 
 /* Success Modal Styles */
-.success-modal-overlay {
+.successModalOverlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -1745,7 +1745,7 @@
   animation: fadeIn 0.3s ease-out;
 }
 
-.success-modal-content {
+.successModalContent {
   background: white;
   border-radius: 20px;
   padding: 0;
@@ -1756,7 +1756,7 @@
   overflow: hidden;
 }
 
-.success-modal-header {
+.successModalHeader {
   background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
   color: white;
   padding: 24px 32px;
@@ -1765,23 +1765,23 @@
   gap: 16px;
 }
 
-.success-icon {
+.successIcon {
   font-size: 32px;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
 }
 
-.success-modal-header h3 {
+.successModalHeader h3 {
   margin: 0;
   font-size: 24px;
   font-weight: 700;
   letter-spacing: 0.5px;
 }
 
-.success-modal-body {
+.successModalBody {
   padding: 32px;
 }
 
-.success-message {
+.successMessage {
   font-size: 18px;
   color: #374151;
   margin: 0;
@@ -1789,7 +1789,7 @@
   font-weight: 500;
 }
 
-.success-modal-actions {
+.successModalActions {
   display: flex;
   gap: 16px;
   justify-content: flex-end;
@@ -1798,7 +1798,7 @@
   border-top: 1px solid #e5e7eb;
 }
 
-.btn-success-ok {
+.btnSuccessOk {
   padding: 14px 28px;
   background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
   color: white;
@@ -1812,7 +1812,7 @@
   box-shadow: 0 4px 15px rgba(34, 197, 94, 0.25);
 }
 
-.btn-success-ok:hover {
+.btnSuccessOk:hover {
   background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
@@ -1839,63 +1839,63 @@
 }
 
 /* Dark Mode Styles for HR Wizard */
-.hr-wizard-container.dark-mode .clear-form-button {
+.hrWizardContainer.darkMode .clearFormButton {
   background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
   border: 1px solid rgba(220, 38, 38, 0.3);
 }
 
-.hr-wizard-container.dark-mode .clear-form-button:hover {
+.hrWizardContainer.darkMode .clearFormButton:hover {
   background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
   border-color: rgba(239, 68, 68, 0.4);
 }
 
-.hr-wizard-container.dark-mode .auto-save-indicator {
+.hrWizardContainer.darkMode .autoSaveIndicator {
   background: rgba(34, 197, 94, 0.8);
   border: 1px solid rgba(34, 197, 94, 0.3);
 }
 
-.hr-wizard-container.dark-mode .clear-form-modal-content {
+.hrWizardContainer.darkMode .clearFormModalContent {
   background: #1f2937;
   border: 1px solid rgba(75, 85, 99, 0.3);
 }
 
-.hr-wizard-container.dark-mode .clear-form-modal-header {
+.hrWizardContainer.darkMode .clearFormModalHeader {
   background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
 }
 
-.hr-wizard-container.dark-mode .clear-form-message {
+.hrWizardContainer.darkMode .clearFormMessage {
   color: #e5e7eb;
 }
 
-.hr-wizard-container.dark-mode .clear-form-warning {
+.hrWizardContainer.darkMode .clearFormWarning {
   color: #9ca3af;
 }
 
-.hr-wizard-container.dark-mode .clear-form-modal-actions {
+.hrWizardContainer.darkMode .clearFormModalActions {
   background: #111827;
   border-top: 1px solid rgba(75, 85, 99, 0.3);
 }
 
-.hr-wizard-container.dark-mode .btn-cancel-clear {
+.hrWizardContainer.darkMode .btnCancelClear {
   background: #4b5563;
   border: 1px solid rgba(107, 114, 128, 0.3);
 }
 
-.hr-wizard-container.dark-mode .btn-cancel-clear:hover {
+.hrWizardContainer.darkMode .btnCancelClear:hover {
   background: #6b7280;
   border-color: rgba(156, 163, 175, 0.4);
 }
 
-.hr-wizard-container.dark-mode .success-modal-content {
+.hrWizardContainer.darkMode .successModalContent {
   background: #1f2937;
   border: 1px solid rgba(75, 85, 99, 0.3);
 }
 
-.hr-wizard-container.dark-mode .success-message {
+.hrWizardContainer.darkMode .successMessage {
   color: #e5e7eb;
 }
 
-.hr-wizard-container.dark-mode .success-modal-actions {
+.hrWizardContainer.darkMode .successModalActions {
   background: #111827;
   border-top: 1px solid rgba(75, 85, 99, 0.3);
 }

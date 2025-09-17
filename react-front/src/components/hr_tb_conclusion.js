@@ -1,5 +1,5 @@
 import React from 'react';
-import '../css/hr_tb_conclusion.css';
+import styles from '../css-isolated/hr_tb_conclusion.module.css';
 
 
 function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
@@ -49,42 +49,42 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
   };
 
   return (
-    <div className="form-container">
+    <div className={styles.formContainer}>
       <form onSubmit={handleSubmit} autoComplete="off">
         {/* Header (keep only one instance) */}
         {/* The header is rendered by the wizard, so remove it here */}
-        <div className="tb-conclusion-body">
-            <div className="tb-conclusion-figure">
+        <div className={styles.tbConclusionBody}>
+            <div className={styles.tbConclusionFigure}>
               {/* Placeholder for body figure images */}
-              <div className="tb-figure-imgs">
-                <img src="/body-front.png" alt="Body front" className="tb-figure-img" />
-                <img src="/body-back.png" alt="Body back" className="tb-figure-img" />
+              <div className={styles.tbFigureImgs}>
+                <img src="/body-front.png" alt="Body front" className={styles.tbFigureImg} />
+                <img src="/body-back.png" alt="Body back" className={styles.tbFigureImg} />
               </div>
-              <div className="tb-figure-findings">
+              <div className={styles.tbFigureFindings}>
                 <label><input type="checkbox" checked={findings.noInjury} onChange={e => handleFindings('noInjury', e.target.checked)} /> No signs of external physical injury</label>
                 <label><input type="checkbox" checked={findings.noMarkings} onChange={e => handleFindings('noMarkings', e.target.checked)} /> No skin markings or unusual piercings</label>
               </div>
             </div>
-            <div className="tb-conclusion-details">
-              <div className="tb-conclusion-section">
+            <div className={styles.tbConclusionDetails}>
+              <div className={styles.tbConclusionSection}>
                 <label><input type="checkbox" checked={conclusion} onChange={handleConclusion} /> Practically healthy</label>
               </div>
-              <div className="tb-conclusion-section">
+              <div className={styles.tbConclusionSection}>
                 <label>For further examination/evaluation:</label>
-                <div className="tb-checkbox-row">
+                <div className={styles.tbCheckboxRow}>
                   <label><input type="checkbox" checked={furtherExam.sbirt} onChange={e => handleFurtherExam('sbirt', e.target.checked)} /> SBIRT</label>
                   <label><input type="checkbox" checked={furtherExam.philpen} onChange={e => handleFurtherExam('philpen', e.target.checked)} /> PhilPEN</label>
                   <label><input type="checkbox" checked={furtherExam.neuro} onChange={e => handleFurtherExam('neuro', e.target.checked)} /> Neuro-Psychiatric Evaluation</label>
                   <label><input type="checkbox" checked={furtherExam.allegation} onChange={e => handleFurtherExam('allegation', e.target.checked)} /> Further documentation of Allegation of Ill-Treatment</label>
                 </div>
               </div>
-              <div className="tb-conclusion-section">
+              <div className={styles.tbConclusionSection}>
                 <label>Other impressions if not practically healthy:</label>
-                <input type="text" className="tb-impression-input" value={impressions[0]} onChange={e => handleImpression(0, e.target.value)} placeholder="..." />
+                <input type="text" className={styles.tbImpressionInput} value={impressions[0]} onChange={e => handleImpression(0, e.target.value)} placeholder="..." />
               </div>
-              <div className="tb-conclusion-section">
+              <div className={styles.tbConclusionSection}>
                 <label>Recommendation:</label>
-                <div className="tb-checkbox-row">
+                <div className={styles.tbCheckboxRow}>
                   {recommendationOptions.map(opt => (
                     <label key={opt.key}>
                       <input

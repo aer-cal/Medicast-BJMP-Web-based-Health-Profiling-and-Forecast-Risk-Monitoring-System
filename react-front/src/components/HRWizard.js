@@ -7,7 +7,7 @@ import DrugsHistory from './hr_drugs_history';
 import PhysicalExamination from './hr_physical_examination';
 import TBScreening from './hr_tb_screening';
 import TBConclusion from './hr_tb_conclusion';
-import '../css/hr_wizard.css';
+import styles from '../css-isolated/hr_wizard.module.css';
 
 const formSteps = [
   { key: 'basic', label: 'PDL Information', component: PDLHealthRecord },
@@ -1085,25 +1085,25 @@ function HRWizard() {
   };
 
   return (
-    <div className="hr-wizard-container dark-mode">
+    <div className={`${styles.hrWizardContainer} ${styles.darkMode}`}>
       {/* System Header - Same as JBR Wizard */}
-      <header className="system-header">
-        <div className="header-left">
-          <div className="system-logo">
-            <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className="system-logo-img" />
-            <div className="system-title">
+      <header className={styles.systemHeader}>
+        <div className={styles.headerLeft}>
+          <div className={styles.systemLogo}>
+            <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className={styles.systemLogoImg} />
+            <div className={styles.systemTitle}>
               <h1>BJMP Management System</h1>
               <p>Bureau of Jail Management and Penology</p>
             </div>
           </div>
         </div>
-        <div className="header-right">
-          <div className="system-info">
-            <div className="system-time">{currentTime.toLocaleTimeString()}</div>
-            <div className="system-user">Administrator</div>
+        <div className={styles.headerRight}>
+          <div className={styles.systemInfo}>
+            <div className={styles.systemTime}>{currentTime.toLocaleTimeString()}</div>
+            <div className={styles.systemUser}>Administrator</div>
           </div>
-          <div className="profile-section">
-            <div className="profile-icon">
+          <div className={styles.profileSection}>
+            <div className={styles.profileIcon}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
                 <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16 14 12 14Z" fill="currentColor"/>
@@ -1115,27 +1115,27 @@ function HRWizard() {
 
       {/* Auto-save indicator */}
       {!isEditMode && showAutoSaveIndicator && (
-        <div className="auto-save-indicator">
-          <span className="auto-save-icon">💾</span>
-          <span className="auto-save-text">Auto-saved</span>
+        <div className={styles.autoSaveIndicator}>
+          <span className={styles.autoSaveIcon}>💾</span>
+          <span className={styles.autoSaveText}>Auto-saved</span>
         </div>
       )}
       
       {/* HR Content Wrapper - Match JBR wizard layout */}
-      <div className="hr-content-wrapper">
+      <div className={styles.hrContentWrapper}>
         {/* Sidebar Navigation - Match JBR wizard structure */}
-        <aside className="sidebar">
-          <div className="sidebar-section">
-            <div className="sidebar-title">Navigation</div>
-            <ul className="sidebar-menu">
-              <li className="sidebar-item">
+        <aside className={styles.sidebar}>
+          <div className={styles.sidebarSection}>
+            <div className={styles.sidebarTitle}>Navigation</div>
+            <ul className={styles.sidebarMenu}>
+              <li className={styles.sidebarItem}>
                 <button
                   type="button"
-                  className="sidebar-link"
+                  className={styles.sidebarLink}
                   onClick={() => navigate('/')}
                   title="Home"
                 >
-                  <svg className="sidebar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.5523 5.44772 21 6 21H9M19 10L21 12M19 10V20C19 20.5523 18.5523 21 18 21H15M9 21C9.55228 21 10 20.5523 10 20V16C10 15.4477 10.4477 15 11 15H13C13.5523 15 14 15.4477 14 16V20C14 20.5523 14.4477 21 15 21M9 21H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                   Home
@@ -1144,17 +1144,17 @@ function HRWizard() {
             </ul>
           </div>
           
-          <div className="sidebar-section">
-            <div className="sidebar-title">Health Record Steps</div>
-            <ul className="sidebar-menu">
+          <div className={styles.sidebarSection}>
+            <div className={styles.sidebarTitle}>Health Record Steps</div>
+            <ul className={styles.sidebarMenu}>
               {formSteps.map((stepObj, idx) => (
-                <li key={stepObj.key} className="sidebar-item">
+                <li key={stepObj.key} className={styles.sidebarItem}>
                   <button
                     type="button"
-                    className={`sidebar-link${step === idx ? ' active' : ''}`}
+                    className={`${styles.sidebarLink}${step === idx ? ` ${styles.active}` : ''}`}
                     onClick={() => setStep(idx)}
                   >
-                    <svg className="sidebar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       {idx === 0 && (
                         <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12ZM12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" stroke="currentColor" strokeWidth="2"/>
                       )}
@@ -1186,23 +1186,23 @@ function HRWizard() {
         </aside>
 
         {/* Main Content Area - Match JBR wizard */}
-        <main className="main-content">
-          <div className="content-header">
-            <h1 className="page-title">PDL Health Record - {formSteps[step].label}</h1>
-            <p className="page-subtitle">Complete the health record information step by step</p>
+        <main className={styles.mainContent}>
+          <div className={styles.contentHeader}>
+            <h1 className={styles.pageTitle}>PDL Health Record - {formSteps[step].label}</h1>
+            <p className={styles.pageSubtitle}>Complete the health record information step by step</p>
           </div>
 
-          <div className="form-container">
+          <div className={styles.formContainer}>
             <CurrentForm
               values={formState[currentKey] || {}}
               onChange={handleFormChange}
               isDarkMode={true}
             />
-            <div className="hrwizard-nav-btns jbr-nav-buttons">
+            <div className={`${styles.hrwizardNavBtns} ${styles.jbrNavButtons}`}>
               {!isEditMode && (
                 <button 
                   onClick={clearFormData} 
-                  className="clear-form-button"
+                  className={styles.clearFormButton}
                   title="Clear all form data"
                 >
                   Clear Form
@@ -1214,7 +1214,7 @@ function HRWizard() {
                 {step > 0 && (
                   <button 
                     onClick={handleBack} 
-                    className="back-button"
+                    className={styles.backButton}
                     title="Go to previous step"
                     style={{ 
                       borderTopRightRadius: 0, 
@@ -1231,7 +1231,7 @@ function HRWizard() {
                 {step < formSteps.length - 1 ? (
                   <button 
                     onClick={handleNext} 
-                    className="next-button"
+                    className={styles.nextButton}
                     style={{ 
                       borderTopLeftRadius: step > 0 ? 0 : 14, 
                       borderBottomLeftRadius: step > 0 ? 0 : 14,
@@ -1244,7 +1244,7 @@ function HRWizard() {
                 ) : (
                   <button 
                     onClick={handleFinalSubmit} 
-                    className="submit-button"
+                    className={styles.submitButton}
                     disabled={isSubmitting}
                     style={{ 
                       borderTopLeftRadius: step > 0 ? 0 : 14, 
@@ -1263,15 +1263,15 @@ function HRWizard() {
 
       {/* Loading Overlay */}
       {isSubmitting && (
-        <div className="loading-overlay">
-          <div className="loading-container">
-            <div className="loading-spinner-large"></div>
-            <div className="loading-text">
+        <div className={styles.loadingOverlay}>
+          <div className={styles.loadingContainer}>
+            <div className={styles.loadingSpinnerLarge}></div>
+            <div className={styles.loadingText}>
               <h3>{isEditMode ? 'Updating Health Record...' : 'Submitting Health Record...'}</h3>
               <p>Please wait while we process your data</p>
-              <div className="loading-progress">
-                <div className="progress-bar">
-                  <div className="progress-fill"></div>
+              <div className={styles.loadingProgress}>
+                <div className={styles.progressBar}>
+                  <div className={styles.progressFill}></div>
                 </div>
               </div>
             </div>
@@ -1281,41 +1281,41 @@ function HRWizard() {
 
       {/* Validation Modal */}
       {showValidationModal && (
-        <div className="validation-modal-overlay">
-          <div className="validation-modal-content">
-            <div className="validation-modal-header">
-              <div className="validation-warning-icon">⚠️</div>
+        <div className={styles.validationModalOverlay}>
+          <div className={styles.validationModalContent}>
+            <div className={styles.validationModalHeader}>
+              <div className={styles.validationWarningIcon}>⚠️</div>
               <h3>Required Fields Missing</h3>
             </div>
-            <div className="validation-modal-body">
-              <div className="validation-message">
+            <div className={styles.validationModalBody}>
+              <div className={styles.validationMessage}>
                 Please fill in the following required fields:
               </div>
-              <div className="validation-section-info">
-                <span className="section-label">Section:</span>
-                <span className="section-name">{missingFields[0]?.section}</span>
+              <div className={styles.validationSectionInfo}>
+                <span className={styles.sectionLabel}>Section:</span>
+                <span className={styles.sectionName}>{missingFields[0]?.section}</span>
               </div>
-              <div className="missing-fields-container">
-                <ul className="missing-fields-list">
+              <div className={styles.missingFieldsContainer}>
+                <ul className={styles.missingFieldsList}>
                   {missingFields.map((field, index) => (
-                    <li key={index} className="missing-field-item">
-                      <span className="field-bullet">•</span>
-                      <span className="field-name">{field.field}</span>
+                    <li key={index} className={styles.missingFieldItem}>
+                      <span className={styles.fieldBullet}>•</span>
+                      <span className={styles.fieldName}>{field.field}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
-            <div className="validation-modal-actions">
+            <div className={styles.validationModalActions}>
               <button 
                 onClick={() => goToSection(missingFields[0]?.section)}
-                className="btn-go-to-section"
+                className={styles.btnGoToSection}
               >
                 Go to {missingFields[0]?.section}
               </button>
               <button 
                 onClick={() => setShowValidationModal(false)}
-                className="btn-close-validation"
+                className={styles.btnCloseValidation}
               >
                 Cancel
               </button>
@@ -1326,18 +1326,18 @@ function HRWizard() {
 
       {/* Success Modal */}
       {showSuccessModal && (
-        <div className="success-modal-overlay">
-          <div className="success-modal-content">
-            <div className="success-modal-header">
-              <div className="success-icon">✅</div>
+        <div className={styles.successModalOverlay}>
+          <div className={styles.successModalContent}>
+            <div className={styles.successModalHeader}>
+              <div className={styles.successIcon}>✅</div>
               <h3>{successTitle}</h3>
             </div>
-            <div className="success-modal-body">
-              <p className="success-message">{successMessage}</p>
+            <div className={styles.successModalBody}>
+              <p className={styles.successMessage}>{successMessage}</p>
             </div>
-            <div className="success-modal-actions">
+            <div className={styles.successModalActions}>
               <button 
-                className="btn-success-ok"
+                className={styles.btnSuccessOk}
                 onClick={handleSuccessModalOk}
               >
                 OK
@@ -1349,34 +1349,34 @@ function HRWizard() {
 
       {/* Clear Form Confirmation Modal */}
       {clearFormModal.show && (
-        <div className="clear-form-modal-overlay">
-          <div className="clear-form-modal-content">
-            <div className="clear-form-modal-header">
-              <div className="clear-form-warning-icon">⚠️</div>
+        <div className={styles.clearFormModalOverlay}>
+          <div className={styles.clearFormModalContent}>
+            <div className={styles.clearFormModalHeader}>
+              <div className={styles.clearFormWarningIcon}>⚠️</div>
               <h3>Clear All Form Data</h3>
             </div>
-            <div className="clear-form-modal-body">
-              <p className="clear-form-message">
+            <div className={styles.clearFormModalBody}>
+              <p className={styles.clearFormMessage}>
                 Are you sure you want to clear all form data? This action cannot be undone.
               </p>
-              <div className="clear-form-warning">
-                <span className="warning-bullet">•</span>
+              <div className={styles.clearFormWarning}>
+                <span className={styles.warningBullet}>•</span>
                 <span>All entered information will be permanently lost</span>
               </div>
-              <div className="clear-form-warning">
-                <span className="warning-bullet">•</span>
+              <div className={styles.clearFormWarning}>
+                <span className={styles.warningBullet}>•</span>
                 <span>You will need to start over from the beginning</span>
               </div>
             </div>
-            <div className="clear-form-modal-actions">
+            <div className={styles.clearFormModalActions}>
               <button 
-                className="btn-cancel-clear"
+                className={styles.btnCancelClear}
                 onClick={cancelClearFormData}
               >
                 Cancel
               </button>
               <button 
-                className="btn-confirm-clear"
+                className={styles.btnConfirmClear}
                 onClick={confirmClearFormData}
               >
                 Clear Form

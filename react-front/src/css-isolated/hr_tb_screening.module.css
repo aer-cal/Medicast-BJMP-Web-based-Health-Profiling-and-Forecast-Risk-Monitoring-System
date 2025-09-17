@@ -1,13 +1,13 @@
 /* TB Screening Styles */
 
-.tb-container {
+.tbContainer {
     min-height: 100vh;
     background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 50%, #EDE8F5 100%);
     padding: 20px 40px 20px 40px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   
-  .back-button {
+  .backButton {
     position: absolute;
     top: 24px;
     left: 300px;
@@ -27,19 +27,19 @@
     font-weight: 500;
   }
   
-  .back-button:hover {
+  .backButton:hover {
     background-color: rgba(112, 145, 230, 0.9);
     transform: translateY(-2px);
     box-shadow: 0 12px 35px rgba(61, 82, 160, 0.3);
   }
   
-  .header-container {
+  .headerContainer {
     text-align: center;
     margin-bottom: 40px;
     padding-top: 40px;
   }
   
-  .header-card {
+  .headerCard {
     display: inline-block;
     padding: 20px 40px;
     background-color: rgba(255, 255, 255, 0.8);
@@ -49,7 +49,7 @@
     border: 1px solid rgba(173, 187, 212, 0.2);
   }
   
-  .main-title {
+  .mainTitle {
     color: #3D52A0;
     margin: 0 0 8px 0;
     font-size: 32px;
@@ -57,7 +57,7 @@
     letter-spacing: -0.5px;
   }
   
-  .sub-title {
+  .subTitle {
     color: #7091E6;
     margin: 0;
     font-size: 26px;
@@ -130,7 +130,7 @@
     transform: translateX(4px);
   }
   
-  .tb-form-container {
+  .tb-formContainer {
     max-width: 1400px;
     margin: 0 auto;
     background-color: rgba(255, 255, 255, 0.95);
@@ -141,7 +141,7 @@
     backdrop-filter: blur(20px);
   }
   
-  .tb-checklist {
+  .tbChecklist {
     margin-bottom: 32px;
     border: 1px solid #e8ecf5;
     border-radius: 16px;
@@ -151,7 +151,7 @@
   }
   
   
-  .tb-row {
+  .tbRow {
     display: flex;
     align-items: flex-start;
     padding: 10px 24px;
@@ -159,7 +159,7 @@
     font-size: 15px;
   }
   
-  .tb-header-row {
+  .tbHeaderRow {
     background: #f4f6fb;
     font-weight: 600;
     color: #3D52A0;
@@ -169,45 +169,45 @@
     border-bottom: 1px solid #e8ecf5;
   }
   
-  .tb-radio-header {
+  .tbRadio-header {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 60px;
   }
   
-  .tb-row:last-child {
+  .tbRow:last-child {
     border-bottom: none;
   }
   
-  .tb-label {
+  .tbLabel {
     flex: 1 1 0;
     min-width: 0;
     display: flex;
     flex-direction: column;
   }
   
-  .tb-note {
+  .tbNote {
     color: #666;
     font-size: 13px;
     font-style: italic;
     margin-left: 4px;
   }
   
-  .tb-radio {
+  .tbRadio {
     width: 60px;
     display: flex;
     justify-content: center;
     align-items: flex-start;
   }
   
-  .tb-radio input[type="radio"] {
+  .tbRadio input[type="radio"] {
     vertical-align: baseline;
     position: relative;
     top: 3px;
   }
   
-  .tb-input {
+  .tbInput {
     width: 100%;
     margin-top: 6px;
     padding: 8px 10px;
@@ -222,18 +222,18 @@
     transition: border-color 0.2s;
   }
   
-  .tb-input:focus {
+  .tbInput:focus {
     border-color: #7091E6;
   }
   
-  .tb-remarks-results {
+  .tbRemarksResults {
     display: flex;
     gap: 40px;
     margin-bottom: 32px;
     flex-wrap: wrap;
   }
   
-  .tb-remarks, .tb-final-result {
+  .tbRemarks, .tbFinalResult {
     flex: 1 1 300px;
     background: #f8f9ff;
     border-radius: 12px;
@@ -242,14 +242,14 @@
     box-shadow: 0 2px 8px rgba(61, 82, 160, 0.04);
   }
   
-  .tb-checkbox-row {
+  .tbCheckboxRow {
     display: flex;
     flex-direction: column;
     gap: 10px;
     margin-top: 10px;
   }
   
-  .tb-info-box {
+  .tbInfoBox {
     background: #f8f9ff;
     border: 1px solid #e8ecf5;
     border-radius: 16px;
@@ -287,16 +287,16 @@
   
   /* Responsive Design */
   @media (max-width: 1200px) {
-    .tb-form-container {
+    .tb-formContainer {
       padding: 30px;
     }
   }
   
   @media (max-width: 768px) {
-    .tb-container {
+    .tbContainer {
       padding: 20px;
     }
-    .back-button {
+    .backButton {
       left: 20px;
     }
     .tab-navigation {
@@ -318,36 +318,36 @@
     .tab-navigation.open {
       left: 0;
     }
-    .tb-form-container {
+    .tb-formContainer {
       padding: 20px;
       margin: 10px;
     }
-    .header-card {
+    .headerCard {
       padding: 15px 25px;
     }
-    .main-title {
+    .mainTitle {
       font-size: 24px;
     }
-    .sub-title {
+    .subTitle {
       font-size: 20px;
     }
   }
   
   /* Dark Mode Styles */
-  .hr-wizard-container.dark-mode .tb-container {
+  .hr-wizard-container.dark-mode .tbContainer {
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
   }
   
-  .hr-wizard-container.dark-mode .header-card {
+  .hr-wizard-container.dark-mode .headerCard {
     background-color: rgba(45, 55, 72, 0.8);
     border: 1px solid rgba(107, 114, 128, 0.3);
   }
   
-  .hr-wizard-container.dark-mode .main-title {
+  .hr-wizard-container.dark-mode .mainTitle {
     color: #e2e8f0;
   }
   
-  .hr-wizard-container.dark-mode .sub-title {
+  .hr-wizard-container.dark-mode .subTitle {
     color: #a0aec0;
   }
   
@@ -355,75 +355,75 @@
     background: linear-gradient(180deg, #2d3748 0%, #4a5568 100%);
   }
   
-  .hr-wizard-container.dark-mode .tb-form-container {
+  .hr-wizard-container.dark-mode .tb-formContainer {
     background-color: rgba(45, 55, 72, 0.95);
     border: 1px solid rgba(107, 114, 128, 0.25);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 25px rgba(0, 0, 0, 0.2);
   }
   
-  .hr-wizard-container.dark-mode .tb-checklist {
+  .hr-wizard-container.dark-mode .tbChecklist {
     background: #2d3748;
     border: 1px solid #4a5568;
   }
   
-  .hr-wizard-container.dark-mode .tb-header-row {
+  .hr-wizard-container.dark-mode .tbHeaderRow {
     background: #374151;
     color: #e2e8f0;
     border-color: #4a5568;
   }
   
-  .hr-wizard-container.dark-mode .tb-row {
+  .hr-wizard-container.dark-mode .tbRow {
     border-color: #4a5568;
     color: #e2e8f0;
   }
   
-  .hr-wizard-container.dark-mode .tb-label {
+  .hr-wizard-container.dark-mode .tbLabel {
     color: #e2e8f0;
   }
   
-  .hr-wizard-container.dark-mode .tb-note {
+  .hr-wizard-container.dark-mode .tbNote {
     color: #94a3b8;
   }
   
-  .hr-wizard-container.dark-mode .tb-input {
+  .hr-wizard-container.dark-mode .tbInput {
     background: #374151;
     border: 2px solid #4a5568;
     color: #e2e8f0;
   }
   
-  .hr-wizard-container.dark-mode .tb-input:focus {
+  .hr-wizard-container.dark-mode .tbInput:focus {
     border-color: #63b3ed;
     background-color: rgba(15, 23, 42, 0.9);
   }
   
-  .hr-wizard-container.dark-mode .tb-input::placeholder {
+  .hr-wizard-container.dark-mode .tbInput::placeholder {
     color: #64748b;
   }
   
-  .hr-wizard-container.dark-mode .tb-radio input[type="radio"] {
+  .hr-wizard-container.dark-mode .tbRadio input[type="radio"] {
     background: #374151;
     border: 2px solid #4a5568;
     accent-color: #3b82f6;
   }
   
-  .hr-wizard-container.dark-mode .tb-remarks,
-  .hr-wizard-container.dark-mode .tb-final-result {
+  .hr-wizard-container.dark-mode .tbRemarks,
+  .hr-wizard-container.dark-mode .tbFinalResult {
     background: #2d3748;
     border: 1px solid #4a5568;
   }
   
-  .hr-wizard-container.dark-mode .tb-remarks label,
-  .hr-wizard-container.dark-mode .tb-final-result label {
+  .hr-wizard-container.dark-mode .tbRemarks label,
+  .hr-wizard-container.dark-mode .tbFinalResult label {
     color: #e2e8f0;
   }
   
-  .hr-wizard-container.dark-mode .tb-checkbox-row input[type="radio"] {
+  .hr-wizard-container.dark-mode .tbCheckboxRow input[type="radio"] {
     background: #374151;
     border: 2px solid #4a5568;
     accent-color: #3b82f6;
   }
   
-  .hr-wizard-container.dark-mode .tb-info-box {
+  .hr-wizard-container.dark-mode .tbInfoBox {
     background: #2d3748;
     border: 1px solid #4a5568;
     color: #e2e8f0;
@@ -481,12 +481,12 @@
     box-shadow: 0 12px 35px rgba(66, 153, 225, 0.4);
   }
   
-  .hr-wizard-container.dark-mode .back-button {
+  .hr-wizard-container.dark-mode .backButton {
     background-color: rgba(66, 153, 225, 0.9);
     box-shadow: 0 8px 25px rgba(66, 153, 225, 0.2);
   }
   
-  .hr-wizard-container.dark-mode .back-button:hover {
+  .hr-wizard-container.dark-mode .backButton:hover {
     background-color: rgba(99, 179, 237, 0.9);
     box-shadow: 0 12px 35px rgba(66, 153, 225, 0.3);
   } 

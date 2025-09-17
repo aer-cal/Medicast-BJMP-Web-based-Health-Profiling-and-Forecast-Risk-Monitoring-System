@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 // ...existing code...
-import '../css/hr_psychiatric_history.css';
+import styles from '../css-isolated/hr_psychiatric_history.module.css';
 
 function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) {
   const [formData, setFormData] = useState(values || {
@@ -80,26 +80,26 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
   };
 
   return (
-    <div className="psychiatric-form-container">
+    <div className={styles.psychiatricFormContainer}>
       <form onSubmit={handleSubmit}>
-        <div className="psychiatric-grid">
+        <div className={styles.psychiatricGrid}>
           {/* Left Column - Psychiatric History */}
           <div>
             {/* Past Psychiatric History */}
-            <div className="psychiatric-section-main">
-              <h3 className="psychiatric-section-title">
-                <div className="psychiatric-section-accent"></div>
+            <div className={styles.psychiatricSectionMain}>
+              <h3 className={styles.psychiatricSectionTitle}>
+                <div className={styles.psychiatricSectionAccent}></div>
                 Past Psychiatric History
               </h3>
-              <div className="psychiatric-fields-container">
+              <div className={styles.psychiatricFieldsContainer}>
                 {/* Consultation with Psychiatrist */}
                 <div>
-                  <label className="psychiatric-field-label">
+                  <label className={styles.psychiatricFieldLabel}>
                     Consultation with Psychiatrist
                   </label>
-                  <div className="psychiatric-radio-container">
+                  <div className={styles.psychiatricRadioContainer}>
                     {['Yes', 'No'].map(option => (
-                      <label key={option} className="psychiatric-radio-option">
+                      <label key={option} className={styles.psychiatricRadioOption}>
                         <input
                           type="radio"
                           name="consultationWithPsychiatrist"
@@ -111,9 +111,9 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                       </label>
                     ))}
                   </div>
-                  <div className="psychiatric-sub-fields">
+                  <div className={styles.psychiatricSubFields}>
                     <div>
-                      <label className="psychiatric-sub-label">
+                      <label className={styles.psychiatricSubLabel}>
                         If yes, when?
                       </label>
                       <input
@@ -121,12 +121,12 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                         name="consultationWhen"
                         value={formData.consultationWhen}
                         onChange={handleInputChange}
-                        className="psychiatric-input"
+                        className={styles.psychiatricInput}
                         disabled={formData.consultationWithPsychiatrist !== 'Yes'}
                       />
                     </div>
                     <div>
-                      <label className="psychiatric-sub-label">
+                      <label className={styles.psychiatricSubLabel}>
                         Where?
                       </label>
                       <input
@@ -134,7 +134,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                         name="consultationWhere"
                         value={formData.consultationWhere}
                         onChange={handleInputChange}
-                        className="psychiatric-input"
+                        className={styles.psychiatricInput}
                         placeholder="Location/facility"
                         disabled={formData.consultationWithPsychiatrist !== 'Yes'}
                         autoComplete='off'
@@ -143,12 +143,12 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                   </div>
                 </div>
                 <div>
-                  <label className="psychiatric-field-label">
+                  <label className={styles.psychiatricFieldLabel}>
                     Confinement in a psychiatric facility
                   </label>
-                  <div className="psychiatric-radio-container">
+                  <div className={styles.psychiatricRadioContainer}>
                     {['Yes', 'No'].map(option => (
-                      <label key={option} className="psychiatric-radio-option">
+                      <label key={option} className={styles.psychiatricRadioOption}>
                         <input
                           type="radio"
                           name="confinementInPsychiatricFacility"
@@ -160,8 +160,8 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                       </label>
                     ))}
                   </div>
-                  <div className="psychiatric-single-field">
-                    <label className="psychiatric-sub-label">
+                  <div className={styles.psychiatricSingleField}>
+                    <label className={styles.psychiatricSubLabel}>
                       If yes, when?
                     </label>
                     <input
@@ -169,32 +169,32 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                       name="confinementWhen"
                       value={formData.confinementWhen}
                       onChange={handleInputChange}
-                      className="psychiatric-input"
+                      className={styles.psychiatricInput}
                       disabled={formData.confinementInPsychiatricFacility !== 'Yes'}
                     />
                   </div>
-                  <div className="psychiatric-single-field">
-                    <label className="psychiatric-sub-label">
+                  <div className={styles.psychiatricSingleField}>
+                    <label className={styles.psychiatricSubLabel}>
                       Diagnosis (during/after confinement)
                     </label>
                     <textarea
                       name="diagnosis"
                       value={formData.diagnosis}
                       onChange={handleInputChange}
-                      className="psychiatric-textarea"
+                      className={styles.psychiatricTextarea}
                       placeholder="Enter diagnosis related to the confinement..."
                       disabled={formData.confinementInPsychiatricFacility !== 'Yes'}
                     />
                   </div>
-                  <div className="psychiatric-single-field">
-                    <label className="psychiatric-sub-label">
+                  <div className={styles.psychiatricSingleField}>
+                    <label className={styles.psychiatricSubLabel}>
                       Medication taken (related to confinement)
                     </label>
                     <textarea
                       name="medicationTaken"
                       value={formData.medicationTaken}
                       onChange={handleInputChange}
-                      className="psychiatric-textarea"
+                      className={styles.psychiatricTextarea}
                       placeholder="List medications taken during/after confinement..."
                       disabled={formData.confinementInPsychiatricFacility !== 'Yes'}
                     />
@@ -208,14 +208,14 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
           {/* Right Column - Additional History */}
           <div>
             {/* ARV Treatment */}
-            <div className="arv-section">
-              <h3 className="arv-section-title">
-                <span className="arv-section-accent"></span>
+            <div className={styles.arvSection}>
+              <h3 className={styles.arvSectionTitle}>
+                <span className={styles.arvSectionAccent}></span>
                 ARV Treatment
               </h3>
-              <div className="psychiatric-radio-container">
+              <div className={styles.psychiatricRadioContainer}>
                 {['Yes', 'No'].map(option => (
-                  <label key={option} className="psychiatric-radio-option">
+                  <label key={option} className={styles.psychiatricRadioOption}>
                     <input
                       type="radio"
                       name="arvTreatment"
@@ -227,9 +227,9 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                   </label>
                 ))}
               </div>
-              <div className="arv-fields-container">
+              <div className={styles.arvFieldsContainer}>
                 <div>
-                  <label className="psychiatric-sub-label">
+                  <label className={styles.psychiatricSubLabel}>
                     If yes, from (MM/DD/YY)
                   </label>
                   <input
@@ -237,12 +237,12 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                     name="arvTreatmentFrom"
                     value={formData.arvTreatmentFrom}
                     onChange={handleInputChange}
-                    className="psychiatric-input"
+                    className={styles.psychiatricInput}
                     disabled={formData.arvTreatment !== 'Yes'}
                   />
                 </div>
                 <div>
-                  <label className="psychiatric-sub-label">
+                  <label className={styles.psychiatricSubLabel}>
                     Place
                   </label>
                   <input
@@ -250,7 +250,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                     name="arvTreatmentPlace"
                     value={formData.arvTreatmentPlace}
                     onChange={handleInputChange}
-                    className="psychiatric-input"
+                    className={styles.psychiatricInput}
                     placeholder="Treatment facility"
                     disabled={formData.arvTreatment !== 'Yes'}
                     autoComplete='off'
@@ -260,14 +260,14 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
             </div>
 
             {/* OB/GYNE History */}
-            <div className="obgyne-section">
-              <h3 className="obgyne-section-title">
-                <span className="obgyne-section-accent"></span>
+            <div className={styles.obgyneSection}>
+              <h3 className={styles.obgyneSectionTitle}>
+                <span className={styles.obgyneSectionAccent}></span>
                 OB/GYNE History
               </h3>
-              <div className="psychiatric-radio-container">
+              <div className={styles.psychiatricRadioContainer}>
                 {['Yes', 'No'].map(option => (
-                  <label key={option} className="psychiatric-radio-option">
+                  <label key={option} className={styles.psychiatricRadioOption}>
                     <input
                       type="radio"
                       name="obGyneApplicable"
@@ -279,9 +279,9 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                   </label>
                 ))}
               </div>
-              <div className="obgyne-fields-grid">
+              <div className={styles.obgyneFieldsGrid}>
                 <div>
-                  <label className="psychiatric-sub-label">
+                  <label className={styles.psychiatricSubLabel}>
                     LMP (MM/DD/YY)
                   </label>
                   <input
@@ -289,12 +289,12 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                     name="lmp"
                     value={formData.lmp}
                     onChange={handleInputChange}
-                    className="psychiatric-input"
+                    className={styles.psychiatricInput}
                     disabled={formData.obGyneApplicable !== 'Yes'}
                   />
                 </div>
                 <div>
-                  <label className="psychiatric-sub-label">
+                  <label className={styles.psychiatricSubLabel}>
                     G
                   </label>
                   <input
@@ -302,14 +302,14 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                     name="gravida"
                     value={formData.gravida}
                     onChange={handleInputChange}
-                    className="psychiatric-input"
+                    className={styles.psychiatricInput}
                     placeholder="Gravida"
                     disabled={formData.obGyneApplicable !== 'Yes'}
                     autoComplete='off'
                   />
                 </div>
                 <div>
-                  <label className="psychiatric-sub-label">
+                  <label className={styles.psychiatricSubLabel}>
                     P
                   </label>
                   <input
@@ -317,7 +317,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
                     name="parity"
                     value={formData.parity}
                     onChange={handleInputChange}
-                    className="psychiatric-input"
+                    className={styles.psychiatricInput}
                     placeholder="Parity"
                     disabled={formData.obGyneApplicable !== 'Yes'}
                     autoComplete='off'
@@ -328,14 +328,14 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = false }) 
 
             {/* Vaccines */}
             <div>
-              <label className="vaccines-label">
+              <label className={styles.vaccinesLabel}>
                 Vaccines (if known)
               </label>
               <textarea
                 name="vaccines"
                 value={formData.vaccines}
                 onChange={handleInputChange}
-                className="psychiatric-textarea vaccines-textarea"
+                className={`${styles.psychiatricTextarea} ${styles.vaccinesTextarea}`}
                 placeholder="List all known vaccines and dates..."
                 disabled={formData.obGyneApplicable !== 'Yes'}
               />
