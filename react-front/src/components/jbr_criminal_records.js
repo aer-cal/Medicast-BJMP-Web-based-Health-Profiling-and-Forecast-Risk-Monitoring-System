@@ -107,9 +107,13 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
                       dateFormat="MM/dd/yyyy"
                       placeholderText="MM/DD/YYYY"
                       className={styles.modernDatepicker}
+                      wrapperClassName={styles.criminalRecordsDatepickerWrapper}
+                      popperClassName={styles.criminalRecordsDatepickerPopper}
                       showMonthDropdown
                       showYearDropdown
                       dropdownMode="select"
+                      popperPlacement="top"
+                      portalId={`arrest-date-portal-${idx}`}
                       autoComplete="off"
                     />
                     <div className={styles.datepickerIcon}>
@@ -130,9 +134,13 @@ function JBRCriminalRecords({ data = {}, onChange, initialData = {}, isDarkMode 
                       dateFormat="MM/dd/yyyy"
                       placeholderText="MM/DD/YYYY"
                       className={styles.modernDatepicker}
+                      wrapperClassName={styles.criminalRecordsDatepickerWrapper}
+                      popperClassName={styles.criminalRecordsDatepickerPopper}
                       showMonthDropdown
                       showYearDropdown
                       dropdownMode="select"
+                      popperPlacement="top"
+                      portalId={`release-date-portal-${idx}`}
                       autoComplete="off"
                     />
                     <div className={styles.datepickerIcon}>

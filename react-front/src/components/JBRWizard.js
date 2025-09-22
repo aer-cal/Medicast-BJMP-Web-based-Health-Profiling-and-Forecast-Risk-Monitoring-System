@@ -7,17 +7,42 @@ import JBRArrestInfo from './jbr_arrest_info';
 import JBRCriminalRecords from './jbr_criminal_records';
 import styles from '../css-isolated/jbr_wizard.module.css';
   // Map arrest info fields to backend keys
-  const mapArrestToApi = (arrest) => ({
-    place_of_arrest: arrest.placeOfArrest,
-    arrest_datetime: arrest.timeDateOfArrest instanceof Date ? 
-      arrest.timeDateOfArrest.toISOString().slice(0, 19).replace('T', ' ') : 
-      arrest.timeDateOfArrest,
-    arresting_officer: arrest.arrestingOfficer,
-    circumstances: arrest.circumstances,
-    received_datetime: arrest.timeDateReceived instanceof Date ? 
-      arrest.timeDateReceived.toISOString().slice(0, 19).replace('T', ' ') : 
-      arrest.timeDateReceived,
-  });
+  const mapArrestToApi = (arrest) => {
+    // Helper function to format datetime for MySQL
+    const formatDateTimeForMySQL = (dateValue) => {
+      if (!dateValue) return null;
+      
+      let date;
+      if (dateValue instanceof Date) {
+        date = dateValue;
+      } else if (typeof dateValue === 'string') {
+        date = new Date(dateValue);
+      } else {
+        return null;
+      }
+      
+      // Check if date is valid
+      if (isNaN(date.getTime())) return null;
+      
+      // Format as MySQL datetime: YYYY-MM-DD HH:MM:SS
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      const hours = String(date.getHours()).padStart(2, '0');
+      const minutes = String(date.getMinutes()).padStart(2, '0');
+      const seconds = String(date.getSeconds()).padStart(2, '0');
+      
+      return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    };
+
+    return {
+      place_of_arrest: arrest.placeOfArrest,
+      arrest_datetime: formatDateTimeForMySQL(arrest.timeDateOfArrest),
+      arresting_officer: arrest.arrestingOfficer,
+      circumstances: arrest.circumstances,
+      received_datetime: formatDateTimeForMySQL(arrest.timeDateReceived),
+    };
+  };
 const formSteps = [
   { key: 'info', label: 'Jail Booking Report', component: JailBookingInfo },
   { key: 'offenses', label: 'Offenses', component: JBROffenses },
@@ -179,16 +204,41 @@ function JBRWizard() {
     }));
 
   // Map criminal record rows to backend keys
-  const mapCriminalRecordsToApi = (criminal) =>
-    (criminal.records || []).map(row => ({
+  const mapCriminalRecordsToApi = (criminal) => {
+    // Helper function to format date for MySQL (DATE format)
+    const formatDateForMySQL = (dateValue) => {
+      if (!dateValue) return null;
+      
+      let date;
+      if (dateValue instanceof Date) {
+        date = dateValue;
+      } else if (typeof dateValue === 'string') {
+        date = new Date(dateValue);
+      } else {
+        return null;
+      }
+      
+      // Check if date is valid
+      if (isNaN(date.getTime())) return null;
+      
+      // Format as MySQL date: YYYY-MM-DD
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      
+      return `${year}-${month}-${day}`;
+    };
+
+    return (criminal.records || []).map(row => ({
       case_no: row.caseNo,
       offense: row.offense,
       court: row.court,
       sentence: row.sentence,
-      date_arrested: row.dateArrested instanceof Date ? row.dateArrested.toISOString().split('T')[0] : row.dateArrested,
-      date_released: row.dateRelease instanceof Date ? row.dateRelease.toISOString().split('T')[0] : row.dateRelease,
+      date_arrested: formatDateForMySQL(row.dateArrested),
+      date_released: formatDateForMySQL(row.dateRelease),
       authority_release: row.authority,
     }));
+  };
 
   // Map RTC records to backend keys
   const mapRtcToApi = (criminal) =>
@@ -376,6 +426,9 @@ function JBRWizard() {
   // Final submit: send all JBR data to backend in correct order
 
   const handleFinalSubmit = async () => {
+    console.log('Submit button clicked!'); // Debug log
+    console.log('Current form state:', formState); // Debug log
+    
     if (isSubmitting) return; // Prevent double submission
     setIsSubmitting(true);
     
@@ -428,6 +481,7 @@ function JBRWizard() {
       }
       
       if (missingInfoFields.length > 0) {
+        console.log('Validation failed - missing info fields:', missingInfoFields);
         setValidationPopup({
           show: true,
           title: 'Jail Booking Report - Missing Required Fields',
@@ -553,6 +607,10 @@ function JBRWizard() {
       const arrestData = mapArrestToApi(formState.arrest || {});
       const criminalRecords = mapCriminalRecordsToApi(formState.criminal);
       const rtcRecords = mapRtcToApi(formState.criminal);
+
+      // Debug: Log formatted data
+      console.log('Formatted arrest data:', arrestData);
+      console.log('Formatted criminal records:', criminalRecords);
 
       let jbr_info_id;
       
@@ -878,9 +936,13 @@ function JBRWizard() {
                   </button>
                 ) : (
                   <button 
-                    onClick={handleFinalSubmit} 
+                    onClick={(e) => {
+                      console.log('Submit button clicked - event:', e);
+                      handleFinalSubmit();
+                    }} 
                     className={`${styles.jbrNavBtn} ${styles.jbrNavBtnBlue}`}
                     disabled={isSubmitting}
+                    type="button"
                   >
                     {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
                   </button>

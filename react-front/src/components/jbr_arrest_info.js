@@ -70,13 +70,16 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                     onChange={date => handleDateChange('timeDateOfArrest', date)}
                     showTimeSelect
                     dateFormat="MM/dd/yyyy h:mm aa"
-                    wrapperClassName={styles.formInputWrapper}
+                    wrapperClassName={styles.arrestInfoDatepickerWrapper}
+                    popperClassName={styles.arrestInfoDatepickerPopper}
                     placeholderText="Select date and time"
                     name="timeDateOfArrest"
                     className={`${styles.formInput} ${styles.modernDatepicker}`}
                     showMonthDropdown
                     showYearDropdown
                     dropdownMode="select"
+                    popperPlacement="top"
+                    portalId="arrest-datepicker-portal"
                     autoComplete="off"
                   />
                   <div className={styles.datepickerIcon}>
@@ -170,7 +173,8 @@ function JBRArrestInfo({ data = {}, onChange, initialData = {}, isDarkMode = fal
                     onChange={date => handleDateChange('timeDateReceived', date)}
                     showTimeSelect
                     dateFormat="MM/dd/yyyy h:mm aa"
-                    wrapperClassName={styles.formInputWrapper}
+                    wrapperClassName={styles.arrestInfoDatepickerWrapper}
+                    popperClassName={styles.arrestInfoDatepickerPopper}
                     placeholderText="Select date and time of confinement"
                     name="timeDateReceived"
                     className={`${styles.formInput} ${styles.modernDatepicker}`}

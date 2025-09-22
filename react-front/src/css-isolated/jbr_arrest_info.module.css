@@ -10,12 +10,18 @@
 /* Modern DatePicker Styles */
 .modernDatepickerWrapper {
   position: relative;
-  width: 100%;
+  width: 100% !important;
+  min-width: 0; /* Allow shrinking in grid */
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  display: block !important;
 }
 
 .modernDatepicker {
-  width: 100%;
-  padding: 0.875rem 2.5rem 0.875rem 1rem;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  padding: 0.875rem 2.5rem 0.875rem 1rem !important;
   background: rgba(15, 23, 42, 0.8);
   border: 2px solid rgba(71, 85, 105, 0.5);
   border-radius: 0.75rem;
@@ -25,6 +31,7 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   outline: none;
   cursor: pointer;
+  box-sizing: border-box !important;
 }
 
 .modern-datepicker:hover {
@@ -41,13 +48,14 @@
 }
 
 .datepickerIcon {
-  position: absolute;
-  right: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
+  position: absolute !important;
+  right: 0.75rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
   color: #64748b;
   pointer-events: none;
   transition: all 0.3s ease;
+  z-index: 10 !important;
 }
 
 .modernDatepickerWrapper:hover .datepickerIcon {
@@ -82,15 +90,86 @@
 /* Date Picker Group Styling */
 .datePickerGroup {
   position: relative;
+  width: 100%;
+  min-width: 0; /* Allow shrinking in grid */
+}
+
+.datePickerGroup .modernDatepickerWrapper {
+  width: 100%;
+}
+
+.datePickerGroup .formInput {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Target the specific class combination used in the component */
+.formInput.modernDatepicker {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
 }
 
 /* React DatePicker Custom Styling */
 .react-datepicker-wrapper {
-  width: 100%;
+  width: 100% !important;
+  display: block !important;
 }
 
 .react-datepicker__input-container {
-  width: 100%;
+  width: 100% !important;
+  display: block !important;
+}
+
+.react-datepicker__input-container input {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Additional DatePicker width enforcement */
+.datePickerGroup input[type="text"] {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Force all form inputs in date picker groups to full width */
+.datePickerGroup .react-datepicker-wrapper,
+.datePickerGroup .react-datepicker__input-container,
+.datePickerGroup .react-datepicker__input-container input,
+.datePickerGroup input {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Ultra-specific targeting for React DatePicker inputs */
+.datePickerGroup input[type="text"],
+.datePickerGroup input[class*="react-datepicker"],
+.datePickerGroup input[class*="modernDatepicker"],
+.datePickerGroup input[class*="formInput"] {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  flex: 1 !important;
+}
+
+/* Override any inline styles */
+.datePickerGroup * {
+  max-width: none !important;
+}
+
+.datePickerGroup .modernDatepickerWrapper * {
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
 .react-datepicker {
@@ -372,6 +451,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  min-width: 0; /* Allow shrinking in grid */
+  width: 100%; /* Ensure full width */
 }
 
 .formGroup.dateGroup {
@@ -845,4 +926,555 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(59, 130, 246, 0.7);
+}
+
+/* FINAL OVERRIDE - Force date picker full width at the end of CSS */
+.formSection .datePickerGroup input,
+.formSection .datePickerGroup .react-datepicker-wrapper,
+.formSection .datePickerGroup .react-datepicker__input-container,
+.formSection .datePickerGroup .modernDatepickerWrapper,
+.formSection .datePickerGroup .modernDatepicker,
+.formSection .datePickerGroup .formInput {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  display: block !important;
+}
+
+/* Override React DatePicker's default width constraints */
+.formSection .datePickerGroup [class*="react-datepicker"] {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Ensure the wrapper takes full grid width */
+.formRow.twoColumns .formGroup.datePickerGroup {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.formRow.singleColumn .formGroup.datePickerGroup {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Ensure date picker icon stays on the right side - Ultra specific targeting */
+.datePickerGroup .datepickerIcon,
+.formSection .datePickerGroup .datepickerIcon,
+.modernDatepickerWrapper .datepickerIcon,
+.formGroup.datePickerGroup .datepickerIcon,
+.formRow .datePickerGroup .datepickerIcon {
+  position: absolute !important;
+  right: 0.75rem !important;
+  left: auto !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 20 !important;
+  pointer-events: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Ensure the wrapper maintains relative positioning for icon */
+.datePickerGroup .modernDatepickerWrapper,
+.formSection .datePickerGroup .modernDatepickerWrapper {
+  position: relative !important;
+}
+
+/* Hide the original problematic icon completely */
+.datePickerGroup .datepickerIcon {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Create a new properly positioned icon using pseudo-element */
+.datePickerGroup .modernDatepickerWrapper::after {
+  content: '';
+  position: absolute !important;
+  right: 0.75rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 16px !important;
+  height: 16px !important;
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2' stroke='%2364748b' stroke-width='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6' stroke='%2364748b' stroke-width='2'/%3E%3Cline x1='8' y1='2' x2='8' y2='6' stroke='%2364748b' stroke-width='2'/%3E%3Cline x1='3' y1='10' x2='21' y2='10' stroke='%2364748b' stroke-width='2'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: contain !important;
+  z-index: 30 !important;
+  pointer-events: none !important;
+}
+
+/* Hover effect for the new icon */
+.datePickerGroup .modernDatepickerWrapper:hover::after {
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='3' y='4' width='18' height='18' rx='2' ry='2' stroke='%2360a5fa' stroke-width='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6' stroke='%2360a5fa' stroke-width='2'/%3E%3Cline x1='8' y1='2' x2='8' y2='6' stroke='%2360a5fa' stroke-width='2'/%3E%3Cline x1='3' y1='10' x2='21' y2='10' stroke='%2360a5fa' stroke-width='2'/%3E%3C/svg%3E") !important;
+}
+
+/* ========================================
+   COMPONENT-SPECIFIC DATEPICKER STYLING
+   ======================================== */
+
+/* Component-Specific DatePicker Wrapper Classes for Arrest Info */
+.arrestInfoDatepickerWrapper {
+  width: 100%;
+}
+
+.arrestInfoDatepickerWrapper .react-datepicker__input-container {
+  width: 100%;
+}
+
+/* Component-Specific DatePicker Popup Styling - Arrest Info Only */
+.arrestInfoDatepickerPopper .react-datepicker {
+  background: rgba(15, 23, 42, 0.98) !important;
+  border: 1px solid rgba(59, 130, 246, 0.6) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(20px) !important;
+  color: #e2e8f0 !important;
+  font-family: inherit !important;
+  z-index: 9999 !important;
+}
+
+/* Force dark mode on all DatePicker elements - Ultra specific targeting */
+.arrestInfoDatepickerPopper * {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker,
+.arrestInfoDatepickerPopper .react-datepicker * {
+  background: rgba(15, 23, 42, 0.98) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__header {
+  background: rgba(15, 23, 42, 0.9) !important;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.4) !important;
+  border-radius: 0.75rem 0.75rem 0 0 !important;
+  padding: 1rem !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__current-month,
+.arrestInfoDatepickerPopper .react-datepicker__day-name {
+  color: #e2e8f0 !important;
+  font-weight: 600 !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__day {
+  color: #cbd5e1 !important;
+  border-radius: 0.375rem !important;
+  transition: all 0.2s ease !important;
+  margin: 0.125rem !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  line-height: 2rem !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__day:hover {
+  background: rgba(16, 185, 129, 0.3) !important;
+  color: #ffffff !important;
+  transform: scale(1.05) !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__day--selected {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4) !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__day--today {
+  background: rgba(59, 130, 246, 0.2) !important;
+  color: #3b82f6 !important;
+  font-weight: 600 !important;
+  border: 1px solid rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Component-Specific Time Selection */
+.arrestInfoDatepickerPopper .react-datepicker__time-container {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border-left: 1px solid rgba(59, 130, 246, 0.3) !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__time-list-item {
+  color: #cbd5e1 !important;
+  background: transparent !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__time-list-item:hover {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #ffffff !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__time-list-item--selected {
+  background: rgba(16, 185, 129, 0.3) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Component-Specific Month/Year Dropdowns */
+.arrestInfoDatepickerPopper .react-datepicker__month-dropdown,
+.arrestInfoDatepickerPopper .react-datepicker__year-dropdown {
+  background: rgba(15, 23, 42, 0.98) !important;
+  border: 1px solid rgba(59, 130, 246, 0.6) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+  color: #e2e8f0 !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__month-option,
+.arrestInfoDatepickerPopper .react-datepicker__year-option {
+  color: #cbd5e1 !important;
+  background: rgba(15, 23, 42, 0.9) !important;
+  padding: 0.5rem 1rem !important;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2) !important;
+  transition: all 0.2s ease !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__month-option:hover,
+.arrestInfoDatepickerPopper .react-datepicker__year-option:hover {
+  background: rgba(16, 185, 129, 0.3) !important;
+  color: #ffffff !important;
+  transform: translateX(2px) !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__month-option--selected,
+.arrestInfoDatepickerPopper .react-datepicker__year-option--selected {
+  background: rgba(16, 185, 129, 0.4) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Additional dark mode enforcement for DatePicker elements */
+.arrestInfoDatepickerPopper .react-datepicker__triangle {
+  border-bottom-color: rgba(15, 23, 42, 0.98) !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__navigation {
+  background: rgba(59, 130, 246, 0.2) !important;
+  border: 1px solid rgba(59, 130, 246, 0.4) !important;
+  border-radius: 0.375rem !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__navigation:hover {
+  background: rgba(16, 185, 129, 0.3) !important;
+  border-color: rgba(16, 185, 129, 0.6) !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__navigation-icon::before {
+  border-color: #e2e8f0 !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__navigation:hover .react-datepicker__navigation-icon::before {
+  border-color: #ffffff !important;
+}
+
+/* Force dark mode on month/year read views (dropdown buttons) */
+.arrestInfoDatepickerPopper .react-datepicker__month-read-view,
+.arrestInfoDatepickerPopper .react-datepicker__year-read-view {
+  background: rgba(15, 23, 42, 0.9) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(59, 130, 246, 0.5) !important;
+  border-radius: 0.375rem !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__month-read-view:hover,
+.arrestInfoDatepickerPopper .react-datepicker__year-read-view:hover {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #ffffff !important;
+  border-color: rgba(16, 185, 129, 0.5) !important;
+}
+
+/* Force dark mode on dropdown arrows */
+.arrestInfoDatepickerPopper .react-datepicker__month-read-view--down-arrow,
+.arrestInfoDatepickerPopper .react-datepicker__year-read-view--down-arrow {
+  border-top-color: #e2e8f0 !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__month-read-view:hover .react-datepicker__month-read-view--down-arrow,
+.arrestInfoDatepickerPopper .react-datepicker__year-read-view:hover .react-datepicker__year-read-view--down-arrow {
+  border-top-color: #ffffff !important;
+}
+
+/* Force dark mode on keyboard selected days */
+.arrestInfoDatepickerPopper .react-datepicker__day--keyboard-selected {
+  background: rgba(16, 185, 129, 0.2) !important;
+  color: #e2e8f0 !important;
+}
+
+/* Force dark mode on outside month days */
+.arrestInfoDatepickerPopper .react-datepicker__day--outside-month {
+  color: #64748b !important;
+  background: transparent !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__day--disabled {
+  color: #475569 !important;
+  background: transparent !important;
+  cursor: not-allowed !important;
+}
+
+.arrestInfoDatepickerPopper .react-datepicker__day--disabled:hover {
+  background: transparent !important;
+  transform: none !important;
+  color: #475569 !important;
+}
+
+/* ========================================
+   ULTRA SPECIFIC DARK MODE OVERRIDES
+   ======================================== */
+
+/* Maximum specificity overrides for any remaining light elements */
+html body div.arrestInfoDatepickerPopper .react-datepicker,
+html body .arrestInfoDatepickerPopper .react-datepicker,
+div.arrestInfoDatepickerPopper .react-datepicker {
+  background: rgba(15, 23, 42, 0.98) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(59, 130, 246, 0.6) !important;
+}
+
+html body div.arrestInfoDatepickerPopper .react-datepicker *,
+html body .arrestInfoDatepickerPopper .react-datepicker *,
+div.arrestInfoDatepickerPopper .react-datepicker * {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+}
+
+html body div.arrestInfoDatepickerPopper .react-datepicker__header,
+html body .arrestInfoDatepickerPopper .react-datepicker__header,
+div.arrestInfoDatepickerPopper .react-datepicker__header {
+  background: rgba(15, 23, 42, 0.9) !important;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.4) !important;
+}
+
+html body div.arrestInfoDatepickerPopper .react-datepicker__day,
+html body .arrestInfoDatepickerPopper .react-datepicker__day,
+div.arrestInfoDatepickerPopper .react-datepicker__day {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+}
+
+html body div.arrestInfoDatepickerPopper .react-datepicker__day:hover,
+html body .arrestInfoDatepickerPopper .react-datepicker__day:hover,
+div.arrestInfoDatepickerPopper .react-datepicker__day:hover {
+  background: rgba(16, 185, 129, 0.3) !important;
+  color: #ffffff !important;
+}
+
+html body div.arrestInfoDatepickerPopper .react-datepicker__day--selected,
+html body .arrestInfoDatepickerPopper .react-datepicker__day--selected,
+div.arrestInfoDatepickerPopper .react-datepicker__day--selected {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: white !important;
+}
+
+/* ========================================
+   MONTH/YEAR DROPDOWN ULTRA OVERRIDES
+   ======================================== */
+
+/* Force dark mode on dropdown containers with maximum specificity */
+html body div.arrestInfoDatepickerPopper .react-datepicker__month-dropdown,
+html body div.arrestInfoDatepickerPopper .react-datepicker__year-dropdown,
+html body .arrestInfoDatepickerPopper .react-datepicker__month-dropdown,
+html body .arrestInfoDatepickerPopper .react-datepicker__year-dropdown,
+div.arrestInfoDatepickerPopper .react-datepicker__month-dropdown,
+div.arrestInfoDatepickerPopper .react-datepicker__year-dropdown,
+.arrestInfoDatepickerPopper .react-datepicker__month-dropdown,
+.arrestInfoDatepickerPopper .react-datepicker__year-dropdown {
+  background: rgba(15, 23, 42, 0.98) !important;
+  border: 1px solid rgba(59, 130, 246, 0.6) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+  color: #e2e8f0 !important;
+  backdrop-filter: blur(10px) !important;
+  z-index: 10001 !important;
+}
+
+/* Force dark mode on dropdown options with maximum specificity */
+html body div.arrestInfoDatepickerPopper .react-datepicker__month-option,
+html body div.arrestInfoDatepickerPopper .react-datepicker__year-option,
+html body .arrestInfoDatepickerPopper .react-datepicker__month-option,
+html body .arrestInfoDatepickerPopper .react-datepicker__year-option,
+div.arrestInfoDatepickerPopper .react-datepicker__month-option,
+div.arrestInfoDatepickerPopper .react-datepicker__year-option,
+.arrestInfoDatepickerPopper .react-datepicker__month-option,
+.arrestInfoDatepickerPopper .react-datepicker__year-option {
+  color: #cbd5e1 !important;
+  background: rgba(15, 23, 42, 0.9) !important;
+  padding: 0.5rem 1rem !important;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2) !important;
+  transition: all 0.2s ease !important;
+  font-size: 0.875rem !important;
+}
+
+/* Force dark mode on dropdown option hover states */
+html body div.arrestInfoDatepickerPopper .react-datepicker__month-option:hover,
+html body div.arrestInfoDatepickerPopper .react-datepicker__year-option:hover,
+html body .arrestInfoDatepickerPopper .react-datepicker__month-option:hover,
+html body .arrestInfoDatepickerPopper .react-datepicker__year-option:hover,
+div.arrestInfoDatepickerPopper .react-datepicker__month-option:hover,
+div.arrestInfoDatepickerPopper .react-datepicker__year-option:hover,
+.arrestInfoDatepickerPopper .react-datepicker__month-option:hover,
+.arrestInfoDatepickerPopper .react-datepicker__year-option:hover {
+  background: rgba(16, 185, 129, 0.3) !important;
+  color: #ffffff !important;
+  transform: translateX(2px) !important;
+}
+
+/* Force dark mode on selected dropdown options */
+html body div.arrestInfoDatepickerPopper .react-datepicker__month-option--selected,
+html body div.arrestInfoDatepickerPopper .react-datepicker__year-option--selected,
+html body .arrestInfoDatepickerPopper .react-datepicker__month-option--selected,
+html body .arrestInfoDatepickerPopper .react-datepicker__year-option--selected,
+div.arrestInfoDatepickerPopper .react-datepicker__month-option--selected,
+div.arrestInfoDatepickerPopper .react-datepicker__year-option--selected,
+.arrestInfoDatepickerPopper .react-datepicker__month-option--selected,
+.arrestInfoDatepickerPopper .react-datepicker__year-option--selected {
+  background: rgba(16, 185, 129, 0.4) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Force dark mode on dropdown container divs */
+html body div.arrestInfoDatepickerPopper .react-datepicker__month-dropdown-container,
+html body div.arrestInfoDatepickerPopper .react-datepicker__year-dropdown-container,
+html body .arrestInfoDatepickerPopper .react-datepicker__month-dropdown-container,
+html body .arrestInfoDatepickerPopper .react-datepicker__year-dropdown-container,
+div.arrestInfoDatepickerPopper .react-datepicker__month-dropdown-container,
+div.arrestInfoDatepickerPopper .react-datepicker__year-dropdown-container,
+.arrestInfoDatepickerPopper .react-datepicker__month-dropdown-container,
+.arrestInfoDatepickerPopper .react-datepicker__year-dropdown-container {
+  background: rgba(15, 23, 42, 0.98) !important;
+}
+
+/* ========================================
+   GLOBAL DROPDOWN OVERRIDES (NUCLEAR OPTION)
+   ======================================== */
+
+/* Target any dropdown that appears when DatePicker is open */
+body .react-datepicker__month-dropdown,
+body .react-datepicker__year-dropdown {
+  background: rgba(15, 23, 42, 0.98) !important;
+  border: 1px solid rgba(59, 130, 246, 0.6) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+  color: #e2e8f0 !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+body .react-datepicker__month-option,
+body .react-datepicker__year-option {
+  color: #cbd5e1 !important;
+  background: rgba(15, 23, 42, 0.9) !important;
+  padding: 0.5rem 1rem !important;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2) !important;
+  transition: all 0.2s ease !important;
+}
+
+body .react-datepicker__month-option:hover,
+body .react-datepicker__year-option:hover {
+  background: rgba(16, 185, 129, 0.3) !important;
+  color: #ffffff !important;
+  transform: translateX(2px) !important;
+}
+
+body .react-datepicker__month-option--selected,
+body .react-datepicker__year-option--selected {
+  background: rgba(16, 185, 129, 0.4) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Target dropdown containers globally */
+body .react-datepicker__month-dropdown-container,
+body .react-datepicker__year-dropdown-container {
+  background: rgba(15, 23, 42, 0.98) !important;
+}
+
+/* Ensure all dropdown elements are dark */
+body .react-datepicker__month-dropdown *,
+body .react-datepicker__year-dropdown * {
+  background: rgba(15, 23, 42, 0.9) !important;
+  color: #cbd5e1 !important;
+}
+
+/* Override any remaining light backgrounds in dropdowns */
+body div[class*="react-datepicker__month-dropdown"],
+body div[class*="react-datepicker__year-dropdown"] {
+  background: rgba(15, 23, 42, 0.98) !important;
+  color: #e2e8f0 !important;
+}
+
+body div[class*="react-datepicker__month-option"],
+body div[class*="react-datepicker__year-option"] {
+  background: rgba(15, 23, 42, 0.9) !important;
+  color: #cbd5e1 !important;
+}
+
+/* ========================================
+   GLOBAL CSS OVERRIDES (ESCAPE CSS MODULES)
+   ======================================== */
+
+/* Use :global() to escape CSS modules and apply globally */
+:global(.react-datepicker__month-dropdown),
+:global(.react-datepicker__year-dropdown) {
+  background: rgba(15, 23, 42, 0.98) !important;
+  border: 1px solid rgba(59, 130, 246, 0.6) !important;
+  border-radius: 0.5rem !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+  color: #e2e8f0 !important;
+  backdrop-filter: blur(10px) !important;
+  z-index: 10001 !important;
+}
+
+:global(.react-datepicker__month-option),
+:global(.react-datepicker__year-option) {
+  color: #cbd5e1 !important;
+  background: rgba(15, 23, 42, 0.9) !important;
+  padding: 0.5rem 1rem !important;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2) !important;
+  transition: all 0.2s ease !important;
+  font-size: 0.875rem !important;
+}
+
+:global(.react-datepicker__month-option:hover),
+:global(.react-datepicker__year-option:hover) {
+  background: rgba(16, 185, 129, 0.3) !important;
+  color: #ffffff !important;
+  transform: translateX(2px) !important;
+}
+
+:global(.react-datepicker__month-option--selected),
+:global(.react-datepicker__year-option--selected) {
+  background: rgba(16, 185, 129, 0.4) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+:global(.react-datepicker__month-dropdown-container),
+:global(.react-datepicker__year-dropdown-container) {
+  background: rgba(15, 23, 42, 0.98) !important;
+}
+
+/* Force all dropdown elements to be dark */
+:global(.react-datepicker__month-dropdown *),
+:global(.react-datepicker__year-dropdown *) {
+  background: rgba(15, 23, 42, 0.9) !important;
+  color: #cbd5e1 !important;
+}
+
+/* Override React DatePicker's default light theme completely */
+:global(.react-datepicker__month-dropdown) :global(.react-datepicker__month-option),
+:global(.react-datepicker__year-dropdown) :global(.react-datepicker__year-option) {
+  background: rgba(15, 23, 42, 0.9) !important;
+  color: #cbd5e1 !important;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2) !important;
+}
+
+:global(.react-datepicker__month-dropdown) :global(.react-datepicker__month-option:hover),
+:global(.react-datepicker__year-dropdown) :global(.react-datepicker__year-option:hover) {
+  background: rgba(16, 185, 129, 0.3) !important;
+  color: #ffffff !important;
 }
