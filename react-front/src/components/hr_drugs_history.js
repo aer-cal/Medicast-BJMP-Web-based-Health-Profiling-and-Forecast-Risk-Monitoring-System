@@ -85,41 +85,42 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
   return (
     <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
       <div className={styles.drugsContainer}>
-      <div className={styles.drugsFormContainer}>
-      <form onSubmit={handleSubmit} autoComplete="off">
-          <div className={styles.drugsGrid}>
-            {/* Left Column - Alcohol and Smoking */}
-            <div>
-              {/* Alcohol History */}
-              <div className={styles.drugsSectionMain}>
-                <h3 className={styles.drugsSectionTitle}>
-                  <div className={styles.drugsSectionAccent}></div>
-                  ALCOHOL HISTORY
-                </h3>
-                <div className={styles.drugsFieldsContainer}>
-                  {/* Alcohol Drinker */}
-                  <div>
-                    <label className={styles.drugsFieldLabel}>
+        <div className={styles.contentWrapper}>
+          <form onSubmit={handleSubmit} autoComplete="off">
+            {/* Alcohol History Section */}
+            <div className={styles.formSection}>
+              <div className={styles.sectionHeader}>
+                <div className={styles.sectionIcon}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12V7a1 1 0 011-1h4a1 1 0 011 1v5M5 12l1.5 6h3l1.5-6M5 12h6m0 0l1.5 6h3L17 12m0 0V7a1 1 0 011-1h4a1 1 0 011 1v5m-6 0h6" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </div>
+                <h2 className={styles.sectionTitle}>Alcohol History</h2>
+              </div>
+              <div className={styles.formGrid}>
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>
                       Alcohol drinker:
                     </label>
-                    <div className={styles.drugsRadioContainer}>
+                    <div className={styles.radioGroup}>
                       {['Yes', 'No'].map(option => (
-                        <label key={option} className={styles.drugsRadioOption}>
+                        <label key={option} className={styles.radioOption}>
                           <input
                             type="radio"
                             name="alcoholDrinker"
                             value={option}
                             checked={formData.alcoholDrinker === option}
                             onChange={handleInputChange}
+                            className={styles.radioInput}
                           />
                           <span>{option}</span>
                         </label>
                       ))}
                     </div>
                   </div>
-                  {/* Age at onset */}
-                  <div>
-                    <label className={styles.drugsFieldLabel}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>
                       Age at onset:
                     </label>
                     <input
@@ -127,15 +128,16 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="alcoholAgeAtOnset"
                       value={formData.alcoholAgeAtOnset}
                       onChange={handleInputChange}
-                      className={styles.drugsInput}
+                      className={styles.formInput}
                       placeholder="Enter age"
                       disabled={formData.alcoholDrinker !== 'Yes'}
                       step="1"
                     />
                   </div>
-                  {/* Frequency per week */}
-                  <div>
-                    <label className={styles.drugsFieldLabel}>
+                </div>
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>
                       Frequency of use per week:
                     </label>
                     <input
@@ -143,14 +145,13 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="alcoholFrequencyPerWeek"
                       value={formData.alcoholFrequencyPerWeek}
                       onChange={handleInputChange}
-                      className={styles.drugsInput}
+                      className={styles.formInput}
                       placeholder="e.g., 3 times per week"
                       disabled={formData.alcoholDrinker !== 'Yes'}
                     />
                   </div>
-                  {/* Volume consumed */}
-                  <div>
-                    <label className={styles.drugsFieldLabel}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>
                       Approximate volume of alcohol consumed:
                     </label>
                     <input
@@ -158,7 +159,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="alcoholVolumeConsumed"
                       value={formData.alcoholVolumeConsumed}
                       onChange={handleInputChange}
-                      className={styles.drugsInput}
+                      className={styles.formInput}
                       placeholder="e.g., 2 bottles, 3 glasses"
                       disabled={formData.alcoholDrinker !== 'Yes'}
                     />
@@ -166,9 +167,10 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       (bottle, glass, shots, etc.)
                     </div>
                   </div>
-                  {/* Type of drinks */}
-                  <div>
-                    <label className={styles.drugsFieldLabel}>
+                </div>
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>
                       Type of drinks containing alcohol:
                     </label>
                     <input
@@ -176,23 +178,32 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="alcoholTypeOfDrinks"
                       value={formData.alcoholTypeOfDrinks}
                       onChange={handleInputChange}
-                      className={styles.drugsInput}
+                      className={styles.formInput}
                       placeholder="e.g., beer, wine, whiskey"
                       disabled={formData.alcoholDrinker !== 'Yes'}
                     />
                   </div>
+                  <div className={styles.formGroup}>
+                    {/* Empty space for layout balance */}
+                  </div>
                 </div>
               </div>
-              {/* Smoking History */}
-              <div className={styles.drugsSectionMain}>
-                <h3 className={styles.drugsSectionTitle}>
-                  <div className={styles.drugsSectionAccent}></div>
-                  SMOKING (Tobacco/Cigarette/Vape)
-                </h3>
-                <div className={styles.drugsFieldsContainer}>
-                  {/* Smoking Status */}
-                  <div>
-                    <label className={styles.drugsFieldLabel}>
+            </div>
+            {/* Smoking History Section */}
+            <div className={styles.formSection}>
+              <div className={styles.sectionHeader}>
+                <div className={styles.sectionIcon}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 16l2.879-2.879m0 0a3 3 0 104.243-4.242 3 3 0 00-4.243 4.242zM21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M9 9l3 3m0 0l3-3m-3 3V4" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </div>
+                <h2 className={styles.sectionTitle}>Smoking History</h2>
+              </div>
+              <div className={styles.formGrid}>
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>
                       Smoking Status:
                     </label>
                     <div className={styles.smokingRadioContainer}>
@@ -203,22 +214,27 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                         'Stopped > a year',
                         'Stopped < a year'
                       ].map(option => (
-                        <label key={option} className={styles.drugsRadioOption}>
+                        <label key={option} className={styles.radioOption}>
                           <input
                             type="radio"
                             name="smokingStatus"
                             value={option}
                             checked={formData.smokingStatus === option}
                             onChange={handleInputChange}
+                            className={styles.radioInput}
                           />
                           <span>{option}</span>
                         </label>
                       ))}
                     </div>
                   </div>
-                  {/* Age at onset */}
-                  <div>
-                    <label className={styles.drugsFieldLabel}>
+                  <div className={styles.formGroup}>
+                    {/* Empty space for layout balance */}
+                  </div>
+                </div>
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>
                       Age at onset:
                     </label>
                     <input
@@ -226,15 +242,14 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="smokingAgeAtOnset"
                       value={formData.smokingAgeAtOnset}
                       onChange={handleInputChange}
-                      className={styles.drugsInput}
+                      className={styles.formInput}
                       placeholder="Enter age"
                       disabled={!['Current smoker','Passive smoker','Stopped > a year','Stopped < a year'].includes(formData.smokingStatus)}
                       step="1"
                     />
                   </div>
-                  {/* Cigarettes per day */}
-                  <div>
-                    <label className={styles.drugsFieldLabel}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>
                       Number of cigarette sticks consumed in a day:
                     </label>
                     <input
@@ -242,7 +257,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="cigarettesPerDay"
                       value={formData.cigarettesPerDay}
                       onChange={handleInputChange}
-                      className={styles.drugsInput}
+                      className={styles.formInput}
                       placeholder="e.g., 10 sticks"
                       disabled={!['Current smoker','Passive smoker','Stopped > a year','Stopped < a year'].includes(formData.smokingStatus)}
                     />
@@ -250,38 +265,40 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                 </div>
               </div>
             </div>
-            {/* Right Column - Drugs */}
-            <div>
-              {/* Drugs History */}
-              <div className={styles.drugsSectionMain}>
-                <h3 className={styles.drugsSectionTitle}>
-                  <div className={styles.drugsSectionAccent}></div>
-                  DRUGS
-                </h3>
-                <div className={styles.drugsFieldsContainer}>
-                  {/* Use of illicit drugs */}
-                  <div>
-                    <label className={styles.drugsFieldLabel}>
+            {/* Drugs History Section */}
+            <div className={styles.formSection}>
+              <div className={styles.sectionHeader}>
+                <div className={styles.sectionIcon}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </div>
+                <h2 className={styles.sectionTitle}>Drugs History</h2>
+              </div>
+              <div className={styles.formGrid}>
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>
                       Use of illicit drugs:
                     </label>
-                    <div className={styles.drugsRadioContainer}>
+                    <div className={styles.radioGroup}>
                       {['Yes', 'No'].map(option => (
-                        <label key={option} className={styles.drugsRadioOption}>
+                        <label key={option} className={styles.radioOption}>
                           <input
                             type="radio"
                             name="useOfIllicitDrugs"
                             value={option}
                             checked={formData.useOfIllicitDrugs === option}
                             onChange={handleInputChange}
+                            className={styles.radioInput}
                           />
                           <span>{option}</span>
                         </label>
                       ))}
                     </div>
                   </div>
-                  {/* Age at onset */}
-                  <div>
-                    <label className={styles.drugsFieldLabel}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>
                       Age at onset:
                     </label>
                     <input
@@ -289,20 +306,21 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       name="drugsAgeAtOnset"
                       value={formData.drugsAgeAtOnset}
                       onChange={handleInputChange}
-                      className={styles.drugsInput}
+                      className={styles.formInput}
                       placeholder="Enter age"
                       disabled={formData.useOfIllicitDrugs !== 'Yes'}
                       step="1"
                     />
                   </div>
-                  {/* Injecting drugs */}
-                  <div>
-                    <label className={styles.drugsFieldLabel}>
+                </div>
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>
                       Injecting drugs for non-medical use:
                     </label>
-                    <div className={styles.drugsRadioContainer}>
+                    <div className={styles.radioGroup}>
                       {['Yes', 'No'].map(option => (
-                        <label key={option} className={styles.drugsRadioOption}>
+                        <label key={option} className={styles.radioOption}>
                           <input
                             type="radio"
                             name="injectingDrugs"
@@ -310,20 +328,20 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                             checked={formData.injectingDrugs === option}
                             onChange={handleInputChange}
                             disabled={formData.useOfIllicitDrugs !== 'Yes'}
+                            className={styles.radioInput}
                           />
                           <span>{option}</span>
                         </label>
                       ))}
                     </div>
                   </div>
-                  {/* Multiple drugs */}
-                  <div>
-                    <label className={styles.drugsFieldLabel}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>
                       Uses more than one drug at a time:
                     </label>
-                    <div className={styles.drugsRadioContainer}>
+                    <div className={styles.radioGroup}>
                       {['Yes', 'No'].map(option => (
-                        <label key={option} className={styles.drugsRadioOption}>
+                        <label key={option} className={styles.radioOption}>
                           <input
                             type="radio"
                             name="multipleDrugsAtOnce"
@@ -331,17 +349,19 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                             checked={formData.multipleDrugsAtOnce === option}
                             onChange={handleInputChange}
                             disabled={formData.useOfIllicitDrugs !== 'Yes'}
+                            className={styles.radioInput}
                           />
                           <span>{option}</span>
                         </label>
                       ))}
                     </div>
                   </div>
-                  {/* Drug Use Table */}
-                  <div>
-                    <h4 className={styles.drugDetailsTitle}>
+                </div>
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>
                       Drug Use Details:
-                    </h4>
+                    </label>
                     <div className={styles.drugDetailsTable}>
                       {/* Table Header */}
                       <div className={styles.drugTableHeader}>
@@ -389,15 +409,17 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       ))}
                     </div>
                   </div>
+                  <div className={styles.formGroup}>
+                    {/* Empty space for layout balance */}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-    </form>
-  </div>
-  </div>
-  </div>
+          </form>
+        </div>
+      </div>
+    </div>
   );
 }
 

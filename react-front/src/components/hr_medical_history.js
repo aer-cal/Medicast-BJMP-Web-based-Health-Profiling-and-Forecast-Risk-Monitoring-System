@@ -91,200 +91,234 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
   return (
     <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
       <div className={styles.assessmentContainer}>
-      <div className={styles.assessmentFormContainer}>
-      <form onSubmit={handleSubmit}>
-        <div className={styles.assessmentGrid}>
-          {/* Left Column - Detailed Medical History */}
-          <div>
-            {/* Present Health Condition */}
-            <div style={{ marginBottom: '30px' }}>
-              <h3 style={{
-                color: '#3D52A0',
-                marginBottom: '15px',
-                fontWeight: '600',
-                fontSize: '18px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px'
-              }}>
-                <span style={{
-                  width: '4px',
-                  height: '20px',
-                  backgroundColor: '#7091E6',
-                  borderRadius: '2px'
-                }}></span>
-                Present Health Condition
-              </h3>
-              <textarea
-                name="presentHealthCondition"
-                value={formData.presentHealthCondition}
-                onChange={handleInputChange}
-                className={`${styles.medicalTextarea} ${styles.presentHealthTextarea}`}
-                placeholder="Describe current health condition..."
-              />
-            </div>
-
-            {/* Past Medical History */}
-            <div style={{ marginBottom: '30px' }}>
-              <h3 style={{
-                color: '#3D52A0',
-                marginBottom: '20px',
-                fontWeight: '600',
-                fontSize: '20px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px'
-              }}>
-                <div style={{
-                  width: '6px',
-                  height: '24px',
-                  background: 'linear-gradient(135deg, #3D52A0 0%, #7091E6 100%)',
-                  borderRadius: '3px'
-                }}></div>
-                PAST MEDICAL HISTORY (Please enumerate/document as applicable)
-              </h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                {[
-                  { name: 'pediatricHistory', label: 'Pediatric History / Significant Childhood Illnesses' },
-                  { name: 'majorAdultIllnesses', label: 'Major Adult Illnesses' },
-                  { name: 'majorSurgeries', label: 'Major Surgeries / Previous Hospitalization' },
-                  { name: 'seriousInjuries', label: 'Serious Physical Injuries' },
-                  { name: 'limitations', label: 'Limitations in Range of Motion & Activities' },
-                  { name: 'medicationsHistory', label: 'Medications History' },
-                  { name: 'transfusionHistory', label: 'History of Transfusions / BT reactions' },
-                  { name: 'mentalEmotionalProblems', label: 'Mental & Emotional Problems' }
-                ].map((field, index) => (
-                  <div key={field.name}>
-                    <label style={{
-                      display: 'block',
-                      marginBottom: '8px',
-                      fontWeight: '500',
-                      color: '#3D52A0',
-                      fontSize: '15px'
-                    }}>
-                      {field.label}
-                    </label>
+        <div className={styles.contentWrapper}>
+          <form onSubmit={handleSubmit}>
+            {/* Present Health Condition Section */}
+            <div className={styles.formSection}>
+              <div className={styles.sectionHeader}>
+                <div className={styles.sectionIcon}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </div>
+                <h2 className={styles.sectionTitle}>Present Health Condition</h2>
+              </div>
+              <div className={styles.formGrid}>
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Current Health Status</label>
                     <textarea
-                      name={field.name}
-                      value={formData[field.name]}
+                      name="presentHealthCondition"
+                      value={formData.presentHealthCondition}
                       onChange={handleInputChange}
-                      className={styles.medicalTextarea}
-                      placeholder={`Enter ${field.label.toLowerCase()}...`}
+                      className={styles.formTextarea}
+                      placeholder="Describe current health condition..."
                     />
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column - Summary Information */}
-          <div>
-            {/* Blood Type */}
-            <div style={{ marginBottom: '25px' }}>
-              <label style={{
-                display: 'block',
-                marginBottom: '8px',
-                fontWeight: '500',
-                color: '#3D52A0',
-                fontSize: '15px'
-              }}>
-                Blood Type
-              </label>
-              <input
-                type="text"
-                name="bloodType"
-                value={formData.bloodType}
-                onChange={handleInputChange}
-                className={styles.summaryInput}
-                placeholder="e.g., A+, B-, O+, AB+"
-                autoComplete='off'
-              />
-            </div>
-
-            {/* Allergies */}
-            <div style={{ marginBottom: '30px' }}>
-              <label style={{
-                display: 'block',
-                marginBottom: '8px',
-                fontWeight: '500',
-                color: '#3D52A0',
-                fontSize: '15px'
-              }}>
-                Allergies
-              </label>
-              <textarea
-                name="allergies"
-                value={formData.allergies}
-                onChange={handleInputChange}
-                className={`${styles.medicalTextarea} ${styles.allergiesTextarea}`}
-                placeholder="List any allergies (medications, food, environmental)..."
-              />
-            </div>
-
-            {/* Family History */}
-            <div style={{ marginBottom: '25px' }}>
-              <h3 style={{
-                color: '#3D52A0',
-                marginBottom: '15px',
-                fontWeight: '600',
-                fontSize: '16px'
-              }}>
-                Family History (up to 1° degree)
-              </h3>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {[
-                  { name: 'hypertension', label: 'Hypertension' },
-                  { name: 'stroke', label: 'Stroke' },
-                  { name: 'heartAttack', label: 'Heart Attack' },
-                  { name: 'diabetes', label: 'Diabetes' },
-                  { name: 'asthma', label: 'Asthma' },
-                  { name: 'kidneyDisease', label: 'Kidney Disease' },
-                  { name: 'cancer', label: 'Cancer' }
-                ].map(condition => (
-                  <label key={condition.name} className={styles.familyHistoryOption}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Blood Type</label>
                     <input
-                      type="checkbox"
-                      name={condition.name}
-                      checked={formData.familyHistory[condition.name]}
+                      type="text"
+                      name="bloodType"
+                      value={formData.bloodType}
                       onChange={handleInputChange}
-                      className={styles.familyHistoryCheckbox}
+                      className={styles.formInput}
+                      placeholder="e.g., A+, B-, O+, AB+"
+                      autoComplete='off'
                     />
-                    <span className={styles.familyHistoryLabel}>
-                      {condition.label}
-                    </span>
-                  </label>
-                ))}
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Other Family History */}
-            <div>
-              <label style={{
-                display: 'block',
-                marginBottom: '8px',
-                fontWeight: '500',
-                color: '#3D52A0',
-                fontSize: '15px'
-              }}>
-                Others
-              </label>
-              <textarea
-                name="otherFamilyHistory"
-                value={formData.otherFamilyHistory}
-                onChange={handleInputChange}
-                className={`${styles.medicalTextarea} ${styles.otherFamilyTextarea}`}
-                placeholder="Additional family history details..."
-              />
-            </div>
-          </div>
-        </div>
+            {/* Past Medical History Section */}
+            <div className={styles.formSection}>
+              <div className={styles.sectionHeader}>
+                <div className={styles.sectionIcon}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeWidth="2"/>
+                    <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </div>
+                <h2 className={styles.sectionTitle}>Past Medical History</h2>
+              </div>
+              <div className={styles.formGrid}>
+                {/* First Row */}
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Pediatric History / Significant Childhood Illnesses</label>
+                    <textarea
+                      name="pediatricHistory"
+                      value={formData.pediatricHistory}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="Enter pediatric history / significant childhood illnesses..."
+                    />
+                  </div>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Major Adult Illnesses</label>
+                    <textarea
+                      name="majorAdultIllnesses"
+                      value={formData.majorAdultIllnesses}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="Enter major adult illnesses..."
+                    />
+                  </div>
+                </div>
 
-  {/* Submit Button removed as requested */}
-      </form>
-      </div>
+                {/* Second Row */}
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Major Surgeries / Previous Hospitalization</label>
+                    <textarea
+                      name="majorSurgeries"
+                      value={formData.majorSurgeries}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="Enter major surgeries / previous hospitalization..."
+                    />
+                  </div>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Serious Physical Injuries</label>
+                    <textarea
+                      name="seriousInjuries"
+                      value={formData.seriousInjuries}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="Enter serious physical injuries..."
+                    />
+                  </div>
+                </div>
+
+                {/* Third Row */}
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Limitations in Range of Motion & Activities</label>
+                    <textarea
+                      name="limitations"
+                      value={formData.limitations}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="Enter limitations in range of motion & activities..."
+                    />
+                  </div>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Medications History</label>
+                    <textarea
+                      name="medicationsHistory"
+                      value={formData.medicationsHistory}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="Enter medications history..."
+                    />
+                  </div>
+                </div>
+
+                {/* Fourth Row */}
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>History of Transfusions / BT reactions</label>
+                    <textarea
+                      name="transfusionHistory"
+                      value={formData.transfusionHistory}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="Enter history of transfusions / bt reactions..."
+                    />
+                  </div>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Mental & Emotional Problems</label>
+                    <textarea
+                      name="mentalEmotionalProblems"
+                      value={formData.mentalEmotionalProblems}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="Enter mental & emotional problems..."
+                    />
+                  </div>
+                </div>
+
+                {/* Fifth Row - Allergies */}
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Allergies</label>
+                    <textarea
+                      name="allergies"
+                      value={formData.allergies}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="List any allergies (medications, food, environmental)..."
+                    />
+                  </div>
+                  <div className={styles.formGroup}>
+                    {/* Empty space for layout balance */}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            {/* Family History Section */}
+            <div className={styles.formSection}>
+              <div className={styles.sectionHeader}>
+                <div className={styles.sectionIcon}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
+                    <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </div>
+                <h2 className={styles.sectionTitle}>Family History (up to 1° degree)</h2>
+              </div>
+              <div className={styles.formGrid}>
+                <div className={styles.familyHistoryGrid}>
+                  {[
+                    { name: 'hypertension', label: 'Hypertension' },
+                    { name: 'stroke', label: 'Stroke' },
+                    { name: 'heartAttack', label: 'Heart Attack' },
+                    { name: 'diabetes', label: 'Diabetes' },
+                    { name: 'asthma', label: 'Asthma' },
+                    { name: 'kidneyDisease', label: 'Kidney Disease' },
+                    { name: 'cancer', label: 'Cancer' }
+                  ].map(condition => (
+                    <label key={condition.name} className={styles.familyHistoryOption}>
+                      <input
+                        type="checkbox"
+                        name={condition.name}
+                        checked={formData.familyHistory[condition.name]}
+                        onChange={handleInputChange}
+                        className={styles.familyHistoryCheckbox}
+                      />
+                      <span className={styles.familyHistoryLabel}>
+                        {condition.label}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Other Family History</label>
+                    <textarea
+                      name="otherFamilyHistory"
+                      value={formData.otherFamilyHistory}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="Additional family history details..."
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
       </div>
     </div>
   );
 }
 
-export default InitialHealthAssessment; 
+export default InitialHealthAssessment;

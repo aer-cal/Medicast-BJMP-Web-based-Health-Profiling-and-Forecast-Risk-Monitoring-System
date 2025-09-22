@@ -17,6 +17,15 @@ input[type=number] {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+/* Content Wrapper */
+.contentWrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
 .backButton {
   position: absolute;
   top: 24px;
@@ -151,11 +160,166 @@ input[type=number] {
   backdrop-filter: blur(20px);
 }
 
-.drugsGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
+/* Form Section - Matching JBR Info Design */
+.formSection {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(20px);
+  transition: all 0.3s ease;
+  animation: slideUp 0.6s ease-out;
+  margin-bottom: 2rem;
 }
+
+.formSection:last-child {
+  margin-bottom: 0;
+}
+
+.formSection:hover {
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Section Header */
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.sectionIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 0.75rem;
+  color: #60a5fa;
+  transition: all 0.3s ease;
+}
+
+.sectionHeader:hover .sectionIcon {
+  background: rgba(59, 130, 246, 0.2);
+  transform: scale(1.05);
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  color: #60a5fa;
+}
+
+/* Form Grid and Row Layouts */
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Form Labels and Inputs */
+.formLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.formInput {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px solid rgba(71, 85, 105, 0.5);
+  border-radius: 0.75rem;
+  color: #e2e8f0;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  outline: none;
+}
+
+.formInput:hover {
+  border-color: rgba(59, 130, 246, 0.7);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.formInput:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2), 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px);
+}
+
+.formInput::placeholder {
+  color: #64748b;
+}
+
+/* Radio Groups */
+.radioGroup {
+  display: flex;
+  gap: 20px;
+}
+
+.radioOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.radioInput {
+  transform: scale(1.2);
+  accent-color: #3b82f6;
+}
+
+/* Smoking Radio Container */
+.smokingRadioContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Volume Hint */
+.volumeHint {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+/* Animation Keyframes */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 
 .drugsSection {
   margin-bottom: 30px;
@@ -375,9 +539,35 @@ input[type=number] {
 .dark-mode .drugsFormContainer,
 div.hr-wizard-container.dark-mode .drugsFormContainer {
   background-color: rgba(30, 41, 59, 0.95) !important;
-  background-image: none !important;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.hr-wizard-container.dark-mode .formSection {
+  background: rgba(30, 41, 59, 0.95) !important;
   border: 1px solid rgba(71, 85, 105, 0.3) !important;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2) !important;
+}
+
+.hr-wizard-container.dark-mode .formSection:hover {
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25) !important;
+}
+
+.hr-wizard-container.dark-mode .sectionHeader {
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2) !important;
+}
+
+.hr-wizard-container.dark-mode .sectionIcon {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #60a5fa !important;
+}
+
+.hr-wizard-container.dark-mode .sectionHeader:hover .sectionIcon {
+  background: rgba(59, 130, 246, 0.2) !important;
+}
+
+.hr-wizard-container.dark-mode .sectionTitle {
+  color: #60a5fa !important;
 }
 
 .hr-wizard-container.dark-mode .drugsSection {
@@ -385,39 +575,30 @@ div.hr-wizard-container.dark-mode .drugsFormContainer {
   border: 1px solid #4a5568;
 }
 
-.hr-wizard-container.dark-mode .drugsSection {
-  background-color: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-}
-
-.hr-wizard-container.dark-mode .drugsSectionMain {
-  background-color: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-}
-
-.hr-wizard-container.dark-mode .drugsTitle {
-  color: #e2e8f0;
-}
-
-.hr-wizard-container.dark-mode .drugsFieldLabel {
-  color: #e2e8f0;
-}
-
+.hr-wizard-container.dark-mode .formInput,
 .hr-wizard-container.dark-mode .drugsInput {
-  background: #374151;
-  border: 2px solid #4a5568;
-  color: #e2e8f0;
+  background-color: rgba(15, 23, 42, 0.8) !important;
+  border: 2px solid rgba(71, 85, 105, 0.5) !important;
+  color: #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
+.hr-wizard-container.dark-mode .formInput:hover,
+.hr-wizard-container.dark-mode .drugsInput:hover {
+  border-color: rgba(59, 130, 246, 0.7) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.hr-wizard-container.dark-mode .formInput:focus,
 .hr-wizard-container.dark-mode .drugsInput:focus {
-  border-color: #63b3ed;
-  background-color: rgba(15, 23, 42, 0.9);
+  border-color: #3b82f6 !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2), 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+  background-color: rgba(15, 23, 42, 0.9) !important;
 }
 
+.hr-wizard-container.dark-mode .formInput::placeholder,
 .hr-wizard-container.dark-mode .drugsInput::placeholder {
-  color: #64748b;
+  color: #64748b !important;
 }
 
 .hr-wizard-container.dark-mode .drugsTableInput {
@@ -435,18 +616,26 @@ div.hr-wizard-container.dark-mode .drugsFormContainer {
   color: #64748b !important;
 }
 
+.hr-wizard-container.dark-mode .radioInput {
+  accent-color: #60a5fa !important;
+}
+
+.hr-wizard-container.dark-mode .radioOption span {
+  color: #e2e8f0 !important;
+}
+
 .hr-wizard-container.dark-mode .radioGroup input[type="radio"] {
   background: #374151;
   border: 2px solid #4a5568;
 }
 
 .hr-wizard-container.dark-mode .radioGroup input[type="radio"]:checked {
-  background: #4299e1;
-  border-color: #63b3ed;
+  background: #3b82f6 !important;
+  border-color: #60a5fa !important;
 }
 
 .hr-wizard-container.dark-mode .radioGroup label {
-  color: #e2e8f0;
+  color: #e2e8f0 !important;
 }
 
 .hr-wizard-container.dark-mode .input-field {

@@ -67,9 +67,19 @@ function TBScreening({ values = {}, onChange, isDarkMode = false }) {
   return (
     <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
       <div className={styles.tbContainer}>
-      <div className={styles['tb-formContainer']}>
-      <form onSubmit={handleSubmit} autoComplete="off">
-          <div className={styles.tbChecklist}>
+        <div className={styles.contentWrapper}>
+          <form onSubmit={handleSubmit} autoComplete="off">
+            {/* TB Screening Checklist Section */}
+            <div className={styles.formSection}>
+              <div className={styles.sectionHeader}>
+                <div className={styles.sectionIcon}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </div>
+                <h2 className={styles.sectionTitle}>TB Screening Checklist</h2>
+              </div>
+              <div className={styles.tbChecklist}>
             {/* Checklist Header */}
             <div className={`${styles.tbRow} ${styles.tbHeaderRow}`}>
               <div className={styles.tbLabel}></div>
@@ -141,53 +151,75 @@ function TBScreening({ values = {}, onChange, isDarkMode = false }) {
               <div className={styles.tbRadio}><input type="radio" name="F" checked={checklist.F === true} onChange={() => handleChecklist('F', true)} /></div>
               <div className={styles.tbRadio}><input type="radio" name="F" checked={checklist.F === false} onChange={() => handleChecklist('F', false)} /></div>
             </div>
-          </div>
-
-          {/* Remarks and Results */}
-          <div className={styles.tbRemarksResults}>
-            <div className={styles.tbRemarks}>
-              <label>Remarks:</label>
-              <div className={styles.tbCheckboxRow}>
-                <label><input type="radio" name="remarks" checked={remarks.presumptiveTB} onChange={() => onChange({ ...values, remarks: { presumptiveTB: true, presumptiveDRTB: false, notTB: false, ongoing: false, other: false, otherText: '' } })} /> Presumptive TB</label>
-                <label><input type="radio" name="remarks" checked={remarks.presumptiveDRTB} onChange={() => onChange({ ...values, remarks: { presumptiveTB: false, presumptiveDRTB: true, notTB: false, ongoing: false, other: false, otherText: '' } })} /> Presumptive DR-TB</label>
-                <label><input type="radio" name="remarks" checked={remarks.notTB} onChange={() => onChange({ ...values, remarks: { presumptiveTB: false, presumptiveDRTB: false, notTB: true, ongoing: false, other: false, otherText: '' } })} /> Not TB</label>
-                <label><input type="radio" name="remarks" checked={remarks.ongoing} onChange={() => onChange({ ...values, remarks: { presumptiveTB: false, presumptiveDRTB: false, notTB: false, ongoing: true, other: false, otherText: '' } })} /> On-going TB treatment <span className={styles.tbNote}>(Ask for NTP Referral Form)</span></label>
-                <label><input type="radio" name="remarks" checked={remarks.other} onChange={() => onChange({ ...values, remarks: { presumptiveTB: false, presumptiveDRTB: false, notTB: false, ongoing: false, other: true, otherText: remarks.otherText } })} /> Other follow-up, specify: <input type="text" className={styles.tbInput} value={remarks.otherText} onChange={e => handleRemarks('otherText', e.target.value)} disabled={!remarks.other} /></label>
               </div>
             </div>
-            <div className={styles.tbFinalResult}>
-              <label>Final Result:</label>
-              <div className={styles.tbCheckboxRow}>
-                <label><input type="radio" name="finalResult" checked={finalResult.newCase} onChange={() => onChange({ ...values, finalResult: { newCase: true, retreatment: false, negative: false, bc: false, cd: false } })} /> New Case</label>
-                <label><input type="radio" name="finalResult" checked={finalResult.retreatment} onChange={() => onChange({ ...values, finalResult: { newCase: false, retreatment: true, negative: false, bc: false, cd: false } })} /> Retreatment</label>
-                <label><input type="radio" name="finalResult" checked={finalResult.negative} onChange={() => onChange({ ...values, finalResult: { newCase: false, retreatment: false, negative: true, bc: false, cd: false } })} /> Negative</label>
-                <label><input type="radio" name="finalResult" checked={finalResult.bc} onChange={() => onChange({ ...values, finalResult: { newCase: false, retreatment: false, negative: false, bc: true, cd: false } })} /> BC</label>
-                <label><input type="radio" name="finalResult" checked={finalResult.cd} onChange={() => onChange({ ...values, finalResult: { newCase: false, retreatment: false, negative: false, bc: false, cd: true } })} /> CD</label>
+
+            {/* Remarks and Results Section */}
+            <div className={styles.formSection}>
+              <div className={styles.sectionHeader}>
+                <div className={styles.sectionIcon}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </div>
+                <h2 className={styles.sectionTitle}>Assessment & Results</h2>
+              </div>
+              <div className={styles.formGrid}>
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Remarks:</label>
+                    <div className={styles.radioGroup}>
+                      <label className={styles.radioOption}><input type="radio" name="remarks" checked={remarks.presumptiveTB} onChange={() => onChange({ ...values, remarks: { presumptiveTB: true, presumptiveDRTB: false, notTB: false, ongoing: false, other: false, otherText: '' } })} className={styles.radioInput} /> Presumptive TB</label>
+                      <label className={styles.radioOption}><input type="radio" name="remarks" checked={remarks.presumptiveDRTB} onChange={() => onChange({ ...values, remarks: { presumptiveTB: false, presumptiveDRTB: true, notTB: false, ongoing: false, other: false, otherText: '' } })} className={styles.radioInput} /> Presumptive DR-TB</label>
+                      <label className={styles.radioOption}><input type="radio" name="remarks" checked={remarks.notTB} onChange={() => onChange({ ...values, remarks: { presumptiveTB: false, presumptiveDRTB: false, notTB: true, ongoing: false, other: false, otherText: '' } })} className={styles.radioInput} /> Not TB</label>
+                      <label className={styles.radioOption}><input type="radio" name="remarks" checked={remarks.ongoing} onChange={() => onChange({ ...values, remarks: { presumptiveTB: false, presumptiveDRTB: false, notTB: false, ongoing: true, other: false, otherText: '' } })} className={styles.radioInput} /> On-going TB treatment <span className={styles.tbNote}>(Ask for NTP Referral Form)</span></label>
+                      <label className={styles.radioOption}><input type="radio" name="remarks" checked={remarks.other} onChange={() => onChange({ ...values, remarks: { presumptiveTB: false, presumptiveDRTB: false, notTB: false, ongoing: false, other: true, otherText: remarks.otherText } })} className={styles.radioInput} /> Other follow-up, specify: <input type="text" className={styles.formInput} value={remarks.otherText} onChange={e => handleRemarks('otherText', e.target.value)} disabled={!remarks.other} placeholder="Specify other follow-up" /></label>
+                    </div>
+                  </div>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Final Result:</label>
+                    <div className={styles.radioGroup}>
+                      <label className={styles.radioOption}><input type="radio" name="finalResult" checked={finalResult.newCase} onChange={() => onChange({ ...values, finalResult: { newCase: true, retreatment: false, negative: false, bc: false, cd: false } })} className={styles.radioInput} /> New Case</label>
+                      <label className={styles.radioOption}><input type="radio" name="finalResult" checked={finalResult.retreatment} onChange={() => onChange({ ...values, finalResult: { newCase: false, retreatment: true, negative: false, bc: false, cd: false } })} className={styles.radioInput} /> Retreatment</label>
+                      <label className={styles.radioOption}><input type="radio" name="finalResult" checked={finalResult.negative} onChange={() => onChange({ ...values, finalResult: { newCase: false, retreatment: false, negative: true, bc: false, cd: false } })} className={styles.radioInput} /> Negative</label>
+                      <label className={styles.radioOption}><input type="radio" name="finalResult" checked={finalResult.bc} onChange={() => onChange({ ...values, finalResult: { newCase: false, retreatment: false, negative: false, bc: true, cd: false } })} className={styles.radioInput} /> BC</label>
+                      <label className={styles.radioOption}><input type="radio" name="finalResult" checked={finalResult.cd} onChange={() => onChange({ ...values, finalResult: { newCase: false, retreatment: false, negative: false, bc: false, cd: true } })} className={styles.radioInput} /> CD</label>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Presumptive TB/DR-TB Info */}
-          <div className={styles.tbInfoBox}>
-            <strong>Presumptive TB if:</strong>
-            <ul>
-              <li>Unexplained cough of any duration (A) with/without other signs/symptoms (C) or risk factors (B).</li>
-              <li>X-ray suggestive of TB (D)</li>
-              <li>If with any other signs/symptoms (C) or risk factors (B), refer to physician.</li>
-              <li>In absence of physician, you may consider presumptive TB.</li>
-            </ul>
-            <strong>Presumptive DR-TB if:</strong>
-            <ul>
-              <li>Presumptive TB with previous treatment (E)</li>
-              <li>Presumptive TB with exposure to known active DR-TB case (F)</li>
-            </ul>
-          </div>
+            {/* TB Information Section */}
+            <div className={styles.formSection}>
+              <div className={styles.sectionHeader}>
+                <div className={styles.sectionIcon}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </div>
+                <h2 className={styles.sectionTitle}>TB Assessment Guidelines</h2>
+              </div>
+              <div className={styles.tbInfoBox}>
+                <strong>Presumptive TB if:</strong>
+                <ul>
+                  <li>Unexplained cough of any duration (A) with/without other signs/symptoms (C) or risk factors (B).</li>
+                  <li>X-ray suggestive of TB (D)</li>
+                  <li>If with any other signs/symptoms (C) or risk factors (B), refer to physician.</li>
+                  <li>In absence of physician, you may consider presumptive TB.</li>
+                </ul>
+                <strong>Presumptive DR-TB if:</strong>
+                <ul>
+                  <li>Presumptive TB with previous treatment (E)</li>
+                  <li>Presumptive TB with exposure to known active DR-TB case (F)</li>
+                </ul>
+              </div>
+            </div>
 
-
-    </form>
-  </div>
-  </div>
-  </div>
+          </form>
+        </div>
+      </div>
+    </div>
   );
 }
 

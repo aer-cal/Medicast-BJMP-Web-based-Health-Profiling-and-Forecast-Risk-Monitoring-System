@@ -414,6 +414,8 @@
   backdrop-filter: blur(20px);
   position: relative;
   overflow: hidden;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 .hrWizardContainer .formContainer::before {
