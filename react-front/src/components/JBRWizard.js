@@ -73,13 +73,9 @@ function JBRWizard() {
   // Loading state for form submission
   const [isSubmitting, setIsSubmitting] = useState(false);
   
-  // Validation popup state
-  const [validationPopup, setValidationPopup] = useState({
-    show: false,
-    title: '',
-    missingFields: [],
-    section: ''
-  });
+  // Validation modal state
+  const [showValidationModal, setShowValidationModal] = useState(false);
+  const [missingFields, setMissingFields] = useState([]);
   
   // Success popup state
   const [successPopup, setSuccessPopup] = useState({
@@ -482,12 +478,10 @@ function JBRWizard() {
       
       if (missingInfoFields.length > 0) {
         console.log('Validation failed - missing info fields:', missingInfoFields);
-        setValidationPopup({
-          show: true,
-          title: 'Jail Booking Report - Missing Required Fields',
-          missingFields: missingInfoFields,
+        showValidationError(missingInfoFields.map(field => ({
+          field: field,
           section: 'Jail Booking Report'
-        });
+        })));
         setIsSubmitting(false);
         return;
       }
@@ -507,12 +501,10 @@ function JBRWizard() {
       }
       
       if (missingOffenseFields.length > 0) {
-        setValidationPopup({
-          show: true,
-          title: 'Offenses - Missing Required Fields',
-          missingFields: missingOffenseFields,
+        showValidationError(missingOffenseFields.map(field => ({
+          field: field,
           section: 'Offenses'
-        });
+        })));
         setIsSubmitting(false);
         return;
       }
@@ -537,12 +529,10 @@ function JBRWizard() {
       }
       
       if (missingParentFields.length > 0) {
-        setValidationPopup({
-          show: true,
-          title: 'Parent Information - Missing Required Fields',
-          missingFields: missingParentFields,
+        showValidationError(missingParentFields.map(field => ({
+          field: field,
           section: 'Parent Information'
-        });
+        })));
         setIsSubmitting(false);
         return;
       }
@@ -566,12 +556,10 @@ function JBRWizard() {
       }
       
       if (missingArrestFields.length > 0) {
-        setValidationPopup({
-          show: true,
-          title: 'Apprehension Data - Missing Required Fields',
-          missingFields: missingArrestFields,
+        showValidationError(missingArrestFields.map(field => ({
+          field: field,
           section: 'Apprehension Data'
-        });
+        })));
         setIsSubmitting(false);
         return;
       }
@@ -593,12 +581,32 @@ function JBRWizard() {
       }
       
       if (missingCriminalFields.length > 0) {
-        setValidationPopup({
-          show: true,
-          title: 'Criminal Records - Missing Required Fields',
-          missingFields: missingCriminalFields,
+        showValidationError(missingCriminalFields.map(field => ({
+          field: field,
           section: 'Criminal Records'
-        });
+        })));
+        setIsSubmitting(false);
+        return;
+      }
+
+      // 6. Validate RTC Records (Remarked to RTC) - at least one row with all fields filled
+      const rtcRows = formState.criminal && formState.criminal.remanded ? formState.criminal.remanded : [];
+      const missingRtcFields = [];
+      
+      if (rtcRows.length === 0) {
+        missingRtcFields.push('At least one RTC record (Remarked to RTC)');
+      } else if (rtcRows.some(row => {
+        return !row.letter || !row.sc || !row.br || 
+               row.letter.toString().trim() === '' || row.sc.toString().trim() === '' || row.br.toString().trim() === '';
+      })) {
+        missingRtcFields.push('Complete all fields in RTC records (Letter, SC, BR)');
+      }
+      
+      if (missingRtcFields.length > 0) {
+        showValidationError(missingRtcFields.map(field => ({
+          field: field,
+          section: 'Criminal Records'
+        })));
         setIsSubmitting(false);
         return;
       }
@@ -719,9 +727,24 @@ function JBRWizard() {
     }
   };
 
-  // Close validation popup
-  const closeValidationPopup = () => {
-    setValidationPopup({ show: false, title: '', missingFields: [], section: '' });
+  const showValidationError = (missing) => {
+    setMissingFields(missing);
+    setShowValidationModal(true);
+  };
+
+  const goToSection = (sectionName) => {
+    const sectionMap = {
+      'Jail Booking Report': 0,
+      'Offenses': 1,
+      'Parent Information': 2,
+      'Apprehension Data': 3,
+      'Criminal Records': 4
+    };
+    const targetStep = sectionMap[sectionName];
+    if (targetStep !== undefined) {
+      setStep(targetStep);
+    }
+    setShowValidationModal(false);
   };
   
   // Close success popup
@@ -734,21 +757,6 @@ function JBRWizard() {
     }
   };
 
-  // Navigate to specific section from validation popup
-  const navigateToSection = (sectionName) => {
-    const sectionMap = {
-      'Jail Booking Report': 0,
-      'Offenses': 1,
-      'Parent Information': 2,
-      'Apprehension Data': 3,
-      'Criminal Records': 4
-    };
-    const targetStep = sectionMap[sectionName];
-    if (targetStep !== undefined) {
-      setStep(targetStep);
-    }
-    closeValidationPopup();
-  };
 
   // Clear form data function
   const clearFormData = () => {
@@ -789,7 +797,7 @@ function JBRWizard() {
   };
 
   return (
-    <div className={`${styles.jbrWizardContainer} dark-mode`}>
+    <div className={`${styles.jbrWizardContainer} ${styles.darkMode}`}>
       {/* System Header - Same as HR Wizard */}
       <header className={styles.systemHeader}>
         <div className={styles.headerLeft}>
@@ -953,43 +961,43 @@ function JBRWizard() {
         </main>
       </div>
 
-      {/* Validation Popup Modal */}
-      {validationPopup.show && (
+      {/* Validation Modal */}
+      {showValidationModal && (
         <div className={styles.validationModalOverlay}>
           <div className={styles.validationModalContent}>
             <div className={styles.validationModalHeader}>
               <div className={styles.validationWarningIcon}>⚠️</div>
-              <h3>{validationPopup.title}</h3>
+              <h3>Required Fields Missing</h3>
             </div>
             <div className={styles.validationModalBody}>
-              <p className={styles.validationMessage}>
-                Please complete the following required fields before submitting:
-              </p>
+              <div className={styles.validationMessage}>
+                Please fill in the following required fields:
+              </div>
+              <div className={styles.validationSectionInfo}>
+                <span className={styles.sectionLabel}>Section:</span>
+                <span className={styles.sectionName}>{missingFields[0]?.section}</span>
+              </div>
               <div className={styles.missingFieldsContainer}>
                 <ul className={styles.missingFieldsList}>
-                  {validationPopup.missingFields.map((field, index) => (
+                  {missingFields.map((field, index) => (
                     <li key={index} className={styles.missingFieldItem}>
                       <span className={styles.fieldBullet}>•</span>
-                      <span className={styles.fieldName}>{field}</span>
+                      <span className={styles.fieldName}>{field.field}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className={styles.validationSectionInfo}>
-                <span className={styles.sectionLabel}>Section:</span>
-                <span className={styles.sectionName}>{validationPopup.section}</span>
-              </div>
             </div>
             <div className={styles.validationModalActions}>
               <button 
+                onClick={() => goToSection(missingFields[0]?.section)}
                 className={styles.btnGoToSection}
-                onClick={() => navigateToSection(validationPopup.section)}
               >
-                Go to {validationPopup.section}
+                Go to {missingFields[0]?.section}
               </button>
               <button 
+                onClick={() => setShowValidationModal(false)}
                 className={styles.btnCloseValidation}
-                onClick={closeValidationPopup}
               >
                 Close
               </button>

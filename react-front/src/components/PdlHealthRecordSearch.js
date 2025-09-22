@@ -186,40 +186,40 @@ function PdlHealthRecordSearch() {
   };
 
   return (
-    <div className={searchStyles.systemApp}>
+    <div className={pdlSearchStyles.systemApp}>
       {/* System Header */}
-      <header className={searchStyles.systemHeader}>
-        <div className={searchStyles.headerLeft}>
-          <div className={searchStyles.systemLogo}>
-            <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className={searchStyles.systemLogoImg} />
-            <div className={searchStyles.systemTitle}>
+      <header className={pdlSearchStyles.systemHeader}>
+        <div className={pdlSearchStyles.headerLeft}>
+          <div className={pdlSearchStyles.systemLogo}>
+            <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className={pdlSearchStyles.systemLogoImg} />
+            <div className={pdlSearchStyles.systemTitle}>
               <h1>BJMP Management System</h1>
               <p>Bureau of Jail Management and Penology</p>
             </div>
           </div>
         </div>
-        <div className={searchStyles.headerRight}>
-          <div className={searchStyles.systemInfo}>
-            <div className={searchStyles.systemTime}>{currentTime.toLocaleTimeString()}</div>
-            <div className={searchStyles.systemUser}>Administrator</div>
+        <div className={pdlSearchStyles.headerRight}>
+          <div className={pdlSearchStyles.systemInfo}>
+            <div className={pdlSearchStyles.systemTime}>{currentTime.toLocaleTimeString()}</div>
+            <div className={pdlSearchStyles.systemUser}>Administrator</div>
           </div>
-          <div className={searchStyles.profileSection}>
-            <div className={searchStyles.profileIcon} onClick={toggleDropdown}>
+          <div className={pdlSearchStyles.profileSection}>
+            <div className={pdlSearchStyles.profileIcon} onClick={toggleDropdown}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
                 <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16 14 12 14Z" fill="currentColor"/>
               </svg>
             </div>
             {isDropdownOpen && (
-              <div className={searchStyles.profileDropdown}>
-                <div className={searchStyles.dropdownHeader}>
-                  <div className={searchStyles.userInfo}>
-                    <div className={searchStyles.userName}>Administrator</div>
-                    <div className={searchStyles.userRole}>System Admin</div>
+              <div className={pdlSearchStyles.profileDropdown}>
+                <div className={pdlSearchStyles.dropdownHeader}>
+                  <div className={pdlSearchStyles.userInfo}>
+                    <div className={pdlSearchStyles.userName}>Administrator</div>
+                    <div className={pdlSearchStyles.userRole}>System Admin</div>
                   </div>
                 </div>
-                <div className={searchStyles.dropdownDivider}></div>
-                <button className={searchStyles.dropdownItem} onClick={handleLogout}>
+                <div className={pdlSearchStyles.dropdownDivider}></div>
+                <button className={pdlSearchStyles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <polyline points="16,17 21,12 16,7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
