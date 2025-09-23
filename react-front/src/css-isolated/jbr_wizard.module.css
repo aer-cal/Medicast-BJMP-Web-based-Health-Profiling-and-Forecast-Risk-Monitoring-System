@@ -66,7 +66,7 @@
 
 /* Sidebar - Match HR wizard exactly */
 .jbrWizardContainer .sidebar {
-  width: 280px;
+  width: 250px;
   background: rgba(30, 41, 59, 0.95);
   border-right: 1px solid rgba(148, 163, 184, 0.2);
   display: flex;
@@ -174,7 +174,7 @@
 }
 
 .sidebar {
-  width: 280px;
+  width: 250px;
   background: rgba(30, 41, 59, 0.95);
   border-right: 1px solid rgba(148, 163, 184, 0.2);
   display: flex;

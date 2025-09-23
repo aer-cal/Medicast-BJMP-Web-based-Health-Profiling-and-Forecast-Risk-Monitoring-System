@@ -191,8 +191,8 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
               <div className={styles.physicalChecklist}>
                 <div className={`${styles.checklistRow} ${styles.checklistHeader}`}>
                   <div className={styles.checklistLabel}></div>
-                  <div className={`${styles.checklistRadio} ${styles.checklistRadioHeader}`}>Normal</div>
-                  <div className={`${styles.checklistRadio} ${styles.checklistRadioHeader}`}>Abnormal</div>
+                  <div className={`${styles.checklistRadio} ${styles.checklistRadioHeader}`}>Yes</div>
+                  <div className={`${styles.checklistRadio} ${styles.checklistRadioHeader}`}>No</div>
                 </div>
                 {findings.map((item, idx) => (
                   idx === 9 ? (

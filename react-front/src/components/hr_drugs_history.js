@@ -100,91 +100,92 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
               <div className={styles.formGrid}>
                 <div className={styles.formRow}>
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>
-                      Alcohol drinker:
-                    </label>
-                    <div className={styles.radioGroup}>
-                      {['Yes', 'No'].map(option => (
-                        <label key={option} className={styles.radioOption}>
-                          <input
-                            type="radio"
-                            name="alcoholDrinker"
-                            value={option}
-                            checked={formData.alcoholDrinker === option}
-                            onChange={handleInputChange}
-                            className={styles.radioInput}
-                          />
-                          <span>{option}</span>
+                    <div className={styles.alcoholLeftContainer}>
+                      <div className={styles.formGroup}>
+                        <label className={styles.formLabel}>
+                          Alcohol drinker:
                         </label>
-                      ))}
+                        <div className={styles.radioGroup}>
+                          {['Yes', 'No'].map(option => (
+                            <label key={option} className={styles.radioOption}>
+                              <input
+                                type="radio"
+                                name="alcoholDrinker"
+                                value={option}
+                                checked={formData.alcoholDrinker === option}
+                                onChange={handleInputChange}
+                                className={styles.radioInput}
+                              />
+                              <span>{option}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+                      <div className={styles.formGroup}>
+                        <label className={styles.formLabel}>
+                          Frequency of use per week:
+                        </label>
+                        <input
+                          type="text"
+                          name="alcoholFrequencyPerWeek"
+                          value={formData.alcoholFrequencyPerWeek}
+                          onChange={handleInputChange}
+                          className={styles.formInput}
+                          placeholder="e.g., 3 times per week"
+                          disabled={formData.alcoholDrinker !== 'Yes'}
+                        />
+                      </div>
+                      <div className={styles.formGroup}>
+                        <label className={styles.formLabel}>
+                          Type of drinks containing alcohol:
+                        </label>
+                        <input
+                          type="text"
+                          name="alcoholTypeOfDrinks"
+                          value={formData.alcoholTypeOfDrinks}
+                          onChange={handleInputChange}
+                          className={styles.formInput}
+                          placeholder="e.g., beer, wine, whiskey"
+                          disabled={formData.alcoholDrinker !== 'Yes'}
+                        />
+                      </div>
                     </div>
                   </div>
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>
-                      Age at onset:
-                    </label>
-                    <input
-                      type="number"
-                      name="alcoholAgeAtOnset"
-                      value={formData.alcoholAgeAtOnset}
-                      onChange={handleInputChange}
-                      className={styles.formInput}
-                      placeholder="Enter age"
-                      disabled={formData.alcoholDrinker !== 'Yes'}
-                      step="1"
-                    />
-                  </div>
-                </div>
-                <div className={styles.formRow}>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>
-                      Frequency of use per week:
-                    </label>
-                    <input
-                      type="text"
-                      name="alcoholFrequencyPerWeek"
-                      value={formData.alcoholFrequencyPerWeek}
-                      onChange={handleInputChange}
-                      className={styles.formInput}
-                      placeholder="e.g., 3 times per week"
-                      disabled={formData.alcoholDrinker !== 'Yes'}
-                    />
-                  </div>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>
-                      Approximate volume of alcohol consumed:
-                    </label>
-                    <input
-                      type="text"
-                      name="alcoholVolumeConsumed"
-                      value={formData.alcoholVolumeConsumed}
-                      onChange={handleInputChange}
-                      className={styles.formInput}
-                      placeholder="e.g., 2 bottles, 3 glasses"
-                      disabled={formData.alcoholDrinker !== 'Yes'}
-                    />
-                    <div className={styles.volumeHint}>
-                      (bottle, glass, shots, etc.)
+                    <div className={styles.alcoholRightContainer}>
+                      <div className={styles.formGroup}>
+                        <label className={styles.formLabel}>
+                          Age at onset:
+                        </label>
+                        <input
+                          type="number"
+                          name="alcoholAgeAtOnset"
+                          value={formData.alcoholAgeAtOnset}
+                          onChange={handleInputChange}
+                          className={styles.formInput}
+                          placeholder="Enter age"
+                          disabled={formData.alcoholDrinker !== 'Yes'}
+                          step="1"
+                        />
+                      </div>
+                      <div className={styles.formGroup}>
+                        <label className={styles.formLabel}>
+                          Approximate volume of alcohol consumed:
+                        </label>
+                        <input
+                          type="text"
+                          name="alcoholVolumeConsumed"
+                          value={formData.alcoholVolumeConsumed}
+                          onChange={handleInputChange}
+                          className={styles.formInput}
+                          placeholder="e.g., 2 bottles, 3 glasses"
+                          disabled={formData.alcoholDrinker !== 'Yes'}
+                        />
+                        <div className={styles.volumeHint}>
+                          (bottle, glass, shots, etc.)
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
-                <div className={styles.formRow}>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>
-                      Type of drinks containing alcohol:
-                    </label>
-                    <input
-                      type="text"
-                      name="alcoholTypeOfDrinks"
-                      value={formData.alcoholTypeOfDrinks}
-                      onChange={handleInputChange}
-                      className={styles.formInput}
-                      placeholder="e.g., beer, wine, whiskey"
-                      disabled={formData.alcoholDrinker !== 'Yes'}
-                    />
-                  </div>
-                  <div className={styles.formGroup}>
-                    {/* Empty space for layout balance */}
                   </div>
                 </div>
               </div>
@@ -203,10 +204,10 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
               <div className={styles.formGrid}>
                 <div className={styles.formRow}>
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>
-                      Smoking Status:
-                    </label>
                     <div className={styles.smokingRadioContainer}>
+                      <label className={styles.formLabel}>
+                        Smoking Status:
+                      </label>
                       {[
                         'Never smoked',
                         'Current smoker',
@@ -229,38 +230,37 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                     </div>
                   </div>
                   <div className={styles.formGroup}>
-                    {/* Empty space for layout balance */}
-                  </div>
-                </div>
-                <div className={styles.formRow}>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>
-                      Age at onset:
-                    </label>
-                    <input
-                      type="number"
-                      name="smokingAgeAtOnset"
-                      value={formData.smokingAgeAtOnset}
-                      onChange={handleInputChange}
-                      className={styles.formInput}
-                      placeholder="Enter age"
-                      disabled={!['Current smoker','Passive smoker','Stopped > a year','Stopped < a year'].includes(formData.smokingStatus)}
-                      step="1"
-                    />
-                  </div>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>
-                      Number of cigarette sticks consumed in a day:
-                    </label>
-                    <input
-                      type="text"
-                      name="cigarettesPerDay"
-                      value={formData.cigarettesPerDay}
-                      onChange={handleInputChange}
-                      className={styles.formInput}
-                      placeholder="e.g., 10 sticks"
-                      disabled={!['Current smoker','Passive smoker','Stopped > a year','Stopped < a year'].includes(formData.smokingStatus)}
-                    />
+                    <div className={styles.smokingDetailsContainer}>
+                      <div className={styles.formGroup}>
+                        <label className={styles.formLabel}>
+                          Age at onset:
+                        </label>
+                        <input
+                          type="number"
+                          name="smokingAgeAtOnset"
+                          value={formData.smokingAgeAtOnset}
+                          onChange={handleInputChange}
+                          className={styles.formInput}
+                          placeholder="Enter age"
+                          disabled={!['Current smoker','Passive smoker','Stopped > a year','Stopped < a year'].includes(formData.smokingStatus)}
+                          step="1"
+                        />
+                      </div>
+                      <div className={styles.formGroup}>
+                        <label className={styles.formLabel}>
+                          Number of cigarette sticks consumed in a day:
+                        </label>
+                        <input
+                          type="text"
+                          name="cigarettesPerDay"
+                          value={formData.cigarettesPerDay}
+                          onChange={handleInputChange}
+                          className={styles.formInput}
+                          placeholder="e.g., 10 sticks"
+                          disabled={!['Current smoker','Passive smoker','Stopped > a year','Stopped < a year'].includes(formData.smokingStatus)}
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -278,139 +278,140 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
               <div className={styles.formGrid}>
                 <div className={styles.formRow}>
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>
-                      Use of illicit drugs:
-                    </label>
-                    <div className={styles.radioGroup}>
-                      {['Yes', 'No'].map(option => (
-                        <label key={option} className={styles.radioOption}>
-                          <input
-                            type="radio"
-                            name="useOfIllicitDrugs"
-                            value={option}
-                            checked={formData.useOfIllicitDrugs === option}
-                            onChange={handleInputChange}
-                            className={styles.radioInput}
-                          />
-                          <span>{option}</span>
+                    <div className={styles.drugsLeftContainer}>
+                      <div className={styles.formGroup}>
+                        <label className={styles.formLabel}>
+                          Use of illicit drugs:
                         </label>
-                      ))}
-                    </div>
-                  </div>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>
-                      Age at onset:
-                    </label>
-                    <input
-                      type="number"
-                      name="drugsAgeAtOnset"
-                      value={formData.drugsAgeAtOnset}
-                      onChange={handleInputChange}
-                      className={styles.formInput}
-                      placeholder="Enter age"
-                      disabled={formData.useOfIllicitDrugs !== 'Yes'}
-                      step="1"
-                    />
-                  </div>
-                </div>
-                <div className={styles.formRow}>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>
-                      Injecting drugs for non-medical use:
-                    </label>
-                    <div className={styles.radioGroup}>
-                      {['Yes', 'No'].map(option => (
-                        <label key={option} className={styles.radioOption}>
-                          <input
-                            type="radio"
-                            name="injectingDrugs"
-                            value={option}
-                            checked={formData.injectingDrugs === option}
-                            onChange={handleInputChange}
-                            disabled={formData.useOfIllicitDrugs !== 'Yes'}
-                            className={styles.radioInput}
-                          />
-                          <span>{option}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>
-                      Uses more than one drug at a time:
-                    </label>
-                    <div className={styles.radioGroup}>
-                      {['Yes', 'No'].map(option => (
-                        <label key={option} className={styles.radioOption}>
-                          <input
-                            type="radio"
-                            name="multipleDrugsAtOnce"
-                            value={option}
-                            checked={formData.multipleDrugsAtOnce === option}
-                            onChange={handleInputChange}
-                            disabled={formData.useOfIllicitDrugs !== 'Yes'}
-                            className={styles.radioInput}
-                          />
-                          <span>{option}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div className={styles.formRow}>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>
-                      Drug Use Details:
-                    </label>
-                    <div className={styles.drugDetailsTable}>
-                      {/* Table Header */}
-                      <div className={styles.drugTableHeader}>
-                        <div className={`${styles.drugTableCell} ${styles.drugTableHeaderCell}`}>
-                          Drug Type
-                        </div>
-                        <div className={`${styles.drugTableCell} ${styles.drugTableHeaderCell}`}>
-                          Frequency
-                        </div>
-                        <div className={`${styles.drugTableCell} ${styles.drugTableHeaderCell} ${styles.drugTableLastCell}`}>
-                          Last Intake
+                        <div className={styles.radioGroup}>
+                          {['Yes', 'No'].map(option => (
+                            <label key={option} className={styles.radioOption}>
+                              <input
+                                type="radio"
+                                name="useOfIllicitDrugs"
+                                value={option}
+                                checked={formData.useOfIllicitDrugs === option}
+                                onChange={handleInputChange}
+                                className={styles.radioInput}
+                              />
+                              <span>{option}</span>
+                            </label>
+                          ))}
                         </div>
                       </div>
-                      {/* Table Rows */}
-                      {[
-                        { key: 'primaryUse', label: 'Primary use' },
-                        { key: 'secondaryUse', label: 'Secondary use' },
-                        { key: 'otherUse', label: 'Other' }
-                      ].map((drugType, index) => (
-                        <div key={drugType.key} className={`${styles.drugTableRow} ${index < 2 ? styles.drugTableRowBorder : ''}`}>
-                          <div className={`${styles.drugTableCell} ${styles.drugTableLabelCell}`}>
-                            {drugType.label}
-                          </div>
-                          <div className={`${styles.drugTableCell} ${styles.drugTableInputCell}`}>
-                            <input
-                              type="text"
-                              value={formData[drugType.key].frequency}
-                              onChange={(e) => handleDrugUseChange(drugType.key, 'frequency', e.target.value)}
-                              className={styles.drugsTableInput}
-                              placeholder="Frequency"
-                              disabled={formData.useOfIllicitDrugs !== 'Yes' || formData.multipleDrugsAtOnce !== 'Yes'}
-                            />
-                          </div>
-                          <div className={`${styles.drugTableCell} ${styles.drugTableInputCell} ${styles.drugTableLastCell}`}>
-                            <input
-                              type="text"
-                              value={formData[drugType.key].lastIntake}
-                              onChange={(e) => handleDrugUseChange(drugType.key, 'lastIntake', e.target.value)}
-                              className={styles.drugsTableInput}
-                              placeholder="Last intake"
-                              disabled={formData.useOfIllicitDrugs !== 'Yes' || formData.multipleDrugsAtOnce !== 'Yes'}
-                            />
-                          </div>
+                      <div className={styles.formGroup}>
+                        <label className={styles.formLabel}>
+                          Injecting drugs for non-medical use:
+                        </label>
+                        <div className={styles.radioGroup}>
+                          {['Yes', 'No'].map(option => (
+                            <label key={option} className={styles.radioOption}>
+                              <input
+                                type="radio"
+                                name="injectingDrugs"
+                                value={option}
+                                checked={formData.injectingDrugs === option}
+                                onChange={handleInputChange}
+                                disabled={formData.useOfIllicitDrugs !== 'Yes'}
+                                className={styles.radioInput}
+                              />
+                              <span>{option}</span>
+                            </label>
+                          ))}
                         </div>
-                      ))}
+                      </div>
                     </div>
                   </div>
                   <div className={styles.formGroup}>
-                    {/* Empty space for layout balance */}
+                    <div className={styles.drugsRightContainer}>
+                      <div className={styles.formGroup}>
+                        <label className={styles.formLabel}>
+                          Age at onset:
+                        </label>
+                        <input
+                          type="number"
+                          name="drugsAgeAtOnset"
+                          value={formData.drugsAgeAtOnset}
+                          onChange={handleInputChange}
+                          className={styles.formInput}
+                          placeholder="Enter age"
+                          disabled={formData.useOfIllicitDrugs !== 'Yes'}
+                          step="1"
+                        />
+                      </div>
+                      <div className={styles.formGroup}>
+                        <label className={styles.formLabel}>
+                          Uses more than one drug at a time:
+                        </label>
+                        <div className={styles.radioGroup}>
+                          {['Yes', 'No'].map(option => (
+                            <label key={option} className={styles.radioOption}>
+                              <input
+                                type="radio"
+                                name="multipleDrugsAtOnce"
+                                value={option}
+                                checked={formData.multipleDrugsAtOnce === option}
+                                onChange={handleInputChange}
+                                disabled={formData.useOfIllicitDrugs !== 'Yes'}
+                                className={styles.radioInput}
+                              />
+                              <span>{option}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className={styles.drugDetailsFullWidth}>
+                  <label className={styles.formLabel}>
+                    Drug Use Details:
+                  </label>
+                  <div className={styles.drugDetailsTable}>
+                    {/* Table Header */}
+                    <div className={styles.drugTableHeader}>
+                      <div className={`${styles.drugTableCell} ${styles.drugTableHeaderCell}`}>
+                        Drug Type
+                      </div>
+                      <div className={`${styles.drugTableCell} ${styles.drugTableHeaderCell}`}>
+                        Frequency
+                      </div>
+                      <div className={`${styles.drugTableCell} ${styles.drugTableHeaderCell} ${styles.drugTableLastCell}`}>
+                        Last Intake
+                      </div>
+                    </div>
+                    {/* Table Rows */}
+                    {[
+                      { key: 'primaryUse', label: 'Primary use' },
+                      { key: 'secondaryUse', label: 'Secondary use' },
+                      { key: 'otherUse', label: 'Other' }
+                    ].map((drugType, index) => (
+                      <div key={drugType.key} className={`${styles.drugTableRow} ${index < 2 ? styles.drugTableRowBorder : ''}`}>
+                        <div className={`${styles.drugTableCell} ${styles.drugTableLabelCell}`}>
+                          {drugType.label}
+                        </div>
+                        <div className={`${styles.drugTableCell} ${styles.drugTableInputCell}`}>
+                          <input
+                            type="text"
+                            value={formData[drugType.key].frequency}
+                            onChange={(e) => handleDrugUseChange(drugType.key, 'frequency', e.target.value)}
+                            className={styles.drugsTableInput}
+                            placeholder="Frequency"
+                            disabled={formData.useOfIllicitDrugs !== 'Yes' || formData.multipleDrugsAtOnce !== 'Yes'}
+                          />
+                        </div>
+                        <div className={`${styles.drugTableCell} ${styles.drugTableInputCell} ${styles.drugTableLastCell}`}>
+                          <input
+                            type="text"
+                            value={formData[drugType.key].lastIntake}
+                            onChange={(e) => handleDrugUseChange(drugType.key, 'lastIntake', e.target.value)}
+                            className={styles.drugsTableInput}
+                            placeholder="Last intake"
+                            disabled={formData.useOfIllicitDrugs !== 'Yes' || formData.multipleDrugsAtOnce !== 'Yes'}
+                          />
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
