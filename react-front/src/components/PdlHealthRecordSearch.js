@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // Use CSS modules for isolated styling
-import searchStyles from '../css-isolated/jbr_search.module.css';
 import pdlSearchStyles from '../css-isolated/pdl_health_record_search.module.css';
 import modalStyles from '../css-isolated/pdl_health_record_modal.module.css';
 
@@ -233,129 +232,261 @@ function PdlHealthRecordSearch() {
         </div>
       </header>
 
-      <div className={pdlSearchStyles.phrSearchPage}>
-        {/* Header */}
-        <div className={pdlSearchStyles.phrSearchHeader}>
-          <button onClick={() => navigate(-1)} className={pdlSearchStyles.phrSearchBackBtn}>← Back to Home</button>
-          <h1 className={pdlSearchStyles.pdlHrTitle}>Search PDL Health Record</h1>
+      <div className={pdlSearchStyles.jbrSearchPage}>
+        {/* Header with home button */}
+        <div className={pdlSearchStyles.jbrHeader}>
+          <button onClick={() => navigate('/')} className={pdlSearchStyles.jbrBackBtn}>← Back to Home</button>
+          <h1 className={pdlSearchStyles.jbrTitle}>Search PDL Health Records</h1>
         </div>
 
       {/* Search Form */}
-      <div className={pdlSearchStyles.jbrCard}>
-        <form onSubmit={handleSearch}>
-          <div className={pdlSearchStyles.jbrFormGrid}>
-            <div>
-              <label className={pdlSearchStyles.jbrLabel}>Last Name</label>
-              <input
-                type="text"
-                name="lastName"
-                value={searchData.lastName}
-                onChange={handleInputChange}
-                className={pdlSearchStyles.jbrInput}
-                placeholder="Enter last name"
-                autoComplete="off"
-              />
+      <div className={pdlSearchStyles.searchCard}>
+        <div className={pdlSearchStyles.searchHeader}>
+          <div className={pdlSearchStyles.searchHeaderIcon}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <div className={pdlSearchStyles.searchHeaderText}>
+            <h2>Search PDL Health Records</h2>
+            <p>Enter patient information to find health records</p>
+          </div>
+        </div>
+          
+        
+        <form onSubmit={handleSearch} className={pdlSearchStyles.searchForm}>
+          <div className={pdlSearchStyles.searchFormGrid}>
+            <div className={pdlSearchStyles.inputGroup}>
+              <div className={pdlSearchStyles.inputIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className={pdlSearchStyles.inputWrapper}>
+                <label className={pdlSearchStyles.inputLabel}>Last Name</label>
+                <input
+                  type="text"
+                  name="lastName"
+                  value={searchData.lastName}
+                  onChange={handleInputChange}
+                  className={pdlSearchStyles.searchInput}
+                  placeholder="Enter last name"
+                  autoComplete="off"
+                />
+              </div>
             </div>
 
-            <div>
-              <label className={pdlSearchStyles.jbrLabel}>First Name</label>
-              <input
-                type="text"
-                name="firstName"
-                value={searchData.firstName}
-                onChange={handleInputChange}
-                className={pdlSearchStyles.jbrInput}
-                placeholder="Enter first name"
-                autoComplete="off"
-              />
+            <div className={pdlSearchStyles.inputGroup}>
+              <div className={pdlSearchStyles.inputIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className={pdlSearchStyles.inputWrapper}>
+                <label className={pdlSearchStyles.inputLabel}>First Name</label>
+                <input
+                  type="text"
+                  name="firstName"
+                  value={searchData.firstName}
+                  onChange={handleInputChange}
+                  className={pdlSearchStyles.searchInput}
+                  placeholder="Enter first name"
+                  autoComplete="off"
+                />
+              </div>
             </div>
 
-            <div>
-              <label className={pdlSearchStyles.jbrLabel}>Middle Name</label>
-              <input
-                type="text"
-                name="middleName"
-                value={searchData.middleName}
-                onChange={handleInputChange}
-                className={pdlSearchStyles.jbrInput}
-                placeholder="Enter middle name"
-                autoComplete="off"
-              />
+            <div className={pdlSearchStyles.inputGroup}>
+              <div className={pdlSearchStyles.inputIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className={pdlSearchStyles.inputWrapper}>
+                <label className={pdlSearchStyles.inputLabel}>Middle Name</label>
+                <input
+                  type="text"
+                  name="middleName"
+                  value={searchData.middleName}
+                  onChange={handleInputChange}
+                  className={pdlSearchStyles.searchInput}
+                  placeholder="Enter middle name"
+                  autoComplete="off"
+                />
+              </div>
             </div>
 
-            <div>
-              <label className={pdlSearchStyles.jbrLabel}>AKA/Nickname</label>
-              <input
-                type="text"
-                name="akaNickname"
-                value={searchData.akaNickname}
-                onChange={handleInputChange}
-                className={pdlSearchStyles.jbrInput}
-                placeholder="Enter AKA/nickname"
-                autoComplete="off"
-              />
+            <div className={pdlSearchStyles.inputGroup}>
+              <div className={pdlSearchStyles.inputIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className={pdlSearchStyles.inputWrapper}>
+                <label className={pdlSearchStyles.inputLabel}>AKA/Nickname</label>
+                <input
+                  type="text"
+                  name="akaNickname"
+                  value={searchData.akaNickname}
+                  onChange={handleInputChange}
+                  className={pdlSearchStyles.searchInput}
+                  placeholder="Enter AKA/nickname"
+                  autoComplete="off"
+                />
+              </div>
             </div>
           </div>
 
-          <button type="submit" className={pdlSearchStyles.phrHrSubmit} disabled={isLoading}>
-            {isLoading ? (
-              <>
-                <span className={pdlSearchStyles.searchSpinner}></span>
-                Searching...
-              </>
-            ) : (
-              <>
-                <span className={pdlSearchStyles.searchIcon}>🔍</span>
-                Search
-              </>
-            )}
-          </button>
+          <div className={pdlSearchStyles.searchActions}>
+            <button type="submit" className={pdlSearchStyles.searchButton} disabled={isLoading}>
+              {isLoading ? (
+                <>
+                  <span className={pdlSearchStyles.searchSpinner}></span>
+                  <span>Searching...</span>
+                </>
+              ) : (
+                <>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  <span>Search Records</span>
+                </>
+              )}
+            </button>
+            
+            <button 
+              type="button" 
+              className={pdlSearchStyles.clearButton}
+              onClick={() => setSearchData({ lastName: '', firstName: '', middleName: '', akaNickname: '' })}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span>Clear</span>
+            </button>
+          </div>
         </form>
       </div>
 
-      {/* Search Results Table */}
-      <div className={pdlSearchStyles.pdlHrResults}>
-        <h3>Search Results</h3>
+      {/* Search Results */}
+      <div className={pdlSearchStyles.resultsSection}>
+        <div className={pdlSearchStyles.resultsHeader}>
+          <div className={pdlSearchStyles.resultsHeaderIcon}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 12L11 14L15 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <div className={pdlSearchStyles.resultsHeaderText}>
+            <h3>Search Results</h3>
+            <p>{searchResults.length > 0 ? `Found ${searchResults.length} record${searchResults.length !== 1 ? 's' : ''}` : 'No records found'}</p>
+          </div>
+        </div>
         
-        <div className={pdlSearchStyles.pdlHrTableContainer}>
-          <table className={pdlSearchStyles.pdlHrTable}>
+        <div className={pdlSearchStyles.resultsContainer}>
+          {isLoading ? (
+            <div className={pdlSearchStyles.loadingState}>
+              <div className={pdlSearchStyles.loadingSpinner}></div>
+              <p>Searching health records...</p>
+            </div>
+          ) : searchResults.length > 0 ? (
+            <div className={pdlSearchStyles.resultsTableContainer}>
+              <table className={pdlSearchStyles.resultsTable}>
             <thead>
               <tr>
-                <th className={pdlSearchStyles.pdlHrTh}>Last Name</th>
-                <th className={pdlSearchStyles.pdlHrTh}>First Name</th>
-                <th className={pdlSearchStyles.pdlHrTh}>Middle Name</th>
-                <th className={pdlSearchStyles.pdlHrTh}>AKA/Nickname</th>
-                <th className={pdlSearchStyles.pdlHrTh}>Actions</th>
+                <th className={pdlSearchStyles.tableHeader}>Patient</th>
+                <th className={pdlSearchStyles.tableHeader}>Last Name</th>
+                <th className={pdlSearchStyles.tableHeader}>First Name</th>
+                <th className={pdlSearchStyles.tableHeader}>Middle Name</th>
+                <th className={pdlSearchStyles.tableHeader}>AKA/Nickname</th>
+                <th className={pdlSearchStyles.tableHeader}>Actions</th>
               </tr>
             </thead>
             <tbody>
-              {isLoading ? (
-                <tr>
-                  <td colSpan="5" className={pdlSearchStyles.pdlHrTd} style={{textAlign:'center'}}>Loading...</td>
-                </tr>
-              ) : searchResults.length > 0 ? (
-                searchResults.map((record) => (
-                  <tr key={record.id}>
-                    <td className={pdlSearchStyles.pdlHrTd}>{record.last_name}</td>
-                    <td className={pdlSearchStyles.pdlHrTd}>{record.first_name}</td>
-                    <td className={pdlSearchStyles.pdlHrTd}>{record.middle_name}</td>
-                    <td className={pdlSearchStyles.pdlHrTd}>{record.alias_nickname}</td>
-                    <td className={pdlSearchStyles.pdlHrActions}>
-                      <button onClick={() => handleView(record)} className={searchStyles.visionBtnView}>View</button>
-                      <button onClick={() => handleUpdate(record)} className={searchStyles.visionBtnUpdate}>Update</button>
-                      <button onClick={() => handleDelete(record)} className={searchStyles.visionBtnDelete}>Delete</button>
-                    </td>
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan="5" className={pdlSearchStyles.pdlHrTd} style={{textAlign:'center', fontStyle:'italic', color:'#6B7280'}}>
-                    No records found. Use the search form above to find health records.
+              {searchResults.map((record) => (
+                <tr key={record.id} className={pdlSearchStyles.tableRow}>
+                  <td className={pdlSearchStyles.tableCell}>
+                    <div className={pdlSearchStyles.patientCell}>
+                      <div className={pdlSearchStyles.patientAvatar}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </td>
+                  <td className={pdlSearchStyles.tableCell}>
+                    <span className={pdlSearchStyles.cellText}>{record.last_name || 'N/A'}</span>
+                  </td>
+                  <td className={pdlSearchStyles.tableCell}>
+                    <span className={pdlSearchStyles.cellText}>{record.first_name || 'N/A'}</span>
+                  </td>
+                  <td className={pdlSearchStyles.tableCell}>
+                    <span className={pdlSearchStyles.cellText}>{record.middle_name || 'N/A'}</span>
+                  </td>
+                  <td className={pdlSearchStyles.tableCell}>
+                    <span className={pdlSearchStyles.cellText}>{record.alias_nickname || 'N/A'}</span>
+                  </td>
+                  <td className={pdlSearchStyles.tableCell}>
+                    <div className={pdlSearchStyles.actionButtons}>
+                      <button 
+                        onClick={() => handleView(record)} 
+                        className={`${pdlSearchStyles.actionButton} ${pdlSearchStyles.viewButton}`}
+                        title="View Record"
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                        <span>View</span>
+                      </button>
+                      
+                      <button 
+                        onClick={() => handleUpdate(record)} 
+                        className={`${pdlSearchStyles.actionButton} ${pdlSearchStyles.updateButton}`}
+                        title="Update Record"
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M18.5 2.50023C18.8978 2.1024 19.4374 1.87891 20 1.87891C20.5626 1.87891 21.1022 2.1024 21.5 2.50023C21.8978 2.89805 22.1213 3.43762 22.1213 4.00023C22.1213 4.56284 21.8978 5.1024 21.5 5.50023L12 15.0002L8 16.0002L9 12.0002L18.5 2.50023Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                        <span>Update</span>
+                      </button>
+                      
+                      <button 
+                        onClick={() => handleDelete(record)} 
+                        className={`${pdlSearchStyles.actionButton} ${pdlSearchStyles.deleteButton}`}
+                        title="Delete Record"
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <polyline points="3,6 5,6 21,6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                        <span>Delete</span>
+                      </button>
+                    </div>
                   </td>
                 </tr>
-              )}
+              ))}
             </tbody>
-          </table>
+              </table>
+            </div>
+          ) : (
+            <div className={pdlSearchStyles.emptyState}>
+              <div className={pdlSearchStyles.emptyStateIcon}>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <h4>No Health Records Found</h4>
+              <p>Try adjusting your search criteria or check if the patient information is correct.</p>
+            </div>
+          )}
         </div>
       </div>
 
