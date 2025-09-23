@@ -177,6 +177,129 @@ function PdlHealthRecordSearch() {
     }
   };
 
+  const handleExportToPDF = () => {
+    if (!selectedRecord) return;
+    
+    try {
+      // Create a new window for printing
+      const printWindow = window.open('', '_blank');
+      if (!printWindow) {
+        alert('Please allow pop-ups for this site to export PDF');
+        return;
+      }
+
+      // Generate HTML content for the PDF
+      const htmlContent = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>PDL Health Record - ${selectedRecord.last_name}, ${selectedRecord.first_name}</title>
+          <style>
+            body { font-family: Arial, sans-serif; margin: 20px; color: #333; }
+            .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #3b82f6; padding-bottom: 15px; }
+            .section { margin-bottom: 25px; }
+            .section-title { font-size: 16px; font-weight: bold; color: #3b82f6; margin-bottom: 10px; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+            .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+            .field { margin-bottom: 10px; }
+            .field-label { font-weight: bold; color: #555; font-size: 12px; margin-bottom: 3px; }
+            .field-value { color: #333; padding: 5px; background: #f8f9fa; border-radius: 3px; }
+            @media print { body { margin: 0; } }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <h1>🏛️ Republic of the Philippines</h1>
+            <h2>BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h2>
+            <h3>PDL HEALTH RECORD</h3>
+          </div>
+          
+          <div class="section">
+            <div class="section-title">I. Basic Information</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">Last Name</div>
+                <div class="field-value">${selectedRecord.last_name || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">First Name</div>
+                <div class="field-value">${selectedRecord.first_name || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Middle Name</div>
+                <div class="field-value">${selectedRecord.middle_name || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Alias/Nickname</div>
+                <div class="field-value">${selectedRecord.alias_nickname || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Sex</div>
+                <div class="field-value">${selectedRecord.sex || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Age</div>
+                <div class="field-value">${selectedRecord.age || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Date of Birth</div>
+                <div class="field-value">${selectedRecord.date_of_birth || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Place of Birth</div>
+                <div class="field-value">${selectedRecord.place_of_birth || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Civil Status</div>
+                <div class="field-value">${selectedRecord.civil_status || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Educational Attainment</div>
+                <div class="field-value">${selectedRecord.educ_attainment || 'N/A'}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">II. Medical Information</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">Present Health Condition</div>
+                <div class="field-value">${selectedRecord.medical_history?.present_health_condition || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Blood Type</div>
+                <div class="field-value">${selectedRecord.medical_history?.blood_type || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Major Adult Illnesses</div>
+                <div class="field-value">${selectedRecord.medical_history?.major_adult_illnesses || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Allergies</div>
+                <div class="field-value">${selectedRecord.medical_history?.allergies || 'N/A'}</div>
+              </div>
+            </div>
+          </div>
+        </body>
+        </html>
+      `;
+
+      // Write content to the new window
+      printWindow.document.write(htmlContent);
+      printWindow.document.close();
+
+      // Wait for content to load then trigger print
+      setTimeout(() => {
+        printWindow.print();
+        printWindow.close();
+      }, 500);
+
+    } catch (error) {
+      console.error('Error exporting to PDF:', error);
+      alert('Failed to export PDF. Please try again.');
+    }
+  };
+
   const cancelDelete = () => {
     setShowDeleteModal(false);
     setRecordToDelete(null);
@@ -492,38 +615,68 @@ function PdlHealthRecordSearch() {
 
       {/* View Modal */}
       {showViewModal && (
-        <div className={modalStyles.phrModalOverlay}>
-          <div className={modalStyles.phrModalContent}>
-            <div className={modalStyles.phrModalHeader}>
-              <div className={modalStyles.phrHeaderLeft}>
-                <div className={modalStyles.phrLogo}>🏛️</div>
-                <div className={modalStyles.phrHeaderText}>
-                  <h4>Republic of the Philippines</h4>
-                  <h5>BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h5>
+        <div className={modalStyles.jbrModalOverlay} onClick={closeModal}>
+          <div className={modalStyles.jbrModalContent} onClick={(e) => e.stopPropagation()}>
+            <div className={modalStyles.jbrModalHeader}>
+              <div className={modalStyles.jbrHeaderLeft}>
+                <div className={modalStyles.jbrLogo}>🏛️</div>
+                <div className={modalStyles.jbrHeaderText}>
+                  <h4 className={modalStyles.jbrGradientText}>Republic of the Philippines</h4>
+                  <h5 className={modalStyles.jbrGradientText}>BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h5>
                 </div>
               </div>
-              <button className={modalStyles.phrCloseBtn} onClick={closeModal}>×</button>
+              <div className={modalStyles.jbrHeaderActions}>
+                <button className={modalStyles.jbrPdfBtn} onClick={handleExportToPDF} title="Save as PDF">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="10,9 9,9 8,9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  PDF
+                </button>
+                <button className={modalStyles.jbrCloseBtn} onClick={closeModal}>×</button>
+              </div>
             </div>
 
-            <div className={modalStyles.phrModalBody}>
+            <div className={modalStyles.jbrModalBody}>
               {isModalLoading ? (
-                <div style={{ textAlign: 'center', padding: '50px' }}>Loading...</div>
+                <div className={modalStyles.jbrLoadingContainer}>
+                  <div className={modalStyles.jbrLoadingSpinner}></div>
+                  <span className={modalStyles.jbrGradientText}>Loading...</span>
+                </div>
               ) : selectedRecord && (
                 <>
-                  <div className={modalStyles.phrModalTitle}>PDL HEALTH RECORD</div>
+                  <h2 className={modalStyles.jbrFormTitle}>
+                    <span className={modalStyles.jbrInteractiveIcon}>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11H15M9 15H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L19.7071 9.70711C19.8946 9.89464 20 10.149 20 10.4142V19C20 20.1046 19.1046 21 18 21H17ZM17 21V10L13 6H7V19H17Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </span>
+                    PDL Health Record
+                  </h2>
                   
                   {/* Page Navigation */}
-                  <div className={modalStyles.phrPageNavigation}>
+                  <div className={modalStyles.jbrPageNavigation}>
                     <button 
-                      className={`${modalStyles.phrPageBtn} ${currentPage === 1 ? modalStyles.active : ''}`}
+                      className={`${modalStyles.jbrPageBtn} ${currentPage === 1 ? modalStyles.active : ''}`}
                       onClick={() => setCurrentPage(1)}
                     >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
                       Page 1
                     </button>
                     <button 
-                      className={`${modalStyles.phrPageBtn} ${currentPage === 2 ? modalStyles.active : ''}`}
+                      className={`${modalStyles.jbrPageBtn} ${currentPage === 2 ? modalStyles.active : ''}`}
                       onClick={() => setCurrentPage(2)}
                     >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
                       Page 2
                     </button>
                   </div>
@@ -531,468 +684,532 @@ function PdlHealthRecordSearch() {
                   {/* Page 1 Content */}
                   {currentPage === 1 && (
                     <>
-                      <div className="phr-section">
-                        <div className="phr-section-title">I. Basic Information</div>
-                    <div className="phr-grid">
-                      <div className="phr-field-group">
-                        <label>Last Name</label>
-                        <div className="phr-field-value">{selectedRecord.last_name || 'N/A'}</div>
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          I. Basic Information
+                        </h3>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Last Name</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.last_name || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>First Name</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.first_name || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Middle Name</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.middle_name || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Alias/Nickname</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.alias_nickname || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Sex</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.sex || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Age</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.age || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Civil Status</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.civil_status || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Educational Attainment</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.educ_attainment || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Date of Birth</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.date_of_birth || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Place of Birth</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.place_of_birth || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Date of Commitment</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.date_of_commitment || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Name of Jail</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.name_of_jail || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Origin Lock-up</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.origin_lock_up || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Philhealth No.</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.philhealth_no || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Case No.</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.case_no || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Contact Person</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.name_of_contact_person || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Relationship</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.relationship || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Contact Address</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.add_of_contact_person || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Contact Phone/Email</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.phone_email || 'N/A'}</div>
+                          </div>
+                        </div>
                       </div>
-                      <div className="phr-field-group">
-                        <label>First Name</label>
-                        <div className="phr-field-value">{selectedRecord.first_name || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Middle Name</label>
-                        <div className="phr-field-value">{selectedRecord.middle_name || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Alias/Nickname</label>
-                        <div className="phr-field-value">{selectedRecord.alias_nickname || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Sex</label>
-                        <div className="phr-field-value">{selectedRecord.sex || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Age</label>
-                        <div className="phr-field-value">{selectedRecord.age || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Civil Status</label>
-                        <div className="phr-field-value">{selectedRecord.civil_status || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Educational Attainment</label>
-                        <div className="phr-field-value">{selectedRecord.educ_attainment || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Date of Birth</label>
-                        <div className="phr-field-value">{selectedRecord.date_of_birth || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Place of Birth</label>
-                        <div className="phr-field-value">{selectedRecord.place_of_birth || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Date of Commitment</label>
-                        <div className="phr-field-value">{selectedRecord.date_of_commitment || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Name of Jail</label>
-                        <div className="phr-field-value">{selectedRecord.name_of_jail || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Origin Lock-up</label>
-                        <div className="phr-field-value">{selectedRecord.origin_lock_up || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Philhealth No.</label>
-                        <div className="phr-field-value">{selectedRecord.philhealth_no || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Case No.</label>
-                        <div className="phr-field-value">{selectedRecord.case_no || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Contact Person</label>
-                        <div className="phr-field-value">{selectedRecord.name_of_contact_person || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Relationship</label>
-                        <div className="phr-field-value">{selectedRecord.relationship || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Contact Address</label>
-                        <div className="phr-field-value">{selectedRecord.add_of_contact_person || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Contact Phone/Email</label>
-                        <div className="phr-field-value">{selectedRecord.phone_email || 'N/A'}</div>
-                      </div>
-                    </div>
-                  </div>
 
-                  <div className="phr-section">
-                    <div className="phr-section-title">II. Initial Health Assessment</div>
-                    <div className="phr-grid">
-                      <div className="phr-field-group">
-                        <label>Present Health Condition</label>
-                        <div className="phr-field-value">{selectedRecord.medical_history?.present_health_condition || 'N/A'}</div>
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M12 2L12 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                              <path d="M17 5H9.5C8.11929 5 7 6.11929 7 7.5C7 8.88071 8.11929 10 9.5 10H14.5C15.8807 10 17 11.1193 17 12.5C17 13.8807 15.8807 15 14.5 15H7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M8 19L16 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                            </svg>
+                          </span>
+                          II. Initial Health Assessment
+                        </h3>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Present Health Condition</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.present_health_condition || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Blood Type</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.blood_type || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Pediatric History</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.pediatric_history || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Major Adult Illnesses</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.major_adult_illnesses || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Major Surgeries</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.major_surgeries || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Serious Physical Injuries</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.serious_physical_injuries || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Limitations in Motion</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.limit_in_range_of_motion || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Medications History</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.medications_history || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>History of Transfusions</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.history_of_transfussions || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Mental/Emotional Problems</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.mental_emotional_problems || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Allergies</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.allergies || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Family History - Others</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.fm_others || 'N/A'}</div>
+                          </div>
+                        </div>
                       </div>
-                      <div className="phr-field-group">
-                        <label>Blood Type</label>
-                        <div className="phr-field-value">{selectedRecord.medical_history?.blood_type || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Pediatric History</label>
-                        <div className="phr-field-value">{selectedRecord.medical_history?.pediatric_history || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Major Adult Illnesses</label>
-                        <div className="phr-field-value">{selectedRecord.medical_history?.major_adult_illnesses || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Major Surgeries</label>
-                        <div className="phr-field-value">{selectedRecord.medical_history?.major_surgeries || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Serious Physical Injuries</label>
-                        <div className="phr-field-value">{selectedRecord.medical_history?.serious_physical_injuries || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Limitations in Motion</label>
-                        <div className="phr-field-value">{selectedRecord.medical_history?.limit_in_range_of_motion || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Medications History</label>
-                        <div className="phr-field-value">{selectedRecord.medical_history?.medications_history || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>History of Transfusions</label>
-                        <div className="phr-field-value">{selectedRecord.medical_history?.history_of_transfussions || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Mental/Emotional Problems</label>
-                        <div className="phr-field-value">{selectedRecord.medical_history?.mental_emotional_problems || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Allergies</label>
-                        <div className="phr-field-value">{selectedRecord.medical_history?.allergies || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Family History - Others</label>
-                        <div className="phr-field-value">{selectedRecord.medical_history?.fm_others || 'N/A'}</div>
-                      </div>
-                    </div>
-                  </div>
 
-                  <div className="phr-section">
-                    <div className="phr-section-title">III. Psychiatric History</div>
-                    <div className="phr-grid">
-                      <div className="phr-field-group">
-                        <label>Consulted Psychiatrist</label>
-                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.consulted_psychiatrist ? 'Yes' : 'No'}</div>
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M9 12C9 13.3807 10.1193 14.5 11.5 14.5S14 13.3807 14 12S12.8807 9.5 11.5 9.5S9 10.6193 9 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M12 1V3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M12 21V23" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M4.22 4.22L5.64 5.64" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M18.36 18.36L19.78 19.78" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M1 12H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M21 12H23" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          III. Psychiatric History
+                        </h3>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Consulted Psychiatrist</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.consulted_psychiatrist ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Consultation Date</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.consultation_date || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Confined in Facility</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.confined ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Confinement Date</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.confinement_date || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Confinement Place</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.confinement_place || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Diagnosis</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.diagnosis || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Medication Taken</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.medication || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>ARV Treatment</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.arv_treatment ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>ARV Start Date</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.arv_start || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>ARV Place</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.arv_place || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>OB/GYNE - LMP</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.lmp || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>OB/GYNE - G/P</label>
+                            <div className={modalStyles.jbrFieldValue}>{`${selectedRecord.psychiatric_history?.g_gravida || ''} / ${selectedRecord.psychiatric_history?.p_para || ''}`}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Vaccines</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.vaccines || 'N/A'}</div>
+                          </div>
+                        </div>
                       </div>
-                      <div className="phr-field-group">
-                        <label>Consultation Date</label>
-                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.consultation_date || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Confined in Facility</label>
-                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.confined ? 'Yes' : 'No'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Confinement Date</label>
-                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.confinement_date || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Confinement Place</label>
-                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.confinement_place || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Diagnosis</label>
-                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.diagnosis || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Medication Taken</label>
-                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.medication || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>ARV Treatment</label>
-                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.arv_treatment ? 'Yes' : 'No'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>ARV Start Date</label>
-                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.arv_start || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>ARV Place</label>
-                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.arv_place || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>OB/GYNE - LMP</label>
-                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.lmp || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>OB/GYNE - G/P</label>
-                        <div className="phr-field-value">{`${selectedRecord.psychiatric_history?.g_gravida || ''} / ${selectedRecord.psychiatric_history?.p_para || ''}`}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Vaccines</label>
-                        <div className="phr-field-value">{selectedRecord.psychiatric_history?.vaccines || 'N/A'}</div>
-                      </div>
-                    </div>
-                  </div>
                   
-                  <div className="phr-section">
-                    <div className="phr-section-title">IV. Alcohol, Smoking, and Drugs History</div>
-                    <div className="phr-grid">
-                      <div className="phr-field-group">
-                        <label>Alcohol Drinker</label>
-                        <div className="phr-field-value">{selectedRecord.drugs_history?.alcohol_drinker ? 'Yes' : 'No'}</div>
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M5 12V7C5 5.89543 5.89543 5 7 5H10C11.1046 5 12 5.89543 12 7V12C12 13.1046 11.1046 14 10 14H7C5.89543 14 5 13.1046 5 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M19 12V7C19 5.89543 18.1046 5 17 5H14C12.8954 5 12 5.89543 12 7V12C12 13.1046 12.8954 14 14 14H17C18.1046 14 19 13.1046 19 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M12 5V2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M12 22V19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          IV. Alcohol, Smoking, and Drugs History
+                        </h3>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Alcohol Drinker</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.alcohol_drinker ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Alcohol Age of Onset</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.alcohol_age_at_onset || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Frequency (Alcohol)</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.use_per_week || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Type of Drinks</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.type_of_drinks || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Volume of Alcohol</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.volume_of_alcohol || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Smoking Status</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.smoking || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Smoking Age of Onset</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.smoking_age_at_onset || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Cigarettes a Day</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.cigarette_a_day || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Use of Illicit Drugs</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.use_drugs ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Drugs Age of Onset</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.drugs_age_at_onset || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Injecting Drugs</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.injecting_drugs ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Uses More Than One Drug</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.use_more_than_one_drugs ? 'Yes' : 'No'}</div>
+                          </div>
+                        </div>
+                        
+                        <h5 style={{marginTop: '2rem', marginBottom: '1rem', color: '#cbd5e1', fontSize: '1rem', fontWeight: '600'}}>Drug Use Details</h5>
+                        <div className={modalStyles.jbrTable}>
+                          <table style={{width: '100%', borderCollapse: 'collapse'}}>
+                            <thead>
+                              <tr>
+                                <th style={{padding: '1rem', background: 'rgba(51, 65, 85, 0.8)', color: '#cbd5e1', fontWeight: '600', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.3)'}}>Type</th>
+                                <th style={{padding: '1rem', background: 'rgba(51, 65, 85, 0.8)', color: '#cbd5e1', fontWeight: '600', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.3)'}}>Drug</th>
+                                <th style={{padding: '1rem', background: 'rgba(51, 65, 85, 0.8)', color: '#cbd5e1', fontWeight: '600', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.3)'}}>Frequency</th>
+                                <th style={{padding: '1rem', background: 'rgba(51, 65, 85, 0.8)', color: '#cbd5e1', fontWeight: '600', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.3)'}}>Last Intake</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>Primary</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.drugs_history?.primary_use || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.drugs_history?.pri_frequency || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.drugs_history?.pri_last_intake || 'N/A'}</td>
+                              </tr>
+                              <tr>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>Secondary</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.drugs_history?.secondary_use || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.drugs_history?.sec_frequency || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.drugs_history?.sec_last_intake || 'N/A'}</td>
+                              </tr>
+                              <tr>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>Other</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.drugs_history?.other_use || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.drugs_history?.oth_frequency || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.drugs_history?.oth_last_intake || 'N/A'}</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
                       </div>
-                      <div className="phr-field-group">
-                        <label>Alcohol Age of Onset</label>
-                        <div className="phr-field-value">{selectedRecord.drugs_history?.alcohol_age_at_onset || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Frequency (Alcohol)</label>
-                        <div className="phr-field-value">{selectedRecord.drugs_history?.use_per_week || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Type of Drinks</label>
-                        <div className="phr-field-value">{selectedRecord.drugs_history?.type_of_drinks || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Volume of Alcohol</label>
-                        <div className="phr-field-value">{selectedRecord.drugs_history?.volume_of_alcohol || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Smoking Status</label>
-                        <div className="phr-field-value">{selectedRecord.drugs_history?.smoking || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Smoking Age of Onset</label>
-                        <div className="phr-field-value">{selectedRecord.drugs_history?.smoking_age_at_onset || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Cigarettes a Day</label>
-                        <div className="phr-field-value">{selectedRecord.drugs_history?.cigarette_a_day || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Use of Illicit Drugs</label>
-                        <div className="phr-field-value">{selectedRecord.drugs_history?.use_drugs ? 'Yes' : 'No'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Drugs Age of Onset</label>
-                        <div className="phr-field-value">{selectedRecord.drugs_history?.drugs_age_at_onset || 'N/A'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Injecting Drugs</label>
-                        <div className="phr-field-value">{selectedRecord.drugs_history?.injecting_drugs ? 'Yes' : 'No'}</div>
-                      </div>
-                      <div className="phr-field-group">
-                        <label>Uses More Than One Drug</label>
-                        <div className="phr-field-value">{selectedRecord.drugs_history?.use_more_than_one_drugs ? 'Yes' : 'No'}</div>
-                      </div>
-                    </div>
-                    <h5 style={{marginTop: '2rem', marginBottom: '1rem'}}>Drug Use Details</h5>
-                    <table className="phr-table">
-                      <thead>
-                        <tr>
-                          <th>Type</th>
-                          <th>Drug</th>
-                          <th>Frequency</th>
-                          <th>Last Intake</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>Primary</td>
-                          <td>{selectedRecord.drugs_history?.primary_use || 'N/A'}</td>
-                          <td>{selectedRecord.drugs_history?.pri_frequency || 'N/A'}</td>
-                          <td>{selectedRecord.drugs_history?.pri_last_intake || 'N/A'}</td>
-                        </tr>
-                        <tr>
-                          <td>Secondary</td>
-                          <td>{selectedRecord.drugs_history?.secondary_use || 'N/A'}</td>
-                          <td>{selectedRecord.drugs_history?.sec_frequency || 'N/A'}</td>
-                          <td>{selectedRecord.drugs_history?.sec_last_intake || 'N/A'}</td>
-                        </tr>
-                        <tr>
-                          <td>Other</td>
-                          <td>{selectedRecord.drugs_history?.other_use || 'N/A'}</td>
-                          <td>{selectedRecord.drugs_history?.oth_frequency || 'N/A'}</td>
-                          <td>{selectedRecord.drugs_history?.oth_last_intake || 'N/A'}</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
                     </>
                   )}
 
                   {/* Page 2 Content */}
                   {currentPage === 2 && (
                     <>
-                      <div className="phr-section">
-                        <div className="phr-section-title">B. PHYSICAL EXAMINATION ON ARRIVAL</div>
-                        <div className="phr-grid">
-                          <div className="phr-field-group">
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          B. Physical Examination on Arrival
+                        </h3>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Temperature (°C)</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.temp || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.temp || 'N/A'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>BP (mmHg)</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.bp || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.bp || 'N/A'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>HR (bpm)</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.hr || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.hr || 'N/A'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>RR (cpm)</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.rr || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.rr || 'N/A'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Height (m)</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.height || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.height || 'N/A'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Weight (kg)</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.weight || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.weight || 'N/A'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>BMI (kg/m²)</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.bmi || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.bmi || 'N/A'}</div>
                           </div>
                         </div>
 
-                        <h5 style={{marginTop: '2rem', marginBottom: '1rem'}}>Physical Examination Findings</h5>
-                        <div className="phr-grid">
-                          <div className="phr-field-group">
+                        <h5 style={{marginTop: '2rem', marginBottom: '1rem', color: '#cbd5e1', fontSize: '1rem', fontWeight: '600'}}>Physical Examination Findings</h5>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>General Appearance</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.general_appearance ? 'Abnormal' : 'Normal'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.general_appearance ? 'Abnormal' : 'Normal'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Head, Eyes, Ears, Nose and Throat</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.head ? 'Abnormal' : 'Normal'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.head ? 'Abnormal' : 'Normal'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Neck</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.neck ? 'Abnormal' : 'Normal'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.neck ? 'Abnormal' : 'Normal'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Chest/Lungs</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.chest ? 'Abnormal' : 'Normal'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.chest ? 'Abnormal' : 'Normal'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Heart</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.heart ? 'Abnormal' : 'Normal'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.heart ? 'Abnormal' : 'Normal'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Abdomen</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.abdomen ? 'Abnormal' : 'Normal'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.abdomen ? 'Abnormal' : 'Normal'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Genito-urinary</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.genito_urinary ? 'Abnormal' : 'Normal'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.genito_urinary ? 'Abnormal' : 'Normal'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Musculo-skeletal</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.musculo_skeletal ? 'Abnormal' : 'Normal'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.musculo_skeletal ? 'Abnormal' : 'Normal'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Extremities</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.extremities ? 'Abnormal' : 'Normal'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.extremities ? 'Abnormal' : 'Normal'}</div>
                           </div>
-                          <div className="phr-field-group" style={{ gridColumn: '1 / -1' }}>
+                          <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                             <label>Other Significant Findings</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.other_findings || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.other_findings || 'N/A'}</div>
                           </div>
-                          <div className="phr-field-group" style={{ gridColumn: '1 / -1' }}>
+                          <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                             <label>Detailed Findings</label>
-                            <div className="phr-field-value">{selectedRecord.hr_b_physical_examination?.detailed_findings || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.detailed_findings || 'N/A'}</div>
                           </div>
                         </div>
                       </div>
 
-                      <div className="phr-section">
-                        <div className="phr-section-title">C. TB ENTRY SCREENING CHECKLIST</div>
-                        <div className="phr-grid">
-                          <div className="phr-field-group">
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          C. TB Entry Screening Checklist
+                        </h3>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Unexplained Cough</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.unexplained_cough ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.unexplained_cough ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>BMI &lt; 18.5</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.bmi_low ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.bmi_low ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Known Medical Condition</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.known_medical_condition || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.known_medical_condition || 'N/A'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Blood-streaked Sputum</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.blood_streaked_sputum ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.blood_streaked_sputum ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Weight Loss</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.weight_loss ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.weight_loss ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Persistent Fever</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.persistent_fever ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.persistent_fever ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Chest X-ray Suggestion of TB</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.xray_suggestion ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.xray_suggestion ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>History of Previous TB Treatment</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.tb_treatment_history ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.tb_treatment_history ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>TB Treatment Specify</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.tb_tratment_specify || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.tb_tratment_specify || 'N/A'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Exposure to TB</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.exposure_to_tb ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.exposure_to_tb ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Exposure Specify</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.exposure_specify || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.exposure_specify || 'N/A'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Remarks</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.remarks || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.remarks || 'N/A'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Final Result</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_screening?.final_result || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.final_result || 'N/A'}</div>
                           </div>
                         </div>
                       </div>
 
-                      <div className="phr-section">
-                        <div className="phr-section-title">Conclusion</div>
-                        <div className="phr-grid">
-                          <div className="phr-field-group">
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          Conclusion
+                        </h3>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>No Physical Injury</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.no_physical_injury ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.no_physical_injury ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>No Skin Markings</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.no_skin_markings ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.no_skin_markings ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Practically Healthy</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.practically_healthy ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.practically_healthy ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Require SBJRT</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.require_sbjrt ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.require_sbjrt ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Require PHILPEN</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.require_philpen ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.require_philpen ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Require Neuro Evaluation</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.require_neuro_eval ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.require_neuro_eval ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group">
+                          <div className={modalStyles.jbrFieldGroup}>
                             <label>Require Ill Treatment Documentation</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.require_ill_treatment_doc ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.require_ill_treatment_doc ? 'Yes' : 'No'}</div>
                           </div>
-                          <div className="phr-field-group" style={{ gridColumn: '1 / -1' }}>
+                          <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                             <label>Other Impressions</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.other_impressions || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.other_impressions || 'N/A'}</div>
                           </div>
-                          <div className="phr-field-group" style={{ gridColumn: '1 / -1' }}>
+                          <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                             <label>Recommendation</label>
-                            <div className="phr-field-value">{selectedRecord.hr_c_tb_conclusion?.recommendation || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.recommendation || 'N/A'}</div>
                           </div>
                         </div>
                       </div>
