@@ -1,27 +1,17 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate, Link, useLocation } from 'react-router-dom';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import styles from '../css-isolated/login.module.css';
 
 function Login() {
   const navigate = useNavigate();
-  const location = useLocation();
   const [formData, setFormData] = useState({
     email: '',
     password: ''
   });
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
-  const [successMessage, setSuccessMessage] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  useEffect(() => {
-    // Check if there's a success message from registration
-    if (location.state?.message) {
-      setSuccessMessage(location.state.message);
-      // Clear the message after 5 seconds
-      setTimeout(() => setSuccessMessage(''), 5000);
-    }
-  }, [location.state]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -141,11 +131,6 @@ function Login() {
               <p>Sign in to your account</p>
             </div>
 
-            {successMessage && (
-              <div className={styles.successMessage}>
-                {successMessage}
-              </div>
-            )}
 
             {errors.general && (
               <div className={`${styles.errorMessage} ${styles.generalError}`}>
@@ -238,12 +223,6 @@ function Login() {
               </button>
             </form>
 
-            <div className={styles.loginFooter}>
-              <p>
-                Don't have an account? 
-                <Link to="/register" className={styles.registerLink}>Create Account</Link>
-              </p>
-            </div>
           </div>
         </div>
       </div>

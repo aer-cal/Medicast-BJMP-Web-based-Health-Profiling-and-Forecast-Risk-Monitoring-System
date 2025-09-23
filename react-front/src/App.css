@@ -31,7 +31,7 @@ body::before {
 
 /* System Application Layout */
 .system-app {
-  min-height: 100vh;
+  height: 100vh;
   background: 
     radial-gradient(ellipse at top left, rgba(0, 150, 255, 0.3) 0%, transparent 50%),
     radial-gradient(ellipse at top right, rgba(0, 200, 255, 0.25) 0%, transparent 50%),
@@ -42,6 +42,7 @@ body::before {
   display: flex;
   flex-direction: column;
   position: relative;
+  width: 100%;
   overflow: hidden;
 }
 
@@ -127,12 +128,11 @@ body::before {
     0 4px 32px rgba(0, 0, 0, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
   height: 70px;
   z-index: 1500;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
 }
 
 .system-app .system-header::before {
@@ -365,8 +365,10 @@ body::before {
 .system-app .dashboard-container {
   display: flex;
   flex: 1;
-  min-height: calc(100vh - 70px);
-  margin-top: 70px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .sidebar {

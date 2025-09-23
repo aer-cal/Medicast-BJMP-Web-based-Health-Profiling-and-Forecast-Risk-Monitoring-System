@@ -1,129 +1,536 @@
-/* JailBookingReportModal.css */
+/* Modern JailBookingReportModal with Glassmorphism Design */
 
 .jbrModalOverlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.8);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1050;
-    padding: 1rem;
-    animation: overlayFadeIn 0.3s ease-out;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(15, 23, 42, 0.95) 0%, 
+    rgba(30, 41, 59, 0.98) 50%, 
+    rgba(51, 65, 85, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 1rem;
+  animation: overlayFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
   }
-  
-  @keyframes overlayFadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(20px);
   }
-  
+}
+
+.jbrModalContent {
+  background: linear-gradient(145deg, 
+    rgba(30, 41, 59, 0.95) 0%,
+    rgba(15, 23, 42, 0.98) 50%,
+    rgba(30, 41, 59, 0.95) 100%);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 20px;
+  width: 92%;
+  max-width: 1200px;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 
+    0 25px 80px rgba(0, 0, 0, 0.4),
+    0 12px 32px rgba(59, 130, 246, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  animation: modalSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10000;
+}
+
+.jbrModalContent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Modern Header with Glassmorphism */
+.jbrModalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 2.5rem;
+  background: linear-gradient(135deg, 
+    rgba(59, 130, 246, 0.15) 0%,
+    rgba(30, 41, 59, 0.95) 50%,
+    rgba(15, 23, 42, 0.98) 100%);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  position: relative;
+  z-index: 10001;
+}
+
+.jbrHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.jbrLogo {
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 4px rgba(59, 130, 246, 0.3));
+  animation: logoGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes logoGlow {
+  from {
+    filter: drop-shadow(0 2px 4px rgba(59, 130, 246, 0.3));
+  }
+  to {
+    filter: drop-shadow(0 4px 8px rgba(59, 130, 246, 0.5));
+  }
+}
+
+.jbrHeaderText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.jbrHeaderText h4, .jbrHeaderText h5 {
+  margin: 0;
+  font-weight: 700;
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.jbrHeaderText h4 {
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+
+.jbrHeaderText h5 {
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.jbrHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.jbrPdfBtn {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 12px;
+  height: 44px;
+  padding: 0 20px;
+  font-size: 0.875rem;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.jbrPdfBtn:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+}
+
+.jbrPdfBtn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.jbrPdfBtn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.jbrCloseBtn {
+  background: rgba(71, 85, 105, 0.8);
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.25rem;
+  color: #cbd5e1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+.jbrCloseBtn:hover {
+  background: rgba(239, 68, 68, 0.8);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: white;
+}
+
+/* Modern Modal Body with Enhanced Scrolling */
+.jbrModalBody {
+  padding: 0;
+  background: transparent;
+  color: #e2e8f0;
+  overflow-y: auto;
+  max-height: calc(90vh - 120px);
+  position: relative;
+  z-index: 10001;
+  flex: 1;
+}
+
+.jbrModalBody::-webkit-scrollbar {
+  width: 8px;
+}
+
+.jbrModalBody::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 4px;
+  margin: 4px 0;
+}
+
+.jbrModalBody::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.6) 0%, rgba(59, 130, 246, 0.8) 100%);
+  border-radius: 4px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.jbrModalBody::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.8) 0%, rgba(59, 130, 246, 1) 100%);
+}
+
+/* Enhanced Form Title */
+.jbrFormTitle {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin: 1.5rem 0 2rem 0;
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  position: relative;
+  z-index: 2;
+  animation: titlePulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes titlePulse {
+  from {
+    filter: drop-shadow(0 2px 8px rgba(59, 130, 246, 0.3));
+  }
+  to {
+    filter: drop-shadow(0 4px 16px rgba(59, 130, 246, 0.5));
+  }
+}
+
+/* Modern Glassmorphism Sections */
+.jbrSection {
+  margin: 0 2rem 1.5rem 2rem;
+  background: linear-gradient(145deg, 
+    rgba(30, 41, 59, 0.85) 0%,
+    rgba(15, 23, 42, 0.95) 50%,
+    rgba(30, 41, 59, 0.85) 100%);
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 
+    0 6px 24px rgba(0, 0, 0, 0.25),
+    0 3px 12px rgba(59, 130, 246, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.jbrSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.jbrSection:hover {
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 4px 16px rgba(59, 130, 246, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Enhanced Section Titles */
+.jbrSectionTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Enhanced Grid Layout */
+.jbrGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.75rem 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Compact grid for better organization */
+.jbrCompactGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Three column layout for specific sections */
+.jbrThreeColumnGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Modern Field Groups */
+.jbrFieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.jbrFieldGroup label {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1.2;
+}
+
+/* Enhanced Field Values with Glassmorphism */
+.jbrFieldValue {
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(145deg, 
+    rgba(30, 41, 59, 0.7) 0%,
+    rgba(15, 23, 42, 0.85) 100%);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 10px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.jbrFieldValue:hover {
+  background: linear-gradient(145deg, 
+    rgba(51, 65, 85, 0.6) 0%,
+    rgba(30, 41, 59, 0.8) 100%);
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+/* Modern Table Styles with Glassmorphism */
+.jbrTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 1.5rem;
+  background: linear-gradient(145deg, 
+    rgba(15, 23, 42, 0.8) 0%,
+    rgba(30, 41, 59, 0.6) 100%);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 4px 16px rgba(59, 130, 246, 0.1);
+}
+
+.jbrTable th, .jbrTable td {
+  border: none;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+  padding: 1.25rem 1.5rem;
+  text-align: left;
+  font-size: 0.95rem;
+  position: relative;
+}
+
+.jbrTable th {
+  background: linear-gradient(135deg, 
+    rgba(59, 130, 246, 0.2) 0%,
+    rgba(30, 41, 59, 0.8) 100%);
+  font-weight: 700;
+  color: #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.875rem;
+}
+
+.jbrTable td {
+  background: rgba(30, 41, 59, 0.4);
+  color: #e2e8f0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.jbrTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.jbrTable tbody tr:hover td {
+  background: rgba(59, 130, 246, 0.08);
+}
+/* Enhanced Interactive Elements */
+.jbrInteractiveIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 1rem;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(59, 130, 246, 0.15) 100%);
+  border-radius: 6px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  color: #60a5fa;
+}
+
+.jbrInteractiveIcon svg {
+  width: 100%;
+  height: 100%;
+  color: inherit;
+}
+
+.jbrInteractiveIcon:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(59, 130, 246, 0.2) 100%);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+/* Simple hover effects */
+.jbrHoverLift {
+  transition: all 0.3s ease;
+}
+
+/* Enhanced gradient text */
+.jbrGradientText {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 768px) {
   .jbrModalContent {
-    background: #1e293b;
-    border-radius: 12px;
-    width: 90%;
-    max-width: 1200px;
-    max-height: 90vh;
-    overflow: hidden;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid rgba(71, 85, 105, 0.3);
-    animation: modalSlideIn 0.3s ease-out;
-  }
-  
-  @keyframes modalSlideIn {
-    from {
-      opacity: 0;
-      transform: translateY(-20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    width: 98%;
+    margin: 0.25rem;
+    border-radius: 16px;
+    max-height: 98vh;
   }
   
   .jbrModalHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 2rem;
-    border-bottom: 1px solid rgba(71, 85, 105, 0.3);
-    background: rgba(30, 41, 59, 0.95);
-    color: #e2e8f0;
-    border-top-left-radius: 12px;
-    border-top-right-radius: 12px;
+    padding: 1.5rem;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
   }
   
   .jbrHeaderLeft {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  
-  .jbrLogo {
-    font-size: 2rem;
-    color: #60a5fa;
-  }
-  
-  .jbrHeaderText h4, .jbrHeaderText h5 {
-    margin: 0;
-    font-weight: 600;
-    color: #cbd5e1;
-  }
-  
-  .jbrHeaderText h4 {
-    font-size: 1.1rem;
-    margin-bottom: 2px;
-  }
-  
-  .jbrHeaderText h5 {
-    font-size: 0.9rem;
-    color: #94a3b8;
-    font-weight: 500;
+    justify-content: center;
   }
   
   .jbrHeaderActions {
-    display: flex;
-    align-items: center;
     gap: 0.75rem;
+    justify-content: center;
   }
   
   .jbrPdfBtn {
-    background: rgba(59, 130, 246, 0.8);
-    border: 1px solid rgba(59, 130, 246, 0.5);
-    border-radius: 6px;
-    height: 36px;
-    padding: 0 12px;
-    font-size: 0.85rem;
-    color: #e2e8f0;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    height: 40px;
+    padding: 0 16px;
+    font-size: 0.8rem;
     gap: 6px;
-    transition: all 0.2s ease;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  
-  .jbrPdfBtn:hover {
-    background: rgba(59, 130, 246, 1);
-    border-color: rgba(59, 130, 246, 0.8);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-  }
-  
-  .jbrPdfBtn:active {
-    transform: translateY(0);
   }
   
   .jbrPdfBtn svg {
@@ -132,248 +539,88 @@
   }
   
   .jbrCloseBtn {
-    background: rgba(71, 85, 105, 0.8);
-    border: 1px solid rgba(100, 116, 139, 0.3);
-    border-radius: 6px;
-    width: 36px;
-    height: 36px;
-    font-size: 1.2rem;
-    color: #cbd5e1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-  }
-  
-  .jbrCloseBtn:hover {
-    background: rgba(100, 116, 139, 0.8);
-    color: #e2e8f0;
-  }
-  
-  .jbrModalBody {
-    padding: 2rem;
-    background: #1e293b;
-    color: #cbd5e1;
-    overflow-y: auto;
-    max-height: calc(90vh - 100px);
-  }
-  
-  .jbrModalBody::-webkit-scrollbar {
-    width: 6px;
-  }
-  
-  .jbrModalBody::-webkit-scrollbar-track {
-    background: rgba(71, 85, 105, 0.3);
-    border-radius: 3px;
-  }
-  
-  .jbrModalBody::-webkit-scrollbar-thumb {
-    background: rgba(100, 116, 139, 0.8);
-    border-radius: 3px;
-  }
-  
-  .jbrModalBody::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 163, 184, 0.8);
+    width: 40px;
+    height: 40px;
+    font-size: 1.125rem;
   }
   
   .jbrFormTitle {
-    text-align: center;
     font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 2rem;
-    color: #60a5fa;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    margin: 1.5rem 0 2rem 0;
   }
   
   .jbrSection {
-    margin-bottom: 2rem;
-    border: 1px solid rgba(71, 85, 105, 0.3);
-    border-radius: 8px;
+    margin: 0 1rem 1.5rem 1rem;
     padding: 1.5rem;
-    background: rgba(15, 23, 42, 0.6);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s ease;
-  }
-  
-  .jbrSection:hover {
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
-  }
-  
-  .jbrSectionTitle {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: #60a5fa;
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid #60a5fa;
-    display: inline-block;
+    border-radius: 16px;
   }
   
   .jbrGrid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
   
-  .jbrFieldGroup {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  
-  .jbrFieldGroup label {
-    font-size: 0.9rem;
-    color: #94a3b8;
-    font-weight: 600;
-    margin-bottom: 2px;
-  }
-  
-  .jbrFieldValue {
-    font-size: 1rem;
-    color: #e2e8f0;
-    padding: 0.75rem;
-    background: rgba(30, 41, 59, 0.8);
-    border: 1px solid rgba(71, 85, 105, 0.3);
-    border-radius: 6px;
-    min-height: 40px;
-    display: flex;
-    align-items: center;
-    transition: all 0.2s ease;
-  }
-  
-  .jbrFieldValue:hover {
-    background: rgba(51, 65, 85, 0.8);
-    border-color: rgba(100, 116, 139, 0.5);
-  }
-  
-  /* Table Styles */
   .jbrTable {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 1.5rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    border-radius: 8px;
-    overflow: hidden;
-    background: rgba(15, 23, 42, 0.8);
+    font-size: 0.875rem;
   }
   
   .jbrTable th, .jbrTable td {
-    border: none;
-    border-bottom: 1px solid rgba(71, 85, 105, 0.5);
-    padding: 1rem 1.25rem;
-    text-align: left;
-    font-size: 0.95rem;
+    padding: 1rem;
+    font-size: 0.875rem;
   }
   
-  .jbrTable th {
-    background: rgba(51, 65, 85, 0.8);
-    font-weight: 600;
-    color: #cbd5e1;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+  .jbrSectionTitle {
+    font-size: 1.125rem;
   }
-  
-  .jbrTable td {
-    background: rgba(30, 41, 59, 0.6);
-    color: #e2e8f0;
-  }
-  
-  .jbrTable tbody tr:last-child td {
-    border-bottom: none;
-  }
-  
-  .jbrTable tbody tr:hover td {
-    background: rgba(71, 85, 105, 0.6);
-  }
-  
-  /* Interactive Elements */
+}
+
+/* Loading States and Animations */
+.jbrLoadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.jbrLoadingSpinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(59, 130, 246, 0.2);
+  border-top: 4px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Body scroll prevention when modal is open */
+html.modal-open,
+body.modal-open {
+  overflow: hidden !important;
+}
+
+/* Additional modal interaction prevention */
+.jbrModalOverlay {
+  overflow: hidden;
+}
+
+.jbrModalContent {
+  position: relative;
+}
+
+/* Enhanced animations for better UX */
+@media (prefers-reduced-motion: reduce) {
+  .jbrModalContent,
+  .jbrSection,
+  .jbrFieldValue,
   .jbrInteractiveIcon {
-    display: inline-block;
-    margin-right: 0.5rem;
-    font-size: 1rem;
-    opacity: 0.8;
+    animation: none;
+    transition: none;
   }
-  
-  /* Simple hover effects */
-  .jbrHoverLift {
-    transition: all 0.2s ease;
-  }
-  
-  .jbrHoverLift:hover {
-    transform: translateY(-1px);
-  }
-  
-  /* Clean gradient text */
-  .jbrGradientText {
-    color: #60a5fa;
-    font-weight: 600;
-  }
-  
-  /* Responsive Design */
-  @media (max-width: 768px) {
-    .jbrModalContent {
-      width: 95%;
-      margin: 0.5rem;
-      border-radius: 8px;
-    }
-    
-    .jbrModalHeader {
-      padding: 1rem 1.5rem;
-    }
-    
-    .jbrHeaderActions {
-      gap: 0.5rem;
-    }
-    
-    .jbrPdfBtn {
-      height: 32px;
-      padding: 0 8px;
-      font-size: 0.75rem;
-      gap: 4px;
-    }
-    
-    .jbrPdfBtn svg {
-      width: 14px;
-      height: 14px;
-    }
-    
-    .jbrCloseBtn {
-      width: 32px;
-      height: 32px;
-      font-size: 1rem;
-    }
-    
-    .jbrModalBody {
-      padding: 1.5rem;
-    }
-    
-    .jbrGrid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-    
-    .jbrTable th, .jbrTable td {
-      padding: 0.75rem;
-      font-size: 0.9rem;
-    }
-  }
-  
-  /* Body scroll prevention when modal is open */
-  html.modal-open,
-  body.modal-open {
-    overflow: hidden !important;
-  }
-  
-  /* Additional modal interaction prevention */
-  .jbrModalOverlay {
-    overflow: hidden;
-  }
-  
-  .jbrModalContent {
-    position: relative;
-  }
-  
-  
-  
+}

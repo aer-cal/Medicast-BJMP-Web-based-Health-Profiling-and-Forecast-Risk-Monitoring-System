@@ -12,7 +12,6 @@ import JBRWizard from './components/JBRWizard';
 import PdlHealthRecordSearch from './components/PdlHealthRecordSearch'; // New
 import JailBookingReportSearch from './components/JailBookingReportSearch'; // New
 import Login from './components/login';
-import Register from './components/register';
 import analyticsService from './services/analyticsService';
 
 function FrontPage() {
@@ -762,7 +761,6 @@ function App() {
       <Routes>
         <Route path="/" element={<FrontPage />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
         <Route path="/dashboard" element={<FrontPage />} />
         <Route path="/jbr-info" element={<JailBookingInfo />} />
         <Route path="/jbr-offenses" element={<JBROffenses />} />

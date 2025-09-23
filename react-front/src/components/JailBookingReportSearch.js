@@ -376,316 +376,260 @@ function JailBookingReportSearch() {
       <div className={searchStyles.jbrSearchPage}>
         {/* Header with home button */}
         <div className={searchStyles.jbrHeader}>
-          <button onClick={() => navigate('/')} className={searchStyles.jbrBackBtn}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              <polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
+          <button onClick={() => navigate('/')} className={searchStyles.jbrBackBtn}>← Back to Home</button>
+          <h1 className={searchStyles.jbrTitle}>Search Jail Booking Reports</h1>
         </div>
 
-      {/* Search Form Container */}
-      <div className={`${searchStyles.visionGlassCard} ${searchStyles.premiumSearchCard}`}>
-        <div className={searchStyles.searchHeroSection}>
-          <div className={searchStyles.searchTitleContainer}>
-            <div className={searchStyles.searchIconHero}>
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2.5"/>
-                <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="2.5"/>
-              </svg>
+      {/* Search Form */}
+      <div className={searchStyles.searchCard}>
+        <div className={searchStyles.searchHeader}>
+          <div className={searchStyles.searchHeaderIcon}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <div className={searchStyles.searchHeaderText}>
+            <h2>Search Jail Booking Reports</h2>
+            <p>Enter inmate information to find booking records</p>
+          </div>
+        </div>
+          
+        
+        <form onSubmit={handleSearch} className={searchStyles.searchForm}>
+          <div className={searchStyles.searchFormGrid}>
+            <div className={searchStyles.inputGroup}>
+              <div className={searchStyles.inputIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className={searchStyles.inputWrapper}>
+                <label className={searchStyles.inputLabel}>Last Name</label>
+                <input
+                  type="text"
+                  name="lastName"
+                  value={searchData.lastName}
+                  onChange={handleInputChange}
+                  className={searchStyles.searchInput}
+                  placeholder="Enter last name"
+                  autoComplete="off"
+                />
+              </div>
             </div>
-            <div className={searchStyles.searchTitleContent}>
-              <h1 className={searchStyles.visionTitle}>Search Jail Booking Report</h1>
-              <p className={searchStyles.visionSubtitle}>Enter search criteria to find jail booking records</p>
+
+            <div className={searchStyles.inputGroup}>
+              <div className={searchStyles.inputIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className={searchStyles.inputWrapper}>
+                <label className={searchStyles.inputLabel}>First Name</label>
+                <input
+                  type="text"
+                  name="firstName"
+                  value={searchData.firstName}
+                  onChange={handleInputChange}
+                  className={searchStyles.searchInput}
+                  placeholder="Enter first name"
+                  autoComplete="off"
+                />
+              </div>
+            </div>
+
+            <div className={searchStyles.inputGroup}>
+              <div className={searchStyles.inputIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className={searchStyles.inputWrapper}>
+                <label className={searchStyles.inputLabel}>Middle Name</label>
+                <input
+                  type="text"
+                  name="middleName"
+                  value={searchData.middleName}
+                  onChange={handleInputChange}
+                  className={searchStyles.searchInput}
+                  placeholder="Enter middle name"
+                  autoComplete="off"
+                />
+              </div>
+            </div>
+
+            <div className={searchStyles.inputGroup}>
+              <div className={searchStyles.inputIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className={searchStyles.inputWrapper}>
+                <label className={searchStyles.inputLabel}>AKA/Nickname</label>
+                <input
+                  type="text"
+                  name="akaNickname"
+                  value={searchData.akaNickname}
+                  onChange={handleInputChange}
+                  className={searchStyles.searchInput}
+                  placeholder="Enter AKA/nickname"
+                  autoComplete="off"
+                />
+              </div>
             </div>
           </div>
-          
-          <form onSubmit={handleSearch} className={searchStyles.visionForm}>
-            <div className={searchStyles.visionInputGrid}>
-              <div className={searchStyles.visionInputGroup}>
-                <label className={searchStyles.visionLabel}>
-                  <svg className={searchStyles.labelIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
-                    <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                  Last Name
-                </label>
-                <div className={searchStyles.inputWrapper}>
-                  <input
-                    type="text"
-                    name="lastName"
-                    value={searchData.lastName}
-                    onChange={handleInputChange}
-                    className={searchStyles.visionInput}
-                    placeholder="Enter last name"
-                    autoComplete="off"
-                  />
-                  <div className={searchStyles.inputGlow}></div>
-                </div>
-              </div>
 
-              <div className={searchStyles.visionInputGroup}>
-                <label className={searchStyles.visionLabel}>
-                  <svg className={searchStyles.labelIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
-                    <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+          <div className={searchStyles.searchActions}>
+            <button type="submit" className={searchStyles.searchButton} disabled={isLoading}>
+              {isLoading ? (
+                <>
+                  <span className={searchStyles.searchSpinner}></span>
+                  <span>Searching...</span>
+                </>
+              ) : (
+                <>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                  First Name
-                </label>
-                <div className={searchStyles.inputWrapper}>
-                  <input
-                    type="text"
-                    name="firstName"
-                    value={searchData.firstName}
-                    onChange={handleInputChange}
-                    className={searchStyles.visionInput}
-                    placeholder="Enter first name"
-                    autoComplete="off"
-                  />
-                  <div className={searchStyles.inputGlow}></div>
-                </div>
-              </div>
-
-              <div className={searchStyles.visionInputGroup}>
-                <label className={searchStyles.visionLabel}>
-                  <svg className={searchStyles.labelIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
-                    <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                  Middle Name
-                </label>
-                <div className={searchStyles.inputWrapper}>
-                  <input
-                    type="text"
-                    name="middleName"
-                    value={searchData.middleName}
-                    onChange={handleInputChange}
-                    className={searchStyles.visionInput}
-                    placeholder="Enter middle name"
-                    autoComplete="off"
-                  />
-                  <div className={searchStyles.inputGlow}></div>
-                </div>
-              </div>
-
-              <div className={searchStyles.visionInputGroup}>
-                <label className={searchStyles.visionLabel}>
-                  <svg className={searchStyles.labelIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" strokeWidth="2"/>
-                    <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                  AKA/Nickname
-                </label>
-                <div className={searchStyles.inputWrapper}>
-                  <input
-                    type="text"
-                    name="akaNickname"
-                    value={searchData.akaNickname}
-                    onChange={handleInputChange}
-                    className={searchStyles.visionInput}
-                    placeholder="Enter AKA/nickname"
-                    autoComplete="off"
-                  />
-                  <div className={searchStyles.inputGlow}></div>
-                </div>
-              </div>
-            </div>
-
-            <div className={searchStyles.searchActionContainer}>
-              <button type="submit" className={searchStyles.visionSearchBtn} disabled={isLoading}>
-                <div className={searchStyles.btnContent}>
-                  {isLoading ? (
-                    <>
-                      <div className={searchStyles.visionSpinner}></div>
-                      <span className={searchStyles.btnText}>Searching...</span>
-                    </>
-                  ) : (
-                    <>
-                      <svg className={searchStyles.btnIcon} width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2.5"/>
-                        <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="2.5"/>
-                      </svg>
-                      <span className={searchStyles.btnText}>SEARCH RECORDS</span>
-                    </>
-                  )}
-                </div>
-                <div className={searchStyles.btnShimmer}></div>
-              </button>
-            </div>
-          </form>
-        </div>
+                  <span>Search Records</span>
+                </>
+              )}
+            </button>
+            
+            <button 
+              type="button" 
+              className={searchStyles.clearButton}
+              onClick={() => setSearchData({ lastName: '', firstName: '', middleName: '', akaNickname: '' })}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span>Clear</span>
+            </button>
+          </div>
+        </form>
       </div>
 
       {/* Search Results */}
-      <div className={`${searchStyles.visionGlassCard} ${searchStyles.premiumResultsCard}`}>
-        <div className={searchStyles.resultsHeroSection}>
-          <div className={searchStyles.resultsHeaderContainer}>
-            <div className={searchStyles.resultsIconHero}>
-              <svg className={searchStyles.resultsHeroIcon} width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2.5"/>
-              </svg>
-              <div className={searchStyles.iconPulse}></div>
-            </div>
-            <div className={searchStyles.resultsHeaderContent}>
-              <h2 className={searchStyles.visionResultsTitle}>Search Results</h2>
-              <div className={searchStyles.resultsStats}>
-                {searchResults.length > 0 ? (
-                  <div className={searchStyles.statsContainer}>
-                    <span className={searchStyles.statsNumber}>{searchResults.length}</span>
-                    <span className={searchStyles.statsLabel}>record{searchResults.length === 1 ? '' : 's'} found</span>
-                  </div>
-                ) : (
-                  <p className={searchStyles.noSearchMessage}>Enter search criteria above to find records</p>
-                )}
-              </div>
-            </div>
+      <div className={searchStyles.resultsSection}>
+        <div className={searchStyles.resultsHeader}>
+          <div className={searchStyles.resultsHeaderIcon}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 12L11 14L15 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <div className={searchStyles.resultsHeaderText}>
+            <h3>Search Results</h3>
+            <p>{searchResults.length > 0 ? `Found ${searchResults.length} record${searchResults.length !== 1 ? 's' : ''}` : 'No records found'}</p>
           </div>
         </div>
         
-        <div className={searchStyles.visionTableContainer}>
-          <div className={searchStyles.tableWrapper}>
-            <table className={searchStyles.visionTable}>
-              <thead>
-                <tr className={searchStyles.visionTableHeader}>
-                  <th className={searchStyles.visionTh}>
-                    <div className={searchStyles.thContent}>
-                      <svg className={searchStyles.thIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
-                        <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
-                      </svg>
-                      <span>Last Name</span>
+        <div className={searchStyles.resultsContainer}>
+          {isLoading ? (
+            <div className={searchStyles.loadingState}>
+              <div className={searchStyles.loadingSpinner}></div>
+              <p>Searching booking records...</p>
+            </div>
+          ) : searchResults.length > 0 ? (
+            <div className={searchStyles.resultsTableContainer}>
+              <table className={searchStyles.resultsTable}>
+            <thead>
+              <tr>
+                <th className={searchStyles.tableHeader}>Patient</th>
+                <th className={searchStyles.tableHeader}>Last Name</th>
+                <th className={searchStyles.tableHeader}>First Name</th>
+                <th className={searchStyles.tableHeader}>Middle Name</th>
+                <th className={searchStyles.tableHeader}>AKA/Nickname</th>
+                <th className={searchStyles.tableHeader}>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {searchResults.map((record) => (
+                <tr key={record.id} className={searchStyles.tableRow}>
+                  <td className={searchStyles.tableCell}>
+                    <div className={searchStyles.patientCell}>
+                      <div className={searchStyles.patientAvatar}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </div>
                     </div>
-                  </th>
-                  <th className={searchStyles.visionTh}>
-                    <div className={searchStyles.thContent}>
-                      <svg className={searchStyles.thIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
-                        <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
-                      </svg>
-                      <span>First Name</span>
+                  </td>
+                  <td className={searchStyles.tableCell}>
+                    <span className={searchStyles.cellText}>{record.last_name || 'N/A'}</span>
+                  </td>
+                  <td className={searchStyles.tableCell}>
+                    <span className={searchStyles.cellText}>{record.first_name || 'N/A'}</span>
+                  </td>
+                  <td className={searchStyles.tableCell}>
+                    <span className={searchStyles.cellText}>{record.middle_name || 'N/A'}</span>
+                  </td>
+                  <td className={searchStyles.tableCell}>
+                    <span className={searchStyles.cellText}>{record.alias_nickname || 'N/A'}</span>
+                  </td>
+                  <td className={searchStyles.tableCell}>
+                    <div className={searchStyles.actionButtons}>
+                      <button 
+                        onClick={() => handleView(record)} 
+                        className={`${searchStyles.actionButton} ${searchStyles.viewButton}`}
+                        title="View Record"
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                        <span>View</span>
+                      </button>
+                      
+                      <button 
+                        onClick={() => handleUpdate(record)} 
+                        className={`${searchStyles.actionButton} ${searchStyles.updateButton}`}
+                        title="Update Record"
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M18.5 2.50023C18.8978 2.1024 19.4374 1.87891 20 1.87891C20.5626 1.87891 21.1022 2.1024 21.5 2.50023C21.8978 2.89805 22.1213 3.43762 22.1213 4.00023C22.1213 4.56284 21.8978 5.1024 21.5 5.50023L12 15.0002L8 16.0002L9 12.0002L18.5 2.50023Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                        <span>Update</span>
+                      </button>
+                      
+                      <button 
+                        onClick={() => handleDelete(record)} 
+                        className={`${searchStyles.actionButton} ${searchStyles.deleteButton}`}
+                        title="Delete Record"
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <polyline points="3,6 5,6 21,6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                        <span>Delete</span>
+                      </button>
                     </div>
-                  </th>
-                  <th className={searchStyles.visionTh}>
-                    <div className={searchStyles.thContent}>
-                      <svg className={searchStyles.thIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2"/>
-                        <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
-                      </svg>
-                      <span>Middle Name</span>
-                    </div>
-                  </th>
-                  <th className={searchStyles.visionTh}>
-                    <div className={searchStyles.thContent}>
-                      <svg className={searchStyles.thIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" strokeWidth="2"/>
-                        <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="currentColor" strokeWidth="2"/>
-                      </svg>
-                      <span>AKA/Nickname</span>
-                    </div>
-                  </th>
-                  <th className={`${searchStyles.visionTh} ${searchStyles.actionsHeader}`}>
-                    <div className={searchStyles.thContent}>
-                      <svg className={searchStyles.thIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
-                        <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" strokeWidth="2"/>
-                      </svg>
-                      <span>Actions</span>
-                    </div>
-                  </th>
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {isLoading ? (
-                  <tr>
-                    <td colSpan="5" className="vision-td loading-cell">
-                      <div className="vision-loading-container">
-                        <div className="vision-loading-spinner"></div>
-                        <div className="loading-text">
-                          <span className="loading-title">Searching Records</span>
-                          <span className="loading-subtitle">Please wait while we find matching records...</span>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                ) : searchResults.length > 0 ? (
-                  searchResults.map((record, index) => (
-                    <tr key={record.id} className="vision-table-row" style={{animationDelay: `${index * 0.1}s`}}>
-                      <td className="vision-td">
-                        <div className="cell-content">
-                          <span className="cell-value">{record.last_name}</span>
-                        </div>
-                      </td>
-                      <td className="vision-td">
-                        <div className="cell-content">
-                          <span className="cell-value">{record.first_name}</span>
-                        </div>
-                      </td>
-                      <td className="vision-td">
-                        <div className="cell-content">
-                          <span className="cell-value">{record.middle_name}</span>
-                        </div>
-                      </td>
-                      <td className="vision-td">
-                        <div className="cell-content">
-                          <span className="cell-value">{record.alias_nickname}</span>
-                        </div>
-                      </td>
-                      <td className="vision-td">
-                        <div className="vision-actions">
-                          <button onClick={() => handleView(record)} className="vision-btn vision-btn-view">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M1 12S5 4 12 4C19 4 23 12 23 12S19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" strokeWidth="2"/>
-                              <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
-                            </svg>
-                            <span>View</span>
-                            <div className="btn-ripple"></div>
-                          </button>
-                          <button onClick={() => handleUpdate(record)} className="vision-btn vision-btn-update">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="currentColor" strokeWidth="2"/>
-                              <path d="M18.5 2.50023C18.8978 2.1024 19.4374 1.87891 20 1.87891C20.5626 1.87891 21.1022 2.1024 21.5 2.50023C21.8978 2.89805 22.1213 3.43762 22.1213 4.00023C22.1213 4.56284 21.8978 5.1024 21.5 5.50023L12 15.0002L8 16.0002L9 12.0002L18.5 2.50023Z" stroke="currentColor" strokeWidth="2"/>
-                            </svg>
-                            <span>Update</span>
-                            <div className="btn-ripple"></div>
-                          </button>
-                          <button onClick={() => handleDelete(record)} className="vision-btn vision-btn-delete">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M3 6H5H21" stroke="currentColor" strokeWidth="2"/>
-                              <path d="M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="currentColor" strokeWidth="2"/>
-                            </svg>
-                            <span>Delete</span>
-                            <div className="btn-ripple"></div>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))
-                ) : (
-                  <tr>
-                    <td colSpan="5" className="vision-td no-records-cell">
-                      <div className="vision-no-records">
-                        <div className="no-records-icon-container">
-                          <svg className="no-records-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2"/>
-                            <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="2"/>
-                            <line x1="8" y1="11" x2="14" y2="11" stroke="currentColor" strokeWidth="2"/>
-                          </svg>
-                          <div className="icon-glow"></div>
-                        </div>
-                        <div className="no-records-content">
-                          <h3 className="no-records-title">No Records Found</h3>
-                          <p className="no-records-message">Use the search form above to find jail booking reports</p>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+              </table>
+            </div>
+          ) : (
+            <div className={searchStyles.emptyState}>
+              <div className={searchStyles.emptyStateIcon}>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <h4>No Booking Records Found</h4>
+              <p>Try adjusting your search criteria or check if the inmate information is correct.</p>
+            </div>
+          )}
         </div>
       </div>
-
       {/* View Modal */}
       {showViewModal && (
         <div className={modalStyles.jbrModalOverlay} onClick={closeModal}>
@@ -715,21 +659,30 @@ function JailBookingReportSearch() {
 
             <div className={modalStyles.jbrModalBody}>
               {isModalLoading ? (
-                <div style={{ textAlign: 'center', padding: '50px' }}>
-                  <div className={modalStyles.jbrInteractiveIcon}>⏳</div>
+                <div className={modalStyles.jbrLoadingContainer}>
+                  <div className={modalStyles.jbrLoadingSpinner}></div>
                   <span className={modalStyles.jbrGradientText}>Loading...</span>
                 </div>
               ) : selectedRecord && (
                 <>
                   <h2 className={modalStyles.jbrFormTitle}>
-                    <span className={modalStyles.jbrInteractiveIcon}>📋</span>
+                    <span className={modalStyles.jbrInteractiveIcon}>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11H15M9 15H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L19.7071 9.70711C19.8946 9.89464 20 10.149 20 10.4142V19C20 20.1046 19.1046 21 18 21H17ZM17 21V10L13 6H7V19H17Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </span>
                     Jail Booking Report
                   </h2>
 
                   {/* Personal Information Section */}
                   <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
                     <h3 className={modalStyles.jbrSectionTitle}>
-                      <span className={modalStyles.jbrInteractiveIcon}>👤</span>
+                      <span className={modalStyles.jbrInteractiveIcon}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
                       Personal Information
                     </h3>
                     <div className={modalStyles.jbrGrid}>
@@ -737,249 +690,289 @@ function JailBookingReportSearch() {
                         <label>Name (Last, First, Middle)</label>
                         <div className={modalStyles.jbrFieldValue}>{`${selectedRecord.last_name || ''}, ${selectedRecord.first_name || ''}, ${selectedRecord.middle_name || ''}`}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Alias/Nickname</label>
-                        <div className="jbr-field-value">{selectedRecord.alias_nickname || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.alias_nickname || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Date of Birth</label>
-                        <div className="jbr-field-value">{selectedRecord.date_of_birth || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.date_of_birth || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Age</label>
-                        <div className="jbr-field-value">{selectedRecord.age || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.age || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Sex</label>
-                        <div className="jbr-field-value">{selectedRecord.sex || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.sex || ''}</div>
                       </div>
-                      <div className="jbr-field-group" style={{ gridColumn: '1 / -1' }}>
+                      <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                         <label>Place of Birth</label>
-                        <div className="jbr-field-value">{selectedRecord.place_of_birth || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.place_of_birth || ''}</div>
                       </div>
-                      <div className="jbr-field-group" style={{ gridColumn: '1 / -1' }}>
+                      <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                         <label>Present Address</label>
-                        <div className="jbr-field-value">{selectedRecord.present_address || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.present_address || ''}</div>
                       </div>
-                      <div className="jbr-field-group" style={{ gridColumn: '1 / -1' }}>
+                      <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                         <label>City/Provincial Address</label>
-                        <div className="jbr-field-value">{selectedRecord.city_prov_address || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.city_prov_address || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Telephone No/s</label>
-                        <div className="jbr-field-value">{selectedRecord.telephone_no || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.telephone_no || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Civil Status</label>
-                        <div className="jbr-field-value">{selectedRecord.civil_status || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.civil_status || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Citizenship</label>
-                        <div className="jbr-field-value">{selectedRecord.citizenship || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.citizenship || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Religion</label>
-                        <div className="jbr-field-value">{selectedRecord.religion || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.religion || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Occupation</label>
-                        <div className="jbr-field-value">{selectedRecord.occupation || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.occupation || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Highest Educational Attainment</label>
-                        <div className="jbr-field-value">{selectedRecord.highest_educ_attain || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.highest_educ_attain || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Skill/s</label>
-                        <div className="jbr-field-value">{selectedRecord.skills || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.skills || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>No. of Children</label>
-                        <div className="jbr-field-value">{selectedRecord.no_of_children || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.no_of_children || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                         <label>GSIS/SSS/PAG-IBIG/TAN/TIN/CTC No</label>
-                        <div className="jbr-field-value">{selectedRecord.gsis_sss_pagibig_tan_tin_ctc_no || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.gsis_sss_pagibig_tan_tin_ctc_no || ''}</div>
                       </div>
                     </div>
                   </div>
 
                   {/* Physical Characteristics Section */}
-                  <div className="jbr-section jbr-hover-lift">
-                    <h3 className="jbr-section-title">
-                      <span className="jbr-interactive-icon">📏</span>
+                  <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                    <h3 className={modalStyles.jbrSectionTitle}>
+                      <span className={modalStyles.jbrInteractiveIcon}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 2L12 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                          <path d="M17 5H9.5C8.11929 5 7 6.11929 7 7.5C7 8.88071 8.11929 10 9.5 10H14.5C15.8807 10 17 11.1193 17 12.5C17 13.8807 15.8807 15 14.5 15H7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M8 19L16 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                        </svg>
+                      </span>
                       Physical Characteristics
                     </h3>
-                    <div className="jbr-grid">
-                      <div className="jbr-field-group">
+                    <div className={modalStyles.jbrGrid}>
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Height</label>
-                        <div className="jbr-field-value">{selectedRecord.height || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.height || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Weight</label>
-                        <div className="jbr-field-value">{selectedRecord.weight || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.weight || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Race</label>
-                        <div className="jbr-field-value">{selectedRecord.race || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.race || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Complexion</label>
-                        <div className="jbr-field-value">{selectedRecord.complexion || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.complexion || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Hair</label>
-                        <div className="jbr-field-value">{selectedRecord.hair || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.hair || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Eyes</label>
-                        <div className="jbr-field-value">{selectedRecord.eyes || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.eyes || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Build</label>
-                        <div className="jbr-field-value">{selectedRecord.build || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.build || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Blood Type</label>
-                        <div className="jbr-field-value">{selectedRecord.blood_type || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.blood_type || ''}</div>
                       </div>
-                       <div className="jbr-field-group">
+                       <div className={modalStyles.jbrFieldGroup}>
                         <label>Gang Affiliation</label>
-                        <div className="jbr-field-value">{selectedRecord.gang_affiliation || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.gang_affiliation || ''}</div>
                       </div>
                     </div>
                   </div>
 
                   {/* Spouse Information Section */}
-                  <div className="jbr-section jbr-hover-lift">
-                    <h3 className="jbr-section-title">
-                      <span className="jbr-interactive-icon">💑</span>
+                  <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                    <h3 className={modalStyles.jbrSectionTitle}>
+                      <span className={modalStyles.jbrInteractiveIcon}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M20.84 4.61C19.32 3.09 17.16 3.09 15.64 4.61L12 8.25L8.36 4.61C6.84 3.09 4.68 3.09 3.16 4.61C1.64 6.13 1.64 8.29 3.16 9.81L12 18.65L20.84 9.81C22.36 8.29 22.36 6.13 20.84 4.61Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
                       Spouse Information
                     </h3>
-                    <div className="jbr-grid">
-                      <div className="jbr-field-group">
+                    <div className={modalStyles.jbrGrid}>
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Husband/Wife</label>
-                        <div className="jbr-field-value">{selectedRecord.husband_wife || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.husband_wife || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Occupation</label>
-                        <div className="jbr-field-value">{selectedRecord.occupation_spouse || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.occupation_spouse || ''}</div>
                       </div>
-                      <div className="jbr-field-group" style={{ gridColumn: '1 / -1' }}>
+                      <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                         <label>Address</label>
-                        <div className="jbr-field-value">{selectedRecord.address_spouse || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.address_spouse || ''}</div>
                       </div>
-                      <div className="jbr-field-group" style={{ gridColumn: '1 / -1' }}>
+                      <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                         <label>Place of Birth</label>
-                        <div className="jbr-field-value">{selectedRecord.place_of_birth_spouse || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.place_of_birth_spouse || ''}</div>
                       </div>
                     </div>
                   </div>
 
                   {/* Parent Information Section */}
-                  <div className="jbr-section jbr-hover-lift">
-                    <h3 className="jbr-section-title">
-                      <span className="jbr-interactive-icon">👨‍👩‍👧‍👦</span>
+                  <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                    <h3 className={modalStyles.jbrSectionTitle}>
+                      <span className={modalStyles.jbrInteractiveIcon}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <circle cx="8.5" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89318 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
                       Parent Information
                     </h3>
-                    <div className="jbr-grid" style={{ gridTemplateColumns: '1fr 1fr' }}>
+                    <div className={modalStyles.jbrGrid} style={{ gridTemplateColumns: '1fr 1fr' }}>
                       <div>
-                        <div className="jbr-field-group">
+                        <div className={modalStyles.jbrFieldGroup}>
                           <label>Father's Name</label>
-                          <div className="jbr-field-value">{selectedRecord.parent_info?.father_name || ''}</div>
+                          <div className={modalStyles.jbrFieldValue}>{selectedRecord.parent_info?.father_name || ''}</div>
                         </div>
-                        <div className="jbr-field-group">
+                        <div className={modalStyles.jbrFieldGroup}>
                           <label>Father's Place of Birth</label>
-                          <div className="jbr-field-value">{selectedRecord.parent_info?.father_place_of_birth || ''}</div>
+                          <div className={modalStyles.jbrFieldValue}>{selectedRecord.parent_info?.father_place_of_birth || ''}</div>
                         </div>
-                        <div className="jbr-field-group">
+                        <div className={modalStyles.jbrFieldGroup}>
                           <label>Father's Occupation</label>
-                          <div className="jbr-field-value">{selectedRecord.parent_info?.father_occupation || ''}</div>
+                          <div className={modalStyles.jbrFieldValue}>{selectedRecord.parent_info?.father_occupation || ''}</div>
                         </div>
-                        <div className="jbr-field-group">
+                        <div className={modalStyles.jbrFieldGroup}>
                           <label>Father's Address</label>
-                          <div className="jbr-field-value">{selectedRecord.parent_info?.father_address || ''}</div>
+                          <div className={modalStyles.jbrFieldValue}>{selectedRecord.parent_info?.father_address || ''}</div>
                         </div>
                       </div>
                       <div>
-                        <div className="jbr-field-group">
+                        <div className={modalStyles.jbrFieldGroup}>
                           <label>Mother's Name</label>
-                          <div className="jbr-field-value">{selectedRecord.parent_info?.mother_name || ''}</div>
+                          <div className={modalStyles.jbrFieldValue}>{selectedRecord.parent_info?.mother_name || ''}</div>
                         </div>
-                        <div className="jbr-field-group">
+                        <div className={modalStyles.jbrFieldGroup}>
                           <label>Mother's Place of Birth</label>
-                          <div className="jbr-field-value">{selectedRecord.parent_info?.mother_place_of_birth || ''}</div>
+                          <div className={modalStyles.jbrFieldValue}>{selectedRecord.parent_info?.mother_place_of_birth || ''}</div>
                         </div>
-                        <div className="jbr-field-group">
+                        <div className={modalStyles.jbrFieldGroup}>
                           <label>Mother's Occupation</label>
-                          <div className="jbr-field-value">{selectedRecord.parent_info?.mother_occupation || ''}</div>
+                          <div className={modalStyles.jbrFieldValue}>{selectedRecord.parent_info?.mother_occupation || ''}</div>
                         </div>
-                        <div className="jbr-field-group">
+                        <div className={modalStyles.jbrFieldGroup}>
                           <label>Mother's Address</label>
-                          <div className="jbr-field-value">{selectedRecord.parent_info?.mother_address || ''}</div>
+                          <div className={modalStyles.jbrFieldValue}>{selectedRecord.parent_info?.mother_address || ''}</div>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Case Information Section */}
-                  <div className="jbr-section jbr-hover-lift">
-                    <h3 className="jbr-section-title">
-                      <span className="jbr-interactive-icon">⚖️</span>
+                  <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                    <h3 className={modalStyles.jbrSectionTitle}>
+                      <span className={modalStyles.jbrInteractiveIcon}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 3V21M9 12L15 12M9 16L15 16M9 8L15 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M5 21H19C20.1046 21 21 20.1046 21 19V5C21 3.89543 20.1046 3 19 3H5C3.89543 3 3 3.89543 3 5V19C3 20.1046 3.89543 21 5 21Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
                       Case Information
                     </h3>
-                    <div className="jbr-grid">
-                      <div className="jbr-field-group">
+                    <div className={modalStyles.jbrGrid}>
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Crim. Case No.</label>
-                        <div className="jbr-field-value">{selectedRecord.offenses?.map(o => o.case_no).join(', ') || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.offenses?.map(o => o.case_no).join(', ') || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Offense Charged</label>
-                        <div className="jbr-field-value">{selectedRecord.offenses?.map(o => o.offense_charged).join(', ') || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.offenses?.map(o => o.offense_charged).join(', ') || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Court of Origin</label>
-                        <div className="jbr-field-value">{selectedRecord.offenses?.map(o => o.court_origin).join(', ') || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.offenses?.map(o => o.court_origin).join(', ') || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Prison No</label>
-                        <div className="jbr-field-value">{selectedRecord.prison_no || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.prison_no || ''}</div>
                       </div>
                     </div>
                   </div>
 
                   {/* Apprehension Data Section */}
-                  <div className="jbr-section">
-                    <h3 className="jbr-section-title">Apprehension Data</h3>
-                    <div className="jbr-grid">
-                      <div className="jbr-field-group" style={{ gridColumn: '1 / -1' }}>
+                  <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                    <h3 className={modalStyles.jbrSectionTitle}>
+                      <span className={modalStyles.jbrInteractiveIcon}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M18 8C18 6.4087 17.3679 4.88258 16.2426 3.75736C15.1174 2.63214 13.5913 2 12 2C10.4087 2 8.88258 2.63214 7.75736 3.75736C6.63214 4.88258 6 6.4087 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M13.73 21C13.5542 21.3031 13.3019 21.5547 12.9982 21.7295C12.6946 21.9044 12.3504 21.9965 12 21.9965C11.6496 21.9965 11.3054 21.9044 11.0018 21.7295C10.6982 21.5547 10.4458 21.3031 10.27 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
+                      Apprehension Data
+                    </h3>
+                    <div className={modalStyles.jbrGrid}>
+                      <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                         <label>Place of Arrest</label>
-                        <div className="jbr-field-value">{selectedRecord.arrest_info?.place_of_arrest || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.arrest_info?.place_of_arrest || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Time and Date of Arrest</label>
-                        <div className="jbr-field-value">{selectedRecord.arrest_info?.arrest_datetime || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.arrest_info?.arrest_datetime || ''}</div>
                       </div>
-                      <div className="jbr-field-group">
+                      <div className={modalStyles.jbrFieldGroup}>
                         <label>Arresting Officer/Unit</label>
-                        <div className="jbr-field-value">{selectedRecord.arrest_info?.arresting_officer || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.arrest_info?.arresting_officer || ''}</div>
                       </div>
-                      <div className="jbr-field-group" style={{ gridColumn: '1 / -1' }}>
+                      <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                         <label>Circumstances Surrounding Arrest</label>
-                        <div className="jbr-field-value">{selectedRecord.arrest_info?.circumstances || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.arrest_info?.circumstances || ''}</div>
                       </div>
-                      <div className="jbr-field-group" style={{ gridColumn: '1 / -1' }}>
+                      <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
                         <label>Time and Date Received for Confinement</label>
-                        <div className="jbr-field-value">{selectedRecord.arrest_info?.received_datetime || ''}</div>
+                        <div className={modalStyles.jbrFieldValue}>{selectedRecord.arrest_info?.received_datetime || ''}</div>
                       </div>
                     </div>
                   </div>
 
                   {/* Previous Criminal Records Section */}
-                  <div className="jbr-section">
-                    <h3 className="jbr-section-title">Previous Criminal Records</h3>
+                  <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                    <h3 className={modalStyles.jbrSectionTitle}>
+                      <span className={modalStyles.jbrInteractiveIcon}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
+                      Previous Criminal Records
+                    </h3>
                     <div style={{ overflowX: 'auto' }}>
-                      <table className="jbr-table">
+                      <table className={modalStyles.jbrTable}>
                         <thead>
                           <tr>
                             <th>Criminal Case No/s</th>
@@ -1015,10 +1008,20 @@ function JailBookingReportSearch() {
                   </div>
 
                   {/* Remanded to RTC Section */}
-                  <div className="jbr-section">
-                    <h3 className="jbr-section-title">Remanded to RTC</h3>
+                  <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                    <h3 className={modalStyles.jbrSectionTitle}>
+                      <span className={modalStyles.jbrInteractiveIcon}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M3 21L21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M5 21V7L12 2L19 7V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M9 9V13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M15 9V13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
+                      Remanded to RTC
+                    </h3>
                     <div style={{ overflowX: 'auto' }}>
-                      <table className="jbr-table">
+                      <table className={modalStyles.jbrTable}>
                         <thead>
                           <tr>
                             <th style={{ width: '100px' }}>Letter</th>
