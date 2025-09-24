@@ -3,14 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-route
 import './App.css';
 import PDLHealthRecord from './components/hr_info';
 import HRWizard from './components/HRWizard';
-import JailBookingInfo from './components/jbr_info';
-import JBROffenses from './components/jbr_offenses';
-import JBRParentInfo from './components/jbr_parent';
-import JBRArrestInfo from './components/jbr_arrest_info';
-import JBRCriminalRecords from './components/jbr_criminal_records';
-import JBRWizard from './components/JBRWizard';
 import PdlHealthRecordSearch from './components/PdlHealthRecordSearch'; // New
-import JailBookingReportSearch from './components/JailBookingReportSearch'; // New
 import Login from './components/login';
 import analyticsService from './services/analyticsService';
 
@@ -157,14 +150,6 @@ function FrontPage() {
                 </button>
               </li>
               <li className="sidebar-item">
-                <button type="button" className="sidebar-link" onClick={() => navigate('/jbr-wizard')}>
-                  <svg className="sidebar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M16 4H18C18.5304 4 19.0391 4.21071 19.4142 4.58579C19.7893 4.96086 20 5.46957 20 6V20C20 20.5304 19.7893 21.0391 19.4142 21.4142C19.0391 21.7893 18.5304 22 18 22H6C5.46957 22 4.96086 21.7893 4.58579 21.4142C4.21071 21.0391 4 20.5304 4 20V6C4 5.46957 4.21071 4.96086 4.58579 4.58579C4.96086 4.21071 5.46957 4 6 4H8M16 4C16 2.89543 15.1046 2 14 2H10C8.89543 2 8 2.89543 8 4M16 4C16 5.10457 15.1046 6 14 6H10C8.89543 6 8 5.10457 8 4M9 12L11 14L15 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Booking Reports
-                </button>
-              </li>
-              <li className="sidebar-item">
                 <button type="button" className="sidebar-link" onClick={() => navigate('/pdl-health-wizard')}>
                   <svg className="sidebar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 2V22M17 7H7M17 17H7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
@@ -178,15 +163,6 @@ function FrontPage() {
           <div className="sidebar-section">
             <div className="sidebar-title">Search & Reports</div>
             <ul className="sidebar-menu">
-              <li className="sidebar-item">
-                <button type="button" className="sidebar-link" onClick={() => navigate('/jail-booking-report-search')}>
-                  <svg className="sidebar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2"/>
-                    <path d="M21 21L16.65 16.65" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Search Bookings
-                </button>
-              </li>
               <li className="sidebar-item">
                 <button type="button" className="sidebar-link" onClick={() => navigate('/pdl-health-record-search')}>
                   <svg className="sidebar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -699,17 +675,6 @@ function FrontPage() {
                 <p className="chart-subtitle">Rapid access to key functions</p>
               </div>
               <div className="actions-grid">
-                <button className="action-card primary" onClick={() => navigate('/jbr-wizard')}>
-                  <div className="action-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M12 5V19M5 12H19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </div>
-                  <div className="action-content">
-                    <span className="action-title">New Booking</span>
-                    <span className="action-subtitle">Add inmate record</span>
-                  </div>
-                </button>
                 <button className="action-card secondary" onClick={() => navigate('/pdl-health-wizard')}>
                   <div className="action-icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -719,18 +684,6 @@ function FrontPage() {
                   <div className="action-content">
                     <span className="action-title">Health Record</span>
                     <span className="action-subtitle">Medical assessment</span>
-                  </div>
-                </button>
-                <button className="action-card tertiary" onClick={() => navigate('/jail-booking-report-search')}>
-                  <div className="action-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2"/>
-                      <path d="M21 21L16.65 16.65" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </div>
-                  <div className="action-content">
-                    <span className="action-title">Search Records</span>
-                    <span className="action-subtitle">Find inmate data</span>
                   </div>
                 </button>
                 <button className="action-card quaternary">
@@ -762,16 +715,9 @@ function App() {
         <Route path="/" element={<FrontPage />} />
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<FrontPage />} />
-        <Route path="/jbr-info" element={<JailBookingInfo />} />
-        <Route path="/jbr-offenses" element={<JBROffenses />} />
-        <Route path="/jbr-criminal-records" element={<JBRCriminalRecords />} />
-        <Route path="/jbr-parent" element={<JBRParentInfo />} />
-        <Route path="/jbr-arrest-info" element={<JBRArrestInfo />} />
-        <Route path="/jbr-wizard" element={<JBRWizard />} />
         <Route path="/pdl-health-record" element={<PDLHealthRecord />} />
         <Route path="/pdl-health-wizard" element={<HRWizard />} />
         <Route path="/pdl-health-record-search" element={<PdlHealthRecordSearch />} />
-        <Route path="/jail-booking-report-search" element={<JailBookingReportSearch />} />
       </Routes>
     </Router>
   );
