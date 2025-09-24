@@ -3,6 +3,7 @@ import styles from '../css-isolated/hr_info.module.css';
 
 // Stateless, wizard-compatible HR Info step
 function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
+  
   // Handler to update wizard state for all fields
   const handleChange = (e) => {
     const { name, type, value, checked } = e.target;

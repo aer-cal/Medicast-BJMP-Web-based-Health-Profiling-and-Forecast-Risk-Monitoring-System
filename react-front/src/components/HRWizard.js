@@ -1098,6 +1098,12 @@ function HRWizard() {
           </div>
         </div>
         <div className={styles.headerRight}>
+          <button className={styles['dashboard-btn']} onClick={() => navigate('/')}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 13H11V3H3V13ZM3 21H11V15H3V21ZM13 21H21V11H13V21ZM13 3V9H21V3H13Z" fill="currentColor"/>
+            </svg>
+            Dashboard
+          </button>
           <div className={styles.systemInfo}>
             <div className={styles.systemTime}>{currentTime.toLocaleTimeString()}</div>
             <div className={styles.systemUser}>Administrator</div>
@@ -1106,7 +1112,7 @@ function HRWizard() {
             <div className={styles.profileIcon}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
-                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16 14 12 14Z" fill="currentColor"/>
+                <path d="M12 14C7.58172 14 4 22H20C20 17.5817 16 14 12 14Z" fill="currentColor"/>
               </svg>
             </div>
           </div>
@@ -1133,12 +1139,12 @@ function HRWizard() {
                   type="button"
                   className={styles.sidebarLink}
                   onClick={() => navigate('/')}
-                  title="Home"
+                  title="Dashboard"
                 >
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.5523 5.44772 21 6 21H9M19 10L21 12M19 10V20C19 20.5523 18.5523 21 18 21H15M9 21C9.55228 21 10 20.5523 10 20V16C10 15.4477 10.4477 15 11 15H13C13.5523 15 14 15.4477 14 16V20C14 20.5523 14.4477 21 15 21M9 21H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                  Home
+                  Dashboard
                 </button>
               </li>
             </ul>

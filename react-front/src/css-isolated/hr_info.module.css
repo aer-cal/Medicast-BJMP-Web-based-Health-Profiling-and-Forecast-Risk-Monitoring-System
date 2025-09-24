@@ -15,32 +15,7 @@
     flex-direction: column;
     gap: 2rem;
   }
-  
-  .backButton {
-    position: absolute;
-    top: 24px;
-    left: 300px;
-    padding: 14px 20px;
-    background-color: rgba(61, 82, 160, 0.9);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    font-size: 15px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 8px 25px rgba(61, 82, 160, 0.2);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    backdrop-filter: blur(10px);
-    font-weight: 500;
-  }
-  
-  .backButton:hover {
-    background-color: rgba(112, 145, 230, 0.9);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 35px rgba(61, 82, 160, 0.3);
-  }
+
   
   .headerContainer {
     text-align: center;
@@ -525,16 +500,9 @@
     background: transparent !important;
   }
   
-  .hr-wizard-container.dark-mode .backButton {
-    background-color: rgba(71, 85, 105, 0.9) !important;
-    color: #e2e8f0 !important;
-    border: 1px solid rgba(100, 116, 139, 0.3);
-  }
-  
-  .hr-wizard-container.dark-mode .backButton:hover {
-    background-color: rgba(100, 116, 139, 0.9) !important;
-    border-color: rgba(148, 163, 184, 0.4);
-  }
+
+
+
   
   .hr-wizard-container.dark-mode .headerCard {
     background-color: rgba(30, 41, 59, 0.9) !important;
