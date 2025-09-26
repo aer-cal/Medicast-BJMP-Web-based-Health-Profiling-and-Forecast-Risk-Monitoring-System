@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import styles from '../css-isolated/consult_symptoms.module.css';
 
-function ConsultSymptoms({ hideSystemHeader = false }) {
+function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData, setFormData: setExternalFormData }) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(externalFormData || {
     lastName: '',
     firstName: '',
     middleName: '',
@@ -31,12 +31,24 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
     };
   }, [isDropdownOpen]);
 
+  // Sync external form data changes to local state
+  useEffect(() => {
+    if (externalFormData) {
+      setFormData(externalFormData);
+    }
+  }, [externalFormData]);
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
+    const newData = {
+      ...formData,
       [name]: value
-    }));
+    };
+    setFormData(newData);
+    // Sync with external state if provided
+    if (setExternalFormData) {
+      setExternalFormData(newData);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -94,7 +106,7 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
   };
 
   const handleClearForm = () => {
-    setFormData({
+    const clearedData = {
       lastName: '',
       firstName: '',
       middleName: '',
@@ -104,8 +116,13 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
       cellDorm: '',
       chiefComplaint: '',
       diagnosis: ''
-    });
+    };
+    setFormData(clearedData);
     setSubmitSuccess(false);
+    // Sync with external state if provided
+    if (setExternalFormData) {
+      setExternalFormData(clearedData);
+    }
   };
 
   const toggleDropdown = () => {
@@ -144,9 +161,10 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
                   value={formData.lastName} 
                   onChange={handleInputChange} 
                   className={styles.formInput} 
-                  placeholder="Enter last name"
+                  placeholder="Select from search to auto-fill"
                   autoComplete="off" 
                   required
+                  readOnly
                 />
               </div>
               <div className={styles.formGroup}>
@@ -157,9 +175,10 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
                   value={formData.firstName} 
                   onChange={handleInputChange} 
                   className={styles.formInput} 
-                  placeholder="Enter first name"
+                  placeholder="Select from search to auto-fill"
                   autoComplete="off" 
                   required
+                  readOnly
                 />
               </div>
             </div>
@@ -173,8 +192,9 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
                   value={formData.middleName} 
                   onChange={handleInputChange} 
                   className={styles.formInput} 
-                  placeholder="Enter middle name"
+                  placeholder="Select from search to auto-fill"
                   autoComplete="off" 
+                  readOnly
                 />
               </div>
               <div className={styles.formGroup}>
@@ -185,8 +205,9 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
                   value={formData.aka} 
                   onChange={handleInputChange} 
                   className={styles.formInput} 
-                  placeholder="Also Known As"
+                  placeholder="Select from search to auto-fill"
                   autoComplete="off" 
+                  readOnly
                 />
               </div>
             </div>
@@ -200,9 +221,10 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
                   value={formData.age} 
                   onChange={handleInputChange} 
                   className={styles.formInput} 
-                  placeholder="Enter age"
+                  placeholder="Auto-calculated from DOB"
                   min="1"
                   max="120"
+                  readOnly
                 />
               </div>
               <div className={styles.formGroup}>
@@ -262,52 +284,7 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
               />
             </div>
 
-            {/* Action Buttons */}
-            <div className={styles.formActions}>
-              <button 
-                type="button" 
-                className={styles.clearButton}
-                onClick={() => setFormData({
-                  lastName: '',
-                  firstName: '',
-                  middleName: '',
-                  aka: '',
-                  age: '',
-                  date: '',
-                  cellDorm: '',
-                  chiefComplaint: '',
-                  diagnosis: ''
-                })}
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M3 6h18l-1.5 14H4.5L3 6zM8 6V4a2 2 0 012-2h4a2 2 0 012 2v2" stroke="currentColor" strokeWidth="2"/>
-                </svg>
-                Clear Form
-              </button>
-              <button 
-                type="submit" 
-                className={styles.submitButton}
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? (
-                  <>
-                    <svg className={styles.spinner} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                    </svg>
-                    Saving...
-                  </>
-                ) : (
-                  <>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" stroke="currentColor" strokeWidth="2"/>
-                      <polyline points="17,21 17,13 7,13 7,21" stroke="currentColor" strokeWidth="2"/>
-                      <polyline points="7,3 7,8 15,8" stroke="currentColor" strokeWidth="2"/>
-                    </svg>
-                    Save Consultation
-                  </>
-                )}
-              </button>
-            </div>
+            {/* Action Buttons - Removed per user request */}
           </form>
 
           {/* Success Message */}
@@ -416,36 +393,36 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
             
             <form onSubmit={handleSubmit} className={styles.consultationForm}>
               {/* Patient Information */}
-              <div className={styles.formGrid}>
-                <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>Last Name *</label>
-                  <input 
-                    type="text" 
-                    name="lastName" 
-                    value={formData.lastName} 
-                    onChange={handleInputChange} 
-                    className={styles.formInput} 
-                    placeholder="Enter last name"
-                    autoComplete="off" 
-                    required
-                  />
-                </div>
-                <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>First Name *</label>
-                  <input 
-                    type="text" 
-                    name="firstName" 
-                    value={formData.firstName} 
-                    onChange={handleInputChange} 
-                    className={styles.formInput} 
-                    placeholder="Enter first name"
-                    autoComplete="off" 
-                    required
-                  />
-                </div>
+            <div className={styles.formGrid}>
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>Last Name *</label>
+                <input 
+                  type="text" 
+                  name="lastName" 
+                  value={formData.lastName} 
+                  onChange={handleInputChange} 
+                  className={styles.formInput} 
+                  placeholder="Select from search to auto-fill"
+                  autoComplete="off" 
+                  required
+                  readOnly
+                />
               </div>
-              
-              <div className={styles.formGrid}>
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>First Name *</label>
+                <input 
+                  type="text" 
+                  name="firstName" 
+                  value={formData.firstName} 
+                  onChange={handleInputChange} 
+                  className={styles.formInput} 
+                  placeholder="Select from search to auto-fill"
+                  autoComplete="off" 
+                  required
+                  readOnly
+                />
+              </div>
+            </div>                            <div className={styles.formGrid}>
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Middle Name</label>
                   <input 
@@ -454,8 +431,9 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
                     value={formData.middleName} 
                     onChange={handleInputChange} 
                     className={styles.formInput} 
-                    placeholder="Enter middle name"
+                    placeholder="Select from search to auto-fill"
                     autoComplete="off" 
+                    readOnly
                   />
                 </div>
                 <div className={styles.formGroup}>
@@ -466,8 +444,9 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
                     value={formData.aka} 
                     onChange={handleInputChange} 
                     className={styles.formInput} 
-                    placeholder="Also Known As"
+                    placeholder="Select from search to auto-fill"
                     autoComplete="off" 
+                    readOnly
                   />
                 </div>
               </div>
@@ -481,10 +460,11 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
                     value={formData.age} 
                     onChange={handleInputChange} 
                     className={styles.formInput} 
-                    placeholder="Enter age"
+                    placeholder="Auto-calculated from DOB"
                     min="1"
                     max="120"
                     autoComplete="off" 
+                    readOnly
                   />
                 </div>
                 <div className={styles.formGroup}>
@@ -544,39 +524,7 @@ function ConsultSymptoms({ hideSystemHeader = false }) {
                 />
               </div>
               
-              <div className={styles.formButtons}>
-                <button 
-                  type="button" 
-                  onClick={handleClearForm} 
-                  className={styles.clearButton}
-                  disabled={isSubmitting}
-                >
-                  Clear Form
-                </button>
-                <button 
-                  type="submit" 
-                  className={styles.submitButton}
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <svg className={styles.spinner} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                      </svg>
-                      Saving...
-                    </>
-                  ) : (
-                    <>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" stroke="currentColor" strokeWidth="2"/>
-                        <polyline points="17,21 17,13 7,13 7,21" stroke="currentColor" strokeWidth="2"/>
-                        <polyline points="7,3 7,8 15,8" stroke="currentColor" strokeWidth="2"/>
-                      </svg>
-                      Save Consultation
-                    </>
-                  )}
-                </button>
-              </div>
+              {/* Form Buttons - Removed per user request */}
             </form>
 
             {/* Success Message */}

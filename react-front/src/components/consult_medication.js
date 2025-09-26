@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import styles from '../css-isolated/consult_medication.module.css';
 
-function ConsultMedication({ hideSystemHeader = false }) {
+function ConsultMedication({ hideSystemHeader = false, formData: externalFormData, setFormData: setExternalFormData }) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(externalFormData || {
     medications: [{ medicationName: '', dosage: '', quantity: '' }],
     diagnostics: '',
     referral: '',
@@ -26,14 +26,26 @@ function ConsultMedication({ hideSystemHeader = false }) {
     };
   }, [isDropdownOpen]);
 
+  // Sync external form data changes to local state
+  useEffect(() => {
+    if (externalFormData) {
+      setFormData(externalFormData);
+    }
+  }, [externalFormData]);
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     
     if (name === 'diagnostics' || name === 'referral' || name === 'nodMdInitials') {
-      setFormData(prev => ({
-        ...prev,
+      const newData = {
+        ...formData,
         [name]: value
-      }));
+      };
+      setFormData(newData);
+      // Sync with external state if provided
+      if (setExternalFormData) {
+        setExternalFormData(newData);
+      }
     }
   };
 
@@ -41,20 +53,35 @@ function ConsultMedication({ hideSystemHeader = false }) {
     const updatedMedications = formData.medications.map((medication, i) => 
       i === index ? { ...medication, [field]: value } : medication
     );
-    setFormData({ ...formData, medications: updatedMedications });
+    const newData = { ...formData, medications: updatedMedications };
+    setFormData(newData);
+    // Sync with external state if provided
+    if (setExternalFormData) {
+      setExternalFormData(newData);
+    }
   };
 
   const addMedication = () => {
-    setFormData({
+    const newData = {
       ...formData,
       medications: [...formData.medications, { medicationName: '', dosage: '', quantity: '' }]
-    });
+    };
+    setFormData(newData);
+    // Sync with external state if provided
+    if (setExternalFormData) {
+      setExternalFormData(newData);
+    }
   };
 
   const removeMedication = (index) => {
     if (formData.medications.length > 1) {
       const updatedMedications = formData.medications.filter((_, i) => i !== index);
-      setFormData({ ...formData, medications: updatedMedications });
+      const newData = { ...formData, medications: updatedMedications };
+      setFormData(newData);
+      // Sync with external state if provided
+      if (setExternalFormData) {
+        setExternalFormData(newData);
+      }
     }
   };
 
@@ -112,13 +139,18 @@ function ConsultMedication({ hideSystemHeader = false }) {
   };
 
   const handleClearForm = () => {
-    setFormData({
+    const clearedData = {
       medications: [{ medicationName: '', dosage: '', quantity: '' }],
       diagnostics: '',
       referral: '',
       nodMdInitials: ''
-    });
+    };
+    setFormData(clearedData);
     setSubmitSuccess(false);
+    // Sync with external state if provided
+    if (setExternalFormData) {
+      setExternalFormData(clearedData);
+    }
   };
 
   const toggleDropdown = () => {
@@ -254,42 +286,7 @@ function ConsultMedication({ hideSystemHeader = false }) {
               />
             </div>
 
-            {/* Action Buttons */}
-            <div className={styles.formActions}>
-              <button 
-                type="button" 
-                className={styles.clearButton}
-                onClick={handleClearForm}
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M3 6h18l-1.5 14H4.5L3 6zM8 6V4a2 2 0 012-2h4a2 2 0 012 2v2" stroke="currentColor" strokeWidth="2"/>
-                </svg>
-                Clear Form
-              </button>
-              <button 
-                type="submit" 
-                className={styles.submitButton}
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? (
-                  <>
-                    <svg className={styles.spinner} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                    </svg>
-                    Saving...
-                  </>
-                ) : (
-                  <>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" stroke="currentColor" strokeWidth="2"/>
-                      <polyline points="17,21 17,13 7,13 7,21" stroke="currentColor" strokeWidth="2"/>
-                      <polyline points="7,3 7,8 15,8" stroke="currentColor" strokeWidth="2"/>
-                    </svg>
-                    Save Medication
-                  </>
-                )}
-              </button>
-            </div>
+            {/* Action Buttons - Removed per user request */}
           </form>
 
           {/* Success Message */}
@@ -503,39 +500,7 @@ function ConsultMedication({ hideSystemHeader = false }) {
                 />
               </div>
               
-              <div className={styles.formButtons}>
-                <button 
-                  type="button" 
-                  onClick={handleClearForm} 
-                  className={styles.clearButton}
-                  disabled={isSubmitting}
-                >
-                  Clear Form
-                </button>
-                <button 
-                  type="submit" 
-                  className={styles.submitButton}
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    <>
-                      <svg className={styles.spinner} width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                      </svg>
-                      Saving...
-                    </>
-                  ) : (
-                    <>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" stroke="currentColor" strokeWidth="2"/>
-                        <polyline points="17,21 17,13 7,13 7,21" stroke="currentColor" strokeWidth="2"/>
-                        <polyline points="7,3 7,8 15,8" stroke="currentColor" strokeWidth="2"/>
-                      </svg>
-                      Save Medication
-                    </>
-                  )}
-                </button>
-              </div>
+              {/* Form Buttons - Removed per user request */}
             </form>
 
             {/* Success Message */}

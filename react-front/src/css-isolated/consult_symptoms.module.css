@@ -423,6 +423,19 @@
   color: #64748b;
 }
 
+.formInput[readonly] {
+  background: rgba(71, 85, 105, 0.2);
+  border-color: rgba(71, 85, 105, 0.5);
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.formInput[readonly]:focus {
+  border-color: rgba(71, 85, 105, 0.5);
+  box-shadow: none;
+  background: rgba(71, 85, 105, 0.2);
+}
+
 .formTextarea {
   resize: vertical;
   min-height: 100px;
@@ -757,6 +770,19 @@
 
 .formInput::placeholder {
   color: #64748b;
+}
+
+.formInput[readonly] {
+  background: rgba(71, 85, 105, 0.2);
+  border-color: rgba(71, 85, 105, 0.5);
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.formInput[readonly]:focus {
+  border-color: rgba(71, 85, 105, 0.5);
+  box-shadow: none;
+  background: rgba(71, 85, 105, 0.2);
 }
 
 .formTextarea {

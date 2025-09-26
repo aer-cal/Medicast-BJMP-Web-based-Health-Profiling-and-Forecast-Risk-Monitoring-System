@@ -31,6 +31,40 @@ function ConsultWizard() {
     aka: ''
   });
 
+  // Symptoms form state - lifted up to persist across tab changes
+  const [symptomsData, setSymptomsData] = useState({
+    lastName: '',
+    firstName: '',
+    middleName: '',
+    aka: '',
+    age: '',
+    date: '',
+    cellDorm: '',
+    chiefComplaint: '',
+    diagnosis: ''
+  });
+
+  // Medication form state - lifted up to persist across tab changes
+  const [medicationData, setMedicationData] = useState({
+    medications: [{ medicationName: '', dosage: '', quantity: '' }],
+    diagnostics: '',
+    referral: '',
+    nodMdInitials: ''
+  });
+
+  // Loading state for form submission
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  // Success modal state
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
+  const [successTitle, setSuccessTitle] = useState('');
+
+  // Clear form confirmation modal state
+  const [clearFormModal, setClearFormModal] = useState({
+    show: false
+  });
+
   // Search functionality handlers
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -138,24 +172,206 @@ function ConsultWizard() {
         // Store the selected PDL data for use in consultation
         localStorage.setItem('selectedPDL', JSON.stringify(fullRecord));
         
-        // Switch to wizard view with selected PDL data
-        setCurrentView('wizard');
+        // Calculate age from date of birth
+        const calculateAge = (dateOfBirth) => {
+          if (!dateOfBirth) return '';
+          
+          const today = new Date();
+          const birthDate = new Date(dateOfBirth);
+          let age = today.getFullYear() - birthDate.getFullYear();
+          const monthDiff = today.getMonth() - birthDate.getMonth();
+          
+          if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+          }
+          
+          return age.toString();
+        };
         
-        alert(`Selected PDL: ${record.first_name} ${record.last_name}\nRecord stored for consultation.`);
+        // Auto-fill the symptoms form with selected record data
+        const autoFilledSymptomsData = {
+          ...symptomsData, // Preserve existing form data
+          lastName: fullRecord.last_name || record.last_name || '',
+          firstName: fullRecord.first_name || record.first_name || '',
+          middleName: fullRecord.middle_name || record.middle_name || '',
+          aka: fullRecord.alias_nickname || record.aka || '',
+          age: calculateAge(fullRecord.date_of_birth),
+          // Keep other fields as they are (date, cellDorm, chiefComplaint, diagnosis)
+        };
+        
+        // Update the symptoms form data
+        setSymptomsData(autoFilledSymptomsData);
+        
+        // Switch to symptoms view to show the auto-filled form
+        setCurrentView('symptoms');
+        
+        alert(`Selected PDL: ${record.first_name} ${record.last_name}\nConsultation form has been auto-filled with patient information.`);
       } else {
         console.error('Failed to fetch full PDL record');
-        // Still store the basic info we have and proceed
+        
+        // Still auto-fill with basic info we have
+        const basicAutoFilledData = {
+          ...symptomsData,
+          lastName: record.last_name || '',
+          firstName: record.first_name || '',
+          middleName: record.middle_name || '',
+          aka: record.aka || '',
+          // Can't calculate age without date_of_birth from basic record
+        };
+        
+        setSymptomsData(basicAutoFilledData);
         localStorage.setItem('selectedPDL', JSON.stringify(record));
-        setCurrentView('wizard');
-        alert(`Selected PDL: ${record.first_name} ${record.last_name}`);
+        setCurrentView('symptoms');
+        alert(`Selected PDL: ${record.first_name} ${record.last_name}\nBasic information has been auto-filled.`);
       }
     } catch (error) {
       console.error('Error fetching full PDL record:', error);
-      // Store the basic record info we have and proceed
+      
+      // Fallback: auto-fill with basic record info
+      const fallbackAutoFilledData = {
+        ...symptomsData,
+        lastName: record.last_name || '',
+        firstName: record.first_name || '',
+        middleName: record.middle_name || '',
+        aka: record.aka || '',
+      };
+      
+      setSymptomsData(fallbackAutoFilledData);
       localStorage.setItem('selectedPDL', JSON.stringify(record));
-      setCurrentView('wizard');
-      alert(`Selected PDL: ${record.first_name} ${record.last_name}`);
+      setCurrentView('symptoms');
+      alert(`Selected PDL: ${record.first_name} ${record.last_name}\nBasic information has been auto-filled.`);
     }
+  };
+
+  // Navigation handlers for consultation tabs
+  const handleBack = () => {
+    if (currentView === 'medication') {
+      setCurrentView('symptoms');
+    }
+  };
+
+  const handleNext = () => {
+    if (currentView === 'symptoms') {
+      setCurrentView('medication');
+    }
+  };
+
+  // Clear form data function
+  const clearFormData = () => {
+    setClearFormModal({ show: true });
+  };
+
+  // Confirm clear form data
+  const confirmClearFormData = () => {
+    setSymptomsData({
+      lastName: '',
+      firstName: '',
+      middleName: '',
+      aka: '',
+      age: '',
+      date: '',
+      cellDorm: '',
+      chiefComplaint: '',
+      diagnosis: ''
+    });
+    setMedicationData({
+      medications: [{ medicationName: '', dosage: '', quantity: '' }],
+      diagnostics: '',
+      referral: '',
+      nodMdInitials: ''
+    });
+    setClearFormModal({ show: false });
+    setSuccessTitle('Form Cleared');
+    setSuccessMessage('All consultation form data has been cleared successfully.');
+    setShowSuccessModal(true);
+  };
+
+  // Cancel clear form data
+  const cancelClearFormData = () => {
+    setClearFormModal({ show: false });
+  };
+
+  // Handle form submission
+  const handleFinalSubmit = async () => {
+    // Validate required fields
+    if (!symptomsData.lastName || !symptomsData.firstName || !symptomsData.date || !symptomsData.chiefComplaint) {
+      alert('Please fill in all required fields in Consultation Symptoms: Last Name, First Name, Date, and Chief Complaint');
+      return;
+    }
+
+    // Validate required medication fields
+    const hasIncompleteMedication = medicationData.medications.some(med => 
+      !med.medicationName || !med.dosage
+    );
+    
+    if (hasIncompleteMedication) {
+      alert('Please fill in all required fields in Consultation Medication: Medication Name and Dosage for each medication entry');
+      return;
+    }
+
+    setIsSubmitting(true);
+    
+    try {
+      // Submit symptoms data
+      const symptomsResponse = await fetch('http://localhost:8000/api/consultation-symptoms', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(symptomsData),
+      });
+
+      if (!symptomsResponse.ok) {
+        throw new Error(`HTTP error in symptoms submission! status: ${symptomsResponse.status}`);
+      }
+
+      // Submit medication data
+      const medicationResponse = await fetch('http://localhost:8000/api/consultation-medication', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(medicationData),
+      });
+
+      if (!medicationResponse.ok) {
+        throw new Error(`HTTP error in medication submission! status: ${medicationResponse.status}`);
+      }
+
+      setIsSubmitting(false);
+      setSuccessTitle('Consultation Submitted Successfully');
+      setSuccessMessage('Both consultation symptoms and medication information have been saved successfully.');
+      setShowSuccessModal(true);
+      
+    } catch (error) {
+      console.error('Error submitting consultation:', error);
+      alert('Error submitting consultation. Please try again.');
+      setIsSubmitting(false);
+    }
+  };
+
+  // Handle success modal OK button click
+  const handleSuccessModalOk = () => {
+    setShowSuccessModal(false);
+    // Reset forms after successful submission
+    setSymptomsData({
+      lastName: '',
+      firstName: '',
+      middleName: '',
+      aka: '',
+      age: '',
+      date: '',
+      cellDorm: '',
+      chiefComplaint: '',
+      diagnosis: ''
+    });
+    setMedicationData({
+      medications: [{ medicationName: '', dosage: '', quantity: '' }],
+      diagnostics: '',
+      referral: '',
+      nodMdInitials: ''
+    });
+    setCurrentView('search'); // Return to search view
   };
 
   return (
@@ -299,7 +515,32 @@ function ConsultWizard() {
               </div>
               
               <div className={styles.formContainer}>
-                <ConsultSymptoms hideSystemHeader={true} />
+                <ConsultSymptoms 
+                  hideSystemHeader={true} 
+                  formData={symptomsData}
+                  setFormData={setSymptomsData}
+                />
+                
+                {/* Navigation Buttons for Symptoms */}
+                <div className={`${styles.hrwizardNavBtns} ${styles.jbrNavButtons}`}>
+                  <button 
+                    onClick={clearFormData} 
+                    className={styles.clearFormButton}
+                    title="Clear all form data"
+                  >
+                    Clear Form
+                  </button>
+                  
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                    <button 
+                      onClick={handleNext} 
+                      className={styles.nextButton}
+                    >
+                      Next
+                      <span style={{ marginLeft: 6, fontSize: 16 }}>→</span>
+                    </button>
+                  </div>
+                </div>
               </div>
             </>
           ) : currentView === 'medication' ? (
@@ -315,7 +556,41 @@ function ConsultWizard() {
               </div>
               
               <div className={styles.formContainer}>
-                <ConsultMedication hideSystemHeader={true} />
+                <ConsultMedication 
+                  hideSystemHeader={true} 
+                  formData={medicationData}
+                  setFormData={setMedicationData}
+                />
+                
+                {/* Navigation Buttons for Medication */}
+                <div className={`${styles.hrwizardNavBtns} ${styles.jbrNavButtons}`}>
+                  <button 
+                    onClick={clearFormData} 
+                    className={styles.clearFormButton}
+                    title="Clear all form data"
+                  >
+                    Clear Form
+                  </button>
+                  
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+                    <button 
+                      onClick={handleBack} 
+                      className={styles.backButton}
+                      title="Go to previous step"
+                    >
+                      <span style={{ marginRight: 6, fontSize: 16 }}>←</span>
+                      Back
+                    </button>
+                    
+                    <button 
+                      onClick={handleFinalSubmit} 
+                      className={styles.submitButton}
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? 'Submitting...' : 'Submit Consultation'}
+                    </button>
+                  </div>
+                </div>
               </div>
             </>
           ) : (
@@ -480,6 +755,86 @@ function ConsultWizard() {
           )}
         </main>
       </div>
+
+      {/* Loading Overlay */}
+      {isSubmitting && (
+        <div className={styles.loadingOverlay}>
+          <div className={styles.loadingContainer}>
+            <div className={styles.loadingSpinnerLarge}></div>
+            <div className={styles.loadingText}>
+              <h3>Submitting Consultation...</h3>
+              <p>Please wait while we process your data</p>
+              <div className={styles.loadingProgress}>
+                <div className={styles.progressBar}>
+                  <div className={styles.progressFill}></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Success Modal */}
+      {showSuccessModal && (
+        <div className={styles.successModalOverlay}>
+          <div className={styles.successModalContent}>
+            <div className={styles.successModalHeader}>
+              <div className={styles.successIcon}>✅</div>
+              <h3>{successTitle}</h3>
+            </div>
+            <div className={styles.successModalBody}>
+              <p className={styles.successMessage}>{successMessage}</p>
+            </div>
+            <div className={styles.successModalActions}>
+              <button 
+                className={styles.btnSuccessOk}
+                onClick={handleSuccessModalOk}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Clear Form Confirmation Modal */}
+      {clearFormModal.show && (
+        <div className={styles.clearFormModalOverlay}>
+          <div className={styles.clearFormModalContent}>
+            <div className={styles.clearFormModalHeader}>
+              <div className={styles.clearFormWarningIcon}>⚠️</div>
+              <h3>Clear All Form Data</h3>
+            </div>
+            <div className={styles.clearFormModalBody}>
+              <p className={styles.clearFormMessage}>
+                Are you sure you want to clear all consultation form data? This action cannot be undone.
+              </p>
+              <div className={styles.clearFormWarning}>
+                <span className={styles.warningBullet}>•</span>
+                <span>All entered information will be permanently lost</span>
+              </div>
+              <div className={styles.clearFormWarning}>
+                <span className={styles.warningBullet}>•</span>
+                <span>You will need to start over from the beginning</span>
+              </div>
+            </div>
+            <div className={styles.clearFormModalActions}>
+              <button 
+                className={styles.btnCancelClear}
+                onClick={cancelClearFormData}
+              >
+                Cancel
+              </button>
+              <button 
+                className={styles.btnConfirmClear}
+                onClick={confirmClearFormData}
+              >
+                Clear Form
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
