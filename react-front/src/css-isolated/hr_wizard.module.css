@@ -39,6 +39,8 @@
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
   animation: headerShimmer 4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
 }
 
 @keyframes headerShimmer {

@@ -141,7 +141,6 @@ function HRWizard() {
         aka: data.alias_nickname || '',
         photoUrl: data.photo_of_pdl ? `http://localhost:8000/storage/${data.photo_of_pdl}` : '',
         sex: data.sex || '',
-        age: data.age || '',
         civilStatus: data.civil_status || '',
         educationalAttainment: data.educ_attainment || '',
         dateOfBirth: data.date_of_birth || '',
@@ -369,7 +368,6 @@ function HRWizard() {
         if (!data.middleName?.trim()) missing.push({ field: 'Middle Name' });
         if (!data.aka?.trim()) missing.push({ field: 'AKA' });
         if (!data.sex?.trim()) missing.push({ field: 'Sex' });
-        if (!data.age) missing.push({ field: 'Age' });
         if (!data.civilStatus?.trim()) missing.push({ field: 'Civil Status' });
         if (!data.educationalAttainment?.trim()) missing.push({ field: 'Educational Attainment' });
         if (!data.dateOfBirth) missing.push({ field: 'Date of Birth' });
@@ -618,7 +616,6 @@ function HRWizard() {
       alias_nickname: data.aka,
       photo_of_pdl: extractPhotoPath(data.photoUrl),
       sex: data.sex,
-      age: data.age,
       civil_status: data.civilStatus,
       educ_attainment: data.educationalAttainment,
       date_of_birth: data.dateOfBirth,
@@ -1112,7 +1109,7 @@ function HRWizard() {
             <div className={styles.profileIcon}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
-                <path d="M12 14C7.58172 14 4 22H20C20 17.5817 16 14 12 14Z" fill="currentColor"/>
+                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="currentColor"/>
               </svg>
             </div>
           </div>

@@ -4,7 +4,8 @@ import './App.css';
 import PDLHealthRecord from './components/hr_info';
 import HRWizard from './components/HRWizard';
 import PdlHealthRecordSearch from './components/PdlHealthRecordSearch'; // New
-import HealthConsultation from './components/health_consultation';
+import ConsultWizard from './components/consultwizard';
+import ConsultSearch from './components/consult_seach';
 import Login from './components/login';
 import analyticsService from './services/analyticsService';
 
@@ -727,7 +728,8 @@ function App() {
         <Route path="/pdl-health-record" element={<PDLHealthRecord />} />
         <Route path="/pdl-health-wizard" element={<HRWizard />} />
         <Route path="/pdl-health-record-search" element={<PdlHealthRecordSearch />} />
-        <Route path="/health-consultation" element={<HealthConsultation />} />
+        <Route path="/health-consultation" element={<ConsultWizard />} />
+        <Route path="/consultation-search" element={<ConsultSearch />} />
       </Routes>
     </Router>
   );

@@ -165,8 +165,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                 </div>
               </div>
               <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Age</label>
-                <input type="number" name="age" value={values.age || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
+                
               </div>
             </div>
             <div className={styles.formRow}>
