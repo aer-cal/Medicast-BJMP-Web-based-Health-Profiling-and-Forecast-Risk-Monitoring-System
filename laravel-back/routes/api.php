@@ -14,13 +14,14 @@ use App\Http\Controllers\HrCTbScreeningController;
 use App\Http\Controllers\HrCTbConclusionController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AnalyticsController;
+use App\Http\Controllers\HealthConsultController;
+use App\Http\Controllers\MedicationController;
 
 // Authentication routes
 Route::post('auth/register', [AuthController::class, 'register']);
 Route::post('auth/login', [AuthController::class, 'login']);
 
-Route::apiResource('jbr-info', JbrInfoController::class);
-Route::apiResource('jbr-offenses', JbrOffenseController::class);
+
 
 // HR Health Record API endpoints
 Route::get('hr-info/search', [HrInfoController::class, 'search']);
@@ -32,17 +33,16 @@ Route::apiResource('hr-b-physical-examination', HrBPhysicalExaminationController
 Route::apiResource('hr-c-tb-screening', HrCTbScreeningController::class);
 Route::apiResource('hr-c-tb-conclusion', HrCTbConclusionController::class);
 
-Route::get('jbr/search', [JbrInfoController::class, 'search']);
 
-use App\Http\Controllers\JbrParentController;
-use App\Http\Controllers\JbrArrestInfoController;
-use App\Http\Controllers\JbrCriminalRecordController;
-use App\Http\Controllers\JbrRtcController;
 
-Route::apiResource('jbr-parents', JbrParentController::class);
-Route::apiResource('jbr-arrest-info', JbrArrestInfoController::class);
-Route::apiResource('jbr-criminal-records', JbrCriminalRecordController::class);
-Route::apiResource('jbr-rtc', JbrRtcController::class);
+// Health Consultation API endpoints
+Route::apiResource('health-consult', HealthConsultController::class);
+Route::get('health-consult/patient/{hr_info_id}', [HealthConsultController::class, 'getByPatient']);
+
+// Medications API endpoints
+Route::apiResource('medications', MedicationController::class);
+Route::get('medications/consultation/{health_consult_id}', [MedicationController::class, 'getByConsultation']);
+Route::post('medications/batch', [MedicationController::class, 'storeBatch']);
 
 Route::get('/greeting', function () {
     return response()->json(['message' => 'Hello from Laravel!']);

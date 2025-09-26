@@ -228,12 +228,14 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
                       <div className={styles.formGroup}>
                         <label className={styles.formLabel}>Quantity</label>
                         <input 
-                          type="text" 
+                          type="number" 
                           value={medication.quantity} 
                           onChange={(e) => handleMedicationChange(index, 'quantity', e.target.value)} 
                           className={styles.formInput} 
                           placeholder="Enter quantity prescribed"
-                          autoComplete="off" 
+                          autoComplete="off"
+                          min="0"
+                          step="1"
                         />
                       </div>
                     </div>
@@ -441,12 +443,14 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
                         <div className={styles.formGroup}>
                           <label className={styles.formLabel}>Quantity</label>
                           <input 
-                            type="text" 
+                            type="number" 
                             value={medication.quantity} 
                             onChange={(e) => handleMedicationChange(index, 'quantity', e.target.value)} 
                             className={styles.formInput} 
                             placeholder="Enter quantity prescribed"
-                            autoComplete="off" 
+                            autoComplete="off"
+                            min="0"
+                            step="1"
                           />
                         </div>
                       </div>

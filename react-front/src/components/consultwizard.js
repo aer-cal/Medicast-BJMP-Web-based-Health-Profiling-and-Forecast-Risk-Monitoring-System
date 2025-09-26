@@ -65,6 +65,20 @@ function ConsultWizard() {
     show: false
   });
 
+  // Validation modal state
+  const [showValidationModal, setShowValidationModal] = useState(false);
+  const [missingFields, setMissingFields] = useState([]);
+
+  // Search validation modal state
+  const [showSearchValidationModal, setShowSearchValidationModal] = useState(false);
+
+  // Selection success modal state
+  const [showSelectionSuccessModal, setShowSelectionSuccessModal] = useState(false);
+  const [selectionSuccessData, setSelectionSuccessData] = useState({
+    name: '',
+    message: ''
+  });
+
   // Search functionality handlers
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -78,7 +92,7 @@ function ConsultWizard() {
     e.preventDefault();
     
     if (!searchData.lastName && !searchData.firstName && !searchData.middleName && !searchData.aka) {
-      alert('Please enter at least one search criteria');
+      setShowSearchValidationModal(true);
       return;
     }
 
@@ -205,7 +219,12 @@ function ConsultWizard() {
         // Switch to symptoms view to show the auto-filled form
         setCurrentView('symptoms');
         
-        alert(`Selected PDL: ${record.first_name} ${record.last_name}\nConsultation form has been auto-filled with patient information.`);
+        // Show selection success modal
+        setSelectionSuccessData({
+          name: `${record.first_name} ${record.last_name}`,
+          message: 'Consultation form has been auto-filled with patient information.'
+        });
+        setShowSelectionSuccessModal(true);
       } else {
         console.error('Failed to fetch full PDL record');
         
@@ -222,7 +241,13 @@ function ConsultWizard() {
         setSymptomsData(basicAutoFilledData);
         localStorage.setItem('selectedPDL', JSON.stringify(record));
         setCurrentView('symptoms');
-        alert(`Selected PDL: ${record.first_name} ${record.last_name}\nBasic information has been auto-filled.`);
+        
+        // Show selection success modal
+        setSelectionSuccessData({
+          name: `${record.first_name} ${record.last_name}`,
+          message: 'Basic information has been auto-filled.'
+        });
+        setShowSelectionSuccessModal(true);
       }
     } catch (error) {
       console.error('Error fetching full PDL record:', error);
@@ -239,7 +264,13 @@ function ConsultWizard() {
       setSymptomsData(fallbackAutoFilledData);
       localStorage.setItem('selectedPDL', JSON.stringify(record));
       setCurrentView('symptoms');
-      alert(`Selected PDL: ${record.first_name} ${record.last_name}\nBasic information has been auto-filled.`);
+      
+      // Show selection success modal
+      setSelectionSuccessData({
+        name: `${record.first_name} ${record.last_name}`,
+        message: 'Basic information has been auto-filled.'
+      });
+      setShowSelectionSuccessModal(true);
     }
   };
 
@@ -291,56 +322,139 @@ function ConsultWizard() {
     setClearFormModal({ show: false });
   };
 
-  // Handle form submission
-  const handleFinalSubmit = async () => {
-    // Validate required fields
-    if (!symptomsData.lastName || !symptomsData.firstName || !symptomsData.date || !symptomsData.chiefComplaint) {
-      alert('Please fill in all required fields in Consultation Symptoms: Last Name, First Name, Date, and Chief Complaint');
-      return;
-    }
+  // Validation functions
+  const validateConsultationData = () => {
+    const missing = [];
 
-    // Validate required medication fields
+    // Validate symptoms data
+    if (!symptomsData.lastName) missing.push({ field: 'Last Name', section: 'Consultation Symptoms' });
+    if (!symptomsData.firstName) missing.push({ field: 'First Name', section: 'Consultation Symptoms' });
+    if (!symptomsData.date) missing.push({ field: 'Date', section: 'Consultation Symptoms' });
+    if (!symptomsData.chiefComplaint) missing.push({ field: 'Chief Complaint', section: 'Consultation Symptoms' });
+
+    // Validate medication data
     const hasIncompleteMedication = medicationData.medications.some(med => 
       !med.medicationName || !med.dosage
     );
     
     if (hasIncompleteMedication) {
-      alert('Please fill in all required fields in Consultation Medication: Medication Name and Dosage for each medication entry');
+      missing.push({ field: 'Medication Name and Dosage', section: 'Consultation Medication' });
+    }
+
+    // Check if PDL is selected
+    const selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}');
+    if (!selectedPDL.id) {
+      missing.push({ field: 'PDL Selection', section: 'Patient Selection' });
+    }
+
+    return missing;
+  };
+
+  const showValidationError = (missing) => {
+    setMissingFields(missing);
+    setShowValidationModal(true);
+  };
+
+  const goToSection = (sectionName) => {
+    if (sectionName === 'Consultation Symptoms') {
+      setCurrentView('symptoms');
+    } else if (sectionName === 'Consultation Medication') {
+      setCurrentView('medication');
+    } else if (sectionName === 'Patient Selection') {
+      setCurrentView('search');
+    }
+    setShowValidationModal(false);
+  };
+
+  // Handle form submission
+  const handleFinalSubmit = async () => {
+    // Validate all required fields
+    const missing = validateConsultationData();
+    
+    if (missing.length > 0) {
+      showValidationError(missing);
       return;
     }
 
     setIsSubmitting(true);
     
     try {
-      // Submit symptoms data
-      const symptomsResponse = await fetch('http://localhost:8000/api/consultation-symptoms', {
+      // Get the hr_info_id from the selected PDL record
+      const selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}');
+      const hr_info_id = selectedPDL.id;
+
+      // Prepare health_consult data
+      const healthConsultData = {
+        hr_info_id: hr_info_id,
+        date: symptomsData.date,
+        cell_dorm: symptomsData.cellDorm,
+        chief_complaint: symptomsData.chiefComplaint,
+        diagnosis: symptomsData.diagnosis,
+        diagnostics: medicationData.diagnostics,
+        referral: medicationData.referral,
+        nod_md: medicationData.nodMdInitials
+      };
+
+      // Debug: Log the data being sent
+      console.log('Sending health consultation data:', healthConsultData);
+
+      // Submit health consultation data
+      const consultResponse = await fetch('http://localhost:8000/api/health-consult', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(symptomsData),
+        body: JSON.stringify(healthConsultData),
       });
 
-      if (!symptomsResponse.ok) {
-        throw new Error(`HTTP error in symptoms submission! status: ${symptomsResponse.status}`);
+      if (!consultResponse.ok) {
+        const errorText = await consultResponse.text();
+        console.error('Consultation submission error:', errorText);
+        throw new Error(`HTTP error in consultation submission! status: ${consultResponse.status}, response: ${errorText}`);
       }
 
-      // Submit medication data
-      const medicationResponse = await fetch('http://localhost:8000/api/consultation-medication', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(medicationData),
-      });
+      const consultResult = await consultResponse.json();
+      const health_consult_id = consultResult.id;
 
-      if (!medicationResponse.ok) {
-        throw new Error(`HTTP error in medication submission! status: ${medicationResponse.status}`);
+      // Submit medication data for each medication
+      const medicationPromises = medicationData.medications
+        .filter(med => med.medicationName && med.dosage) // Only submit valid medications
+        .map(medication => {
+          const medicationPayload = {
+            health_consult_id: health_consult_id,
+            name_of_medication: medication.medicationName,
+            dosage: medication.dosage,
+            quantity: medication.quantity || null
+          };
+
+          console.log('Sending medication data:', medicationPayload);
+
+          return fetch('http://localhost:8000/api/medications', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(medicationPayload),
+          });
+        });
+
+      // Wait for all medication submissions to complete
+      const medicationResponses = await Promise.all(medicationPromises);
+      
+      // Check if all medication submissions were successful
+      const failedMedications = medicationResponses.filter(response => !response.ok);
+      if (failedMedications.length > 0) {
+        console.error('Failed medication responses:', failedMedications);
+        for (const failedResponse of failedMedications) {
+          const errorText = await failedResponse.text();
+          console.error('Medication error:', errorText);
+        }
+        throw new Error(`Failed to submit ${failedMedications.length} medication(s)`);
       }
 
       setIsSubmitting(false);
       setSuccessTitle('Consultation Submitted Successfully');
-      setSuccessMessage('Both consultation symptoms and medication information have been saved successfully.');
+      setSuccessMessage(`Health consultation and ${medicationData.medications.length} medication(s) have been saved successfully.`);
       setShowSuccessModal(true);
       
     } catch (error) {
@@ -797,6 +911,51 @@ function ConsultWizard() {
         </div>
       )}
 
+      {/* Validation Modal */}
+      {showValidationModal && (
+        <div className={styles.validationModalOverlay}>
+          <div className={styles.validationModalContent}>
+            <div className={styles.validationModalHeader}>
+              <div className={styles.validationWarningIcon}>⚠️</div>
+              <h3>Required Fields Missing</h3>
+            </div>
+            <div className={styles.validationModalBody}>
+              <div className={styles.validationMessage}>
+                Please fill in the following required fields:
+              </div>
+              <div className={styles.validationSectionInfo}>
+                <span className={styles.sectionLabel}>Section:</span>
+                <span className={styles.sectionName}>{missingFields[0]?.section}</span>
+              </div>
+              <div className={styles.missingFieldsContainer}>
+                <ul className={styles.missingFieldsList}>
+                  {missingFields.map((field, index) => (
+                    <li key={index} className={styles.missingFieldItem}>
+                      <span className={styles.fieldBullet}>•</span>
+                      <span className={styles.fieldName}>{field.field}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className={styles.validationModalActions}>
+              <button 
+                onClick={() => goToSection(missingFields[0]?.section)}
+                className={styles.btnGoToSection}
+              >
+                Go to {missingFields[0]?.section}
+              </button>
+              <button 
+                onClick={() => setShowValidationModal(false)}
+                className={styles.btnCloseValidation}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Clear Form Confirmation Modal */}
       {clearFormModal.show && (
         <div className={styles.clearFormModalOverlay}>
@@ -830,6 +989,79 @@ function ConsultWizard() {
                 onClick={confirmClearFormData}
               >
                 Clear Form
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Search Validation Modal */}
+      {showSearchValidationModal && (
+        <div className={styles.searchValidationModalOverlay}>
+          <div className={styles.searchValidationModalContent}>
+            <div className={styles.searchValidationModalHeader}>
+              <div className={styles.searchValidationIcon}>⚠️</div>
+              <h3>Search Criteria Required</h3>
+            </div>
+            <div className={styles.searchValidationModalBody}>
+              <div className={styles.searchValidationMessage}>
+                Please enter at least one search criteria to continue:
+              </div>
+              <div className={styles.searchFieldsContainer}>
+                <ul className={styles.searchFieldsList}>
+                  <li className={styles.searchFieldItem}>
+                    <span className={styles.searchFieldBullet}>•</span>
+                    <span className={styles.searchFieldName}>Last Name</span>
+                  </li>
+                  <li className={styles.searchFieldItem}>
+                    <span className={styles.searchFieldBullet}>•</span>
+                    <span className={styles.searchFieldName}>First Name</span>
+                  </li>
+                  <li className={styles.searchFieldItem}>
+                    <span className={styles.searchFieldBullet}>•</span>
+                    <span className={styles.searchFieldName}>Middle Name</span>
+                  </li>
+                  <li className={styles.searchFieldItem}>
+                    <span className={styles.searchFieldBullet}>•</span>
+                    <span className={styles.searchFieldName}>AKA (Also Known As)</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className={styles.searchValidationModalActions}>
+              <button 
+                onClick={() => setShowSearchValidationModal(false)}
+                className={styles.btnCloseSearchValidation}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Selection Success Modal */}
+      {showSelectionSuccessModal && (
+        <div className={styles.selectionSuccessModalOverlay}>
+          <div className={styles.selectionSuccessModalContent}>
+            <div className={styles.selectionSuccessModalHeader}>
+              <div className={styles.selectionSuccessIcon}>✅</div>
+              <h3>PDL Selected Successfully</h3>
+            </div>
+            <div className={styles.selectionSuccessModalBody}>
+              <div className={styles.selectionSuccessMessage}>
+                <strong>Selected PDL:</strong> {selectionSuccessData.name}
+              </div>
+              <div className={styles.selectionSuccessDetails}>
+                {selectionSuccessData.message}
+              </div>
+            </div>
+            <div className={styles.selectionSuccessModalActions}>
+              <button 
+                onClick={() => setShowSelectionSuccessModal(false)}
+                className={styles.btnCloseSelectionSuccess}
+              >
+                Continue
               </button>
             </div>
           </div>
