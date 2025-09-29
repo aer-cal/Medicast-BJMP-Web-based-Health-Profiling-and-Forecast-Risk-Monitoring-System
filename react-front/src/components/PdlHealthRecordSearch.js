@@ -26,6 +26,25 @@ function PdlHealthRecordSearch() {
     akaNickname: ''
   });
 
+  // Helper function to calculate age from date of birth
+  const calculateAge = (dateOfBirth) => {
+    if (!dateOfBirth) return 'N/A';
+    
+    const birthDate = new Date(dateOfBirth);
+    const today = new Date();
+    
+    if (isNaN(birthDate.getTime())) return 'N/A';
+    
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    
+    return age >= 0 ? age : 'N/A';
+  };
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setSearchData(prev => ({
@@ -325,6 +344,15 @@ function PdlHealthRecordSearch() {
             })}</p>
           </div>
           
+          ${selectedRecord.photo_of_pdl ? `
+          <div class="section" style="text-align: center; margin-bottom: 20px;">
+            <div style="display: inline-block; padding: 10px; border: 2px solid #3b82f6; border-radius: 8px; background: #f8fafc;">
+              <img src="http://localhost:8000/api/storage/${selectedRecord.photo_of_pdl}" alt="PDL Photo" style="width: 120px; height: 150px; object-fit: cover; border-radius: 4px; display: block;" />
+              <p style="margin: 8px 0 0 0; font-size: 11px; color: #666; font-weight: bold;">PDL Photograph</p>
+            </div>
+          </div>
+          ` : ''}
+          
           <div class="section">
             <div class="section-title">I. Basic Information</div>
             <div class="field-grid">
@@ -350,7 +378,7 @@ function PdlHealthRecordSearch() {
               </div>
               <div class="field">
                 <div class="field-label">Age</div>
-                <div class="field-value">${selectedRecord.age || 'N/A'}</div>
+                <div class="field-value">${calculateAge(selectedRecord.date_of_birth)}</div>
               </div>
               <div class="field">
                 <div class="field-label">Civil Status</div>
@@ -412,51 +440,51 @@ function PdlHealthRecordSearch() {
             <div class="field-grid">
               <div class="field">
                 <div class="field-label">Present Health Condition</div>
-                <div class="field-value">${selectedRecord.medical_history?.present_health_condition || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.present_health_condition || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Blood Type</div>
-                <div class="field-value">${selectedRecord.medical_history?.blood_type || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.blood_type || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Pediatric History</div>
-                <div class="field-value">${selectedRecord.medical_history?.pediatric_history || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.pediatric_history || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Major Adult Illnesses</div>
-                <div class="field-value">${selectedRecord.medical_history?.major_adult_illnesses || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.major_adult_illnesses || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Major Surgeries</div>
-                <div class="field-value">${selectedRecord.medical_history?.major_surgeries || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.major_surgeries || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Serious Physical Injuries</div>
-                <div class="field-value">${selectedRecord.medical_history?.serious_physical_injuries || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.serious_physical_injuries || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Limitations in Motion</div>
-                <div class="field-value">${selectedRecord.medical_history?.limit_in_range_of_motion || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.limit_in_range_of_motion || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Medications History</div>
-                <div class="field-value">${selectedRecord.medical_history?.medications_history || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.medications_history || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">History of Transfusions</div>
-                <div class="field-value">${selectedRecord.medical_history?.history_of_transfussions || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.history_of_transfussions || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Mental/Emotional Problems</div>
-                <div class="field-value">${selectedRecord.medical_history?.mental_emotional_problems || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.mental_emotional_problems || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Allergies</div>
-                <div class="field-value">${selectedRecord.medical_history?.allergies || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.allergies || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Family History - Others</div>
-                <div class="field-value">${selectedRecord.medical_history?.fm_others || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.fm_others || 'N/A'}</div>
               </div>
             </div>
           </div>
@@ -466,55 +494,55 @@ function PdlHealthRecordSearch() {
             <div class="field-grid">
               <div class="field">
                 <div class="field-label">Consulted Psychiatrist</div>
-                <div class="field-value">${selectedRecord.psychiatric_history?.consulted_psychiatrist ? 'Yes' : 'No'}</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.consulted_psychiatrist ? 'Yes' : 'No'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Consultation Date</div>
-                <div class="field-value">${selectedRecord.psychiatric_history?.consultation_date || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.consultation_date || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Confined in Facility</div>
-                <div class="field-value">${selectedRecord.psychiatric_history?.confined ? 'Yes' : 'No'}</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.confined ? 'Yes' : 'No'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Confinement Date</div>
-                <div class="field-value">${selectedRecord.psychiatric_history?.confinement_date || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.confinement_date || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Confinement Place</div>
-                <div class="field-value">${selectedRecord.psychiatric_history?.confinement_place || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.confinement_place || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Diagnosis</div>
-                <div class="field-value">${selectedRecord.psychiatric_history?.diagnosis || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.diagnosis || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Medication Taken</div>
-                <div class="field-value">${selectedRecord.psychiatric_history?.medication || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.medication || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">ARV Treatment</div>
-                <div class="field-value">${selectedRecord.psychiatric_history?.arv_treatment ? 'Yes' : 'No'}</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.arv_treatment ? 'Yes' : 'No'}</div>
               </div>
               <div class="field">
                 <div class="field-label">ARV Start Date</div>
-                <div class="field-value">${selectedRecord.psychiatric_history?.arv_start || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.arv_start || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">ARV Place</div>
-                <div class="field-value">${selectedRecord.psychiatric_history?.arv_place || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.arv_place || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">OB/GYNE - LMP</div>
-                <div class="field-value">${selectedRecord.psychiatric_history?.lmp || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.lmp || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">OB/GYNE - G/P</div>
-                <div class="field-value">${selectedRecord.psychiatric_history?.g_gravida || ''} / ${selectedRecord.psychiatric_history?.p_para || ''}</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.g_gravida || ''} / ${selectedRecord.hr_a_psychiatric_history?.p_para || ''}</div>
               </div>
               <div class="field">
                 <div class="field-label">Vaccines</div>
-                <div class="field-value">${selectedRecord.psychiatric_history?.vaccines || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.vaccines || 'N/A'}</div>
               </div>
             </div>
           </div>
@@ -524,51 +552,51 @@ function PdlHealthRecordSearch() {
             <div class="field-grid">
               <div class="field">
                 <div class="field-label">Alcohol Drinker</div>
-                <div class="field-value">${selectedRecord.drugs_history?.alcohol_drinker ? 'Yes' : 'No'}</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.alcohol_drinker ? 'Yes' : 'No'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Alcohol Age of Onset</div>
-                <div class="field-value">${selectedRecord.drugs_history?.alcohol_age_at_onset || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.alcohol_age_at_onset || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Frequency (Alcohol)</div>
-                <div class="field-value">${selectedRecord.drugs_history?.use_per_week || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.use_per_week || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Type of Drinks</div>
-                <div class="field-value">${selectedRecord.drugs_history?.type_of_drinks || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.type_of_drinks || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Volume of Alcohol</div>
-                <div class="field-value">${selectedRecord.drugs_history?.volume_of_alcohol || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.volume_of_alcohol || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Smoking Status</div>
-                <div class="field-value">${selectedRecord.drugs_history?.smoking || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.smoking || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Smoking Age of Onset</div>
-                <div class="field-value">${selectedRecord.drugs_history?.smoking_age_at_onset || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.smoking_age_at_onset || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Cigarettes a Day</div>
-                <div class="field-value">${selectedRecord.drugs_history?.cigarette_a_day || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.cigarette_a_day || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Use of Illicit Drugs</div>
-                <div class="field-value">${selectedRecord.drugs_history?.use_drugs ? 'Yes' : 'No'}</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.use_drugs ? 'Yes' : 'No'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Drugs Age of Onset</div>
-                <div class="field-value">${selectedRecord.drugs_history?.drugs_age_at_onset || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.drugs_age_at_onset || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Injecting Drugs</div>
-                <div class="field-value">${selectedRecord.drugs_history?.injecting_drugs ? 'Yes' : 'No'}</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.injecting_drugs ? 'Yes' : 'No'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Uses More Than One Drug</div>
-                <div class="field-value">${selectedRecord.drugs_history?.use_more_than_one_drugs ? 'Yes' : 'No'}</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.use_more_than_one_drugs ? 'Yes' : 'No'}</div>
               </div>
             </div>
             
@@ -585,21 +613,21 @@ function PdlHealthRecordSearch() {
               <tbody>
                 <tr>
                   <td>Primary</td>
-                  <td>${selectedRecord.drugs_history?.primary_use || 'N/A'}</td>
-                  <td>${selectedRecord.drugs_history?.pri_frequency || 'N/A'}</td>
-                  <td>${selectedRecord.drugs_history?.pri_last_intake || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.primary_use || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.pri_frequency || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.pri_last_intake || 'N/A'}</td>
                 </tr>
                 <tr>
                   <td>Secondary</td>
-                  <td>${selectedRecord.drugs_history?.secondary_use || 'N/A'}</td>
-                  <td>${selectedRecord.drugs_history?.sec_frequency || 'N/A'}</td>
-                  <td>${selectedRecord.drugs_history?.sec_last_intake || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.secondary_use || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.sec_frequency || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.sec_last_intake || 'N/A'}</td>
                 </tr>
                 <tr>
                   <td>Other</td>
-                  <td>${selectedRecord.drugs_history?.other_use || 'N/A'}</td>
-                  <td>${selectedRecord.drugs_history?.oth_frequency || 'N/A'}</td>
-                  <td>${selectedRecord.drugs_history?.oth_last_intake || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.other_use || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.oth_frequency || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.oth_last_intake || 'N/A'}</td>
                 </tr>
               </tbody>
             </table>
@@ -703,7 +731,7 @@ function PdlHealthRecordSearch() {
               </div>
               <div class="field">
                 <div class="field-label">Known Medical Condition</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.known_medical_condition || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.known_medical_condition ? 'Yes' : 'No'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Blood-streaked Sputum</div>
@@ -764,8 +792,8 @@ function PdlHealthRecordSearch() {
                 <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.practically_healthy ? 'Yes' : 'No'}</div>
               </div>
               <div class="field">
-                <div class="field-label">Require SBJRT</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_sbjrt ? 'Yes' : 'No'}</div>
+                <div class="field-label">Require SBIRT</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_sbirt ? 'Yes' : 'No'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Require PHILPEN</div>
@@ -1208,6 +1236,44 @@ function PdlHealthRecordSearch() {
                           </span>
                           I. Basic Information
                         </h3>
+                        
+                        {/* PDL Photo Section */}
+                        <div className={modalStyles.jbrPhotoSection}>
+                          <div className={modalStyles.jbrPhotoContainer}>
+                            <div className={modalStyles.jbrPhotoFrame}>
+                              {selectedRecord.photo_of_pdl ? (
+                                <>
+                                  <img 
+                                    src={`http://localhost:8000/api/storage/${selectedRecord.photo_of_pdl}`} 
+                                    alt="PDL Photo" 
+                                    className={modalStyles.jbrPdlPhoto}
+                                    onError={(e) => {
+                                      e.target.style.display = 'none';
+                                      e.target.nextSibling.style.display = 'flex';
+                                    }}
+                                  />
+                                  <div className={modalStyles.jbrPhotoPlaceholder} style={{ display: 'none' }}>
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                      <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                    </svg>
+                                    <span>Photo Load Error</span>
+                                  </div>
+                                </>
+                              ) : (
+                                <div className={modalStyles.jbrPhotoPlaceholder}>
+                                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                    <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                  </svg>
+                                  <span>No Photo Available</span>
+                                </div>
+                              )}
+                            </div>
+                            <div className={modalStyles.jbrPhotoLabel}>Photo of PDL</div>
+                          </div>
+                        </div>
+                        
                         <div className={modalStyles.jbrGrid}>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Last Name</label>
@@ -1231,7 +1297,7 @@ function PdlHealthRecordSearch() {
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Age</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.age || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{calculateAge(selectedRecord.date_of_birth)}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Civil Status</label>
@@ -1302,51 +1368,51 @@ function PdlHealthRecordSearch() {
                         <div className={modalStyles.jbrGrid}>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Present Health Condition</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.present_health_condition || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.present_health_condition || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Blood Type</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.blood_type || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.blood_type || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Pediatric History</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.pediatric_history || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.pediatric_history || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Major Adult Illnesses</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.major_adult_illnesses || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.major_adult_illnesses || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Major Surgeries</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.major_surgeries || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.major_surgeries || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Serious Physical Injuries</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.serious_physical_injuries || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.serious_physical_injuries || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Limitations in Motion</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.limit_in_range_of_motion || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.limit_in_range_of_motion || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Medications History</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.medications_history || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.medications_history || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>History of Transfusions</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.history_of_transfussions || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.history_of_transfussions || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Mental/Emotional Problems</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.mental_emotional_problems || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.mental_emotional_problems || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Allergies</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.allergies || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.allergies || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Family History - Others</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.medical_history?.fm_others || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.fm_others || 'N/A'}</div>
                           </div>
                         </div>
                       </div>
@@ -1369,55 +1435,55 @@ function PdlHealthRecordSearch() {
                         <div className={modalStyles.jbrGrid}>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Consulted Psychiatrist</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.consulted_psychiatrist ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.consulted_psychiatrist ? 'Yes' : 'No'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Consultation Date</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.consultation_date || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.consultation_date || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Confined in Facility</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.confined ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.confined ? 'Yes' : 'No'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Confinement Date</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.confinement_date || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.confinement_date || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Confinement Place</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.confinement_place || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.confinement_place || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Diagnosis</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.diagnosis || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.diagnosis || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Medication Taken</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.medication || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.medication || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>ARV Treatment</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.arv_treatment ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.arv_treatment ? 'Yes' : 'No'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>ARV Start Date</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.arv_start || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.arv_start || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>ARV Place</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.arv_place || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.arv_place || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>OB/GYNE - LMP</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.lmp || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.lmp || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>OB/GYNE - G/P</label>
-                            <div className={modalStyles.jbrFieldValue}>{`${selectedRecord.psychiatric_history?.g_gravida || ''} / ${selectedRecord.psychiatric_history?.p_para || ''}`}</div>
+                            <div className={modalStyles.jbrFieldValue}>{`${selectedRecord.hr_a_psychiatric_history?.g_gravida || ''} / ${selectedRecord.hr_a_psychiatric_history?.p_para || ''}`}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Vaccines</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.psychiatric_history?.vaccines || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.vaccines || 'N/A'}</div>
                           </div>
                         </div>
                       </div>
@@ -1437,51 +1503,51 @@ function PdlHealthRecordSearch() {
                         <div className={modalStyles.jbrGrid}>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Alcohol Drinker</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.alcohol_drinker ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.alcohol_drinker ? 'Yes' : 'No'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Alcohol Age of Onset</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.alcohol_age_at_onset || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.alcohol_age_at_onset || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Frequency (Alcohol)</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.use_per_week || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.use_per_week || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Type of Drinks</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.type_of_drinks || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.type_of_drinks || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Volume of Alcohol</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.volume_of_alcohol || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.volume_of_alcohol || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Smoking Status</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.smoking || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.smoking || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Smoking Age of Onset</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.smoking_age_at_onset || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.smoking_age_at_onset || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Cigarettes a Day</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.cigarette_a_day || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.cigarette_a_day || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Use of Illicit Drugs</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.use_drugs ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.use_drugs ? 'Yes' : 'No'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Drugs Age of Onset</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.drugs_age_at_onset || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.drugs_age_at_onset || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Injecting Drugs</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.injecting_drugs ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.injecting_drugs ? 'Yes' : 'No'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Uses More Than One Drug</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.drugs_history?.use_more_than_one_drugs ? 'Yes' : 'No'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.use_more_than_one_drugs ? 'Yes' : 'No'}</div>
                           </div>
                         </div>
                         
@@ -1499,21 +1565,21 @@ function PdlHealthRecordSearch() {
                             <tbody>
                               <tr>
                                 <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>Primary</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.drugs_history?.primary_use || 'N/A'}</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.drugs_history?.pri_frequency || 'N/A'}</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.drugs_history?.pri_last_intake || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.primary_use || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.pri_frequency || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.pri_last_intake || 'N/A'}</td>
                               </tr>
                               <tr>
                                 <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>Secondary</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.drugs_history?.secondary_use || 'N/A'}</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.drugs_history?.sec_frequency || 'N/A'}</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.drugs_history?.sec_last_intake || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.secondary_use || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.sec_frequency || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.sec_last_intake || 'N/A'}</td>
                               </tr>
                               <tr>
                                 <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>Other</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.drugs_history?.other_use || 'N/A'}</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.drugs_history?.oth_frequency || 'N/A'}</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.drugs_history?.oth_last_intake || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.hr_a_drugs_history?.other_use || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.hr_a_drugs_history?.oth_frequency || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.hr_a_drugs_history?.oth_last_intake || 'N/A'}</td>
                               </tr>
                             </tbody>
                           </table>
@@ -1649,7 +1715,7 @@ function PdlHealthRecordSearch() {
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Known Medical Condition</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.known_medical_condition || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.known_medical_condition ? 'Yes' : 'No'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Blood-streaked Sputum</label>
@@ -1717,8 +1783,8 @@ function PdlHealthRecordSearch() {
                             <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.practically_healthy ? 'Yes' : 'No'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
-                            <label>Require SBJRT</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.require_sbjrt ? 'Yes' : 'No'}</div>
+                            <label>Require SBIRT</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.require_sbirt ? 'Yes' : 'No'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Require PHILPEN</label>
