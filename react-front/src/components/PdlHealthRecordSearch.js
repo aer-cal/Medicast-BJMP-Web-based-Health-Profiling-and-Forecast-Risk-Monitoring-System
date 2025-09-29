@@ -188,22 +188,127 @@ function PdlHealthRecordSearch() {
         return;
       }
 
+      // Create the filename with the specified format
+      const lastName = selectedRecord.last_name || '';
+      const firstName = selectedRecord.first_name || '';
+      const middleName = selectedRecord.middle_name || '';
+      const aka = selectedRecord.alias_nickname || '';
+      
+      let filename = `PDL Health Record - ${lastName}, ${firstName}`;
+      if (middleName) {
+        filename += ` ${middleName}`;
+      }
+      if (aka) {
+        filename += ` aka "${aka}"`;
+      }
+
       // Generate HTML content for the PDF
       const htmlContent = `
         <!DOCTYPE html>
         <html>
         <head>
-          <title>PDL Health Record - ${selectedRecord.last_name}, ${selectedRecord.first_name}</title>
+          <title>${filename}</title>
           <style>
-            body { font-family: Arial, sans-serif; margin: 20px; color: #333; }
-            .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #3b82f6; padding-bottom: 15px; }
-            .section { margin-bottom: 25px; }
-            .section-title { font-size: 16px; font-weight: bold; color: #3b82f6; margin-bottom: 10px; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
-            .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
-            .field { margin-bottom: 10px; }
-            .field-label { font-weight: bold; color: #555; font-size: 12px; margin-bottom: 3px; }
-            .field-value { color: #333; padding: 5px; background: #f8f9fa; border-radius: 3px; }
-            @media print { body { margin: 0; } }
+            body { 
+              font-family: Arial, sans-serif; 
+              margin: 15px; 
+              color: #333; 
+              font-size: 12px;
+              line-height: 1.4;
+            }
+            .header { 
+              text-align: center; 
+              margin-bottom: 25px; 
+              border-bottom: 2px solid #3b82f6; 
+              padding-bottom: 15px; 
+            }
+            .header h1 { 
+              font-size: 18px; 
+              margin: 0 0 5px 0; 
+              color: #1e40af; 
+            }
+            .header h2 { 
+              font-size: 16px; 
+              margin: 0 0 5px 0; 
+              color: #1e40af; 
+            }
+            .header h3 { 
+              font-size: 14px; 
+              margin: 0; 
+              color: #1e40af; 
+            }
+            .section { 
+              margin-bottom: 20px; 
+              page-break-inside: avoid;
+            }
+            .section-title { 
+              font-size: 14px; 
+              font-weight: bold; 
+              color: #3b82f6; 
+              margin-bottom: 10px; 
+              border-bottom: 1px solid #ddd; 
+              padding-bottom: 5px; 
+              background: #f8fafc;
+              padding: 8px;
+            }
+            .field-grid { 
+              display: grid; 
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+              gap: 10px; 
+              margin-bottom: 15px;
+            }
+            .field { 
+              margin-bottom: 8px; 
+              break-inside: avoid;
+            }
+            .field-label { 
+              font-weight: bold; 
+              color: #555; 
+              font-size: 11px; 
+              margin-bottom: 2px; 
+            }
+            .field-value { 
+              color: #333; 
+              padding: 4px 6px; 
+              background: #f8f9fa; 
+              border-radius: 3px; 
+              border: 1px solid #e2e8f0;
+              font-size: 11px;
+            }
+            .full-width {
+              grid-column: 1 / -1;
+            }
+            table { 
+              width: 100%; 
+              border-collapse: collapse; 
+              margin: 10px 0;
+              font-size: 10px;
+            }
+            th, td { 
+              padding: 6px; 
+              text-align: center; 
+              border: 1px solid #ddd; 
+            }
+            th { 
+              background: #f1f5f9; 
+              font-weight: bold; 
+              color: #475569; 
+            }
+            .page-break { 
+              page-break-before: always; 
+            }
+            .subsection-title {
+              font-size: 12px;
+              font-weight: bold;
+              color: #64748b;
+              margin: 15px 0 8px 0;
+              border-bottom: 1px solid #e2e8f0;
+              padding-bottom: 3px;
+            }
+            @media print { 
+              body { margin: 10px; }
+              .section { page-break-inside: avoid; }
+            }
           </style>
         </head>
         <body>
@@ -211,6 +316,13 @@ function PdlHealthRecordSearch() {
             <h1>🏛️ Republic of the Philippines</h1>
             <h2>BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h2>
             <h3>PDL HEALTH RECORD</h3>
+            <p style="margin: 10px 0 0 0; font-size: 11px; color: #666;">Generated on: ${new Date().toLocaleDateString('en-US', { 
+              year: 'numeric', 
+              month: 'long', 
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            })}</p>
           </div>
           
           <div class="section">
@@ -241,6 +353,14 @@ function PdlHealthRecordSearch() {
                 <div class="field-value">${selectedRecord.age || 'N/A'}</div>
               </div>
               <div class="field">
+                <div class="field-label">Civil Status</div>
+                <div class="field-value">${selectedRecord.civil_status || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Educational Attainment</div>
+                <div class="field-value">${selectedRecord.educ_attainment || 'N/A'}</div>
+              </div>
+              <div class="field">
                 <div class="field-label">Date of Birth</div>
                 <div class="field-value">${selectedRecord.date_of_birth || 'N/A'}</div>
               </div>
@@ -249,18 +369,46 @@ function PdlHealthRecordSearch() {
                 <div class="field-value">${selectedRecord.place_of_birth || 'N/A'}</div>
               </div>
               <div class="field">
-                <div class="field-label">Civil Status</div>
-                <div class="field-value">${selectedRecord.civil_status || 'N/A'}</div>
+                <div class="field-label">Date of Commitment</div>
+                <div class="field-value">${selectedRecord.date_of_commitment || 'N/A'}</div>
               </div>
               <div class="field">
-                <div class="field-label">Educational Attainment</div>
-                <div class="field-value">${selectedRecord.educ_attainment || 'N/A'}</div>
+                <div class="field-label">Name of Jail</div>
+                <div class="field-value">${selectedRecord.name_of_jail || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Origin Lock-up</div>
+                <div class="field-value">${selectedRecord.origin_lock_up || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Philhealth No.</div>
+                <div class="field-value">${selectedRecord.philhealth_no || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Case No.</div>
+                <div class="field-value">${selectedRecord.case_no || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Contact Person</div>
+                <div class="field-value">${selectedRecord.name_of_contact_person || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Relationship</div>
+                <div class="field-value">${selectedRecord.relationship || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Contact Address</div>
+                <div class="field-value">${selectedRecord.add_of_contact_person || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Contact Phone/Email</div>
+                <div class="field-value">${selectedRecord.phone_email || 'N/A'}</div>
               </div>
             </div>
           </div>
 
           <div class="section">
-            <div class="section-title">II. Medical Information</div>
+            <div class="section-title">II. Initial Health Assessment</div>
             <div class="field-grid">
               <div class="field">
                 <div class="field-label">Present Health Condition</div>
@@ -271,14 +419,380 @@ function PdlHealthRecordSearch() {
                 <div class="field-value">${selectedRecord.medical_history?.blood_type || 'N/A'}</div>
               </div>
               <div class="field">
+                <div class="field-label">Pediatric History</div>
+                <div class="field-value">${selectedRecord.medical_history?.pediatric_history || 'N/A'}</div>
+              </div>
+              <div class="field">
                 <div class="field-label">Major Adult Illnesses</div>
                 <div class="field-value">${selectedRecord.medical_history?.major_adult_illnesses || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Major Surgeries</div>
+                <div class="field-value">${selectedRecord.medical_history?.major_surgeries || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Serious Physical Injuries</div>
+                <div class="field-value">${selectedRecord.medical_history?.serious_physical_injuries || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Limitations in Motion</div>
+                <div class="field-value">${selectedRecord.medical_history?.limit_in_range_of_motion || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Medications History</div>
+                <div class="field-value">${selectedRecord.medical_history?.medications_history || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">History of Transfusions</div>
+                <div class="field-value">${selectedRecord.medical_history?.history_of_transfussions || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Mental/Emotional Problems</div>
+                <div class="field-value">${selectedRecord.medical_history?.mental_emotional_problems || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Allergies</div>
                 <div class="field-value">${selectedRecord.medical_history?.allergies || 'N/A'}</div>
               </div>
+              <div class="field">
+                <div class="field-label">Family History - Others</div>
+                <div class="field-value">${selectedRecord.medical_history?.fm_others || 'N/A'}</div>
+              </div>
             </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">III. Psychiatric History</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">Consulted Psychiatrist</div>
+                <div class="field-value">${selectedRecord.psychiatric_history?.consulted_psychiatrist ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Consultation Date</div>
+                <div class="field-value">${selectedRecord.psychiatric_history?.consultation_date || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Confined in Facility</div>
+                <div class="field-value">${selectedRecord.psychiatric_history?.confined ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Confinement Date</div>
+                <div class="field-value">${selectedRecord.psychiatric_history?.confinement_date || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Confinement Place</div>
+                <div class="field-value">${selectedRecord.psychiatric_history?.confinement_place || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Diagnosis</div>
+                <div class="field-value">${selectedRecord.psychiatric_history?.diagnosis || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Medication Taken</div>
+                <div class="field-value">${selectedRecord.psychiatric_history?.medication || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">ARV Treatment</div>
+                <div class="field-value">${selectedRecord.psychiatric_history?.arv_treatment ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">ARV Start Date</div>
+                <div class="field-value">${selectedRecord.psychiatric_history?.arv_start || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">ARV Place</div>
+                <div class="field-value">${selectedRecord.psychiatric_history?.arv_place || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">OB/GYNE - LMP</div>
+                <div class="field-value">${selectedRecord.psychiatric_history?.lmp || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">OB/GYNE - G/P</div>
+                <div class="field-value">${selectedRecord.psychiatric_history?.g_gravida || ''} / ${selectedRecord.psychiatric_history?.p_para || ''}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Vaccines</div>
+                <div class="field-value">${selectedRecord.psychiatric_history?.vaccines || 'N/A'}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">IV. Alcohol, Smoking, and Drugs History</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">Alcohol Drinker</div>
+                <div class="field-value">${selectedRecord.drugs_history?.alcohol_drinker ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Alcohol Age of Onset</div>
+                <div class="field-value">${selectedRecord.drugs_history?.alcohol_age_at_onset || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Frequency (Alcohol)</div>
+                <div class="field-value">${selectedRecord.drugs_history?.use_per_week || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Type of Drinks</div>
+                <div class="field-value">${selectedRecord.drugs_history?.type_of_drinks || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Volume of Alcohol</div>
+                <div class="field-value">${selectedRecord.drugs_history?.volume_of_alcohol || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Smoking Status</div>
+                <div class="field-value">${selectedRecord.drugs_history?.smoking || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Smoking Age of Onset</div>
+                <div class="field-value">${selectedRecord.drugs_history?.smoking_age_at_onset || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Cigarettes a Day</div>
+                <div class="field-value">${selectedRecord.drugs_history?.cigarette_a_day || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Use of Illicit Drugs</div>
+                <div class="field-value">${selectedRecord.drugs_history?.use_drugs ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Drugs Age of Onset</div>
+                <div class="field-value">${selectedRecord.drugs_history?.drugs_age_at_onset || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Injecting Drugs</div>
+                <div class="field-value">${selectedRecord.drugs_history?.injecting_drugs ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Uses More Than One Drug</div>
+                <div class="field-value">${selectedRecord.drugs_history?.use_more_than_one_drugs ? 'Yes' : 'No'}</div>
+              </div>
+            </div>
+            
+            <div class="subsection-title">Drug Use Details</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Drug</th>
+                  <th>Frequency</th>
+                  <th>Last Intake</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Primary</td>
+                  <td>${selectedRecord.drugs_history?.primary_use || 'N/A'}</td>
+                  <td>${selectedRecord.drugs_history?.pri_frequency || 'N/A'}</td>
+                  <td>${selectedRecord.drugs_history?.pri_last_intake || 'N/A'}</td>
+                </tr>
+                <tr>
+                  <td>Secondary</td>
+                  <td>${selectedRecord.drugs_history?.secondary_use || 'N/A'}</td>
+                  <td>${selectedRecord.drugs_history?.sec_frequency || 'N/A'}</td>
+                  <td>${selectedRecord.drugs_history?.sec_last_intake || 'N/A'}</td>
+                </tr>
+                <tr>
+                  <td>Other</td>
+                  <td>${selectedRecord.drugs_history?.other_use || 'N/A'}</td>
+                  <td>${selectedRecord.drugs_history?.oth_frequency || 'N/A'}</td>
+                  <td>${selectedRecord.drugs_history?.oth_last_intake || 'N/A'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="page-break"></div>
+
+          <div class="section">
+            <div class="section-title">B. Physical Examination on Arrival</div>
+            <div class="subsection-title">Vital Signs & Measurements</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">Temperature (°C)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.temp || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">BP (mmHg)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.bp || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">HR (bpm)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.hr || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">RR (cpm)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.rr || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Height (m)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.height || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Weight (kg)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.weight || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">BMI (kg/m²)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.bmi || 'N/A'}</div>
+              </div>
+            </div>
+
+            <div class="subsection-title">Physical Examination Findings</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">General Appearance</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.general_appearance ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Head, Eyes, Ears, Nose and Throat</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.head ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Neck</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.neck ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Chest/Lungs</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.chest ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Heart</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.heart ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Abdomen</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.abdomen ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Genito-urinary</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.genito_urinary ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Musculo-skeletal</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.musculo_skeletal ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Extremities</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.extremities ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field full-width">
+                <div class="field-label">Other Significant Findings</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.other_findings || 'N/A'}</div>
+              </div>
+              <div class="field full-width">
+                <div class="field-label">Detailed Findings</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.detailed_findings || 'N/A'}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">C. TB Entry Screening Checklist</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">Unexplained Cough</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.unexplained_cough ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">BMI < 18.5</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.bmi_low ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Known Medical Condition</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.known_medical_condition || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Blood-streaked Sputum</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.blood_streaked_sputum ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Weight Loss</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.weight_loss ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Persistent Fever</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.persistent_fever ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Chest X-ray Suggestion of TB</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.xray_suggestion ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">History of Previous TB Treatment</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.tb_treatment_history ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">TB Treatment Specify</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.tb_tratment_specify || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Exposure to TB</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.exposure_to_tb ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Exposure Specify</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.exposure_specify || 'N/A'}</div>
+              </div>
+              <div class="field full-width">
+                <div class="field-label">Remarks</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.remarks || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Final Result</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.final_result || 'N/A'}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Conclusion</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">No Physical Injury</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.no_physical_injury ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">No Skin Markings</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.no_skin_markings ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Practically Healthy</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.practically_healthy ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Require SBJRT</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_sbjrt ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Require PHILPEN</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_philpen ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Require Neuro Evaluation</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_neuro_eval ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Require Ill Treatment Documentation</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_ill_treatment_doc ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field full-width">
+                <div class="field-label">Other Impressions</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.other_impressions || 'N/A'}</div>
+              </div>
+              <div class="field full-width">
+                <div class="field-label">Recommendation</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.recommendation || 'N/A'}</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 40px; text-align: center; font-size: 10px; color: #666; border-top: 1px solid #ddd; padding-top: 15px;">
+            <p><strong>PDL Health Record</strong> - Bureau of Jail Management and Penology</p>
+            <p>This document is confidential and contains sensitive medical information.</p>
           </div>
         </body>
         </html>
