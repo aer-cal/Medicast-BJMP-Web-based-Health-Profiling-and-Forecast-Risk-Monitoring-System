@@ -33,20 +33,18 @@
 .consultWizardContainer .systemHeader::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-  animation: headerShimmer 4s ease-in-out infinite;
-  pointer-events: none;
-  z-index: -1;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+  /* animation: headerShimmer 3s linear infinite; */
 }
 
-@keyframes headerShimmer {
+/* @keyframes headerShimmer {
   0% { left: -100%; }
   100% { left: 100%; }
-}
+} */
 
 .consultWizardContainer .headerLeft {
   display: flex;
@@ -336,16 +334,16 @@
   width: 200%;
   height: 200%;
   background: linear-gradient(45deg, transparent, rgba(139, 92, 246, 0.1), transparent);
-  animation: contentShimmer 4s linear infinite;
+  /* animation: contentShimmer 4s linear infinite; */
   will-change: transform;
   pointer-events: none;
   z-index: 0;
 }
 
-@keyframes contentShimmer {
+/* @keyframes contentShimmer {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
-}
+} */
 
 .headerContent {
   display: flex;

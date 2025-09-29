@@ -1519,6 +1519,21 @@ function PdlHealthRecordSearch() {
                           </table>
                         </div>
                       </div>
+                      
+                      {/* Page 1 Navigation - Next Button */}
+                      <div className={modalStyles.jbrPageNavFooter}>
+                        <div className={modalStyles.jbrPageNavFooterRight}>
+                          <button 
+                            className={modalStyles.jbrNextBtn}
+                            onClick={() => setCurrentPage(2)}
+                          >
+                            Next
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
                     </>
                   )}
 
@@ -1725,6 +1740,21 @@ function PdlHealthRecordSearch() {
                             <label>Recommendation</label>
                             <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.recommendation || 'N/A'}</div>
                           </div>
+                        </div>
+                      </div>
+                      
+                      {/* Page 2 Navigation - Back Button */}
+                      <div className={modalStyles.jbrPageNavFooter}>
+                        <div className={modalStyles.jbrPageNavFooterLeft}>
+                          <button 
+                            className={modalStyles.jbrBackBtn}
+                            onClick={() => setCurrentPage(1)}
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                            Back
+                          </button>
                         </div>
                       </div>
                     </>

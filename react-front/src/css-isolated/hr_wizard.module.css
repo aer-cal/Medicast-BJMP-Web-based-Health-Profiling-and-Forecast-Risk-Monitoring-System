@@ -38,15 +38,15 @@
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-  animation: headerShimmer 4s ease-in-out infinite;
+  /* animation: headerShimmer 4s ease-in-out infinite; */
   pointer-events: none;
   z-index: -1;
 }
 
-@keyframes headerShimmer {
+/* @keyframes headerShimmer {
   0% { left: -100%; }
   100% { left: 100%; }
-}
+} */
 
 .hrWizardContainer .headerLeft {
   display: flex;
@@ -335,7 +335,7 @@
   width: 200%;
   height: 200%;
   background: linear-gradient(45deg, transparent, rgba(139, 92, 246, 0.1), transparent);
-  animation: contentShimmer 4s linear infinite;
+  /* animation: contentShimmer 4s linear infinite; */
   will-change: transform;
   pointer-events: none;
   z-index: 0;
@@ -416,13 +416,13 @@
   width: 200%;
   height: 200%;
   background: linear-gradient(45deg, transparent, rgba(6, 182, 212, 0.1), transparent);
-  animation: contentShimmer 4s linear infinite;
+  /* animation: contentShimmer 4s linear infinite; */
 }
 
-@keyframes contentShimmer {
+/* @keyframes contentShimmer {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
-}
+} */
 
 .hrWizardContainer .main-title {
   font-size: 1.5rem;

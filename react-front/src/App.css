@@ -1536,13 +1536,13 @@ body::before {
   width: 200%;
   height: 200%;
   background: linear-gradient(45deg, transparent, rgba(139, 92, 246, 0.1), transparent);
-  animation: contentShimmer 4s linear infinite;
+  /* animation: contentShimmer 4s linear infinite; */
 }
 
-@keyframes contentShimmer {
+/* @keyframes contentShimmer {
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
-}
+} */
 
 .page-title {
   font-size: 1.5rem;
@@ -1676,7 +1676,7 @@ body::before {
   position: absolute;
   font-size: 2.5rem;
   opacity: 0.8;
-  animation: floatAround 8s ease-in-out infinite;
+  /* animation: floatAround 8s ease-in-out infinite; */
   filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.3));
 }
 
@@ -1712,7 +1712,7 @@ body::before {
   font-size: 3rem;
 }
 
-@keyframes floatAround {
+/* @keyframes floatAround {
   0%, 100% { 
     transform: translate(0, 0) rotate(0deg); 
     opacity: 0.8;
@@ -1729,7 +1729,7 @@ body::before {
     transform: translate(-15px, -10px) rotate(7deg); 
     opacity: 1;
   }
-}
+} */
 
 /* Hero Image/Cards */
 .hero-image {

@@ -696,3 +696,69 @@ body.modal-open {
   border-color: #3b82f6;
   color: #ffffff;
 }
+
+/* Page Navigation Footer Styles */
+.jbrPageNavFooter {
+  display: flex;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid rgba(59, 130, 246, 0.2);
+  width: 100%;
+}
+
+.jbrPageNavFooterLeft {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.jbrPageNavFooterRight {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.jbrNextBtn {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-color: #3b82f6;
+  color: #ffffff;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.jbrNextBtn:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+}
+
+.jbrBackBtn {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+  border-color: #64748b;
+  color: #ffffff;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.jbrBackBtn:hover {
+  background: linear-gradient(135deg, #78716c 0%, #57534e 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(100, 116, 139, 0.3);
+}
