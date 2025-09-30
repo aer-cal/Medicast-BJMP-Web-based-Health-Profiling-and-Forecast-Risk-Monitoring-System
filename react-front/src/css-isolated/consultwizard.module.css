@@ -30,17 +30,6 @@
   flex-shrink: 0;
 }
 
-.consultWizardContainer .systemHeader::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(45deg, transparent, rgba(59, 130, 246, 0.1), transparent);
-  /* animation: headerShimmer 3s linear infinite; */
-}
-
 /* @keyframes headerShimmer {
   0% { left: -100%; }
   100% { left: 100%; }

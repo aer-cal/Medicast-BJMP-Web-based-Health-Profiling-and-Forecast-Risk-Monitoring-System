@@ -148,21 +148,16 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Sex</label>
-                <div className={styles.radioGroup}>
-                  {['M', 'F'].map(sex => (
-                    <label key={sex} className={styles.radioOption}>
-                      <input
-                        type="radio"
-                        name="sex"
-                        value={sex}
-                        checked={values.sex === sex}
-                        onChange={handleChange}
-                        className={styles.radioInput}
-                      />
-                      <span>{sex}</span>
-                    </label>
-                  ))}
-                </div>
+                <select 
+                  name="sex" 
+                  value={values.sex || ''} 
+                  onChange={handleChange} 
+                  className={styles.formInput}
+                >
+                  <option value="">Select Sex</option>
+                  <option value="M">Male</option>
+                  <option value="F">Female</option>
+                </select>
               </div>
               <div className={styles.formGroup}>
                 

@@ -857,7 +857,7 @@ function PdlHealthRecordSearch() {
           <div className={pdlSearchStyles.systemLogo}>
             <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className={pdlSearchStyles.systemLogoImg} />
             <div className={pdlSearchStyles.systemTitle}>
-              <h1>BJMP Management System</h1>
+              <h1>BJMP Health Record System</h1>
               <p>Bureau of Jail Management and Penology</p>
             </div>
           </div>
@@ -1245,7 +1245,7 @@ function PdlHealthRecordSearch() {
                                 <>
                                   <img 
                                     src={`http://localhost:8000/api/storage/${selectedRecord.photo_of_pdl}`} 
-                                    alt="PDL Photo" 
+                                    alt="Person detained under law" 
                                     className={modalStyles.jbrPdlPhoto}
                                     onError={(e) => {
                                       e.target.style.display = 'none';
