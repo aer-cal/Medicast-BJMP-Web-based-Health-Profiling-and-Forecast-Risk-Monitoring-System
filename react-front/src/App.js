@@ -295,33 +295,7 @@ function FrontPage() {
               </div>
             </div>
 
-            <div className="kpi-card tertiary">
-              <div className="kpi-header">
-                <div className="kpi-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
-                    <circle cx="12" cy="12" r="3" fill="currentColor"/>
-                  </svg>
-                </div>
-                <div className="kpi-trend">
-                  <span className={`trend-value ${analyticsData.kpis?.capacityUtilization?.trendDirection || 'neutral'}`}>
-                    {analyticsData.kpis?.capacityUtilization?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.capacityUtilization?.trend || 0}%
-                  </span>
-                </div>
-              </div>
-              <div className="kpi-content">
-                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.capacityUtilization?.value || 0)}%</div>
-                <div className="kpi-label">Capacity Utilization</div>
-                <div className="kpi-sublabel">
-                  {analyticsData.kpis?.capacityUtilization?.current || 0} of {analyticsData.kpis?.capacityUtilization?.total || 850} total capacity
-                </div>
-              </div>
-              <div className="kpi-chart">
-                <div className="capacity-indicator">
-                  <div className="capacity-fill" style={{width: `${analyticsData.kpis?.capacityUtilization?.value || 0}%`}}></div>
-                </div>
-              </div>
-            </div>
+
 
             <div className="kpi-card quaternary">
               <div className="kpi-header">
@@ -351,72 +325,7 @@ function FrontPage() {
 
           {/* Analytics Dashboard Grid */}
           <div className="analytics-grid">
-            {/* Population Trends Chart */}
-            <div className="analytics-card large-chart">
-              <div className="card-header">
-                <div className="header-left">
-                  <h3>Population Trends</h3>
-                  <p className="chart-subtitle">Inmate population over time with projections</p>
-                </div>
-                <div className="header-right">
-                  <div className="chart-controls">
-                    <button className="chart-period active">7D</button>
-                    <button className="chart-period">30D</button>
-                    <button className="chart-period">90D</button>
-                    <button className="chart-period">1Y</button>
-                  </div>
-                  <button className="chart-action">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="12" cy="12" r="1" stroke="currentColor" strokeWidth="2"/>
-                      <circle cx="19" cy="12" r="1" stroke="currentColor" strokeWidth="2"/>
-                      <circle cx="5" cy="12" r="1" stroke="currentColor" strokeWidth="2"/>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <div className="chart-container large">
-                <div className="trend-chart">
-                  <div className="chart-grid">
-                    <div className="grid-line" style={{bottom: '0%'}}><span>600</span></div>
-                    <div className="grid-line" style={{bottom: '25%'}}><span>650</span></div>
-                    <div className="grid-line" style={{bottom: '50%'}}><span>700</span></div>
-                    <div className="grid-line" style={{bottom: '75%'}}><span>750</span></div>
-                    <div className="grid-line" style={{bottom: '100%'}}><span>800</span></div>
-                  </div>
-                  <svg className="trend-line" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <path d="M0,60 L15,55 L30,50 L45,45 L60,40 L75,35 L90,30 L100,25" 
-                          stroke="#3b82f6" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
-                    <path d="M0,60 L15,55 L30,50 L45,45 L60,40 L75,35 L90,30 L100,25 L100,100 L0,100 Z" 
-                          fill="url(#trendGradient)" opacity="0.3"/>
-                    <defs>
-                      <linearGradient id="trendGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#3b82f6"/>
-                        <stop offset="100%" stopColor="transparent"/>
-                      </linearGradient>
-                    </defs>
-                  </svg>
-                  <div className="chart-points">
-                    <div className="chart-point" style={{left: '0%', bottom: '60%'}} data-value="640"></div>
-                    <div className="chart-point" style={{left: '15%', bottom: '55%'}} data-value="660"></div>
-                    <div className="chart-point" style={{left: '30%', bottom: '50%'}} data-value="680"></div>
-                    <div className="chart-point" style={{left: '45%', bottom: '45%'}} data-value="700"></div>
-                    <div className="chart-point active" style={{left: '60%', bottom: '40%'}} data-value="722"></div>
-                    <div className="chart-point projected" style={{left: '75%', bottom: '35%'}} data-value="740"></div>
-                    <div className="chart-point projected" style={{left: '90%', bottom: '30%'}} data-value="760"></div>
-                  </div>
-                </div>
-                <div className="chart-legend horizontal">
-                  <div className="legend-item">
-                    <span className="legend-dot actual"></span>
-                    <span>Actual</span>
-                  </div>
-                  <div className="legend-item">
-                    <span className="legend-dot projected"></span>
-                    <span>Projected</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+
 
             {/* Age Demographics */}
             <div className="analytics-card medium-chart">
@@ -622,94 +531,9 @@ function FrontPage() {
               </div>
             </div>
 
-            {/* Facility Analytics */}
-            <div className="analytics-card facility-status">
-              <div className="card-header">
-                <h3>Facility Analytics</h3>
-                <p className="chart-subtitle">Capacity and resource utilization</p>
-              </div>
-              <div className="facility-metrics">
-                <div className="capacity-overview">
-                  <div className="capacity-visual">
-                    <div className="facility-layout">
-                      <div className="block male-block">
-                        <div className="block-header">
-                          <span className="block-name">Male Block</span>
-                          <span className="block-capacity">563/650</span>
-                        </div>
-                        <div className="capacity-meter">
-                          <div className="meter-fill male" style={{height: '86.6%'}}>
-                            <span className="meter-label">86.6%</span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="block female-block">
-                        <div className="block-header">
-                          <span className="block-name">Female Block</span>
-                          <span className="block-capacity">159/200</span>
-                        </div>
-                        <div className="capacity-meter">
-                          <div className="meter-fill female" style={{height: '79.5%'}}>
-                            <span className="meter-label">79.5%</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="facility-stats">
-                  <div className="stat-row">
-                    <span className="stat-label">Total Capacity</span>
-                    <span className="stat-value">850</span>
-                  </div>
-                  <div className="stat-row">
-                    <span className="stat-label">Available Beds</span>
-                    <span className="stat-value highlight">128</span>
-                  </div>
-                  <div className="stat-row">
-                    <span className="stat-label">Utilization Rate</span>
-                    <span className="stat-value warning">84.9%</span>
-                  </div>
-                  <div className="stat-row">
-                    <span className="stat-label">Critical Threshold</span>
-                    <span className="stat-value">90%</span>
-                  </div>
-                </div>
-              </div>
-            </div>
 
-            {/* Quick Analytics Actions */}
-            <div className="analytics-card quick-actions">
-              <div className="card-header">
-                <h3>Quick Actions</h3>
-                <p className="chart-subtitle">Rapid access to key functions</p>
-              </div>
-              <div className="actions-grid">
-                <button className="action-card secondary" onClick={() => navigate('/pdl-health-wizard')}>
-                  <div className="action-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M12 2V22M17 7H7M17 17H7" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                    </svg>
-                  </div>
-                  <div className="action-content">
-                    <span className="action-title">Health Record</span>
-                    <span className="action-subtitle">Medical assessment</span>
-                  </div>
-                </button>
-                <button className="action-card quaternary">
-                  <div className="action-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </div>
-                  <div className="action-content">
-                    <span className="action-title">Generate Report</span>
-                    <span className="action-subtitle">Export analytics</span>
-                  </div>
-                </button>
-              </div>
-            </div>
+
+
           </div>
         </main>
       </div>
