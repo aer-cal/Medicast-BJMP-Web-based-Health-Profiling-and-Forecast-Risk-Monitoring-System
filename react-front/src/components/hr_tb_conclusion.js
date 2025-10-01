@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styles from '../css-isolated/hr_tb_conclusion.module.css';
 
 
@@ -19,11 +19,17 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
     { key: 'isolated', label: 'to be isolated' },
     { key: 'hospitalized', label: 'to be hospitalized' }
   ];
+  // Modal and body marking states
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [activeBodyType, setActiveBodyType] = useState(null); // 'front' or 'back'
+  const [selectedMarkType, setSelectedMarkType] = useState('tattoo');
+  
   const recommendation = values.recommendation || '';
   const conclusion = values.conclusion || false;
   const furtherExam = { ...defaultFurtherExam, ...(values.furtherExam || {}) };
   const findings = { ...defaultFindings, ...(values.findings || {}) };
   const impressions = values.impressions || defaultImpressions;
+  const bodyMarks = values.bodyMarks || { front: [], back: [] };
   // recommendation is now a string (the selected key)
 
   const handleFurtherExam = (key, value) => {
@@ -42,6 +48,78 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
   const handleConclusion = (e) => {
     onChange && onChange({ ...values, conclusion: e.target.checked });
   };
+
+  // Modal handlers
+  const openBodyModal = (bodyType) => {
+    setActiveBodyType(bodyType);
+    setIsModalOpen(true);
+  };
+
+  const closeBodyModal = () => {
+    setIsModalOpen(false);
+    setActiveBodyType(null);
+  };
+
+  // Body marking handlers
+  const handleBodyImageClick = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    
+    const newMark = {
+      id: Date.now(),
+      type: selectedMarkType,
+      x: x,
+      y: y,
+      description: ''
+    };
+    
+    const updatedMarks = {
+      ...bodyMarks,
+      [activeBodyType]: [...bodyMarks[activeBodyType], newMark]
+    };
+    
+    onChange && onChange({ ...values, bodyMarks: updatedMarks });
+  };
+
+  const handleRemoveMark = (markId) => {
+    const updatedMarks = {
+      ...bodyMarks,
+      [activeBodyType]: bodyMarks[activeBodyType].filter(mark => mark.id !== markId)
+    };
+    onChange && onChange({ ...values, bodyMarks: updatedMarks });
+  };
+
+  const handleMarkDescriptionChange = (markId, description) => {
+    const updatedMarks = {
+      ...bodyMarks,
+      [activeBodyType]: bodyMarks[activeBodyType].map(mark => 
+        mark.id === markId ? { ...mark, description } : mark
+      )
+    };
+    onChange && onChange({ ...values, bodyMarks: updatedMarks });
+  };
+
+  const getMarkColor = (type) => {
+    const colors = {
+      tattoo: '#FF0000',
+      piercing: '#0000FF',
+      scar: '#800080',
+      burn: '#FFA500',
+      bruise: '#4B0082',
+      wound: '#8B0000'
+    };
+    return colors[type] || '#FF0000';
+  };
+
+  const markTypes = [
+    { key: 'tattoo', label: 'Tattoo', color: '#FF0000' },
+    { key: 'piercing', label: 'Piercing', color: '#0000FF' },
+    { key: 'scar', label: 'Scar', color: '#800Purple' },
+    { key: 'burn', label: 'Burn Mark', color: '#FFA500' },
+    { key: 'bruise', label: 'Bruise', color: '#4B0082' },
+    { key: 'wound', label: 'Wound', color: '#8B0000' }
+  ];
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -64,15 +142,55 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
                 <h2 className={styles.sectionTitle}>Physical Assessment</h2>
               </div>
               <div className={styles.tbConclusionFigure}>
-                {/* Placeholder for body figure images */}
+                {/* Body figure images */}
                 <div className={styles.tbFigureImgs}>
-                  <img src="/body-front.png" alt="Body front" className={styles.tbFigureImg} />
-                  <img src="/body-back.png" alt="Body back" className={styles.tbFigureImg} />
+                  <div className={styles.tbImageContainer}>
+                    <div className={styles.clickableImageWrapper} onClick={() => openBodyModal('front')}>
+                      <img src="/front_body.png" alt="Body front" className={styles.tbFigureImg} />
+                      <div className={styles.imageOverlay}>
+                        <div className={styles.overlayText}>Click to Edit</div>
+                      </div>
+                      {/* Show mark indicators */}
+                      {bodyMarks.front.map(mark => (
+                        <div
+                          key={mark.id}
+                          className={styles.markIndicator}
+                          style={{
+                            left: `${mark.x}%`,
+                            top: `${mark.y}%`,
+                            backgroundColor: getMarkColor(mark.type)
+                          }}
+                        />
+                      ))}
+                    </div>
+                    <div className={styles.tbImageLabel}>Front Body ({bodyMarks.front.length} marks)</div>
+                  </div>
+                  <div className={styles.tbImageContainer}>
+                    <div className={styles.clickableImageWrapper} onClick={() => openBodyModal('back')}>
+                      <img src="/back_body.png" alt="Body back" className={styles.tbFigureImg} />
+                      <div className={styles.imageOverlay}>
+                        <div className={styles.overlayText}>Click to Edit</div>
+                      </div>
+                      {/* Show mark indicators */}
+                      {bodyMarks.back.map(mark => (
+                        <div
+                          key={mark.id}
+                          className={styles.markIndicator}
+                          style={{
+                            left: `${mark.x}%`,
+                            top: `${mark.y}%`,
+                            backgroundColor: getMarkColor(mark.type)
+                          }}
+                        />
+                      ))}
+                    </div>
+                    <div className={styles.tbImageLabel}>Back Body ({bodyMarks.back.length} marks)</div>
+                  </div>
                 </div>
-                <div className={styles.tbFigureFindings}>
-                  <label className={styles.checkboxOption}><input type="checkbox" checked={findings.noInjury} onChange={e => handleFindings('noInjury', e.target.checked)} className={styles.checkboxInput} /> No signs of external physical injury</label>
-                  <label className={styles.checkboxOption}><input type="checkbox" checked={findings.noMarkings} onChange={e => handleFindings('noMarkings', e.target.checked)} className={styles.checkboxInput} /> No skin markings or unusual piercings</label>
-                </div>
+              </div>
+              <div className={styles.tbFigureFindings}>
+                <label className={styles.checkboxOption}><input type="checkbox" checked={findings.noInjury} onChange={e => handleFindings('noInjury', e.target.checked)} className={styles.checkboxInput} /> No signs of external physical injury</label>
+                <label className={styles.checkboxOption}><input type="checkbox" checked={findings.noMarkings} onChange={e => handleFindings('noMarkings', e.target.checked)} className={styles.checkboxInput} /> No skin markings or unusual piercings</label>
               </div>
             </div>
             {/* Health Assessment Section */}
@@ -142,6 +260,110 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
             </div>
 
           </form>
+
+          {/* Body Marking Modal */}
+          {isModalOpen && activeBodyType && (
+            <div className={styles.modalOverlay} onClick={closeBodyModal}>
+              <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+                <div className={styles.modalHeader}>
+                  <h3 className={styles.modalTitle}>
+                    Edit {activeBodyType === 'front' ? 'Front' : 'Back'} Body Markings
+                  </h3>
+                  <button 
+                    className={styles.closeButton} 
+                    onClick={closeBodyModal}
+                    type="button"
+                  >
+                    ×
+                  </button>
+                </div>
+                
+                <div className={styles.modalBody}>
+                  <div className={styles.markingTools}>
+                    <label className={styles.formLabel}>Mark Type:</label>
+                    <select 
+                      value={selectedMarkType} 
+                      onChange={(e) => setSelectedMarkType(e.target.value)}
+                      className={styles.markTypeSelect}
+                    >
+                      {markTypes.map(type => (
+                        <option key={type.key} value={type.key}>{type.label}</option>
+                      ))}
+                    </select>
+                    <p className={styles.instruction}>Click on the body image to add marks</p>
+                  </div>
+                  
+                  <div className={styles.bodyImageContainer}>
+                    <div className={styles.editableImageWrapper}>
+                      <img 
+                        src={activeBodyType === 'front' ? '/front_body.png' : '/back_body.png'} 
+                        alt={`Body ${activeBodyType}`} 
+                        className={styles.editableBodyImage}
+                        onClick={handleBodyImageClick}
+                      />
+                      {/* Render marks */}
+                      {bodyMarks[activeBodyType].map(mark => (
+                        <div
+                          key={mark.id}
+                          className={styles.bodyMark}
+                          style={{
+                            left: `${mark.x}%`,
+                            top: `${mark.y}%`,
+                            backgroundColor: getMarkColor(mark.type)
+                          }}
+                          title={`${mark.type}${mark.description ? ': ' + mark.description : ''}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleRemoveMark(mark.id);
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  
+                  {/* Marks List */}
+                  {bodyMarks[activeBodyType].length > 0 && (
+                    <div className={styles.marksList}>
+                      <h4 className={styles.marksListTitle}>Current Marks:</h4>
+                      {bodyMarks[activeBodyType].map((mark, index) => (
+                        <div key={mark.id} className={styles.markItem}>
+                          <div className={styles.markInfo}>
+                            <span 
+                              className={styles.markColorDot} 
+                              style={{ backgroundColor: getMarkColor(mark.type) }}
+                            />
+                            <span className={styles.markType}>
+                              {markTypes.find(t => t.key === mark.type)?.label}
+                            </span>
+                            <span className={styles.markPosition}>
+                              ({Math.round(mark.x)}%, {Math.round(mark.y)}%)
+                            </span>
+                          </div>
+                          <input
+                            type="text"
+                            placeholder="Add description..."
+                            value={mark.description}
+                            onChange={(e) => handleMarkDescriptionChange(mark.id, e.target.value)}
+                            className={styles.markDescriptionInput}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                
+                <div className={styles.modalFooter}>
+                  <button 
+                    className={styles.doneButton} 
+                    onClick={closeBodyModal}
+                    type="button"
+                  >
+                    Done
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

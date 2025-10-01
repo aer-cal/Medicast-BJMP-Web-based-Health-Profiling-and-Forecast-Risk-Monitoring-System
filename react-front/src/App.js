@@ -321,6 +321,85 @@ function FrontPage() {
                 </div>
               </div>
             </div>
+
+            <div className="kpi-card tertiary">
+              <div className="kpi-header">
+                <div className="kpi-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <div className="kpi-trend">
+                  <span className={`trend-value ${analyticsData.kpis?.generalDormitory?.trendDirection || 'neutral'}`}>
+                    {analyticsData.kpis?.generalDormitory?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.generalDormitory?.trend || 0}%
+                  </span>
+                </div>
+              </div>
+              <div className="kpi-content">
+                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.generalDormitory?.value || 0)}</div>
+                <div className="kpi-label">General Dormitory</div>
+                <div className="kpi-sublabel">Inmates in general housing</div>
+              </div>
+              <div className="kpi-chart">
+                <div className="mini-chart">
+                  <div className="chart-line" style={{background: 'linear-gradient(90deg, rgba(139,92,246,0.3) 0%, rgba(139,92,246,1) 100%)'}}></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="kpi-card quinary">
+              <div className="kpi-header">
+                <div className="kpi-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M8 12H16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M12 8V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <div className="kpi-trend">
+                  <span className={`trend-value ${analyticsData.kpis?.isolation?.trendDirection || 'neutral'}`}>
+                    {analyticsData.kpis?.isolation?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.isolation?.trend || 0}%
+                  </span>
+                </div>
+              </div>
+              <div className="kpi-content">
+                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.isolation?.value || 0)}</div>
+                <div className="kpi-label">Isolation</div>
+                <div className="kpi-sublabel">Inmates in isolation cells</div>
+              </div>
+              <div className="kpi-chart">
+                <div className="mini-chart">
+                  <div className="chart-line" style={{background: 'linear-gradient(90deg, rgba(239,68,68,0.3) 0%, rgba(239,68,68,1) 100%)'}}></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="kpi-card senary">
+              <div className="kpi-header">
+                <div className="kpi-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2V22M17 7H7M17 17H7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
+                    <path d="M20 9V15C20 15.5304 19.7893 16.0391 19.4142 16.4142C19.0391 16.7893 18.5304 17 18 17H6C5.46957 17 4.96086 16.7893 4.58579 16.4142C4.21071 16.0391 4 15.5304 4 15V9C4 8.46957 4.21071 7.96086 4.58579 7.58579C4.96086 7.21071 5.46957 7 6 7H18C18.5304 7 19.0391 7.21071 19.4142 7.58579C19.7893 7.96086 20 8.46957 20 9Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <div className="kpi-trend">
+                  <span className={`trend-value ${analyticsData.kpis?.hospital?.trendDirection || 'neutral'}`}>
+                    {analyticsData.kpis?.hospital?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.hospital?.trend || 0}%
+                  </span>
+                </div>
+              </div>
+              <div className="kpi-content">
+                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.hospital?.value || 0)}</div>
+                <div className="kpi-label">Hospital</div>
+                <div className="kpi-sublabel">Inmates in medical facility</div>
+              </div>
+              <div className="kpi-chart">
+                <div className="mini-chart">
+                  <div className="chart-line" style={{background: 'linear-gradient(90deg, rgba(6,182,212,0.3) 0%, rgba(6,182,212,1) 100%)'}}></div>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Analytics Dashboard Grid */}

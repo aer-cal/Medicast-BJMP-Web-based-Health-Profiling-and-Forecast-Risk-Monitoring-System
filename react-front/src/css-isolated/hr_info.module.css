@@ -340,6 +340,22 @@
   .formInput::placeholder {
     color: #64748b;
   }
+
+  /* Date Picker Styles */
+  .datePickerContainer {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .dateSelect {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dateSelect:first-child {
+    flex: 2; /* Month dropdown gets more space for full month names */
+  }
   
   .radioGroup {
     display: flex;
@@ -736,6 +752,34 @@
   
   .hr-wizard-container.dark-mode .remarkOption:hover {
     background-color: rgba(59, 130, 246, 0.2) !important;
+  }
+
+  /* Dark Mode Date Picker Styles */
+  .hr-wizard-container.dark-mode .datePickerContainer {
+    gap: 0.75rem;
+  }
+
+  .hr-wizard-container.dark-mode .dateSelect {
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    border: 2px solid rgba(71, 85, 105, 0.5) !important;
+    color: #e2e8f0 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .hr-wizard-container.dark-mode .dateSelect:hover {
+    border-color: rgba(59, 130, 246, 0.7) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  .hr-wizard-container.dark-mode .dateSelect:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2), 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+    background-color: rgba(15, 23, 42, 0.9) !important;
+  }
+
+  .hr-wizard-container.dark-mode .dateSelect option {
+    background-color: rgba(15, 23, 42, 0.9) !important;
+    color: #e2e8f0 !important;
   }
   
   

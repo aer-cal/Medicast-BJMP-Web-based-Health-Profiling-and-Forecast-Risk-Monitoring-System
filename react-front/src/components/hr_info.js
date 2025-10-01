@@ -4,6 +4,100 @@ import styles from '../css-isolated/hr_info.module.css';
 // Stateless, wizard-compatible HR Info step
 function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
   
+  // Helper functions for date handling
+  const months = [
+    { value: '', label: 'Month' },
+    { value: '01', label: 'January' },
+    { value: '02', label: 'February' },
+    { value: '03', label: 'March' },
+    { value: '04', label: 'April' },
+    { value: '05', label: 'May' },
+    { value: '06', label: 'June' },
+    { value: '07', label: 'July' },
+    { value: '08', label: 'August' },
+    { value: '09', label: 'September' },
+    { value: '10', label: 'October' },
+    { value: '11', label: 'November' },
+    { value: '12', label: 'December' }
+  ];
+
+  const getDaysInMonth = (month, year) => {
+    if (!month) return 31; // Default to 31 if no month selected
+    
+    const monthNum = parseInt(month);
+    
+    // Handle different months
+    if (monthNum === 2) { // February
+      if (!year) return 29; // Show 29 if no year selected yet
+      const yearNum = parseInt(year);
+      // Leap year calculation
+      if ((yearNum % 4 === 0 && yearNum % 100 !== 0) || (yearNum % 400 === 0)) {
+        return 29; // Leap year February
+      } else {
+        return 28; // Regular February
+      }
+    } else if ([4, 6, 9, 11].includes(monthNum)) { // April, June, September, November
+      return 30;
+    } else { // January, March, May, July, August, October, December
+      return 31;
+    }
+  };
+
+  const parseDate = (dateString) => {
+    if (!dateString) return { month: '', day: '', year: '' };
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return { month: '', day: '', year: '' };
+    return {
+      month: String(date.getMonth() + 1).padStart(2, '0'),
+      day: String(date.getDate()).padStart(2, '0'),
+      year: String(date.getFullYear())
+    };
+  };
+
+  const formatDate = (month, day, year) => {
+    if (!month || !day || !year) return '';
+    return `${year}-${month}-${day}`;
+  };
+
+  const handleDateChange = (field, type, value) => {
+    // Get current individual values, preserving existing ones
+    const currentMonth = values[`${field}_month`] || parseDate(values[field] || '').month;
+    const currentDay = values[`${field}_day`] || parseDate(values[field] || '').day;
+    const currentYear = values[`${field}_year`] || parseDate(values[field] || '').year;
+    
+    // Update only the specific part that changed
+    let newDate = {
+      month: type === 'month' ? value : currentMonth,
+      day: type === 'day' ? value : currentDay,
+      year: type === 'year' ? value : currentYear
+    };
+    
+    // If month or year changed, validate the day
+    if (type === 'month' || type === 'year') {
+      const maxDays = getDaysInMonth(newDate.month, newDate.year);
+      const currentDayNum = parseInt(newDate.day);
+      
+      // If current selected day exceeds the max days for the new month/year, reset day
+      if (newDate.day && currentDayNum > maxDays) {
+        newDate.day = '';
+      }
+    }
+    
+    // Create the new date string if we have all components, or empty string if not
+    let formattedDate = '';
+    if (newDate.month && newDate.day && newDate.year) {
+      formattedDate = formatDate(newDate.month, newDate.day, newDate.year);
+    }
+    
+    onChange && onChange({
+      ...values,
+      [field]: formattedDate,
+      [`${field}_month`]: newDate.month,
+      [`${field}_day`]: newDate.day,
+      [`${field}_year`]: newDate.year
+    });
+  };
+
   // Handler to update wizard state for all fields
   const handleChange = (e) => {
     const { name, type, value, checked } = e.target;
@@ -180,7 +274,39 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Date of Birth</label>
-                <input type="date" name="dateOfBirth" value={values.dateOfBirth || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
+                <div className={styles.datePickerContainer}>
+                  <select 
+                    value={values.dateOfBirth_month || parseDate(values.dateOfBirth || '').month} 
+                    onChange={(e) => handleDateChange('dateOfBirth', 'month', e.target.value)}
+                    className={`${styles.formInput} ${styles.dateSelect}`}
+                  >
+                    {months.map(month => (
+                      <option key={month.value} value={month.value}>{month.label}</option>
+                    ))}
+                  </select>
+                  <select 
+                    value={values.dateOfBirth_day || parseDate(values.dateOfBirth || '').day} 
+                    onChange={(e) => handleDateChange('dateOfBirth', 'day', e.target.value)}
+                    className={`${styles.formInput} ${styles.dateSelect}`}
+                  >
+                    <option value="">Day</option>
+                    {Array.from({ length: getDaysInMonth(values.dateOfBirth_month || parseDate(values.dateOfBirth || '').month, values.dateOfBirth_year || parseDate(values.dateOfBirth || '').year) }, (_, i) => {
+                      const day = String(i + 1).padStart(2, '0');
+                      return <option key={day} value={day}>{i + 1}</option>;
+                    })}
+                  </select>
+                  <select 
+                    value={values.dateOfBirth_year || parseDate(values.dateOfBirth || '').year} 
+                    onChange={(e) => handleDateChange('dateOfBirth', 'year', e.target.value)}
+                    className={`${styles.formInput} ${styles.dateSelect}`}
+                  >
+                    <option value="">Year</option>
+                    {Array.from({ length: 100 }, (_, i) => {
+                      const year = new Date().getFullYear() - i;
+                      return <option key={year} value={year}>{year}</option>;
+                    })}
+                  </select>
+                </div>
               </div>
               <div className={styles.formGroup}>
                 {/* Empty space for layout balance */}
@@ -227,7 +353,39 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Date of Commitment</label>
-                <input type="date" name="dateOfCommitment" value={values.dateOfCommitment || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
+                <div className={styles.datePickerContainer}>
+                  <select 
+                    value={values.dateOfCommitment_month || parseDate(values.dateOfCommitment || '').month} 
+                    onChange={(e) => handleDateChange('dateOfCommitment', 'month', e.target.value)}
+                    className={`${styles.formInput} ${styles.dateSelect}`}
+                  >
+                    {months.map(month => (
+                      <option key={month.value} value={month.value}>{month.label}</option>
+                    ))}
+                  </select>
+                  <select 
+                    value={values.dateOfCommitment_day || parseDate(values.dateOfCommitment || '').day} 
+                    onChange={(e) => handleDateChange('dateOfCommitment', 'day', e.target.value)}
+                    className={`${styles.formInput} ${styles.dateSelect}`}
+                  >
+                    <option value="">Day</option>
+                    {Array.from({ length: getDaysInMonth(values.dateOfCommitment_month || parseDate(values.dateOfCommitment || '').month, values.dateOfCommitment_year || parseDate(values.dateOfCommitment || '').year) }, (_, i) => {
+                      const day = String(i + 1).padStart(2, '0');
+                      return <option key={day} value={day}>{i + 1}</option>;
+                    })}
+                  </select>
+                  <select 
+                    value={values.dateOfCommitment_year || parseDate(values.dateOfCommitment || '').year} 
+                    onChange={(e) => handleDateChange('dateOfCommitment', 'year', e.target.value)}
+                    className={`${styles.formInput} ${styles.dateSelect}`}
+                  >
+                    <option value="">Year</option>
+                    {Array.from({ length: 50 }, (_, i) => {
+                      const year = new Date().getFullYear() - i;
+                      return <option key={year} value={year}>{year}</option>;
+                    })}
+                  </select>
+                </div>
               </div>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Name of Jail</label>

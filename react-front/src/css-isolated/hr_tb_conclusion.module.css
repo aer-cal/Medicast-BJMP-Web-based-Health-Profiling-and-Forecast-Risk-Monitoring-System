@@ -306,16 +306,33 @@
   accent-color: #3b82f6;
 }
 
+/* Responsive Design for TB Figure */
+@media (max-width: 768px) {
+  .tbFigureImgs {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .tbFigureImg {
+    width: 180px;
+    height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tbFigureImg {
+    width: 150px;
+    height: 350px;
+  }
+  
+  .tbConclusionFigure {
+    padding: 20px 5px 5px 5px !important;
+  }
+}
+
 /* Animation Keyframes */
 @keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
   
   .tbConclusionBody {
@@ -331,7 +348,7 @@
     align-items: center;
     background: #f8f9ff;
     border-radius: 16px;
-    padding: 24px 16px;
+    padding: 20px 5px 5px 5px !important;
     border: 1px solid #e8ecf5;
     box-shadow: 0 2px 8px rgba(61, 82, 160, 0.04);
     min-width: 320px;
@@ -340,24 +357,68 @@
   
   .tbFigureImgs {
     display: flex;
-    gap: 16px;
-    margin-bottom: 18px;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 10px 0px 0px 0px !important;
+    width: 100%;
+    min-width: 600px;
+    min-height: 550px;
+    height: auto;
+  }
+
+  .tbImageContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tbImageLabel {
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    text-align: center;
+    margin-top: 8px;
   }
   
   .tbFigureImg {
-    width: 90px;
-    height: 220px;
+    width: 220px;
+    height: 500px;
     object-fit: contain;
     background: #fff;
-    border-radius: 8px;
-    border: 1px solid #e8ecf5;
+    border-radius: 12px;
+    border: 2px solid #e8ecf5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .tbFigureImg:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
   }
   
+  .tbConclusionFigure {
+    background: rgba(248, 250, 252, 0.5);
+    border-radius: 16px;
+    padding: 20px 5px 5px 5px !important;
+    margin: 20px auto;
+    width: fit-content;
+    min-width: 700px;
+    min-height: 650px;
+    height: fit-content;
+    overflow: visible;
+  }
+
   .tbFigureFindings {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-top: 10px;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    border: 1px solid #e8ecf5;
   }
   
   .tbConclusionDetails {
@@ -640,6 +701,33 @@
     color: #e2e8f0 !important;
   }
 
+  .hr-wizard-container.dark-mode .tbConclusionFigure {
+    background: rgba(30, 41, 59, 0.5);
+  }
+
+  .hr-wizard-container.dark-mode .tbFigureFindings {
+    background: rgba(51, 65, 85, 0.8);
+    border-color: #475569;
+  }
+
+  .hr-wizard-container.dark-mode .tbFigureImg {
+    border-color: #475569;
+    background: #f8fafc;
+  }
+
+  .hr-wizard-container.dark-mode .tbImageLabel {
+    color: #e2e8f0;
+  }
+
+/* Force reduced padding with higher specificity */
+.hr-wizard-container .tbConclusionFigure {
+  padding: 15px 3px 3px 3px !important;
+}
+
+.formSection .tbConclusionFigure {
+  padding: 15px 3px 3px 3px !important;
+}
+
   /* Dark mode checkbox styles for TB conclusion */
   .hr-wizard-container.dark-mode .tbCheckboxRow input[type="checkbox"] {
     width: 16px;
@@ -674,4 +762,422 @@
     background-color: rgba(100, 116, 139, 0.9) !important;
     border-color: rgba(148, 163, 184, 0.4);
     box-shadow: 0 12px 35px rgba(61, 82, 160, 0.3);
-  } 
+  }
+
+/* Clickable Body Images */
+.clickableImageWrapper {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.clickableImageWrapper:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.clickableImageWrapper:hover .imageOverlay {
+  opacity: 1;
+}
+
+.imageOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(61, 82, 160, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(2px);
+}
+
+.overlayText {
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.markIndicator {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid white;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+/* Modal Styles */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+}
+
+.modalContent {
+  background: white;
+  border-radius: 16px;
+  width: 90vw;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: linear-gradient(135deg, #3D52A0 0%, #7091E6 100%);
+  color: white;
+}
+
+.modalTitle {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.closeButton:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.modalBody {
+  padding: 24px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.markingTools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.markTypeSelect {
+  padding: 8px 12px;
+  border: 2px solid #e8ecf5;
+  border-radius: 6px;
+  background: white;
+  color: #3D52A0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.markTypeSelect:focus {
+  outline: none;
+  border-color: #7091E6;
+}
+
+.instruction {
+  margin: 0;
+  color: #6c757d;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.bodyImageContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.editableImageWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.editableBodyImage {
+  width: 300px;
+  height: 600px;
+  object-fit: contain;
+  background: white;
+  border-radius: 12px;
+  border: 2px solid #e8ecf5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  cursor: crosshair;
+  transition: filter 0.2s ease;
+}
+
+.editableBodyImage:hover {
+  filter: brightness(1.05);
+}
+
+.bodyMark {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.bodyMark:hover {
+  transform: translate(-50%, -50%) scale(1.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.marksList {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid #e9ecef;
+}
+
+.marksListTitle {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: #3D52A0;
+}
+
+.markItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.markItem:last-child {
+  margin-bottom: 0;
+}
+
+.markInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.markColorDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.markType {
+  font-weight: 500;
+  color: #374151;
+}
+
+.markPosition {
+  font-size: 12px;
+  color: #6b7280;
+  background: #f3f4f6;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: auto;
+}
+
+.markDescriptionInput {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #374151;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+
+.markDescriptionInput:focus {
+  outline: none;
+  border-color: #3D52A0;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(61, 82, 160, 0.1);
+}
+
+.markDescriptionInput::placeholder {
+  color: #9ca3af;
+}
+
+.modalFooter {
+  padding: 16px 24px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+  background: #f9fafb;
+}
+
+.doneButton {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #3D52A0 0%, #7091E6 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.doneButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(61, 82, 160, 0.3);
+}
+
+/* Dark Mode Modal Styles */
+.hr-wizard-container.dark-mode .modalContent {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.hr-wizard-container.dark-mode .modalHeader {
+  border-bottom-color: rgba(71, 85, 105, 0.3);
+}
+
+.hr-wizard-container.dark-mode .modalBody {
+  background: rgba(30, 41, 59, 0.95);
+}
+
+.hr-wizard-container.dark-mode .markingTools {
+  background: rgba(51, 65, 85, 0.8);
+  border-color: rgba(71, 85, 105, 0.5);
+}
+
+.hr-wizard-container.dark-mode .markTypeSelect {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(71, 85, 105, 0.5);
+  color: #e2e8f0;
+}
+
+.hr-wizard-container.dark-mode .instruction {
+  color: #94a3b8;
+}
+
+.hr-wizard-container.dark-mode .editableBodyImage {
+  border-color: rgba(71, 85, 105, 0.5);
+  background: #f8fafc;
+}
+
+.hr-wizard-container.dark-mode .marksList {
+  background: rgba(51, 65, 85, 0.8);
+  border-color: rgba(71, 85, 105, 0.5);
+}
+
+.hr-wizard-container.dark-mode .marksListTitle {
+  color: #60a5fa;
+}
+
+.hr-wizard-container.dark-mode .markItem {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(71, 85, 105, 0.3);
+}
+
+.hr-wizard-container.dark-mode .markType {
+  color: #e2e8f0;
+}
+
+.hr-wizard-container.dark-mode .markPosition {
+  color: #94a3b8;
+  background: rgba(71, 85, 105, 0.5);
+}
+
+.hr-wizard-container.dark-mode .markDescriptionInput {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(71, 85, 105, 0.5);
+  color: #e2e8f0;
+}
+
+.hr-wizard-container.dark-mode .markDescriptionInput:focus {
+  border-color: #3b82f6;
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.hr-wizard-container.dark-mode .markDescriptionInput::placeholder {
+  color: #64748b;
+}
+
+.hr-wizard-container.dark-mode .modalFooter {
+  background: rgba(51, 65, 85, 0.8);
+  border-top-color: rgba(71, 85, 105, 0.3);
+}
+
+.hr-wizard-container.dark-mode .imageOverlay {
+  background: rgba(59, 130, 246, 0.8);
+}
+
+/* Responsive Modal */
+@media (max-width: 768px) {
+  .modalContent {
+    width: 95vw;
+    max-height: 95vh;
+  }
+  
+  .modalHeader {
+    padding: 16px 20px;
+  }
+  
+  .modalTitle {
+    font-size: 18px;
+  }
+  
+  .modalBody {
+    padding: 20px;
+  }
+  
+  .markingTools {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .editableBodyImage {
+    width: 250px;
+    height: 500px;
+  }
+  
+  .markInfo {
+    flex-wrap: wrap;
+  }
+} 
