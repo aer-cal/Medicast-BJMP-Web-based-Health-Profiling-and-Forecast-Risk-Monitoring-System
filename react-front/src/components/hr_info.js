@@ -115,17 +115,31 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
   };
 
   // Image upload state and handler
-  const [photoPreview, setPhotoPreview] = React.useState(values.photoUrl || null);
+  const [photoPreview, setPhotoPreview] = React.useState(null);
 
-  // Update photo preview when values.photoUrl changes (for edit mode and clear form)
+  // Update photo preview when photo data changes (for edit mode and clear form)
   React.useEffect(() => {
-    if (values.photoUrl) {
-      setPhotoPreview(values.photoUrl);
+    const photoData = values.photoUrl || values.photo_of_pdl || values.photoFile;
+    if (photoData) {
+      // If it's a file path from database, construct the full URL
+      if (typeof photoData === 'string' && photoData.startsWith('pdl_photos/')) {
+        setPhotoPreview(`http://localhost:8000/api/storage/${photoData}`);
+      } 
+      // If it's already a data URL or full URL, use as is
+      else if (typeof photoData === 'string') {
+        setPhotoPreview(photoData);
+      }
+      // If it's a File object, convert to data URL
+      else if (photoData instanceof File) {
+        const reader = new FileReader();
+        reader.onloadend = () => setPhotoPreview(reader.result);
+        reader.readAsDataURL(photoData);
+      }
     } else {
-      // Reset photo preview when photoUrl is cleared (e.g., form clear)
+      // Reset photo preview when photo is cleared
       setPhotoPreview(null);
     }
-  }, [values.photoUrl]);
+  }, [values.photoUrl, values.photo_of_pdl, values.photoFile]);
 
   const handlePhotoChange = (e) => {
     const file = e.target.files && e.target.files[0];
@@ -136,6 +150,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
         onChange && onChange({
           ...values,
           photoUrl: reader.result,
+          photo_of_pdl: reader.result,
           photoFile: file
         });
       };
@@ -154,6 +169,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
         onChange && onChange({
           ...values,
           photoUrl: reader.result,
+          photo_of_pdl: reader.result,
           photoFile: file
         });
       };
@@ -254,21 +270,10 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                 </select>
               </div>
               <div className={styles.formGroup}>
-                
-              </div>
-            </div>
-            <div className={styles.formRow}>
-              <div className={styles.formGroup}>
                 <label className={styles.formLabel}>
                   Civil Status <span className={styles.formLabelHint}>(single/married/widow/others, specify)</span>
                 </label>
                 <input type="text" name="civilStatus" value={values.civilStatus || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
-              </div>
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>
-                  Educational Attainment <span className={styles.formLabelHint}>(grade/year/degree)</span>
-                </label>
-                <input type="text" name="educationalAttainment" value={values.educationalAttainment || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
               </div>
             </div>
             <div className={styles.formRow}>
@@ -309,7 +314,10 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                 </div>
               </div>
               <div className={styles.formGroup}>
-                {/* Empty space for layout balance */}
+                <label className={styles.formLabel}>
+                  Educational Attainment <span className={styles.formLabelHint}>(grade/year/degree)</span>
+                </label>
+                <input type="text" name="educationalAttainment" value={values.educationalAttainment || ''} onChange={handleChange} className={styles.formInput} autoComplete="off" />
               </div>
             </div>
             <div className={styles.formRow}>

@@ -823,4 +823,81 @@
     font-weight: 500;
     color: #3D52A0;
     font-size: 15px;
+  }
+
+  /* Disabled Section Styles */
+  .disabledSection {
+    opacity: 0.5 !important;
+    background: rgba(15, 23, 42, 0.9) !important;
+    border: 1px solid rgba(71, 85, 105, 0.2) !important;
+    pointer-events: none;
+    filter: grayscale(0.3);
+    transition: all 0.3s ease;
+  }
+
+  .disabledSection:hover {
+    transform: none !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  .disabledSection .sectionIcon {
+    background: rgba(71, 85, 105, 0.2) !important;
+    color: rgba(148, 163, 184, 0.6) !important;
+  }
+
+  .disabledSection .sectionTitle {
+    color: rgba(148, 163, 184, 0.7) !important;
+  }
+
+  .disabledSection .formLabel {
+    color: rgba(148, 163, 184, 0.6) !important;
+  }
+
+  .disabledSection .formInput,
+  .disabledSection .formTextarea {
+    background-color: rgba(15, 23, 42, 0.6) !important;
+    border: 2px solid rgba(71, 85, 105, 0.3) !important;
+    color: rgba(148, 163, 184, 0.5) !important;
+    cursor: not-allowed !important;
+  }
+
+  .disabledSection .radioOption {
+    color: rgba(148, 163, 184, 0.6) !important;
+    cursor: not-allowed !important;
+  }
+
+  .disabledSection .radioInput {
+    cursor: not-allowed !important;
+  }
+
+  /* Dark mode disabled section styles */
+  .hr-wizard-container.dark-mode .disabledSection {
+    opacity: 0.4 !important;
+    background: rgba(7, 11, 20, 0.95) !important;
+    border: 1px solid rgba(51, 65, 85, 0.2) !important;
+    filter: grayscale(0.5);
+  }
+
+  .hr-wizard-container.dark-mode .disabledSection:hover {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .hr-wizard-container.dark-mode .disabledSection .sectionIcon {
+    background: rgba(51, 65, 85, 0.3) !important;
+    color: rgba(100, 116, 139, 0.5) !important;
+  }
+
+  .hr-wizard-container.dark-mode .disabledSection .sectionTitle {
+    color: rgba(100, 116, 139, 0.6) !important;
+  }
+
+  .hr-wizard-container.dark-mode .disabledSection .formLabel {
+    color: rgba(100, 116, 139, 0.5) !important;
+  }
+
+  .hr-wizard-container.dark-mode .disabledSection .formInput,
+  .hr-wizard-container.dark-mode .disabledSection .formTextarea {
+    background-color: rgba(7, 11, 20, 0.8) !important;
+    border: 2px solid rgba(51, 65, 85, 0.2) !important;
+    color: rgba(100, 116, 139, 0.4) !important;
   } 

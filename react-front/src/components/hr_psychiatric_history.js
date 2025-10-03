@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 // ...existing code...
 import styles from '../css-isolated/hr_psychiatric_history.module.css';
 
-function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true }) {
+function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex }) {
   // Helper functions for date handling
   const months = [
     { value: '', label: 'Month' },
@@ -175,6 +175,9 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true }) {
     e.preventDefault();
     if (onSubmit) onSubmit(formData);
   };
+
+  // Check if OB-GYN section should be disabled
+  const isObGyneDisabled = !sex || sex !== 'F';
 
   return (
     <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
@@ -469,7 +472,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true }) {
             </div>
 
             {/* OB/GYNE History & Vaccines Section */}
-            <div className={styles.formSection}>
+            <div className={`${styles.formSection} ${isObGyneDisabled ? styles.disabledSection : ''}`}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -492,6 +495,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true }) {
                             checked={formData.obGyneApplicable === option}
                             onChange={handleInputChange}
                             className={styles.radioInput}
+                            disabled={isObGyneDisabled}
                           />
                           <span>{option}</span>
                         </label>
@@ -507,7 +511,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true }) {
                         value={formData.lmp_month || parseDate(formData.lmp || '').month} 
                         onChange={(e) => handleDateChange('lmp', 'month', e.target.value)}
                         className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={formData.obGyneApplicable !== 'Yes'}
+                        disabled={isObGyneDisabled || formData.obGyneApplicable !== 'Yes'}
                       >
                         {months.map(month => (
                           <option key={month.value} value={month.value}>{month.label}</option>
@@ -517,7 +521,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true }) {
                         value={formData.lmp_day || parseDate(formData.lmp || '').day} 
                         onChange={(e) => handleDateChange('lmp', 'day', e.target.value)}
                         className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={formData.obGyneApplicable !== 'Yes'}
+                        disabled={isObGyneDisabled || formData.obGyneApplicable !== 'Yes'}
                       >
                         <option value="">Day</option>
                         {Array.from({ length: getDaysInMonth(formData.lmp_month || parseDate(formData.lmp || '').month, formData.lmp_year || parseDate(formData.lmp || '').year) }, (_, i) => {
@@ -529,7 +533,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true }) {
                         value={formData.lmp_year || parseDate(formData.lmp || '').year} 
                         onChange={(e) => handleDateChange('lmp', 'year', e.target.value)}
                         className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={formData.obGyneApplicable !== 'Yes'}
+                        disabled={isObGyneDisabled || formData.obGyneApplicable !== 'Yes'}
                       >
                         <option value="">Year</option>
                         {Array.from({ length: 30 }, (_, i) => {
@@ -553,7 +557,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true }) {
                       onChange={handleInputChange}
                       className={styles.formInput}
                       placeholder="Gravida"
-                      disabled={formData.obGyneApplicable !== 'Yes'}
+                      disabled={isObGyneDisabled || formData.obGyneApplicable !== 'Yes'}
                       autoComplete='off'
                     />
                   </div>
@@ -568,7 +572,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true }) {
                       onChange={handleInputChange}
                       className={styles.formInput}
                       placeholder="Parity"
-                      disabled={formData.obGyneApplicable !== 'Yes'}
+                      disabled={isObGyneDisabled || formData.obGyneApplicable !== 'Yes'}
                       autoComplete='off'
                     />
                   </div>
@@ -584,8 +588,8 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true }) {
                       value={formData.vaccines}
                       onChange={handleInputChange}
                       className={styles.formTextarea}
-                      placeholder="List all known vaccines and dates..."
-                      disabled={formData.obGyneApplicable !== 'Yes'}
+                      placeholder="List all known vaccines..."
+                      disabled={isObGyneDisabled || formData.obGyneApplicable !== 'Yes'}
                     />
                   </div>
                   <div className={styles.formGroup}>

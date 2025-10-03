@@ -204,7 +204,7 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 40px;
+    margin-bottom: 16px;
     padding: 24px;
     background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
     border-radius: 16px;

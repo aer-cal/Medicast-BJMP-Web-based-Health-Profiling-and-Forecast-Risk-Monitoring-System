@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import PDLHealthRecord from './hr_info';
 import InitialHealthAssessment from './hr_medical_history';
@@ -139,7 +139,7 @@ function HRWizard() {
         firstName: data.first_name || '',
         middleName: data.middle_name || '',
         aka: data.alias_nickname || '',
-        photoUrl: data.photo_of_pdl ? `http://localhost:8000/storage/${data.photo_of_pdl}` : '',
+        photoUrl: data.photo_of_pdl ? `http://localhost:8000/api/storage/${data.photo_of_pdl}` : '',
         sex: data.sex || '',
         civilStatus: data.civil_status || '',
         educationalAttainment: data.educ_attainment || '',
@@ -351,10 +351,40 @@ function HRWizard() {
     if (step > 0) setStep(step - 1);
   };
 
+  // Reference to track previous sex value
+  const previousSexRef = useRef();
+
   // Data change handler
   const handleFormChange = (data) => {
     setFormState(prev => ({ ...prev, [currentKey]: data }));
   };
+
+  // Watch for sex changes and clear OB-GYN data if changed from female to male
+  useEffect(() => {
+    const currentSex = formState.basic?.sex;
+    const previousSex = previousSexRef.current;
+    
+    // If sex changed from female to male, clear OB-GYN data
+    if (previousSex === 'F' && currentSex === 'M') {
+      setFormState(prev => ({
+        ...prev,
+        psychiatric: {
+          ...prev.psychiatric,
+          obGyneApplicable: '',
+          lmp: '',
+          lmp_month: '',
+          lmp_day: '',
+          lmp_year: '',
+          gravida: '',
+          parity: '',
+          vaccines: ''
+        }
+      }));
+    }
+    
+    // Update the ref for next comparison
+    previousSexRef.current = currentSex;
+  }, [formState.basic?.sex]);
 
   // Validation functions - ALL fields are required
   const validateFormSection = (sectionKey, data) => {
@@ -594,15 +624,19 @@ function HRWizard() {
         return photoUrl;
       }
       
-      // If it's a full URL, extract just the path after 'storage/'
-      if (photoUrl.includes('storage/')) {
-        const pathAfterStorage = photoUrl.split('storage/')[1];
-        return pathAfterStorage;
-      }
-      
       // If it's a base64 image, return as is for the controller to handle
       if (photoUrl.startsWith('data:image/')) {
         return photoUrl;
+      }
+      
+      // If it's a full URL, extract just the path after the last 'storage/'
+      if (photoUrl.includes('storage/')) {
+        // Find the last occurrence of 'storage/' to handle multiple concatenations
+        const lastStorageIndex = photoUrl.lastIndexOf('storage/');
+        if (lastStorageIndex !== -1) {
+          const pathAfterStorage = photoUrl.substring(lastStorageIndex + 8); // 8 = length of 'storage/'
+          return pathAfterStorage;
+        }
       }
       
       // Otherwise return as is
@@ -1204,6 +1238,7 @@ function HRWizard() {
               values={formState[currentKey] || {}}
               onChange={handleFormChange}
               isDarkMode={true}
+              sex={formState.basic?.sex}
             />
             <div className={`${styles.hrwizardNavBtns} ${styles.jbrNavButtons}`}>
               {!isEditMode && (

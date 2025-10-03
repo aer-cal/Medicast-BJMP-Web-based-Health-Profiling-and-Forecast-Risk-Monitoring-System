@@ -163,35 +163,51 @@ class HrInfoController extends Controller
             ]);
             
             // Handle image upload if present
-            if (isset($validatedData['photo_of_pdl']) && preg_match('/^data:image\/(\w+);base64,/', $validatedData['photo_of_pdl'])) {
-                try {
-                    // Extract the base64 data
-                    $imageData = substr($validatedData['photo_of_pdl'], strpos($validatedData['photo_of_pdl'], ',') + 1);
-                    $imageData = base64_decode($imageData);
-                    
-                    if ($imageData === false) {
-                        throw new \Exception('Failed to decode base64 image data');
+            if (isset($validatedData['photo_of_pdl'])) {
+                // If it's a base64 image, process it
+                if (preg_match('/^data:image\/(\w+);base64,/', $validatedData['photo_of_pdl'])) {
+                    try {
+                        // Extract the base64 data
+                        $imageData = substr($validatedData['photo_of_pdl'], strpos($validatedData['photo_of_pdl'], ',') + 1);
+                        $imageData = base64_decode($imageData);
+                        
+                        if ($imageData === false) {
+                            throw new \Exception('Failed to decode base64 image data');
+                        }
+                        
+                        // Delete old image if exists
+                        if ($hrInfo->photo_of_pdl && Storage::disk('public')->exists($hrInfo->photo_of_pdl)) {
+                            Storage::disk('public')->delete($hrInfo->photo_of_pdl);
+                        }
+                        
+                        // Generate unique filename
+                        $filename = 'pdl_' . time() . '_' . uniqid() . '.png';
+                        
+                        // Store the file
+                        if (!Storage::disk('public')->put('pdl_photos/' . $filename, $imageData)) {
+                            throw new \Exception('Failed to save image file');
+                        }
+                        
+                        // Update the data array with the file path
+                        $validatedData['photo_of_pdl'] = 'pdl_photos/' . $filename;
+                    } catch (\Exception $e) {
+                        Log::error('Image processing failed during update: ' . $e->getMessage());
+                        // Continue without updating the image if there's an error
+                        unset($validatedData['photo_of_pdl']);
                     }
-                    
+                } 
+                // If it's an existing file path and it's the same as the current one, don't change it
+                else if (is_string($validatedData['photo_of_pdl']) && $validatedData['photo_of_pdl'] === $hrInfo->photo_of_pdl) {
+                    // Keep the existing photo
+                    // No need to update
+                }
+                // If it's null or empty, clear the photo
+                else if (empty($validatedData['photo_of_pdl'])) {
                     // Delete old image if exists
                     if ($hrInfo->photo_of_pdl && Storage::disk('public')->exists($hrInfo->photo_of_pdl)) {
                         Storage::disk('public')->delete($hrInfo->photo_of_pdl);
                     }
-                    
-                    // Generate unique filename
-                    $filename = 'pdl_' . time() . '_' . uniqid() . '.png';
-                    
-                    // Store the file
-                    if (!Storage::disk('public')->put('pdl_photos/' . $filename, $imageData)) {
-                        throw new \Exception('Failed to save image file');
-                    }
-                    
-                    // Update the data array with the file path
-                    $validatedData['photo_of_pdl'] = 'pdl_photos/' . $filename;
-                } catch (\Exception $e) {
-                    Log::error('Image processing failed during update: ' . $e->getMessage());
-                    // Continue without updating the image if there's an error
-                    unset($validatedData['photo_of_pdl']);
+                    $validatedData['photo_of_pdl'] = null;
                 }
             }
             
