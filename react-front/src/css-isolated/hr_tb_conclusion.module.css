@@ -5,6 +5,7 @@
     background: transparent;
     padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    animation: fadeIn 0.5s ease-out;
   }
 
 /* Content Wrapper */
@@ -316,23 +317,50 @@
   
   .tbFigureImg {
     width: 180px;
-    height: 400px;
+    height: auto;
+  }
+  
+  .clickableImageWrapper {
+    width: fit-content;
+    height: fit-content;
   }
 }
 
 @media (max-width: 480px) {
   .tbFigureImg {
     width: 150px;
-    height: 350px;
+    height: auto;
+  }
+  
+  .clickableImageWrapper {
+    width: fit-content;
+    height: fit-content;
   }
   
   .tbConclusionFigure {
-    padding: 20px 5px 5px 5px !important;
+    padding: 15px 8px 8px 8px !important;
   }
 }
 
 /* Animation Keyframes */
 @keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
   
   .tbConclusionBody {
@@ -342,17 +370,16 @@
   }
   
   .tbConclusionFigure {
-    flex: 1 1 350px;
     display: flex;
     flex-direction: column;
     align-items: center;
     background: #f8f9ff;
     border-radius: 16px;
-    padding: 20px 5px 5px 5px !important;
+    padding: 15px 10px 10px 10px !important;
     border: 1px solid #e8ecf5;
     box-shadow: 0 2px 8px rgba(61, 82, 160, 0.04);
-    min-width: 320px;
-    max-width: 400px;
+    width: fit-content;
+    height: fit-content;
   }
   
   .tbFigureImgs {
@@ -361,10 +388,8 @@
     align-items: flex-start;
     gap: 40px;
     padding: 10px 0px 0px 0px !important;
-    width: 100%;
-    min-width: 600px;
-    min-height: 550px;
-    height: auto;
+    width: fit-content;
+    height: fit-content;
   }
 
   .tbImageContainer {
@@ -372,6 +397,14 @@
     flex-direction: column;
     align-items: center;
     gap: 12px;
+  }
+
+  .tbImageContainer.frontBody {
+    padding: 10px 0 10px 20px; /* top right bottom left */
+  }
+
+  .tbImageContainer.backBody {
+    padding: 10px 20px 10px 0; /* top right bottom left */
   }
 
   .tbImageLabel {
@@ -384,7 +417,7 @@
   
   .tbFigureImg {
     width: 220px;
-    height: 500px;
+    height: auto;
     object-fit: contain;
     background: #fff;
     border-radius: 12px;
@@ -401,11 +434,9 @@
   .tbConclusionFigure {
     background: rgba(248, 250, 252, 0.5);
     border-radius: 16px;
-    padding: 20px 5px 5px 5px !important;
+    padding: 15px 10px 10px 10px !important;
     margin: 20px auto;
     width: fit-content;
-    min-width: 700px;
-    min-height: 650px;
     height: fit-content;
     overflow: visible;
   }
@@ -771,6 +802,9 @@
   transition: all 0.3s ease;
   border-radius: 12px;
   overflow: hidden;
+  width: fit-content;
+  height: fit-content;
+  display: inline-block;
 }
 
 .clickableImageWrapper:hover {
@@ -930,7 +964,7 @@
 
 .editableBodyImage {
   width: 300px;
-  height: 600px;
+  height: auto;
   object-fit: contain;
   background: white;
   border-radius: 12px;

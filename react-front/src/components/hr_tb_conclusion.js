@@ -144,7 +144,7 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
               <div className={styles.tbConclusionFigure}>
                 {/* Body figure images */}
                 <div className={styles.tbFigureImgs}>
-                  <div className={styles.tbImageContainer}>
+                  <div className={`${styles.tbImageContainer} ${styles.frontBody}`}>
                     <div className={styles.clickableImageWrapper} onClick={() => openBodyModal('front')}>
                       <img src="/front_body.png" alt="Body front" className={styles.tbFigureImg} />
                       <div className={styles.imageOverlay}>
@@ -165,7 +165,7 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
                     </div>
                     <div className={styles.tbImageLabel}>Front Body ({bodyMarks.front.length} marks)</div>
                   </div>
-                  <div className={styles.tbImageContainer}>
+                  <div className={`${styles.tbImageContainer} ${styles.backBody}`}>
                     <div className={styles.clickableImageWrapper} onClick={() => openBodyModal('back')}>
                       <img src="/back_body.png" alt="Body back" className={styles.tbFigureImg} />
                       <div className={styles.imageOverlay}>
