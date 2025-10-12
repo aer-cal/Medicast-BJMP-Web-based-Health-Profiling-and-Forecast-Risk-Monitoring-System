@@ -23,6 +23,10 @@ Route::post('auth/login', [AuthController::class, 'login']);
 Route::post('auth/login-superuser', [AuthController::class, 'loginSuperuser']);
 Route::post('auth/login-admin', [AuthController::class, 'loginAdmin']);
 
+// User management routes
+Route::get('users', [AuthController::class, 'getAllUsers']);
+Route::post('users/{id}/reset-password', [AuthController::class, 'resetUserPassword']);
+
 
 
 // HR Health Record API endpoints

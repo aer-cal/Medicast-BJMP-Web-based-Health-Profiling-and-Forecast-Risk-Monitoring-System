@@ -2,11 +2,14 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from '../css-isolated/sa_homepage.module.css';
 import analyticsService from '../services/analyticsService';
+import SaAdduser from './sa_adduser';
+import SaResetUserPassword from './sa_resetuserpassword';
 
 function SaHomepage() {
   const navigate = useNavigate();
   const [currentTime, setCurrentTime] = React.useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
+  const [currentView, setCurrentView] = React.useState('overview'); // State to manage current view
   
   // Analytics data state
   const [analyticsData, setAnalyticsData] = React.useState({
@@ -158,7 +161,10 @@ function SaHomepage() {
             <div className={styles.sidebarTitle}>Dashboard</div>
             <ul className={styles.sidebarMenu}>
               <li className={styles.sidebarItem}>
-                <button className={`${styles.sidebarLink} ${styles.active}`}>
+                <button 
+                  className={`${styles.sidebarLink} ${currentView === 'overview' ? styles.active : ''}`}
+                  onClick={() => setCurrentView('overview')}
+                >
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <rect x="3" y="3" width="7" height="7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <rect x="14" y="3" width="7" height="7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -169,7 +175,10 @@ function SaHomepage() {
                 </button>
               </li>
               <li className={styles.sidebarItem}>
-                <button className={styles.sidebarLink}>
+                <button 
+                  className={`${styles.sidebarLink} ${currentView === 'analytics' ? styles.active : ''}`}
+                  onClick={() => setCurrentView('analytics')}
+                >
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path d="M3 3h7v9H3z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <path d="M14 3h7v5h-7z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -183,38 +192,32 @@ function SaHomepage() {
           </div>
 
           <div className={styles.sidebarSection}>
-            <div className={styles.sidebarTitle}>System Management</div>
+            <div className={styles.sidebarTitle}>User Management</div>
             <ul className={styles.sidebarMenu}>
               <li className={styles.sidebarItem}>
-                <button className={styles.sidebarLink}>
+                <button 
+                  className={`${styles.sidebarLink} ${currentView === 'adduser' ? styles.active : ''}`}
+                  onClick={() => setCurrentView('adduser')}
+                >
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                  User Management
+                  Add Users
                 </button>
               </li>
               <li className={styles.sidebarItem}>
-                <button className={styles.sidebarLink}>
+                <button 
+                  className={`${styles.sidebarLink} ${currentView === 'resetpassword' ? styles.active : ''}`}
+                  onClick={() => setCurrentView('resetpassword')}
+                >
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
                     <path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24" stroke="currentColor" strokeWidth="2"/>
                   </svg>
-                  System Settings
-                </button>
-              </li>
-              <li className={styles.sidebarItem}>
-                <button className={styles.sidebarLink}>
-                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <polyline points="10,9 9,9 8,9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  System Reports
+                  Reset User Password
                 </button>
               </li>
             </ul>
@@ -253,13 +256,48 @@ function SaHomepage() {
           <div className={styles.contentHeader}>
             <div className={styles.headerContent}>
               <div className={styles.headerText}>
-                <h1 className={styles.pageTitle}>System Admin Dashboard</h1>
-                <p className={styles.pageSubtitle}>System administration and management overview</p>
+                <h1 className={styles.pageTitle}>
+                  {currentView === 'overview' && 'System Admin Dashboard'}
+                  {currentView === 'adduser' && 'User Management'}
+                  {currentView === 'resetpassword' && 'Password Management'}
+                  {currentView === 'analytics' && 'Analytics'}
+                </h1>
+                <p className={styles.pageSubtitle}>
+                  {currentView === 'overview' && 'System administration and management overview'}
+                  {currentView === 'adduser' && 'Add and manage system users'}
+                  {currentView === 'resetpassword' && 'Reset user passwords and manage account security'}
+                  {currentView === 'analytics' && 'System analytics and reporting'}
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Main content area - empty for now */}
+          {/* Dynamic Content Area */}
+          <div className={styles.contentArea}>
+            {currentView === 'overview' && (
+              <div className={styles.overviewContent}>
+                <p style={{ color: '#94a3b8', textAlign: 'center', padding: '2rem' }}>
+                  Dashboard overview content will be displayed here.
+                </p>
+              </div>
+            )}
+            
+            {currentView === 'adduser' && (
+              <SaAdduser />
+            )}
+            
+            {currentView === 'resetpassword' && (
+              <SaResetUserPassword />
+            )}
+            
+            {currentView === 'analytics' && (
+              <div className={styles.analyticsContent}>
+                <p style={{ color: '#94a3b8', textAlign: 'center', padding: '2rem' }}>
+                  Analytics content will be displayed here.
+                </p>
+              </div>
+            )}
+          </div>
         </main>
       </div>
     </div>

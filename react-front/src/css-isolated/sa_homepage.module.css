@@ -411,6 +411,21 @@
   z-index: 50;
 }
 
+/* Content Area for Dynamic Views */
+.contentArea {
+  margin-top: 1rem;
+  min-height: 400px;
+}
+
+.overviewContent,
+.analyticsContent {
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 12px;
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+}
+
 /* Analytics Dashboard Header */
 .contentHeader {
   background: rgba(30, 41, 59, 0.1);

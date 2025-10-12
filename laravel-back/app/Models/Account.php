@@ -19,6 +19,7 @@ class Account extends Authenticatable
         'last_name',
         'email',
         'password',
+        'is_forgetpassword',
     ];
 
     protected $hidden = [
