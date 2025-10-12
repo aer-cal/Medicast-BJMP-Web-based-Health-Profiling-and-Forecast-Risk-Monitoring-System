@@ -20,6 +20,8 @@ use App\Http\Controllers\MedicationController;
 // Authentication routes
 Route::post('auth/register', [AuthController::class, 'register']);
 Route::post('auth/login', [AuthController::class, 'login']);
+Route::post('auth/login-superuser', [AuthController::class, 'loginSuperuser']);
+Route::post('auth/login-admin', [AuthController::class, 'loginAdmin']);
 
 
 

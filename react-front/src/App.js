@@ -8,6 +8,11 @@ import PdlConsultationSearch from './components/pdl_consultation_search'; // New
 import ConsultWizard from './components/consultwizard';
 import ConsultSearch from './components/consult_seach';
 import Login from './components/login';
+import LoginAdmin from './components/login_admin';
+import LoginSuperuser from './components/login_superuser';
+import SuHomepage from './components/su_homepage'; // SU Homepage component
+import SaHomepage from './components/sa_homepage'; // SA Homepage component
+import ProtectedRoute from './components/ProtectedRoute'; // Route protection
 import analyticsService from './services/analyticsService';
 
 function FrontPage() {
@@ -636,15 +641,96 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<FrontPage />} />
+        {/* Public Routes - No authentication required */}
         <Route path="/login" element={<Login />} />
-        <Route path="/dashboard" element={<FrontPage />} />
-        <Route path="/pdl-health-record" element={<PDLHealthRecord />} />
-        <Route path="/pdl-health-wizard" element={<HRWizard />} />
-        <Route path="/pdl-health-record-search" element={<PdlHealthRecordSearch />} />
-        <Route path="/pdl-consultation-search" element={<PdlConsultationSearch />} />
-        <Route path="/health-consultation" element={<ConsultWizard />} />
-        <Route path="/consultation-search" element={<ConsultSearch />} />
+        <Route path="/login-admin" element={<LoginAdmin />} />
+        <Route path="/login-superuser" element={<LoginSuperuser />} />
+
+        {/* Superuser ONLY Routes - Only superusers can access */}
+        <Route 
+          path="/su-homepage" 
+          element={
+            <ProtectedRoute requiredRole="superuser" redirectTo="/login-superuser">
+              <SuHomepage />
+            </ProtectedRoute>
+          } 
+        />
+
+        {/* Admin ONLY Routes - Only admins can access */}
+        <Route 
+          path="/sa-homepage" 
+          element={
+            <ProtectedRoute requiredRole="admin" redirectTo="/login-admin">
+              <SaHomepage />
+            </ProtectedRoute>
+          } 
+        />
+
+        {/* Regular User Routes - Requires any authentication, but NOT superuser or admin */}
+        <Route 
+          path="/" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <FrontPage />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/dashboard" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <FrontPage />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/pdl-health-record" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <PDLHealthRecord />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/pdl-health-wizard" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <HRWizard />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/pdl-health-record-search" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <PdlHealthRecordSearch />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/pdl-consultation-search" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <PdlConsultationSearch />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/health-consultation" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <ConsultWizard />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/consultation-search" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <ConsultSearch />
+            </ProtectedRoute>
+          } 
+        />
       </Routes>
     </Router>
   );

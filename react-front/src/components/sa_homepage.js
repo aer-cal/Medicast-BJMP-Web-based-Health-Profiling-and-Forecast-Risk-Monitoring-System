@@ -1,0 +1,269 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import styles from '../css-isolated/sa_homepage.module.css';
+import analyticsService from '../services/analyticsService';
+
+function SaHomepage() {
+  const navigate = useNavigate();
+  const [currentTime, setCurrentTime] = React.useState(new Date());
+  const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
+  
+  // Analytics data state
+  const [analyticsData, setAnalyticsData] = React.useState({
+    kpis: null,
+    demographics: null,
+    ageDistribution: null,
+    genderDistribution: null,
+    activities: null,
+    facility: null
+  });
+  const [loading, setLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Load analytics data
+  React.useEffect(() => {
+    const loadAnalyticsData = async () => {
+      try {
+        setLoading(true);
+        
+        // Load data in parallel for better performance
+        const [dashboardData, ageData, genderData] = await Promise.all([
+          analyticsService.getDashboardData(),
+          analyticsService.getAgeDistribution(),
+          analyticsService.getGenderDistribution()
+        ]);
+        
+        setAnalyticsData({
+          kpis: dashboardData.kpis || null,
+          demographics: dashboardData.demographics || null,
+          ageDistribution: ageData || null,
+          genderDistribution: genderData || null,
+          activities: dashboardData.activities || null,
+          facility: dashboardData.facility || null
+        });
+      } catch (error) {
+        console.error('Error loading analytics data:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadAnalyticsData();
+  }, []);
+
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('user');
+    navigate('/login-admin');
+  };
+
+  // Close dropdown when clicking outside
+  React.useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (isDropdownOpen && !event.target.closest(`.${styles.profileSection}`)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isDropdownOpen]);
+
+  return (
+    <div className={styles.systemApp}>
+      {/* System Header */}
+      <header className={styles.systemHeader}>
+        <div className={styles.headerLeft}>
+          <div className={styles.systemLogo}>
+            <img src="/BJMPRO-CAR.png" alt="BJMP Logo" className={styles.systemLogoImg} />
+            <div className={styles.systemTitle}>
+              <h1>BJMP Management System</h1>
+              <p>Bureau of Jail Management and Penology - System Admin</p>
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.headerRight}>
+          <div className={styles.systemInfo}>
+            <div className={styles.systemTime}>
+              {currentTime.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+              })}
+            </div>
+            <div className={styles.systemUser}>System Admin Portal</div>
+          </div>
+
+          <div className={styles.profileSection}>
+            <div className={styles.profileIcon} onClick={toggleDropdown}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            
+            {isDropdownOpen && (
+              <div className={styles.profileDropdown}>
+                <div className={styles.dropdownHeader}>
+                  <div className={styles.userInfo}>
+                    <div className={styles.userName}>System Administrator</div>
+                    <div className={styles.userRole}>Admin</div>
+                  </div>
+                </div>
+                <div className={styles.dropdownDivider}></div>
+                <button className={styles.dropdownItem}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Profile Settings
+                </button>
+                <button className={styles.dropdownItem}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  System Settings
+                </button>
+                <button className={styles.dropdownItem} onClick={handleLogout}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="16,17 21,12 16,7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Sign Out
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* Main Dashboard Container */}
+      <div className={styles.dashboardContainer}>
+        {/* Sidebar */}
+        <nav className={styles.sidebar}>
+          <div className={styles.sidebarSection}>
+            <div className={styles.sidebarTitle}>Dashboard</div>
+            <ul className={styles.sidebarMenu}>
+              <li className={styles.sidebarItem}>
+                <button className={`${styles.sidebarLink} ${styles.active}`}>
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="7" height="7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <rect x="14" y="3" width="7" height="7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <rect x="14" y="14" width="7" height="7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <rect x="3" y="14" width="7" height="7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Overview
+                </button>
+              </li>
+              <li className={styles.sidebarItem}>
+                <button className={styles.sidebarLink}>
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 3h7v9H3z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M14 3h7v5h-7z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M14 12h7v9h-7z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M3 16h7v5H3z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Analytics
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div className={styles.sidebarSection}>
+            <div className={styles.sidebarTitle}>System Management</div>
+            <ul className={styles.sidebarMenu}>
+              <li className={styles.sidebarItem}>
+                <button className={styles.sidebarLink}>
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  User Management
+                </button>
+              </li>
+              <li className={styles.sidebarItem}>
+                <button className={styles.sidebarLink}>
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  System Settings
+                </button>
+              </li>
+              <li className={styles.sidebarItem}>
+                <button className={styles.sidebarLink}>
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="10,9 9,9 8,9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  System Reports
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div className={styles.sidebarSection}>
+            <div className={styles.sidebarTitle}>Security & Audit</div>
+            <ul className={styles.sidebarMenu}>
+              <li className={styles.sidebarItem}>
+                <button className={styles.sidebarLink}>
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M21 12c.552 0 1-.448 1-1V5c0-.552-.448-1-1-1H3c-.552 0-1 .448-1 1v6c0 .552.448 1 1 1h18z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M12 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1v-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Audit Logs
+                </button>
+              </li>
+              <li className={styles.sidebarItem}>
+                <button className={styles.sidebarLink}>
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx="12" cy="16" r="1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Security Settings
+                </button>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        {/* Main Content */}
+        <main className={styles.mainContent}>
+          {/* Content Header */}
+          <div className={styles.contentHeader}>
+            <div className={styles.headerContent}>
+              <div className={styles.headerText}>
+                <h1 className={styles.pageTitle}>System Admin Dashboard</h1>
+                <p className={styles.pageSubtitle}>System administration and management overview</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Main content area - empty for now */}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+export default SaHomepage;

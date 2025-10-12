@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use App\Models\Account;
+use App\Models\Superuser;
+use App\Models\Admin;
 use Exception;
 
 class AuthController extends Controller
@@ -125,6 +127,122 @@ class AuthController extends Controller
                     'last_name' => $account->last_name,
                     'email' => $account->email,
                     'full_name' => $account->full_name
+                ]
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Login failed. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Login superuser
+     */
+    public function loginSuperuser(Request $request)
+    {
+        try {
+            // Validate the request
+            $validator = Validator::make($request->all(), [
+                'username' => 'required|string',
+                'password' => 'required|string'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 400);
+            }
+
+            // Find superuser by username
+            $superuser = Superuser::where('username', $request->username)->first();
+
+            if (!$superuser) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid username or password'
+                ], 401);
+            }
+
+            // Check password (plain text comparison since password is not encrypted)
+            if ($request->password !== $superuser->password) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid username or password'
+                ], 401);
+            }
+
+            // Return success response
+            return response()->json([
+                'success' => true,
+                'message' => 'Superuser login successful',
+                'data' => [
+                    'id' => $superuser->id,
+                    'username' => $superuser->username,
+                    'role' => 'superuser'
+                ]
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Login failed. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Login admin
+     */
+    public function loginAdmin(Request $request)
+    {
+        try {
+            // Validate the request
+            $validator = Validator::make($request->all(), [
+                'username' => 'required|string',
+                'password' => 'required|string'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 400);
+            }
+
+            // Find admin by username
+            $admin = Admin::where('username', $request->username)->first();
+
+            if (!$admin) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid username or password'
+                ], 401);
+            }
+
+            // Check password (plain text comparison since password is not encrypted)
+            if ($request->password !== $admin->password) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid username or password'
+                ], 401);
+            }
+
+            // Return success response
+            return response()->json([
+                'success' => true,
+                'message' => 'Admin login successful',
+                'data' => [
+                    'id' => $admin->id,
+                    'username' => $admin->username,
+                    'role' => 'admin'
                 ]
             ], 200);
 
