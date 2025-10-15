@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\HrInfo;
-use App\Models\JbrInfo;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
@@ -16,16 +15,16 @@ class AnalyticsController extends Controller
     public function getKpis()
     {
         try {
-            $totalPopulation = JbrInfo::count();
+            $totalPopulation = HrInfo::count();
             $healthRecords = HrInfo::whereNotNull('date_of_commitment')->count();
-            $dailyBookings = JbrInfo::whereDate('created_at', Carbon::today())->count();
+            $dailyBookings = HrInfo::whereDate('created_at', Carbon::today())->count();
             
             // Calculate capacity utilization (assuming 850 total capacity)
             $totalCapacity = 850;
             $capacityUtilization = ($totalPopulation / $totalCapacity) * 100;
             
             // Calculate trends (comparing to previous period)
-            $previousPopulation = JbrInfo::whereDate('created_at', '<', Carbon::now()->subDays(7))->count();
+            $previousPopulation = HrInfo::whereDate('created_at', '<', Carbon::now()->subDays(7))->count();
             $populationTrend = $previousPopulation > 0 ? (($totalPopulation - $previousPopulation) / $previousPopulation) * 100 : 0;
             
             $previousHealthRecords = HrInfo::whereNotNull('date_of_commitment')
@@ -33,7 +32,7 @@ class AnalyticsController extends Controller
                 ->count();
             $healthRecordsTrend = $previousHealthRecords > 0 ? (($healthRecords - $previousHealthRecords) / $previousHealthRecords) * 100 : 0;
             
-            $previousDailyBookings = JbrInfo::whereDate('created_at', Carbon::yesterday())->count();
+            $previousDailyBookings = HrInfo::whereDate('created_at', Carbon::yesterday())->count();
             $dailyBookingsTrend = $previousDailyBookings > 0 ? (($dailyBookings - $previousDailyBookings) / $previousDailyBookings) * 100 : 0;
 
             return response()->json([
@@ -85,7 +84,7 @@ class AnalyticsController extends Controller
             $trends = [];
             for ($i = $days; $i >= 0; $i--) {
                 $date = Carbon::now()->subDays($i);
-                $count = JbrInfo::whereDate('created_at', '<=', $date)->count();
+                $count = HrInfo::whereDate('created_at', '<=', $date)->count();
                 
                 $trends[] = [
                     'date' => $date->format('Y-m-d'),
@@ -106,8 +105,8 @@ class AnalyticsController extends Controller
     public function getDemographics()
     {
         try {
-            // Age distribution - using jbr_info table
-            $ageGroups = JbrInfo::select(
+            // Age distribution - using hr_info table
+            $ageGroups = HrInfo::select(
                 DB::raw('
                     CASE 
                         WHEN age BETWEEN 18 AND 25 THEN "18-25"
@@ -123,8 +122,8 @@ class AnalyticsController extends Controller
             ->groupBy('age_group')
             ->get();
 
-            // Gender distribution - using jbr_info table
-            $genderDistribution = JbrInfo::select('sex', DB::raw('COUNT(*) as count'))
+            // Gender distribution - using hr_info table
+            $genderDistribution = HrInfo::select('sex', DB::raw('COUNT(*) as count'))
                 ->whereIn('sex', ['Male', 'Female', 'M', 'F'])
                 ->groupBy('sex')
                 ->get();
@@ -170,8 +169,8 @@ class AnalyticsController extends Controller
         try {
             $activities = collect();
 
-            // Recent bookings from JbrInfo
-            $recentBookings = JbrInfo::with(['arrestInfo'])
+            // Recent bookings from HrInfo
+            $recentBookings = HrInfo::with(['arrestInfo'])
                 ->latest()
                 ->limit(5)
                 ->get()
@@ -227,9 +226,9 @@ class AnalyticsController extends Controller
     public function getFacilityAnalytics()
     {
         try {
-            // Get gender distribution for facility layout - using jbr_info table
-            $maleCount = JbrInfo::whereIn('sex', ['Male', 'M'])->count();
-            $femaleCount = JbrInfo::whereIn('sex', ['Female', 'F'])->count();
+            // Get gender distribution for facility layout - using hr_info table
+            $maleCount = HrInfo::whereIn('sex', ['Male', 'M'])->count();
+            $femaleCount = HrInfo::whereIn('sex', ['Female', 'F'])->count();
 
             // Assumed capacities
             $maleCapacity = 650;
@@ -271,7 +270,7 @@ class AnalyticsController extends Controller
     public function getAgeDistribution()
     {
         try {
-            $ageGroups = JbrInfo::select(
+            $ageGroups = HrInfo::select(
                 DB::raw('
                     CASE 
                         WHEN age BETWEEN 18 AND 25 THEN "18-25"
@@ -324,12 +323,12 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Get gender distribution data from jbr_info table
+     * Get gender distribution data from hr_info table
      */
     public function getGenderDistribution()
     {
         try {
-            $genderData = JbrInfo::select('sex', DB::raw('COUNT(*) as count'))
+            $genderData = HrInfo::select('sex', DB::raw('COUNT(*) as count'))
                 ->whereNotNull('sex')
                 ->groupBy('sex')
                 ->get();
@@ -388,12 +387,12 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Calculate average age from jbr_info table
+     * Calculate average age from hr_info table
      */
     private function calculateAverageAge()
     {
         try {
-            $averageAge = JbrInfo::whereNotNull('age')
+            $averageAge = HrInfo::whereNotNull('age')
                 ->where('age', '>', 0)
                 ->avg('age');
             

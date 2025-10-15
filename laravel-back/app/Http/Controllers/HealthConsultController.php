@@ -6,6 +6,7 @@ use App\Models\HealthConsult;
 use App\Models\HrInfo;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
 class HealthConsultController extends Controller
@@ -204,6 +205,124 @@ class HealthConsultController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to retrieve patient consultations',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Test method to verify database connectivity and model relationships
+     */
+    public function testConsultations(): JsonResponse
+    {
+        try {
+            // Test basic query
+            $consultationsCount = HealthConsult::count();
+            
+            // Test relationship query
+            $consultationsWithHrInfo = HealthConsult::with('hrInfo')->take(5)->get();
+            
+            return response()->json([
+                'success' => true,
+                'message' => 'Database connection successful',
+                'total_consultations' => $consultationsCount,
+                'sample_data' => $consultationsWithHrInfo,
+                'database_info' => [
+                    'health_consult_table' => (new HealthConsult())->getTable(),
+                    'fillable_fields' => (new HealthConsult())->getFillable()
+                ]
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Database connection failed',
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ], 500);
+        }
+    }
+
+    /**
+     * Search consultation records by patient information
+     */
+    public function searchConsultations(Request $request): JsonResponse
+    {
+        try {
+            // Log the incoming request for debugging
+            Log::info('Search consultations request', $request->all());
+            
+            $query = HealthConsult::with(['hrInfo']);
+
+            // Filter by last name (accept both snake_case and camelCase)
+            if ($request->filled('last_name') || $request->filled('lastName')) {
+                $lastName = $request->input('last_name') ?? $request->input('lastName');
+                $query->whereHas('hrInfo', function ($q) use ($lastName) {
+                    $q->where('last_name', 'like', '%' . $lastName . '%');
+                });
+            }
+
+            // Filter by first name
+            if ($request->filled('first_name') || $request->filled('firstName')) {
+                $firstName = $request->input('first_name') ?? $request->input('firstName');
+                $query->whereHas('hrInfo', function ($q) use ($firstName) {
+                    $q->where('first_name', 'like', '%' . $firstName . '%');
+                });
+            }
+
+            // Filter by middle name
+            if ($request->filled('middle_name') || $request->filled('middleName')) {
+                $middleName = $request->input('middle_name') ?? $request->input('middleName');
+                $query->whereHas('hrInfo', function ($q) use ($middleName) {
+                    $q->where('middle_name', 'like', '%' . $middleName . '%');
+                });
+            }
+
+            // Filter by alias/nickname
+            if ($request->filled('alias_nickname') || $request->filled('aka')) {
+                $aka = $request->input('alias_nickname') ?? $request->input('aka');
+                $query->whereHas('hrInfo', function ($q) use ($aka) {
+                    $q->where('alias_nickname', 'like', '%' . $aka . '%');
+                });
+            }
+
+            // Filter by consultation date (the actual field name in database is 'date')
+            if ($request->filled('consultation_date') || $request->filled('consultationDate')) {
+                $consultationDate = $request->input('consultation_date') ?? $request->input('consultationDate');
+                $query->whereDate('date', $consultationDate);
+            }
+
+            $consultations = $query->orderBy('date', 'desc')->get();
+
+            // Transform the data to match frontend expectations
+            $transformedData = $consultations->map(function ($consultation) {
+                return [
+                    'id' => $consultation->id,
+                    'patient' => $consultation->hrInfo ? $consultation->hrInfo->first_name . ' ' . $consultation->hrInfo->last_name : 'Unknown',
+                    'lastName' => $consultation->hrInfo->last_name ?? '',
+                    'firstName' => $consultation->hrInfo->first_name ?? '',
+                    'middleName' => $consultation->hrInfo->middle_name ?? '',
+                    'aka' => $consultation->hrInfo->alias_nickname ?? '',
+                    'date' => $consultation->date,
+                    'cell_dorm' => $consultation->cell_dorm,
+                    'chief_complaint' => $consultation->chief_complaint,
+                    'diagnosis' => $consultation->diagnosis,
+                    'diagnostics' => $consultation->diagnostics,
+                    'referral' => $consultation->referral,
+                    'nod_md' => $consultation->nod_md,
+                    'is_archive' => $consultation->is_archive ?? false,
+                    'hr_info' => $consultation->hrInfo
+                ];
+            });
+
+            return response()->json([
+                'success' => true,
+                'consultations' => $transformedData
+            ]);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to search consultations. Please check your connection and try again.',
                 'error' => $e->getMessage()
             ], 500);
         }

@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 use App\Models\HrInfo;
-use App\Models\JbrInfo;
 
 class AnalyticsApiTest extends TestCase
 {
@@ -15,15 +14,15 @@ class AnalyticsApiTest extends TestCase
     {
         parent::setUp();
         
-        // Create sample data - using JbrInfo for population
-        JbrInfo::factory()->create([
+        // Create sample data - using HrInfo for population
+        HrInfo::factory()->create([
             'sex' => 'Male',
             'age' => 25,
             'first_name' => 'John',
             'last_name' => 'Doe',
         ]);
         
-        JbrInfo::factory()->create([
+        HrInfo::factory()->create([
             'sex' => 'Female', 
             'age' => 30,
             'first_name' => 'Jane',

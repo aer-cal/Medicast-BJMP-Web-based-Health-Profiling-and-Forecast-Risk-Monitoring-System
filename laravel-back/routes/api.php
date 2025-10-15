@@ -3,7 +3,6 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\JbrInfoController;
 use App\Http\Controllers\JbrOffenseController;
 use App\Http\Controllers\HrInfoController;
 use App\Http\Controllers\HrAMedicalHistoryController;
@@ -42,6 +41,8 @@ Route::apiResource('hr-c-tb-conclusion', HrCTbConclusionController::class);
 
 
 // Health Consultation API endpoints
+Route::get('search-consultations', [HealthConsultController::class, 'searchConsultations']);
+Route::get('test-consultations', [HealthConsultController::class, 'testConsultations']);
 Route::apiResource('health-consult', HealthConsultController::class);
 Route::get('health-consult/patient/{hr_info_id}', [HealthConsultController::class, 'getByPatient']);
 

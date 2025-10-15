@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\HrInfo;
-use App\Models\JbrInfo;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
@@ -14,9 +13,9 @@ class AnalyticsService
      */
     public function getPopulationStats()
     {
-        $total = JbrInfo::count();
-        $male = JbrInfo::whereIn('sex', ['Male', 'M'])->count();
-        $female = JbrInfo::whereIn('sex', ['Female', 'F'])->count();
+        $total = HrInfo::count();
+        $male = HrInfo::whereIn('sex', ['Male', 'M'])->count();
+        $female = HrInfo::whereIn('sex', ['Female', 'F'])->count();
         
         return [
             'total' => $total,
@@ -42,7 +41,7 @@ class AnalyticsService
      */
     public function getAgeDistribution()
     {
-        return JbrInfo::select(
+        return HrInfo::select(
             DB::raw('
                 CASE 
                     WHEN age BETWEEN 18 AND 25 THEN "18-25"
@@ -67,7 +66,7 @@ class AnalyticsService
         $activities = collect();
 
         // Recent bookings
-        $recentBookings = JbrInfo::latest()
+        $recentBookings = HrInfo::latest()
             ->limit($limit)
             ->get()
             ->map(function ($booking) {
