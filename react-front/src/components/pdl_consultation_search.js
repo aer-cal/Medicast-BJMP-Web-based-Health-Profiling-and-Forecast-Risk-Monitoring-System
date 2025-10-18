@@ -151,9 +151,84 @@ function PdlConsultationSearch() {
     setIsModalLoading(true);
     
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      console.log('Fetching medications for consultation ID:', record.id);
+      console.log('Full record data:', record);
+      
+      // Fetch medications using the correct Laravel API endpoint
+      const medicationsResponse = await fetch(`http://localhost:8000/api/medications/consultation/${record.id}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+      });
+      
+      console.log('Medications API URL:', `http://localhost:8000/api/medications/consultation/${record.id}`);
+
+      let medications = [];
+      if (medicationsResponse.ok) {
+        const medicationsData = await medicationsResponse.json();
+        console.log('Raw medications response:', medicationsData); // Debug log
+        console.log('Response type:', typeof medicationsData); // Debug log
+        console.log('Is array?', Array.isArray(medicationsData)); // Debug log
+        
+        // Handle different response structures
+        if (Array.isArray(medicationsData)) {
+          medications = medicationsData;
+          console.log('Using direct array, length:', medications.length);
+        } else if (medicationsData.success && medicationsData.data) {
+          medications = medicationsData.data;
+          console.log('Using success.data, length:', medications.length);
+        } else if (medicationsData.success && medicationsData.medications) {
+          medications = medicationsData.medications;
+          console.log('Using success.medications, length:', medications.length);
+        } else if (medicationsData.data) {
+          medications = medicationsData.data;
+          console.log('Using data property, length:', medications.length);
+        } else {
+          console.log('Unknown response structure, trying to use as is');
+          medications = medicationsData;
+        }
+        
+        console.log('Final medications array:', medications);
+        console.log('Final medications length:', medications ? medications.length : 'undefined');
+      } else {
+        console.log('Medications endpoint returned:', medicationsResponse.status);
+        
+        // Try to get error details
+        try {
+          const errorData = await medicationsResponse.text();
+          console.log('Error response body:', errorData);
+        } catch (e) {
+          console.log('Could not read error response');
+        }
+        
+        // For now, let's try a direct database approach - add some sample data for testing
+        console.log('Using fallback: checking for existing medications in record');
+        if (record.medications) {
+          medications = record.medications;
+        }
+      }
+      
+      // Create complete record with medications
+      const completeRecord = {
+        ...record,
+        medications: medications,
+        created_at: record.created_at,
+        updated_at: record.updated_at,
+        cell_dorm: record.consultationType !== 'General' ? record.consultationType : record.cell_dorm,
+        nod_md: record.doctor !== 'N/A' ? record.doctor : record.nod_md
+      };
+      
+      console.log('Complete record with medications:', completeRecord); // Debug log
+      console.log('Medications in complete record:', completeRecord.medications);
+      console.log('Medications length in complete record:', completeRecord.medications ? completeRecord.medications.length : 'undefined');
+      setSelectedRecord(completeRecord);
+      
     } catch (error) {
-      console.error('Error loading record:', error);
+      console.error('Error loading consultation details:', error);
+      // Use the original record if API call fails
+      setSelectedRecord(record);
     } finally {
       setIsModalLoading(false);
     }
@@ -508,13 +583,6 @@ function PdlConsultationSearch() {
 
             <div className={styles.searchActions}>
               <button
-                type="button"
-                className={styles.clearButton}
-                onClick={clearForm}
-              >
-                Clear
-              </button>
-              <button
                 type="submit"
                 className={styles.searchButton}
                 disabled={isLoading}
@@ -530,6 +598,13 @@ function PdlConsultationSearch() {
                     Search Records
                   </>
                 )}
+              </button>
+              <button
+                type="button"
+                className={styles.clearButton}
+                onClick={clearForm}
+              >
+                Clear
               </button>
             </div>
           </form>
@@ -677,21 +752,69 @@ function PdlConsultationSearch() {
                     <span>{new Date(selectedRecord.consultationDate).toLocaleDateString()}</span>
                   </div>
                   <div className={styles.detailItem}>
-                    <label>Consultation Type:</label>
-                    <span>{selectedRecord.consultationType}</span>
-                  </div>
-                  <div className={styles.detailItem}>
-                    <label>Doctor:</label>
-                    <span>{selectedRecord.doctor}</span>
-                  </div>
-                  <div className={styles.detailItem}>
-                    <label>Status:</label>
-                    <span>{selectedRecord.status}</span>
+                    <label>Cell/Dorm:</label>
+                    <span>{selectedRecord.cell_dorm || 'N/A'}</span>
                   </div>
                   <div className={styles.detailItem}>
                     <label>Chief Complaint:</label>
-                    <span>{selectedRecord.chief_complaint}</span>
+                    <span>{selectedRecord.chief_complaint || 'N/A'}</span>
                   </div>
+                  <div className={styles.detailItem}>
+                    <label>Diagnosis:</label>
+                    <span>{selectedRecord.diagnosis || 'N/A'}</span>
+                  </div>
+                  <div className={styles.detailItem}>
+                    <label>Diagnostics:</label>
+                    <span>{selectedRecord.diagnostics || 'N/A'}</span>
+                  </div>
+                  <div className={styles.detailItem}>
+                    <label>Referral:</label>
+                    <span>{selectedRecord.referral || 'N/A'}</span>
+                  </div>
+                  <div className={styles.detailItem}>
+                    <label>NOD/MD:</label>
+                    <span>{selectedRecord.nod_md || 'N/A'}</span>
+                  </div>
+                  <div className={styles.detailItem}>
+                    <label>Created At:</label>
+                    <span>{selectedRecord.created_at ? new Date(selectedRecord.created_at).toLocaleString() : 'N/A'}</span>
+                  </div>
+                  <div className={styles.detailItem}>
+                    <label>Updated At:</label>
+                    <span>{selectedRecord.updated_at ? new Date(selectedRecord.updated_at).toLocaleString() : 'N/A'}</span>
+                  </div>
+                  
+                  {/* Medications Section */}
+                  {selectedRecord.medications && selectedRecord.medications.length > 0 && (
+                    <>
+                      <div className={styles.detailItem} style={{gridColumn: '1 / -1', marginTop: '1.5rem'}}>
+                        <label style={{fontSize: '1.1rem', fontWeight: '600', color: '#60a5fa'}}>Prescribed Medications:</label>
+                      </div>
+                      {selectedRecord.medications.map((medication, index) => (
+                        <div key={index} style={{gridColumn: '1 / -1', marginBottom: '1rem', padding: '1rem', background: 'rgba(59, 130, 246, 0.1)', borderRadius: '8px', border: '1px solid rgba(59, 130, 246, 0.2)'}}>
+                          <div className={styles.detailItem}>
+                            <label>Medication {index + 1}:</label>
+                            <span>{medication.name_of_medication || 'N/A'}</span>
+                          </div>
+                          <div className={styles.detailItem}>
+                            <label>Dosage:</label>
+                            <span>{medication.dosage || 'N/A'}</span>
+                          </div>
+                          <div className={styles.detailItem}>
+                            <label>Quantity:</label>
+                            <span>{medication.quantity || 'N/A'}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </>
+                  )}
+                  
+                  {(!selectedRecord.medications || selectedRecord.medications.length === 0) && (
+                    <div className={styles.detailItem} style={{gridColumn: '1 / -1', marginTop: '1.5rem'}}>
+                      <label style={{fontSize: '1.1rem', fontWeight: '600', color: '#94a3b8'}}>Prescribed Medications:</label>
+                      <span style={{fontStyle: 'italic', color: '#94a3b8'}}>No medications prescribed</span>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

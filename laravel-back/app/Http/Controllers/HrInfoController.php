@@ -17,7 +17,8 @@ class HrInfoController extends Controller
 {
     // CRUD for hr_info
     public function index() {
-        return response()->json(HrInfo::all());
+        $hrInfos = HrInfo::all();
+        return response()->json($hrInfos);
     }
     public function show($id) {
         $hrInfo = HrInfo::findOrFail($id);
@@ -140,7 +141,7 @@ class HrInfoController extends Controller
                 'middle_name' => 'nullable|string',
                 'alias_nickname' => 'nullable|string',
                 'photo_of_pdl' => 'nullable|string',
-                'sex' => 'required|string',
+                'sex' => 'nullable|string',
                 'civil_status' => 'nullable|string',
                 'educ_attainment' => 'nullable|string',
                 'date_of_birth' => 'nullable|date',

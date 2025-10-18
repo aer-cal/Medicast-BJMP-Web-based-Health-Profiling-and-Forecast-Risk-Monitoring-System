@@ -7,6 +7,7 @@ use App\Models\HealthConsult;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Log;
 
 class MedicationController extends Controller
 {
@@ -187,15 +188,24 @@ class MedicationController extends Controller
     public function getByConsultation($health_consult_id): JsonResponse
     {
         try {
+            Log::info('Fetching medications for consultation ID: ' . $health_consult_id);
+            
             $medications = Medication::where('health_consult_id', $health_consult_id)
-                ->orderBy('created_at', 'asc')
+                ->orderBy('id', 'asc') // Use 'id' instead of 'created_at' since timestamps are disabled
                 ->get();
+
+            Log::info('Found medications: ' . $medications->count());
+            Log::info('Medications data: ' . $medications->toJson());
 
             return response()->json([
                 'success' => true,
-                'data' => $medications
+                'data' => $medications,
+                'count' => $medications->count()
             ]);
         } catch (\Exception $e) {
+            Log::error('Error fetching medications: ' . $e->getMessage());
+            Log::error('Stack trace: ' . $e->getTraceAsString());
+            
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to retrieve consultation medications',

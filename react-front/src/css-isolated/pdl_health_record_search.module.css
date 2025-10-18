@@ -741,41 +741,40 @@
 
 /* Results Section */
 .resultsSection {
-  margin-top: 3rem;
   position: relative;
   z-index: 1;
   animation: slideInFromRight 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
 }
 
 .resultsHeader {
+  background: rgba(30, 41, 59, 0.95);
+  padding: 1.5rem 2rem;
+  border-radius: 16px 16px 0 0;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-  padding: 1.5rem 2rem;
-  background: rgba(30, 41, 59, 0.8);
-  border-radius: 16px;
+  gap: 1rem;
   border: 1px solid rgba(71, 85, 105, 0.3);
-  backdrop-filter: blur(10px);
+  border-bottom: none;
+  backdrop-filter: blur(20px);
 }
 
 .resultsHeaderIcon {
-  width: 3rem;
-  height: 3rem;
-  background: rgba(34, 197, 94, 0.1);
+  width: 2.5rem;
+  height: 2.5rem;
+  background: rgba(59, 130, 246, 0.15);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #22c55e;
-  border: 1px solid rgba(34, 197, 94, 0.2);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.2);
 }
 
 .resultsHeaderText h3 {
   color: #e2e8f0;
   font-size: 1.25rem;
   font-weight: 700;
-  margin: 0 0 0.25rem 0;
+  margin: 0;
 }
 
 .resultsHeaderText p {
@@ -785,7 +784,7 @@
 }
 
 .resultsContainer {
-  position: relative;
+  overflow: hidden;
 }
 
 .loadingState {
@@ -793,14 +792,14 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 4rem 2rem;
-  text-align: center;
+  padding: 3rem;
   color: #94a3b8;
+  font-size: 1.1rem;
 }
 
 .loadingSpinner {
-  width: 3rem;
-  height: 3rem;
+  width: 2rem;
+  height: 2rem;
   border: 3px solid rgba(59, 130, 246, 0.2);
   border-top: 3px solid #3b82f6;
   border-radius: 50%;
@@ -811,17 +810,17 @@
 /* Table Layout Styles */
 .resultsTableContainer {
   background: rgba(30, 41, 59, 0.95);
-  border-radius: 16px;
+  border-radius: 0 0 16px 16px;
   border: 1px solid rgba(71, 85, 105, 0.3);
-  backdrop-filter: blur(10px);
+  border-top: none;
+  backdrop-filter: blur(20px);
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
 }
 
 .resultsTable {
   width: 100%;
   border-collapse: collapse;
-  background: transparent;
+  font-size: 0.875rem;
 }
 
 .tableHeader {
@@ -840,13 +839,13 @@
 }
 
 .tableRow {
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border-bottom: 1px solid rgba(71, 85, 105, 0.2);
 }
 
 .tableRow:hover {
   background: rgba(59, 130, 246, 0.05);
-  transform: scale(1.01);
+  transform: translateY(-2px);
   box-shadow: 0 4px 20px rgba(59, 130, 246, 0.1);
 }
 
@@ -962,32 +961,26 @@
   justify-content: center;
   padding: 4rem 2rem;
   text-align: center;
-  background: rgba(30, 41, 59, 0.5);
-  border-radius: 16px;
-  border: 2px dashed rgba(71, 85, 105, 0.3);
+  color: #94a3b8;
 }
 
 .emptyStateIcon {
-  width: 4rem;
-  height: 4rem;
-  color: #64748b;
-  margin-bottom: 1.5rem;
-  opacity: 0.7;
+  margin-bottom: 1rem;
+  opacity: 0.6;
 }
 
 .emptyState h4 {
-  color: #cbd5e1;
   font-size: 1.25rem;
   font-weight: 600;
   margin: 0 0 0.5rem 0;
+  color: #cbd5e1;
 }
 
 .emptyState p {
-  color: #94a3b8;
-  font-size: 1rem;
-  margin: 0;
-  max-width: 400px;
+  font-size: 0.875rem;
   line-height: 1.5;
+  max-width: 400px;
+  margin: 0;
 }
 
 @keyframes slideInFromRight {
@@ -1005,4 +998,163 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+/* Delete Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(8px);
+}
+
+.modal-content {
+  background: #1e293b;
+  border-radius: 16px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+  max-width: 450px;
+  width: 90%;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  overflow: hidden;
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+.modal-header {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.modal-header h3 {
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.modal-body {
+  padding: 2rem;
+  color: #e2e8f0;
+  text-align: center;
+}
+
+.modal-body p {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0 0 1rem 0;
+  line-height: 1.6;
+}
+
+.record-info {
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.record-info strong {
+  color: #60a5fa;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.record-info small {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+.success-message {
+  padding: 1rem 0;
+}
+
+.success-message p {
+  color: #10b981;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.error-message {
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.error-message p {
+  color: #ef4444;
+  font-size: 0.9rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.5);
+  border-top: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.btn-cancel {
+  background: rgba(71, 85, 105, 0.8);
+  color: #cbd5e1;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  min-width: 100px;
+}
+
+.btn-cancel:hover:not(:disabled) {
+  background: rgba(100, 116, 139, 0.9);
+  border-color: #64748b;
+  transform: translateY(-1px);
+}
+
+.btn-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  min-width: 120px;
+}
+
+.btn-delete:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+}
+
+.btn-delete:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
 }
