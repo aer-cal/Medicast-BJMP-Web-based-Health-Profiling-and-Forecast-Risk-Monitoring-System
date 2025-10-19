@@ -134,6 +134,11 @@ function ConsultWizard() {
         referral: data.referral || '',
         nodMdInitials: data.nod_md || data.nodMdInitials || ''
       });
+
+      // Set the initial hr_info_id for edit mode
+      const hrInfoId = data.hr_info_id || (data.hrInfo && data.hrInfo.id);
+      setSelectedHrInfoId(hrInfoId);
+      console.log('Initialized selectedHrInfoId:', hrInfoId);
     }
   }, [isEditMode, initialData, consultationData]);
 
@@ -197,6 +202,9 @@ function ConsultWizard() {
     name: '',
     message: ''
   });
+
+  // Track the selected PDL's hr_info_id (can be different from original in edit mode)
+  const [selectedHrInfoId, setSelectedHrInfoId] = useState(null);
 
   // Search functionality handlers
   const handleInputChange = (e) => {
@@ -305,6 +313,10 @@ function ConsultWizard() {
         // Store the selected PDL data for use in consultation
         localStorage.setItem('selectedPDL', JSON.stringify(fullRecord));
         
+        // Update the selected hr_info_id
+        setSelectedHrInfoId(fullRecord.id || record.id);
+        console.log('Updated selectedHrInfoId to:', fullRecord.id || record.id);
+        
         // Calculate age from date of birth
         const calculateAge = (dateOfBirth) => {
           if (!dateOfBirth) return '';
@@ -338,10 +350,12 @@ function ConsultWizard() {
         // Switch to symptoms view to show the auto-filled form
         setCurrentView('symptoms');
         
-        // Show selection success modal
+        // Show selection success modal with different message for edit mode
         setSelectionSuccessData({
           name: `${record.first_name} ${record.last_name}`,
-          message: 'Consultation form has been auto-filled with patient information.'
+          message: isEditMode 
+            ? 'Consultation form has been updated with new patient information. The consultation will be reassigned to this patient when saved.'
+            : 'Consultation form has been auto-filled with patient information.'
         });
         setShowSelectionSuccessModal(true);
       } else {
@@ -359,12 +373,19 @@ function ConsultWizard() {
         
         setSymptomsData(basicAutoFilledData);
         localStorage.setItem('selectedPDL', JSON.stringify(record));
+        
+        // Update the selected hr_info_id
+        setSelectedHrInfoId(record.id);
+        console.log('Updated selectedHrInfoId to (basic):', record.id);
+        
         setCurrentView('symptoms');
         
         // Show selection success modal
         setSelectionSuccessData({
           name: `${record.first_name} ${record.last_name}`,
-          message: 'Basic information has been auto-filled.'
+          message: isEditMode 
+            ? 'Basic information has been updated. The consultation will be reassigned to this patient when saved.'
+            : 'Basic information has been auto-filled.'
         });
         setShowSelectionSuccessModal(true);
       }
@@ -382,12 +403,19 @@ function ConsultWizard() {
       
       setSymptomsData(fallbackAutoFilledData);
       localStorage.setItem('selectedPDL', JSON.stringify(record));
+      
+      // Update the selected hr_info_id
+      setSelectedHrInfoId(record.id);
+      console.log('Updated selectedHrInfoId to (fallback):', record.id);
+      
       setCurrentView('symptoms');
       
       // Show selection success modal
       setSelectionSuccessData({
         name: `${record.first_name} ${record.last_name}`,
-        message: 'Basic information has been auto-filled.'
+        message: isEditMode 
+          ? 'Basic information has been updated. The consultation will be reassigned to this patient when saved.'
+          : 'Basic information has been auto-filled.'
       });
       setShowSelectionSuccessModal(true);
     }
@@ -460,10 +488,20 @@ function ConsultWizard() {
       missing.push({ field: 'Medication Name and Dosage', section: 'Consultation Medication' });
     }
 
-    // Check if PDL is selected
-    const selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}');
-    if (!selectedPDL.id) {
-      missing.push({ field: 'PDL Selection', section: 'Patient Selection' });
+    // Check if PDL is selected (for create mode) or hr_info_id is available (for edit mode)
+    if (!isEditMode) {
+      // For create mode, check if PDL is selected
+      if (!selectedHrInfoId) {
+        const selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}');
+        if (!selectedPDL.id) {
+          missing.push({ field: 'PDL Selection', section: 'Patient Selection' });
+        }
+      }
+    } else {
+      // For edit mode, ensure we have a valid hr_info_id
+      if (!selectedHrInfoId && !initialData?.hr_info_id && !consultationData?.hr_info_id) {
+        missing.push({ field: 'Patient Information', section: 'Patient Selection' });
+      }
     }
 
     return missing;
@@ -502,15 +540,19 @@ function ConsultWizard() {
       let health_consult_id;
       
       if (isEditMode) {
-        // For edit mode, use existing IDs
-        hr_info_id = initialData?.hr_info_id || consultationData?.hr_info_id;
+        // For edit mode, use the selected hr_info_id (which can be different if PDL was changed)
+        hr_info_id = selectedHrInfoId || initialData?.hr_info_id || consultationData?.hr_info_id;
         health_consult_id = initialData?.id || consultationData?.id || location.state?.recordId;
         
         console.log('Updating consultation ID:', health_consult_id);
+        console.log('Using hr_info_id:', hr_info_id, '(selectedHrInfoId:', selectedHrInfoId, ')');
       } else {
-        // For create mode, get hr_info_id from selected PDL record
-        const selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}');
-        hr_info_id = selectedPDL.id;
+        // For create mode, use selectedHrInfoId or fallback to localStorage
+        hr_info_id = selectedHrInfoId;
+        if (!hr_info_id) {
+          const selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}');
+          hr_info_id = selectedPDL.id;
+        }
       }
 
       // Prepare health_consult data
