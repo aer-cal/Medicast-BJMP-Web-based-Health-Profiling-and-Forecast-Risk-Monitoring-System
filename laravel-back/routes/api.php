@@ -50,6 +50,7 @@ Route::get('health-consult/patient/{hr_info_id}', [HealthConsultController::clas
 Route::apiResource('medications', MedicationController::class);
 Route::get('medications/consultation/{health_consult_id}', [MedicationController::class, 'getByConsultation']);
 Route::post('medications/batch', [MedicationController::class, 'storeBatch']);
+Route::put('medications/consultation/{health_consult_id}/update-batch', [MedicationController::class, 'updateBatch']);
 
 Route::get('/greeting', function () {
     return response()->json(['message' => 'Hello from Laravel!']);

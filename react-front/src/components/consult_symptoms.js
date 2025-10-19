@@ -14,7 +14,6 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
     chiefComplaint: '',
     diagnosis: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
   // Close dropdown when clicking outside
@@ -60,8 +59,6 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
       return;
     }
 
-    setIsSubmitting(true);
-    
     try {
       // API call to save consultation symptoms
       const response = await fetch('http://localhost:8000/api/consultation-symptoms', {
@@ -80,7 +77,6 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
       console.log('Consultation symptoms saved:', result);
       
       setSubmitSuccess(true);
-      setIsSubmitting(false);
       
       // Reset form after successful submission
       setTimeout(() => {
@@ -101,27 +97,6 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
     } catch (error) {
       console.error('Error saving consultation symptoms:', error);
       alert('Error saving consultation symptoms. Please try again.');
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleClearForm = () => {
-    const clearedData = {
-      lastName: '',
-      firstName: '',
-      middleName: '',
-      aka: '',
-      age: '',
-      date: '',
-      cellDorm: '',
-      chiefComplaint: '',
-      diagnosis: ''
-    };
-    setFormData(clearedData);
-    setSubmitSuccess(false);
-    // Sync with external state if provided
-    if (setExternalFormData) {
-      setExternalFormData(clearedData);
     }
   };
 
@@ -216,14 +191,12 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Age</label>
                 <input 
-                  type="number" 
+                  type="text" 
                   name="age" 
-                  value={formData.age} 
+                  value={formData.age || ''}
                   onChange={handleInputChange} 
                   className={styles.formInput} 
-                  placeholder="Auto-calculated from DOB"
-                  min="1"
-                  max="120"
+                  placeholder="Select patient to calculate age"
                   readOnly
                 />
               </div>
@@ -455,14 +428,12 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Age</label>
                   <input 
-                    type="number" 
+                    type="text" 
                     name="age" 
-                    value={formData.age} 
+                    value={formData.age || ''}
                     onChange={handleInputChange} 
                     className={styles.formInput} 
-                    placeholder="Auto-calculated from DOB"
-                    min="1"
-                    max="120"
+                    placeholder="Select patient to calculate age"
                     autoComplete="off" 
                     readOnly
                   />

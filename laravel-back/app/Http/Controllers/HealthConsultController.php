@@ -90,9 +90,37 @@ class HealthConsultController extends Controller
                 ], 404);
             }
 
+            // Transform the data to match frontend expectations
+            $transformedConsultation = [
+                'id' => $consultation->id,
+                'hr_info_id' => $consultation->hr_info_id,
+                'date' => $consultation->date ? $consultation->date->format('Y-m-d') : null,
+                'consultationDate' => $consultation->date ? $consultation->date->format('Y-m-d') : null, // Add alternative field name
+                'cell_dorm' => $consultation->cell_dorm,
+                'chief_complaint' => $consultation->chief_complaint,
+                'diagnosis' => $consultation->diagnosis,
+                'diagnostics' => $consultation->diagnostics,
+                'referral' => $consultation->referral,
+                'nod_md' => $consultation->nod_md,
+                'is_archive' => $consultation->is_archive ?? false,
+                'created_at' => $consultation->created_at,
+                'updated_at' => $consultation->updated_at,
+                // Patient information from hrInfo relationship
+                'lastName' => $consultation->hrInfo->last_name ?? '',
+                'firstName' => $consultation->hrInfo->first_name ?? '',
+                'middleName' => $consultation->hrInfo->middle_name ?? '',
+                'akaNickname' => $consultation->hrInfo->alias_nickname ?? '',
+                'date_of_birth' => $consultation->hrInfo->date_of_birth ?? null,
+                'patientName' => $consultation->hrInfo ? 
+                    $consultation->hrInfo->first_name . ' ' . $consultation->hrInfo->last_name : 'Unknown',
+                // Include the full hrInfo and medications relationships
+                'hrInfo' => $consultation->hrInfo,
+                'medications' => $consultation->medications
+            ];
+
             return response()->json([
                 'success' => true,
-                'data' => $consultation
+                'data' => $transformedConsultation
             ]);
         } catch (\Exception $e) {
             return response()->json([
@@ -298,11 +326,15 @@ class HealthConsultController extends Controller
                 return [
                     'id' => $consultation->id,
                     'patient' => $consultation->hrInfo ? $consultation->hrInfo->first_name . ' ' . $consultation->hrInfo->last_name : 'Unknown',
+                    'patientName' => $consultation->hrInfo ? $consultation->hrInfo->first_name . ' ' . $consultation->hrInfo->last_name : 'Unknown',
                     'lastName' => $consultation->hrInfo->last_name ?? '',
                     'firstName' => $consultation->hrInfo->first_name ?? '',
                     'middleName' => $consultation->hrInfo->middle_name ?? '',
                     'aka' => $consultation->hrInfo->alias_nickname ?? '',
-                    'date' => $consultation->date,
+                    'akaNickname' => $consultation->hrInfo->alias_nickname ?? '',
+                    'date_of_birth' => $consultation->hrInfo->date_of_birth ?? null,
+                    'date' => $consultation->date ? $consultation->date->format('Y-m-d') : null,
+                    'consultationDate' => $consultation->date ? $consultation->date->format('Y-m-d') : null,
                     'cell_dorm' => $consultation->cell_dorm,
                     'chief_complaint' => $consultation->chief_complaint,
                     'diagnosis' => $consultation->diagnosis,
@@ -310,6 +342,7 @@ class HealthConsultController extends Controller
                     'referral' => $consultation->referral,
                     'nod_md' => $consultation->nod_md,
                     'is_archive' => $consultation->is_archive ?? false,
+                    'hr_info_id' => $consultation->hr_info_id,
                     'hr_info' => $consultation->hrInfo
                 ];
             });

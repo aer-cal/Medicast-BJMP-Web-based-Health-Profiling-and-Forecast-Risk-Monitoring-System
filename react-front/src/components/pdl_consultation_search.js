@@ -240,12 +240,80 @@ function PdlConsultationSearch() {
   };
 
   const handleUpdate = async (record) => {
-    navigate('/pdl-consultation-form', { 
-      state: { 
-        consultationData: record,
-        mode: 'update'
+    setIsModalLoading(true);
+    try {
+      console.log('Fetching complete consultation data for update, ID:', record.id);
+      console.log('Record data:', record);
+      
+      // First, fetch the consultation details
+      const consultationResponse = await fetch(`http://localhost:8000/api/health-consult/${record.id}`);
+      if (!consultationResponse.ok) {
+        throw new Error(`Failed to fetch consultation data: ${consultationResponse.status}`);
       }
-    });
+      const consultationResponseData = await consultationResponse.json();
+      console.log('Consultation response:', consultationResponseData);
+      
+      if (!consultationResponseData.success) {
+        throw new Error('Consultation API returned error: ' + consultationResponseData.message);
+      }
+      
+      // Extract the actual consultation data
+      const consultationData = consultationResponseData.data;
+      
+      // The consultation should already include medications from the updated show method
+      // But we can still fetch them separately as a fallback
+      let medications = consultationData.medications || [];
+      
+      if (medications.length === 0) {
+        // Fallback: fetch medications separately if not included
+        const medicationsResponse = await fetch(`http://localhost:8000/api/medications/consultation/${record.id}`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+        });
+
+        if (medicationsResponse.ok) {
+          const medicationsData = await medicationsResponse.json();
+          if (medicationsData.success && medicationsData.data) {
+            medications = medicationsData.data;
+          }
+        }
+      }
+      
+      // Combine all data - the consultation should now have complete patient info
+      const completeConsultationData = {
+        ...consultationData,
+        medications: medications,
+        // Ensure we have all patient information (should already be in consultationData now)
+        patientName: consultationData.patientName || record.patientName,
+        lastName: consultationData.lastName || record.lastName,
+        firstName: consultationData.firstName || record.firstName,
+        middleName: consultationData.middleName || record.middleName,
+        akaNickname: consultationData.akaNickname || record.akaNickname || record.aka,
+        date_of_birth: consultationData.date_of_birth || record.date_of_birth,
+        hr_info_id: consultationData.hr_info_id || record.hr_info_id
+      };
+      
+      console.log('Complete consultation data for editing:', completeConsultationData);
+      console.log('Medications included:', completeConsultationData.medications);
+      
+      // Navigate to consultation wizard with the complete data and edit mode
+      navigate('/health-consultation', { 
+        state: { 
+          mode: 'edit',
+          recordId: record.id,
+          consultationData: completeConsultationData,
+          initialData: completeConsultationData
+        }
+      });
+    } catch (error) {
+      console.error('Error fetching consultation record for update:', error);
+      alert('Failed to load consultation data for editing. Please try again.');
+    } finally {
+      setIsModalLoading(false);
+    }
   };
 
   const handleDelete = (record) => {

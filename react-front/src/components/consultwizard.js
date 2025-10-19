@@ -1,11 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import styles from '../css-isolated/consultwizard.module.css';
 import ConsultSymptoms from './consult_symptoms';
 import ConsultMedication from './consult_medication';
 
 function ConsultWizard() {
   const navigate = useNavigate();
+  const location = useLocation();
+  
+  // Get edit mode data from navigation state
+  const { mode, initialData, consultationData } = location.state || {};
+  const isEditMode = mode === 'edit';
   
   // System header time state
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -18,8 +23,122 @@ function ConsultWizard() {
     return () => clearInterval(timer);
   }, []);
 
-  // Navigation state - 'wizard' for consultation steps, 'search' for search functionality
-  const [currentView, setCurrentView] = useState('search');
+  // Initialize form data when in edit mode
+  useEffect(() => {
+    if (isEditMode && (initialData || consultationData)) {
+      const data = initialData || consultationData;
+      console.log('Initializing consultation form with edit data:', data);
+      console.log('Available data keys:', Object.keys(data));
+      
+      // Set the view to symptoms form first when editing
+      setCurrentView('symptoms');
+      
+      // Format date for HTML date input (YYYY-MM-DD)
+      const formatDateForInput = (dateString) => {
+        if (!dateString) return '';
+        
+        try {
+          // Handle various date formats
+          let date;
+          if (dateString.includes('/')) {
+            // Handle MM/DD/YYYY or DD/MM/YYYY format
+            const parts = dateString.split('/');
+            if (parts.length === 3) {
+              // Assume MM/DD/YYYY format
+              date = new Date(parts[2], parts[0] - 1, parts[1]);
+            }
+          } else if (dateString.includes('-')) {
+            // Handle YYYY-MM-DD format or similar
+            date = new Date(dateString);
+          } else {
+            date = new Date(dateString);
+          }
+          
+          if (isNaN(date.getTime())) {
+            console.warn('Invalid date:', dateString);
+            return '';
+          }
+          
+          // Format as YYYY-MM-DD for HTML date input
+          return date.toISOString().split('T')[0];
+        } catch (error) {
+          console.error('Error formatting date:', dateString, error);
+          return '';
+        }
+      };
+      
+      // Calculate age from date of birth
+      const calculateAge = (dateOfBirth) => {
+        if (!dateOfBirth) return '';
+        
+        try {
+          const today = new Date();
+          const birthDate = new Date(dateOfBirth);
+          
+          if (isNaN(birthDate.getTime())) {
+            return '';
+          }
+          
+          let age = today.getFullYear() - birthDate.getFullYear();
+          const monthDiff = today.getMonth() - birthDate.getMonth();
+          
+          if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+          }
+          
+          return age.toString();
+        } catch (error) {
+          console.error('Error calculating age:', error);
+          return '';
+        }
+      };
+      
+      // Get date of birth from hrInfo data
+      const dateOfBirth = (data.hrInfo && data.hrInfo.date_of_birth) || data.date_of_birth;
+      console.log('Date of birth for age calculation:', dateOfBirth);
+      
+      const calculatedAge = calculateAge(dateOfBirth);
+      console.log('Calculated age:', calculatedAge);
+      
+      // Initialize symptoms data with better fallback handling
+      setSymptomsData({
+        lastName: data.lastName || data.last_name || (data.hrInfo && data.hrInfo.last_name) || '',
+        firstName: data.firstName || data.first_name || (data.hrInfo && data.hrInfo.first_name) || '',
+        middleName: data.middleName || data.middle_name || (data.hrInfo && data.hrInfo.middle_name) || '',
+        aka: data.akaNickname || data.aka || data.alias_nickname || (data.hrInfo && data.hrInfo.alias_nickname) || '',
+        age: calculatedAge,
+        date: formatDateForInput(data.date || data.consultationDate),
+        cellDorm: data.cell_dorm || data.cellDorm || '',
+        chiefComplaint: data.chief_complaint || data.chiefComplaint || '',
+        diagnosis: data.diagnosis || ''
+      });
+      
+      // Initialize medication data with better error handling
+      const medications = data.medications || [];
+      console.log('Medications data:', medications);
+      
+      const medicationsList = medications.length > 0 
+        ? medications.map(med => ({
+            id: med.id || null, // Include medication ID for updates
+            medicationName: med.name_of_medication || med.medicationName || '',
+            dosage: med.dosage || '',
+            quantity: med.quantity ? String(med.quantity) : ''
+          }))
+        : [{ id: null, medicationName: '', dosage: '', quantity: '' }];
+      
+      console.log('Processed medications list:', medicationsList);
+      
+      setMedicationData({
+        medications: medicationsList,
+        diagnostics: data.diagnostics || '',
+        referral: data.referral || '',
+        nodMdInitials: data.nod_md || data.nodMdInitials || ''
+      });
+    }
+  }, [isEditMode, initialData, consultationData]);
+
+  // Navigation state - 'symptoms', 'medication' for consultation steps, 'search' for search functionality
+  const [currentView, setCurrentView] = useState(isEditMode ? 'symptoms' : 'search');
   
   // Search functionality state
   const [searchResults, setSearchResults] = useState([]);
@@ -46,7 +165,7 @@ function ConsultWizard() {
 
   // Medication form state - lifted up to persist across tab changes
   const [medicationData, setMedicationData] = useState({
-    medications: [{ medicationName: '', dosage: '', quantity: '' }],
+    medications: [{ id: null, medicationName: '', dosage: '', quantity: '' }],
     diagnostics: '',
     referral: '',
     nodMdInitials: ''
@@ -306,7 +425,7 @@ function ConsultWizard() {
       diagnosis: ''
     });
     setMedicationData({
-      medications: [{ medicationName: '', dosage: '', quantity: '' }],
+      medications: [{ id: null, medicationName: '', dosage: '', quantity: '' }],
       diagnostics: '',
       referral: '',
       nodMdInitials: ''
@@ -379,9 +498,20 @@ function ConsultWizard() {
     setIsSubmitting(true);
     
     try {
-      // Get the hr_info_id from the selected PDL record
-      const selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}');
-      const hr_info_id = selectedPDL.id;
+      let hr_info_id;
+      let health_consult_id;
+      
+      if (isEditMode) {
+        // For edit mode, use existing IDs
+        hr_info_id = initialData?.hr_info_id || consultationData?.hr_info_id;
+        health_consult_id = initialData?.id || consultationData?.id || location.state?.recordId;
+        
+        console.log('Updating consultation ID:', health_consult_id);
+      } else {
+        // For create mode, get hr_info_id from selected PDL record
+        const selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}');
+        hr_info_id = selectedPDL.id;
+      }
 
       // Prepare health_consult data
       const healthConsultData = {
@@ -397,15 +527,21 @@ function ConsultWizard() {
 
       // Debug: Log the data being sent
       console.log('Sending health consultation data:', healthConsultData);
+      console.log('Is edit mode:', isEditMode);
 
-      // Submit health consultation data
-      const consultResponse = await fetch('http://localhost:8000/api/health-consult', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(healthConsultData),
-      });
+      // Submit or update health consultation data
+      const consultResponse = await fetch(
+        isEditMode 
+          ? `http://localhost:8000/api/health-consult/${health_consult_id}`
+          : 'http://localhost:8000/api/health-consult',
+        {
+          method: isEditMode ? 'PUT' : 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(healthConsultData),
+        }
+      );
 
       if (!consultResponse.ok) {
         const errorText = await consultResponse.text();
@@ -414,29 +550,62 @@ function ConsultWizard() {
       }
 
       const consultResult = await consultResponse.json();
-      const health_consult_id = consultResult.id;
+      
+      if (!isEditMode) {
+        health_consult_id = consultResult.id;
+      }
 
-      // Submit medication data for each medication
-      const medicationPromises = medicationData.medications
-        .filter(med => med.medicationName && med.dosage) // Only submit valid medications
-        .map(medication => {
-          const medicationPayload = {
-            health_consult_id: health_consult_id,
-            name_of_medication: medication.medicationName,
-            dosage: medication.dosage,
-            quantity: medication.quantity || null
-          };
+      // Handle medications
+      let medicationPromises;
+      
+      if (isEditMode) {
+        // For edit mode, use batch update endpoint
+        const medicationPayload = {
+          health_consult_id: health_consult_id,
+          medications: medicationData.medications
+            .filter(med => med.medicationName && med.dosage) // Only submit valid medications
+            .map(medication => ({
+              id: medication.id || null, // Include ID for existing medications
+              name_of_medication: medication.medicationName,
+              dosage: medication.dosage,
+              quantity: medication.quantity || null
+            }))
+        };
 
-          console.log('Sending medication data:', medicationPayload);
+        console.log('Updating medications with payload:', medicationPayload);
 
-          return fetch('http://localhost:8000/api/medications', {
-            method: 'POST',
+        medicationPromises = [
+          fetch(`http://localhost:8000/api/medications/consultation/${health_consult_id}/update-batch`, {
+            method: 'PUT',
             headers: {
               'Content-Type': 'application/json',
             },
             body: JSON.stringify(medicationPayload),
+          })
+        ];
+      } else {
+        // For create mode, create new medications
+        medicationPromises = medicationData.medications
+          .filter(med => med.medicationName && med.dosage) // Only submit valid medications
+          .map(medication => {
+            const medicationPayload = {
+              health_consult_id: health_consult_id,
+              name_of_medication: medication.medicationName,
+              dosage: medication.dosage,
+              quantity: medication.quantity || null
+            };
+
+            console.log('Creating medication data:', medicationPayload);
+
+            return fetch('http://localhost:8000/api/medications', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify(medicationPayload),
+            });
           });
-        });
+      }
 
       // Wait for all medication submissions to complete
       const medicationResponses = await Promise.all(medicationPromises);
@@ -453,13 +622,13 @@ function ConsultWizard() {
       }
 
       setIsSubmitting(false);
-      setSuccessTitle('Consultation Submitted Successfully');
-      setSuccessMessage(`Health consultation and ${medicationData.medications.length} medication(s) have been saved successfully.`);
+      setSuccessTitle(isEditMode ? 'Consultation Updated Successfully' : 'Consultation Submitted Successfully');
+      setSuccessMessage(`Health consultation and ${medicationData.medications.filter(med => med.medicationName && med.dosage).length} medication(s) have been ${isEditMode ? 'updated' : 'saved'} successfully.`);
       setShowSuccessModal(true);
       
     } catch (error) {
       console.error('Error submitting consultation:', error);
-      alert('Error submitting consultation. Please try again.');
+      alert(`Error ${isEditMode ? 'updating' : 'submitting'} consultation. Please try again.`);
       setIsSubmitting(false);
     }
   };
@@ -467,25 +636,31 @@ function ConsultWizard() {
   // Handle success modal OK button click
   const handleSuccessModalOk = () => {
     setShowSuccessModal(false);
-    // Reset forms after successful submission
-    setSymptomsData({
-      lastName: '',
-      firstName: '',
-      middleName: '',
-      aka: '',
-      age: '',
-      date: '',
-      cellDorm: '',
-      chiefComplaint: '',
-      diagnosis: ''
-    });
-    setMedicationData({
-      medications: [{ medicationName: '', dosage: '', quantity: '' }],
-      diagnostics: '',
-      referral: '',
-      nodMdInitials: ''
-    });
-    setCurrentView('search'); // Return to search view
+    
+    if (isEditMode) {
+      // Navigate back to consultation search page after successful update
+      navigate('/pdl-consultation-search');
+    } else {
+      // Reset forms after successful submission for create mode
+      setSymptomsData({
+        lastName: '',
+        firstName: '',
+        middleName: '',
+        aka: '',
+        age: '',
+        date: '',
+        cellDorm: '',
+        chiefComplaint: '',
+        diagnosis: ''
+      });
+      setMedicationData({
+        medications: [{ id: null, medicationName: '', dosage: '', quantity: '' }],
+        diagnostics: '',
+        referral: '',
+        nodMdInitials: ''
+      });
+      setCurrentView('search'); // Return to search view
+    }
   };
 
   return (
@@ -547,7 +722,9 @@ function ConsultWizard() {
           </div>
           
           <div className={styles.sidebarSection}>
-            <div className={styles.sidebarTitle}>Search & Reports</div>
+            <div className={styles.sidebarTitle}>
+              {isEditMode ? 'Edit Consultation' : 'Search & Reports'}
+            </div>
             <ul className={styles.sidebarMenu}>
               <li className={styles.sidebarItem}>
                 <button
@@ -574,7 +751,7 @@ function ConsultWizard() {
                     <path d="M9 11H3m3 8H3m5-13H3m13 13h-2a4 4 0 01-4-4V6a4 4 0 014-4h2v14z" stroke="currentColor" strokeWidth="2"/>
                     <path d="M9 7h1a4 4 0 014 4v1a4 4 0 004 4h1" stroke="currentColor" strokeWidth="2"/>
                   </svg>
-                  Consultation Symptoms
+                  {isEditMode ? 'Edit Symptoms' : 'Consultation Symptoms'}
                 </button>
               </li>
               <li className={styles.sidebarItem}>
@@ -589,7 +766,7 @@ function ConsultWizard() {
                     <path d="M18 11L20.5 8.5C21.3 7.7 21.3 6.3 20.5 5.5L18.5 3.5C17.7 2.7 16.3 2.7 15.5 3.5L13 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <path d="M12 19L9 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                  Consultation Medication
+                  {isEditMode ? 'Edit Medication' : 'Consultation Medication'}
                 </button>
               </li>
             </ul>
@@ -622,8 +799,12 @@ function ConsultWizard() {
               <div className={styles.contentHeader}>
                 <div className={styles.headerContent}>
                   <div className={styles.headerText}>
-                    <h1 className={styles.pageTitle}>Consultation Symptoms</h1>
-                    <p className={styles.pageSubtitle}>Record patient consultation and symptoms</p>
+                    <h1 className={styles.pageTitle}>
+                      {isEditMode ? 'Edit Consultation Symptoms' : 'Consultation Symptoms'}
+                    </h1>
+                    <p className={styles.pageSubtitle}>
+                      {isEditMode ? 'Update patient consultation and symptoms' : 'Record patient consultation and symptoms'}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -663,8 +844,12 @@ function ConsultWizard() {
               <div className={styles.contentHeader}>
                 <div className={styles.headerContent}>
                   <div className={styles.headerText}>
-                    <h1 className={styles.pageTitle}>Consultation Medication</h1>
-                    <p className={styles.pageSubtitle}>Record patient medication and treatment details</p>
+                    <h1 className={styles.pageTitle}>
+                      {isEditMode ? 'Edit Consultation Medication' : 'Consultation Medication'}
+                    </h1>
+                    <p className={styles.pageSubtitle}>
+                      {isEditMode ? 'Update patient medication and treatment details' : 'Record patient medication and treatment details'}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -701,7 +886,10 @@ function ConsultWizard() {
                       className={styles.submitButton}
                       disabled={isSubmitting}
                     >
-                      {isSubmitting ? 'Submitting...' : 'Submit Consultation'}
+                      {isSubmitting 
+                        ? (isEditMode ? 'Updating...' : 'Submitting...') 
+                        : (isEditMode ? 'Update Consultation' : 'Submit Consultation')
+                      }
                     </button>
                   </div>
                 </div>
