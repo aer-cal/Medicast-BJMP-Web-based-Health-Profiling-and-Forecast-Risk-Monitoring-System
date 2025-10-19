@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\HrInfo;
+use App\Models\HrCTbConclusion;
+use App\Models\HealthConsult;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
@@ -15,48 +17,68 @@ class AnalyticsController extends Controller
     public function getKpis()
     {
         try {
-            $totalPopulation = HrInfo::count();
-            $healthRecords = HrInfo::whereNotNull('date_of_commitment')->count();
-            $dailyBookings = HrInfo::whereDate('created_at', Carbon::today())->count();
+            // Health Records - count from hr_info table
+            $healthRecords = HrInfo::count();
             
-            // Calculate capacity utilization (assuming 850 total capacity)
-            $totalCapacity = 850;
-            $capacityUtilization = ($totalPopulation / $totalCapacity) * 100;
+            // Daily Consultation - count today's health consultations from hr_info table (using date_of_commitment)
+            $dailyConsultation = HrInfo::whereDate('date_of_commitment', Carbon::today())->count();
             
-            // Calculate trends (comparing to previous period)
-            $previousPopulation = HrInfo::whereDate('created_at', '<', Carbon::now()->subDays(7))->count();
-            $populationTrend = $previousPopulation > 0 ? (($totalPopulation - $previousPopulation) / $previousPopulation) * 100 : 0;
+            // General Dormitory - count from hr_c_tb_conclusion where recommendation = 'dorm'
+            $generalDormitory = HrCTbConclusion::where('recommendation', 'dorm')->count();
             
-            $previousHealthRecords = HrInfo::whereNotNull('date_of_commitment')
-                ->whereDate('created_at', '<', Carbon::now()->subDays(7))
-                ->count();
+            // Isolation - count from hr_c_tb_conclusion where recommendation = 'isolated'
+            $isolation = HrCTbConclusion::where('recommendation', 'isolated')->count();
+            
+            // Hospital - count from hr_c_tb_conclusion where recommendation = 'hospitalized'
+            $hospital = HrCTbConclusion::where('recommendation', 'hospitalized')->count();
+            
+            // Calculate trends (comparing to previous period - 7 days ago)
+            $previousHealthRecords = HrInfo::where('created_at', '<', Carbon::now()->subDays(7))->count();
             $healthRecordsTrend = $previousHealthRecords > 0 ? (($healthRecords - $previousHealthRecords) / $previousHealthRecords) * 100 : 0;
             
-            $previousDailyBookings = HrInfo::whereDate('created_at', Carbon::yesterday())->count();
-            $dailyBookingsTrend = $previousDailyBookings > 0 ? (($dailyBookings - $previousDailyBookings) / $previousDailyBookings) * 100 : 0;
+            $previousDailyConsultation = HrInfo::whereDate('date_of_commitment', Carbon::yesterday())->count();
+            $dailyConsultationTrend = $previousDailyConsultation > 0 ? (($dailyConsultation - $previousDailyConsultation) / $previousDailyConsultation) * 100 : 0;
+            
+            $previousGeneralDormitory = HrCTbConclusion::where('recommendation', 'dorm')
+                ->where('created_at', '<', Carbon::now()->subDays(7))
+                ->count();
+            $generalDormitoryTrend = $previousGeneralDormitory > 0 ? (($generalDormitory - $previousGeneralDormitory) / $previousGeneralDormitory) * 100 : 0;
+            
+            $previousIsolation = HrCTbConclusion::where('recommendation', 'isolated')
+                ->where('created_at', '<', Carbon::now()->subDays(7))
+                ->count();
+            $isolationTrend = $previousIsolation > 0 ? (($isolation - $previousIsolation) / $previousIsolation) * 100 : 0;
+            
+            $previousHospital = HrCTbConclusion::where('recommendation', 'hospitalized')
+                ->where('created_at', '<', Carbon::now()->subDays(7))
+                ->count();
+            $hospitalTrend = $previousHospital > 0 ? (($hospital - $previousHospital) / $previousHospital) * 100 : 0;
 
             return response()->json([
-                'totalPopulation' => [
-                    'value' => $totalPopulation,
-                    'trend' => round($populationTrend, 1),
-                    'trendDirection' => $populationTrend >= 0 ? 'positive' : 'negative'
-                ],
                 'healthRecords' => [
                     'value' => $healthRecords,
                     'trend' => round($healthRecordsTrend, 1),
                     'trendDirection' => $healthRecordsTrend >= 0 ? 'positive' : 'negative'
                 ],
-                'capacityUtilization' => [
-                    'value' => round($capacityUtilization, 1),
-                    'current' => $totalPopulation,
-                    'total' => $totalCapacity,
-                    'trend' => 0.0,
-                    'trendDirection' => 'neutral'
+                'dailyConsultation' => [
+                    'value' => $dailyConsultation,
+                    'trend' => round($dailyConsultationTrend, 1),
+                    'trendDirection' => $dailyConsultationTrend >= 0 ? 'positive' : 'negative'
                 ],
-                'dailyBookings' => [
-                    'value' => $dailyBookings,
-                    'trend' => round($dailyBookingsTrend, 1),
-                    'trendDirection' => $dailyBookingsTrend >= 0 ? 'positive' : 'negative'
+                'generalDormitory' => [
+                    'value' => $generalDormitory,
+                    'trend' => round($generalDormitoryTrend, 1),
+                    'trendDirection' => $generalDormitoryTrend >= 0 ? 'positive' : 'negative'
+                ],
+                'isolation' => [
+                    'value' => $isolation,
+                    'trend' => round($isolationTrend, 1),
+                    'trendDirection' => $isolationTrend >= 0 ? 'positive' : 'negative'
+                ],
+                'hospital' => [
+                    'value' => $hospital,
+                    'trend' => round($hospitalTrend, 1),
+                    'trendDirection' => $hospitalTrend >= 0 ? 'positive' : 'negative'
                 ]
             ]);
         } catch (\Exception $e) {
@@ -105,20 +127,21 @@ class AnalyticsController extends Controller
     public function getDemographics()
     {
         try {
-            // Age distribution - using hr_info table
+            // Age distribution - calculated from date_of_birth
             $ageGroups = HrInfo::select(
                 DB::raw('
                     CASE 
-                        WHEN age BETWEEN 18 AND 25 THEN "18-25"
-                        WHEN age BETWEEN 26 AND 35 THEN "26-35"
-                        WHEN age BETWEEN 36 AND 45 THEN "36-45"
-                        WHEN age >= 46 THEN "46+"
+                        WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 18 AND 25 THEN "18-25"
+                        WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 26 AND 35 THEN "26-35"
+                        WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 36 AND 45 THEN "36-45"
+                        WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) >= 46 THEN "46+"
                         ELSE "Unknown"
                     END as age_group
                 '),
                 DB::raw('COUNT(*) as count')
             )
-            ->whereNotNull('age')
+            ->whereNotNull('date_of_birth')
+            ->where('date_of_birth', '!=', '0000-00-00')
             ->groupBy('age_group')
             ->get();
 
@@ -265,24 +288,26 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Get age distribution data from jbr_info table
+     * Get age distribution data calculated from date of birth
      */
     public function getAgeDistribution()
     {
         try {
+            // Calculate age from date_of_birth and group by age ranges
             $ageGroups = HrInfo::select(
                 DB::raw('
                     CASE 
-                        WHEN age BETWEEN 18 AND 25 THEN "18-25"
-                        WHEN age BETWEEN 26 AND 35 THEN "26-35"
-                        WHEN age BETWEEN 36 AND 45 THEN "36-45"
-                        WHEN age >= 46 THEN "46+"
+                        WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 18 AND 25 THEN "18-25"
+                        WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 26 AND 35 THEN "26-35"
+                        WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 36 AND 45 THEN "36-45"
+                        WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) >= 46 THEN "46+"
                         ELSE "Unknown"
                     END as age_group
                 '),
                 DB::raw('COUNT(*) as count')
             )
-            ->whereNotNull('age')
+            ->whereNotNull('date_of_birth')
+            ->where('date_of_birth', '!=', '0000-00-00')
             ->groupBy('age_group')
             ->orderByRaw('
                 CASE age_group
@@ -314,7 +339,7 @@ class AnalyticsController extends Controller
                 'summary' => [
                     'youngestGroup' => $distributionData->where('label', '18-25')->first(),
                     'largestGroup' => $distributionData->sortByDesc('count')->first(),
-                    'averageAge' => $this->calculateAverageAge()
+                    'averageAge' => $this->calculateAverageAgeFromDOB()
                 ]
             ]);
         } catch (\Exception $e) {
@@ -373,6 +398,8 @@ class AnalyticsController extends Controller
                 ],
                 'total' => $total,
                 'summary' => [
+                    'totalMale' => $maleCount,
+                    'totalFemale' => $femaleCount,
                     'majorityGender' => $maleCount > $femaleCount ? 'male' : 'female',
                     'ratio' => $femaleCount > 0 ? round($maleCount / $femaleCount, 2) : null,
                     'diversity' => [
@@ -387,7 +414,7 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Calculate average age from hr_info table
+     * Calculate average age from date of birth in hr_info table
      */
     private function calculateAverageAge()
     {
@@ -399,6 +426,234 @@ class AnalyticsController extends Controller
             return $averageAge ? round($averageAge, 1) : null;
         } catch (\Exception $e) {
             return null;
+        }
+    }
+
+    /**
+     * Calculate average age from date of birth field
+     */
+    private function calculateAverageAgeFromDOB()
+    {
+        try {
+            $averageAge = HrInfo::whereNotNull('date_of_birth')
+                ->where('date_of_birth', '!=', '0000-00-00')
+                ->selectRaw('AVG(TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE())) as avg_age')
+                ->value('avg_age');
+            
+            return $averageAge ? round($averageAge, 1) : null;
+        } catch (\Exception $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Get total count of all health records in hr_info table
+     */
+    public function getHealthRecordsCount()
+    {
+        try {
+            $totalRecords = HrInfo::count();
+            
+            // Get additional stats
+            $todayRecords = HrInfo::whereDate('created_at', Carbon::today())->count();
+            $thisWeekRecords = HrInfo::whereBetween('created_at', [
+                Carbon::now()->startOfWeek(),
+                Carbon::now()->endOfWeek()
+            ])->count();
+            $thisMonthRecords = HrInfo::whereBetween('created_at', [
+                Carbon::now()->startOfMonth(),
+                Carbon::now()->endOfMonth()
+            ])->count();
+            
+            // Calculate growth trend (compared to last month)
+            $lastMonthRecords = HrInfo::whereBetween('created_at', [
+                Carbon::now()->subMonth()->startOfMonth(),
+                Carbon::now()->subMonth()->endOfMonth()
+            ])->count();
+            
+            $growthTrend = $lastMonthRecords > 0 ? 
+                round((($thisMonthRecords - $lastMonthRecords) / $lastMonthRecords) * 100, 1) : 0;
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'total' => $totalRecords,
+                    'today' => $todayRecords,
+                    'thisWeek' => $thisWeekRecords,
+                    'thisMonth' => $thisMonthRecords,
+                    'lastMonth' => $lastMonthRecords,
+                    'growthTrend' => $growthTrend,
+                    'trendDirection' => $growthTrend >= 0 ? 'positive' : 'negative'
+                ],
+                'message' => "Successfully retrieved health records count: {$totalRecords} total records"
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Failed to fetch health records count',
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Get total count of general dormitory recommendations from hr_c_tb_conclusion table
+     */
+    public function getGeneralDormitoryCount()
+    {
+        try {
+            $totalRecords = HrCTbConclusion::where('recommendation', 'dorm')->count();
+            
+            // Since this table doesn't have timestamps, we'll use simplified stats
+            // We can join with hr_info table to get creation dates if needed
+            $recentRecords = HrCTbConclusion::join('hr_info', 'hr_c_tb_conclusion.hr_info_id', '=', 'hr_info.id')
+                ->where('hr_c_tb_conclusion.recommendation', 'dorm')
+                ->whereDate('hr_info.created_at', '>=', Carbon::now()->subDays(30))
+                ->count();
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'total' => $totalRecords,
+                    'today' => 0, // Not available without timestamps in this table
+                    'thisWeek' => 0, // Not available without timestamps in this table
+                    'thisMonth' => $recentRecords,
+                    'lastMonth' => 0, // Not available without timestamps in this table
+                    'growthTrend' => 0, // Cannot calculate without historical data
+                    'trendDirection' => 'neutral'
+                ],
+                'message' => "Successfully retrieved general dormitory count: {$totalRecords} total inmates"
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Failed to fetch general dormitory count',
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Get total count of isolation recommendations from hr_c_tb_conclusion table
+     */
+    public function getIsolationCount()
+    {
+        try {
+            $totalRecords = HrCTbConclusion::where('recommendation', 'isolated')->count();
+            
+            // Since this table doesn't have timestamps, we'll use simplified stats
+            // We can join with hr_info table to get creation dates if needed
+            $recentRecords = HrCTbConclusion::join('hr_info', 'hr_c_tb_conclusion.hr_info_id', '=', 'hr_info.id')
+                ->where('hr_c_tb_conclusion.recommendation', 'isolated')
+                ->whereDate('hr_info.created_at', '>=', Carbon::now()->subDays(30))
+                ->count();
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'total' => $totalRecords,
+                    'today' => 0, // Not available without timestamps in this table
+                    'thisWeek' => 0, // Not available without timestamps in this table
+                    'thisMonth' => $recentRecords,
+                    'lastMonth' => 0, // Not available without timestamps in this table
+                    'growthTrend' => 0, // Cannot calculate without historical data
+                    'trendDirection' => 'neutral'
+                ],
+                'message' => "Successfully retrieved isolation count: {$totalRecords} total inmates in isolation"
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Failed to fetch isolation count',
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Get total count of hospital recommendations from hr_c_tb_conclusion table
+     */
+    public function getHospitalCount()
+    {
+        try {
+            $totalRecords = HrCTbConclusion::where('recommendation', 'hospitalized')->count();
+            
+            // Since this table doesn't have timestamps, we'll use simplified stats
+            // We can join with hr_info table to get creation dates if needed
+            $recentRecords = HrCTbConclusion::join('hr_info', 'hr_c_tb_conclusion.hr_info_id', '=', 'hr_info.id')
+                ->where('hr_c_tb_conclusion.recommendation', 'hospitalized')
+                ->whereDate('hr_info.created_at', '>=', Carbon::now()->subDays(30))
+                ->count();
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'total' => $totalRecords,
+                    'today' => 0, // Not available without timestamps in this table
+                    'thisWeek' => 0, // Not available without timestamps in this table
+                    'thisMonth' => $recentRecords,
+                    'lastMonth' => 0, // Not available without timestamps in this table
+                    'growthTrend' => 0, // Cannot calculate without historical data
+                    'trendDirection' => 'neutral'
+                ],
+                'message' => "Successfully retrieved hospital count: {$totalRecords} total inmates in medical facility"
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Failed to fetch hospital count',
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Get total count of all consultations in health_consult table
+     */
+    public function getDailyConsultationCount()
+    {
+        try {
+            $totalRecords = HealthConsult::count();
+            
+            // Get additional stats with timestamps
+            $todayRecords = HealthConsult::whereDate('created_at', Carbon::today())->count();
+            $thisWeekRecords = HealthConsult::whereBetween('created_at', [
+                Carbon::now()->startOfWeek(),
+                Carbon::now()->endOfWeek()
+            ])->count();
+            $thisMonthRecords = HealthConsult::whereBetween('created_at', [
+                Carbon::now()->startOfMonth(),
+                Carbon::now()->endOfMonth()
+            ])->count();
+            
+            // Calculate growth trend (compared to last month)
+            $lastMonthRecords = HealthConsult::whereBetween('created_at', [
+                Carbon::now()->subMonth()->startOfMonth(),
+                Carbon::now()->subMonth()->endOfMonth()
+            ])->count();
+            
+            $growthTrend = $lastMonthRecords > 0 ? 
+                round((($thisMonthRecords - $lastMonthRecords) / $lastMonthRecords) * 100, 1) : 0;
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'total' => $totalRecords,
+                    'today' => $todayRecords,
+                    'thisWeek' => $thisWeekRecords,
+                    'thisMonth' => $thisMonthRecords,
+                    'lastMonth' => $lastMonthRecords,
+                    'growthTrend' => $growthTrend,
+                    'trendDirection' => $growthTrend >= 0 ? 'positive' : 'negative'
+                ],
+                'message' => "Successfully retrieved daily consultation count: {$totalRecords} total consultations"
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Failed to fetch daily consultation count',
+                'message' => $e->getMessage()
+            ], 500);
         }
     }
 

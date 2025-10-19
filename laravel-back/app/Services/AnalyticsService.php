@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\HrInfo;
+use App\Models\HrCTbConclusion;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
@@ -37,23 +38,24 @@ class AnalyticsService
     }
 
     /**
-     * Get age group distribution
+     * Get age group distribution calculated from date_of_birth
      */
     public function getAgeDistribution()
     {
         return HrInfo::select(
             DB::raw('
                 CASE 
-                    WHEN age BETWEEN 18 AND 25 THEN "18-25"
-                    WHEN age BETWEEN 26 AND 35 THEN "26-35"
-                    WHEN age BETWEEN 36 AND 45 THEN "36-45"
-                    WHEN age >= 46 THEN "46+"
+                    WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 18 AND 25 THEN "18-25"
+                    WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 26 AND 35 THEN "26-35"
+                    WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 36 AND 45 THEN "36-45"
+                    WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) >= 46 THEN "46+"
                     ELSE "Unknown"
                 END as age_group
             '),
             DB::raw('COUNT(*) as count')
         )
-        ->whereNotNull('age')
+        ->whereNotNull('date_of_birth')
+        ->where('date_of_birth', '!=', '0000-00-00')
         ->groupBy('age_group')
         ->get();
     }

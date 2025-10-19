@@ -66,6 +66,11 @@ Route::prefix('analytics')->group(function () {
     Route::get('activities', [AnalyticsController::class, 'getSystemActivities']);
     Route::get('facility', [AnalyticsController::class, 'getFacilityAnalytics']);
     Route::get('dashboard', [AnalyticsController::class, 'getDashboardData']);
+    Route::get('health-records-count', [AnalyticsController::class, 'getHealthRecordsCount']);
+    Route::get('general-dormitory-count', [AnalyticsController::class, 'getGeneralDormitoryCount']);
+    Route::get('isolation-count', [AnalyticsController::class, 'getIsolationCount']);
+    Route::get('hospital-count', [AnalyticsController::class, 'getHospitalCount']);
+    Route::get('daily-consultation-count', [AnalyticsController::class, 'getDailyConsultationCount']);
 });
 
 // Route to serve stored images

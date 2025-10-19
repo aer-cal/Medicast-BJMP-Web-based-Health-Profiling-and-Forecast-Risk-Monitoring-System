@@ -131,6 +131,86 @@ class AnalyticsService {
       throw error;
     }
   }
+
+  /**
+   * Fetch detailed health records count from hr_info table
+   */
+  async getHealthRecordsCount() {
+    try {
+      const response = await fetch(`${API_BASE_URL}/analytics/health-records-count`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch health records count');
+      }
+      return await response.json();
+    } catch (error) {
+      console.error('Error fetching health records count:', error);
+      throw error;
+    }
+  }
+
+  /**
+   * Fetch detailed general dormitory count from hr_c_tb_conclusion table
+   */
+  async getGeneralDormitoryCount() {
+    try {
+      const response = await fetch(`${API_BASE_URL}/analytics/general-dormitory-count`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch general dormitory count');
+      }
+      return await response.json();
+    } catch (error) {
+      console.error('Error fetching general dormitory count:', error);
+      throw error;
+    }
+  }
+
+  /**
+   * Fetch detailed isolation count from hr_c_tb_conclusion table
+   */
+  async getIsolationCount() {
+    try {
+      const response = await fetch(`${API_BASE_URL}/analytics/isolation-count`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch isolation count');
+      }
+      return await response.json();
+    } catch (error) {
+      console.error('Error fetching isolation count:', error);
+      throw error;
+    }
+  }
+
+  /**
+   * Fetch detailed hospital count from hr_c_tb_conclusion table
+   */
+  async getHospitalCount() {
+    try {
+      const response = await fetch(`${API_BASE_URL}/analytics/hospital-count`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch hospital count');
+      }
+      return await response.json();
+    } catch (error) {
+      console.error('Error fetching hospital count:', error);
+      throw error;
+    }
+  }
+
+  /**
+   * Fetch detailed daily consultation count from health_consult table
+   */
+  async getDailyConsultationCount() {
+    try {
+      const response = await fetch(`${API_BASE_URL}/analytics/daily-consultation-count`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch daily consultation count');
+      }
+      return await response.json();
+    } catch (error) {
+      console.error('Error fetching daily consultation count:', error);
+      throw error;
+    }
+  }
 }
 
 // Create and export instance
