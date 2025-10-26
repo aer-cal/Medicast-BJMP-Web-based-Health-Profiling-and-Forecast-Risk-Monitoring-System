@@ -1,63 +1,22 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from '../css-isolated/sa_homepage.module.css';
-import analyticsService from '../services/analyticsService';
 import SaAdduser from './sa_adduser';
 import SaResetUserPassword from './sa_resetuserpassword';
+import SaAddCell from './sa_add_cell';
+import SaEditCell from './sa_edit_cell';
 
 function SaHomepage() {
   const navigate = useNavigate();
   const [currentTime, setCurrentTime] = React.useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
   const [currentView, setCurrentView] = React.useState('overview'); // State to manage current view
-  
-  // Analytics data state
-  const [analyticsData, setAnalyticsData] = React.useState({
-    kpis: null,
-    demographics: null,
-    ageDistribution: null,
-    genderDistribution: null,
-    activities: null,
-    facility: null
-  });
-  const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
     const timer = setInterval(() => {
       setCurrentTime(new Date());
     }, 1000);
     return () => clearInterval(timer);
-  }, []);
-
-  // Load analytics data
-  React.useEffect(() => {
-    const loadAnalyticsData = async () => {
-      try {
-        setLoading(true);
-        
-        // Load data in parallel for better performance
-        const [dashboardData, ageData, genderData] = await Promise.all([
-          analyticsService.getDashboardData(),
-          analyticsService.getAgeDistribution(),
-          analyticsService.getGenderDistribution()
-        ]);
-        
-        setAnalyticsData({
-          kpis: dashboardData.kpis || null,
-          demographics: dashboardData.demographics || null,
-          ageDistribution: ageData || null,
-          genderDistribution: genderData || null,
-          activities: dashboardData.activities || null,
-          facility: dashboardData.facility || null
-        });
-      } catch (error) {
-        console.error('Error loading analytics data:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadAnalyticsData();
   }, []);
 
   const toggleDropdown = () => {
@@ -224,6 +183,37 @@ function SaHomepage() {
           </div>
 
           <div className={styles.sidebarSection}>
+            <div className={styles.sidebarTitle}>Cell Management</div>
+            <ul className={styles.sidebarMenu}>
+              <li className={styles.sidebarItem}>
+                <button 
+                  className={`${styles.sidebarLink} ${currentView === 'addcell' ? styles.active : ''}`}
+                  onClick={() => setCurrentView('addcell')}
+                >
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Add Cell
+                </button>
+              </li>
+              <li className={styles.sidebarItem}>
+                <button 
+                  className={`${styles.sidebarLink} ${currentView === 'editcell' ? styles.active : ''}`}
+                  onClick={() => setCurrentView('editcell')}
+                >
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Edit Cell
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div className={styles.sidebarSection}>
             <div className={styles.sidebarTitle}>Security & Audit</div>
             <ul className={styles.sidebarMenu}>
               <li className={styles.sidebarItem}>
@@ -260,12 +250,16 @@ function SaHomepage() {
                   {currentView === 'overview' && 'System Admin Dashboard'}
                   {currentView === 'adduser' && 'User Management'}
                   {currentView === 'resetpassword' && 'Password Management'}
+                  {currentView === 'addcell' && 'Add Cell'}
+                  {currentView === 'editcell' && 'Edit Cell'}
                   {currentView === 'analytics' && 'Analytics'}
                 </h1>
                 <p className={styles.pageSubtitle}>
                   {currentView === 'overview' && 'System administration and management overview'}
                   {currentView === 'adduser' && 'Add and manage system users'}
                   {currentView === 'resetpassword' && 'Reset user passwords and manage account security'}
+                  {currentView === 'addcell' && 'Add new cells to the facility'}
+                  {currentView === 'editcell' && 'Edit existing cell information'}
                   {currentView === 'analytics' && 'System analytics and reporting'}
                 </p>
               </div>
@@ -288,6 +282,14 @@ function SaHomepage() {
             
             {currentView === 'resetpassword' && (
               <SaResetUserPassword />
+            )}
+            
+            {currentView === 'addcell' && (
+              <SaAddCell />
+            )}
+            
+            {currentView === 'editcell' && (
+              <SaEditCell />
             )}
             
             {currentView === 'analytics' && (

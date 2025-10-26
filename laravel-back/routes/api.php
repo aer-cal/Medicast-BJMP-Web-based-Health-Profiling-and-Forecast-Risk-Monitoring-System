@@ -15,6 +15,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\HealthConsultController;
 use App\Http\Controllers\MedicationController;
+use App\Http\Controllers\CellController;
 
 // Authentication routes
 Route::post('auth/register', [AuthController::class, 'register']);
@@ -48,6 +49,9 @@ Route::get('health-consult/patient/{hr_info_id}', [HealthConsultController::clas
 
 // Medications API endpoints
 Route::apiResource('medications', MedicationController::class);
+
+// Cell Management API endpoints
+Route::apiResource('cells', CellController::class);
 Route::get('medications/consultation/{health_consult_id}', [MedicationController::class, 'getByConsultation']);
 Route::post('medications/batch', [MedicationController::class, 'storeBatch']);
 Route::put('medications/consultation/{health_consult_id}/update-batch', [MedicationController::class, 'updateBatch']);
