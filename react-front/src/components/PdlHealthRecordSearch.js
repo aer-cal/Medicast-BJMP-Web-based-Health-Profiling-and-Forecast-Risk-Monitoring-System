@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { FaUserMd } from 'react-icons/fa';
 // Use CSS modules for isolated styling
 import pdlSearchStyles from '../css-isolated/pdl_health_record_search.module.css';
 import modalStyles from '../css-isolated/pdl_health_record_modal.module.css';
@@ -171,6 +172,9 @@ function PdlHealthRecordSearch() {
     try {
       const response = await fetch(`/api/hr-info/${recordToDelete.id}`, {
         method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
       });
 
       if (!response.ok) {
@@ -900,7 +904,7 @@ function PdlHealthRecordSearch() {
       <div className={pdlSearchStyles.jbrSearchPage}>
         {/* Header with home button */}
         <div className={pdlSearchStyles.jbrHeader}>
-          <button onClick={() => navigate('/')} className={pdlSearchStyles.jbrBackBtn}>← Back to Home</button>
+          <button onClick={() => navigate('/')} className={pdlSearchStyles.jbrBackBtn}>← Back to Dashboard</button>
           <h1 className={pdlSearchStyles.jbrTitle}>Search PDL Health Records</h1>
         </div>
 
@@ -1010,15 +1014,15 @@ function PdlHealthRecordSearch() {
             <button type="submit" className={pdlSearchStyles.searchButton} disabled={isLoading}>
               {isLoading ? (
                 <>
-                  <span className={pdlSearchStyles.searchSpinner}></span>
-                  <span>Searching...</span>
+                  <div className={pdlSearchStyles.searchSpinner}></div>
+                  Searching...
                 </>
               ) : (
                 <>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                  <span>Search Records</span>
+                  Search Records
                 </>
               )}
             </button>
@@ -1028,132 +1032,144 @@ function PdlHealthRecordSearch() {
               className={pdlSearchStyles.clearButton}
               onClick={() => setSearchData({ lastName: '', firstName: '', middleName: '', akaNickname: '' })}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-              <span>Clear</span>
+              Clear
             </button>
           </div>
         </form>
       </div>
 
-      {/* Search Results */}
-      <div className={pdlSearchStyles.resultsSection}>
-        <div className={pdlSearchStyles.resultsHeader}>
-          <div className={pdlSearchStyles.resultsHeaderIcon}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M9 12L11 14L15 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
+      {/* Loading State */}
+      {isLoading && (
+        <div className={pdlSearchStyles.resultsSection}>
+          <div className={pdlSearchStyles.resultsHeader}>
+            <div className={pdlSearchStyles.resultsHeaderIcon}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 11H15M9 15H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L19.7071 9.70711C19.8946 9.89464 20 10.149 20 10.4142V19C20 20.1046 19.1046 21 18 21H17Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <div className={pdlSearchStyles.resultsHeaderText}>
+              <h3>Searching...</h3>
+              <p>Please wait while we search for health records</p>
+            </div>
           </div>
-          <div className={pdlSearchStyles.resultsHeaderText}>
-            <h3>Search Results</h3>
-            <p>{searchResults.length > 0 ? `Found ${searchResults.length} record${searchResults.length !== 1 ? 's' : ''}` : 'No records found'}</p>
-          </div>
-        </div>
-        
-        <div className={pdlSearchStyles.resultsContainer}>
-          {isLoading ? (
+          <div className={pdlSearchStyles.resultsContainer}>
             <div className={pdlSearchStyles.loadingState}>
               <div className={pdlSearchStyles.loadingSpinner}></div>
               <p>Searching health records...</p>
             </div>
-          ) : searchResults.length > 0 ? (
+          </div>
+        </div>
+      )}
+
+      {/* Results Section */}
+      {searchResults.length > 0 && (
+        <div className={pdlSearchStyles.resultsSection}>
+          <div className={pdlSearchStyles.resultsHeader}>
+            <div className={pdlSearchStyles.resultsHeaderIcon}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 11H15M9 15H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L19.7071 9.70711C19.8946 9.89464 20 10.149 20 10.4142V19C20 20.1046 19.1046 21 18 21H17Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <div className={pdlSearchStyles.resultsHeaderText}>
+              <h3>Health Records Found</h3>
+              <p>{searchResults.length} record(s) found</p>
+            </div>
+          </div>
+
+          <div className={pdlSearchStyles.resultsContainer}>
             <div className={pdlSearchStyles.resultsTableContainer}>
               <table className={pdlSearchStyles.resultsTable}>
-            <thead>
-              <tr>
-                <th className={pdlSearchStyles.tableHeader}>Patient</th>
-                <th className={pdlSearchStyles.tableHeader}>Last Name</th>
-                <th className={pdlSearchStyles.tableHeader}>First Name</th>
-                <th className={pdlSearchStyles.tableHeader}>Middle Name</th>
-                <th className={pdlSearchStyles.tableHeader}>AKA/Nickname</th>
-                <th className={pdlSearchStyles.tableHeader}>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {searchResults.map((record) => (
-                <tr key={record.id} className={pdlSearchStyles.tableRow}>
-                  <td className={pdlSearchStyles.tableCell}>
-                    <div className={pdlSearchStyles.patientCell}>
-                      <div className={pdlSearchStyles.patientAvatar}>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                          <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                      </div>
-                    </div>
-                  </td>
-                  <td className={pdlSearchStyles.tableCell}>
-                    <span className={pdlSearchStyles.cellText}>{record.last_name || 'N/A'}</span>
-                  </td>
-                  <td className={pdlSearchStyles.tableCell}>
-                    <span className={pdlSearchStyles.cellText}>{record.first_name || 'N/A'}</span>
-                  </td>
-                  <td className={pdlSearchStyles.tableCell}>
-                    <span className={pdlSearchStyles.cellText}>{record.middle_name || 'N/A'}</span>
-                  </td>
-                  <td className={pdlSearchStyles.tableCell}>
-                    <span className={pdlSearchStyles.cellText}>{record.alias_nickname || 'N/A'}</span>
-                  </td>
-                  <td className={pdlSearchStyles.tableCell}>
-                    <div className={pdlSearchStyles.actionButtons}>
-                      <button 
-                        onClick={() => handleView(record)} 
-                        className={`${pdlSearchStyles.actionButton} ${pdlSearchStyles.viewButton}`}
-                        title="View Record"
-                      >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                          <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                        <span>View</span>
-                      </button>
-                      
-                      <button 
-                        onClick={() => handleUpdate(record)} 
-                        className={`${pdlSearchStyles.actionButton} ${pdlSearchStyles.updateButton}`}
-                        title="Update Record"
-                      >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                          <path d="M18.5 2.50023C18.8978 2.1024 19.4374 1.87891 20 1.87891C20.5626 1.87891 21.1022 2.1024 21.5 2.50023C21.8978 2.89805 22.1213 3.43762 22.1213 4.00023C22.1213 4.56284 21.8978 5.1024 21.5 5.50023L12 15.0002L8 16.0002L9 12.0002L18.5 2.50023Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                        <span>Update</span>
-                      </button>
-                      
-                      <button 
-                        onClick={() => handleDelete(record)} 
-                        className={`${pdlSearchStyles.actionButton} ${pdlSearchStyles.deleteButton}`}
-                        title="Delete Record"
-                      >
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <polyline points="3,6 5,6 21,6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                          <path d="M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                        <span>Delete</span>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
+                <thead>
+                  <tr className={pdlSearchStyles.tableHeader}>
+                    <th className={pdlSearchStyles.tableCell}>Patient</th>
+                    <th className={pdlSearchStyles.tableCell}>Last Name</th>
+                    <th className={pdlSearchStyles.tableCell}>First Name</th>
+                    <th className={pdlSearchStyles.tableCell}>Middle Name</th>
+                    <th className={pdlSearchStyles.tableCell}>AKA</th>
+                    <th className={pdlSearchStyles.tableCell}>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {searchResults.map((record, index) => (
+                    <tr key={record.id} className={pdlSearchStyles.tableRow}>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <div className={pdlSearchStyles.patientCell}>
+                          <div className={pdlSearchStyles.patientAvatar}>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </div>
+                        </div>
+                      </td>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <span className={pdlSearchStyles.cellText}>{record.last_name || 'N/A'}</span>
+                      </td>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <span className={pdlSearchStyles.cellText}>{record.first_name || 'N/A'}</span>
+                      </td>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <span className={pdlSearchStyles.cellText}>{record.middle_name || 'N/A'}</span>
+                      </td>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <span className={pdlSearchStyles.cellText}>{record.alias_nickname || 'N/A'}</span>
+                      </td>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <div className={pdlSearchStyles.actionButtons}>
+                          <button
+                            className={`${pdlSearchStyles.actionButton} ${pdlSearchStyles.viewButton}`}
+                            onClick={() => handleView(record)}
+                            title="View Details"
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                            <span>View</span>
+                          </button>
+                          <button
+                            className={`${pdlSearchStyles.actionButton} ${pdlSearchStyles.updateButton}`}
+                            onClick={() => handleUpdate(record)}
+                            title="Update Record"
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 5.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M18.5 2.50023C18.8978 2.1024 19.4374 1.87891 20 1.87891C20.5626 1.87891 21.1022 2.1024 21.5 2.50023C21.8978 2.89805 22.1213 3.43762 22.1213 4.00023C22.1213 4.56284 21.8978 5.1024 21.5 5.50023L12 15.0002L8 16.0002L9 12.0002L18.5 2.50023Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                            <span>Update</span>
+                          </button>
+                          <button
+                            className={`${pdlSearchStyles.actionButton} ${pdlSearchStyles.deleteButton}`}
+                            onClick={() => handleDelete(record)}
+                            title="Delete Record"
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <polyline points="3,6 5,6 21,6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                            <span>Delete</span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
               </table>
             </div>
-          ) : (
-            <div className={pdlSearchStyles.emptyState}>
-              <div className={pdlSearchStyles.emptyStateIcon}>
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </div>
-              <h4>No Health Records Found</h4>
-              <p>Try adjusting your search criteria or check if the patient information is correct.</p>
-            </div>
-          )}
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Empty State */}
+      {!isLoading && searchResults.length === 0 && (
+        <div className={pdlSearchStyles.emptyState}>
+          <div className={pdlSearchStyles.emptyStateIcon}>
+            <FaUserMd size={48} />
+          </div>
+          <h4>No health records found</h4>
+          <p>Try adjusting your search criteria or check if the patient information is correct.</p>
+        </div>
+      )}
 
       {/* View Modal */}
       {showViewModal && (
@@ -1834,27 +1850,23 @@ function PdlHealthRecordSearch() {
 
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
-        <div className="phr-modal-overlay">
-          <div className="delete-modal-content">
-            <div className="delete-modal-header">
-              <h3>Confirm Deletion</h3>
+        <div className={pdlSearchStyles['modal-overlay']}>
+          <div className={pdlSearchStyles['modal-content']}>
+            <div className={pdlSearchStyles['modal-header']}>
+              <h3>Delete Record</h3>
             </div>
             
-            <div className="delete-modal-body">
+            <div className={pdlSearchStyles['modal-body']}>
               {deleteSuccess ? (
-                <div className="delete-success">
-                  <div className="success-icon">✓</div>
+                <div className={pdlSearchStyles['success-message']}>
                   <p>Health record deleted successfully!</p>
                 </div>
               ) : (
                 <>
-                  <div className="delete-warning">
-                    <div className="warning-icon">⚠️</div>
-                    <p>Are you sure you want to delete this health record?</p>
-                  </div>
+                  <p>Are you sure you want to delete this health record?</p>
                   
                   {recordToDelete && (
-                    <div className="record-details">
+                    <div className={pdlSearchStyles['record-info']}>
                       <strong>{recordToDelete.first_name} {recordToDelete.last_name}</strong>
                       <br />
                       <small>This action cannot be undone.</small>
@@ -1862,7 +1874,7 @@ function PdlHealthRecordSearch() {
                   )}
                   
                   {deleteError && (
-                    <div className="delete-error">
+                    <div className={pdlSearchStyles['error-message']}>
                       <p>{deleteError}</p>
                     </div>
                   )}
@@ -1871,27 +1883,20 @@ function PdlHealthRecordSearch() {
             </div>
             
             {!deleteSuccess && (
-              <div className="delete-modal-actions">
+              <div className={pdlSearchStyles['modal-actions']}>
                 <button 
                   onClick={cancelDelete} 
-                  className="btn-cancel"
+                  className={pdlSearchStyles['btn-cancel']}
                   disabled={isDeleting}
                 >
                   Cancel
                 </button>
                 <button 
                   onClick={confirmDelete} 
-                  className="btn-confirm-delete"
+                  className={pdlSearchStyles['btn-delete']}
                   disabled={isDeleting}
                 >
-                  {isDeleting ? (
-                    <>
-                      <span className="loading-spinner"></span>
-                      Deleting...
-                    </>
-                  ) : (
-                    'Delete Record'
-                  )}
+                  {isDeleting ? 'Deleting...' : 'Delete Record'}
                 </button>
               </div>
             )}

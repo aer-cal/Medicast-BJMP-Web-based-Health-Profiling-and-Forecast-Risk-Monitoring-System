@@ -7,6 +7,7 @@ use App\Models\HealthConsult;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Log;
 
 class MedicationController extends Controller
 {
@@ -187,15 +188,24 @@ class MedicationController extends Controller
     public function getByConsultation($health_consult_id): JsonResponse
     {
         try {
+            Log::info('Fetching medications for consultation ID: ' . $health_consult_id);
+            
             $medications = Medication::where('health_consult_id', $health_consult_id)
-                ->orderBy('created_at', 'asc')
+                ->orderBy('id', 'asc') // Use 'id' instead of 'created_at' since timestamps are disabled
                 ->get();
+
+            Log::info('Found medications: ' . $medications->count());
+            Log::info('Medications data: ' . $medications->toJson());
 
             return response()->json([
                 'success' => true,
-                'data' => $medications
+                'data' => $medications,
+                'count' => $medications->count()
             ]);
         } catch (\Exception $e) {
+            Log::error('Error fetching medications: ' . $e->getMessage());
+            Log::error('Stack trace: ' . $e->getTraceAsString());
+            
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to retrieve consultation medications',
@@ -243,6 +253,85 @@ class MedicationController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to create medications',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Update medications for a consultation in batch
+     */
+    public function updateBatch(Request $request, $health_consult_id): JsonResponse
+    {
+        try {
+            $validatedData = $request->validate([
+                'health_consult_id' => 'required|integer',
+                'medications' => 'required|array|min:1',
+                'medications.*.id' => 'nullable|integer', // Allow ID for existing medications
+                'medications.*.name_of_medication' => 'required|string|max:255',
+                'medications.*.dosage' => 'required|string|max:255',
+                'medications.*.quantity' => 'nullable|integer|min:0'
+            ]);
+
+            Log::info('Batch updating medications for consultation ID: ' . $health_consult_id);
+            Log::info('New medications data: ' . json_encode($validatedData['medications']));
+
+            // Get existing medications for this consultation
+            $existingMedications = Medication::where('health_consult_id', $health_consult_id)->get()->keyBy('id');
+            Log::info('Found existing medications: ' . $existingMedications->count());
+
+            $updatedMedications = [];
+            $existingIds = [];
+
+            foreach ($validatedData['medications'] as $medicationData) {
+                $medicationData['health_consult_id'] = $health_consult_id;
+                
+                if (isset($medicationData['id']) && $medicationData['id'] && $existingMedications->has($medicationData['id'])) {
+                    // Update existing medication
+                    $medication = $existingMedications->get($medicationData['id']);
+                    unset($medicationData['id']); // Remove ID from update data
+                    $medication->update($medicationData);
+                    $existingIds[] = $medication->id;
+                    Log::info('Updated existing medication ID: ' . $medication->id);
+                } else {
+                    // Create new medication
+                    unset($medicationData['id']); // Remove null/invalid ID
+                    $medication = Medication::create($medicationData);
+                    $existingIds[] = $medication->id;
+                    Log::info('Created new medication ID: ' . $medication->id);
+                }
+                
+                $updatedMedications[] = $medication->fresh(); // Get fresh data
+            }
+
+            // Delete medications that are no longer in the list
+            $medicationsToDelete = $existingMedications->except($existingIds);
+            foreach ($medicationsToDelete as $medication) {
+                Log::info('Deleting medication ID: ' . $medication->id);
+                $medication->delete();
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Medications updated successfully',
+                'data' => $updatedMedications,
+                'count' => count($updatedMedications)
+            ]);
+
+        } catch (ValidationException $e) {
+            Log::error('Validation error in batch update: ' . json_encode($e->errors()));
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            Log::error('Error in batch medication update: ' . $e->getMessage());
+            Log::error('Stack trace: ' . $e->getTraceAsString());
+            
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update medications',
                 'error' => $e->getMessage()
             ], 500);
         }

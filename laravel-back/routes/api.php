@@ -3,7 +3,6 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\JbrInfoController;
 use App\Http\Controllers\JbrOffenseController;
 use App\Http\Controllers\HrInfoController;
 use App\Http\Controllers\HrAMedicalHistoryController;
@@ -16,10 +15,17 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\HealthConsultController;
 use App\Http\Controllers\MedicationController;
+use App\Http\Controllers\CellController;
 
 // Authentication routes
 Route::post('auth/register', [AuthController::class, 'register']);
 Route::post('auth/login', [AuthController::class, 'login']);
+Route::post('auth/login-superuser', [AuthController::class, 'loginSuperuser']);
+Route::post('auth/login-admin', [AuthController::class, 'loginAdmin']);
+
+// User management routes
+Route::get('users', [AuthController::class, 'getAllUsers']);
+Route::post('users/{id}/reset-password', [AuthController::class, 'resetUserPassword']);
 
 
 
@@ -36,13 +42,19 @@ Route::apiResource('hr-c-tb-conclusion', HrCTbConclusionController::class);
 
 
 // Health Consultation API endpoints
+Route::get('search-consultations', [HealthConsultController::class, 'searchConsultations']);
+Route::get('test-consultations', [HealthConsultController::class, 'testConsultations']);
 Route::apiResource('health-consult', HealthConsultController::class);
 Route::get('health-consult/patient/{hr_info_id}', [HealthConsultController::class, 'getByPatient']);
 
 // Medications API endpoints
 Route::apiResource('medications', MedicationController::class);
+
+// Cell Management API endpoints
+Route::apiResource('cells', CellController::class);
 Route::get('medications/consultation/{health_consult_id}', [MedicationController::class, 'getByConsultation']);
 Route::post('medications/batch', [MedicationController::class, 'storeBatch']);
+Route::put('medications/consultation/{health_consult_id}/update-batch', [MedicationController::class, 'updateBatch']);
 
 Route::get('/greeting', function () {
     return response()->json(['message' => 'Hello from Laravel!']);
@@ -58,6 +70,11 @@ Route::prefix('analytics')->group(function () {
     Route::get('activities', [AnalyticsController::class, 'getSystemActivities']);
     Route::get('facility', [AnalyticsController::class, 'getFacilityAnalytics']);
     Route::get('dashboard', [AnalyticsController::class, 'getDashboardData']);
+    Route::get('health-records-count', [AnalyticsController::class, 'getHealthRecordsCount']);
+    Route::get('general-dormitory-count', [AnalyticsController::class, 'getGeneralDormitoryCount']);
+    Route::get('isolation-count', [AnalyticsController::class, 'getIsolationCount']);
+    Route::get('hospital-count', [AnalyticsController::class, 'getHospitalCount']);
+    Route::get('daily-consultation-count', [AnalyticsController::class, 'getDailyConsultationCount']);
 });
 
 // Route to serve stored images

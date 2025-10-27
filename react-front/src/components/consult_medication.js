@@ -4,12 +4,11 @@ import styles from '../css-isolated/consult_medication.module.css';
 function ConsultMedication({ hideSystemHeader = false, formData: externalFormData, setFormData: setExternalFormData }) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [formData, setFormData] = useState(externalFormData || {
-    medications: [{ medicationName: '', dosage: '', quantity: '' }],
+    medications: [{ id: null, medicationName: '', dosage: '', quantity: '' }],
     diagnostics: '',
     referral: '',
     nodMdInitials: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
   // Close dropdown when clicking outside
@@ -64,7 +63,7 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
   const addMedication = () => {
     const newData = {
       ...formData,
-      medications: [...formData.medications, { medicationName: '', dosage: '', quantity: '' }]
+      medications: [...formData.medications, { id: null, medicationName: '', dosage: '', quantity: '' }]
     };
     setFormData(newData);
     // Sync with external state if provided
@@ -98,8 +97,6 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
       return;
     }
 
-    setIsSubmitting(true);
-    
     try {
       // API call to save consultation medication
       const response = await fetch('http://localhost:8000/api/consultation-medication', {
@@ -118,12 +115,11 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
       console.log('Consultation medication saved:', result);
       
       setSubmitSuccess(true);
-      setIsSubmitting(false);
       
       // Reset form after successful submission
       setTimeout(() => {
         setFormData({
-          medications: [{ medicationName: '', dosage: '', quantity: '' }],
+          medications: [{ id: null, medicationName: '', dosage: '', quantity: '' }],
           diagnostics: '',
           referral: '',
           nodMdInitials: ''
@@ -134,22 +130,6 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
     } catch (error) {
       console.error('Error saving consultation medication:', error);
       alert('Error saving consultation medication. Please try again.');
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleClearForm = () => {
-    const clearedData = {
-      medications: [{ medicationName: '', dosage: '', quantity: '' }],
-      diagnostics: '',
-      referral: '',
-      nodMdInitials: ''
-    };
-    setFormData(clearedData);
-    setSubmitSuccess(false);
-    // Sync with external state if provided
-    if (setExternalFormData) {
-      setExternalFormData(clearedData);
     }
   };
 

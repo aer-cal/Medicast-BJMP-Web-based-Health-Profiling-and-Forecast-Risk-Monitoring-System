@@ -11,8 +11,8 @@ class HealthConsult extends Model
 
     protected $table = 'health_consult';
     
-    // Disable timestamps if columns don't exist
-    public $timestamps = false;
+    // Enable timestamps since the table has created_at and updated_at columns
+    public $timestamps = true;
 
     protected $fillable = [
         'hr_info_id',
@@ -22,13 +22,15 @@ class HealthConsult extends Model
         'diagnosis',
         'diagnostics',
         'referral',
-        'nod_md'
+        'nod_md',
+        'is_archive'
     ];
 
     protected $casts = [
         'date' => 'date',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
+        'is_archive' => 'boolean',
     ];
 
     /**

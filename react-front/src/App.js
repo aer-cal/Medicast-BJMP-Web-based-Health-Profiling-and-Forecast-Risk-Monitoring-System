@@ -8,6 +8,11 @@ import PdlConsultationSearch from './components/pdl_consultation_search'; // New
 import ConsultWizard from './components/consultwizard';
 import ConsultSearch from './components/consult_seach';
 import Login from './components/login';
+import LoginAdmin from './components/login_admin';
+import LoginSuperuser from './components/login_superuser';
+import SuHomepage from './components/su_homepage'; // SU Homepage component
+import SaHomepage from './components/sa_homepage'; // SA Homepage component
+import ProtectedRoute from './components/ProtectedRoute'; // Route protection
 import analyticsService from './services/analyticsService';
 
 function FrontPage() {
@@ -22,7 +27,12 @@ function FrontPage() {
     ageDistribution: null,
     genderDistribution: null,
     activities: null,
-    facility: null
+    facility: null,
+    healthRecordsCount: null,
+    generalDormitoryCount: null,
+    isolationCount: null,
+    hospitalCount: null,
+    dailyConsultationCount: null
   });
   const [loading, setLoading] = React.useState(true);
 
@@ -39,23 +49,66 @@ function FrontPage() {
       try {
         setLoading(true);
         
-        // Load data in parallel for better performance
-        const [dashboardData, ageData, genderData] = await Promise.all([
-          analyticsService.getDashboardData(),
-          analyticsService.getAgeDistribution(),
-          analyticsService.getGenderDistribution()
-        ]);
+        // Load core dashboard data first
+        const dashboardData = await analyticsService.getDashboardData();
+        const ageData = await analyticsService.getAgeDistribution();
+        const genderData = await analyticsService.getGenderDistribution();
         
-        setAnalyticsData({
+        // Set initial data
+        console.log('Dashboard data loaded:', dashboardData);
+        setAnalyticsData(prev => ({
+          ...prev,
           kpis: dashboardData.kpis,
           demographics: dashboardData.demographics,
           ageDistribution: ageData,
           genderDistribution: genderData,
           activities: dashboardData.activities,
           facility: dashboardData.facility
-        });
+        }));
+        
+        // Load additional count data with individual error handling
+        const loadAdditionalData = async () => {
+          try {
+            const healthRecordsCount = await analyticsService.getHealthRecordsCount();
+            setAnalyticsData(prev => ({ ...prev, healthRecordsCount }));
+          } catch (error) {
+            console.warn('Failed to load health records count:', error);
+          }
+          
+          try {
+            const dailyConsultationCount = await analyticsService.getDailyConsultationCount();
+            setAnalyticsData(prev => ({ ...prev, dailyConsultationCount }));
+          } catch (error) {
+            console.warn('Failed to load daily consultation count:', error);
+          }
+          
+          try {
+            const generalDormitoryCount = await analyticsService.getGeneralDormitoryCount();
+            setAnalyticsData(prev => ({ ...prev, generalDormitoryCount }));
+          } catch (error) {
+            console.warn('Failed to load general dormitory count:', error);
+          }
+          
+          try {
+            const isolationCount = await analyticsService.getIsolationCount();
+            setAnalyticsData(prev => ({ ...prev, isolationCount }));
+          } catch (error) {
+            console.warn('Failed to load isolation count:', error);
+          }
+          
+          try {
+            const hospitalCount = await analyticsService.getHospitalCount();
+            setAnalyticsData(prev => ({ ...prev, hospitalCount }));
+          } catch (error) {
+            console.warn('Failed to load hospital count:', error);
+          }
+        };
+        
+        // Load additional data after core data is set
+        await loadAdditionalData();
+        
       } catch (error) {
-        console.error('Failed to load analytics data:', error);
+        console.error('Failed to load core analytics data:', error);
         // Keep default values if API fails
       } finally {
         setLoading(false);
@@ -88,6 +141,34 @@ function FrontPage() {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [isDropdownOpen]);
+
+  // Test function for debugging - accessible from browser console
+  React.useEffect(() => {
+    window.testAnalyticsAPI = async () => {
+      console.log('Testing Analytics API endpoints...');
+      try {
+        console.log('Testing KPIs...');
+        const kpis = await analyticsService.getKpis();
+        console.log('KPIs result:', kpis);
+        
+        console.log('Testing Health Records Count...');
+        const healthRecords = await analyticsService.getHealthRecordsCount();
+        console.log('Health Records result:', healthRecords);
+        
+        console.log('Testing Daily Consultation Count...');
+        const consultations = await analyticsService.getDailyConsultationCount();
+        console.log('Daily Consultation result:', consultations);
+        
+        console.log('Testing General Dormitory Count...');
+        const dormitory = await analyticsService.getGeneralDormitoryCount();
+        console.log('Dormitory result:', dormitory);
+        
+        console.log('Current analytics data:', analyticsData);
+      } catch (error) {
+        console.error('API test failed:', error);
+      }
+    };
+  }, [analyticsData]);
 
   return (
     <div className="system-app">
@@ -254,33 +335,6 @@ function FrontPage() {
 
           {/* Key Performance Indicators */}
           <div className="kpi-grid">
-            <div className="kpi-card primary">
-              <div className="kpi-header">
-                <div className="kpi-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
-                    <path d="M23 21V19C23 18.1645 22.7155 17.3541 22.2094 16.7007C21.7033 16.0473 20.9941 15.5899 20.2 15.4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
-                <div className="kpi-trend">
-                  <span className={`trend-value ${analyticsData.kpis?.totalPopulation?.trendDirection || 'neutral'}`}>
-                    {analyticsData.kpis?.totalPopulation?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.totalPopulation?.trend || 0}%
-                  </span>
-                </div>
-              </div>
-              <div className="kpi-content">
-                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.totalPopulation?.value || 0)}</div>
-                <div className="kpi-label">Total Population</div>
-                <div className="kpi-sublabel">Current inmates in facility</div>
-              </div>
-              <div className="kpi-chart">
-                <div className="mini-chart">
-                  <div className="chart-line" style={{background: 'linear-gradient(90deg, rgba(59,130,246,0.3) 0%, rgba(59,130,246,1) 100%)'}}></div>
-                </div>
-              </div>
-            </div>
-
             <div className="kpi-card secondary">
               <div className="kpi-header">
                 <div className="kpi-icon">
@@ -289,15 +343,37 @@ function FrontPage() {
                   </svg>
                 </div>
                 <div className="kpi-trend">
-                  <span className={`trend-value ${analyticsData.kpis?.healthRecords?.trendDirection || 'neutral'}`}>
-                    {analyticsData.kpis?.healthRecords?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.healthRecords?.trend || 0}%
+                  <span className={`trend-value ${
+                    (analyticsData.healthRecordsCount?.data?.trendDirection) || 
+                    (analyticsData.kpis?.healthRecords?.trendDirection) || 
+                    'neutral'
+                  }`}>
+                    {
+                      analyticsData.healthRecordsCount?.data?.growthTrend !== undefined ? 
+                        (analyticsData.healthRecordsCount.data.growthTrend >= 0 ? '+' : '') + analyticsData.healthRecordsCount.data.growthTrend :
+                      analyticsData.kpis?.healthRecords?.trend !== undefined ?
+                        (analyticsData.kpis.healthRecords.trend >= 0 ? '+' : '') + analyticsData.kpis.healthRecords.trend :
+                        '0'
+                    }%
                   </span>
                 </div>
               </div>
               <div className="kpi-content">
-                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.healthRecords?.value || 0)}</div>
+                <div className="kpi-value">
+                  {loading ? '...' : 
+                    analyticsData.healthRecordsCount?.data?.total || 
+                    analyticsData.kpis?.healthRecords?.value || 
+                    0
+                  }
+                </div>
                 <div className="kpi-label">Health Records</div>
-                <div className="kpi-sublabel">Medical assessments completed</div>
+                <div className="kpi-sublabel">
+                  {loading ? 'Loading...' : 
+                    analyticsData.healthRecordsCount?.data ? 
+                      `Total records in hr_info table (${analyticsData.healthRecordsCount.data.thisMonth} this month)` :
+                      'Medical assessments completed'
+                  }
+                </div>
               </div>
               <div className="kpi-chart">
                 <div className="mini-chart">
@@ -316,15 +392,37 @@ function FrontPage() {
                   </svg>
                 </div>
                 <div className="kpi-trend">
-                  <span className={`trend-value ${analyticsData.kpis?.dailyBookings?.trendDirection || 'neutral'}`}>
-                    {analyticsData.kpis?.dailyBookings?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.dailyBookings?.trend || 0}%
+                  <span className={`trend-value ${
+                    (analyticsData.dailyConsultationCount?.data?.trendDirection) || 
+                    (analyticsData.kpis?.dailyConsultation?.trendDirection) || 
+                    'neutral'
+                  }`}>
+                    {
+                      analyticsData.dailyConsultationCount?.data?.growthTrend !== undefined ? 
+                        (analyticsData.dailyConsultationCount.data.growthTrend >= 0 ? '+' : '') + analyticsData.dailyConsultationCount.data.growthTrend :
+                      analyticsData.kpis?.dailyConsultation?.trend !== undefined ?
+                        (analyticsData.kpis.dailyConsultation.trend >= 0 ? '+' : '') + analyticsData.kpis.dailyConsultation.trend :
+                        '0'
+                    }%
                   </span>
                 </div>
               </div>
               <div className="kpi-content">
-                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.dailyBookings?.value || 0)}</div>
-                <div className="kpi-label">Daily Bookings</div>
-                <div className="kpi-sublabel">New admissions today</div>
+                <div className="kpi-value">
+                  {loading ? '...' : 
+                    analyticsData.dailyConsultationCount?.data?.total || 
+                    analyticsData.kpis?.dailyConsultation?.value || 
+                    0
+                  }
+                </div>
+                <div className="kpi-label">Daily Consultation</div>
+                <div className="kpi-sublabel">
+                  {loading ? 'Loading...' : 
+                    analyticsData.dailyConsultationCount?.data ? 
+                      `Total consultations in health_consult table (${analyticsData.dailyConsultationCount.data.today} today)` :
+                      'Health consultations today'
+                  }
+                </div>
               </div>
               <div className="kpi-chart">
                 <div className="mini-chart">
@@ -342,15 +440,37 @@ function FrontPage() {
                   </svg>
                 </div>
                 <div className="kpi-trend">
-                  <span className={`trend-value ${analyticsData.kpis?.generalDormitory?.trendDirection || 'neutral'}`}>
-                    {analyticsData.kpis?.generalDormitory?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.generalDormitory?.trend || 0}%
+                  <span className={`trend-value ${
+                    (analyticsData.generalDormitoryCount?.data?.trendDirection) || 
+                    (analyticsData.kpis?.generalDormitory?.trendDirection) || 
+                    'neutral'
+                  }`}>
+                    {
+                      analyticsData.generalDormitoryCount?.data?.growthTrend !== undefined ? 
+                        (analyticsData.generalDormitoryCount.data.growthTrend >= 0 ? '+' : '') + analyticsData.generalDormitoryCount.data.growthTrend :
+                      analyticsData.kpis?.generalDormitory?.trend !== undefined ?
+                        (analyticsData.kpis.generalDormitory.trend >= 0 ? '+' : '') + analyticsData.kpis.generalDormitory.trend :
+                        '0'
+                    }%
                   </span>
                 </div>
               </div>
               <div className="kpi-content">
-                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.generalDormitory?.value || 0)}</div>
+                <div className="kpi-value">
+                  {loading ? '...' : 
+                    analyticsData.generalDormitoryCount?.data?.total || 
+                    analyticsData.kpis?.generalDormitory?.value || 
+                    0
+                  }
+                </div>
                 <div className="kpi-label">General Dormitory</div>
-                <div className="kpi-sublabel">Inmates in general housing</div>
+                <div className="kpi-sublabel">
+                  {loading ? 'Loading...' : 
+                    analyticsData.generalDormitoryCount?.data ? 
+                      `Total dorm recommendations (${analyticsData.generalDormitoryCount.data.thisMonth} this month)` :
+                      'Inmates in general housing'
+                  }
+                </div>
               </div>
               <div className="kpi-chart">
                 <div className="mini-chart">
@@ -369,15 +489,37 @@ function FrontPage() {
                   </svg>
                 </div>
                 <div className="kpi-trend">
-                  <span className={`trend-value ${analyticsData.kpis?.isolation?.trendDirection || 'neutral'}`}>
-                    {analyticsData.kpis?.isolation?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.isolation?.trend || 0}%
+                  <span className={`trend-value ${
+                    (analyticsData.isolationCount?.data?.trendDirection) || 
+                    (analyticsData.kpis?.isolation?.trendDirection) || 
+                    'neutral'
+                  }`}>
+                    {
+                      analyticsData.isolationCount?.data?.growthTrend !== undefined ? 
+                        (analyticsData.isolationCount.data.growthTrend >= 0 ? '+' : '') + analyticsData.isolationCount.data.growthTrend :
+                      analyticsData.kpis?.isolation?.trend !== undefined ?
+                        (analyticsData.kpis.isolation.trend >= 0 ? '+' : '') + analyticsData.kpis.isolation.trend :
+                        '0'
+                    }%
                   </span>
                 </div>
               </div>
               <div className="kpi-content">
-                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.isolation?.value || 0)}</div>
+                <div className="kpi-value">
+                  {loading ? '...' : 
+                    analyticsData.isolationCount?.data?.total || 
+                    analyticsData.kpis?.isolation?.value || 
+                    0
+                  }
+                </div>
                 <div className="kpi-label">Isolation</div>
-                <div className="kpi-sublabel">Inmates in isolation cells</div>
+                <div className="kpi-sublabel">
+                  {loading ? 'Loading...' : 
+                    analyticsData.isolationCount?.data ? 
+                      `Total isolation recommendations (${analyticsData.isolationCount.data.thisMonth} this month)` :
+                      'Inmates in isolation cells'
+                  }
+                </div>
               </div>
               <div className="kpi-chart">
                 <div className="mini-chart">
@@ -395,15 +537,37 @@ function FrontPage() {
                   </svg>
                 </div>
                 <div className="kpi-trend">
-                  <span className={`trend-value ${analyticsData.kpis?.hospital?.trendDirection || 'neutral'}`}>
-                    {analyticsData.kpis?.hospital?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.hospital?.trend || 0}%
+                  <span className={`trend-value ${
+                    (analyticsData.hospitalCount?.data?.trendDirection) || 
+                    (analyticsData.kpis?.hospital?.trendDirection) || 
+                    'neutral'
+                  }`}>
+                    {
+                      analyticsData.hospitalCount?.data?.growthTrend !== undefined ? 
+                        (analyticsData.hospitalCount.data.growthTrend >= 0 ? '+' : '') + analyticsData.hospitalCount.data.growthTrend :
+                      analyticsData.kpis?.hospital?.trend !== undefined ?
+                        (analyticsData.kpis.hospital.trend >= 0 ? '+' : '') + analyticsData.kpis.hospital.trend :
+                        '0'
+                    }%
                   </span>
                 </div>
               </div>
               <div className="kpi-content">
-                <div className="kpi-value">{loading ? '...' : (analyticsData.kpis?.hospital?.value || 0)}</div>
+                <div className="kpi-value">
+                  {loading ? '...' : 
+                    analyticsData.hospitalCount?.data?.total || 
+                    analyticsData.kpis?.hospital?.value || 
+                    0
+                  }
+                </div>
                 <div className="kpi-label">Hospital</div>
-                <div className="kpi-sublabel">Inmates in medical facility</div>
+                <div className="kpi-sublabel">
+                  {loading ? 'Loading...' : 
+                    analyticsData.hospitalCount?.data ? 
+                      `Total hospital recommendations (${analyticsData.hospitalCount.data.thisMonth} this month)` :
+                      'Inmates in medical facility'
+                  }
+                </div>
               </div>
               <div className="kpi-chart">
                 <div className="mini-chart">
@@ -537,13 +701,13 @@ function FrontPage() {
                       <div className="stat-item">
                         <span className="stat-label">Total Male</span>
                         <span className="stat-value male">
-                          {analyticsData.genderDistribution?.distribution?.male?.count || 563}
+                          {analyticsData.genderDistribution?.summary?.totalMale || analyticsData.genderDistribution?.distribution?.male?.count || 563}
                         </span>
                       </div>
                       <div className="stat-item">
                         <span className="stat-label">Total Female</span>
                         <span className="stat-value female">
-                          {analyticsData.genderDistribution?.distribution?.female?.count || 159}
+                          {analyticsData.genderDistribution?.summary?.totalFemale || analyticsData.genderDistribution?.distribution?.female?.count || 159}
                         </span>
                       </div>
                       <div className="stat-item">
@@ -558,72 +722,6 @@ function FrontPage() {
               </div>
             </div>
 
-            {/* System Activity Timeline */}
-            <div className="analytics-card activity-timeline">
-              <div className="card-header">
-                <h3>System Activity</h3>
-                <p className="chart-subtitle">Real-time operations monitoring</p>
-                <button className="auto-refresh">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M23 4V10H17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M20.49 15C19.9828 16.8412 18.8504 18.4205 17.3214 19.4721C15.7923 20.5237 13.9730 20.9762 12.1654 20.7513C10.3578 20.5264 8.6902 19.6394 7.46249 18.2417C6.23477 16.8441 5.53693 15.0296 5.49075 13.1411C5.44457 11.2525 6.05282 9.40588 7.21431 7.94374C8.3758 6.48159 10.0026 5.49492 11.7913 5.15195C13.5801 4.80898 15.4221 5.12842 17.0166 6.05711C18.6112 6.98581 19.8505 8.46225 20.49 10.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Auto-refresh
-                </button>
-              </div>
-              <div className="timeline-container">
-                <div className="timeline-items">
-                  <div className="timeline-item priority-high">
-                    <div className="timeline-marker"></div>
-                    <div className="timeline-content">
-                      <div className="activity-header">
-                        <span className="activity-type">New Booking</span>
-                        <span className="activity-time">5 min ago</span>
-                      </div>
-                      <div className="activity-description">John Doe - Case #2024-0156</div>
-                      <div className="activity-details">Charge: Theft • Location: Block A</div>
-                    </div>
-                  </div>
-                  <div className="timeline-item priority-medium">
-                    <div className="timeline-marker"></div>
-                    <div className="timeline-content">
-                      <div className="activity-header">
-                        <span className="activity-type">Health Update</span>
-                        <span className="activity-time">12 min ago</span>
-                      </div>
-                      <div className="activity-description">Medical examination completed</div>
-                      <div className="activity-details">Patient: Jane Smith • Status: Cleared</div>
-                    </div>
-                  </div>
-                  <div className="timeline-item priority-low">
-                    <div className="timeline-marker"></div>
-                    <div className="timeline-content">
-                      <div className="activity-header">
-                        <span className="activity-type">Release</span>
-                        <span className="activity-time">25 min ago</span>
-                      </div>
-                      <div className="activity-description">Inmate released</div>
-                      <div className="activity-details">Case #2024-0142 • Duration: 30 days</div>
-                    </div>
-                  </div>
-                  <div className="timeline-item priority-low">
-                    <div className="timeline-marker"></div>
-                    <div className="timeline-content">
-                      <div className="activity-header">
-                        <span className="activity-type">System Access</span>
-                        <span className="activity-time">1 hour ago</span>
-                      </div>
-                      <div className="activity-description">Officer Martinez logged in</div>
-                      <div className="activity-details">Session: Active • Location: Station 3</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-
-
-
           </div>
         </main>
       </div>
@@ -636,15 +734,96 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<FrontPage />} />
+        {/* Public Routes - No authentication required */}
         <Route path="/login" element={<Login />} />
-        <Route path="/dashboard" element={<FrontPage />} />
-        <Route path="/pdl-health-record" element={<PDLHealthRecord />} />
-        <Route path="/pdl-health-wizard" element={<HRWizard />} />
-        <Route path="/pdl-health-record-search" element={<PdlHealthRecordSearch />} />
-        <Route path="/pdl-consultation-search" element={<PdlConsultationSearch />} />
-        <Route path="/health-consultation" element={<ConsultWizard />} />
-        <Route path="/consultation-search" element={<ConsultSearch />} />
+        <Route path="/login-admin" element={<LoginAdmin />} />
+        <Route path="/login-superuser" element={<LoginSuperuser />} />
+
+        {/* Superuser ONLY Routes - Only superusers can access */}
+        <Route 
+          path="/su-homepage" 
+          element={
+            <ProtectedRoute requiredRole="superuser" redirectTo="/login-superuser">
+              <SuHomepage />
+            </ProtectedRoute>
+          } 
+        />
+
+        {/* Admin ONLY Routes - Only admins can access */}
+        <Route 
+          path="/sa-homepage" 
+          element={
+            <ProtectedRoute requiredRole="admin" redirectTo="/login-admin">
+              <SaHomepage />
+            </ProtectedRoute>
+          } 
+        />
+
+        {/* Regular User Routes - Requires any authentication, but NOT superuser or admin */}
+        <Route 
+          path="/" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <FrontPage />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/dashboard" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <FrontPage />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/pdl-health-record" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <PDLHealthRecord />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/pdl-health-wizard" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <HRWizard />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/pdl-health-record-search" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <PdlHealthRecordSearch />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/pdl-consultation-search" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <PdlConsultationSearch />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/health-consultation" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <ConsultWizard />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/consultation-search" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <ConsultSearch />
+            </ProtectedRoute>
+          } 
+        />
       </Routes>
     </Router>
   );

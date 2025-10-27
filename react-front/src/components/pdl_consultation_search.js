@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { FaUser, FaSearch, FaArrowLeft, FaEye, FaEdit, FaTrash, FaFileExport, FaUserMd, FaCalendarAlt, FaClock, FaSignOutAlt } from 'react-icons/fa';
 import styles from '../css-isolated/pdl_consultation_search.module.css';
 
 function PdlConsultationSearch() {
@@ -9,6 +10,7 @@ function PdlConsultationSearch() {
   const [showViewModal, setShowViewModal] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState(null);
   const [isModalLoading, setIsModalLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [recordToDelete, setRecordToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -22,6 +24,21 @@ function PdlConsultationSearch() {
     middleName: '',
     akaNickname: ''
   });
+
+  // Helper function to calculate age from date of birth
+  const calculateAge = (dateOfBirth) => {
+    if (!dateOfBirth) return 'N/A';
+    const today = new Date();
+    const birthDate = new Date(dateOfBirth);
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    
+    return age;
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -69,34 +86,70 @@ function PdlConsultationSearch() {
     setIsLoading(true);
     
     try {
-      // Simulate API call for consultation search
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      // Build search parameters
+      const searchParams = new URLSearchParams();
       
-      // Mock consultation data
-      const mockResults = [
-        {
-          id: 1,
-          patientName: 'Juan Dela Cruz',
-          consultationDate: '2024-10-01',
-          consultationType: 'General Checkup',
-          doctor: 'Dr. Maria Santos',
-          status: 'Completed',
-          chief_complaint: 'Headache and fever'
+      if (searchData.lastName.trim()) {
+        searchParams.append('last_name', searchData.lastName.trim());
+      }
+      if (searchData.firstName.trim()) {
+        searchParams.append('first_name', searchData.firstName.trim());
+      }
+      if (searchData.middleName.trim()) {
+        searchParams.append('middle_name', searchData.middleName.trim());
+      }
+      if (searchData.akaNickname.trim()) {
+        searchParams.append('alias_nickname', searchData.akaNickname.trim());
+      }
+      if (searchData.consultationDate) {
+        searchParams.append('consultation_date', searchData.consultationDate);
+      }
+
+      // Make API call to search consultations
+      const response = await fetch(`http://localhost:8000/api/search-consultations?${searchParams.toString()}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
         },
-        {
-          id: 2,
-          patientName: 'Maria Garcia',
-          consultationDate: '2024-10-02',
-          consultationType: 'Follow-up',
-          doctor: 'Dr. Juan Rodriguez',
-          status: 'Pending',
-          chief_complaint: 'Cough and cold'
-        }
-      ];
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
       
-      setSearchResults(mockResults);
+      if (data.success) {
+        // Transform the data to match our component structure
+        const transformedResults = data.consultations.map(consultation => ({
+          id: consultation.id,
+          patientName: `${consultation.hr_info?.first_name || ''} ${consultation.hr_info?.middle_name || ''} ${consultation.hr_info?.last_name || ''}`.trim(),
+          lastName: consultation.hr_info?.last_name || 'N/A',
+          firstName: consultation.hr_info?.first_name || 'N/A',
+          middleName: consultation.hr_info?.middle_name || 'N/A',
+          akaNickname: consultation.hr_info?.alias_nickname || 'N/A',
+          consultationDate: consultation.date,
+          consultationType: consultation.cell_dorm || 'General',
+          doctor: consultation.nod_md || 'N/A',
+          status: consultation.is_archive ? 'Archived' : 'Active',
+          chief_complaint: consultation.chief_complaint || 'N/A',
+          diagnosis: consultation.diagnosis || 'N/A',
+          diagnostics: consultation.diagnostics || 'N/A',
+          referral: consultation.referral || 'N/A'
+        }));
+        
+        setSearchResults(transformedResults);
+      } else {
+        console.error('Search failed:', data.message);
+        setSearchResults([]);
+      }
     } catch (error) {
       console.error('Search error:', error);
+      setSearchResults([]);
+      
+      // Show user-friendly error message
+      alert('Failed to search consultations. Please check your connection and try again.');
     } finally {
       setIsLoading(false);
     }
@@ -108,9 +161,84 @@ function PdlConsultationSearch() {
     setIsModalLoading(true);
     
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      console.log('Fetching medications for consultation ID:', record.id);
+      console.log('Full record data:', record);
+      
+      // Fetch medications using the correct Laravel API endpoint
+      const medicationsResponse = await fetch(`http://localhost:8000/api/medications/consultation/${record.id}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+      });
+      
+      console.log('Medications API URL:', `http://localhost:8000/api/medications/consultation/${record.id}`);
+
+      let medications = [];
+      if (medicationsResponse.ok) {
+        const medicationsData = await medicationsResponse.json();
+        console.log('Raw medications response:', medicationsData); // Debug log
+        console.log('Response type:', typeof medicationsData); // Debug log
+        console.log('Is array?', Array.isArray(medicationsData)); // Debug log
+        
+        // Handle different response structures
+        if (Array.isArray(medicationsData)) {
+          medications = medicationsData;
+          console.log('Using direct array, length:', medications.length);
+        } else if (medicationsData.success && medicationsData.data) {
+          medications = medicationsData.data;
+          console.log('Using success.data, length:', medications.length);
+        } else if (medicationsData.success && medicationsData.medications) {
+          medications = medicationsData.medications;
+          console.log('Using success.medications, length:', medications.length);
+        } else if (medicationsData.data) {
+          medications = medicationsData.data;
+          console.log('Using data property, length:', medications.length);
+        } else {
+          console.log('Unknown response structure, trying to use as is');
+          medications = medicationsData;
+        }
+        
+        console.log('Final medications array:', medications);
+        console.log('Final medications length:', medications ? medications.length : 'undefined');
+      } else {
+        console.log('Medications endpoint returned:', medicationsResponse.status);
+        
+        // Try to get error details
+        try {
+          const errorData = await medicationsResponse.text();
+          console.log('Error response body:', errorData);
+        } catch (e) {
+          console.log('Could not read error response');
+        }
+        
+        // For now, let's try a direct database approach - add some sample data for testing
+        console.log('Using fallback: checking for existing medications in record');
+        if (record.medications) {
+          medications = record.medications;
+        }
+      }
+      
+      // Create complete record with medications
+      const completeRecord = {
+        ...record,
+        medications: medications,
+        created_at: record.created_at,
+        updated_at: record.updated_at,
+        cell_dorm: record.consultationType !== 'General' ? record.consultationType : record.cell_dorm,
+        nod_md: record.doctor !== 'N/A' ? record.doctor : record.nod_md
+      };
+      
+      console.log('Complete record with medications:', completeRecord); // Debug log
+      console.log('Medications in complete record:', completeRecord.medications);
+      console.log('Medications length in complete record:', completeRecord.medications ? completeRecord.medications.length : 'undefined');
+      setSelectedRecord(completeRecord);
+      
     } catch (error) {
-      console.error('Error loading record:', error);
+      console.error('Error loading consultation details:', error);
+      // Use the original record if API call fails
+      setSelectedRecord(record);
     } finally {
       setIsModalLoading(false);
     }
@@ -122,12 +250,80 @@ function PdlConsultationSearch() {
   };
 
   const handleUpdate = async (record) => {
-    navigate('/pdl-consultation-form', { 
-      state: { 
-        consultationData: record,
-        mode: 'update'
+    setIsModalLoading(true);
+    try {
+      console.log('Fetching complete consultation data for update, ID:', record.id);
+      console.log('Record data:', record);
+      
+      // First, fetch the consultation details
+      const consultationResponse = await fetch(`http://localhost:8000/api/health-consult/${record.id}`);
+      if (!consultationResponse.ok) {
+        throw new Error(`Failed to fetch consultation data: ${consultationResponse.status}`);
       }
-    });
+      const consultationResponseData = await consultationResponse.json();
+      console.log('Consultation response:', consultationResponseData);
+      
+      if (!consultationResponseData.success) {
+        throw new Error('Consultation API returned error: ' + consultationResponseData.message);
+      }
+      
+      // Extract the actual consultation data
+      const consultationData = consultationResponseData.data;
+      
+      // The consultation should already include medications from the updated show method
+      // But we can still fetch them separately as a fallback
+      let medications = consultationData.medications || [];
+      
+      if (medications.length === 0) {
+        // Fallback: fetch medications separately if not included
+        const medicationsResponse = await fetch(`http://localhost:8000/api/medications/consultation/${record.id}`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json',
+          },
+        });
+
+        if (medicationsResponse.ok) {
+          const medicationsData = await medicationsResponse.json();
+          if (medicationsData.success && medicationsData.data) {
+            medications = medicationsData.data;
+          }
+        }
+      }
+      
+      // Combine all data - the consultation should now have complete patient info
+      const completeConsultationData = {
+        ...consultationData,
+        medications: medications,
+        // Ensure we have all patient information (should already be in consultationData now)
+        patientName: consultationData.patientName || record.patientName,
+        lastName: consultationData.lastName || record.lastName,
+        firstName: consultationData.firstName || record.firstName,
+        middleName: consultationData.middleName || record.middleName,
+        akaNickname: consultationData.akaNickname || record.akaNickname || record.aka,
+        date_of_birth: consultationData.date_of_birth || record.date_of_birth,
+        hr_info_id: consultationData.hr_info_id || record.hr_info_id
+      };
+      
+      console.log('Complete consultation data for editing:', completeConsultationData);
+      console.log('Medications included:', completeConsultationData.medications);
+      
+      // Navigate to consultation wizard with the complete data and edit mode
+      navigate('/health-consultation', { 
+        state: { 
+          mode: 'edit',
+          recordId: record.id,
+          consultationData: completeConsultationData,
+          initialData: completeConsultationData
+        }
+      });
+    } catch (error) {
+      console.error('Error fetching consultation record for update:', error);
+      alert('Failed to load consultation data for editing. Please try again.');
+    } finally {
+      setIsModalLoading(false);
+    }
   };
 
   const handleDelete = (record) => {
@@ -175,9 +371,14 @@ function PdlConsultationSearch() {
       lastName: '',
       firstName: '',
       middleName: '',
-      akaNickname: ''
+      akaNickname: '',
+      consultationDate: ''
     });
+    setSelectedMonth('');
+    setSelectedDay('');
+    setSelectedYear('');
     setSearchResults([]);
+    setShowDatePicker(false);
   };
 
   const formatTime = (date) => {
@@ -196,6 +397,92 @@ function PdlConsultationSearch() {
       month: 'long',
       day: 'numeric'
     });
+  };
+
+  // Helper functions for date picker
+  const months = [
+    { value: '01', label: 'January' },
+    { value: '02', label: 'February' },
+    { value: '03', label: 'March' },
+    { value: '04', label: 'April' },
+    { value: '05', label: 'May' },
+    { value: '06', label: 'June' },
+    { value: '07', label: 'July' },
+    { value: '08', label: 'August' },
+    { value: '09', label: 'September' },
+    { value: '10', label: 'October' },
+    { value: '11', label: 'November' },
+    { value: '12', label: 'December' }
+  ];
+
+  const getDaysInMonth = (month, year) => {
+    if (!month || !year) return 31;
+    return new Date(year, month, 0).getDate();
+  };
+
+  const generateYears = () => {
+    const currentYear = new Date().getFullYear();
+    const years = [];
+    for (let year = currentYear; year >= currentYear - 50; year--) {
+      years.push(year);
+    }
+    return years;
+  };
+
+  const handleDateChange = (type, value) => {
+    if (type === 'month') {
+      setSelectedMonth(value);
+      // Reset day if it's invalid for the new month
+      if (selectedDay && selectedYear) {
+        const daysInMonth = getDaysInMonth(parseInt(value), parseInt(selectedYear));
+        if (parseInt(selectedDay) > daysInMonth) {
+          setSelectedDay('');
+        }
+      }
+    } else if (type === 'day') {
+      setSelectedDay(value);
+    } else if (type === 'year') {
+      setSelectedYear(value);
+      // Reset day if it's invalid for the new year
+      if (selectedDay && selectedMonth) {
+        const daysInMonth = getDaysInMonth(parseInt(selectedMonth), parseInt(value));
+        if (parseInt(selectedDay) > daysInMonth) {
+          setSelectedDay('');
+        }
+      }
+    }
+  };
+
+  const confirmDateSelection = () => {
+    if (selectedMonth && selectedDay && selectedYear) {
+      const dateString = `${selectedYear}-${selectedMonth.padStart(2, '0')}-${selectedDay.padStart(2, '0')}`;
+      setSearchData(prev => ({
+        ...prev,
+        consultationDate: dateString
+      }));
+    }
+    setShowDatePicker(false);
+  };
+
+  const clearDateSelection = () => {
+    setSelectedMonth('');
+    setSelectedDay('');
+    setSelectedYear('');
+    setSearchData(prev => ({
+      ...prev,
+      consultationDate: ''
+    }));
+  };
+
+  const openDatePicker = () => {
+    // Pre-populate with existing date if available
+    if (searchData.consultationDate) {
+      const date = new Date(searchData.consultationDate);
+      setSelectedMonth((date.getMonth() + 1).toString().padStart(2, '0'));
+      setSelectedDay(date.getDate().toString().padStart(2, '0'));
+      setSelectedYear(date.getFullYear().toString());
+    }
+    setShowDatePicker(true);
   };
 
   return (
@@ -376,16 +663,27 @@ function PdlConsultationSearch() {
                   />
                 </div>
               </div>
+
+              <div className={styles.inputGroup}>
+                <div className={styles.inputIcon}>
+                  <FaCalendarAlt />
+                </div>
+                <div className={styles.inputWrapper}>
+                  <label className={styles.inputLabel}>Consultation Date</label>
+                  <input
+                    type="text"
+                    name="consultationDate"
+                    value={searchData.consultationDate ? new Date(searchData.consultationDate).toLocaleDateString() : ''}
+                    onClick={openDatePicker}
+                    className={`${styles.searchInput} ${styles.datePickerInput}`}
+                    placeholder="Select consultation date"
+                    readOnly
+                  />
+                </div>
+              </div>
             </div>
 
             <div className={styles.searchActions}>
-              <button
-                type="button"
-                className={styles.clearButton}
-                onClick={clearForm}
-              >
-                Clear
-              </button>
               <button
                 type="submit"
                 className={styles.searchButton}
@@ -405,6 +703,13 @@ function PdlConsultationSearch() {
                     Search Records
                   </>
                 )}
+              </button>
+              <button
+                type="button"
+                className={styles.clearButton}
+                onClick={clearForm}
+              >
+                Clear
               </button>
             </div>
           </form>
@@ -431,23 +736,39 @@ function PdlConsultationSearch() {
                 <table className={styles.resultsTable}>
                   <thead>
                     <tr className={styles.tableHeader}>
-                      <th className={styles.tableCell}>Patient Name</th>
-                      <th className={styles.tableCell}>Consultation Date</th>
-                      <th className={styles.tableCell}>Type</th>
-                      <th className={styles.tableCell}>Doctor</th>
-                      <th className={styles.tableCell}>Status</th>
-                      <th className={styles.tableCell}>Chief Complaint</th>
+                      <th className={styles.tableCell}>Patient</th>
+                      <th className={styles.tableCell}>Last Name</th>
+                      <th className={styles.tableCell}>First Name</th>
+                      <th className={styles.tableCell}>Middle Name</th>
+                      <th className={styles.tableCell}>AKA</th>
+                      <th className={styles.tableCell}>Date</th>
                       <th className={styles.tableCell}>Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {searchResults.map((record, index) => (
                       <tr key={record.id} className={styles.tableRow}>
-                        <td className={`${styles.tableCell} ${styles.patientCell}`}>
-                          <div className={styles.patientAvatar}>
-                            {record.patientName.split(' ').map(n => n[0]).join('')}
+                        <td className={styles.tableCell}>
+                          <div className={styles.patientCell}>
+                            <div className={styles.patientAvatar}>
+                              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              </svg>
+                            </div>
                           </div>
-                          <span className={styles.cellText}>{record.patientName}</span>
+                        </td>
+                        <td className={styles.tableCell}>
+                          <span className={styles.cellText}>{record.lastName || 'N/A'}</span>
+                        </td>
+                        <td className={styles.tableCell}>
+                          <span className={styles.cellText}>{record.firstName || 'N/A'}</span>
+                        </td>
+                        <td className={styles.tableCell}>
+                          <span className={styles.cellText}>{record.middleName || 'N/A'}</span>
+                        </td>
+                        <td className={styles.tableCell}>
+                          <span className={styles.cellText}>{record.akaNickname || 'N/A'}</span>
                         </td>
                         <td className={styles.tableCell}>
                           <svg width={14} height={14} style={{ marginRight: '8px', color: '#60a5fa' }} viewBox="0 0 24 24" fill="currentColor">
@@ -455,14 +776,6 @@ function PdlConsultationSearch() {
                           </svg>
                           {new Date(record.consultationDate).toLocaleDateString()}
                         </td>
-                        <td className={styles.tableCell}>{record.consultationType}</td>
-                        <td className={styles.tableCell}>{record.doctor}</td>
-                        <td className={styles.tableCell}>
-                          <span className={`${styles.statusBadge} ${styles[`status${record.status}`]}`}>
-                            {record.status}
-                          </span>
-                        </td>
-                        <td className={styles.tableCell}>{record.chief_complaint}</td>
                         <td className={styles.tableCell}>
                           <div className={styles.actionButtons}>
                             <button
@@ -470,27 +783,21 @@ function PdlConsultationSearch() {
                               onClick={() => handleView(record)}
                               title="View Details"
                             >
-                              <svg width={14} height={14} viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
-                              </svg>
+                              <FaEye size={14} />
                             </button>
                             <button
                               className={`${styles.actionButton} ${styles.updateButton}`}
                               onClick={() => handleUpdate(record)}
                               title="Update Record"
                             >
-                              <svg width={14} height={14} viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
-                              </svg>
+                              <FaEdit size={14} />
                             </button>
                             <button
                               className={`${styles.actionButton} ${styles.deleteButton}`}
                               onClick={() => handleDelete(record)}
                               title="Delete Record"
                             >
-                              <svg width={14} height={14} viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
-                              </svg>
+                              <FaTrash size={14} />
                             </button>
                           </div>
                         </td>
@@ -547,21 +854,69 @@ function PdlConsultationSearch() {
                     <span>{new Date(selectedRecord.consultationDate).toLocaleDateString()}</span>
                   </div>
                   <div className={styles.detailItem}>
-                    <label>Consultation Type:</label>
-                    <span>{selectedRecord.consultationType}</span>
-                  </div>
-                  <div className={styles.detailItem}>
-                    <label>Doctor:</label>
-                    <span>{selectedRecord.doctor}</span>
-                  </div>
-                  <div className={styles.detailItem}>
-                    <label>Status:</label>
-                    <span>{selectedRecord.status}</span>
+                    <label>Cell/Dorm:</label>
+                    <span>{selectedRecord.cell_dorm || 'N/A'}</span>
                   </div>
                   <div className={styles.detailItem}>
                     <label>Chief Complaint:</label>
-                    <span>{selectedRecord.chief_complaint}</span>
+                    <span>{selectedRecord.chief_complaint || 'N/A'}</span>
                   </div>
+                  <div className={styles.detailItem}>
+                    <label>Diagnosis:</label>
+                    <span>{selectedRecord.diagnosis || 'N/A'}</span>
+                  </div>
+                  <div className={styles.detailItem}>
+                    <label>Diagnostics:</label>
+                    <span>{selectedRecord.diagnostics || 'N/A'}</span>
+                  </div>
+                  <div className={styles.detailItem}>
+                    <label>Referral:</label>
+                    <span>{selectedRecord.referral || 'N/A'}</span>
+                  </div>
+                  <div className={styles.detailItem}>
+                    <label>NOD/MD:</label>
+                    <span>{selectedRecord.nod_md || 'N/A'}</span>
+                  </div>
+                  <div className={styles.detailItem}>
+                    <label>Created At:</label>
+                    <span>{selectedRecord.created_at ? new Date(selectedRecord.created_at).toLocaleString() : 'N/A'}</span>
+                  </div>
+                  <div className={styles.detailItem}>
+                    <label>Updated At:</label>
+                    <span>{selectedRecord.updated_at ? new Date(selectedRecord.updated_at).toLocaleString() : 'N/A'}</span>
+                  </div>
+                  
+                  {/* Medications Section */}
+                  {selectedRecord.medications && selectedRecord.medications.length > 0 && (
+                    <>
+                      <div className={styles.detailItem} style={{gridColumn: '1 / -1', marginTop: '1.5rem'}}>
+                        <label style={{fontSize: '1.1rem', fontWeight: '600', color: '#60a5fa'}}>Prescribed Medications:</label>
+                      </div>
+                      {selectedRecord.medications.map((medication, index) => (
+                        <div key={index} style={{gridColumn: '1 / -1', marginBottom: '1rem', padding: '1rem', background: 'rgba(59, 130, 246, 0.1)', borderRadius: '8px', border: '1px solid rgba(59, 130, 246, 0.2)'}}>
+                          <div className={styles.detailItem}>
+                            <label>Medication {index + 1}:</label>
+                            <span>{medication.name_of_medication || 'N/A'}</span>
+                          </div>
+                          <div className={styles.detailItem}>
+                            <label>Dosage:</label>
+                            <span>{medication.dosage || 'N/A'}</span>
+                          </div>
+                          <div className={styles.detailItem}>
+                            <label>Quantity:</label>
+                            <span>{medication.quantity || 'N/A'}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </>
+                  )}
+                  
+                  {(!selectedRecord.medications || selectedRecord.medications.length === 0) && (
+                    <div className={styles.detailItem} style={{gridColumn: '1 / -1', marginTop: '1.5rem'}}>
+                      <label style={{fontSize: '1.1rem', fontWeight: '600', color: '#94a3b8'}}>Prescribed Medications:</label>
+                      <span style={{fontStyle: 'italic', color: '#94a3b8'}}>No medications prescribed</span>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -625,6 +980,105 @@ function PdlConsultationSearch() {
                 </button>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Date Picker Modal */}
+      {showDatePicker && (
+        <div className={styles.datePickerOverlay} onClick={() => setShowDatePicker(false)}>
+          <div className={styles.datePickerModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.datePickerHeader}>
+              <h3>Select Consultation Date</h3>
+              <button 
+                className={styles.datePickerCloseBtn} 
+                onClick={() => setShowDatePicker(false)}
+              >
+                ×
+              </button>
+            </div>
+            
+            <div className={styles.datePickerContent}>
+              <div className={styles.dateSelectionGrid}>
+                {/* Month Dropdown */}
+                <div className={styles.dateSelectGroup}>
+                  <label className={styles.dateLabel}>Month</label>
+                  <select
+                    value={selectedMonth}
+                    onChange={(e) => handleDateChange('month', e.target.value)}
+                    className={styles.dateSelect}
+                  >
+                    <option value="">Select Month</option>
+                    {months.map(month => (
+                      <option key={month.value} value={month.value}>
+                        {month.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Day Dropdown */}
+                <div className={styles.dateSelectGroup}>
+                  <label className={styles.dateLabel}>Day</label>
+                  <select
+                    value={selectedDay}
+                    onChange={(e) => handleDateChange('day', e.target.value)}
+                    className={styles.dateSelect}
+                    disabled={!selectedMonth || !selectedYear}
+                  >
+                    <option value="">Select Day</option>
+                    {Array.from({ length: getDaysInMonth(parseInt(selectedMonth), parseInt(selectedYear)) }, (_, i) => i + 1).map(day => (
+                      <option key={day} value={day.toString().padStart(2, '0')}>
+                        {day}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Year Dropdown */}
+                <div className={styles.dateSelectGroup}>
+                  <label className={styles.dateLabel}>Year</label>
+                  <select
+                    value={selectedYear}
+                    onChange={(e) => handleDateChange('year', e.target.value)}
+                    className={styles.dateSelect}
+                  >
+                    <option value="">Select Year</option>
+                    {generateYears().map(year => (
+                      <option key={year} value={year.toString()}>
+                        {year}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* Selected Date Preview */}
+              {selectedMonth && selectedDay && selectedYear && (
+                <div className={styles.datePreview}>
+                  <div className={styles.previewLabel}>Selected Date:</div>
+                  <div className={styles.previewDate}>
+                    {months.find(m => m.value === selectedMonth)?.label} {selectedDay}, {selectedYear}
+                  </div>
+                </div>
+              )}
+              
+              <div className={styles.datePickerActions}>
+                <button 
+                  className={styles.datePickerClearBtn}
+                  onClick={clearDateSelection}
+                >
+                  Clear Date
+                </button>
+                <button 
+                  className={styles.datePickerConfirmBtn}
+                  onClick={confirmDateSelection}
+                  disabled={!selectedMonth || !selectedDay || !selectedYear}
+                >
+                  Confirm
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}
