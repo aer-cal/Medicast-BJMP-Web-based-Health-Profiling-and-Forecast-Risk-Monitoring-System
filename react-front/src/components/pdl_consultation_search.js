@@ -22,8 +22,13 @@ function PdlConsultationSearch() {
     lastName: '',
     firstName: '',
     middleName: '',
-    akaNickname: ''
+    akaNickname: '',
+    consultationDate: ''
   });
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [selectedMonth, setSelectedMonth] = useState('');
+  const [selectedDay, setSelectedDay] = useState('');
+  const [selectedYear, setSelectedYear] = useState('');
 
   // Helper function to calculate age from date of birth
   const calculateAge = (dateOfBirth) => {
