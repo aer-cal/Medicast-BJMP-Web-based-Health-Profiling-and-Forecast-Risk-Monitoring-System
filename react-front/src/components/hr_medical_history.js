@@ -97,7 +97,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
             <div className={styles.formSection}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" strokeWidth="2"/>
                   </svg>
                 </div>
@@ -112,7 +112,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                       value={formData.presentHealthCondition}
                       onChange={handleInputChange}
                       className={styles.formTextarea}
-                      placeholder="Describe current health condition..."
+                      placeholder="Current health condition..."
                     />
                   </div>
                   <div className={styles.formGroup}>
@@ -123,9 +123,12 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                       value={formData.bloodType}
                       onChange={handleInputChange}
                       className={styles.formInput}
-                      placeholder="e.g., A+, B-, O+, AB+"
+                      placeholder="A+, B-, O+, AB+"
                       autoComplete='off'
                     />
+                  </div>
+                  <div className={styles.formGroup}>
+                    {/* Empty for layout balance */}
                   </div>
                 </div>
               </div>
@@ -135,7 +138,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
             <div className={styles.formSection}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeWidth="2"/>
                     <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2"/>
                     <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" strokeWidth="2"/>
@@ -145,16 +148,16 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 <h2 className={styles.sectionTitle}>Past Medical History</h2>
               </div>
               <div className={styles.formGrid}>
-                {/* First Row */}
+                {/* Compact Three Column Layout */}
                 <div className={styles.formRow}>
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Pediatric History / Significant Childhood Illnesses</label>
+                    <label className={styles.formLabel}>Pediatric History</label>
                     <textarea
                       name="pediatricHistory"
                       value={formData.pediatricHistory}
                       onChange={handleInputChange}
                       className={styles.formTextarea}
-                      placeholder="Enter pediatric history / significant childhood illnesses..."
+                      placeholder="Childhood illnesses..."
                     />
                   </div>
                   <div className={styles.formGroup}>
@@ -164,7 +167,17 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                       value={formData.majorAdultIllnesses}
                       onChange={handleInputChange}
                       className={styles.formTextarea}
-                      placeholder="Enter major adult illnesses..."
+                      placeholder="Adult illnesses..."
+                    />
+                  </div>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Major Surgeries</label>
+                    <textarea
+                      name="majorSurgeries"
+                      value={formData.majorSurgeries}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="Surgeries/hospitalization..."
                     />
                   </div>
                 </div>
@@ -172,23 +185,33 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 {/* Second Row */}
                 <div className={styles.formRow}>
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Major Surgeries / Previous Hospitalization</label>
-                    <textarea
-                      name="majorSurgeries"
-                      value={formData.majorSurgeries}
-                      onChange={handleInputChange}
-                      className={styles.formTextarea}
-                      placeholder="Enter major surgeries / previous hospitalization..."
-                    />
-                  </div>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Serious Physical Injuries</label>
+                    <label className={styles.formLabel}>Physical Injuries</label>
                     <textarea
                       name="seriousInjuries"
                       value={formData.seriousInjuries}
                       onChange={handleInputChange}
                       className={styles.formTextarea}
-                      placeholder="Enter serious physical injuries..."
+                      placeholder="Serious injuries..."
+                    />
+                  </div>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Motion Limitations</label>
+                    <textarea
+                      name="limitations"
+                      value={formData.limitations}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="Range of motion limits..."
+                    />
+                  </div>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Medications</label>
+                    <textarea
+                      name="medicationsHistory"
+                      value={formData.medicationsHistory}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="Medication history..."
                     />
                   </div>
                 </div>
@@ -196,53 +219,25 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 {/* Third Row */}
                 <div className={styles.formRow}>
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Limitations in Range of Motion & Activities</label>
-                    <textarea
-                      name="limitations"
-                      value={formData.limitations}
-                      onChange={handleInputChange}
-                      className={styles.formTextarea}
-                      placeholder="Enter limitations in range of motion & activities..."
-                    />
-                  </div>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Medications History</label>
-                    <textarea
-                      name="medicationsHistory"
-                      value={formData.medicationsHistory}
-                      onChange={handleInputChange}
-                      className={styles.formTextarea}
-                      placeholder="Enter medications history..."
-                    />
-                  </div>
-                </div>
-
-                {/* Fourth Row */}
-                <div className={styles.formRow}>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>History of Transfusions / BT reactions</label>
+                    <label className={styles.formLabel}>Transfusions/BT</label>
                     <textarea
                       name="transfusionHistory"
                       value={formData.transfusionHistory}
                       onChange={handleInputChange}
                       className={styles.formTextarea}
-                      placeholder="Enter history of transfusions / bt reactions..."
+                      placeholder="Blood transfusions..."
                     />
                   </div>
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Mental & Emotional Problems</label>
+                    <label className={styles.formLabel}>Mental Health</label>
                     <textarea
                       name="mentalEmotionalProblems"
                       value={formData.mentalEmotionalProblems}
                       onChange={handleInputChange}
                       className={styles.formTextarea}
-                      placeholder="Enter mental & emotional problems..."
+                      placeholder="Mental/emotional issues..."
                     />
                   </div>
-                </div>
-
-                {/* Fifth Row - Allergies */}
-                <div className={styles.formRow}>
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>Allergies</label>
                     <textarea
@@ -250,11 +245,8 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                       value={formData.allergies}
                       onChange={handleInputChange}
                       className={styles.formTextarea}
-                      placeholder="List any allergies (medications, food, environmental)..."
+                      placeholder="Known allergies..."
                     />
-                  </div>
-                  <div className={styles.formGroup}>
-                    {/* Empty space for layout balance */}
                   </div>
                 </div>
               </div>
@@ -265,13 +257,13 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
             <div className={styles.formSection}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
                     <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
                     <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2"/>
                   </svg>
                 </div>
-                <h2 className={styles.sectionTitle}>Family History (up to 1° degree)</h2>
+                <h2 className={styles.sectionTitle}>Family History (1° degree)</h2>
               </div>
               <div className={styles.formGrid}>
                 <div className={styles.familyHistoryGrid}>
@@ -307,8 +299,14 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                       value={formData.otherFamilyHistory}
                       onChange={handleInputChange}
                       className={styles.formTextarea}
-                      placeholder="Additional family history details..."
+                      placeholder="Additional family history..."
                     />
+                  </div>
+                  <div className={styles.formGroup}>
+                    {/* Empty for layout balance */}
+                  </div>
+                  <div className={styles.formGroup}>
+                    {/* Empty for layout balance */}
                   </div>
                 </div>
               </div>

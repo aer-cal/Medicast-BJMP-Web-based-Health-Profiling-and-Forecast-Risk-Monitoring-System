@@ -64,13 +64,12 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
   return (
     <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
       <div className={styles.physicalContainer}>
-        <div className={styles.contentWrapper}>
-          <form onSubmit={handleSubmit} autoComplete="off">
+        <form onSubmit={handleSubmit} autoComplete="off" className={styles.contentWrapper}>
             {/* Vitals Section */}
-            <div className={styles.formSection}>
+            <div className={styles.formSection} style={{ gridColumn: '1 / 2', gridRow: '1 / 2' }}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke="currentColor" strokeWidth="2"/>
                     <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2"/>
                   </svg>
@@ -102,9 +101,6 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
                       placeholder="120/80"
                     />
                   </div>
-                </div>
-
-                <div className={styles.formRow}>
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>Heart Rate (bpm)</label>
                     <input 
@@ -117,6 +113,9 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
                       placeholder="72"
                     />
                   </div>
+                </div>
+
+                <div className={styles.formRow}>
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>Respiratory Rate (cpm)</label>
                     <input 
@@ -129,9 +128,6 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
                       placeholder="16"
                     />
                   </div>
-                </div>
-
-                <div className={styles.formRow}>
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>Height (m)</label>
                     <input 
@@ -174,15 +170,18 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
                   <div className={styles.formGroup}>
                     {/* Empty space for layout balance */}
                   </div>
+                  <div className={styles.formGroup}>
+                    {/* Empty space for layout balance */}
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Physical Examination Checklist Section */}
-            <div className={styles.formSection}>
+            <div className={styles.formSection} style={{ gridColumn: '1 / 3', gridRow: '2 / 3' }}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
                   </svg>
                 </div>
@@ -241,10 +240,10 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
             </div>
 
             {/* Detailed Findings Section */}
-            <div className={styles.formSection}>
+            <div className={styles.formSection} style={{ gridColumn: '2 / 3', gridRow: '1 / 2' }}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke="currentColor" strokeWidth="2"/>
                   </svg>
                 </div>
@@ -263,8 +262,7 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
               </div>
             </div>
 
-          </form>
-        </div>
+        </form>
       </div>
     </div>
   );

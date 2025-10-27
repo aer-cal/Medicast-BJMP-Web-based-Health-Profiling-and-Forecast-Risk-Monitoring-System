@@ -386,6 +386,255 @@ function HRWizard() {
     previousSexRef.current = currentSex;
   }, [formState.basic?.sex]);
 
+  // Calculate completion percentage for each form section
+  const calculateSectionCompletion = (sectionKey, data) => {
+    if (!data) return 0;
+    
+    let totalFields = 0;
+    let completedFields = 0;
+    
+    switch (sectionKey) {
+      case 'basic':
+        // Required fields for PDL Information
+        const basicFields = [
+          'surname', 'firstName', 'middleName', 'aka', 'sex', 'civilStatus', 
+          'educationalAttainment', 'dateOfBirth', 'municipality', 'province', 
+          'region', 'country', 'dateOfCommitment', 'nameOfJail', 'originLockup', 
+          'philHealthNo', 'case', 'caseNo', 'contactPerson', 'relationship', 
+          'contactAddress', 'contactPhone', 'finalRemarks', 'photoUrl'
+        ];
+        totalFields = basicFields.length;
+        completedFields = basicFields.filter(field => data[field]?.toString().trim()).length;
+        break;
+        
+      case 'assessment':
+        // Medical History - focus on key required fields
+        const assessmentFields = ['presentHealthCondition', 'bloodType'];
+        totalFields = assessmentFields.length;
+        completedFields = assessmentFields.filter(field => data[field]?.toString().trim()).length;
+        
+        // Add bonus for optional fields filled
+        const optionalFields = [
+          'pediatricHistory', 'majorAdultIllnesses', 'majorSurgeries', 'seriousInjuries',
+          'limitations', 'medicationsHistory', 'transfusionHistory', 
+          'mentalEmotionalProblems', 'allergies', 'otherFamilyHistory'
+        ];
+        const optionalCompleted = optionalFields.filter(field => data[field]?.toString().trim()).length;
+        const familyHistoryCompleted = data.familyHistory ? Object.values(data.familyHistory).filter(Boolean).length : 0;
+        
+        // Weight: required fields 70%, optional fields 30%
+        const requiredPercent = (completedFields / totalFields) * 0.7;
+        const optionalPercent = ((optionalCompleted + (familyHistoryCompleted > 0 ? 1 : 0)) / (optionalFields.length + 1)) * 0.3;
+        return Math.min(100, (requiredPercent + optionalPercent) * 100);
+        
+      case 'psychiatric':
+        // Count required Yes/No fields and their dependent fields
+        let psychiatricTotal = 3; // Base required fields
+        let psychiatricCompleted = 0;
+        
+        if (data.consultationWithPsychiatrist?.trim()) {
+          psychiatricCompleted++;
+          if (data.consultationWithPsychiatrist === 'Yes') {
+            psychiatricTotal += 2; // consultationWhen, consultationWhere
+            if (data.consultationWhen?.trim()) psychiatricCompleted++;
+            if (data.consultationWhere?.trim()) psychiatricCompleted++;
+          }
+        }
+        
+        if (data.confinementInPsychiatricFacility?.trim()) {
+          psychiatricCompleted++;
+          if (data.confinementInPsychiatricFacility === 'Yes') {
+            psychiatricTotal += 3; // confinementWhen, diagnosis, medicationTaken
+            if (data.confinementWhen?.trim()) psychiatricCompleted++;
+            if (data.diagnosis?.trim()) psychiatricCompleted++;
+            if (data.medicationTaken?.trim()) psychiatricCompleted++;
+          }
+        }
+        
+        if (data.arvTreatment?.trim()) {
+          psychiatricCompleted++;
+          if (data.arvTreatment === 'Yes') {
+            psychiatricTotal += 2; // arvTreatmentFrom, arvTreatmentPlace
+            if (data.arvTreatmentFrom?.trim()) psychiatricCompleted++;
+            if (data.arvTreatmentPlace?.trim()) psychiatricCompleted++;
+          }
+        }
+        
+        // Handle OB-GYN section (conditional based on sex)
+        const currentSex = formState.basic?.sex;
+        if (currentSex === 'F') {
+          psychiatricTotal += 1; // obGyneApplicable
+          if (data.obGyneApplicable?.trim()) {
+            psychiatricCompleted++;
+            if (data.obGyneApplicable === 'Yes') {
+              psychiatricTotal += 3; // lmp, gravida, parity, vaccines
+              if (data.lmp?.trim()) psychiatricCompleted++;
+              if (data.gravida?.trim()) psychiatricCompleted++;
+              if (data.parity?.trim()) psychiatricCompleted++;
+              if (data.vaccines?.trim()) psychiatricCompleted++;
+            }
+          }
+        }
+        
+        totalFields = psychiatricTotal;
+        completedFields = psychiatricCompleted;
+        break;
+        
+      case 'drugs':
+        // Count required Yes/No fields and their dependent fields
+        let drugsTotal = 3; // Base required fields
+        let drugsCompleted = 0;
+        
+        if (data.alcoholDrinker?.trim()) {
+          drugsCompleted++;
+          if (data.alcoholDrinker === 'Yes') {
+            drugsTotal += 4; // alcoholAgeAtOnset, alcoholFrequencyPerWeek, alcoholVolumeConsumed, alcoholTypeOfDrinks
+            if (data.alcoholAgeAtOnset?.trim()) drugsCompleted++;
+            if (data.alcoholFrequencyPerWeek?.trim()) drugsCompleted++;
+            if (data.alcoholVolumeConsumed?.trim()) drugsCompleted++;
+            if (data.alcoholTypeOfDrinks?.trim()) drugsCompleted++;
+          }
+        }
+        
+        if (data.smokingStatus?.trim()) {
+          drugsCompleted++;
+          if (['Current smoker', 'Passive smoker', 'Stopped > a year', 'Stopped < a year'].includes(data.smokingStatus)) {
+            drugsTotal += 2; // smokingAgeAtOnset, cigarettesPerDay
+            if (data.smokingAgeAtOnset?.trim()) drugsCompleted++;
+            if (data.cigarettesPerDay?.trim()) drugsCompleted++;
+          }
+        }
+        
+        if (data.useOfIllicitDrugs?.trim()) {
+          drugsCompleted++;
+          if (data.useOfIllicitDrugs === 'Yes') {
+            drugsTotal += 3; // drugsAgeAtOnset, injectingDrugs, multipleDrugsAtOnce
+            if (data.drugsAgeAtOnset?.trim()) drugsCompleted++;
+            if (data.injectingDrugs?.trim()) drugsCompleted++;
+            if (data.multipleDrugsAtOnce?.trim()) {
+              drugsCompleted++;
+              if (data.multipleDrugsAtOnce === 'Yes') {
+                drugsTotal += 2; // primaryUse frequency and lastIntake
+                if (data.primaryUse?.frequency?.trim()) drugsCompleted++;
+                if (data.primaryUse?.lastIntake?.trim()) drugsCompleted++;
+              }
+            }
+          }
+        }
+        
+        totalFields = drugsTotal;
+        completedFields = drugsCompleted;
+        break;
+        
+      case 'physical':
+        // Vitals (7 fields) + Findings (9 required + 1 optional) + Detailed findings (1)
+        const vitalsFields = ['temperature', 'bp', 'hr', 'rr', 'height', 'weight', 'bmi'];
+        const vitalsCompleted = vitalsFields.filter(field => 
+          data.vitals?.[field]?.toString().trim()
+        ).length;
+        
+        // Check first 9 findings (excluding "Other significant findings" at index 9)
+        const findingsCompleted = data.findings ? 
+          data.findings.slice(0, 9).filter(finding => 
+            finding.value !== null && finding.value !== undefined
+          ).length : 0;
+        
+        const detailedFindingsCompleted = data.detailedFindings?.trim() ? 1 : 0;
+        
+        totalFields = vitalsFields.length + 9 + 1; // 7 vitals + 9 findings + 1 detailed
+        completedFields = vitalsCompleted + findingsCompleted + detailedFindingsCompleted;
+        break;
+        
+      case 'tb':
+        // Checklist items (9 required)
+        const checklistItems = ['A', 'B', 'B_known', 'C_blood', 'C_weight', 'C_fever', 'D', 'E', 'F'];
+        const checklistCompleted = checklistItems.filter(item => 
+          data.checklist?.[item] !== null && data.checklist?.[item] !== undefined
+        ).length;
+        
+        // TB Outcome and TB Exposure (conditional)
+        let conditionalFields = 0;
+        let conditionalCompleted = 0;
+        
+        if (data.checklist?.E === true) {
+          conditionalFields++;
+          if (data.tbOutcome?.trim()) conditionalCompleted++;
+        }
+        
+        if (data.checklist?.F === true) {
+          conditionalFields++;
+          if (data.tbExposure?.trim()) conditionalCompleted++;
+        }
+        
+        // Remarks (at least one must be selected)
+        const remarksSelected = data.remarks && (
+          data.remarks.presumptiveTB || data.remarks.presumptiveDRTB || 
+          data.remarks.notTB || data.remarks.ongoing || data.remarks.other
+        ) ? 1 : 0;
+        
+        // Final result (at least one must be selected)
+        const finalResultSelected = data.finalResult && (
+          data.finalResult.newCase || data.finalResult.retreatment || 
+          data.finalResult.negative || data.finalResult.bc || data.finalResult.cd
+        ) ? 1 : 0;
+        
+        totalFields = checklistItems.length + conditionalFields + 2; // checklist + conditional + remarks + final result
+        completedFields = checklistCompleted + conditionalCompleted + remarksSelected + finalResultSelected;
+        break;
+        
+      case 'tb_conclusion':
+        // Only recommendation is required, but let's also consider other fields
+        const conclusionCompleted = data.recommendation?.trim() ? 1 : 0;
+        
+        // Add bonus for other fields filled
+        const otherFieldsCompleted = [
+          data.conclusion !== null && data.conclusion !== undefined ? 1 : 0,
+          data.furtherExam && Object.values(data.furtherExam).some(Boolean) ? 1 : 0,
+          data.findings && Object.values(data.findings).some(Boolean) ? 1 : 0,
+          data.impressions && data.impressions.some(imp => imp?.trim()) ? 1 : 0
+        ].reduce((sum, val) => sum + val, 0);
+        
+        totalFields = 1; // Only recommendation required
+        completedFields = conclusionCompleted;
+        
+        // Add bonus percentage for optional fields (up to 50% extra)
+        const bonusPercent = (otherFieldsCompleted / 4) * 0.5;
+        const basePercent = completedFields / totalFields;
+        return Math.min(100, (basePercent + bonusPercent) * 100);
+        
+      default:
+        return 0;
+    }
+    
+    return totalFields > 0 ? (completedFields / totalFields) * 100 : 0;
+  };
+
+  // Calculate overall progress including partial completion of current step
+  const calculateOverallProgress = () => {
+    let totalProgress = 0;
+    
+    // Add 100% for each completed step
+    for (let i = 0; i < step; i++) {
+      totalProgress += 100;
+    }
+    
+    // Add partial completion for current step
+    if (formState[currentKey]) {
+      const currentStepCompletion = calculateSectionCompletion(currentKey, formState[currentKey]);
+      // Ensure currentStepCompletion is a valid number between 0 and 100
+      const validCompletion = Math.min(100, Math.max(0, currentStepCompletion || 0));
+      totalProgress += validCompletion;
+    }
+    
+    // Calculate percentage out of total steps (totalProgress is already in percentage)
+    const overallPercentage = totalProgress / formSteps.length;
+    
+    // Ensure the result is between 0 and 100
+    const finalPercentage = Math.min(100, Math.max(0, overallPercentage));
+    
+    return isNaN(finalPercentage) ? 0 : finalPercentage;
+  };
+
   // Validation functions - ALL fields are required
   const validateFormSection = (sectionKey, data) => {
     const missing = [];
@@ -1150,6 +1399,87 @@ function HRWizard() {
         </div>
       </header>
 
+      {/* Progress Bar */}
+      {(() => {
+        const overallProgress = calculateOverallProgress();
+        const currentStepCompletion = formState[currentKey] 
+          ? calculateSectionCompletion(currentKey, formState[currentKey])
+          : 0;
+        
+        // Debug logging (remove in production)
+        if (process.env.NODE_ENV === 'development') {
+          console.log('Progress Debug:', {
+            currentStep: step + 1,
+            currentKey,
+            currentStepCompletion,
+            overallProgress,
+            formState: formState[currentKey]
+          });
+        }
+        
+        return (
+          <div className={styles.progressBarContainer}>
+            
+            <div className={styles.progressBar}>
+              <div 
+                className={styles.progressFill}
+                style={{ width: `${Math.max(0, Math.min(100, overallProgress))}%` }}
+              >
+                {/* Show percentage inside the progress bar if it's wide enough */}
+                {overallProgress > 15 && (
+                  <span className={styles.progressText}>
+                    {Math.round(overallProgress)}%
+                  </span>
+                )}
+              </div>
+              {/* Show current step progress as a subtle indicator */}
+              {formState[currentKey] && (
+                <div 
+                  className={styles.currentStepIndicator}
+                  style={{ 
+                    left: `${(step / formSteps.length) * 100}%`,
+                    width: `${(1 / formSteps.length) * 100}%`,
+                    opacity: Math.max(0.2, currentStepCompletion / 100)
+                  }}
+                ></div>
+              )}
+            </div>
+        <div className={styles.progressSteps}>
+          {formSteps.map((stepObj, index) => {
+            const isCurrentStep = index === step;
+            const isCompletedStep = index < step;
+            const currentStepCompletion = isCurrentStep && formState[stepObj.key] 
+              ? calculateSectionCompletion(stepObj.key, formState[stepObj.key])
+              : 0;
+            
+            return (
+              <div key={stepObj.key} className={styles.progressStep}>
+                <div 
+                  className={`${styles.stepCircle} ${
+                    isCompletedStep ? styles.stepCompleted : 
+                    isCurrentStep ? styles.stepCurrent : styles.stepPending
+                  }`}
+                >
+                  {isCompletedStep ? '✓' : index + 1}
+                </div>
+                <span className={`${styles.stepLabel} ${
+                  index === step ? styles.stepActive : ''
+                }`}>
+                  {stepObj.label}
+                  {isCurrentStep && currentStepCompletion > 0 && (
+                    <span className={styles.stepProgress}>
+                      ({Math.round(currentStepCompletion)}%)
+                    </span>
+                  )}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+        );
+      })()}
+
       {/* Auto-save indicator */}
       {!isEditMode && showAutoSaveIndicator && (
         <div className={styles.autoSaveIndicator}>
@@ -1158,80 +1488,16 @@ function HRWizard() {
         </div>
       )}
       
-      {/* HR Content Wrapper - Match JBR wizard layout */}
-      <div className={styles.hrContentWrapper}>
-        {/* Sidebar Navigation - Match JBR wizard structure */}
-        <aside className={styles.sidebar}>
-          <div className={styles.sidebarSection}>
-            <div className={styles.sidebarTitle}>Navigation</div>
-            <ul className={styles.sidebarMenu}>
-              <li className={styles.sidebarItem}>
-                <button
-                  type="button"
-                  className={styles.sidebarLink}
-                  onClick={() => navigate('/')}
-                  title="Dashboard"
-                >
-                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.5523 5.44772 21 6 21H9M19 10L21 12M19 10V20C19 20.5523 18.5523 21 18 21H15M9 21C9.55228 21 10 20.5523 10 20V16C10 15.4477 10.4477 15 11 15H13C13.5523 15 14 15.4477 14 16V20C14 20.5523 14.4477 21 15 21M9 21H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Dashboard
-                </button>
-              </li>
-            </ul>
-          </div>
-          
-          <div className={styles.sidebarSection}>
-            <div className={styles.sidebarTitle}>Health Record Steps</div>
-            <ul className={styles.sidebarMenu}>
-              {formSteps.map((stepObj, idx) => (
-                <li key={stepObj.key} className={styles.sidebarItem}>
-                  <button
-                    type="button"
-                    className={`${styles.sidebarLink}${step === idx ? ` ${styles.active}` : ''}`}
-                    onClick={() => setStep(idx)}
-                  >
-                    <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      {idx === 0 && (
-                        <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12ZM12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" stroke="currentColor" strokeWidth="2"/>
-                      )}
-                      {idx === 1 && (
-                        <path d="M20.84 4.61C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.61L12 5.67L10.94 4.61C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.61C2.1283 5.6417 1.5487 7.04097 1.5487 8.5C1.5487 9.95903 2.1283 11.3583 3.16 12.39L12 21.23L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.9379 22.4518 9.2225 22.4518 8.5C22.4518 7.7775 22.3095 7.0621 22.0329 6.3947C21.7563 5.7272 21.351 5.1208 20.84 4.61Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      )}
-                      {idx === 2 && (
-                        <path d="M9.5 2C10.4 2 11.2 2.2 11.9 2.6C12.7 2.1 13.6 1.9 14.5 2C16.4 2.2 17.9 3.5 18.4 5.3C19.2 5.1 20.1 5.3 20.8 5.9C22.1 7 22.3 8.9 21.3 10.3C21.7 10.9 22 11.6 22 12.5C22 14.4 20.6 16 18.7 16.2C18.4 17.1 17.8 17.8 17 18.2C16.2 18.6 15.3 18.7 14.5 18.5C13.9 19.3 13 19.8 12 19.8C11 19.8 10.1 19.3 9.5 18.5C8.7 18.7 7.8 18.6 7 18.2C6.2 17.8 5.6 17.1 5.3 16.2C3.4 16 2 14.4 2 12.5C2 11.6 2.3 10.9 2.7 10.3C1.7 8.9 1.9 7 3.2 5.9C3.9 5.3 4.8 5.1 5.6 5.3C6.1 3.5 7.6 2.2 9.5 2ZM12 8V16M8 12H16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      )}
-                      {idx === 3 && (
-                        <path d="M4.5 16.5C3 15 3 12.5 4.5 11L11 4.5C12.5 3 15 3 16.5 4.5C18 6 18 8.5 16.5 10L15 11.5M12 7.5L16.5 12M9 12.5L12.5 16M7.5 19.5C6 18 6 15.5 7.5 14L9 12.5C10.5 11 13 11 14.5 12.5C16 14 16 16.5 14.5 18L8 19.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      )}
-                      {idx === 4 && (
-                        <path d="M11 2V6C11 7.1 10.1 8 9 8H7C5.9 8 5 7.1 5 6V2M19 2V6C19 7.1 18.1 8 17 8H15C13.9 8 13 7.1 13 6V2M8 8V12C8 15.314 10.686 18 14 18H16C16.552 18 17 17.552 17 17C17 16.448 16.552 16 16 16C15.448 16 15 15.552 15 15C15 14.448 15.448 14 16 14C17.105 14 18 14.895 18 16C18 18.209 16.209 20 14 20H12C8.134 20 5 16.866 5 13V8M20 16C20 18 18 20 16 20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      )}
-                      {idx === 5 && (
-                        <path d="M9 12C9 13.3807 7.88071 14.5 6.5 14.5C5.11929 14.5 4 13.3807 4 12C4 10.6193 5.11929 9.5 6.5 9.5C7.88071 9.5 9 10.6193 9 12ZM20 12C20 13.3807 18.8807 14.5 17.5 14.5C16.1193 14.5 15 13.3807 15 12C15 10.6193 16.1193 9.5 17.5 9.5C18.8807 9.5 20 10.6193 20 12ZM6.5 9.5C6.5 7.567 6.5 6.5 6.5 5C6.5 3.34315 7.84315 2 9.5 2H14.5C16.1569 2 17.5 3.34315 17.5 5C17.5 6.5 17.5 7.567 17.5 9.5M6.5 14.5C6.5 16.433 6.5 17.5 6.5 19C6.5 20.6569 7.84315 22 9.5 22H14.5C16.1569 22 17.5 20.6569 17.5 19C17.5 17.5 17.5 16.433 17.5 14.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                      )}
-                      {idx === 6 && (
-                        <path d="M16 4H18C18.5304 4 19.0391 4.21071 19.4142 4.58579C19.7893 4.96086 20 5.46957 20 6V20C20 20.5304 19.7893 21.0391 19.4142 21.4142C19.0391 21.7893 18.5304 22 18 22H6C5.46957 22 4.96086 21.7893 4.58579 21.4142C4.21071 21.0391 4 20.5304 4 20V6C4 5.46957 4.21071 4.96086 4.58579 4.58579C4.96086 4.21071 5.46957 4 6 4H8M8 2H16V6H8V2ZM9 14L11 16L15 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      )}
-                    </svg>
-                    {stepObj.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
-
-        {/* Main Content Area - Match JBR wizard */}
-        <main className={styles.mainContent}>
-          <div className={styles.contentHeader}>
+      {/* Main Content Area - Full width without sidebar */}
+      <main className={styles.mainContent}>
+          {/* <div className={styles.contentHeader}>
             <div className={styles.headerContent}>
               <div className={styles.headerText}>
                 <h1 className={styles.pageTitle}>PDL Health Record - {formSteps[step].label}</h1>
                 <p className={styles.pageSubtitle}>Complete the health record information step by step</p>
               </div>
             </div>
-          </div>
+          </div> */}
 
           <div className={styles.formContainer}>
             <CurrentForm
@@ -1301,7 +1567,6 @@ function HRWizard() {
             </div>
           </div>
         </main>
-      </div>
 
       {/* Loading Overlay */}
       {isSubmitting && (

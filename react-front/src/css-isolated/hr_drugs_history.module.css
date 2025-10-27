@@ -8,22 +8,54 @@ input[type=number] {
   -moz-appearance: textfield;
   appearance: textfield;
 }
-/* Drugs History Styles */
+/* Drugs History Styles - Single View Redesign */
 
 .drugsContainer {
-  min-height: auto;
-  background: transparent;
-  padding: 0;
+  height: calc(100vh - 120px);
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(147, 51, 234, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(34, 197, 94, 0.08) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%);
+  padding: 0.75rem;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-}
-
-/* Content Wrapper */
-.contentWrapper {
-  /*max-width: 1200px;*/
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Content Wrapper - Scrollable Design */
+.contentWrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 130, 246, 0.3) transparent;
+}
+
+/* Custom Scrollbar Styling */
+.contentWrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.contentWrapper::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+  border-radius: 3px;
+}
+
+.contentWrapper::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.4);
+  border-radius: 3px;
+  transition: background 0.3s ease;
+}
+
+.contentWrapper::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.6);
 }
 
 .backButton {
@@ -150,27 +182,36 @@ input[type=number] {
 }
 
 .drugsFormContainer {
-  max-width: 1400px;
-  margin: 0 auto;
-  background-color: rgba(255, 255, 255, 0.95);
-  border-radius: 24px;
-  box-shadow: 0 20px 60px rgba(61, 82, 160, 0.08), 0 8px 25px rgba(0, 0, 0, 0.05);
-  padding: 40px;
-  border: 1px solid rgba(173, 187, 212, 0.15);
+  height: 100%;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.97) 0%, rgba(30, 41, 59, 0.95) 100%);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 25px rgba(59, 130, 246, 0.15);
+  padding: 1rem;
+  border: 1px solid rgba(71, 85, 105, 0.3);
   backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-/* Form Section - Matching JBR Info Design */
+/* Form Section - Compact Scrollable Design */
 .formSection {
-  background: rgba(30, 41, 59, 0.95);
-  border: 1px solid rgba(71, 85, 105, 0.3);
-  border-radius: 1.5rem;
-  padding: 2.5rem;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(20px);
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  box-shadow: 
+    0 8px 25px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(59, 130, 246, 0.1) inset;
+  backdrop-filter: blur(15px);
   transition: all 0.3s ease;
   animation: slideUp 0.6s ease-out;
-  margin-bottom: 2rem;
+  margin-bottom: 0.5rem;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: visible;
 }
 
 .formSection:last-child {
@@ -178,28 +219,46 @@ input[type=number] {
 }
 
 .formSection:hover {
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+  box-shadow: 
+    0 12px 35px rgba(59, 130, 246, 0.25),
+    0 0 0 1px rgba(59, 130, 246, 0.2) inset;
   transform: translateY(-1px);
+  border-color: rgba(59, 130, 246, 0.4);
 }
 
-/* Section Header */
+.formSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.05), transparent);
+  transition: left 0.5s ease;
+}
+
+.formSection:hover::before {
+  left: 100%;
+}
+
+/* Section Header - Compact */
 .sectionHeader {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.3);
 }
 
 .sectionIcon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  background: rgba(59, 130, 246, 0.1);
-  border-radius: 0.75rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: rgba(59, 130, 246, 0.2);
+  border-radius: 0.5rem;
   color: #60a5fa;
   transition: all 0.3s ease;
 }
@@ -210,78 +269,81 @@ input[type=number] {
 }
 
 .sectionTitle {
-  font-size: 1.5rem;
+  font-size: 1rem;
   font-weight: 600;
   margin: 0;
   color: #60a5fa;
 }
 
-/* Form Grid and Row Layouts */
+/* Form Grid and Row Layouts - Compact */
 .formGrid {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 0.5rem;
+  flex: 1;
 }
 
 .formRow {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-  align-items: stretch;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  margin-bottom: 0.5rem;
 }
 
-/* Alcohol Left Container */
+/* Alcohol Left Container - Compact */
 .alcoholLeftContainer {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 1rem;
+  gap: 0.5rem;
+  padding: 0.5rem;
   background: rgba(15, 23, 42, 0.4);
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   border: 1px solid rgba(71, 85, 105, 0.3);
 }
 
-/* Alcohol Right Container */
+/* Alcohol Right Container - Compact */
 .alcoholRightContainer {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 1rem;
+  gap: 0.5rem;
+  padding: 0.5rem;
   background: rgba(15, 23, 42, 0.3);
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   border: 1px solid rgba(71, 85, 105, 0.2);
 }
 
-/* Drugs Left Container */
+/* Drugs Left Container - Compact */
 .drugsLeftContainer {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 1rem;
+  gap: 0.5rem;
+  padding: 0.5rem;
   background: rgba(15, 23, 42, 0.4);
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   border: 1px solid rgba(71, 85, 105, 0.3);
   height: 100%;
 }
 
-/* Drugs Right Container */
+/* Drugs Right Container - Compact */
 .drugsRightContainer {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 1rem;
+  gap: 0.5rem;
+  padding: 0.5rem;
   background: rgba(15, 23, 42, 0.3);
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   border: 1px solid rgba(71, 85, 105, 0.2);
   height: 100%;
 }
 
-/* Drug Details Full Width Container */
+/* Drug Details Full Width Container - Compact */
 .drugDetailsFullWidth {
-  
-  padding: 0.75rem;
+  grid-column: 1 / -1;
+  padding: 0.5rem;
   background: rgba(15, 23, 42, 0.2);
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
+  margin-top: 0.5rem;
   border: 1px solid rgba(71, 85, 105, 0.15);
 }
 
@@ -292,31 +354,32 @@ input[type=number] {
 .formGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.375rem;
+  margin-bottom: 0.5rem;
 }
 
-/* Form Labels and Inputs */
+/* Form Labels and Inputs - Compact */
 .formLabel {
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: #cbd5e1;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
+  display: block;
+  margin-bottom: 0.25rem;
+  line-height: 1.2;
 }
 
 .formInput {
   width: 100%;
-  padding: 0.875rem 1rem;
+  padding: 0.5rem 0.75rem;
   background: rgba(15, 23, 42, 0.8);
-  border: 2px solid rgba(71, 85, 105, 0.5);
-  border-radius: 0.75rem;
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  border-radius: 0.375rem;
   color: #e2e8f0;
-  font-size: 1rem;
+  font-size: 0.8rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   outline: none;
+  min-height: 34px;
 }
 
 .formInput:hover {
@@ -350,23 +413,27 @@ input[type=number] {
   color: #64748b;
 }
 
-/* Radio Groups - Enhanced */
+/* Radio Groups - Compact */
 .radioGroup {
   display: flex;
-  gap: 1.5rem;
+  gap: 0.5rem;
   flex-wrap: wrap;
+  margin-top: 0.125rem;
 }
 
 .radioOption {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.375rem;
   cursor: pointer;
-  padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: 0.375rem;
   transition: all 0.2s ease;
   color: #cbd5e1;
   font-weight: 500;
+  font-size: 0.8rem;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(71, 85, 105, 0.3);
 }
 
 .radioOption:hover {
@@ -401,31 +468,32 @@ input[type=number] {
   user-select: none;
 }
 
-/* Smoking Radio Container - Enhanced */
+/* Smoking Radio Container - Ultra Compact */
 .smokingRadioContainer {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.75rem;
-  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem;
   background: rgba(15, 23, 42, 0.4);
-  border-radius: 0.75rem;
+  border-radius: 0.375rem;
   border: 1px solid rgba(71, 85, 105, 0.3);
 }
 
 .smokingRadioContainer > .formLabel {
-  grid-column: 1 / -1;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.125rem;
   color: #cbd5e1;
   font-weight: 500;
+  font-size: 0.8rem;
 }
 
 .smokingRadioContainer .radioOption {
   margin: 0;
-  padding: 0.75rem;
+  padding: 0.25rem 0.375rem;
   background: rgba(30, 41, 59, 0.6);
   border: 1px solid rgba(71, 85, 105, 0.4);
-  border-radius: 0.5rem;
+  border-radius: 0.25rem;
   transition: all 0.3s ease;
+  font-size: 0.75rem;
 }
 
 .smokingRadioContainer .radioOption:hover {
@@ -435,14 +503,14 @@ input[type=number] {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* Smoking Details Container */
+/* Smoking Details Container - Compact */
 .smokingDetailsContainer {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  padding: 1rem;
+  gap: 0.5rem;
+  padding: 0.5rem;
   background: rgba(15, 23, 42, 0.3);
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   border: 1px solid rgba(71, 85, 105, 0.2);
 }
 
@@ -617,19 +685,75 @@ input[type=number] {
 
 /* Responsive Design */
 @media (max-width: 1200px) {
-  .drugsGrid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  
-  .drugsFormContainer {
-    padding: 30px;
+  .formRow {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
   }
 }
 
 @media (max-width: 768px) {
   .drugsContainer {
-    padding: 20px 20px 20px 20px;
+    padding: 0.5rem;
+    height: calc(100vh - 100px);
+  }
+
+  .formSection {
+    padding: 0.5rem;
+    margin-bottom: 0.375rem;
+  }
+
+  .sectionHeader {
+    gap: 0.375rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.375rem;
+  }
+
+  .sectionIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .sectionTitle {
+    font-size: 0.875rem;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+    gap: 0.375rem;
+  }
+
+  .formLabel {
+    font-size: 0.7rem;
+    margin-bottom: 0.125rem;
+  }
+
+  .formInput, .drugsTableInput {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.7rem;
+    min-height: 28px;
+  }
+
+  .radioOption {
+    padding: 0.25rem 0.375rem;
+    font-size: 0.7rem;
+  }
+
+  .drugDetailsTable {
+    font-size: 0.7rem;
+  }
+
+  .drugTableHeaderCell {
+    padding: 0.375rem 0.25rem;
+    font-size: 0.6rem;
+  }
+
+  .drugTableLabelCell {
+    padding: 0.25rem 0.375rem;
+    font-size: 0.7rem;
+  }
+
+  .drugTableInputCell {
+    padding: 0.125rem;
   }
   
   .backButton {
@@ -995,20 +1119,20 @@ div.hr-wizard-container.dark-mode .drugsFormContainer {
   color: #94a3b8 !important;
 } 
 
-/* Drug Details Table Styles - Enhanced */
+/* Drug Details Table Styles - Ultra Compact */
 .drugDetailsTitle {
   color: #60a5fa;
-  margin-bottom: 1rem;
+  margin-bottom: 0.25rem;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.75rem;
 }
 
 .drugDetailsTable {
   background: rgba(15, 23, 42, 0.6);
   border: 1px solid rgba(71, 85, 105, 0.4);
-  border-radius: 1rem;
+  border-radius: 0.5rem;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(10px);
 }
 
@@ -1043,9 +1167,10 @@ div.hr-wizard-container.dark-mode .drugsFormContainer {
   font-weight: 600;
   color: #60a5fa;
   border-right: 1px solid rgba(71, 85, 105, 0.4);
-  font-size: 0.875rem;
+  font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  padding: 0.375rem 0.25rem;
 }
 
 .drugTableLastCell {
@@ -1057,24 +1182,26 @@ div.hr-wizard-container.dark-mode .drugsFormContainer {
   color: #cbd5e1;
   background: rgba(30, 41, 59, 0.4);
   border-right: 1px solid rgba(71, 85, 105, 0.4);
-  font-size: 0.875rem;
+  font-size: 0.7rem;
+  padding: 0.25rem 0.375rem;
 }
 
 .drugTableInputCell {
-  padding: 0.75rem;
+  padding: 0.125rem;
   border-right: 1px solid rgba(71, 85, 105, 0.4);
 }
 
 .drugsTableInput {
   width: 100%;
-  padding: 0.75rem 1rem;
+  padding: 0.25rem 0.375rem;
   background: rgba(15, 23, 42, 0.8);
   border: 1px solid rgba(71, 85, 105, 0.5);
-  border-radius: 0.5rem;
+  border-radius: 0.25rem;
   color: #e2e8f0;
-  font-size: 0.875rem;
+  font-size: 0.7rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   outline: none;
+  min-height: 26px;
 }
 
 .drugsTableInput:hover {

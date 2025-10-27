@@ -67,13 +67,12 @@ function TBScreening({ values = {}, onChange, isDarkMode = false }) {
   return (
     <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
       <div className={styles.tbContainer}>
-        <div className={styles.contentWrapper}>
-          <form onSubmit={handleSubmit} autoComplete="off">
+        <form onSubmit={handleSubmit} autoComplete="off" className={styles.contentWrapper}>
             {/* TB Screening Checklist Section */}
-            <div className={styles.formSection}>
+            <div className={styles.formSection} style={{ gridColumn: '1 / 3', gridRow: '1 / 2' }}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
                   </svg>
                 </div>
@@ -155,10 +154,10 @@ function TBScreening({ values = {}, onChange, isDarkMode = false }) {
             </div>
 
             {/* Remarks and Results Section */}
-            <div className={styles.formSection}>
+            <div className={styles.formSection} style={{ gridColumn: '1 / 2', gridRow: '2 / 3' }}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke="currentColor" strokeWidth="2"/>
                   </svg>
                 </div>
@@ -191,10 +190,10 @@ function TBScreening({ values = {}, onChange, isDarkMode = false }) {
             </div>
 
             {/* TB Information Section */}
-            <div className={styles.formSection}>
+            <div className={styles.formSection} style={{ gridColumn: '2 / 3', gridRow: '2 / 3' }}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
                   </svg>
                 </div>
@@ -216,8 +215,7 @@ function TBScreening({ values = {}, onChange, isDarkMode = false }) {
               </div>
             </div>
 
-          </form>
-        </div>
+        </form>
       </div>
     </div>
   );
