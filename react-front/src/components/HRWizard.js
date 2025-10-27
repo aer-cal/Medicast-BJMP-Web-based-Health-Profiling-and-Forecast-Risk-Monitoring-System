@@ -145,11 +145,11 @@ function HRWizard() {
         educationalAttainment: data.educ_attainment || '',
         dateOfBirth: data.date_of_birth || '',
         
-        // Place of Birth - assuming it's stored as comma-separated string
-        municipality: data.place_of_birth ? data.place_of_birth.split(', ')[0] || '' : '',
-        province: data.place_of_birth ? data.place_of_birth.split(', ')[1] || '' : '',
-        region: data.place_of_birth ? data.place_of_birth.split(', ')[2] || '' : '',
-        country: data.place_of_birth ? data.place_of_birth.split(', ')[3] || '' : '',
+        // Place of Birth - use individual fields if available, otherwise parse combined field
+        municipality: data.pob_municipality || (data.place_of_birth ? data.place_of_birth.split(', ')[0] || '' : ''),
+        province: data.pob_province || (data.place_of_birth ? data.place_of_birth.split(', ')[1] || '' : ''),
+        region: data.pob_region || (data.place_of_birth ? data.place_of_birth.split(', ')[2] || '' : ''),
+        country: data.pob_country || (data.place_of_birth ? data.place_of_birth.split(', ')[3] || '' : ''),
         
         // Commitment Information
         dateOfCommitment: data.date_of_commitment || '',
@@ -177,7 +177,7 @@ function HRWizard() {
         seriousInjuries: data.hr_a_medical_history?.serious_physical_injuries || '',
         limitations: data.hr_a_medical_history?.limit_in_range_of_motion || '',
         medicationsHistory: data.hr_a_medical_history?.medications_history || '',
-        transfusionHistory: data.hr_a_medical_history?.history_of_transfussions || '',
+        transfusionHistory: data.hr_a_medical_history?.history_of_transfusions || '',
         mentalEmotionalProblems: data.hr_a_medical_history?.mental_emotional_problems || '',
         bloodType: data.hr_a_medical_history?.blood_type || '',
         allergies: data.hr_a_medical_history?.allergies || '',
@@ -903,6 +903,10 @@ function HRWizard() {
       educ_attainment: data.educationalAttainment,
       date_of_birth: data.dateOfBirth,
       place_of_birth: [data.municipality, data.province, data.region, data.country].filter(Boolean).join(', '),
+      pob_municipality: data.municipality || '',
+      pob_province: data.province || '',
+      pob_region: data.region || '',
+      pob_country: data.country || '',
       date_of_commitment: data.dateOfCommitment,
       name_of_jail: data.nameOfJail,
       origin_lock_up: data.originLockup,
@@ -930,7 +934,7 @@ function HRWizard() {
       serious_physical_injuries: data.seriousInjuries || '',
       limit_in_range_of_motion: data.limitations || '',
       medications_history: data.medicationsHistory || '',
-      history_of_transfussions: data.transfusionHistory || '',
+      history_of_transfusions: data.transfusionHistory || '',
       mental_emotional_problems: data.mentalEmotionalProblems || '',
       blood_type: data.bloodType || '',
       allergies: data.allergies || '',

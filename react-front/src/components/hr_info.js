@@ -302,6 +302,10 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                   <label className={styles.compactLabel}>Region</label>
                   <input type="text" name="region" value={values.region || ''} onChange={handleChange} className={styles.compactInput} />
                 </div>
+                <div className={styles.inputGroup}>
+                  <label className={styles.compactLabel}>Country</label>
+                  <input type="text" name="country" value={values.country || ''} onChange={handleChange} className={styles.compactInput} />
+                </div>
               </div>
             </div>
 

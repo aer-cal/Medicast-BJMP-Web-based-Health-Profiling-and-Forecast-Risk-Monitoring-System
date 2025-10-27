@@ -18,7 +18,7 @@ class HrAMedicalHistory extends Model
         'serious_physical_injuries',
         'limit_in_range_of_motion',
     'medications_history',
-    'history_of_transfussions',
+    'history_of_transfusions',
         'mental_emotional_problems',
         'blood_type',
         'allergies',

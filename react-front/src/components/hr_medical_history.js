@@ -70,7 +70,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
       serious_physical_injuries: formData.seriousInjuries || '',
       limit_in_range_of_motion: formData.limitations || '',
       medications_history: formData.medicationsHistory || '',
-      history_of_transfussions: formData.transfusionHistory || '',
+      history_of_transfusions: formData.transfusionHistory || '',
       mental_emotional_problems: formData.mentalEmotionalProblems || '',
       blood_type: formData.bloodType || '',
       allergies: formData.allergies || '',

@@ -476,7 +476,7 @@ function PdlHealthRecordSearch() {
               </div>
               <div class="field">
                 <div class="field-label">History of Transfusions</div>
-                <div class="field-value">${selectedRecord.hr_a_medical_history?.history_of_transfussions || 'N/A'}</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.history_of_transfusions || 'N/A'}</div>
               </div>
               <div class="field">
                 <div class="field-label">Mental/Emotional Problems</div>
@@ -1416,7 +1416,7 @@ function PdlHealthRecordSearch() {
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>History of Transfusions</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.history_of_transfussions || 'N/A'}</div>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.history_of_transfusions || 'N/A'}</div>
                           </div>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>Mental/Emotional Problems</label>
