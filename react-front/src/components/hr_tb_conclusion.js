@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ReactDOM from 'react-dom';
 import styles from '../css-isolated/hr_tb_conclusion.module.css';
 
 
@@ -323,8 +324,8 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
 
           </form>
 
-          {/* Body Marking Modal */}
-          {isModalOpen && activeBodyType && (
+          {/* Body Marking Modal - Rendered at document body level */}
+          {isModalOpen && activeBodyType && ReactDOM.createPortal(
             <div className={styles.modalOverlay} onClick={closeBodyModal}>
               <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.modalHeader}>
@@ -341,77 +342,97 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
                 </div>
                 
                 <div className={styles.modalBody}>
-                  <div className={styles.markingTools}>
-                    <label className={styles.formLabel}>Mark Type:</label>
-                    <select 
-                      value={selectedMarkType} 
-                      onChange={(e) => setSelectedMarkType(e.target.value)}
-                      className={styles.markTypeSelect}
-                    >
-                      {markTypes.map(type => (
-                        <option key={type.key} value={type.key}>{type.label}</option>
-                      ))}
-                    </select>
-                    <p className={styles.instruction}>Click on the body image to add marks</p>
-                  </div>
-                  
-                  <div className={styles.bodyImageContainer}>
-                    <div className={styles.editableImageWrapper}>
-                      <img 
-                        src={activeBodyType === 'front' ? '/front_body.png' : '/back_body.png'} 
-                        alt={`Body ${activeBodyType}`} 
-                        className={styles.editableBodyImage}
-                        onClick={handleBodyImageClick}
-                      />
-                      {/* Render marks */}
-                      {bodyMarks[activeBodyType].map(mark => (
-                        <div
-                          key={mark.id}
-                          className={styles.bodyMark}
-                          style={{
-                            left: `${mark.x}%`,
-                            top: `${mark.y}%`,
-                            backgroundColor: getMarkColor(mark.type)
-                          }}
-                          title={`${mark.type}${mark.description ? ': ' + mark.description : ''}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleRemoveMark(mark.id);
-                          }}
+                  {/* Left Column - Tools and Body Image */}
+                  <div className={styles.modalLeftColumn}>
+                    <div className={styles.markingTools}>
+                      <label className={styles.formLabel}>Mark Type:</label>
+                      <select 
+                        value={selectedMarkType} 
+                        onChange={(e) => setSelectedMarkType(e.target.value)}
+                        className={styles.markTypeSelect}
+                      >
+                        {markTypes.map(type => (
+                          <option key={type.key} value={type.key}>{type.label}</option>
+                        ))}
+                      </select>
+                      <p className={styles.instruction}>Click on the body image to add marks</p>
+                    </div>
+                    
+                    <div className={styles.bodyImageContainer}>
+                      <div className={styles.editableImageWrapper}>
+                        <img 
+                          src={activeBodyType === 'front' ? '/front_body.png' : '/back_body.png'} 
+                          alt={`Body ${activeBodyType}`} 
+                          className={styles.editableBodyImage}
+                          onClick={handleBodyImageClick}
                         />
-                      ))}
+                        {/* Render marks */}
+                        {bodyMarks[activeBodyType].map(mark => (
+                          <div
+                            key={mark.id}
+                            className={styles.bodyMark}
+                            style={{
+                              left: `${mark.x}%`,
+                              top: `${mark.y}%`,
+                              backgroundColor: getMarkColor(mark.type)
+                            }}
+                            title={`${mark.type}${mark.description ? ': ' + mark.description : ''}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleRemoveMark(mark.id);
+                            }}
+                          />
+                        ))}
+                      </div>
                     </div>
                   </div>
                   
-                  {/* Marks List */}
-                  {bodyMarks[activeBodyType].length > 0 && (
-                    <div className={styles.marksList}>
-                      <h4 className={styles.marksListTitle}>Current Marks:</h4>
-                      {bodyMarks[activeBodyType].map((mark, index) => (
-                        <div key={mark.id} className={styles.markItem}>
-                          <div className={styles.markInfo}>
-                            <span 
-                              className={styles.markColorDot} 
-                              style={{ backgroundColor: getMarkColor(mark.type) }}
-                            />
-                            <span className={styles.markType}>
-                              {markTypes.find(t => t.key === mark.type)?.label}
-                            </span>
-                            <span className={styles.markPosition}>
-                              ({Math.round(mark.x)}%, {Math.round(mark.y)}%)
-                            </span>
-                          </div>
-                          <input
-                            type="text"
-                            placeholder="Add description..."
-                            value={mark.description}
-                            onChange={(e) => handleMarkDescriptionChange(mark.id, e.target.value)}
-                            className={styles.markDescriptionInput}
-                          />
+                  {/* Right Column - Current Marks List */}
+                  <div className={styles.modalRightColumn}>
+                    {bodyMarks[activeBodyType].length > 0 ? (
+                      <div className={styles.marksList}>
+                        <h4 className={styles.marksListTitle}>Current Marks ({bodyMarks[activeBodyType].length})</h4>
+                        <div className={styles.marksListContent}>
+                          {bodyMarks[activeBodyType].map((mark, index) => (
+                            <div key={mark.id} className={styles.markItem}>
+                              <div className={styles.markInfo}>
+                                <span 
+                                  className={styles.markColorDot} 
+                                  style={{ backgroundColor: getMarkColor(mark.type) }}
+                                />
+                                <span className={styles.markType}>
+                                  {markTypes.find(t => t.key === mark.type)?.label}
+                                </span>
+                                <span className={styles.markPosition}>
+                                  ({Math.round(mark.x)}%, {Math.round(mark.y)}%)
+                                </span>
+                                <button
+                                  type="button"
+                                  className={styles.removeMarkButton}
+                                  onClick={() => handleRemoveMark(mark.id)}
+                                  title="Remove this mark"
+                                >
+                                  ×
+                                </button>
+                              </div>
+                              <input
+                                type="text"
+                                placeholder="Add description..."
+                                value={mark.description}
+                                onChange={(e) => handleMarkDescriptionChange(mark.id, e.target.value)}
+                                className={styles.markDescriptionInput}
+                              />
+                            </div>
+                          ))}
                         </div>
-                      ))}
-                    </div>
-                  )}
+                      </div>
+                    ) : (
+                      <div className={styles.marksList}>
+                        <h4 className={styles.marksListTitle}>Current Marks (0)</h4>
+                        <p className={styles.instruction}>No marks added yet. Click on the body image to add marks.</p>
+                      </div>
+                    )}
+                  </div>
                 </div>
                 
                 <div className={styles.modalFooter}>
@@ -424,7 +445,8 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
                   </button>
                 </div>
               </div>
-            </div>
+            </div>,
+            document.body
           )}
         </div>
       </div>

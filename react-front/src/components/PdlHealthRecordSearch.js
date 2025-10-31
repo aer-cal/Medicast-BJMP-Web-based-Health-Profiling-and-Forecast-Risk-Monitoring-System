@@ -4,6 +4,7 @@ import { FaUserMd } from 'react-icons/fa';
 // Use CSS modules for isolated styling
 import pdlSearchStyles from '../css-isolated/pdl_health_record_search.module.css';
 import modalStyles from '../css-isolated/pdl_health_record_modal.module.css';
+import bodyMarkingService from '../services/bodyMarkingService';
 
 function PdlHealthRecordSearch() {
   const navigate = useNavigate();
@@ -11,6 +12,7 @@ function PdlHealthRecordSearch() {
   const [isLoading, setIsLoading] = useState(false);
   const [showViewModal, setShowViewModal] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState(null);
+  const [bodyMarkings, setBodyMarkings] = useState({ front: [], back: [] });
   const [isModalLoading, setIsModalLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -116,6 +118,15 @@ function PdlHealthRecordSearch() {
       }
       const data = await response.json();
       setSelectedRecord(data);
+      
+      // Fetch body markings
+      try {
+        const markings = await bodyMarkingService.getByHrInfoId(record.id);
+        setBodyMarkings(markings);
+      } catch (markingError) {
+        console.error('Error fetching body markings:', markingError);
+        setBodyMarkings({ front: [], back: [] });
+      }
     } catch (error) {
       console.error('Error fetching record details:', error);
     } finally {
@@ -126,6 +137,7 @@ function PdlHealthRecordSearch() {
   const closeModal = () => {
     setShowViewModal(false);
     setSelectedRecord(null);
+    setBodyMarkings({ front: [], back: [] });
     setCurrentPage(1);
   };
 
@@ -232,6 +244,10 @@ function PdlHealthRecordSearch() {
         <head>
           <title>${filename}</title>
           <style>
+            * {
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+            }
             body { 
               font-family: Arial, sans-serif; 
               margin: 15px; 
@@ -822,6 +838,128 @@ function PdlHealthRecordSearch() {
             </div>
           </div>
 
+          <!-- Body Markings Section -->
+          <div class="section">
+            <div class="section-title">Body Markings</div>
+            <div style="display: flex; gap: 30px; margin-top: 15px;">
+              <!-- Front Body Markings -->
+              <div style="flex: 1;">
+                <h4 style="text-align: center; color: #1e40af; font-size: 13px; margin-bottom: 10px;">Front</h4>
+                
+                <!-- Front Body Image with Markings -->
+                <div style="position: relative; width: 100%; display: flex; justify-content: center; margin-bottom: 15px;">
+                  <div style="position: relative; display: inline-block;">
+                    <img src="http://localhost:3000/front_body.png" alt="Body front" style="max-width: 200px; height: auto; border-radius: 8px; border: 1px solid #ddd; display: block;" />
+                    ${bodyMarkings.front.map((mark, index) => `
+                      <div style="
+                        position: absolute;
+                        left: ${mark.position_x}%;
+                        top: ${mark.position_y}%;
+                        width: 12px;
+                        height: 12px;
+                        border-radius: 50%;
+                        background-color: ${
+                          mark.mark_type === 'tattoo' ? '#3b82f6' :
+                          mark.mark_type === 'scar' ? '#ef4444' :
+                          mark.mark_type === 'burn' ? '#f97316' :
+                          mark.mark_type === 'bruise' ? '#8b5cf6' :
+                          mark.mark_type === 'wound' ? '#dc2626' :
+                          mark.mark_type === 'piercing' ? '#10b981' : '#64748b'
+                        };
+                        border: 2px solid #000;
+                        transform: translate(-50%, -50%);
+                        -webkit-print-color-adjust: exact;
+                        print-color-adjust: exact;
+                      "></div>
+                    `).join('')}
+                  </div>
+                </div>
+                
+                ${bodyMarkings.front.length === 0 ? 
+                  '<p style="text-align: center; color: #666; font-size: 11px;">No markings on front body</p>' : 
+                  bodyMarkings.front.map((mark, index) => `
+                    <div style="padding: 8px; margin-bottom: 8px; background-color: #f1f5f9; border-left: 3px solid ${
+                      mark.mark_type === 'tattoo' ? '#3b82f6' :
+                      mark.mark_type === 'scar' ? '#ef4444' :
+                      mark.mark_type === 'burn' ? '#f97316' :
+                      mark.mark_type === 'bruise' ? '#8b5cf6' :
+                      mark.mark_type === 'wound' ? '#dc2626' :
+                      mark.mark_type === 'piercing' ? '#10b981' : '#64748b'
+                    }; border-radius: 4px;">
+                      <div style="font-weight: bold; color: #1e293b; font-size: 11px; text-transform: capitalize; margin-bottom: 3px;">
+                        ${mark.mark_type}
+                      </div>
+                      <div style="color: #475569; font-size: 10px;">
+                        ${mark.description || 'No description'}
+                      </div>
+                      <div style="color: #94a3b8; font-size: 9px; margin-top: 3px;">
+                        Position: ${mark.position_x}% x ${mark.position_y}%
+                      </div>
+                    </div>
+                  `).join('')
+                }
+              </div>
+              
+              <!-- Back Body Markings -->
+              <div style="flex: 1;">
+                <h4 style="text-align: center; color: #1e40af; font-size: 13px; margin-bottom: 10px;">Back</h4>
+                
+                <!-- Back Body Image with Markings -->
+                <div style="position: relative; width: 100%; display: flex; justify-content: center; margin-bottom: 15px;">
+                  <div style="position: relative; display: inline-block;">
+                    <img src="http://localhost:3000/back_body.png" alt="Body back" style="max-width: 200px; height: auto; border-radius: 8px; border: 1px solid #ddd; display: block;" />
+                    ${bodyMarkings.back.map((mark, index) => `
+                      <div style="
+                        position: absolute;
+                        left: ${mark.position_x}%;
+                        top: ${mark.position_y}%;
+                        width: 12px;
+                        height: 12px;
+                        border-radius: 50%;
+                        background-color: ${
+                          mark.mark_type === 'tattoo' ? '#3b82f6' :
+                          mark.mark_type === 'scar' ? '#ef4444' :
+                          mark.mark_type === 'burn' ? '#f97316' :
+                          mark.mark_type === 'bruise' ? '#8b5cf6' :
+                          mark.mark_type === 'wound' ? '#dc2626' :
+                          mark.mark_type === 'piercing' ? '#10b981' : '#64748b'
+                        };
+                        border: 2px solid #000;
+                        transform: translate(-50%, -50%);
+                        -webkit-print-color-adjust: exact;
+                        print-color-adjust: exact;
+                      "></div>
+                    `).join('')}
+                  </div>
+                </div>
+                
+                ${bodyMarkings.back.length === 0 ? 
+                  '<p style="text-align: center; color: #666; font-size: 11px;">No markings on back body</p>' : 
+                  bodyMarkings.back.map((mark, index) => `
+                    <div style="padding: 8px; margin-bottom: 8px; background-color: #f1f5f9; border-left: 3px solid ${
+                      mark.mark_type === 'tattoo' ? '#3b82f6' :
+                      mark.mark_type === 'scar' ? '#ef4444' :
+                      mark.mark_type === 'burn' ? '#f97316' :
+                      mark.mark_type === 'bruise' ? '#8b5cf6' :
+                      mark.mark_type === 'wound' ? '#dc2626' :
+                      mark.mark_type === 'piercing' ? '#10b981' : '#64748b'
+                    }; border-radius: 4px;">
+                      <div style="font-weight: bold; color: #1e293b; font-size: 11px; text-transform: capitalize; margin-bottom: 3px;">
+                        ${mark.mark_type}
+                      </div>
+                      <div style="color: #475569; font-size: 10px;">
+                        ${mark.description || 'No description'}
+                      </div>
+                      <div style="color: #94a3b8; font-size: 9px; margin-top: 3px;">
+                        Position: ${mark.position_x}% x ${mark.position_y}%
+                      </div>
+                    </div>
+                  `).join('')
+                }
+              </div>
+            </div>
+          </div>
+
           <div style="margin-top: 40px; text-align: center; font-size: 10px; color: #666; border-top: 1px solid #ddd; padding-top: 15px;">
             <p><strong>PDL Health Record</strong> - Bureau of Jail Management and Penology</p>
             <p>This document is confidential and contains sensitive medical information.</p>
@@ -1236,6 +1374,16 @@ function PdlHealthRecordSearch() {
                         <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>
                       Page 2
+                    </button>
+                    <button 
+                      className={`${modalStyles.jbrPageBtn} ${currentPage === 3 ? modalStyles.active : ''}`}
+                      onClick={() => setCurrentPage(3)}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                      Body Markings
                     </button>
                   </div>
 
@@ -1825,12 +1973,287 @@ function PdlHealthRecordSearch() {
                         </div>
                       </div>
                       
-                      {/* Page 2 Navigation - Back Button */}
+                      {/* Page 2 Navigation - Back and Next Buttons */}
                       <div className={modalStyles.jbrPageNavFooter}>
                         <div className={modalStyles.jbrPageNavFooterLeft}>
                           <button 
                             className={modalStyles.jbrBackBtn}
                             onClick={() => setCurrentPage(1)}
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                            Back
+                          </button>
+                        </div>
+                        <div className={modalStyles.jbrPageNavFooterRight}>
+                          <button 
+                            className={modalStyles.jbrNextBtn}
+                            onClick={() => setCurrentPage(3)}
+                          >
+                            Next
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Page 3 Content - Body Markings */}
+                  {currentPage === 3 && (
+                    <>
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          Body Markings
+                        </h3>
+
+                        {/* Body Markings Display */}
+                        <div style={{ 
+                          display: 'grid', 
+                          gridTemplateColumns: '1fr 1fr', 
+                          gap: '2rem',
+                          marginTop: '1.5rem'
+                        }}>
+                          {/* Front Body */}
+                          <div>
+                            <h4 style={{ 
+                              color: '#94a3b8', 
+                              fontSize: '0.95rem', 
+                              marginBottom: '1rem',
+                              textAlign: 'center',
+                              fontWeight: '500'
+                            }}>
+                              Front
+                            </h4>
+                            <div style={{ 
+                              position: 'relative', 
+                              width: '100%',
+                              display: 'flex',
+                              justifyContent: 'center'
+                            }}>
+                              <img 
+                                src="/front_body.png" 
+                                alt="Body front" 
+                                style={{ 
+                                  maxWidth: '100%',
+                                  maxHeight: '500px',
+                                  objectFit: 'contain',
+                                  borderRadius: '12px'
+                                }} 
+                              />
+                              {bodyMarkings.front.map((mark, index) => (
+                                <div
+                                  key={index}
+                                  style={{
+                                    position: 'absolute',
+                                    left: `${mark.position_x}%`,
+                                    top: `${mark.position_y}%`,
+                                    width: '12px',
+                                    height: '12px',
+                                    borderRadius: '50%',
+                                    backgroundColor: mark.mark_type === 'tattoo' ? '#3b82f6' :
+                                                    mark.mark_type === 'scar' ? '#ef4444' :
+                                                    mark.mark_type === 'burn' ? '#f97316' :
+                                                    mark.mark_type === 'bruise' ? '#8b5cf6' :
+                                                    mark.mark_type === 'wound' ? '#dc2626' :
+                                                    mark.mark_type === 'piercing' ? '#10b981' : '#64748b',
+                                    border: '2px solid white',
+                                    boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+                                    transform: 'translate(-50%, -50%)',
+                                    cursor: 'pointer',
+                                    zIndex: 10
+                                  }}
+                                  title={`${mark.mark_type}: ${mark.description || 'No description'}`}
+                                />
+                              ))}
+                            </div>
+                            
+                            {/* Front Marks List */}
+                            <div style={{ marginTop: '1.5rem' }}>
+                              {bodyMarkings.front.length === 0 ? (
+                                <p style={{ color: '#64748b', textAlign: 'center', fontSize: '0.9rem' }}>
+                                  No markings on front body
+                                </p>
+                              ) : (
+                                bodyMarkings.front.map((mark, index) => (
+                                  <div 
+                                    key={index}
+                                    style={{
+                                      padding: '0.75rem',
+                                      marginBottom: '0.5rem',
+                                      backgroundColor: 'rgba(51, 65, 85, 0.5)',
+                                      borderRadius: '6px',
+                                      border: '1px solid rgba(148, 163, 184, 0.2)'
+                                    }}
+                                  >
+                                    <div style={{ 
+                                      display: 'flex', 
+                                      alignItems: 'center',
+                                      gap: '0.5rem',
+                                      marginBottom: '0.25rem'
+                                    }}>
+                                      <span style={{
+                                        display: 'inline-block',
+                                        width: '10px',
+                                        height: '10px',
+                                        borderRadius: '50%',
+                                        backgroundColor: mark.mark_type === 'tattoo' ? '#3b82f6' :
+                                                        mark.mark_type === 'scar' ? '#ef4444' :
+                                                        mark.mark_type === 'burn' ? '#f97316' :
+                                                        mark.mark_type === 'bruise' ? '#8b5cf6' :
+                                                        mark.mark_type === 'wound' ? '#dc2626' :
+                                                        mark.mark_type === 'piercing' ? '#10b981' : '#64748b'
+                                      }}></span>
+                                      <strong style={{ 
+                                        color: '#e2e8f0',
+                                        fontSize: '0.9rem',
+                                        textTransform: 'capitalize'
+                                      }}>
+                                        {mark.mark_type}
+                                      </strong>
+                                    </div>
+                                    <p style={{ 
+                                      color: '#cbd5e1', 
+                                      fontSize: '0.85rem',
+                                      margin: '0',
+                                      paddingLeft: '1.5rem'
+                                    }}>
+                                      {mark.description || 'No description'}
+                                    </p>
+                                  </div>
+                                ))
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Back Body */}
+                          <div>
+                            <h4 style={{ 
+                              color: '#94a3b8', 
+                              fontSize: '0.95rem', 
+                              marginBottom: '1rem',
+                              textAlign: 'center',
+                              fontWeight: '500'
+                            }}>
+                              Back
+                            </h4>
+                            <div style={{ 
+                              position: 'relative', 
+                              width: '100%',
+                              display: 'flex',
+                              justifyContent: 'center'
+                            }}>
+                              <img 
+                                src="/back_body.png" 
+                                alt="Body back" 
+                                style={{ 
+                                  maxWidth: '100%',
+                                  maxHeight: '500px',
+                                  objectFit: 'contain',
+                                  borderRadius: '12px'
+                                }} 
+                              />
+                              {bodyMarkings.back.map((mark, index) => (
+                                <div
+                                  key={index}
+                                  style={{
+                                    position: 'absolute',
+                                    left: `${mark.position_x}%`,
+                                    top: `${mark.position_y}%`,
+                                    width: '12px',
+                                    height: '12px',
+                                    borderRadius: '50%',
+                                    backgroundColor: mark.mark_type === 'tattoo' ? '#3b82f6' :
+                                                    mark.mark_type === 'scar' ? '#ef4444' :
+                                                    mark.mark_type === 'burn' ? '#f97316' :
+                                                    mark.mark_type === 'bruise' ? '#8b5cf6' :
+                                                    mark.mark_type === 'wound' ? '#dc2626' :
+                                                    mark.mark_type === 'piercing' ? '#10b981' : '#64748b',
+                                    border: '2px solid white',
+                                    boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+                                    transform: 'translate(-50%, -50%)',
+                                    cursor: 'pointer',
+                                    zIndex: 10
+                                  }}
+                                  title={`${mark.mark_type}: ${mark.description || 'No description'}`}
+                                />
+                              ))}
+                            </div>
+                            
+                            {/* Back Marks List */}
+                            <div style={{ marginTop: '1.5rem' }}>
+                              {bodyMarkings.back.length === 0 ? (
+                                <p style={{ color: '#64748b', textAlign: 'center', fontSize: '0.9rem' }}>
+                                  No markings on back body
+                                </p>
+                              ) : (
+                                bodyMarkings.back.map((mark, index) => (
+                                  <div 
+                                    key={index}
+                                    style={{
+                                      padding: '0.75rem',
+                                      marginBottom: '0.5rem',
+                                      backgroundColor: 'rgba(51, 65, 85, 0.5)',
+                                      borderRadius: '6px',
+                                      border: '1px solid rgba(148, 163, 184, 0.2)'
+                                    }}
+                                  >
+                                    <div style={{ 
+                                      display: 'flex', 
+                                      alignItems: 'center',
+                                      gap: '0.5rem',
+                                      marginBottom: '0.25rem'
+                                    }}>
+                                      <span style={{
+                                        display: 'inline-block',
+                                        width: '10px',
+                                        height: '10px',
+                                        borderRadius: '50%',
+                                        backgroundColor: mark.mark_type === 'tattoo' ? '#3b82f6' :
+                                                        mark.mark_type === 'scar' ? '#ef4444' :
+                                                        mark.mark_type === 'burn' ? '#f97316' :
+                                                        mark.mark_type === 'bruise' ? '#8b5cf6' :
+                                                        mark.mark_type === 'wound' ? '#dc2626' :
+                                                        mark.mark_type === 'piercing' ? '#10b981' : '#64748b'
+                                      }}></span>
+                                      <strong style={{ 
+                                        color: '#e2e8f0',
+                                        fontSize: '0.9rem',
+                                        textTransform: 'capitalize'
+                                      }}>
+                                        {mark.mark_type}
+                                      </strong>
+                                    </div>
+                                    <p style={{ 
+                                      color: '#cbd5e1', 
+                                      fontSize: '0.85rem',
+                                      margin: '0',
+                                      paddingLeft: '1.5rem'
+                                    }}>
+                                      {mark.description || 'No description'}
+                                    </p>
+                                  </div>
+                                ))
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Page 3 Navigation - Back Button */}
+                      <div className={modalStyles.jbrPageNavFooter}>
+                        <div className={modalStyles.jbrPageNavFooterLeft}>
+                          <button 
+                            className={modalStyles.jbrBackBtn}
+                            onClick={() => setCurrentPage(2)}
                           >
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                               <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
