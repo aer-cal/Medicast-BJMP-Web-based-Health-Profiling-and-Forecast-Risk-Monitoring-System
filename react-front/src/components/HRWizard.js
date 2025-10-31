@@ -7,6 +7,7 @@ import DrugsHistory from './hr_drugs_history';
 import PhysicalExamination from './hr_physical_examination';
 import TBScreening from './hr_tb_screening';
 import TBConclusion from './hr_tb_conclusion';
+import bodyMarkingService from '../services/bodyMarkingService';
 import styles from '../css-isolated/hr_wizard.module.css';
 
 const formSteps = [
@@ -122,11 +123,54 @@ function HRWizard() {
       // Convert backend data to frontend format
       const convertedData = convertBackendToFrontend(initialData);
       setFormState(convertedData);
+      
+      // Load body markings if we have an hr_info_id
+      if (initialData.id) {
+        loadBodyMarkings(initialData.id);
+      }
+      
       // Clear localStorage for edit mode to prevent conflicts
       localStorage.removeItem('hr-form-state');
       localStorage.removeItem('hr-current-step');
     }
   }, [isEditMode, initialData]);
+
+  // Function to load body markings
+  const loadBodyMarkings = async (hrInfoId) => {
+    try {
+      const bodyMarks = await bodyMarkingService.getByHrInfoId(hrInfoId);
+      
+      // Convert backend format to frontend format
+      const formattedMarks = {
+        front: bodyMarks.front.map(mark => ({
+          id: mark.id,
+          type: mark.mark_type,
+          x: parseFloat(mark.position_x),
+          y: parseFloat(mark.position_y),
+          description: mark.description || ''
+        })),
+        back: bodyMarks.back.map(mark => ({
+          id: mark.id,
+          type: mark.mark_type,
+          x: parseFloat(mark.position_x),
+          y: parseFloat(mark.position_y),
+          description: mark.description || ''
+        }))
+      };
+
+      // Update form state with body markings
+      setFormState(prevState => ({
+        ...prevState,
+        tb_conclusion: {
+          ...prevState.tb_conclusion,
+          bodyMarks: formattedMarks
+        }
+      }));
+    } catch (error) {
+      console.error('Error loading body markings:', error);
+      // Don't fail the entire load if body markings fail
+    }
+  };
 
   // Function to convert backend data to frontend format
   const convertBackendToFrontend = (data) => {
@@ -306,7 +350,8 @@ function HRWizard() {
           noMarkings: data.hr_c_tb_conclusion?.no_skin_markings === 1 ? true : false
         },
         impressions: [data.hr_c_tb_conclusion?.other_impressions || '', '', ''],
-        recommendation: data.hr_c_tb_conclusion?.recommendation || ''
+        recommendation: data.hr_c_tb_conclusion?.recommendation || '',
+        bodyMarks: { front: [], back: [] }  // Will be loaded separately
       }
     };
   };
@@ -1299,6 +1344,17 @@ function HRWizard() {
         
         const tbConclusionId = isEditMode ? initialData.hr_c_tb_conclusion?.id : null;
         await submitData('hr-c-tb-conclusion', mappedTBConclusionData, tbConclusionId);
+
+        // 8. Submit/Update Body Markings
+        if (formState.tb_conclusion.bodyMarks) {
+          try {
+            await bodyMarkingService.saveBulk(hr_info_id, formState.tb_conclusion.bodyMarks);
+            console.log('Body markings saved successfully');
+          } catch (error) {
+            console.error('Error saving body markings:', error);
+            // Don't fail the entire submission if body markings fail
+          }
+        }
       }
 
       // Clear localStorage data after successful submission (only for new records)

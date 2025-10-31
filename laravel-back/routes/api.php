@@ -11,6 +11,7 @@ use App\Http\Controllers\HrADrugsHistoryController;
 use App\Http\Controllers\HrBPhysicalExaminationController;
 use App\Http\Controllers\HrCTbScreeningController;
 use App\Http\Controllers\HrCTbConclusionController;
+use App\Http\Controllers\HrBodyMarkingController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\HealthConsultController;
@@ -38,6 +39,12 @@ Route::apiResource('hr-a-drugs-history', HrADrugsHistoryController::class);
 Route::apiResource('hr-b-physical-examination', HrBPhysicalExaminationController::class);
 Route::apiResource('hr-c-tb-screening', HrCTbScreeningController::class);
 Route::apiResource('hr-c-tb-conclusion', HrCTbConclusionController::class);
+
+// Body Markings API endpoints
+Route::get('hr-body-markings/hr-info/{hrInfoId}', [HrBodyMarkingController::class, 'getByHrInfoId']);
+Route::post('hr-body-markings/bulk', [HrBodyMarkingController::class, 'bulkStore']);
+Route::delete('hr-body-markings/hr-info/{hrInfoId}', [HrBodyMarkingController::class, 'deleteByHrInfoId']);
+Route::apiResource('hr-body-markings', HrBodyMarkingController::class);
 
 
 
