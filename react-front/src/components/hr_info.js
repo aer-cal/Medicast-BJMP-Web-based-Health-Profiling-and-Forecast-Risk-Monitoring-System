@@ -101,17 +101,10 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
   // Handler to update wizard state for all fields
   const handleChange = (e) => {
     const { name, type, value, checked } = e.target;
-    if (name === 'finalRemarks') {
-      onChange && onChange({
-        ...values,
-        finalRemarks: value
-      });
-    } else {
-      onChange && onChange({
-        ...values,
-        [name]: type === 'checkbox' ? checked : value
-      });
-    }
+    onChange && onChange({
+      ...values,
+      [name]: type === 'checkbox' ? checked : value
+    });
   };
 
   // Image upload state and handler
@@ -182,34 +175,6 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
   };
   return (
     <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
-      {/* Top Header - Final Remarks */}
-      <div className={styles.headerSection}>
-        <div className={styles.finalRemarksContainer}>
-          <div className={styles.finalRemarksTitle}>
-            <span className={styles.bulletIcon}>●</span>
-            Final Remarks
-          </div>
-          <div className={styles.finalRemarksOptions}>
-            {['Release', 'Transfer', 'Death'].map(remark => (
-              <label key={remark} className={styles.remarkOption}>
-                <input
-                  type="radio"
-                  name="finalRemarks"
-                  value={remark.toLowerCase()}
-                  checked={values.finalRemarks === remark.toLowerCase()}
-                  onChange={handleChange}
-                  className={styles.remarkRadio}
-                />
-                <span className={styles.remarkLabel}>{remark}</span>
-              </label>
-            ))}
-          </div>
-        </div>
-        <div className={styles.confidentialNotice}>
-          CONFIDENTIAL - Authorized Health Personnel only
-        </div>
-      </div>
-
       {/* Two Column Layout */}
       <div className={styles.twoColumnLayout}>
           {/* Left Column - Form Fields */}

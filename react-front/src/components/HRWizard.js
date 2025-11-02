@@ -446,7 +446,7 @@ function HRWizard() {
           'educationalAttainment', 'dateOfBirth', 'municipality', 'province', 
           'region', 'country', 'dateOfCommitment', 'nameOfJail', 'originLockup', 
           'philHealthNo', 'case', 'caseNo', 'contactPerson', 'relationship', 
-          'contactAddress', 'contactPhone', 'finalRemarks', 'photoUrl'
+          'contactAddress', 'contactPhone', 'photoUrl'
         ];
         totalFields = basicFields.length;
         completedFields = basicFields.filter(field => data[field]?.toString().trim()).length;
@@ -709,7 +709,6 @@ function HRWizard() {
         if (!data.relationship?.trim()) missing.push({ field: 'Relationship' });
         if (!data.contactAddress?.trim()) missing.push({ field: 'Address of Contact Person' });
         if (!data.contactPhone?.trim()) missing.push({ field: 'Phone / Email' });
-        if (!data.finalRemarks?.trim()) missing.push({ field: 'Final Remarks' });
         if (!data.photoUrl?.trim()) missing.push({ field: 'Photo of PDL' });
         break;
         
