@@ -17,6 +17,7 @@ class Account extends Authenticatable
         'first_name',
         'middle_name', 
         'last_name',
+        'user_type',
         'email',
         'password',
         'is_forgetpassword',

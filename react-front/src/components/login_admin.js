@@ -5,7 +5,7 @@ import styles from '../css-isolated/login_admin.module.css';
 function LoginAdmin() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    username: '',
+    email: '',
     password: ''
   });
   const [errors, setErrors] = useState({});
@@ -31,9 +31,12 @@ function LoginAdmin() {
   const validateForm = () => {
     const newErrors = {};
 
-    // Username validation
-    if (!formData.username.trim()) {
-      newErrors.username = 'Username is required';
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email is required';
+    } else if (!emailRegex.test(formData.email)) {
+      newErrors.email = 'Please enter a valid email address';
     }
 
     // Password validation
@@ -62,7 +65,7 @@ function LoginAdmin() {
           'Accept': 'application/json',
         },
         body: JSON.stringify({
-          username: formData.username,
+          username: formData.email,
           password: formData.password
         })
       });
@@ -139,19 +142,19 @@ function LoginAdmin() {
 
             <form className={styles.loginForm} onSubmit={handleSubmit}>
               <div className={styles.formGroup}>
-                <label htmlFor="username">Username</label>
+                <label htmlFor="email">Email Address</label>
                 <input
-                  type="text"
-                  id="username"
-                  name="username"
-                  value={formData.username}
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={formData.email}
                   onChange={handleInputChange}
-                  className={errors.username ? styles.error : ''}
-                  placeholder="Enter your username"
-                  autoComplete="username"
+                  className={errors.email ? styles.error : ''}
+                  placeholder="Enter your email address"
+                  autoComplete="email"
                 />
-                {errors.username && (
-                  <span className={styles.errorMessage}>{errors.username}</span>
+                {errors.email && (
+                  <span className={styles.errorMessage}>{errors.email}</span>
                 )}
               </div>
 

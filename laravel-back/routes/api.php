@@ -26,7 +26,9 @@ Route::post('auth/login-admin', [AuthController::class, 'loginAdmin']);
 
 // User management routes
 Route::get('users', [AuthController::class, 'getAllUsers']);
+Route::put('users/{id}', [AuthController::class, 'updateUser']);
 Route::post('users/{id}/reset-password', [AuthController::class, 'resetUserPassword']);
+Route::delete('users/{id}', [AuthController::class, 'deleteUser']);
 
 
 

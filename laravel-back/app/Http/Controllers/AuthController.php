@@ -24,6 +24,7 @@ class AuthController extends Controller
                 'first_name' => 'required|string|max:255',
                 'middle_name' => 'nullable|string|max:255',
                 'last_name' => 'required|string|max:255',
+                'user_type' => 'required|string|max:100',
                 'email' => 'required|string|email|max:255|unique:account,email',
                 'password' => 'required|string|min:6',
                 'password_confirmation' => 'required|string|same:password'
@@ -51,6 +52,7 @@ class AuthController extends Controller
                 'first_name' => $request->first_name,
                 'middle_name' => $request->middle_name,
                 'last_name' => $request->last_name,
+                'user_type' => $request->user_type,
                 'email' => $request->email,
                 'password' => $request->password, // This will be automatically hashed by the model
                 'is_forgetpassword' => 0 // Set default value
@@ -117,6 +119,15 @@ class AuthController extends Controller
                 ], 401);
             }
 
+            // Check if user has allowed role (only unit_nurse and chief_nurse)
+            $allowedRoles = ['unit_nurse', 'chief_nurse'];
+            if (!in_array($account->user_type, $allowedRoles)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Access denied. Only Unit Nurse and Chief Nurse can login here.'
+                ], 403);
+            }
+
             // Return success response (you can add JWT token here if needed)
             return response()->json([
                 'success' => true,
@@ -126,6 +137,7 @@ class AuthController extends Controller
                     'first_name' => $account->first_name,
                     'middle_name' => $account->middle_name,
                     'last_name' => $account->last_name,
+                    'user_type' => $account->user_type,
                     'email' => $account->email,
                     'full_name' => $account->full_name
                 ]
@@ -160,32 +172,45 @@ class AuthController extends Controller
                 ], 400);
             }
 
-            // Find superuser by username
-            $superuser = Superuser::where('username', $request->username)->first();
+            // Find user by email (using username as email) in Account table
+            $account = Account::where('email', $request->username)->first();
 
-            if (!$superuser) {
+            if (!$account) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Invalid username or password'
                 ], 401);
             }
 
-            // Check password (plain text comparison since password is not encrypted)
-            if ($request->password !== $superuser->password) {
+            // Check password
+            if (!Hash::check($request->password, $account->password)) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Invalid username or password'
                 ], 401);
+            }
+
+            // Check if user has warden role
+            if ($account->user_type !== 'warden') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Access denied. Only Warden can login here.'
+                ], 403);
             }
 
             // Return success response
             return response()->json([
                 'success' => true,
-                'message' => 'Superuser login successful',
+                'message' => 'Warden login successful',
                 'data' => [
-                    'id' => $superuser->id,
-                    'username' => $superuser->username,
-                    'role' => 'superuser'
+                    'id' => $account->id,
+                    'first_name' => $account->first_name,
+                    'middle_name' => $account->middle_name,
+                    'last_name' => $account->last_name,
+                    'user_type' => $account->user_type,
+                    'email' => $account->email,
+                    'full_name' => $account->full_name,
+                    'role' => 'warden'
                 ]
             ], 200);
 
@@ -218,22 +243,30 @@ class AuthController extends Controller
                 ], 400);
             }
 
-            // Find admin by username
-            $admin = Admin::where('username', $request->username)->first();
+            // Find user by email (using username as email) in Account table
+            $account = Account::where('email', $request->username)->first();
 
-            if (!$admin) {
+            if (!$account) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Invalid username or password'
                 ], 401);
             }
 
-            // Check password (plain text comparison since password is not encrypted)
-            if ($request->password !== $admin->password) {
+            // Check password
+            if (!Hash::check($request->password, $account->password)) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Invalid username or password'
                 ], 401);
+            }
+
+            // Check if user has admin role
+            if ($account->user_type !== 'admin') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Access denied. Only Admin can login here.'
+                ], 403);
             }
 
             // Return success response
@@ -241,8 +274,13 @@ class AuthController extends Controller
                 'success' => true,
                 'message' => 'Admin login successful',
                 'data' => [
-                    'id' => $admin->id,
-                    'username' => $admin->username,
+                    'id' => $account->id,
+                    'first_name' => $account->first_name,
+                    'middle_name' => $account->middle_name,
+                    'last_name' => $account->last_name,
+                    'user_type' => $account->user_type,
+                    'email' => $account->email,
+                    'full_name' => $account->full_name,
                     'role' => 'admin'
                 ]
             ], 200);
@@ -262,7 +300,7 @@ class AuthController extends Controller
     public function getAllUsers()
     {
         try {
-            $users = Account::select('id', 'first_name', 'middle_name', 'last_name', 'email', 'is_forgetpassword')
+            $users = Account::select('id', 'first_name', 'middle_name', 'last_name', 'user_type', 'email', 'is_forgetpassword')
                           ->orderBy('first_name')
                           ->orderBy('last_name')
                           ->get();
@@ -319,6 +357,111 @@ class AuthController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to reset password',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Update user
+     */
+    public function updateUser(Request $request, $id)
+    {
+        try {
+            // Find the user
+            $user = Account::find($id);
+
+            if (!$user) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'User not found'
+                ], 404);
+            }
+
+            // Validate the request
+            $validator = Validator::make($request->all(), [
+                'first_name' => 'required|string|max:255',
+                'middle_name' => 'nullable|string|max:255',
+                'last_name' => 'required|string|max:255',
+                'user_type' => 'required|string|max:100',
+                'email' => 'required|string|email|max:255|unique:account,email,' . $id
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 400);
+            }
+
+            // Update user details
+            $user->first_name = $request->first_name;
+            $user->middle_name = $request->middle_name;
+            $user->last_name = $request->last_name;
+            $user->user_type = $request->user_type;
+            $user->email = $request->email;
+            $user->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'User updated successfully',
+                'data' => [
+                    'id' => $user->id,
+                    'first_name' => $user->first_name,
+                    'middle_name' => $user->middle_name,
+                    'last_name' => $user->last_name,
+                    'user_type' => $user->user_type,
+                    'email' => $user->email,
+                    'full_name' => $user->full_name
+                ]
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update user',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Delete user
+     */
+    public function deleteUser($id)
+    {
+        try {
+            // Find the user
+            $user = Account::find($id);
+
+            if (!$user) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'User not found'
+                ], 404);
+            }
+
+            // Store user info before deletion
+            $userEmail = $user->email;
+            $userName = $user->first_name . ' ' . $user->last_name;
+
+            // Delete the user
+            $user->delete();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'User deleted successfully',
+                'data' => [
+                    'deleted_user' => $userName,
+                    'deleted_email' => $userEmail
+                ]
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to delete user',
                 'error' => $e->getMessage()
             ], 500);
         }

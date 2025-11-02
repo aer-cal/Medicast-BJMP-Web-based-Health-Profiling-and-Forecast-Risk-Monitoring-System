@@ -279,7 +279,6 @@ function SaEditCell() {
               <table className={styles.cellsTable}>
                 <thead>
                   <tr>
-                    <th>ID</th>
                     <th>Type of Cell</th>
                     <th>Cell Number</th>
                     <th>Capacity</th>
@@ -292,7 +291,6 @@ function SaEditCell() {
                   {filteredCells.map(cell => (
                     editingCell === cell.id ? (
                       <tr key={cell.id} className={styles.editingRow}>
-                        <td className={styles.idCell}>{cell.id}</td>
                         <td>
                           <select
                             name="typeOfCell"
@@ -369,7 +367,6 @@ function SaEditCell() {
                       </tr>
                     ) : (
                       <tr key={cell.id} className={styles.tableRow}>
-                        <td className={styles.idCell}>{cell.id}</td>
                         <td className={styles.typeCell}>
                           <span className={`${styles.typeBadge} ${
                             cell.type_of_cell === 'Male Cell' ? styles.typeMale :

@@ -5,7 +5,7 @@ import styles from '../css-isolated/login_superuser.module.css';
 function LoginSuperuser() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    username: '',
+    email: '',
     password: ''
   });
   const [errors, setErrors] = useState({});
@@ -31,9 +31,12 @@ function LoginSuperuser() {
   const validateForm = () => {
     const newErrors = {};
 
-    // Username validation
-    if (!formData.username.trim()) {
-      newErrors.username = 'Username is required';
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email is required';
+    } else if (!emailRegex.test(formData.email)) {
+      newErrors.email = 'Please enter a valid email address';
     }
 
     // Password validation
@@ -62,7 +65,7 @@ function LoginSuperuser() {
           'Accept': 'application/json',
         },
         body: JSON.stringify({
-          username: formData.username,
+          username: formData.email,
           password: formData.password
         })
       });
@@ -73,11 +76,11 @@ function LoginSuperuser() {
         // Store user data with role
         const userData = {
           ...data.data,
-          role: 'superuser'
+          role: 'superuser'  // Changed to match ProtectedRoute requirement
         };
         localStorage.setItem('user', JSON.stringify(userData));
         
-        // On successful login, redirect to superuser homepage
+        // On successful login, redirect to warden homepage
         navigate('/su-homepage');
       } else {
         setErrors({ 
@@ -118,7 +121,7 @@ function LoginSuperuser() {
             <img src="/BJMPRO-CAR.png" alt="BJMP Logo" className={styles.loginLogo} />
             <div className={styles.loginTitle}>
               <h1>BJMP Management System</h1>
-              <p>Bureau of Jail Management and Penology - Superuser Portal</p>
+              <p>Bureau of Jail Management and Penology - Warden Portal</p>
             </div>
           </div>
         </div>
@@ -126,8 +129,8 @@ function LoginSuperuser() {
         <div className={styles.loginFormContainer}>
           <div className={styles.loginCard}>
             <div className={styles.loginHeaderText}>
-              <h2>Superuser Access</h2>
-              <p>Sign in to your superuser account</p>
+              <h2>Warden Access</h2>
+              <p>Sign in to your warden account</p>
             </div>
 
 
@@ -139,19 +142,19 @@ function LoginSuperuser() {
 
             <form className={styles.loginForm} onSubmit={handleSubmit}>
               <div className={styles.formGroup}>
-                <label htmlFor="username">Username</label>
+                <label htmlFor="email">Email Address</label>
                 <input
-                  type="text"
-                  id="username"
-                  name="username"
-                  value={formData.username}
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={formData.email}
                   onChange={handleInputChange}
-                  className={errors.username ? styles.error : ''}
-                  placeholder="Enter your username"
-                  autoComplete="username"
+                  className={errors.email ? styles.error : ''}
+                  placeholder="Enter your email address"
+                  autoComplete="email"
                 />
-                {errors.username && (
-                  <span className={styles.errorMessage}>{errors.username}</span>
+                {errors.email && (
+                  <span className={styles.errorMessage}>{errors.email}</span>
                 )}
               </div>
 

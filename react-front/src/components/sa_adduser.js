@@ -6,6 +6,7 @@ function SaAdduser() {
     firstName: '',
     middleName: '',
     lastName: '',
+    role: '',
     email: '',
     password: '',
     confirmPassword: ''
@@ -41,6 +42,11 @@ function SaAdduser() {
     // Last name validation
     if (!formData.lastName.trim()) {
       newErrors.lastName = 'Last name is required';
+    }
+
+    // Role validation
+    if (!formData.role) {
+      newErrors.role = 'User role is required';
     }
 
     // Email validation
@@ -83,6 +89,7 @@ function SaAdduser() {
       first_name: formData.firstName,
       middle_name: formData.middleName,
       last_name: formData.lastName,
+      user_type: formData.role,
       email: formData.email,
       password: formData.password,
       password_confirmation: formData.confirmPassword
@@ -108,6 +115,7 @@ function SaAdduser() {
           firstName: '',
           middleName: '',
           lastName: '',
+          role: '',
           email: '',
           password: '',
           confirmPassword: ''
@@ -120,6 +128,7 @@ function SaAdduser() {
           const newErrors = {};
           if (data.errors.first_name) newErrors.firstName = data.errors.first_name[0];
           if (data.errors.last_name) newErrors.lastName = data.errors.last_name[0];
+          if (data.errors.role) newErrors.role = data.errors.role[0];
           if (data.errors.email) newErrors.email = data.errors.email[0];
           if (data.errors.password) newErrors.password = data.errors.password[0];
           if (data.errors.password_confirmation) newErrors.confirmPassword = data.errors.password_confirmation[0];
@@ -145,6 +154,7 @@ function SaAdduser() {
       firstName: '',
       middleName: '',
       lastName: '',
+      role: '',
       email: '',
       password: '',
       confirmPassword: ''
@@ -238,7 +248,25 @@ function SaAdduser() {
               </div>
 
               <div className={styles.formField}>
-                {/* Empty field for alignment */}
+                <label htmlFor="role" className={styles.formLabel}>
+                  User Role <span className={styles.required}>*</span>
+                </label>
+                <select
+                  id="role"
+                  name="role"
+                  value={formData.role}
+                  onChange={handleInputChange}
+                  className={`${styles.formInput} ${errors.role ? styles.error : ''}`}
+                >
+                  <option value="">Select user role</option>
+                  <option value="unit_nurse">Unit Nurse</option>
+                  <option value="chief_nurse">Chief Nurse</option>
+                  <option value="warden">Warden</option>
+                  <option value="admin">Admin</option>
+                </select>
+                {errors.role && (
+                  <span className={styles.errorMessage}>{errors.role}</span>
+                )}
               </div>
             </div>
 
