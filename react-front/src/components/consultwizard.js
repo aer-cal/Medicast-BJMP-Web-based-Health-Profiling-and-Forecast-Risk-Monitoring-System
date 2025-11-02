@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import styles from '../css-isolated/consultwizard.module.css';
 import ConsultSymptoms from './consult_symptoms';
@@ -205,6 +205,110 @@ function ConsultWizard() {
 
   // Track the selected PDL's hr_info_id (can be different from original in edit mode)
   const [selectedHrInfoId, setSelectedHrInfoId] = useState(null);
+
+  // Progress calculation functions with useMemo for optimal performance
+  const searchProgress = useMemo(() => {
+    // If PDL is already selected, search is 100% complete
+    if (selectedHrInfoId) {
+      return 100;
+    }
+    
+    // Calculate progress based on search fields filled
+    const searchFields = ['lastName', 'firstName', 'middleName', 'aka'];
+    let filledFields = 0;
+    
+    searchFields.forEach(field => {
+      if (searchData[field] && searchData[field].toString().trim() !== '') {
+        filledFields++;
+      }
+    });
+    
+    // Simple calculation: each field = 25%, no bonus until PDL is selected
+    // 0 fields = 0%, 1 field = 25%, 2 fields = 50%, 3 fields = 75%, 4 fields = 100%
+    // But max is 95% until PDL is actually selected
+    const progress = (filledFields / searchFields.length) * 100;
+    return filledFields === 4 ? 95 : Math.round(progress); // 95% max until selection
+  }, [selectedHrInfoId, searchData, searchResults]);
+
+  const symptomsProgress = useMemo(() => {
+    const fields = ['lastName', 'firstName', 'date', 'chiefComplaint'];
+    const optionalFields = ['middleName', 'aka', 'age', 'cellDorm', 'diagnosis'];
+    
+    let filledRequired = 0;
+    let filledOptional = 0;
+    
+    fields.forEach(field => {
+      if (symptomsData[field] && symptomsData[field].toString().trim() !== '') {
+        filledRequired++;
+      }
+    });
+    
+    optionalFields.forEach(field => {
+      if (symptomsData[field] && symptomsData[field].toString().trim() !== '') {
+        filledOptional++;
+      }
+    });
+    
+    // Required fields worth 70%, optional fields worth 30%
+    const requiredProgress = (filledRequired / fields.length) * 70;
+    const optionalProgress = (filledOptional / optionalFields.length) * 30;
+    
+    return Math.round(requiredProgress + optionalProgress);
+  }, [symptomsData]);
+
+  const medicationProgress = useMemo(() => {
+    let totalFields = 0;
+    let filledFields = 0;
+    
+    // Check medications array
+    if (medicationData.medications && medicationData.medications.length > 0) {
+      medicationData.medications.forEach(med => {
+        totalFields += 3; // medicationName, dosage, quantity
+        if (med.medicationName && med.medicationName.trim() !== '') filledFields++;
+        if (med.dosage && med.dosage.trim() !== '') filledFields++;
+        if (med.quantity && med.quantity.trim() !== '') filledFields++;
+      });
+    } else {
+      totalFields += 3; // At least one medication entry
+    }
+    
+    // Check other fields (diagnostics, referral are optional, nodMdInitials is required)
+    totalFields += 1; // nodMdInitials
+    if (medicationData.nodMdInitials && medicationData.nodMdInitials.trim() !== '') filledFields++;
+    
+    // Optional fields - add some weight if filled
+    if (medicationData.diagnostics && medicationData.diagnostics.trim() !== '') filledFields += 0.5;
+    if (medicationData.referral && medicationData.referral.trim() !== '') filledFields += 0.5;
+    
+    if (totalFields === 0) return 0;
+    
+    return Math.min(100, Math.round((filledFields / totalFields) * 100));
+  }, [medicationData]);
+
+  const overallProgress = useMemo(() => {
+    // 3-step progress with accurate fill tracking
+    // Each step contributes equally (33.33% each)
+    if (currentView === 'search') {
+      // Show only search progress (0-33.33%)
+      const progress = (searchProgress / 100) * 33.33;
+      return Number(progress.toFixed(2));
+    } else if (currentView === 'symptoms') {
+      // Count search as complete only if PDL selected, otherwise show partial
+      const searchContribution = selectedHrInfoId ? 33.33 : (searchProgress / 100) * 33.33;
+      const symptomsContribution = (symptomsProgress / 100) * 33.33;
+      const progress = searchContribution + symptomsContribution;
+      return Number(progress.toFixed(2));
+    } else if (currentView === 'medication') {
+      // Count previous steps based on actual completion
+      const searchContribution = selectedHrInfoId ? 33.33 : (searchProgress / 100) * 33.33;
+      const symptomsContribution = (symptomsProgress / 100) * 33.33;
+      const medicationContribution = (medicationProgress / 100) * 33.33;
+      const progress = searchContribution + symptomsContribution + medicationContribution;
+      return Number(progress.toFixed(2));
+    }
+    
+    return 0;
+  }, [currentView, searchProgress, symptomsProgress, medicationProgress, selectedHrInfoId]);
 
   // Search functionality handlers
   const handleInputChange = (e) => {
@@ -739,6 +843,91 @@ function ConsultWizard() {
           </div>
         </div>
       </header>
+
+      {/* Progress Bar - Show on all views */}
+      <div className={styles.progressBarContainer}>
+        <div className={styles.progressBar}>
+          <div 
+            className={styles.progressFill}
+            style={{ 
+              width: `${Math.round(Math.max(0, Math.min(100, overallProgress)))}%` 
+            }}
+          >
+            {overallProgress > 5 && (
+              <span className={styles.progressText}>
+                {Math.round(overallProgress)}%
+              </span>
+            )}
+          </div>
+        </div>
+        <div className={styles.progressSteps}>
+          <div className={styles.progressStep}>
+            <div 
+              className={`${styles.stepCircle} ${
+                currentView === 'search' 
+                  ? styles.stepCurrent 
+                  : selectedHrInfoId 
+                    ? styles.stepCompleted 
+                    : styles.stepPending
+              }`}
+            >
+              {selectedHrInfoId && currentView !== 'search' ? '✓' : '1'}
+            </div>
+            <span className={`${styles.stepLabel} ${
+              currentView === 'search' ? styles.stepActive : ''
+            }`}>
+              Search PDL
+              {currentView === 'search' && searchProgress > 0 && (
+                <span className={styles.stepProgress}>
+                  ({searchProgress}%)
+                </span>
+              )}
+            </span>
+          </div>
+          <div className={styles.progressStep}>
+            <div 
+              className={`${styles.stepCircle} ${
+                currentView === 'symptoms' 
+                  ? styles.stepCurrent 
+                  : currentView === 'medication' && symptomsProgress === 100 
+                    ? styles.stepCompleted 
+                    : styles.stepPending
+              }`}
+            >
+              {currentView === 'medication' && symptomsProgress === 100 ? '✓' : '2'}
+            </div>
+            <span className={`${styles.stepLabel} ${
+              currentView === 'symptoms' ? styles.stepActive : ''
+            }`}>
+              Consultation Symptoms
+              {currentView === 'symptoms' && symptomsProgress > 0 && (
+                <span className={styles.stepProgress}>
+                  ({symptomsProgress}%)
+                </span>
+              )}
+            </span>
+          </div>
+          <div className={styles.progressStep}>
+            <div 
+              className={`${styles.stepCircle} ${
+                currentView === 'medication' ? styles.stepCurrent : styles.stepPending
+              }`}
+            >
+              {currentView === 'medication' && medicationProgress === 100 ? '✓' : '3'}
+            </div>
+            <span className={`${styles.stepLabel} ${
+              currentView === 'medication' ? styles.stepActive : ''
+            }`}>
+              Consultation Medication
+              {currentView === 'medication' && medicationProgress > 0 && (
+                <span className={styles.stepProgress}>
+                  ({medicationProgress}%)
+                </span>
+              )}
+            </span>
+          </div>
+        </div>
+      </div>
       
       {/* Consultation Content Wrapper */}
       <div className={styles.consultContentWrapper}>
@@ -837,20 +1026,6 @@ function ConsultWizard() {
             </>
           ) : currentView === 'symptoms' ? (
             <>
-              {/* Symptoms Content Header */}
-              <div className={styles.contentHeader}>
-                <div className={styles.headerContent}>
-                  <div className={styles.headerText}>
-                    <h1 className={styles.pageTitle}>
-                      {isEditMode ? 'Edit Consultation Symptoms' : 'Consultation Symptoms'}
-                    </h1>
-                    <p className={styles.pageSubtitle}>
-                      {isEditMode ? 'Update patient consultation and symptoms' : 'Record patient consultation and symptoms'}
-                    </p>
-                  </div>
-                </div>
-              </div>
-              
               <div className={styles.formContainer}>
                 <ConsultSymptoms 
                   hideSystemHeader={true} 
@@ -882,20 +1057,6 @@ function ConsultWizard() {
             </>
           ) : currentView === 'medication' ? (
             <>
-              {/* Medication Content Header */}
-              <div className={styles.contentHeader}>
-                <div className={styles.headerContent}>
-                  <div className={styles.headerText}>
-                    <h1 className={styles.pageTitle}>
-                      {isEditMode ? 'Edit Consultation Medication' : 'Consultation Medication'}
-                    </h1>
-                    <p className={styles.pageSubtitle}>
-                      {isEditMode ? 'Update patient medication and treatment details' : 'Record patient medication and treatment details'}
-                    </p>
-                  </div>
-                </div>
-              </div>
-              
               <div className={styles.formContainer}>
                 <ConsultMedication 
                   hideSystemHeader={true} 
@@ -940,14 +1101,6 @@ function ConsultWizard() {
           ) : (
             <>
               {/* Search Content */}
-              <div className={styles.contentHeader}>
-                <div className={styles.headerContent}>
-                  <div className={styles.headerText}>
-                    <h1 className={styles.pageTitle}>PDL Records Search</h1>
-                    <p className={styles.pageSubtitle}>Search and manage PDL consultation records</p>
-                  </div>
-                </div>
-              </div>
 
               {/* Search Form Section */}
               <div className={styles.formContainer}>

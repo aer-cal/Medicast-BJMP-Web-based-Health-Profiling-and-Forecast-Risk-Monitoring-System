@@ -290,6 +290,7 @@
   flex: 1;
   background: rgba(15, 23, 42, 0.3);
   padding: 2rem;
+  padding-top: 150px; /* Account for fixed progress bar */
   overflow-y: auto;
   backdrop-filter: blur(10px);
   position: relative;
@@ -882,13 +883,7 @@
   height: 100%;
   background: linear-gradient(90deg, #06b6d4, #3b82f6);
   border-radius: 3px;
-  animation: progressAnimation 2s ease-in-out infinite;
-}
-
-@keyframes progressAnimation {
-  0% { width: 0%; }
-  50% { width: 75%; }
-  100% { width: 100%; }
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Success Modal - Match HRWizard design */
@@ -1532,4 +1527,163 @@
   background: linear-gradient(90deg, #059669 0%, #047857 100%);
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+}
+
+/* Progress Bar Styles - Match HR Wizard */
+.progressBarContainer {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  margin: 1rem;
+  height: 110px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  position: fixed;
+  top: 70px;
+  left: 250px;
+  right: 0;
+  z-index: 90;
+  width: calc(100% - 250px - 2rem);
+}
+
+.progressBarContainer .progressBar {
+  width: 100%;
+  height: 8px;
+  background: rgba(71, 85, 105, 0.3);
+  border-radius: 1rem;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.progressBarContainer .progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+  border-radius: 1rem;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.5rem;
+}
+
+.progressBarContainer .progressFill .progressText {
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.progressBarContainer .progressFill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: progressShimmer 2s ease-in-out infinite;
+}
+
+@keyframes progressShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progressSteps {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.progressStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+  text-align: center;
+  position: relative;
+  flex: 1;
+}
+
+.stepCircle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.stepCompleted {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  border-color: #10b981;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.stepCurrent {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  position: relative;
+}
+
+.stepCurrent::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 50%;
+  border: 2px solid rgba(59, 130, 246, 0.4);
+  animation: currentStepPulse 2s ease-in-out infinite;
+}
+
+@keyframes currentStepPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.stepPending {
+  background: rgba(71, 85, 105, 0.3);
+  color: #94a3b8;
+  border-color: rgba(71, 85, 105, 0.5);
+}
+
+.stepLabel {
+  font-size: 0.6rem;
+  color: #94a3b8;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: color 0.3s ease;
+  max-width: 100px;
+  word-wrap: break-word;
+}
+
+.stepActive {
+  color: #3b82f6 !important;
+  font-weight: 600;
+}
+
+.stepProgress {
+  display: block;
+  font-size: 0.65rem;
+  color: #60a5fa;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  opacity: 0.9;
 }
