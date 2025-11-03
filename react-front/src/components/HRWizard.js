@@ -1458,87 +1458,6 @@ function HRWizard() {
         </div>
       </header>
 
-      {/* Progress Bar */}
-      {(() => {
-        const overallProgress = calculateOverallProgress();
-        const currentStepCompletion = formState[currentKey] 
-          ? calculateSectionCompletion(currentKey, formState[currentKey])
-          : 0;
-        
-        // Debug logging (remove in production)
-        if (process.env.NODE_ENV === 'development') {
-          console.log('Progress Debug:', {
-            currentStep: step + 1,
-            currentKey,
-            currentStepCompletion,
-            overallProgress,
-            formState: formState[currentKey]
-          });
-        }
-        
-        return (
-          <div className={styles.progressBarContainer}>
-            
-            <div className={styles.progressBar}>
-              <div 
-                className={styles.progressFill}
-                style={{ width: `${Math.max(0, Math.min(100, overallProgress))}%` }}
-              >
-                {/* Show percentage inside the progress bar if it's wide enough */}
-                {overallProgress > 15 && (
-                  <span className={styles.progressText}>
-                    {Math.round(overallProgress)}%
-                  </span>
-                )}
-              </div>
-              {/* Show current step progress as a subtle indicator */}
-              {formState[currentKey] && (
-                <div 
-                  className={styles.currentStepIndicator}
-                  style={{ 
-                    left: `${(step / formSteps.length) * 100}%`,
-                    width: `${(1 / formSteps.length) * 100}%`,
-                    opacity: Math.max(0.2, currentStepCompletion / 100)
-                  }}
-                ></div>
-              )}
-            </div>
-        <div className={styles.progressSteps}>
-          {formSteps.map((stepObj, index) => {
-            const isCurrentStep = index === step;
-            const isCompletedStep = index < step;
-            const currentStepCompletion = isCurrentStep && formState[stepObj.key] 
-              ? calculateSectionCompletion(stepObj.key, formState[stepObj.key])
-              : 0;
-            
-            return (
-              <div key={stepObj.key} className={styles.progressStep}>
-                <div 
-                  className={`${styles.stepCircle} ${
-                    isCompletedStep ? styles.stepCompleted : 
-                    isCurrentStep ? styles.stepCurrent : styles.stepPending
-                  }`}
-                >
-                  {isCompletedStep ? '✓' : index + 1}
-                </div>
-                <span className={`${styles.stepLabel} ${
-                  index === step ? styles.stepActive : ''
-                }`}>
-                  {stepObj.label}
-                  {isCurrentStep && currentStepCompletion > 0 && (
-                    <span className={styles.stepProgress}>
-                      ({Math.round(currentStepCompletion)}%)
-                    </span>
-                  )}
-                </span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-        );
-      })()}
-
       {/* Auto-save indicator */}
       {!isEditMode && showAutoSaveIndicator && (
         <div className={styles.autoSaveIndicator}>
@@ -1547,16 +1466,187 @@ function HRWizard() {
         </div>
       )}
       
-      {/* Main Content Area - Full width without sidebar */}
-      <main className={styles.mainContent}>
-          {/* <div className={styles.contentHeader}>
-            <div className={styles.headerContent}>
-              <div className={styles.headerText}>
-                <h1 className={styles.pageTitle}>PDL Health Record - {formSteps[step].label}</h1>
-                <p className={styles.pageSubtitle}>Complete the health record information step by step</p>
-              </div>
+      {/* HR Content Area with Sidebar */}
+      <div className={styles.hrContentWrapper}>
+        {/* Slim Sidebar Navigation */}
+        <aside className={styles.sidebar}>
+          <div className={styles.sidebarSection}>
+            <div className={styles.sidebarTitle}>Health Record</div>
+            <ul className={styles.sidebarMenu}>
+              {formSteps.map((stepObj, index) => {
+                const isCurrentStep = index === step;
+                const isCompletedStep = index < step;
+                
+                // Icon mapping for each step
+                const getStepIcon = () => {
+                  if (isCompletedStep) {
+                    return (
+                      <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
+                    );
+                  }
+                  
+                  switch(stepObj.key) {
+                    case 'basic': // PDL Information
+                      return (
+                        <>
+                          <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" strokeWidth="2" fill="none"/>
+                          <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="currentColor" strokeWidth="2" fill="none"/>
+                        </>
+                      );
+                    case 'assessment': // Medical History
+                      return (
+                        <>
+                          <path d="M19 3H5C3.89543 3 3 3.89543 3 5V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V5C21 3.89543 20.1046 3 19 3Z" stroke="currentColor" strokeWidth="2" fill="none"/>
+                          <path d="M12 8V16M8 12H16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                        </>
+                      );
+                    case 'psychiatric': // Psychiatric History
+                      return (
+                        <>
+                          <path d="M12 3C7.03 3 3 7.03 3 12C3 16.97 7.03 21 12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3Z" stroke="currentColor" strokeWidth="2" fill="none"/>
+                          <path d="M12 8V12L15 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                          <circle cx="9" cy="10" r="1" fill="currentColor"/>
+                          <circle cx="15" cy="10" r="1" fill="currentColor"/>
+                        </>
+                      );
+                    case 'drugs': // Substance Use History
+                      return (
+                        <>
+                          <path d="M4.5 21L12 3L19.5 21H4.5Z" stroke="currentColor" strokeWidth="2" fill="none"/>
+                          <circle cx="12" cy="17" r="1.5" fill="currentColor"/>
+                          <path d="M12 14V11" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                        </>
+                      );
+                    case 'physical': // Physical Exam
+                      return (
+                        <>
+                          <path d="M14.5 3H9.5C7.567 3 6 4.567 6 6.5V17.5C6 19.433 7.567 21 9.5 21H14.5C16.433 21 18 19.433 18 17.5V6.5C18 4.567 16.433 3 14.5 3Z" stroke="currentColor" strokeWidth="2" fill="none"/>
+                          <path d="M9 7H15M9 11H15M9 15H12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                        </>
+                      );
+                    case 'tb': // TB Screening
+                      return (
+                        <>
+                          <path d="M21 10C21 14.418 16.97 18 12 18C11.0334 18 10.1019 17.8786 9.21863 17.6517L5 19L6.34828 14.7814C6.12142 13.8981 6 12.9666 6 12C6 7.582 10.03 4 14.5 4C18.97 4 21 6.582 21 10Z" stroke="currentColor" strokeWidth="2" fill="none"/>
+                          <path d="M12 10V14M12 7H12.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                        </>
+                      );
+                    case 'tb_conclusion': // TB Conclusion
+                      return (
+                        <>
+                          <path d="M9 11L12 14L22 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          <path d="M21 12V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                        </>
+                      );
+                    default:
+                      return <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" fill="none"/>;
+                  }
+                };
+                
+                return (
+                  <li key={stepObj.key} className={styles.sidebarItem}>
+                    <button
+                      type="button"
+                      className={`${styles.sidebarLink} ${isCurrentStep ? styles.active : ''}`}
+                      onClick={() => setStep(index)}
+                      title={stepObj.label}
+                    >
+                      <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        {getStepIcon()}
+                      </svg>
+                      <span style={{ flex: 1 }}>
+                        {stepObj.label}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </aside>
+
+        {/* Main Content Area */}
+        <main className={styles.mainContent}>
+          {/* Progress Bar */}
+          {(() => {
+            const overallProgress = calculateOverallProgress();
+            const currentStepCompletion = formState[currentKey] 
+              ? calculateSectionCompletion(currentKey, formState[currentKey])
+              : 0;
+            
+            // Debug logging (remove in production)
+            if (process.env.NODE_ENV === 'development') {
+              console.log('Progress Debug:', {
+                currentStep: step + 1,
+                currentKey,
+                currentStepCompletion,
+                overallProgress,
+                formState: formState[currentKey]
+              });
+            }
+            
+            return (
+              <div className={styles.progressBarContainer}>
+                
+                <div className={styles.progressBar}>
+                  <div 
+                    className={styles.progressFill}
+                    style={{ width: `${Math.max(0, Math.min(100, overallProgress))}%` }}
+                  >
+                    {/* Show percentage inside the progress bar if it's wide enough */}
+                    {overallProgress > 15 && (
+                      <span className={styles.progressText}>
+                        {Math.round(overallProgress)}%
+                      </span>
+                    )}
+                  </div>
+                  {/* Show current step progress as a subtle indicator */}
+                  {formState[currentKey] && (
+                    <div 
+                      className={styles.currentStepIndicator}
+                      style={{ 
+                        left: `${(step / formSteps.length) * 100}%`,
+                        width: `${(1 / formSteps.length) * 100}%`,
+                        opacity: Math.max(0.2, currentStepCompletion / 100)
+                      }}
+                    ></div>
+                  )}
+                </div>
+            <div className={styles.progressSteps}>
+              {formSteps.map((stepObj, index) => {
+                const isCurrentStep = index === step;
+                const isCompletedStep = index < step;
+                const currentStepCompletion = isCurrentStep && formState[stepObj.key] 
+                  ? calculateSectionCompletion(stepObj.key, formState[stepObj.key])
+                  : 0;
+                
+                return (
+                  <div key={stepObj.key} className={styles.progressStep}>
+                    <div 
+                      className={`${styles.stepCircle} ${
+                        isCompletedStep ? styles.stepCompleted : 
+                        isCurrentStep ? styles.stepCurrent : styles.stepPending
+                      }`}
+                    >
+                      {isCompletedStep ? '✓' : index + 1}
+                    </div>
+                    <span className={`${styles.stepLabel} ${
+                      index === step ? styles.stepActive : ''
+                    }`}>
+                      {stepObj.label}
+                      {isCurrentStep && currentStepCompletion > 0 && (
+                        <span className={styles.stepProgress}>
+                          ({Math.round(currentStepCompletion)}%)
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
-          </div> */}
+          </div>
+            );
+          })()}
 
           <div className={styles.formContainer}>
             <CurrentForm
@@ -1626,6 +1716,7 @@ function HRWizard() {
             </div>
           </div>
         </main>
+      </div>
 
       {/* Loading Overlay */}
       {isSubmitting && (

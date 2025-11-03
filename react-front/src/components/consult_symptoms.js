@@ -126,8 +126,8 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
           </div>
           
           <form onSubmit={handleSubmit} className={styles.consultationForm}>
-            {/* Patient Information */}
-            <div className={styles.formGrid}>
+            {/* Single Row: All patient information fields */}
+            <div className={styles.formGridSeven}>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Last Name *</label>
                 <input 
@@ -156,9 +156,6 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                   readOnly
                 />
               </div>
-            </div>
-            
-            <div className={styles.formGrid}>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Middle Name</label>
                 <input 
@@ -185,9 +182,6 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                   readOnly
                 />
               </div>
-            </div>
-
-            <div className={styles.formGrid}>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Age</label>
                 <input 
@@ -211,9 +205,6 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                   required
                 />
               </div>
-            </div>
-
-            <div className={styles.formGrid}>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Cell/Dorm</label>
                 <input 
@@ -226,35 +217,33 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                   autoComplete="off" 
                 />
               </div>
+            </div>
+
+            {/* Row 2: Chief Complaint and Diagnosis/Assessment */}
+            <div className={styles.formGrid}>
               <div className={styles.formGroup}>
-                {/* Empty space for grid alignment */}
+                <label className={styles.formLabel}>Chief Complaint (Symptoms Based) *</label>
+                <textarea 
+                  name="chiefComplaint" 
+                  value={formData.chiefComplaint} 
+                  onChange={handleInputChange} 
+                  className={styles.formTextarea} 
+                  placeholder="Describe the main symptoms and complaints..."
+                  rows="4"
+                  required
+                />
               </div>
-            </div>
-
-            {/* Symptoms and Diagnosis */}
-            <div className={styles.formGroup}>
-              <label className={styles.formLabel}>Chief Complaint (Symptoms Based) *</label>
-              <textarea 
-                name="chiefComplaint" 
-                value={formData.chiefComplaint} 
-                onChange={handleInputChange} 
-                className={styles.formTextarea} 
-                placeholder="Describe the main symptoms and complaints..."
-                rows="4"
-                required
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label className={styles.formLabel}>Diagnosis/Assessment</label>
-              <textarea 
-                name="diagnosis" 
-                value={formData.diagnosis} 
-                onChange={handleInputChange} 
-                className={styles.formTextarea} 
-                placeholder="Enter diagnosis, assessment, or recommendations..."
-                rows="3"
-              />
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>Diagnosis/Assessment</label>
+                <textarea 
+                  name="diagnosis" 
+                  value={formData.diagnosis} 
+                  onChange={handleInputChange} 
+                  className={styles.formTextarea} 
+                  placeholder="Enter diagnosis, assessment, or recommendations..."
+                  rows="4"
+                />
+              </div>
             </div>
 
             {/* Action Buttons - Removed per user request */}
@@ -365,37 +354,36 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
             </div>
             
             <form onSubmit={handleSubmit} className={styles.consultationForm}>
-              {/* Patient Information */}
-            <div className={styles.formGrid}>
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Last Name *</label>
-                <input 
-                  type="text" 
-                  name="lastName" 
-                  value={formData.lastName} 
-                  onChange={handleInputChange} 
-                  className={styles.formInput} 
-                  placeholder="Select from search to auto-fill"
-                  autoComplete="off" 
-                  required
-                  readOnly
-                />
-              </div>
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>First Name *</label>
-                <input 
-                  type="text" 
-                  name="firstName" 
-                  value={formData.firstName} 
-                  onChange={handleInputChange} 
-                  className={styles.formInput} 
-                  placeholder="Select from search to auto-fill"
-                  autoComplete="off" 
-                  required
-                  readOnly
-                />
-              </div>
-            </div>                            <div className={styles.formGrid}>
+              {/* Single Row: All patient information fields */}
+              <div className={styles.formGridSeven}>
+                <div className={styles.formGroup}>
+                  <label className={styles.formLabel}>Last Name *</label>
+                  <input 
+                    type="text" 
+                    name="lastName" 
+                    value={formData.lastName} 
+                    onChange={handleInputChange} 
+                    className={styles.formInput} 
+                    placeholder="Select from search to auto-fill"
+                    autoComplete="off" 
+                    required
+                    readOnly
+                  />
+                </div>
+                <div className={styles.formGroup}>
+                  <label className={styles.formLabel}>First Name *</label>
+                  <input 
+                    type="text" 
+                    name="firstName" 
+                    value={formData.firstName} 
+                    onChange={handleInputChange} 
+                    className={styles.formInput} 
+                    placeholder="Select from search to auto-fill"
+                    autoComplete="off" 
+                    required
+                    readOnly
+                  />
+                </div>
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Middle Name</label>
                   <input 
@@ -422,9 +410,6 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                     readOnly
                   />
                 </div>
-              </div>
-
-              <div className={styles.formGrid}>
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Age</label>
                   <input 
@@ -434,7 +419,6 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                     onChange={handleInputChange} 
                     className={styles.formInput} 
                     placeholder="Select patient to calculate age"
-                    autoComplete="off" 
                     readOnly
                   />
                 </div>
@@ -449,9 +433,6 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                     required
                   />
                 </div>
-              </div>
-
-              <div className={styles.formGrid}>
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Cell/Dorm</label>
                   <input 
@@ -464,35 +445,33 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                     autoComplete="off" 
                   />
                 </div>
+              </div>
+
+              {/* Row 2: Chief Complaint and Diagnosis/Assessment */}
+              <div className={styles.formGrid}>
                 <div className={styles.formGroup}>
-                  {/* Empty space for grid alignment */}
+                  <label className={styles.formLabel}>Chief Complaint (Symptoms Based) *</label>
+                  <textarea 
+                    name="chiefComplaint" 
+                    value={formData.chiefComplaint} 
+                    onChange={handleInputChange} 
+                    className={styles.formTextarea} 
+                    placeholder="Describe the main symptoms and complaints..."
+                    rows="4"
+                    required
+                  />
                 </div>
-              </div>
-
-              {/* Symptoms and Diagnosis */}
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Chief Complaint (Symptoms Based) *</label>
-                <textarea 
-                  name="chiefComplaint" 
-                  value={formData.chiefComplaint} 
-                  onChange={handleInputChange} 
-                  className={styles.formTextarea} 
-                  placeholder="Describe the main symptoms and complaints..."
-                  rows="4"
-                  required
-                />
-              </div>
-
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Working Impression/Diagnosis</label>
-                <textarea 
-                  name="workingImpression" 
-                  value={formData.workingImpression} 
-                  onChange={handleInputChange} 
-                  className={styles.formTextarea} 
-                  placeholder="Enter working impression or diagnosis..."
-                  rows="3"
-                />
+                <div className={styles.formGroup}>
+                  <label className={styles.formLabel}>Diagnosis/Assessment</label>
+                  <textarea 
+                    name="diagnosis" 
+                    value={formData.diagnosis} 
+                    onChange={handleInputChange} 
+                    className={styles.formTextarea} 
+                    placeholder="Enter diagnosis, assessment, or recommendations..."
+                    rows="4"
+                  />
+                </div>
               </div>
               
               {/* Form Buttons - Removed per user request */}

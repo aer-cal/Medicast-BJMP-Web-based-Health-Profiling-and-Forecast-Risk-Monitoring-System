@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaEye, FaEdit, FaTrash, FaCalendarAlt } from 'react-icons/fa';
+import { FaUser, FaSearch, FaArrowLeft, FaEye, FaEdit, FaTrash, FaFileExport, FaUserMd, FaCalendarAlt, FaClock, FaSignOutAlt } from 'react-icons/fa';
 import styles from '../css-isolated/pdl_consultation_search.module.css';
 
 function PdlConsultationSearch() {
@@ -10,6 +10,7 @@ function PdlConsultationSearch() {
   const [showViewModal, setShowViewModal] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState(null);
   const [isModalLoading, setIsModalLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [recordToDelete, setRecordToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -21,13 +22,23 @@ function PdlConsultationSearch() {
     lastName: '',
     firstName: '',
     middleName: '',
-    akaNickname: '',
-    consultationDate: ''
+    akaNickname: ''
   });
-  const [showDatePicker, setShowDatePicker] = useState(false);
-  const [selectedMonth, setSelectedMonth] = useState('');
-  const [selectedDay, setSelectedDay] = useState('');
-  const [selectedYear, setSelectedYear] = useState('');
+
+  // Helper function to calculate age from date of birth
+  const calculateAge = (dateOfBirth) => {
+    if (!dateOfBirth) return 'N/A';
+    const today = new Date();
+    const birthDate = new Date(dateOfBirth);
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    
+    return age;
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
