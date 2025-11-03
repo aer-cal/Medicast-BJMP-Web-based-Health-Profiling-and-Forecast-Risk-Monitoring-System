@@ -158,9 +158,14 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
           </div>
           
           <form onSubmit={handleSubmit} className={styles.consultationForm}>
-            {/* Medication Cards */}
+            {/* Medication Cards Section */}
             <div className={styles.medicationsContainer}>
-              <h3 className={styles.subsectionTitle}>Medications</h3>
+              <h3 className={styles.subsectionTitle}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{display: 'inline-block', marginRight: '0.5rem', verticalAlign: 'middle'}}>
+                  <path d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25M9 16.5v.75m3-3V15M15 12v.75m-6.75-6.75h.008v.008H8.25V6ZM12 12h.008v.008H12V12Zm0 2.25h.008v.008H12V14.25Zm2.25-4.5h.008v.008H14.25V9.75Z" stroke="currentColor" strokeWidth="2"/>
+                </svg>
+                Medications Prescribed
+              </h3>
               <div className={styles.cardsGrid}>
                 {formData.medications.map((medication, index) => (
                   <div key={index} className={styles.medicationCard}>
@@ -221,51 +226,81 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
                     </div>
                   </div>
                 ))}
-                <div className={styles.addCard} onClick={addMedication}>
-                  <div className={styles.addCardContent}>
-                    <div className={styles.addButton}>+</div>
-                    <span>Add Medication</span>
-                  </div>
+              </div>
+              <button 
+                type="button" 
+                onClick={addMedication}
+                className={styles.addMedicationButton}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 5v14m-7-7h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+                Add Another Medication
+              </button>
+            </div>
+
+            {/* Medical Assessment Section */}
+            <div className={styles.additionalInfoSection}>
+              <h3 className={styles.subsectionTitle}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{display: 'inline-block', marginRight: '0.5rem', verticalAlign: 'middle'}}>
+                  <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                Medical Assessment & Notes
+              </h3>
+              
+              <div className={styles.medicalFieldsGrid}>
+                <div className={styles.formGroup}>
+                  <label className={styles.formLabel}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{display: 'inline-block', verticalAlign: 'middle'}}>
+                      <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke="currentColor" strokeWidth="2"/>
+                    </svg>
+                    NOD/MD (Initials)
+                  </label>
+                  <input 
+                    type="text" 
+                    name="nodMdInitials" 
+                    value={formData.nodMdInitials} 
+                    onChange={handleInputChange} 
+                    className={styles.formInput} 
+                    placeholder="Enter doctor's initials"
+                    autoComplete="off" 
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label className={styles.formLabel}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{display: 'inline-block', verticalAlign: 'middle'}}>
+                      <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    Diagnostics
+                  </label>
+                  <textarea 
+                    name="diagnostics" 
+                    value={formData.diagnostics} 
+                    onChange={handleInputChange} 
+                    className={styles.formTextarea} 
+                    placeholder="Enter diagnostic information and findings..."
+                    rows="4"
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label className={styles.formLabel}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{display: 'inline-block', verticalAlign: 'middle'}}>
+                      <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    Referral
+                  </label>
+                  <textarea 
+                    name="referral" 
+                    value={formData.referral} 
+                    onChange={handleInputChange} 
+                    className={styles.formTextarea} 
+                    placeholder="Enter referral information or recommendations..."
+                    rows="3"
+                  />
                 </div>
               </div>
-            </div>
-
-            {/* Additional Information */}
-            <div className={styles.formGroup}>
-              <label className={styles.formLabel}>NOD/MD (Initials)</label>
-              <input 
-                type="text" 
-                name="nodMdInitials" 
-                value={formData.nodMdInitials} 
-                onChange={handleInputChange} 
-                className={styles.formInput} 
-                placeholder="Enter doctor's initials"
-                autoComplete="off" 
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label className={styles.formLabel}>Diagnostics</label>
-              <textarea 
-                name="diagnostics" 
-                value={formData.diagnostics} 
-                onChange={handleInputChange} 
-                className={styles.formTextarea} 
-                placeholder="Enter diagnostic information and findings..."
-                rows="4"
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label className={styles.formLabel}>Referral</label>
-              <textarea 
-                name="referral" 
-                value={formData.referral} 
-                onChange={handleInputChange} 
-                className={styles.formTextarea} 
-                placeholder="Enter referral information or recommendations..."
-                rows="3"
-              />
             </div>
 
             {/* Action Buttons - Removed per user request */}
@@ -436,52 +471,57 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
                       </div>
                     </div>
                   ))}
-                  <div className={styles.addCard} onClick={addMedication}>
-                    <div className={styles.addCardContent}>
-                      <div className={styles.addButton}>+</div>
-                      <span>Add Medication</span>
-                    </div>
-                  </div>
                 </div>
+                <button 
+                  type="button" 
+                  onClick={addMedication}
+                  className={styles.addMedicationButton}
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 5v14m-7-7h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                  </svg>
+                  Add Another Medication
+                </button>
               </div>
 
               {/* Additional Information */}
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>NOD/MD (Initials)</label>
-                <input 
-                  type="text" 
-                  name="nodMdInitials" 
-                  value={formData.nodMdInitials} 
-                  onChange={handleInputChange} 
-                  className={styles.formInput} 
-                  placeholder="Enter doctor's initials"
-                  autoComplete="off" 
-                />
-              </div>
+              <div className={styles.medicalFieldsGrid}>
+                <div className={styles.formGroup}>
+                  <label className={styles.formLabel}>NOD/MD (Initials)</label>
+                  <input 
+                    type="text" 
+                    name="nodMdInitials" 
+                    value={formData.nodMdInitials} 
+                    onChange={handleInputChange} 
+                    className={styles.formInput} 
+                    placeholder="Enter doctor's initials"
+                    autoComplete="off" 
+                  />
+                </div>
 
-              {/* Additional Information */}
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Diagnostics</label>
-                <textarea 
-                  name="diagnostics" 
-                  value={formData.diagnostics} 
-                  onChange={handleInputChange} 
-                  className={styles.formTextarea} 
-                  placeholder="Enter diagnostic information and findings..."
-                  rows="4"
-                />
-              </div>
+                <div className={styles.formGroup}>
+                  <label className={styles.formLabel}>Diagnostics</label>
+                  <textarea 
+                    name="diagnostics" 
+                    value={formData.diagnostics} 
+                    onChange={handleInputChange} 
+                    className={styles.formTextarea} 
+                    placeholder="Enter diagnostic information and findings..."
+                    rows="4"
+                  />
+                </div>
 
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Referral</label>
-                <textarea 
-                  name="referral" 
-                  value={formData.referral} 
-                  onChange={handleInputChange} 
-                  className={styles.formTextarea} 
-                  placeholder="Enter referral information or recommendations..."
-                  rows="3"
-                />
+                <div className={styles.formGroup}>
+                  <label className={styles.formLabel}>Referral</label>
+                  <textarea 
+                    name="referral" 
+                    value={formData.referral} 
+                    onChange={handleInputChange} 
+                    className={styles.formTextarea} 
+                    placeholder="Enter referral information or recommendations..."
+                    rows="3"
+                  />
+                </div>
               </div>
               
               {/* Form Buttons - Removed per user request */}

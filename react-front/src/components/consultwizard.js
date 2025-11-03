@@ -228,7 +228,7 @@ function ConsultWizard() {
     // But max is 95% until PDL is actually selected
     const progress = (filledFields / searchFields.length) * 100;
     return filledFields === 4 ? 95 : Math.round(progress); // 95% max until selection
-  }, [selectedHrInfoId, searchData, searchResults]);
+  }, [selectedHrInfoId, searchData]);
 
   const symptomsProgress = useMemo(() => {
     const fields = ['lastName', 'firstName', 'date', 'chiefComplaint'];
@@ -946,7 +946,7 @@ function ConsultWizard() {
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.5523 5.44772 21 6 21H9M19 10L21 12M19 10V20C19 20.5523 18.5523 21 18 21H15M9 21C9.55228 21 10 20.5523 10 20V16C10 15.4477 10.4477 15 11 15H13C13.5523 15 14 15.4477 14 16V20C14 20.5523 14.4477 21 15 21M9 21H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                  Dashboard
+                  <span>Dashboard</span>
                 </button>
               </li>
             </ul>
@@ -968,7 +968,7 @@ function ConsultWizard() {
                     <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2"/>
                     <path d="M21 21L16.65 16.65" stroke="currentColor" strokeWidth="2"/>
                   </svg>
-                  Search PDL
+                  <span>Search PDL</span>
                 </button>
               </li>
               <li className={styles.sidebarItem}>
@@ -982,7 +982,7 @@ function ConsultWizard() {
                     <path d="M9 11H3m3 8H3m5-13H3m13 13h-2a4 4 0 01-4-4V6a4 4 0 014-4h2v14z" stroke="currentColor" strokeWidth="2"/>
                     <path d="M9 7h1a4 4 0 014 4v1a4 4 0 004 4h1" stroke="currentColor" strokeWidth="2"/>
                   </svg>
-                  {isEditMode ? 'Edit Symptoms' : 'Consultation Symptoms'}
+                  <span>{isEditMode ? 'Edit Symptoms' : 'Consultation Symptoms'}</span>
                 </button>
               </li>
               <li className={styles.sidebarItem}>
@@ -997,7 +997,7 @@ function ConsultWizard() {
                     <path d="M18 11L20.5 8.5C21.3 7.7 21.3 6.3 20.5 5.5L18.5 3.5C17.7 2.7 16.3 2.7 15.5 3.5L13 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <path d="M12 19L9 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                  {isEditMode ? 'Edit Medication' : 'Consultation Medication'}
+                  <span>{isEditMode ? 'Edit Medication' : 'Consultation Medication'}</span>
                 </button>
               </li>
             </ul>
@@ -1141,9 +1141,6 @@ function ConsultWizard() {
                           autoComplete="off" 
                         />
                       </div>
-                    </div>
-                    
-                    <div className={styles.formGrid}>
                       <div className={styles.formGroup}>
                         <label className={styles.formLabel}>Middle Name</label>
                         <input 
