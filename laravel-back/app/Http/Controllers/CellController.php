@@ -14,7 +14,22 @@ class CellController extends Controller
     public function index()
     {
         try {
-            $cells = Cell::all();
+            $cells = Cell::withCount('hrInfos as current_occupancy')->get();
+            
+            // Map the data to ensure current_occupancy is properly set
+            $cells = $cells->map(function ($cell) {
+                return [
+                    'id' => $cell->id,
+                    'type_of_cell' => $cell->type_of_cell,
+                    'cell_no' => $cell->cell_no,
+                    'capacity' => $cell->capacity,
+                    'current_occupancy' => $cell->current_occupancy ?? 0,
+                    'note' => $cell->note,
+                    'created_at' => $cell->created_at,
+                    'updated_at' => $cell->updated_at,
+                ];
+            });
+            
             return response()->json([
                 'success' => true,
                 'data' => $cells
@@ -78,10 +93,20 @@ class CellController extends Controller
     public function show($id)
     {
         try {
-            $cell = Cell::findOrFail($id);
+            $cell = Cell::withCount('hrInfos as current_occupancy')->findOrFail($id);
+            
             return response()->json([
                 'success' => true,
-                'data' => $cell
+                'data' => [
+                    'id' => $cell->id,
+                    'type_of_cell' => $cell->type_of_cell,
+                    'cell_no' => $cell->cell_no,
+                    'capacity' => $cell->capacity,
+                    'current_occupancy' => $cell->current_occupancy ?? 0,
+                    'note' => $cell->note,
+                    'created_at' => $cell->created_at,
+                    'updated_at' => $cell->updated_at,
+                ]
             ], 200);
         } catch (\Exception $e) {
             return response()->json([

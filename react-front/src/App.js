@@ -5,6 +5,8 @@ import PDLHealthRecord from './components/hr_info';
 import HRWizard from './components/HRWizard';
 import PdlHealthRecordSearch from './components/PdlHealthRecordSearch'; // New
 import PdlConsultationSearch from './components/pdl_consultation_search'; // New
+import FinalRemarks from './components/final_remarks'; // Final Remarks
+import PdlCellUpdate from './components/pdl_cell_update'; // PDL Cell Update
 import ConsultWizard from './components/consultwizard';
 import ConsultSearch from './components/consult_seach';
 import Login from './components/login';
@@ -270,7 +272,7 @@ function FrontPage() {
                     <path d="M9 5V19M15 5V19M4 12H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <path d="M16 9L18 11L16 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                  PDL Cell Update
+                  PDL Cell Assignment
                 </button>
               </li>
             </ul>
@@ -847,6 +849,22 @@ function App() {
           element={
             <ProtectedRoute redirectTo="/login">
               <ConsultSearch />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/final-remarks" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <FinalRemarks />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/pdl-cell-update" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <PdlCellUpdate />
             </ProtectedRoute>
           } 
         />

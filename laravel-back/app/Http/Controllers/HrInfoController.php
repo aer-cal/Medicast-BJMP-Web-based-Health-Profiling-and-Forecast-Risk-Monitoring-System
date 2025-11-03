@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use App\Models\HrInfo;
@@ -240,7 +241,7 @@ class HrInfoController extends Controller
     // Search for records
     public function search(Request $request)
     {
-        $query = HrInfo::query();
+        $query = HrInfo::with('cell');
 
         if ($request->has('lastName') && $request->lastName) {
             $query->where('last_name', 'like', '%' . $request->lastName . '%');
@@ -258,9 +259,99 @@ class HrInfoController extends Controller
             $query->where('alias_nickname', 'like', '%' . $request->akaNickname . '%');
         }
 
+        // Filter by cell
+        if ($request->has('cellId') && $request->cellId) {
+            if ($request->cellId === 'unassigned') {
+                $query->whereNull('cell_id');
+            } else {
+                $query->where('cell_id', $request->cellId);
+            }
+        }
+
         $results = $query->get();
 
         return response()->json($results);
+    }
+
+    /**
+     * Assign a cell to a PDL (hr_info record)
+     */
+    public function assignCell(Request $request, $id)
+    {
+        try {
+            // Validate the request
+            $validated = $request->validate([
+                'cell_id' => 'required|integer|exists:no_of_cell,id'
+            ]);
+
+            // Find the hr_info record
+            $hrInfo = HrInfo::findOrFail($id);
+
+            // Assign the new cell
+            $hrInfo->cell_id = $validated['cell_id'];
+            $hrInfo->save();
+
+            // Note: current_occupancy is now calculated dynamically via withCount('hrInfos')
+            // No need to manually increment/decrement
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Cell assigned successfully',
+                'data' => $hrInfo
+            ], 200);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to assign cell',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Update final remarks for a PDL (hr_info record)
+     */
+    public function updateRemarks(Request $request, $id)
+    {
+        try {
+            // Validate the request
+            $validated = $request->validate([
+                'final_remarks' => 'required|string|in:Release,Transfer,Death'
+            ]);
+
+            // Find the hr_info record
+            $hrInfo = HrInfo::findOrFail($id);
+
+            // Update the final remarks
+            $hrInfo->final_remarks = $validated['final_remarks'];
+            $hrInfo->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Final remarks updated successfully',
+                'data' => $hrInfo
+            ], 200);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update final remarks',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 
     // Add similar CRUD for each related model as needed

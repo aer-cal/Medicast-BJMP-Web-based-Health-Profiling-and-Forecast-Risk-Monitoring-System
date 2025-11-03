@@ -15,7 +15,12 @@ function SuHomepage() {
     ageDistribution: null,
     genderDistribution: null,
     activities: null,
-    facility: null
+    facility: null,
+    healthRecordsCount: null,
+    dailyConsultationCount: null,
+    generalDormitoryCount: null,
+    isolationCount: null,
+    hospitalCount: null
   });
   const [loading, setLoading] = React.useState(true);
 
@@ -33,10 +38,24 @@ function SuHomepage() {
         setLoading(true);
         
         // Load data in parallel for better performance
-        const [dashboardData, ageData, genderData] = await Promise.all([
+        const [
+          dashboardData, 
+          ageData, 
+          genderData,
+          healthRecordsCount,
+          dailyConsultationCount,
+          generalDormitoryCount,
+          isolationCount,
+          hospitalCount
+        ] = await Promise.all([
           analyticsService.getDashboardData(),
           analyticsService.getAgeDistribution(),
-          analyticsService.getGenderDistribution()
+          analyticsService.getGenderDistribution(),
+          analyticsService.getHealthRecordsCount(),
+          analyticsService.getDailyConsultationCount(),
+          analyticsService.getGeneralDormitoryCount(),
+          analyticsService.getIsolationCount(),
+          analyticsService.getHospitalCount()
         ]);
         
         setAnalyticsData({
@@ -45,7 +64,12 @@ function SuHomepage() {
           ageDistribution: ageData,
           genderDistribution: genderData,
           activities: dashboardData.activities,
-          facility: dashboardData.facility
+          facility: dashboardData.facility,
+          healthRecordsCount,
+          dailyConsultationCount,
+          generalDormitoryCount,
+          isolationCount,
+          hospitalCount
         });
       } catch (error) {
         console.error('Failed to load analytics data:', error);
@@ -247,7 +271,11 @@ function SuHomepage() {
 
           {/* Key Performance Indicators */}
           <div className={styles.kpiGrid}>
-            <div className={`${styles.kpiCard} ${styles.secondary}`}>
+            <div 
+              className={`${styles.kpiCard} ${styles.secondary}`}
+              onClick={() => navigate('/pdl-health-record-search')}
+              style={{cursor: 'pointer'}}
+            >
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -261,9 +289,21 @@ function SuHomepage() {
                 </div>
               </div>
               <div className={styles.kpiContent}>
-                <div className={styles.kpiValue}>{loading ? '...' : (analyticsData.kpis?.healthRecords?.value || 0)}</div>
+                <div className={styles.kpiValue}>
+                  {loading ? '...' : 
+                    analyticsData.healthRecordsCount?.data?.total || 
+                    analyticsData.kpis?.healthRecords?.value || 
+                    0
+                  }
+                </div>
                 <div className={styles.kpiLabel}>Health Records</div>
-                <div className={styles.kpiSublabel}>Medical assessments completed</div>
+                <div className={styles.kpiSublabel}>
+                  {loading ? 'Loading...' : 
+                    analyticsData.healthRecordsCount?.data ? 
+                      `Total records in hr_info table (${analyticsData.healthRecordsCount.data.thisMonth} this month)` :
+                      'Medical assessments completed'
+                  }
+                </div>
               </div>
               <div className={styles.kpiChart}>
                 <div className={styles.miniChart}>
@@ -272,7 +312,11 @@ function SuHomepage() {
               </div>
             </div>
 
-            <div className={`${styles.kpiCard} ${styles.quaternary}`}>
+            <div 
+              className={`${styles.kpiCard} ${styles.quaternary}`}
+              onClick={() => navigate('/pdl-consultation-search')}
+              style={{cursor: 'pointer'}}
+            >
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -286,9 +330,21 @@ function SuHomepage() {
                 </div>
               </div>
               <div className={styles.kpiContent}>
-                <div className={styles.kpiValue}>{loading ? '...' : (analyticsData.kpis?.dailyConsultations?.value || 0)}</div>
+                <div className={styles.kpiValue}>
+                  {loading ? '...' : 
+                    analyticsData.dailyConsultationCount?.data?.total || 
+                    analyticsData.kpis?.dailyConsultations?.value || 
+                    0
+                  }
+                </div>
                 <div className={styles.kpiLabel}>Daily Consultation</div>
-                <div className={styles.kpiSublabel}>Consultations completed today</div>
+                <div className={styles.kpiSublabel}>
+                  {loading ? 'Loading...' : 
+                    analyticsData.dailyConsultationCount?.data ? 
+                      `Total consultations in health_consult table (${analyticsData.dailyConsultationCount.data.today} today)` :
+                      'Consultations completed today'
+                  }
+                </div>
               </div>
               <div className={styles.kpiChart}>
                 <div className={styles.miniChart}>
@@ -297,7 +353,11 @@ function SuHomepage() {
               </div>
             </div>
 
-            <div className={`${styles.kpiCard} ${styles.tertiary}`}>
+            <div 
+              className={`${styles.kpiCard} ${styles.tertiary}`}
+              onClick={() => navigate('/pdl-cell-update')}
+              style={{cursor: 'pointer'}}
+            >
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -312,9 +372,21 @@ function SuHomepage() {
                 </div>
               </div>
               <div className={styles.kpiContent}>
-                <div className={styles.kpiValue}>{loading ? '...' : (analyticsData.kpis?.generalDormitory?.value || 0)}</div>
+                <div className={styles.kpiValue}>
+                  {loading ? '...' : 
+                    analyticsData.generalDormitoryCount?.data?.total || 
+                    analyticsData.kpis?.generalDormitory?.value || 
+                    0
+                  }
+                </div>
                 <div className={styles.kpiLabel}>General Dormitory</div>
-                <div className={styles.kpiSublabel}>Inmates in general housing</div>
+                <div className={styles.kpiSublabel}>
+                  {loading ? 'Loading...' : 
+                    analyticsData.generalDormitoryCount?.data ? 
+                      `Total dorm recommendations (${analyticsData.generalDormitoryCount.data.thisMonth} this month)` :
+                      'Inmates in general housing'
+                  }
+                </div>
               </div>
               <div className={styles.kpiChart}>
                 <div className={styles.miniChart}>
@@ -323,7 +395,11 @@ function SuHomepage() {
               </div>
             </div>
 
-            <div className={`${styles.kpiCard} ${styles.quinary}`}>
+            <div 
+              className={`${styles.kpiCard} ${styles.quinary}`}
+              onClick={() => navigate('/pdl-cell-update')}
+              style={{cursor: 'pointer'}}
+            >
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -339,9 +415,21 @@ function SuHomepage() {
                 </div>
               </div>
               <div className={styles.kpiContent}>
-                <div className={styles.kpiValue}>{loading ? '...' : (analyticsData.kpis?.isolation?.value || 0)}</div>
+                <div className={styles.kpiValue}>
+                  {loading ? '...' : 
+                    analyticsData.isolationCount?.data?.total || 
+                    analyticsData.kpis?.isolation?.value || 
+                    0
+                  }
+                </div>
                 <div className={styles.kpiLabel}>Isolation</div>
-                <div className={styles.kpiSublabel}>Inmates in isolation cells</div>
+                <div className={styles.kpiSublabel}>
+                  {loading ? 'Loading...' : 
+                    analyticsData.isolationCount?.data ? 
+                      `Total isolation recommendations (${analyticsData.isolationCount.data.thisMonth} this month)` :
+                      'Inmates in isolation cells'
+                  }
+                </div>
               </div>
               <div className={styles.kpiChart}>
                 <div className={styles.miniChart}>
@@ -350,7 +438,11 @@ function SuHomepage() {
               </div>
             </div>
 
-            <div className={`${styles.kpiCard} ${styles.senary}`}>
+            <div 
+              className={`${styles.kpiCard} ${styles.senary}`}
+              onClick={() => navigate('/pdl-cell-update')}
+              style={{cursor: 'pointer'}}
+            >
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -365,9 +457,21 @@ function SuHomepage() {
                 </div>
               </div>
               <div className={styles.kpiContent}>
-                <div className={styles.kpiValue}>{loading ? '...' : (analyticsData.kpis?.hospital?.value || 0)}</div>
+                <div className={styles.kpiValue}>
+                  {loading ? '...' : 
+                    analyticsData.hospitalCount?.data?.total || 
+                    analyticsData.kpis?.hospital?.value || 
+                    0
+                  }
+                </div>
                 <div className={styles.kpiLabel}>Hospital</div>
-                <div className={styles.kpiSublabel}>Inmates in medical facility</div>
+                <div className={styles.kpiSublabel}>
+                  {loading ? 'Loading...' : 
+                    analyticsData.hospitalCount?.data ? 
+                      `Total hospital recommendations (${analyticsData.hospitalCount.data.thisMonth} this month)` :
+                      'Inmates in medical facility'
+                  }
+                </div>
               </div>
               <div className={styles.kpiChart}>
                 <div className={styles.miniChart}>

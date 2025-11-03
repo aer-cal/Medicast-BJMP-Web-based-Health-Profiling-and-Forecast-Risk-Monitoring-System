@@ -25,4 +25,12 @@ class Cell extends Model
     ];
 
     public $timestamps = true;
+
+    /**
+     * Get the PDL (hr_info) records associated with this cell
+     */
+    public function hrInfos()
+    {
+        return $this->hasMany(HrInfo::class, 'cell_id');
+    }
 }

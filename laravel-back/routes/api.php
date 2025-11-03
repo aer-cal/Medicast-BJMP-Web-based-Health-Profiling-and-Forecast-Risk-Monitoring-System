@@ -34,6 +34,8 @@ Route::delete('users/{id}', [AuthController::class, 'deleteUser']);
 
 // HR Health Record API endpoints
 Route::get('hr-info/search', [HrInfoController::class, 'search']);
+Route::put('hr-info/{id}/assign-cell', [HrInfoController::class, 'assignCell']);
+Route::put('hr-info/{id}/update-remarks', [HrInfoController::class, 'updateRemarks']);
 Route::apiResource('hr-info', HrInfoController::class);
 Route::apiResource('hr-a-medical-history', HrAMedicalHistoryController::class);
 Route::apiResource('hr-a-psychiatric-history', HrAPsychiatricHistoryController::class);
