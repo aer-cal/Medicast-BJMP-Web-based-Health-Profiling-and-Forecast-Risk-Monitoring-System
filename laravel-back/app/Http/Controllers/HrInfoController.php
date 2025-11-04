@@ -73,6 +73,7 @@ class HrInfoController extends Controller
                 'add_of_contact_person' => 'nullable|string',
                 'phone_email' => 'nullable|string',
                 'final_remarks' => 'nullable|string',
+                'nurse_created' => 'nullable|integer|exists:account,id',
             ]);
             
             // Set default values for required fields if not provided
@@ -162,6 +163,7 @@ class HrInfoController extends Controller
                 'add_of_contact_person' => 'nullable|string',
                 'phone_email' => 'nullable|string',
                 'final_remarks' => 'nullable|string',
+                'nurse_updated' => 'nullable|integer|exists:account,id',
             ]);
             
             // Handle image upload if present

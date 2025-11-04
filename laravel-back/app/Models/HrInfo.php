@@ -17,7 +17,8 @@ class HrInfo extends Model
         'pob_municipality', 'pob_province', 'pob_region', 'pob_country',
         'date_of_commitment', 'name_of_jail', 'origin_lock_up', 'philhealth_no', 'case_',
         'case_no', 'name_of_contact_person', 'relationship', 'add_of_contact_person',
-        'phone_email', 'final_remarks', 'no_of_children', 'cell_id'
+        'phone_email', 'final_remarks', 'no_of_children', 'cell_id',
+        'nurse_created', 'nurse_updated'
     ];
 
     public function medicalHistory()
@@ -58,6 +59,16 @@ class HrInfo extends Model
     public function cell()
     {
         return $this->belongsTo(Cell::class, 'cell_id');
+    }
+
+    public function nurseCreated()
+    {
+        return $this->belongsTo(Account::class, 'nurse_created');
+    }
+
+    public function nurseUpdated()
+    {
+        return $this->belongsTo(Account::class, 'nurse_updated');
     }
 
     protected static function boot()

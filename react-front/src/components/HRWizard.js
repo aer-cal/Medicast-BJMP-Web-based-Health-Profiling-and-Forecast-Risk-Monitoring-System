@@ -1227,8 +1227,15 @@ function HRWizard() {
     try {
       let hr_info_id;
       
+      // Get the current logged-in nurse's ID
+      const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+      const nurseId = currentUser?.id || null;
+      
       if (isEditMode) {
         // Update existing HR info record
+        const hrInfoData = mapHrInfoFields(formState.basic);
+        hrInfoData.nurse_updated = nurseId; // Track who updated the record
+        
         const hrInfoRes = await fetch(`http://localhost:8000/api/hr-info/${initialData.id}`, {
           method: 'PUT',
           headers: { 
@@ -1237,7 +1244,7 @@ function HRWizard() {
             'X-Requested-With': 'XMLHttpRequest'
           },
           mode: 'cors',
-          body: JSON.stringify(mapHrInfoFields(formState.basic))
+          body: JSON.stringify(hrInfoData)
         });
         
         if (!hrInfoRes.ok) {
@@ -1249,6 +1256,9 @@ function HRWizard() {
         hr_info_id = initialData.id; // Use the existing ID
       } else {
         // Create new HR info record
+        const hrInfoData = mapHrInfoFields(formState.basic);
+        hrInfoData.nurse_created = nurseId; // Track who created the record
+        
         const hrInfoRes = await fetch('http://localhost:8000/api/hr-info', {
           method: 'POST',
           headers: { 
@@ -1257,7 +1267,7 @@ function HRWizard() {
             'X-Requested-With': 'XMLHttpRequest'
           },
           mode: 'cors',
-          body: JSON.stringify(mapHrInfoFields(formState.basic))
+          body: JSON.stringify(hrInfoData)
         });
         
         if (!hrInfoRes.ok) {
