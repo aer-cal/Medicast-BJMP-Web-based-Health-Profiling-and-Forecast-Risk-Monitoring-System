@@ -6,6 +6,7 @@ use App\Models\HealthConsult;
 use App\Models\HrInfo;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 
@@ -40,18 +41,39 @@ class HealthConsultController extends Controller
     public function store(Request $request): JsonResponse
     {
         try {
+            // Log the incoming request data
+            Log::info('Health Consult Store Request:', $request->all());
+            
             $validatedData = $request->validate([
                 'hr_info_id' => 'required|integer',
                 'date' => 'required|date',
-                'cell_dorm' => 'nullable|string|max:255',
+                // 'cell_dorm' => 'nullable|string|max:255', // Column doesn't exist in table
                 'chief_complaint' => 'required|string|max:255',
                 'diagnosis' => 'nullable|string|max:255',
                 'diagnostics' => 'nullable|string|max:255',
                 'referral' => 'nullable|string|max:255',
-                'nod_md' => 'nullable|string|max:255'
+                'nod_md' => 'nullable|integer'  // Removed exists validation to test
             ]);
 
-            $consultation = HealthConsult::create($validatedData);
+            Log::info('Validated Data:', $validatedData);
+
+            // Try using DB::table instead of model to bypass any model events
+            $consultationId = DB::table('health_consult')->insertGetId([
+                'hr_info_id' => $validatedData['hr_info_id'],
+                'date' => $validatedData['date'],
+                // 'cell_dorm' => $validatedData['cell_dorm'] ?? null, // Column doesn't exist in table
+                'chief_complaint' => $validatedData['chief_complaint'],
+                'diagnosis' => $validatedData['diagnosis'] ?? null,
+                'diagnostics' => $validatedData['diagnostics'] ?? null,
+                'referral' => $validatedData['referral'] ?? null,
+                'nod_md' => $validatedData['nod_md'] ?? null,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+            
+            $consultation = HealthConsult::find($consultationId);
+
+            Log::info('Created Consultation:', ['id' => $consultation->id]);
 
             return response()->json([
                 'success' => true,
@@ -81,7 +103,7 @@ class HealthConsultController extends Controller
     public function show($id): JsonResponse
     {
         try {
-            $consultation = HealthConsult::with(['hrInfo', 'medications'])->find($id);
+            $consultation = HealthConsult::with(['hrInfo.cell', 'medications', 'account'])->find($id);
 
             if (!$consultation) {
                 return response()->json([
@@ -279,7 +301,7 @@ class HealthConsultController extends Controller
             // Log the incoming request for debugging
             Log::info('Search consultations request', $request->all());
             
-            $query = HealthConsult::with(['hrInfo.cell']);
+            $query = HealthConsult::with(['hrInfo.cell', 'medications', 'account']);
 
             // Filter by last name (accept both snake_case and camelCase)
             if ($request->filled('last_name') || $request->filled('lastName')) {
@@ -321,6 +343,14 @@ class HealthConsultController extends Controller
 
             $consultations = $query->orderBy('date', 'desc')->get();
 
+            // Log the consultations to check account relationship
+            Log::info('Search results count: ' . $consultations->count());
+            if ($consultations->count() > 0) {
+                $firstConsult = $consultations->first();
+                Log::info('First consultation nod_md: ' . $firstConsult->nod_md);
+                Log::info('First consultation account: ' . json_encode($firstConsult->account));
+            }
+
             // Transform the data to match frontend expectations
             $transformedData = $consultations->map(function ($consultation) {
                 return [
@@ -335,7 +365,6 @@ class HealthConsultController extends Controller
                     'date_of_birth' => $consultation->hrInfo->date_of_birth ?? null,
                     'date' => $consultation->date ? $consultation->date->format('Y-m-d') : null,
                     'consultationDate' => $consultation->date ? $consultation->date->format('Y-m-d') : null,
-                    'cell_dorm' => $consultation->cell_dorm,
                     'chief_complaint' => $consultation->chief_complaint,
                     'diagnosis' => $consultation->diagnosis,
                     'diagnostics' => $consultation->diagnostics,
@@ -343,7 +372,10 @@ class HealthConsultController extends Controller
                     'nod_md' => $consultation->nod_md,
                     'is_archive' => $consultation->is_archive ?? false,
                     'hr_info_id' => $consultation->hr_info_id,
-                    'hr_info' => $consultation->hrInfo
+                    'hr_info' => $consultation->hrInfo,
+                    'cell' => $consultation->hrInfo && $consultation->hrInfo->cell ? $consultation->hrInfo->cell : null,
+                    'account' => $consultation->account,
+                    'medications' => $consultation->medications
                 ];
             });
 

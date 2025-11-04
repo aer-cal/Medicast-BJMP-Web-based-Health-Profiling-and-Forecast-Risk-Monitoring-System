@@ -55,6 +55,15 @@ Route::apiResource('hr-body-markings', HrBodyMarkingController::class);
 // Health Consultation API endpoints
 Route::get('search-consultations', [HealthConsultController::class, 'searchConsultations']);
 Route::get('test-consultations', [HealthConsultController::class, 'testConsultations']);
+Route::get('debug-consultation-account/{id}', function ($id) {
+    $consultation = \App\Models\HealthConsult::with('account')->find($id);
+    return response()->json([
+        'consultation_id' => $consultation->id,
+        'nod_md' => $consultation->nod_md,
+        'account' => $consultation->account,
+        'account_exists' => $consultation->account ? 'Yes' : 'No'
+    ]);
+});
 Route::apiResource('health-consult', HealthConsultController::class);
 Route::get('health-consult/patient/{hr_info_id}', [HealthConsultController::class, 'getByPatient']);
 

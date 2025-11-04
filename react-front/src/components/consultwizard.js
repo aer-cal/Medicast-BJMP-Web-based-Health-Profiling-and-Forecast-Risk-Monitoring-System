@@ -108,7 +108,6 @@ function ConsultWizard() {
         aka: data.akaNickname || data.aka || data.alias_nickname || (data.hrInfo && data.hrInfo.alias_nickname) || '',
         age: calculatedAge,
         date: formatDateForInput(data.date || data.consultationDate),
-        cellDorm: data.cell_dorm || data.cellDorm || '',
         chiefComplaint: data.chief_complaint || data.chiefComplaint || '',
         diagnosis: data.diagnosis || ''
       });
@@ -131,8 +130,7 @@ function ConsultWizard() {
       setMedicationData({
         medications: medicationsList,
         diagnostics: data.diagnostics || '',
-        referral: data.referral || '',
-        nodMdInitials: data.nod_md || data.nodMdInitials || ''
+        referral: data.referral || ''
       });
 
       // Set the initial hr_info_id for edit mode
@@ -163,7 +161,6 @@ function ConsultWizard() {
     aka: '',
     age: '',
     date: '',
-    cellDorm: '',
     chiefComplaint: '',
     diagnosis: ''
   });
@@ -172,8 +169,7 @@ function ConsultWizard() {
   const [medicationData, setMedicationData] = useState({
     medications: [{ id: null, medicationName: '', dosage: '', quantity: '' }],
     diagnostics: '',
-    referral: '',
-    nodMdInitials: ''
+    referral: ''
   });
 
   // Loading state for form submission
@@ -206,6 +202,11 @@ function ConsultWizard() {
   // Track the selected PDL's hr_info_id (can be different from original in edit mode)
   const [selectedHrInfoId, setSelectedHrInfoId] = useState(null);
 
+  // PDL selection confirmation state
+  const [showPDLConfirmModal, setShowPDLConfirmModal] = useState(false);
+  const [selectedPDLForConfirm, setSelectedPDLForConfirm] = useState(null);
+  const [pdlDetailsLoading, setPdlDetailsLoading] = useState(false);
+
   // Progress calculation functions with useMemo for optimal performance
   const searchProgress = useMemo(() => {
     // If PDL is already selected, search is 100% complete
@@ -232,7 +233,7 @@ function ConsultWizard() {
 
   const symptomsProgress = useMemo(() => {
     const fields = ['lastName', 'firstName', 'date', 'chiefComplaint'];
-    const optionalFields = ['middleName', 'aka', 'age', 'cellDorm', 'diagnosis'];
+    const optionalFields = ['middleName', 'aka', 'age', 'diagnosis'];
     
     let filledRequired = 0;
     let filledOptional = 0;
@@ -399,10 +400,11 @@ function ConsultWizard() {
   };
 
   const handleSelectRecord = async (record) => {
-    console.log('Selected PDL record from hr_info:', record);
+    console.log('Initiating PDL selection process for:', record);
+    setPdlDetailsLoading(true);
     
     try {
-      // Fetch complete PDL record from hr_info table
+      // Fetch complete PDL record from hr_info table with cell relationship
       const response = await fetch(`http://localhost:8000/api/hr-info/${record.id}`, {
         method: 'GET',
         headers: {
@@ -413,116 +415,114 @@ function ConsultWizard() {
       if (response.ok) {
         const fullRecord = await response.json();
         console.log('Full PDL record:', fullRecord);
+        console.log('Cell ID:', fullRecord.cell_id);
+        console.log('Cell data:', fullRecord.cell);
+        console.log('Cell no:', fullRecord.cell_no);
         
-        // Store the selected PDL data for use in consultation
-        localStorage.setItem('selectedPDL', JSON.stringify(fullRecord));
-        
-        // Update the selected hr_info_id
-        setSelectedHrInfoId(fullRecord.id || record.id);
-        console.log('Updated selectedHrInfoId to:', fullRecord.id || record.id);
-        
-        // Calculate age from date of birth
-        const calculateAge = (dateOfBirth) => {
-          if (!dateOfBirth) return '';
-          
-          const today = new Date();
-          const birthDate = new Date(dateOfBirth);
-          let age = today.getFullYear() - birthDate.getFullYear();
-          const monthDiff = today.getMonth() - birthDate.getMonth();
-          
-          if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-            age--;
-          }
-          
-          return age.toString();
-        };
-        
-        // Auto-fill the symptoms form with selected record data
-        const autoFilledSymptomsData = {
-          ...symptomsData, // Preserve existing form data
-          lastName: fullRecord.last_name || record.last_name || '',
-          firstName: fullRecord.first_name || record.first_name || '',
-          middleName: fullRecord.middle_name || record.middle_name || '',
-          aka: fullRecord.alias_nickname || record.aka || '',
-          age: calculateAge(fullRecord.date_of_birth),
-          // Keep other fields as they are (date, cellDorm, chiefComplaint, diagnosis)
-        };
-        
-        // Update the symptoms form data
-        setSymptomsData(autoFilledSymptomsData);
-        
-        // Switch to symptoms view to show the auto-filled form
-        setCurrentView('symptoms');
-        
-        // Show selection success modal with different message for edit mode
-        setSelectionSuccessData({
-          name: `${record.first_name} ${record.last_name}`,
-          message: isEditMode 
-            ? 'Consultation form has been updated with new patient information. The consultation will be reassigned to this patient when saved.'
-            : 'Consultation form has been auto-filled with patient information.'
-        });
-        setShowSelectionSuccessModal(true);
+        // Set the selected PDL for confirmation modal
+        setSelectedPDLForConfirm(fullRecord);
+        setShowPDLConfirmModal(true);
       } else {
         console.error('Failed to fetch full PDL record');
-        
-        // Still auto-fill with basic info we have
-        const basicAutoFilledData = {
-          ...symptomsData,
-          lastName: record.last_name || '',
-          firstName: record.first_name || '',
-          middleName: record.middle_name || '',
-          aka: record.aka || '',
-          // Can't calculate age without date_of_birth from basic record
-        };
-        
-        setSymptomsData(basicAutoFilledData);
-        localStorage.setItem('selectedPDL', JSON.stringify(record));
-        
-        // Update the selected hr_info_id
-        setSelectedHrInfoId(record.id);
-        console.log('Updated selectedHrInfoId to (basic):', record.id);
-        
-        setCurrentView('symptoms');
-        
-        // Show selection success modal
-        setSelectionSuccessData({
-          name: `${record.first_name} ${record.last_name}`,
-          message: isEditMode 
-            ? 'Basic information has been updated. The consultation will be reassigned to this patient when saved.'
-            : 'Basic information has been auto-filled.'
-        });
-        setShowSelectionSuccessModal(true);
+        // Still show confirmation with basic info we have
+        setSelectedPDLForConfirm(record);
+        setShowPDLConfirmModal(true);
       }
     } catch (error) {
       console.error('Error fetching full PDL record:', error);
-      
-      // Fallback: auto-fill with basic record info
-      const fallbackAutoFilledData = {
-        ...symptomsData,
-        lastName: record.last_name || '',
-        firstName: record.first_name || '',
-        middleName: record.middle_name || '',
-        aka: record.aka || '',
-      };
-      
-      setSymptomsData(fallbackAutoFilledData);
-      localStorage.setItem('selectedPDL', JSON.stringify(record));
-      
-      // Update the selected hr_info_id
-      setSelectedHrInfoId(record.id);
-      console.log('Updated selectedHrInfoId to (fallback):', record.id);
-      
-      setCurrentView('symptoms');
-      
-      // Show selection success modal
-      setSelectionSuccessData({
-        name: `${record.first_name} ${record.last_name}`,
-        message: isEditMode 
-          ? 'Basic information has been updated. The consultation will be reassigned to this patient when saved.'
-          : 'Basic information has been auto-filled.'
-      });
-      setShowSelectionSuccessModal(true);
+      // Show confirmation with basic record info we have
+      setSelectedPDLForConfirm(record);
+      setShowPDLConfirmModal(true);
+    } finally {
+      setPdlDetailsLoading(false);
     }
+  };
+
+  const calculateAge = (dateOfBirth) => {
+    if (!dateOfBirth) return 'N/A';
+    
+    try {
+      const today = new Date();
+      const birthDate = new Date(dateOfBirth);
+      
+      if (isNaN(birthDate.getTime())) {
+        return 'N/A';
+      }
+      
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const monthDiff = today.getMonth() - birthDate.getMonth();
+      
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+      
+      return age.toString();
+    } catch (error) {
+      console.error('Error calculating age:', error);
+      return 'N/A';
+    }
+  };
+
+  const confirmPDLSelection = () => {
+    if (!selectedPDLForConfirm) return;
+    
+    // Store the selected PDL data for use in consultation
+    localStorage.setItem('selectedPDL', JSON.stringify(selectedPDLForConfirm));
+    
+    // Update the selected hr_info_id
+    setSelectedHrInfoId(selectedPDLForConfirm.id);
+    console.log('Updated selectedHrInfoId to:', selectedPDLForConfirm.id);
+    
+    // Calculate age helper function
+    const calculateFormAge = (dateOfBirth) => {
+      if (!dateOfBirth) return '';
+      
+      const today = new Date();
+      const birthDate = new Date(dateOfBirth);
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const monthDiff = today.getMonth() - birthDate.getMonth();
+      
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+      
+      return age.toString();
+    };
+    
+    // Auto-fill the symptoms form with selected record data
+    const autoFilledSymptomsData = {
+      ...symptomsData, // Preserve existing form data
+      lastName: selectedPDLForConfirm.last_name || '',
+      firstName: selectedPDLForConfirm.first_name || '',
+      middleName: selectedPDLForConfirm.middle_name || '',
+      aka: selectedPDLForConfirm.alias_nickname || selectedPDLForConfirm.aka || '',
+      age: calculateFormAge(selectedPDLForConfirm.date_of_birth),
+      // Keep other fields as they are (date, chiefComplaint, diagnosis)
+    };
+    
+    // Update the symptoms form data
+    setSymptomsData(autoFilledSymptomsData);
+    
+    // Close PDL confirmation modal
+    setShowPDLConfirmModal(false);
+    setSelectedPDLForConfirm(null);
+    
+    // Switch to symptoms view to show the auto-filled form
+    setCurrentView('symptoms');
+    
+    // Show selection success modal with different message for edit mode
+    setSelectionSuccessData({
+      name: `${selectedPDLForConfirm.first_name} ${selectedPDLForConfirm.last_name}`,
+      message: isEditMode 
+        ? 'Consultation form has been updated with new patient information. The consultation will be reassigned to this patient when saved.'
+        : 'Consultation form has been auto-filled with patient information.'
+    });
+    setShowSelectionSuccessModal(true);
+  };
+
+  const cancelPDLSelection = () => {
+    setShowPDLConfirmModal(false);
+    setSelectedPDLForConfirm(null);
   };
 
   // Navigation handlers for consultation tabs
@@ -552,7 +552,6 @@ function ConsultWizard() {
       aka: '',
       age: '',
       date: '',
-      cellDorm: '',
       chiefComplaint: '',
       diagnosis: ''
     });
@@ -659,20 +658,26 @@ function ConsultWizard() {
         }
       }
 
+      // Get current user from localStorage
+      const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+      const currentUserId = currentUser.id;
+
       // Prepare health_consult data
       const healthConsultData = {
         hr_info_id: hr_info_id,
         date: symptomsData.date,
-        cell_dorm: symptomsData.cellDorm,
+        cell_dorm: null, // Field removed from frontend but backend still expects it
         chief_complaint: symptomsData.chiefComplaint,
-        diagnosis: symptomsData.diagnosis,
-        diagnostics: medicationData.diagnostics,
-        referral: medicationData.referral,
-        nod_md: medicationData.nodMdInitials
+        diagnosis: symptomsData.diagnosis || null,
+        diagnostics: medicationData.diagnostics || null,
+        referral: medicationData.referral || null,
+        nod_md: currentUserId ? parseInt(currentUserId) : null  // Convert to integer for foreign key
       };
 
       // Debug: Log the data being sent
       console.log('Sending health consultation data:', healthConsultData);
+      console.log('Current user data:', currentUser);
+      console.log('Current user ID:', currentUserId);
       console.log('Is edit mode:', isEditMode);
 
       // Submit or update health consultation data
@@ -690,9 +695,25 @@ function ConsultWizard() {
       );
 
       if (!consultResponse.ok) {
-        const errorText = await consultResponse.text();
-        console.error('Consultation submission error:', errorText);
-        throw new Error(`HTTP error in consultation submission! status: ${consultResponse.status}, response: ${errorText}`);
+        let errorDetails;
+        try {
+          errorDetails = await consultResponse.json();
+        } catch {
+          errorDetails = await consultResponse.text();
+        }
+        console.error('Consultation submission error:', errorDetails);
+        console.error('Response status:', consultResponse.status);
+        
+        // Show specific validation errors if available
+        if (consultResponse.status === 422 && errorDetails.errors) {
+          const validationErrors = Object.entries(errorDetails.errors)
+            .map(([field, messages]) => `${field}: ${messages.join(', ')}`)
+            .join('\n');
+          alert(`Validation Error:\n${validationErrors}`);
+        } else {
+          alert(`Error ${isEditMode ? 'updating' : 'submitting'} consultation: ${errorDetails.message || errorDetails}`);
+        }
+        throw new Error(`HTTP error in consultation submission! status: ${consultResponse.status}`);
       }
 
       const consultResult = await consultResponse.json();
@@ -795,7 +816,6 @@ function ConsultWizard() {
         aka: '',
         age: '',
         date: '',
-        cellDorm: '',
         chiefComplaint: '',
         diagnosis: ''
       });
@@ -1235,8 +1255,16 @@ function ConsultWizard() {
                               onClick={() => handleSelectRecord(record)} 
                               className={styles.selectButton}
                               title="Select Record"
+                              disabled={pdlDetailsLoading}
                             >
-                              Select
+                              {pdlDetailsLoading ? (
+                                <>
+                                  <div className={styles.spinner}></div>
+                                  Loading...
+                                </>
+                              ) : (
+                                'Select'
+                              )}
                             </button>
                           </div>
                         </div>
@@ -1415,6 +1443,106 @@ function ConsultWizard() {
               >
                 OK
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* PDL Selection Confirmation Modal */}
+      {showPDLConfirmModal && selectedPDLForConfirm && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.confirmModalContent}>
+            <div className={styles.modalHeader}>
+              <h3>Confirm PDL Selection</h3>
+              <button onClick={cancelPDLSelection} className={styles.closeButton}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            
+            <div className={styles.modalBody}>
+              <div className={styles.confirmMessage}>
+                <p>Are you sure you want to select this PDL for consultation?</p>
+              </div>
+              
+              <div className={styles.pdlDetailsCard}>
+                {/* PDL Photo Section */}
+                <div className={styles.pdlPhotoSection}>
+                  {selectedPDLForConfirm.photo_of_pdl ? (
+                    <img 
+                      src={`/api/storage/${selectedPDLForConfirm.photo_of_pdl}`} 
+                      alt="PDL Photo"
+                      className={styles.pdlPhoto}
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        e.target.nextSibling.style.display = 'flex';
+                      }}
+                    />
+                  ) : null}
+                  <div className={styles.pdlPhotoPlaceholder} style={{display: selectedPDLForConfirm.photo_of_pdl ? 'none' : 'flex'}}>
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
+                      <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                    </svg>
+                    <span>No Photo</span>
+                  </div>
+                </div>
+
+                {/* PDL Details */}
+                <div className={styles.pdlDetailsGrid}>
+                  <div className={styles.pdlDetailItem}>
+                    <label>Full Name:</label>
+                    <span>
+                      {selectedPDLForConfirm.last_name}, {selectedPDLForConfirm.first_name} 
+                      {selectedPDLForConfirm.middle_name && ` ${selectedPDLForConfirm.middle_name}`}
+                    </span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>AKA / Alias:</label>
+                    <span>{selectedPDLForConfirm.alias_nickname || selectedPDLForConfirm.aka || 'N/A'}</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Sex:</label>
+                    <span>{selectedPDLForConfirm.sex || 'N/A'}</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Age:</label>
+                    <span>{calculateAge(selectedPDLForConfirm.date_of_birth)} years old</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Civil Status:</label>
+                    <span>{selectedPDLForConfirm.civil_status || 'N/A'}</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Current Cell:</label>
+                    <span>
+                      {selectedPDLForConfirm.cell?.cell_no || 'Unassigned'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              
+              <div className={styles.confirmActions}>
+                <button 
+                  onClick={cancelPDLSelection} 
+                  className={styles.cancelConfirmButton}
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={confirmPDLSelection} 
+                  className={styles.confirmSelectButton}
+                >
+                  Confirm Selection
+                </button>
+              </div>
             </div>
           </div>
         </div>

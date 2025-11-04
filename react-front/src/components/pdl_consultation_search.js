@@ -168,27 +168,37 @@ function PdlConsultationSearch() {
 
       const data = await response.json();
       
+      console.log('Search API Response:', data); // Debug log
+      
       if (data.success) {
         // Transform the data to match our component structure
-        const transformedResults = data.consultations.map(consultation => ({
-          id: consultation.id,
-          patientName: `${consultation.hr_info?.first_name || ''} ${consultation.hr_info?.middle_name || ''} ${consultation.hr_info?.last_name || ''}`.trim(),
-          lastName: consultation.hr_info?.last_name || 'N/A',
-          firstName: consultation.hr_info?.first_name || 'N/A',
-          middleName: consultation.hr_info?.middle_name || 'N/A',
-          akaNickname: consultation.hr_info?.alias_nickname || 'N/A',
-          date_of_birth: consultation.hr_info?.date_of_birth,
-          cell: consultation.hr_info?.cell,
-          consultationDate: consultation.date,
-          consultationType: consultation.cell_dorm || 'General',
-          doctor: consultation.nod_md || 'N/A',
-          status: consultation.is_archive ? 'Archived' : 'Active',
-          chief_complaint: consultation.chief_complaint || 'N/A',
-          diagnosis: consultation.diagnosis || 'N/A',
-          diagnostics: consultation.diagnostics || 'N/A',
-          referral: consultation.referral || 'N/A'
-        }));
+        const transformedResults = data.consultations.map(consultation => {
+          console.log('Consultation data:', consultation); // Debug each consultation
+          console.log('Account data:', consultation.account); // Debug account relationship
+          
+          return {
+            id: consultation.id,
+            patientName: `${consultation.hr_info?.first_name || ''} ${consultation.hr_info?.middle_name || ''} ${consultation.hr_info?.last_name || ''}`.trim(),
+            lastName: consultation.hr_info?.last_name || 'N/A',
+            firstName: consultation.hr_info?.first_name || 'N/A',
+            middleName: consultation.hr_info?.middle_name || 'N/A',
+            akaNickname: consultation.hr_info?.alias_nickname || 'N/A',
+            date_of_birth: consultation.hr_info?.date_of_birth,
+            cell: consultation.cell,
+            consultationDate: consultation.date,
+            consultationType: consultation.cell_dorm || 'General',
+            doctor: consultation.nod_md || 'N/A',
+            status: consultation.is_archive ? 'Archived' : 'Active',
+            chief_complaint: consultation.chief_complaint || 'N/A',
+            diagnosis: consultation.diagnosis || 'N/A',
+            diagnostics: consultation.diagnostics || 'N/A',
+            referral: consultation.referral || 'N/A',
+            account: consultation.account,
+            nod_md: consultation.nod_md
+          };
+        });
         
+        console.log('Transformed results:', transformedResults); // Debug transformed data
         setSearchResults(transformedResults);
       } else {
         console.error('Search failed:', data.message);
@@ -281,6 +291,7 @@ function PdlConsultationSearch() {
       };
       
       console.log('Complete record with medications:', completeRecord); // Debug log
+      console.log('Account in complete record:', completeRecord.account); // Debug account
       console.log('Medications in complete record:', completeRecord.medications);
       console.log('Medications length in complete record:', completeRecord.medications ? completeRecord.medications.length : 'undefined');
       setSelectedRecord(completeRecord);
@@ -938,7 +949,7 @@ function PdlConsultationSearch() {
                   </div>
                   <div className={styles.detailItem}>
                     <label>Cell/Dorm:</label>
-                    <span>{selectedRecord.cell_dorm || 'N/A'}</span>
+                    <span>{selectedRecord.cell?.cell_no || 'Unassigned'}</span>
                   </div>
                   <div className={styles.detailItem}>
                     <label>Chief Complaint:</label>
@@ -958,15 +969,7 @@ function PdlConsultationSearch() {
                   </div>
                   <div className={styles.detailItem}>
                     <label>NOD/MD:</label>
-                    <span>{selectedRecord.nod_md || 'N/A'}</span>
-                  </div>
-                  <div className={styles.detailItem}>
-                    <label>Created At:</label>
-                    <span>{selectedRecord.created_at ? new Date(selectedRecord.created_at).toLocaleString() : 'N/A'}</span>
-                  </div>
-                  <div className={styles.detailItem}>
-                    <label>Updated At:</label>
-                    <span>{selectedRecord.updated_at ? new Date(selectedRecord.updated_at).toLocaleString() : 'N/A'}</span>
+                    <span>{selectedRecord.account ? `${selectedRecord.account.last_name}, ${selectedRecord.account.first_name}` : 'N/A'}</span>
                   </div>
                   
                   {/* Medications Section */}

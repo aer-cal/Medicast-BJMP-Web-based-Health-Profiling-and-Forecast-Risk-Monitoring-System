@@ -552,12 +552,18 @@
 
 /* Responsive Design */
 @media (max-width: 1400px) {
+  .formGridSix {
+    grid-template-columns: repeat(3, 1fr);
+  }
   .formGridSeven {
     grid-template-columns: repeat(4, 1fr);
   }
 }
 
 @media (max-width: 1024px) {
+  .formGridSix {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .formGridSeven {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -587,6 +593,13 @@
     gap: 1rem;
   }
   
+  .formGridSingle {
+    grid-template-columns: 1fr;
+  }
+  
+  .formGridSix {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .formGridSeven {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -629,6 +642,9 @@
     padding: 1.5rem;
   }
   
+  .formGridSix {
+    grid-template-columns: 1fr;
+  }
   .formGridSeven {
     grid-template-columns: 1fr;
   }
@@ -757,12 +773,30 @@
   margin: 0;
 }
 
+/* Form Grid - Single column layout for date field */
+.formGridSingle {
+  display: grid;
+  grid-template-columns: 200px;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
 /* Form Grid - Two column layout like consultation search */
 .formGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
   margin-bottom: 20px;
+}
+
+/* Form Grid - Six column layout for all patient info in one row */
+.formGridSix {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 0.6fr) minmax(0, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+  width: 100%;
+  max-width: 100%;
 }
 
 /* Form Grid - Seven column layout for all patient info in one row */

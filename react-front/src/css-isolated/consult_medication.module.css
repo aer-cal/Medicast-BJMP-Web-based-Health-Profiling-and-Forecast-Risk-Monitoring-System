@@ -858,10 +858,10 @@
   margin-bottom: 1.5rem;
 }
 
-/* Medical Fields Grid - Three columns for NOD/MD, Diagnostics, and Referral */
+/* Medical Fields Grid - Two columns for Diagnostics and Referral */
 .medicalFieldsGrid {
   display: grid;
-  grid-template-columns: 1fr 1.5fr 1.5fr;
+  grid-template-columns: 1fr 1fr;
   gap: 0.875rem;
   align-items: start;
 }

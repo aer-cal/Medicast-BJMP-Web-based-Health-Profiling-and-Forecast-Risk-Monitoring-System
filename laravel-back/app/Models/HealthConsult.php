@@ -17,7 +17,7 @@ class HealthConsult extends Model
     protected $fillable = [
         'hr_info_id',
         'date',
-        'cell_dorm',
+        // 'cell_dorm', // Column doesn't exist in database table
         'chief_complaint',
         'diagnosis',
         'diagnostics',
@@ -47,5 +47,13 @@ class HealthConsult extends Model
     public function medications()
     {
         return $this->hasMany(Medication::class, 'health_consult_id');
+    }
+
+    /**
+     * Relationship with Account (NOD/MD)
+     */
+    public function account()
+    {
+        return $this->belongsTo(Account::class, 'nod_md');
     }
 }

@@ -21,6 +21,9 @@ function ConsultSearch() {
     middleName: '',
     aka: ''
   });
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [selectedPDLForConfirm, setSelectedPDLForConfirm] = useState(null);
+  const [pdlDetailsLoading, setPdlDetailsLoading] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -139,11 +142,11 @@ function ConsultSearch() {
   };
 
   const handleSelectRecord = async (record) => {
-    setSelectedRecord(record);
-    console.log('Selected PDL record from hr_info:', record);
+    console.log('Initiating PDL selection process for:', record);
+    setPdlDetailsLoading(true);
     
     try {
-      // Fetch complete PDL record from hr_info table
+      // Fetch complete PDL record from hr_info table with cell relationship
       const response = await fetch(`http://localhost:8000/api/hr-info/${record.id}`, {
         method: 'GET',
         headers: {
@@ -154,28 +157,73 @@ function ConsultSearch() {
       if (response.ok) {
         const fullRecord = await response.json();
         console.log('Full PDL record:', fullRecord);
+        console.log('Cell ID:', fullRecord.cell_id);
+        console.log('Cell data:', fullRecord.cell);
+        console.log('Cell no:', fullRecord.cell_no);
         
-        // Store the selected PDL data for use in consultation
-        localStorage.setItem('selectedPDL', JSON.stringify(fullRecord));
-        
-        // You can add logic here to:
-        // - Navigate to consultation form with pre-filled PDL data
-        // - Pass the selected record to a parent component
-        // - Update global state with selected PDL information
-        
-        alert(`Selected PDL: ${record.first_name} ${record.last_name}\nRecord stored for consultation.`);
+        // Set the selected PDL for confirmation modal
+        setSelectedPDLForConfirm(fullRecord);
+        setShowConfirmModal(true);
       } else {
         console.error('Failed to fetch full PDL record');
-        // Still store the basic info we have
-        localStorage.setItem('selectedPDL', JSON.stringify(record));
-        alert(`Selected PDL: ${record.first_name} ${record.last_name}`);
+        // Still show confirmation with basic info we have
+        setSelectedPDLForConfirm(record);
+        setShowConfirmModal(true);
       }
     } catch (error) {
       console.error('Error fetching full PDL record:', error);
-      // Store the basic record info we have
-      localStorage.setItem('selectedPDL', JSON.stringify(record));
-      alert(`Selected PDL: ${record.first_name} ${record.last_name}`);
+      // Show confirmation with basic record info we have
+      setSelectedPDLForConfirm(record);
+      setShowConfirmModal(true);
+    } finally {
+      setPdlDetailsLoading(false);
     }
+  };
+
+  const calculateAge = (dateOfBirth) => {
+    if (!dateOfBirth) return 'N/A';
+    
+    try {
+      const today = new Date();
+      const birthDate = new Date(dateOfBirth);
+      
+      if (isNaN(birthDate.getTime())) {
+        return 'N/A';
+      }
+      
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const monthDiff = today.getMonth() - birthDate.getMonth();
+      
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+      
+      return age.toString();
+    } catch (error) {
+      console.error('Error calculating age:', error);
+      return 'N/A';
+    }
+  };
+
+  const confirmSelection = () => {
+    if (!selectedPDLForConfirm) return;
+    
+    // Store the selected PDL data for use in consultation
+    localStorage.setItem('selectedPDL', JSON.stringify(selectedPDLForConfirm));
+    
+    console.log('PDL selected and stored:', selectedPDLForConfirm);
+    
+    // Close modal and show success
+    setShowConfirmModal(false);
+    alert(`PDL Selected Successfully!\n\n${selectedPDLForConfirm.first_name} ${selectedPDLForConfirm.last_name} has been selected for consultation.`);
+    
+    // Optional: Navigate to consultation form
+    // navigate('/health-consultation', { state: { selectedPDL: selectedPDLForConfirm } });
+  };
+
+  const cancelSelection = () => {
+    setShowConfirmModal(false);
+    setSelectedPDLForConfirm(null);
   };
 
   const confirmDelete = async () => {
@@ -410,8 +458,16 @@ function ConsultSearch() {
                         onClick={() => handleSelectRecord(record)} 
                         className={styles.selectButton}
                         title="Select Record"
+                        disabled={pdlDetailsLoading}
                       >
-                        Select
+                        {pdlDetailsLoading ? (
+                          <>
+                            <div className={styles.spinner}></div>
+                            Loading...
+                          </>
+                        ) : (
+                          'Select'
+                        )}
                       </button>
                     </div>
                   </div>
@@ -467,6 +523,106 @@ function ConsultSearch() {
                     {selectedRecord.status}
                   </span>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* PDL Selection Confirmation Modal */}
+      {showConfirmModal && selectedPDLForConfirm && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.confirmModalContent}>
+            <div className={styles.modalHeader}>
+              <h3>Confirm PDL Selection</h3>
+              <button onClick={cancelSelection} className={styles.closeButton}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            
+            <div className={styles.modalBody}>
+              <div className={styles.confirmMessage}>
+                <p>Are you sure you want to select this PDL for consultation?</p>
+              </div>
+              
+              <div className={styles.pdlDetailsCard}>
+                {/* PDL Photo Section */}
+                <div className={styles.pdlPhotoSection}>
+                  {selectedPDLForConfirm.photo_of_pdl ? (
+                    <img 
+                      src={`/api/storage/${selectedPDLForConfirm.photo_of_pdl}`} 
+                      alt="PDL Photo"
+                      className={styles.pdlPhoto}
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        e.target.nextSibling.style.display = 'flex';
+                      }}
+                    />
+                  ) : null}
+                  <div className={styles.pdlPhotoPlaceholder} style={{display: selectedPDLForConfirm.photo_of_pdl ? 'none' : 'flex'}}>
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
+                      <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                    </svg>
+                    <span>No Photo</span>
+                  </div>
+                </div>
+
+                {/* PDL Details */}
+                <div className={styles.pdlDetailsGrid}>
+                  <div className={styles.pdlDetailItem}>
+                    <label>Full Name:</label>
+                    <span>
+                      {selectedPDLForConfirm.last_name}, {selectedPDLForConfirm.first_name} 
+                      {selectedPDLForConfirm.middle_name && ` ${selectedPDLForConfirm.middle_name}`}
+                    </span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>AKA / Alias:</label>
+                    <span>{selectedPDLForConfirm.alias_nickname || selectedPDLForConfirm.aka || 'N/A'}</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Sex:</label>
+                    <span>{selectedPDLForConfirm.sex || 'N/A'}</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Age:</label>
+                    <span>{calculateAge(selectedPDLForConfirm.date_of_birth)} years old</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Civil Status:</label>
+                    <span>{selectedPDLForConfirm.civil_status || 'N/A'}</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Current Cell:</label>
+                    <span>
+                      {selectedPDLForConfirm.cell?.cell_no || 'Unassigned'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              
+              <div className={styles.confirmActions}>
+                <button 
+                  onClick={cancelSelection} 
+                  className={styles.cancelConfirmButton}
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={confirmSelection} 
+                  className={styles.confirmSelectButton}
+                >
+                  Confirm Selection
+                </button>
               </div>
             </div>
           </div>

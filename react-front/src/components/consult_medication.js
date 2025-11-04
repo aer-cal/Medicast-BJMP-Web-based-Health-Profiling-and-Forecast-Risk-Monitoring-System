@@ -6,8 +6,7 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
   const [formData, setFormData] = useState(externalFormData || {
     medications: [{ id: null, medicationName: '', dosage: '', quantity: '' }],
     diagnostics: '',
-    referral: '',
-    nodMdInitials: ''
+    referral: ''
   });
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
@@ -35,7 +34,7 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     
-    if (name === 'diagnostics' || name === 'referral' || name === 'nodMdInitials') {
+    if (name === 'diagnostics' || name === 'referral') {
       const newData = {
         ...formData,
         [name]: value
@@ -249,24 +248,6 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
               </h3>
               
               <div className={styles.medicalFieldsGrid}>
-                <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{display: 'inline-block', verticalAlign: 'middle'}}>
-                      <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" stroke="currentColor" strokeWidth="2"/>
-                    </svg>
-                    NOD/MD (Initials)
-                  </label>
-                  <input 
-                    type="text" 
-                    name="nodMdInitials" 
-                    value={formData.nodMdInitials} 
-                    onChange={handleInputChange} 
-                    className={styles.formInput} 
-                    placeholder="Enter doctor's initials"
-                    autoComplete="off" 
-                  />
-                </div>
-
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{display: 'inline-block', verticalAlign: 'middle'}}>
@@ -486,19 +467,6 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
 
               {/* Additional Information */}
               <div className={styles.medicalFieldsGrid}>
-                <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>NOD/MD (Initials)</label>
-                  <input 
-                    type="text" 
-                    name="nodMdInitials" 
-                    value={formData.nodMdInitials} 
-                    onChange={handleInputChange} 
-                    className={styles.formInput} 
-                    placeholder="Enter doctor's initials"
-                    autoComplete="off" 
-                  />
-                </div>
-
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Diagnostics</label>
                   <textarea 

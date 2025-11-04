@@ -4,13 +4,7 @@ import styles from '../css-isolated/consult_symptoms.module.css';
 function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData, setFormData: setExternalFormData }) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [formData, setFormData] = useState(externalFormData || {
-    lastName: '',
-    firstName: '',
-    middleName: '',
-    aka: '',
-    age: '',
     date: '',
-    cellDorm: '',
     chiefComplaint: '',
     diagnosis: ''
   });
@@ -54,8 +48,8 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
     e.preventDefault();
     
     // Validate required fields
-    if (!formData.lastName || !formData.firstName || !formData.date || !formData.chiefComplaint) {
-      alert('Please fill in all required fields: Last Name, First Name, Date, and Chief Complaint');
+    if (!formData.date || !formData.chiefComplaint) {
+      alert('Please fill in all required fields: Date and Chief Complaint');
       return;
     }
 
@@ -81,13 +75,7 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
       // Reset form after successful submission
       setTimeout(() => {
         setFormData({
-          lastName: '',
-          firstName: '',
-          middleName: '',
-          aka: '',
-          age: '',
           date: '',
-          cellDorm: '',
           chiefComplaint: '',
           diagnosis: ''
         });
@@ -122,78 +110,12 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                 <path d="M9 7h1a4 4 0 014 4v1a4 4 0 004 4h1" stroke="currentColor" strokeWidth="2"/>
               </svg>
             </div>
-            <h2 className={styles.sectionTitle}>Patient Information & Symptoms</h2>
+            <h2 className={styles.sectionTitle}>Consultation Symptoms</h2>
           </div>
           
           <form onSubmit={handleSubmit} className={styles.consultationForm}>
-            {/* Single Row: All patient information fields */}
-            <div className={styles.formGridSeven}>
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Last Name *</label>
-                <input 
-                  type="text" 
-                  name="lastName" 
-                  value={formData.lastName} 
-                  onChange={handleInputChange} 
-                  className={styles.formInput} 
-                  placeholder="Select from search to auto-fill"
-                  autoComplete="off" 
-                  required
-                  readOnly
-                />
-              </div>
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>First Name *</label>
-                <input 
-                  type="text" 
-                  name="firstName" 
-                  value={formData.firstName} 
-                  onChange={handleInputChange} 
-                  className={styles.formInput} 
-                  placeholder="Select from search to auto-fill"
-                  autoComplete="off" 
-                  required
-                  readOnly
-                />
-              </div>
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Middle Name</label>
-                <input 
-                  type="text" 
-                  name="middleName" 
-                  value={formData.middleName} 
-                  onChange={handleInputChange} 
-                  className={styles.formInput} 
-                  placeholder="Select from search to auto-fill"
-                  autoComplete="off" 
-                  readOnly
-                />
-              </div>
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>AKA</label>
-                <input 
-                  type="text" 
-                  name="aka" 
-                  value={formData.aka} 
-                  onChange={handleInputChange} 
-                  className={styles.formInput} 
-                  placeholder="Select from search to auto-fill"
-                  autoComplete="off" 
-                  readOnly
-                />
-              </div>
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Age</label>
-                <input 
-                  type="text" 
-                  name="age" 
-                  value={formData.age || ''}
-                  onChange={handleInputChange} 
-                  className={styles.formInput} 
-                  placeholder="Select patient to calculate age"
-                  readOnly
-                />
-              </div>
+            {/* Date field */}
+            <div className={styles.formGridSingle}>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Date *</label>
                 <input 
@@ -203,18 +125,6 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                   onChange={handleInputChange} 
                   className={styles.formInput} 
                   required
-                />
-              </div>
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Cell/Dorm</label>
-                <input 
-                  type="text" 
-                  name="cellDorm" 
-                  value={formData.cellDorm} 
-                  onChange={handleInputChange} 
-                  className={styles.formInput} 
-                  placeholder="Enter cell or dorm number"
-                  autoComplete="off" 
                 />
               </div>
             </div>
@@ -350,78 +260,12 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                   <path d="M9 7h1a4 4 0 014 4v1a4 4 0 004 4h1" stroke="currentColor" strokeWidth="2"/>
                 </svg>
               </div>
-              <h2 className={styles.sectionTitle}>Patient Information & Symptoms</h2>
+              <h2 className={styles.sectionTitle}>Consultation Symptoms</h2>
             </div>
             
             <form onSubmit={handleSubmit} className={styles.consultationForm}>
-              {/* Single Row: All patient information fields */}
-              <div className={styles.formGridSeven}>
-                <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>Last Name *</label>
-                  <input 
-                    type="text" 
-                    name="lastName" 
-                    value={formData.lastName} 
-                    onChange={handleInputChange} 
-                    className={styles.formInput} 
-                    placeholder="Select from search to auto-fill"
-                    autoComplete="off" 
-                    required
-                    readOnly
-                  />
-                </div>
-                <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>First Name *</label>
-                  <input 
-                    type="text" 
-                    name="firstName" 
-                    value={formData.firstName} 
-                    onChange={handleInputChange} 
-                    className={styles.formInput} 
-                    placeholder="Select from search to auto-fill"
-                    autoComplete="off" 
-                    required
-                    readOnly
-                  />
-                </div>
-                <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>Middle Name</label>
-                  <input 
-                    type="text" 
-                    name="middleName" 
-                    value={formData.middleName} 
-                    onChange={handleInputChange} 
-                    className={styles.formInput} 
-                    placeholder="Select from search to auto-fill"
-                    autoComplete="off" 
-                    readOnly
-                  />
-                </div>
-                <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>AKA</label>
-                  <input 
-                    type="text" 
-                    name="aka" 
-                    value={formData.aka} 
-                    onChange={handleInputChange} 
-                    className={styles.formInput} 
-                    placeholder="Select from search to auto-fill"
-                    autoComplete="off" 
-                    readOnly
-                  />
-                </div>
-                <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>Age</label>
-                  <input 
-                    type="text" 
-                    name="age" 
-                    value={formData.age || ''}
-                    onChange={handleInputChange} 
-                    className={styles.formInput} 
-                    placeholder="Select patient to calculate age"
-                    readOnly
-                  />
-                </div>
+              {/* Date field */}
+              <div className={styles.formGridSingle}>
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Date *</label>
                   <input 
@@ -431,18 +275,6 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                     onChange={handleInputChange} 
                     className={styles.formInput} 
                     required
-                  />
-                </div>
-                <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>Cell/Dorm</label>
-                  <input 
-                    type="text" 
-                    name="cellDorm" 
-                    value={formData.cellDorm} 
-                    onChange={handleInputChange} 
-                    className={styles.formInput} 
-                    placeholder="Enter cell or dorm number"
-                    autoComplete="off" 
                   />
                 </div>
               </div>
