@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaUser, FaSearch, FaArrowLeft, FaEye, FaEdit, FaTrash, FaFileExport, FaUserMd, FaCalendarAlt, FaClock, FaSignOutAlt } from 'react-icons/fa';
+import { FaCalendarAlt } from 'react-icons/fa';
 import styles from '../css-isolated/pdl_consultation_search.module.css';
 
 function PdlConsultationSearch() {
@@ -10,35 +10,32 @@ function PdlConsultationSearch() {
   const [showViewModal, setShowViewModal] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState(null);
   const [isModalLoading, setIsModalLoading] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [recordToDelete, setRecordToDelete] = useState(null);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [deleteSuccess, setDeleteSuccess] = useState(false);
-  const [deleteError, setDeleteError] = useState('');
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [selectedMonth, setSelectedMonth] = useState('');
+  const [selectedDay, setSelectedDay] = useState('');
+  const [selectedYear, setSelectedYear] = useState('');
+  const [calendarMonth, setCalendarMonth] = useState(new Date().getMonth());
+  const [calendarYear, setCalendarYear] = useState(new Date().getFullYear());
+  const [selectedDate, setSelectedDate] = useState(null);
+  
+  // Get current date in YYYY-MM-DD format
+  const getCurrentDate = () => {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+  
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
     middleName: '',
-    akaNickname: ''
+    akaNickname: '',
+    consultationDate: getCurrentDate() // Set current date as default
   });
-
-  // Helper function to calculate age from date of birth
-  const calculateAge = (dateOfBirth) => {
-    if (!dateOfBirth) return 'N/A';
-    const today = new Date();
-    const birthDate = new Date(dateOfBirth);
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const monthDiff = today.getMonth() - birthDate.getMonth();
-    
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-      age--;
-    }
-    
-    return age;
-  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -46,6 +43,42 @@ function PdlConsultationSearch() {
       ...prev,
       [name]: value
     }));
+  };
+
+  // Format date to MM/DD/YYYY for display
+  const formatDateForDisplay = (dateString) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${month} / ${day} / ${year}`;
+  };
+
+  // Handle manual date input with auto-formatting
+  const handleDateInput = (e) => {
+    let value = e.target.value.replace(/\D/g, ''); // Remove non-digits
+    
+    if (value.length >= 2) {
+      value = value.slice(0, 2) + '/' + value.slice(2);
+    }
+    if (value.length >= 5) {
+      value = value.slice(0, 5) + '/' + value.slice(5, 9);
+    }
+    
+    e.target.value = value;
+    
+    // If complete date is entered (MM/DD/YYYY)
+    if (value.length === 10) {
+      const [month, day, year] = value.split('/');
+      if (month && day && year && year.length === 4) {
+        const dateString = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+        setSearchData(prev => ({
+          ...prev,
+          consultationDate: dateString
+        }));
+      }
+    }
   };
 
   // Update time every second
@@ -58,6 +91,21 @@ function PdlConsultationSearch() {
 
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const calculateAge = (dateOfBirth) => {
+    if (!dateOfBirth) return 'N/A';
+    
+    const today = new Date();
+    const birthDate = new Date(dateOfBirth);
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    
+    return age;
   };
 
   const handleLogout = () => {
@@ -129,6 +177,8 @@ function PdlConsultationSearch() {
           firstName: consultation.hr_info?.first_name || 'N/A',
           middleName: consultation.hr_info?.middle_name || 'N/A',
           akaNickname: consultation.hr_info?.alias_nickname || 'N/A',
+          date_of_birth: consultation.hr_info?.date_of_birth,
+          cell: consultation.hr_info?.cell,
           consultationDate: consultation.date,
           consultationType: consultation.cell_dorm || 'General',
           doctor: consultation.nod_md || 'N/A',
@@ -326,46 +376,6 @@ function PdlConsultationSearch() {
     }
   };
 
-  const handleDelete = (record) => {
-    setRecordToDelete(record);
-    setShowDeleteModal(true);
-    setDeleteSuccess(false);
-    setDeleteError('');
-  };
-
-  const confirmDelete = async () => {
-    if (!recordToDelete) return;
-    
-    setIsDeleting(true);
-    setDeleteError('');
-    
-    try {
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      setSearchResults(prev => prev.filter(record => record.id !== recordToDelete.id));
-      setDeleteSuccess(true);
-      
-      setTimeout(() => {
-        setShowDeleteModal(false);
-        setRecordToDelete(null);
-        setDeleteSuccess(false);
-      }, 1500);
-      
-    } catch (error) {
-      console.error('Delete error:', error);
-      setDeleteError('Failed to delete consultation record. Please try again.');
-    } finally {
-      setIsDeleting(false);
-    }
-  };
-
-  const cancelDelete = () => {
-    setShowDeleteModal(false);
-    setRecordToDelete(null);
-    setDeleteSuccess(false);
-    setDeleteError('');
-  };
-
   const clearForm = () => {
     setSearchData({
       lastName: '',
@@ -478,12 +488,85 @@ function PdlConsultationSearch() {
     // Pre-populate with existing date if available
     if (searchData.consultationDate) {
       const date = new Date(searchData.consultationDate);
+      setSelectedDate(date);
+      setCalendarMonth(date.getMonth());
+      setCalendarYear(date.getFullYear());
       setSelectedMonth((date.getMonth() + 1).toString().padStart(2, '0'));
       setSelectedDay(date.getDate().toString().padStart(2, '0'));
       setSelectedYear(date.getFullYear().toString());
+    } else {
+      const today = new Date();
+      setCalendarMonth(today.getMonth());
+      setCalendarYear(today.getFullYear());
     }
     setShowDatePicker(true);
   };
+
+  // Calendar helper functions
+  const getDaysInCalendarMonth = (month, year) => {
+    return new Date(year, month + 1, 0).getDate();
+  };
+
+  const getFirstDayOfMonth = (month, year) => {
+    return new Date(year, month, 1).getDay();
+  };
+
+  const handlePrevMonth = () => {
+    if (calendarMonth === 0) {
+      setCalendarMonth(11);
+      setCalendarYear(calendarYear - 1);
+    } else {
+      setCalendarMonth(calendarMonth - 1);
+    }
+  };
+
+  const handleNextMonth = () => {
+    if (calendarMonth === 11) {
+      setCalendarMonth(0);
+      setCalendarYear(calendarYear + 1);
+    } else {
+      setCalendarMonth(calendarMonth + 1);
+    }
+  };
+
+  const handleDateSelect = (day) => {
+    const date = new Date(calendarYear, calendarMonth, day);
+    setSelectedDate(date);
+    setSelectedMonth((calendarMonth + 1).toString().padStart(2, '0'));
+    setSelectedDay(day.toString().padStart(2, '0'));
+    setSelectedYear(calendarYear.toString());
+  };
+
+  const handleTodayClick = () => {
+    const today = new Date();
+    setCalendarMonth(today.getMonth());
+    setCalendarYear(today.getFullYear());
+    setSelectedDate(today);
+    setSelectedMonth((today.getMonth() + 1).toString().padStart(2, '0'));
+    setSelectedDay(today.getDate().toString().padStart(2, '0'));
+    setSelectedYear(today.getFullYear().toString());
+  };
+
+  const handleApplyDate = () => {
+    if (selectedDate) {
+      const formattedDate = `${selectedYear}-${selectedMonth}-${selectedDay}`;
+      setSearchData(prev => ({
+        ...prev,
+        consultationDate: formattedDate
+      }));
+      setShowDatePicker(false);
+    }
+  };
+
+  const handleCancelDate = () => {
+    setShowDatePicker(false);
+    setSelectedDate(null);
+  };
+
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
 
   return (
     <div className={styles.systemApp}>
@@ -673,10 +756,10 @@ function PdlConsultationSearch() {
                   <input
                     type="text"
                     name="consultationDate"
-                    value={searchData.consultationDate ? new Date(searchData.consultationDate).toLocaleDateString() : ''}
+                    value={formatDateForDisplay(searchData.consultationDate)}
                     onClick={openDatePicker}
                     className={`${styles.searchInput} ${styles.datePickerInput}`}
-                    placeholder="Select consultation date"
+                    placeholder="MM / DD / YYYY"
                     readOnly
                   />
                 </div>
@@ -736,12 +819,13 @@ function PdlConsultationSearch() {
                 <table className={styles.resultsTable}>
                   <thead>
                     <tr className={styles.tableHeader}>
-                      <th className={styles.tableCell}>Patient</th>
+                      <th className={styles.tableCell}>Current Cell</th>
                       <th className={styles.tableCell}>Last Name</th>
                       <th className={styles.tableCell}>First Name</th>
                       <th className={styles.tableCell}>Middle Name</th>
                       <th className={styles.tableCell}>AKA</th>
-                      <th className={styles.tableCell}>Date</th>
+                      <th className={styles.tableCell}>Age</th>
+                      <th className={styles.tableCell}>Consultation Date</th>
                       <th className={styles.tableCell}>Actions</th>
                     </tr>
                   </thead>
@@ -749,14 +833,9 @@ function PdlConsultationSearch() {
                     {searchResults.map((record, index) => (
                       <tr key={record.id} className={styles.tableRow}>
                         <td className={styles.tableCell}>
-                          <div className={styles.patientCell}>
-                            <div className={styles.patientAvatar}>
-                              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                                <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                              </svg>
-                            </div>
-                          </div>
+                          <span className={`${styles.cellBadge} ${record.cell?.cell_no ? styles.cellBadgeAssigned : styles.cellBadgeUnassigned}`}>
+                            {record.cell?.cell_no || 'Unassigned'}
+                          </span>
                         </td>
                         <td className={styles.tableCell}>
                           <span className={styles.cellText}>{record.lastName || 'N/A'}</span>
@@ -771,6 +850,9 @@ function PdlConsultationSearch() {
                           <span className={styles.cellText}>{record.akaNickname || 'N/A'}</span>
                         </td>
                         <td className={styles.tableCell}>
+                          <span className={styles.cellText}>{calculateAge(record.date_of_birth)}</span>
+                        </td>
+                        <td className={styles.tableCell}>
                           <svg width={14} height={14} style={{ marginRight: '8px', color: '#60a5fa' }} viewBox="0 0 24 24" fill="currentColor">
                             <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
                           </svg>
@@ -783,21 +865,22 @@ function PdlConsultationSearch() {
                               onClick={() => handleView(record)}
                               title="View Details"
                             >
-                              <FaEye size={14} />
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              </svg>
+                              <span>View</span>
                             </button>
                             <button
                               className={`${styles.actionButton} ${styles.updateButton}`}
                               onClick={() => handleUpdate(record)}
                               title="Update Record"
                             >
-                              <FaEdit size={14} />
-                            </button>
-                            <button
-                              className={`${styles.actionButton} ${styles.deleteButton}`}
-                              onClick={() => handleDelete(record)}
-                              title="Delete Record"
-                            >
-                              <FaTrash size={14} />
+                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11 4H4C3.46957 4 2.96086 4.21071 2.58579 4.58579C2.21071 4.96086 2 5.46957 2 6V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 5.46957 22 4 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                <path d="M18.5 2.50023C18.8978 2.1024 19.4374 1.87891 20 1.87891C20.5626 1.87891 21.1022 2.1024 21.5 2.50023C21.8978 2.89805 22.1213 3.43762 22.1213 4.00023C22.1213 4.56284 21.8978 5.1024 21.5 5.50023L12 15.0002L8 16.0002L9 12.0002L18.5 2.50023Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              </svg>
+                              <span>Update</span>
                             </button>
                           </div>
                         </td>
@@ -924,160 +1007,140 @@ function PdlConsultationSearch() {
         </div>
       )}
 
-      {/* Delete Confirmation Modal */}
-      {showDeleteModal && recordToDelete && (
-        <div className={styles.modalOverlay}>
-          <div className={styles.deleteModal}>
-            <div className={styles.deleteModalHeader}>
-              <h3>Confirm Deletion</h3>
-            </div>
-            
-            <div className={styles.deleteModalBody}>
-              {deleteSuccess ? (
-                <div className={styles.successMessage}>
-                  <div className={styles.successIcon}>✓</div>
-                  <p>Consultation record deleted successfully!</p>
-                </div>
-              ) : (
-                <>
-                  <p>Are you sure you want to delete this consultation record?</p>
-                  <div className={styles.recordInfo}>
-                    <strong>Patient:</strong> {recordToDelete.patientName}<br/>
-                    <strong>Date:</strong> {new Date(recordToDelete.consultationDate).toLocaleDateString()}<br/>
-                    <strong>Type:</strong> {recordToDelete.consultationType}
-                  </div>
-                  {deleteError && (
-                    <div className={styles.errorMessage}>
-                      {deleteError}
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-            
-            {!deleteSuccess && (
-              <div className={styles.deleteModalActions}>
-                <button 
-                  className={styles.jbrBtnCancel}
-                  onClick={cancelDelete}
-                  disabled={isDeleting}
-                >
-                  Cancel
-                </button>
-                <button 
-                  className={styles.jbrBtnConfirmDelete}
-                  onClick={confirmDelete}
-                  disabled={isDeleting}
-                >
-                  {isDeleting ? (
-                    <>
-                      <div className={styles.deleteSpinner}></div>
-                      Deleting...
-                    </>
-                  ) : (
-                    'Delete Record'
-                  )}
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
       {/* Date Picker Modal */}
       {showDatePicker && (
-        <div className={styles.datePickerOverlay} onClick={() => setShowDatePicker(false)}>
-          <div className={styles.datePickerModal} onClick={(e) => e.stopPropagation()}>
-            <div className={styles.datePickerHeader}>
-              <h3>Select Consultation Date</h3>
+        <div className={styles.datePickerOverlay} onClick={handleCancelDate}>
+          <div className={styles.calendarModal} onClick={(e) => e.stopPropagation()}>
+            {/* Calendar Header */}
+            <div className={styles.calendarHeader}>
               <button 
-                className={styles.datePickerCloseBtn} 
-                onClick={() => setShowDatePicker(false)}
+                className={styles.calendarNavBtn}
+                onClick={handlePrevMonth}
+                aria-label="Previous month"
               >
-                ×
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+              
+              <h3 className={styles.calendarTitle}>
+                {monthNames[calendarMonth]} {calendarYear}
+              </h3>
+              
+              <button 
+                className={styles.calendarNavBtn}
+                onClick={handleNextMonth}
+                aria-label="Next month"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
               </button>
             </div>
-            
-            <div className={styles.datePickerContent}>
-              <div className={styles.dateSelectionGrid}>
-                {/* Month Dropdown */}
-                <div className={styles.dateSelectGroup}>
-                  <label className={styles.dateLabel}>Month</label>
-                  <select
-                    value={selectedMonth}
-                    onChange={(e) => handleDateChange('month', e.target.value)}
-                    className={styles.dateSelect}
-                  >
-                    <option value="">Select Month</option>
-                    {months.map(month => (
-                      <option key={month.value} value={month.value}>
-                        {month.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
 
-                {/* Day Dropdown */}
-                <div className={styles.dateSelectGroup}>
-                  <label className={styles.dateLabel}>Day</label>
-                  <select
-                    value={selectedDay}
-                    onChange={(e) => handleDateChange('day', e.target.value)}
-                    className={styles.dateSelect}
-                    disabled={!selectedMonth || !selectedYear}
-                  >
-                    <option value="">Select Day</option>
-                    {Array.from({ length: getDaysInMonth(parseInt(selectedMonth), parseInt(selectedYear)) }, (_, i) => i + 1).map(day => (
-                      <option key={day} value={day.toString().padStart(2, '0')}>
+            {/* Date Display and Today Button */}
+            <div className={styles.calendarInfo}>
+              <div className={styles.selectedDateDisplay}>
+                {selectedDate ? (
+                  `${(selectedDate.getMonth() + 1).toString().padStart(2, '0')} / ${selectedDate.getDate().toString().padStart(2, '0')} / ${selectedDate.getFullYear()}`
+                ) : (
+                  'Select a date'
+                )}
+              </div>
+              <button className={styles.todayBtn} onClick={handleTodayClick}>
+                Today
+              </button>
+            </div>
+
+            {/* Calendar Grid */}
+            <div className={styles.calendarGrid}>
+              {/* Day Headers */}
+              <div className={styles.dayHeaders}>
+                {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(day => (
+                  <div key={day} className={styles.dayHeader}>{day}</div>
+                ))}
+              </div>
+
+              {/* Calendar Days */}
+              <div className={styles.daysGrid}>
+                {(() => {
+                  const daysInMonth = getDaysInCalendarMonth(calendarMonth, calendarYear);
+                  const firstDay = getFirstDayOfMonth(calendarMonth, calendarYear);
+                  const prevMonthDays = calendarMonth === 0 
+                    ? getDaysInCalendarMonth(11, calendarYear - 1)
+                    : getDaysInCalendarMonth(calendarMonth - 1, calendarYear);
+                  
+                  const days = [];
+                  
+                  // Previous month days
+                  for (let i = firstDay - 1; i >= 0; i--) {
+                    days.push(
+                      <button
+                        key={`prev-${i}`}
+                        className={`${styles.dayCell} ${styles.otherMonth}`}
+                        disabled
+                      >
+                        {prevMonthDays - i}
+                      </button>
+                    );
+                  }
+                  
+                  // Current month days
+                  const today = new Date();
+                  const isCurrentMonth = calendarMonth === today.getMonth() && calendarYear === today.getFullYear();
+                  
+                  for (let day = 1; day <= daysInMonth; day++) {
+                    const isToday = isCurrentMonth && day === today.getDate();
+                    const isSelected = selectedDate && 
+                      selectedDate.getDate() === day && 
+                      selectedDate.getMonth() === calendarMonth && 
+                      selectedDate.getFullYear() === calendarYear;
+                    
+                    days.push(
+                      <button
+                        key={`current-${day}`}
+                        className={`${styles.dayCell} ${isToday ? styles.today : ''} ${isSelected ? styles.selected : ''}`}
+                        onClick={() => handleDateSelect(day)}
+                      >
                         {day}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Year Dropdown */}
-                <div className={styles.dateSelectGroup}>
-                  <label className={styles.dateLabel}>Year</label>
-                  <select
-                    value={selectedYear}
-                    onChange={(e) => handleDateChange('year', e.target.value)}
-                    className={styles.dateSelect}
-                  >
-                    <option value="">Select Year</option>
-                    {generateYears().map(year => (
-                      <option key={year} value={year.toString()}>
-                        {year}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                      </button>
+                    );
+                  }
+                  
+                  // Next month days to fill the grid
+                  const remainingCells = 42 - days.length;
+                  for (let day = 1; day <= remainingCells; day++) {
+                    days.push(
+                      <button
+                        key={`next-${day}`}
+                        className={`${styles.dayCell} ${styles.otherMonth}`}
+                        disabled
+                      >
+                        {day}
+                      </button>
+                    );
+                  }
+                  
+                  return days;
+                })()}
               </div>
+            </div>
 
-              {/* Selected Date Preview */}
-              {selectedMonth && selectedDay && selectedYear && (
-                <div className={styles.datePreview}>
-                  <div className={styles.previewLabel}>Selected Date:</div>
-                  <div className={styles.previewDate}>
-                    {months.find(m => m.value === selectedMonth)?.label} {selectedDay}, {selectedYear}
-                  </div>
-                </div>
-              )}
-              
-              <div className={styles.datePickerActions}>
-                <button 
-                  className={styles.datePickerClearBtn}
-                  onClick={clearDateSelection}
-                >
-                  Clear Date
-                </button>
-                <button 
-                  className={styles.datePickerConfirmBtn}
-                  onClick={confirmDateSelection}
-                  disabled={!selectedMonth || !selectedDay || !selectedYear}
-                >
-                  Confirm
-                </button>
-              </div>
+            {/* Action Buttons */}
+            <div className={styles.calendarActions}>
+              <button 
+                className={styles.calendarCancelBtn}
+                onClick={handleCancelDate}
+              >
+                Cancel
+              </button>
+              <button 
+                className={styles.calendarApplyBtn}
+                onClick={handleApplyDate}
+                disabled={!selectedDate}
+              >
+                Apply
+              </button>
             </div>
           </div>
         </div>

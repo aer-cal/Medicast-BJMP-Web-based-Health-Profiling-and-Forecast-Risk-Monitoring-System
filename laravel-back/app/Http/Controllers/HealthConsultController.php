@@ -279,7 +279,7 @@ class HealthConsultController extends Controller
             // Log the incoming request for debugging
             Log::info('Search consultations request', $request->all());
             
-            $query = HealthConsult::with(['hrInfo']);
+            $query = HealthConsult::with(['hrInfo.cell']);
 
             // Filter by last name (accept both snake_case and camelCase)
             if ($request->filled('last_name') || $request->filled('lastName')) {

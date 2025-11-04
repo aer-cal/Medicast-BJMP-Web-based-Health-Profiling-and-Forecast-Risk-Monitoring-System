@@ -15,11 +15,6 @@ function PdlHealthRecordSearch() {
   const [bodyMarkings, setBodyMarkings] = useState({ front: [], back: [] });
   const [isModalLoading, setIsModalLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [recordToDelete, setRecordToDelete] = useState(null);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [deleteSuccess, setDeleteSuccess] = useState(false);
-  const [deleteError, setDeleteError] = useState('');
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [searchData, setSearchData] = useState({
@@ -168,49 +163,6 @@ function PdlHealthRecordSearch() {
     }
   };
 
-  const handleDelete = (record) => {
-    setRecordToDelete(record);
-    setShowDeleteModal(true);
-    setDeleteError('');
-    setDeleteSuccess(false);
-  };
-
-  const confirmDelete = async () => {
-    if (!recordToDelete) return;
-    
-    setIsDeleting(true);
-    setDeleteError('');
-    
-    try {
-      const response = await fetch(`/api/hr-info/${recordToDelete.id}`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to delete the record.');
-      }
-
-      // Remove the deleted record from the state
-      setSearchResults(prevResults => prevResults.filter(r => r.id !== recordToDelete.id));
-      setDeleteSuccess(true);
-      
-      // Auto-close modal after success
-      setTimeout(() => {
-        setShowDeleteModal(false);
-        setRecordToDelete(null);
-        setDeleteSuccess(false);
-      }, 1500);
-
-    } catch (error) {
-      console.error('Error deleting record:', error);
-      setDeleteError('Failed to delete the record. Please try again.');
-    } finally {
-      setIsDeleting(false);
-    }
-  };
 
   const handleExportToPDF = () => {
     if (!selectedRecord) return;
@@ -984,13 +936,6 @@ function PdlHealthRecordSearch() {
     }
   };
 
-  const cancelDelete = () => {
-    setShowDeleteModal(false);
-    setRecordToDelete(null);
-    setDeleteError('');
-    setDeleteSuccess(false);
-  };
-
   return (
     <div className={pdlSearchStyles.systemApp}>
       {/* System Header */}
@@ -1219,11 +1164,12 @@ function PdlHealthRecordSearch() {
               <table className={pdlSearchStyles.resultsTable}>
                 <thead>
                   <tr className={pdlSearchStyles.tableHeader}>
-                    <th className={pdlSearchStyles.tableCell}>Patient</th>
+                    <th className={pdlSearchStyles.tableCell}>Current Cell</th>
                     <th className={pdlSearchStyles.tableCell}>Last Name</th>
                     <th className={pdlSearchStyles.tableCell}>First Name</th>
                     <th className={pdlSearchStyles.tableCell}>Middle Name</th>
                     <th className={pdlSearchStyles.tableCell}>AKA</th>
+                    <th className={pdlSearchStyles.tableCell}>Age</th>
                     <th className={pdlSearchStyles.tableCell}>Actions</th>
                   </tr>
                 </thead>
@@ -1231,14 +1177,9 @@ function PdlHealthRecordSearch() {
                   {searchResults.map((record, index) => (
                     <tr key={record.id} className={pdlSearchStyles.tableRow}>
                       <td className={pdlSearchStyles.tableCell}>
-                        <div className={pdlSearchStyles.patientCell}>
-                          <div className={pdlSearchStyles.patientAvatar}>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                              <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
-                          </div>
-                        </div>
+                        <span className={`${pdlSearchStyles.cellBadge} ${record.cell ? pdlSearchStyles.cellBadgeAssigned : pdlSearchStyles.cellBadgeUnassigned}`}>
+                          {record.cell?.cell_no || 'Unassigned'}
+                        </span>
                       </td>
                       <td className={pdlSearchStyles.tableCell}>
                         <span className={pdlSearchStyles.cellText}>{record.last_name || 'N/A'}</span>
@@ -1251,6 +1192,9 @@ function PdlHealthRecordSearch() {
                       </td>
                       <td className={pdlSearchStyles.tableCell}>
                         <span className={pdlSearchStyles.cellText}>{record.alias_nickname || 'N/A'}</span>
+                      </td>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <span className={pdlSearchStyles.cellText}>{calculateAge(record.date_of_birth)}</span>
                       </td>
                       <td className={pdlSearchStyles.tableCell}>
                         <div className={pdlSearchStyles.actionButtons}>
@@ -1275,17 +1219,6 @@ function PdlHealthRecordSearch() {
                               <path d="M18.5 2.50023C18.8978 2.1024 19.4374 1.87891 20 1.87891C20.5626 1.87891 21.1022 2.1024 21.5 2.50023C21.8978 2.89805 22.1213 3.43762 22.1213 4.00023C22.1213 4.56284 21.8978 5.1024 21.5 5.50023L12 15.0002L8 16.0002L9 12.0002L18.5 2.50023Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                             </svg>
                             <span>Update</span>
-                          </button>
-                          <button
-                            className={`${pdlSearchStyles.actionButton} ${pdlSearchStyles.deleteButton}`}
-                            onClick={() => handleDelete(record)}
-                            title="Delete Record"
-                          >
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <polyline points="3,6 5,6 21,6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                              <path d="M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
-                            <span>Delete</span>
                           </button>
                         </div>
                       </td>
@@ -2271,61 +2204,6 @@ function PdlHealthRecordSearch() {
         </div>
       )}
 
-      {/* Delete Confirmation Modal */}
-      {showDeleteModal && (
-        <div className={pdlSearchStyles['modal-overlay']}>
-          <div className={pdlSearchStyles['modal-content']}>
-            <div className={pdlSearchStyles['modal-header']}>
-              <h3>Delete Record</h3>
-            </div>
-            
-            <div className={pdlSearchStyles['modal-body']}>
-              {deleteSuccess ? (
-                <div className={pdlSearchStyles['success-message']}>
-                  <p>Health record deleted successfully!</p>
-                </div>
-              ) : (
-                <>
-                  <p>Are you sure you want to delete this health record?</p>
-                  
-                  {recordToDelete && (
-                    <div className={pdlSearchStyles['record-info']}>
-                      <strong>{recordToDelete.first_name} {recordToDelete.last_name}</strong>
-                      <br />
-                      <small>This action cannot be undone.</small>
-                    </div>
-                  )}
-                  
-                  {deleteError && (
-                    <div className={pdlSearchStyles['error-message']}>
-                      <p>{deleteError}</p>
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
-            
-            {!deleteSuccess && (
-              <div className={pdlSearchStyles['modal-actions']}>
-                <button 
-                  onClick={cancelDelete} 
-                  className={pdlSearchStyles['btn-cancel']}
-                  disabled={isDeleting}
-                >
-                  Cancel
-                </button>
-                <button 
-                  onClick={confirmDelete} 
-                  className={pdlSearchStyles['btn-delete']}
-                  disabled={isDeleting}
-                >
-                  {isDeleting ? 'Deleting...' : 'Delete Record'}
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
       </div>
     </div>
   );
