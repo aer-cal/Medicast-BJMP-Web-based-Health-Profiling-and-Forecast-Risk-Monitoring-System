@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import styles from '../css-isolated/hr_physical_examination.module.css';
 
 
@@ -38,6 +38,30 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
     const updated = { ...vitals, [name]: value };
     onChange && onChange({ ...values, vitals: updated });
   };
+
+  // Auto-calculate BMI when height or weight changes
+  useEffect(() => {
+    const height = parseFloat(vitals.height);
+    const weight = parseFloat(vitals.weight);
+    
+    // Only calculate if both height and weight are valid numbers
+    if (height && weight && height > 0) {
+      // BMI formula: weight (kg) / height² (m²)
+      const calculatedBMI = weight / (height * height);
+      const roundedBMI = calculatedBMI.toFixed(2);
+      
+      // Only update if the calculated BMI is different from current BMI
+      if (vitals.bmi !== roundedBMI) {
+        const updated = { ...vitals, bmi: roundedBMI };
+        onChange && onChange({ ...values, vitals: updated });
+      }
+    } else if (vitals.bmi && (!height || !weight)) {
+      // Clear BMI if height or weight is cleared
+      const updated = { ...vitals, bmi: '' };
+      onChange && onChange({ ...values, vitals: updated });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vitals.height, vitals.weight]); // Only run when height or weight changes
 
 
   const handleFindingChange = (idx, val) => {
@@ -156,15 +180,15 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
 
                 <div className={styles.formRow}>
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>BMI (kg/m²)</label>
+                    <label className={styles.formLabel}>BMI (kg/m²) <span style={{fontSize: '12px', color: '#7091E6'}}>(Auto-calculated)</span></label>
                     <input 
-                      type="number" 
+                      type="text" 
                       name="bmi" 
                       value={vitals.bmi} 
-                      onChange={handleVitalsChange} 
+                      readOnly
                       className={styles.formInput} 
-                      step="any" 
-                      placeholder="24.2"
+                      placeholder="Auto-calculated from height and weight"
+                      style={{backgroundColor: '#f0f4f8', cursor: 'not-allowed'}}
                     />
                   </div>
                   <div className={styles.formGroup}>

@@ -117,15 +117,22 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                   </div>
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>Blood Type</label>
-                    <input
-                      type="text"
+                    <select
                       name="bloodType"
                       value={formData.bloodType}
                       onChange={handleInputChange}
                       className={styles.formInput}
-                      placeholder="A+, B-, O+, AB+"
-                      autoComplete='off'
-                    />
+                    >
+                      <option value="">Select Blood Type</option>
+                      <option value="A+">A+</option>
+                      <option value="A-">A-</option>
+                      <option value="B+">B+</option>
+                      <option value="B-">B-</option>
+                      <option value="AB+">AB+</option>
+                      <option value="AB-">AB-</option>
+                      <option value="O+">O+</option>
+                      <option value="O-">O-</option>
+                    </select>
                   </div>
                   <div className={styles.formGroup}>
                     {/* Empty for layout balance */}

@@ -52,7 +52,6 @@ class CellController extends Controller
             'type_of_cell' => 'required|string|max:50',
             'cell_no' => 'required|string|max:50|unique:no_of_cell,cell_no',
             'capacity' => 'required|integer|min:1',
-            'current_occupancy' => 'nullable|integer|min:0',
             'note' => 'nullable|string|max:150'
         ]);
 
@@ -69,14 +68,25 @@ class CellController extends Controller
                 'type_of_cell' => $request->type_of_cell,
                 'cell_no' => $request->cell_no,
                 'capacity' => $request->capacity,
-                'current_occupancy' => $request->current_occupancy ?? 0,
                 'note' => $request->note
             ]);
+
+            // Fetch the cell with current occupancy count
+            $cellWithOccupancy = Cell::withCount('hrInfos as current_occupancy')->find($cell->id);
 
             return response()->json([
                 'success' => true,
                 'message' => 'Cell created successfully',
-                'data' => $cell
+                'data' => [
+                    'id' => $cellWithOccupancy->id,
+                    'type_of_cell' => $cellWithOccupancy->type_of_cell,
+                    'cell_no' => $cellWithOccupancy->cell_no,
+                    'capacity' => $cellWithOccupancy->capacity,
+                    'current_occupancy' => $cellWithOccupancy->current_occupancy ?? 0,
+                    'note' => $cellWithOccupancy->note,
+                    'created_at' => $cellWithOccupancy->created_at,
+                    'updated_at' => $cellWithOccupancy->updated_at,
+                ]
             ], 201);
         } catch (\Exception $e) {
             return response()->json([
@@ -126,7 +136,6 @@ class CellController extends Controller
             'type_of_cell' => 'sometimes|required|string|max:50',
             'cell_no' => 'sometimes|required|string|max:50|unique:no_of_cell,cell_no,' . $id,
             'capacity' => 'sometimes|required|integer|min:1',
-            'current_occupancy' => 'nullable|integer|min:0',
             'note' => 'nullable|string|max:150'
         ]);
 
@@ -140,12 +149,26 @@ class CellController extends Controller
 
         try {
             $cell = Cell::findOrFail($id);
-            $cell->update($request->all());
+            
+            // Only update the fields that exist in the database
+            $cell->update($request->only(['type_of_cell', 'cell_no', 'capacity', 'note']));
+
+            // Fetch the updated cell with current occupancy count
+            $cellWithOccupancy = Cell::withCount('hrInfos as current_occupancy')->find($id);
 
             return response()->json([
                 'success' => true,
                 'message' => 'Cell updated successfully',
-                'data' => $cell
+                'data' => [
+                    'id' => $cellWithOccupancy->id,
+                    'type_of_cell' => $cellWithOccupancy->type_of_cell,
+                    'cell_no' => $cellWithOccupancy->cell_no,
+                    'capacity' => $cellWithOccupancy->capacity,
+                    'current_occupancy' => $cellWithOccupancy->current_occupancy ?? 0,
+                    'note' => $cellWithOccupancy->note,
+                    'created_at' => $cellWithOccupancy->created_at,
+                    'updated_at' => $cellWithOccupancy->updated_at,
+                ]
             ], 200);
         } catch (\Exception $e) {
             return response()->json([

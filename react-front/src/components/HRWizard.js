@@ -1664,6 +1664,7 @@ function HRWizard() {
               onChange={handleFormChange}
               isDarkMode={true}
               sex={formState.basic?.sex}
+              formState={formState}
             />
             <div className={`${styles.hrwizardNavBtns} ${styles.jbrNavButtons}`}>
               {!isEditMode && (

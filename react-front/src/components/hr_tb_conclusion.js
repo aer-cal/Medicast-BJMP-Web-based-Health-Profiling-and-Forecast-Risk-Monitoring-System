@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import styles from '../css-isolated/hr_tb_conclusion.module.css';
+import aiEngine, { getRecommendationLabel } from '../utils/aiRecommendationEngine';
 
 
-function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
+function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) {
   const defaultFurtherExam = {
     sbirt: false,
     philpen: false,
@@ -25,6 +26,10 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
   const [activeBodyType, setActiveBodyType] = useState(null); // 'front' or 'back'
   const [selectedMarkType, setSelectedMarkType] = useState('tattoo');
   
+  // AI recommendation states
+  const [aiRecommendation, setAiRecommendation] = useState(null);
+  const [isAILoading, setIsAILoading] = useState(false);
+  
   const recommendation = values.recommendation || '';
   const conclusion = values.conclusion || false;
   const furtherExam = { ...defaultFurtherExam, ...(values.furtherExam || {}) };
@@ -32,6 +37,32 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
   const impressions = values.impressions || defaultImpressions;
   const bodyMarks = values.bodyMarks || { front: [], back: [] };
   // recommendation is now a string (the selected key)
+
+  // Get AI recommendation when component mounts or form data changes
+  useEffect(() => {
+    const getAIRecommendation = async () => {
+      // Only run AI if we have sufficient form data
+      if (formState && Object.keys(formState).length > 2) {
+        setIsAILoading(true);
+        try {
+          const result = await aiEngine.predict(formState);
+          setAiRecommendation(result);
+          
+          // Auto-set recommendation if not manually selected yet
+          if (!recommendation || recommendation === '') {
+            handleRecommendation(result.recommendation);
+          }
+        } catch (error) {
+          console.error('AI prediction error:', error);
+        } finally {
+          setIsAILoading(false);
+        }
+      }
+    };
+
+    getAIRecommendation();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formState]); // Re-run when form data changes
 
   const handleFurtherExam = (key, value) => {
     onChange && onChange({ ...values, furtherExam: { ...furtherExam, [key]: value } });
@@ -47,7 +78,19 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
     onChange && onChange({ ...values, recommendation: key });
   };
   const handleConclusion = (e) => {
-    onChange && onChange({ ...values, conclusion: e.target.checked });
+    const isChecked = e.target.checked;
+    
+    // If marking as "practically healthy", clear the impressions field
+    if (isChecked) {
+      const clearedImpressions = impressions.map((v, i) => i === 0 ? '' : v);
+      onChange && onChange({ 
+        ...values, 
+        conclusion: isChecked,
+        impressions: clearedImpressions
+      });
+    } else {
+      onChange && onChange({ ...values, conclusion: isChecked });
+    }
   };
 
   // Modal handlers
@@ -237,13 +280,22 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
                       </label>
                     </div>
                     <div className={styles.formGroup}>
-                      <label className={styles.formLabel}>Other impressions if not practically healthy:</label>
+                      <label className={styles.formLabel}>
+                        Other impressions if not practically healthy:
+                        {conclusion && (
+                          <span style={{fontSize: '12px', color: '#7091E6', marginLeft: '8px'}}>
+                            (Disabled - Marked as practically healthy)
+                          </span>
+                        )}
+                      </label>
                       <input 
                         type="text" 
                         className={styles.formInput} 
                         value={impressions[0]} 
                         onChange={e => handleImpression(0, e.target.value)} 
                         placeholder="Enter other impressions..." 
+                        disabled={conclusion}
+                        style={conclusion ? {backgroundColor: '#f0f4f8', cursor: 'not-allowed'} : {}}
                       />
                     </div>
                   </div>
@@ -300,9 +352,65 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
                       </div>
                       <div className={styles.formGroup}>
                         <label className={styles.formLabel}>Recommendation:</label>
+                        
+                        {/* AI Loading Indicator */}
+                        {isAILoading && (
+                          <div className={styles.aiLoadingContainer}>
+                            <div className={styles.aiLoadingSpinner}></div>
+                            <span>AI analyzing health data...</span>
+                          </div>
+                        )}
+
+                        {/* AI Recommendation Display */}
+                        {aiRecommendation && !isAILoading && (
+                          <div className={styles.aiRecommendationPanel}>
+                            <div className={styles.aiHeader}>
+                              <span className={styles.aiIcon}>🤖</span>
+                              <h4>AI-Powered Recommendation</h4>
+                              <span className={`${styles.confidenceBadge} ${styles[`confidence${aiRecommendation.confidence}`]}`}>
+                                {aiRecommendation.confidence} Confidence ({aiRecommendation.confidenceScore}%)
+                              </span>
+                            </div>
+
+                            <div className={styles.aiMainRecommendation}>
+                              <strong>Recommended:</strong> {getRecommendationLabel(aiRecommendation.recommendation)}
+                            </div>
+
+                            <details className={styles.aiDetailsSection}>
+                              <summary>View AI Analysis ({aiRecommendation.reasoning.length} factors)</summary>
+                              <div className={styles.aiReasoningList}>
+                                {aiRecommendation.reasoning.map((reason, idx) => (
+                                  <div key={idx} className={styles.aiReasonItem}>{reason}</div>
+                                ))}
+                              </div>
+
+                              <div className={styles.aiProbabilities}>
+                                <h5>Confidence Distribution:</h5>
+                                {aiRecommendation.allProbabilities.map((rec, idx) => (
+                                  <div key={idx} className={styles.probabilityBar}>
+                                    <span className={styles.probabilityLabel}>{rec.label}</span>
+                                    <div className={styles.probabilityTrack}>
+                                      <div 
+                                        className={styles.probabilityFill}
+                                        style={{ width: `${rec.probability * 100}%` }}
+                                      ></div>
+                                    </div>
+                                    <span className={styles.probabilityValue}>
+                                      {(rec.probability * 100).toFixed(1)}%
+                                    </span>
+                                  </div>
+                                ))}
+                              </div>
+                            </details>
+                          </div>
+                        )}
+                        
                         <div className={styles.radioGroup}>
                           {recommendationOptions.map(opt => (
-                            <label key={opt.key} className={styles.radioOption}>
+                            <label 
+                              key={opt.key} 
+                              className={`${styles.radioOption} ${aiRecommendation?.recommendation === opt.key ? styles.aiRecommended : ''}`}
+                            >
                               <input
                                 type="radio"
                                 name="recommendation"
@@ -311,6 +419,9 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false }) {
                                 onChange={() => handleRecommendation(opt.key)}
                                 className={styles.radioInput}
                               /> {opt.label}
+                              {aiRecommendation?.recommendation === opt.key && (
+                                <span className={styles.recommendedBadge}>Recommended</span>
+                              )}
                             </label>
                           ))}
                         </div>

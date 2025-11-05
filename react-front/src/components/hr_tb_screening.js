@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import styles from '../css-isolated/hr_tb_screening.module.css';
 
 
-function TBScreening({ values = {}, onChange, isDarkMode = false }) {
+function TBScreening({ values = {}, onChange, isDarkMode = false, formState }) {
   // Destructure or default the values for each section
   const checklist = values.checklist || {
     A: null,
@@ -64,6 +64,30 @@ function TBScreening({ values = {}, onChange, isDarkMode = false }) {
     // Let wizard handle submit
   };
 
+  // Auto-select BMI < 18.5 radio button based on Physical Examination BMI
+  useEffect(() => {
+    // Get BMI from physical examination form state
+    const bmi = parseFloat(formState?.physical?.vitals?.bmi);
+    
+    if (bmi && !isNaN(bmi)) {
+      // Auto-select "Yes" if BMI < 18.5, "No" if BMI >= 18.5
+      const shouldBeUnderweight = bmi < 18.5;
+      
+      // Update both BMI-related fields: B and C_weight
+      // B is always auto-selected
+      // C_weight is auto-selected only if BMI < 18.5 (locked to Yes)
+      onChange && onChange({
+        ...values,
+        checklist: {
+          ...checklist,
+          B: shouldBeUnderweight,
+          C_weight: shouldBeUnderweight ? true : checklist.C_weight // Only force true if BMI < 18.5
+        }
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formState?.physical?.vitals?.bmi]); // Only run when BMI changes
+
   return (
     <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
       <div className={styles.tbContainer}>
@@ -92,9 +116,34 @@ function TBScreening({ values = {}, onChange, isDarkMode = false }) {
               <div className={styles.tbRadio}><input type="radio" name="A" checked={checklist.A === false} onChange={() => handleChecklist('A', false)} /></div>
             </div>
             <div className={styles.tbRow}>
-              <div className={styles.tbLabel}>B. BMI {'<'} 18.5</div>
-              <div className={styles.tbRadio}><input type="radio" name="B" checked={checklist.B === true} onChange={() => handleChecklist('B', true)} /></div>
-              <div className={styles.tbRadio}><input type="radio" name="B" checked={checklist.B === false} onChange={() => handleChecklist('B', false)} /></div>
+              <div className={styles.tbLabel}>
+                B. BMI {'<'} 18.5
+                {formState?.physical?.vitals?.bmi && (
+                  <span style={{fontSize: '12px', color: '#7091E6', marginLeft: '8px'}}>
+                    (Current BMI: {formState.physical.vitals.bmi} - Auto-selected)
+                  </span>
+                )}
+              </div>
+              <div className={styles.tbRadio}>
+                <input 
+                  type="radio" 
+                  name="B" 
+                  checked={checklist.B === true} 
+                  onChange={() => {}} 
+                  disabled={true}
+                  style={{cursor: 'not-allowed', opacity: 0.7}}
+                />
+              </div>
+              <div className={styles.tbRadio}>
+                <input 
+                  type="radio" 
+                  name="B" 
+                  checked={checklist.B === false} 
+                  onChange={() => {}} 
+                  disabled={true}
+                  style={{cursor: 'not-allowed', opacity: 0.7}}
+                />
+              </div>
             </div>
             <div className={styles.tbRow}>
               <div className={styles.tbLabel}>Known medical conditions<br /><span className={styles.tbNote}>(Clinical High-risk Groups: HIV/AIDS, diabetes, end-stage renal disease, cancer, connective tissue diseases, autoimmune diseases, silicosis, gastrectomy, solid organ transplantation, prolonged systemic steroids)</span></div>
@@ -108,9 +157,40 @@ function TBScreening({ values = {}, onChange, isDarkMode = false }) {
               <div className={styles.tbRadio}><input type="radio" name="C_blood" checked={checklist.C_blood === false} onChange={() => handleChecklist('C_blood', false)} /></div>
             </div>
             <div className={styles.tbRow}>
-              <div className={styles.tbLabel}>Weight loss or BMI {'<'} 18.5</div>
-              <div className={styles.tbRadio}><input type="radio" name="C_weight" checked={checklist.C_weight === true} onChange={() => handleChecklist('C_weight', true)} /></div>
-              <div className={styles.tbRadio}><input type="radio" name="C_weight" checked={checklist.C_weight === false} onChange={() => handleChecklist('C_weight', false)} /></div>
+              <div className={styles.tbLabel}>
+                Weight loss or BMI {'<'} 18.5
+                {formState?.physical?.vitals?.bmi && (
+                  <span style={{fontSize: '12px', color: '#7091E6', marginLeft: '8px'}}>
+                    {parseFloat(formState.physical.vitals.bmi) < 18.5 
+                      ? '(Current BMI: ' + formState.physical.vitals.bmi + ' - Locked to Yes)'
+                      : '(Current BMI: ' + formState.physical.vitals.bmi + ' - Editable for weight loss)'}
+                  </span>
+                )}
+              </div>
+              <div className={styles.tbRadio}>
+                <input 
+                  type="radio" 
+                  name="C_weight" 
+                  checked={checklist.C_weight === true} 
+                  onChange={() => handleChecklist('C_weight', true)} 
+                  disabled={formState?.physical?.vitals?.bmi && parseFloat(formState.physical.vitals.bmi) < 18.5}
+                  style={formState?.physical?.vitals?.bmi && parseFloat(formState.physical.vitals.bmi) < 18.5 
+                    ? {cursor: 'not-allowed', opacity: 0.7} 
+                    : {}}
+                />
+              </div>
+              <div className={styles.tbRadio}>
+                <input 
+                  type="radio" 
+                  name="C_weight" 
+                  checked={checklist.C_weight === false} 
+                  onChange={() => handleChecklist('C_weight', false)} 
+                  disabled={formState?.physical?.vitals?.bmi && parseFloat(formState.physical.vitals.bmi) < 18.5}
+                  style={formState?.physical?.vitals?.bmi && parseFloat(formState.physical.vitals.bmi) < 18.5 
+                    ? {cursor: 'not-allowed', opacity: 0.7} 
+                    : {}}
+                />
+              </div>
             </div>
             <div className={styles.tbRow}>
               <div className={styles.tbLabel}>Persistent fever</div>

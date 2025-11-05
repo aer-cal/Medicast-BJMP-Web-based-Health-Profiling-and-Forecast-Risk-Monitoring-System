@@ -15,13 +15,11 @@ class Cell extends Model
         'type_of_cell',
         'cell_no',
         'capacity',
-        'current_occupancy',
         'note'
     ];
 
     protected $casts = [
         'capacity' => 'integer',
-        'current_occupancy' => 'integer',
     ];
 
     public $timestamps = true;
