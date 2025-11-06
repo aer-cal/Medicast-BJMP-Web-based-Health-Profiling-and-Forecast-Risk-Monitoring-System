@@ -2,12 +2,19 @@ import * as tf from '@tensorflow/tfjs';
 
 /**
  * AI-Powered Housing Recommendation Engine
- * Uses a neural network trained on synthetic health assessment data
+ * Uses a logistic regression model trained on synthetic health assessment data
  * to recommend PDL housing assignments (dormitory, isolation, or hospitalization)
  * 
- * Technology: TensorFlow.js - Browser-based Deep Learning
- * Model Type: Feedforward Neural Network (Multi-Layer Perceptron)
+ * Technology: TensorFlow.js - Browser-based Machine Learning
+ * Model Type: Multinomial Logistic Regression (Softmax Regression)
  * Task Type: Multi-class Classification (3 classes)
+ * 
+ * LOGISTIC REGRESSION MODEL:
+ * - Simple, interpretable linear model
+ * - Direct input → output mapping (no hidden layers)
+ * - Uses softmax activation for multi-class classification
+ * - Faster training and prediction than deep neural networks
+ * - Fewer parameters (45 vs 1000+) = less overfitting risk
  */
 
 class AIRecommendationEngine {
@@ -23,45 +30,36 @@ class AIRecommendationEngine {
    */
   async initialize() {
     console.log('🤖 AI Recommendation Engine - Initializing...');
+    console.log('📊 Model Type: Multinomial Logistic Regression');
     
-    // Create a simple neural network model
+    // Create a logistic regression model
+    // Simple architecture: Input → Output (NO hidden layers)
     this.model = tf.sequential({
       layers: [
-        // Input layer: 15 health features
+        // Single layer: Direct input to output mapping
+        // This is logistic regression for multi-class classification
         tf.layers.dense({ 
-          inputShape: [15], 
-          units: 32, 
-          activation: 'relu',
-          kernelInitializer: 'heNormal'
-        }),
-        // Dropout for regularization (prevents overfitting)
-        tf.layers.dropout({ rate: 0.2 }),
-        
-        // Hidden layer: Process complex patterns
-        tf.layers.dense({ 
-          units: 16, 
-          activation: 'relu',
-          kernelInitializer: 'heNormal'
-        }),
-        // More dropout
-        tf.layers.dropout({ rate: 0.2 }),
-        
-        // Output layer: 3 classes (dormitory, isolated, hospitalized)
-        tf.layers.dense({ 
-          units: 3, 
-          activation: 'softmax' 
+          inputShape: [15],        // 15 health features as input
+          units: 3,                // 3 output classes (dormitory, isolation, hospitalization)
+          activation: 'softmax',   // Softmax converts to probabilities
+          kernelInitializer: 'glorotUniform',  // Xavier initialization
+          useBias: true            // Include bias term (like y-intercept)
         })
       ]
     });
 
     // Compile the model
     this.model.compile({
-      optimizer: tf.train.adam(0.001), // Adaptive learning rate
-      loss: 'categoricalCrossentropy',  // For multi-class classification
+      optimizer: tf.train.adam(0.01), // Higher learning rate for simpler model
+      loss: 'categoricalCrossentropy',  // Standard for multi-class classification
       metrics: ['accuracy']
     });
 
-    console.log('📊 Model Architecture Created');
+    console.log('📊 Logistic Regression Model Architecture:');
+    console.log('   Input Features: 15 (health assessment data)');
+    console.log('   Output Classes: 3 (dormitory, isolation, hospitalization)');
+    console.log('   Total Parameters: 48 (15 features × 3 classes + 3 biases)');
+    console.log('   Hidden Layers: 0 (pure logistic regression)');
     this.model.summary();
 
     // Load pre-trained weights if available, or train with synthetic data
@@ -214,18 +212,20 @@ class AIRecommendationEngine {
    * Train the model with provided data
    */
   async trainModel(features, labels) {
-    console.log('🎓 Training neural network...');
+    console.log('🎓 Training Logistic Regression Model...');
+    console.log('   Algorithm: Gradient Descent with Adam Optimizer');
+    console.log('   Training Method: Iterative weight optimization');
     
     const history = await this.model.fit(features, labels, {
-      epochs: 50,              // 50 complete passes through the data
-      batchSize: 32,           // Process 32 samples at a time
+      epochs: 100,             // More epochs for simpler model to converge
+      batchSize: 64,           // Larger batch size for stable gradients
       validationSplit: 0.2,    // Use 20% for validation
       shuffle: true,           // Randomize training order
       callbacks: {
         onEpochEnd: (epoch, logs) => {
-          if (epoch % 10 === 0) {
+          if (epoch % 20 === 0) {
             console.log(
-              `   Epoch ${epoch + 1}/50: ` +
+              `   Epoch ${epoch + 1}/100: ` +
               `loss=${logs.loss.toFixed(4)}, ` +
               `accuracy=${(logs.acc * 100).toFixed(1)}%, ` +
               `val_accuracy=${(logs.val_acc * 100).toFixed(1)}%`
@@ -237,7 +237,10 @@ class AIRecommendationEngine {
 
     console.log('🎯 Training completed!');
     const finalAccuracy = history.history.acc[history.history.acc.length - 1];
+    const finalValAccuracy = history.history.val_acc[history.history.val_acc.length - 1];
     console.log(`   Final training accuracy: ${(finalAccuracy * 100).toFixed(1)}%`);
+    console.log(`   Final validation accuracy: ${(finalValAccuracy * 100).toFixed(1)}%`);
+    console.log('   Model Type: Linear Decision Boundaries');
 
     return history;
   }
@@ -353,6 +356,20 @@ class AIRecommendationEngine {
 
   /**
    * Get AI recommendation with confidence scores
+   * 
+   * HOW LOGISTIC REGRESSION MAKES PREDICTIONS:
+   * 1. Takes 15 input features (health data)
+   * 2. Multiplies each feature by learned weights (coefficients)
+   * 3. Adds all weighted features together + bias term
+   * 4. Applies softmax function to convert to probabilities (0-100%)
+   * 5. Returns class with highest probability
+   * 
+   * Mathematical Formula (for each class):
+   * score_class = w1*f1 + w2*f2 + ... + w15*f15 + bias
+   * probability_class = exp(score_class) / sum(exp(all_scores))
+   * 
+   * This is a LINEAR model - it draws straight decision boundaries
+   * between the three classes (dormitory, isolation, hospitalization)
    */
   async predict(formState) {
     if (!this.isModelLoaded) {
@@ -362,9 +379,10 @@ class AIRecommendationEngine {
     // Extract features
     const features = this.extractFeatures(formState);
     
-    console.log('🔮 Making prediction with features:', features);
+    console.log('🔮 Logistic Regression Prediction:');
+    console.log('   Input Features:', features);
     
-    // Make prediction
+    // Make prediction using logistic regression
     const inputTensor = tf.tensor2d([features]);
     const prediction = this.model.predict(inputTensor);
     const probabilities = await prediction.data();
@@ -394,7 +412,9 @@ class AIRecommendationEngine {
     // Generate reasoning based on top features
     const reasoning = this.generateAIReasoning(features, topRecommendation);
 
-    console.log(`✨ AI Recommendation: ${topRecommendation.type.toUpperCase()} (${(topRecommendation.probability * 100).toFixed(1)}% confidence)`);
+    console.log(`✨ AI Recommendation: ${topRecommendation.type.toUpperCase()}`);
+    console.log(`   Probability: ${(topRecommendation.probability * 100).toFixed(1)}%`);
+    console.log(`   Model: Multinomial Logistic Regression`);
 
     return {
       recommendation: topRecommendation.type,
@@ -408,6 +428,7 @@ class AIRecommendationEngine {
 
   /**
    * Generate AI reasoning based on features
+   * Logistic regression uses linear combinations of features
    */
   generateAIReasoning(features, topRecommendation) {
     const reasoning = [];
@@ -429,9 +450,9 @@ class AIRecommendationEngine {
       'Special monitoring needs'
     ];
 
-    reasoning.push(`AI Model Confidence: ${(topRecommendation.probability * 100).toFixed(1)}%`);
+    reasoning.push(`Logistic Regression Model Confidence: ${(topRecommendation.probability * 100).toFixed(1)}%`);
     reasoning.push('');
-    reasoning.push('Key Risk Factors Detected:');
+    reasoning.push('Key Risk Factors Detected (Linear Analysis):');
 
     let factorCount = 0;
     // Highlight top contributing features
