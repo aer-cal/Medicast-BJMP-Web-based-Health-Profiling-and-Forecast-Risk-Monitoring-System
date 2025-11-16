@@ -1531,7 +1531,7 @@ function ConsultWizard() {
                   {selectedPDLForConfirm.photo_of_pdl ? (
                     <img 
                       src={`/api/storage/${selectedPDLForConfirm.photo_of_pdl}`} 
-                      alt="PDL Photo"
+                      alt="PDL"
                       className={styles.pdlPhoto}
                       onError={(e) => {
                         e.target.style.display = 'none';
