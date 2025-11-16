@@ -8,6 +8,7 @@ function PdlCellUpdate() {
   const [isLoading, setIsLoading] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [userData, setUserData] = useState(null);
   const [showCellModal, setShowCellModal] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState(null);
   const [cells, setCells] = useState([]);
@@ -58,6 +59,18 @@ function PdlCellUpdate() {
     return () => clearInterval(timer);
   }, []);
 
+  // Load user data from localStorage
+  React.useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      try {
+        setUserData(JSON.parse(storedUser));
+      } catch (error) {
+        console.error('Error parsing user data:', error);
+      }
+    }
+  }, []);
+
   // Fetch cells on component mount
   React.useEffect(() => {
     fetchCells();
@@ -85,8 +98,8 @@ function PdlCellUpdate() {
   };
 
   const handleLogout = () => {
-    console.log('Logout clicked');
-    navigate('/');
+    localStorage.removeItem('user');
+    navigate('/login');
   };
 
   // Close dropdown when clicking outside
@@ -211,8 +224,12 @@ function PdlCellUpdate() {
               <div className={styles.profileDropdown}>
                 <div className={styles.dropdownHeader}>
                   <div className={styles.userInfo}>
-                    <div className={styles.userName}>Administrator</div>
-                    <div className={styles.userRole}>System Admin</div>
+                    <div className={styles.userRole}>Unit Nurse</div>
+                    <div className={styles.userName}>
+                      {userData ? 
+                        `${userData.last_name || ''}, ${userData.first_name || ''} ${userData.middle_name || ''}`.trim() 
+                        : 'User Name'}
+                    </div>
                   </div>
                 </div>
                 <div className={styles.dropdownDivider}></div>

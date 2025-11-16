@@ -1,4 +1,4 @@
-/* Modern PDL Health Record Modal with Glassmorphism Design - Matching JBR */
+/* Clean Modern PDL Health Record Modal - User Friendly Design */
 
 .jbrModalOverlay {
   position: fixed;
@@ -6,76 +6,48 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, 
-    rgba(15, 23, 42, 0.95) 0%, 
-    rgba(30, 41, 59, 0.98) 50%, 
-    rgba(51, 65, 85, 0.95) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(0, 0, 0, 0.7);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 9999;
   padding: 1rem;
-  animation: overlayFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: overlayFadeIn 0.3s ease;
 }
 
 @keyframes overlayFadeIn {
   from {
     opacity: 0;
-    backdrop-filter: blur(0px);
   }
   to {
     opacity: 1;
-    backdrop-filter: blur(20px);
   }
 }
 
 .jbrModalContent {
-  background: linear-gradient(145deg, 
-    rgba(30, 41, 59, 0.95) 0%,
-    rgba(15, 23, 42, 0.98) 50%,
-    rgba(30, 41, 59, 0.95) 100%);
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  border: 1px solid rgba(59, 130, 246, 0.2);
-  border-radius: 20px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
   width: 92%;
   max-width: 1200px;
   max-height: 90vh;
   overflow: hidden;
-  box-shadow: 
-    0 25px 80px rgba(0, 0, 0, 0.4),
-    0 12px 32px rgba(59, 130, 246, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   position: relative;
   display: flex;
   flex-direction: column;
-  animation: modalSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: modalSlideIn 0.3s ease;
   z-index: 10000;
-}
-
-.jbrModalContent::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: radial-gradient(circle at 30% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
-              radial-gradient(circle at 70% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 50%);
-  pointer-events: none;
-  z-index: 0;
 }
 
 @keyframes modalSlideIn {
   from {
     opacity: 0;
-    transform: translateY(-30px) scale(0.95);
+    transform: translateY(-20px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
@@ -83,15 +55,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 2rem 2.5rem;
-  background: linear-gradient(135deg, 
-    rgba(59, 130, 246, 0.15) 0%,
-    rgba(30, 41, 59, 0.95) 50%,
-    rgba(15, 23, 42, 0.98) 100%);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
-  border-top-left-radius: 24px;
-  border-top-right-radius: 24px;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-bottom: 1px solid #334155;
   position: relative;
   z-index: 10001;
 }
@@ -100,27 +66,11 @@
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  position: relative;
-  z-index: 2;
 }
 
 .jbrLogo {
   font-size: 2.5rem;
-  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: drop-shadow(0 2px 4px rgba(59, 130, 246, 0.3));
-  animation: logoGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes logoGlow {
-  from {
-    filter: drop-shadow(0 2px 4px rgba(59, 130, 246, 0.3));
-  }
-  to {
-    filter: drop-shadow(0 4px 8px rgba(59, 130, 246, 0.5));
-  }
+  color: white;
 }
 
 .jbrHeaderText {
@@ -131,38 +81,33 @@
 
 .jbrHeaderText h4, .jbrHeaderText h5 {
   margin: 0;
-  font-weight: 700;
-  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: white;
 }
 
 .jbrHeaderText h4 {
   font-size: 1.25rem;
+  font-weight: 700;
   letter-spacing: -0.025em;
 }
 
 .jbrHeaderText h5 {
   font-size: 1rem;
   font-weight: 500;
-  opacity: 0.8;
+  opacity: 0.9;
 }
 
 .jbrHeaderActions {
   display: flex;
   align-items: center;
   gap: 1rem;
-  position: relative;
-  z-index: 2;
 }
 
 .jbrPdfBtn {
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  border-radius: 12px;
-  height: 44px;
-  padding: 0 20px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  height: 40px;
+  padding: 0 18px;
   font-size: 0.875rem;
   color: white;
   cursor: pointer;
@@ -170,18 +115,13 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s ease;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
-  position: relative;
-  overflow: hidden;
 }
 
 .jbrPdfBtn:hover {
-  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
-  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 .jbrPdfBtn:active {
@@ -194,219 +134,178 @@
 }
 
 .jbrCloseBtn {
-  background: rgba(71, 85, 105, 0.8);
-  border: 1px solid rgba(100, 116, 139, 0.3);
-  border-radius: 12px;
-  width: 44px;
-  height: 44px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
   font-size: 1.25rem;
-  color: #cbd5e1;
+  color: white;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
 }
 
 .jbrCloseBtn:hover {
-  background: rgba(239, 68, 68, 0.8);
-  border-color: rgba(239, 68, 68, 0.5);
-  color: white;
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
-/* Modern Modal Body with Enhanced Scrolling */
+/* Clean Modal Body */
 .jbrModalBody {
   padding: 0;
-  background: transparent;
+  background: #0f172a;
   color: #e2e8f0;
   overflow-y: auto;
   max-height: calc(90vh - 120px);
   position: relative;
-  z-index: 10001;
   flex: 1;
 }
 
 .jbrModalBody::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 
 .jbrModalBody::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.5);
-  border-radius: 4px;
-  margin: 4px 0;
+  background: #1e293b;
 }
 
 .jbrModalBody::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.6) 0%, rgba(59, 130, 246, 0.8) 100%);
-  border-radius: 4px;
-  border: 1px solid rgba(59, 130, 246, 0.2);
+  background: #3b82f6;
+  border-radius: 5px;
 }
 
 .jbrModalBody::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.8) 0%, rgba(59, 130, 246, 1) 100%);
+  background: #60a5fa;
 }
 
-/* Enhanced Form Title */
+/* Clean Form Title */
 .jbrFormTitle {
   text-align: center;
   font-size: 1.75rem;
-  font-weight: 800;
-  margin: 1.5rem 0 2rem 0;
-  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #1d4ed8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-weight: 700;
+  margin: 2rem 0 2rem 0;
+  padding: 0 2rem;
+  color: #60a5fa;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
-  position: relative;
-  z-index: 2;
-  animation: titlePulse 3s ease-in-out infinite alternate;
+  letter-spacing: 1px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
-@keyframes titlePulse {
-  from {
-    filter: drop-shadow(0 2px 8px rgba(59, 130, 246, 0.3));
-  }
-  to {
-    filter: drop-shadow(0 4px 16px rgba(59, 130, 246, 0.5));
-  }
+.jbrFormTitle svg {
+  width: 2rem;
+  height: 2rem;
+  color: #60a5fa;
+  flex-shrink: 0;
 }
 
-/* Modern Glassmorphism Sections */
+/* Clean Sections */
 .jbrSection {
   margin: 0 2rem 1.5rem 2rem;
-  background: linear-gradient(145deg, 
-    rgba(30, 41, 59, 0.85) 0%,
-    rgba(15, 23, 42, 0.95) 50%,
-    rgba(30, 41, 59, 0.85) 100%);
-  backdrop-filter: blur(25px) saturate(180%);
-  -webkit-backdrop-filter: blur(25px) saturate(180%);
-  border: 1px solid rgba(59, 130, 246, 0.25);
-  border-radius: 16px;
-  padding: 1.5rem;
-  box-shadow: 
-    0 6px 24px rgba(0, 0, 0, 0.25),
-    0 3px 12px rgba(59, 130, 246, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
-}
-
-.jbrSection::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
-  pointer-events: none;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 2rem;
+  transition: all 0.2s ease;
 }
 
 .jbrSection:hover {
-  border-color: rgba(59, 130, 246, 0.3);
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.3),
-    0 4px 16px rgba(59, 130, 246, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
 }
 
-/* Enhanced Section Titles */
+/* Clean Section Titles */
 .jbrSectionTitle {
   font-size: 1.125rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+  color: #60a5fa;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #334155;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  position: relative;
-  z-index: 1;
+  gap: 0.75rem;
 }
 
-/* Enhanced Grid Layout */
+.jbrSectionTitle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+/* Clean Grid Layout */
 .jbrGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 0.75rem 1.25rem;
-  position: relative;
-  z-index: 1;
+  gap: 1.25rem;
 }
 
-/* Modern Field Groups */
+/* Clean Field Groups */
 .jbrFieldGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  position: relative;
+  gap: 0.625rem;
 }
 
 .jbrFieldGroup label {
   font-size: 0.8rem;
   color: #94a3b8;
   font-weight: 600;
-  margin-bottom: 0.25rem;
   text-transform: uppercase;
-  letter-spacing: 0.25px;
+  letter-spacing: 0.5px;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  line-height: 1.2;
 }
 
-/* Enhanced Field Values with Glassmorphism */
+.jbrFieldGroup label svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+/* Clean Field Values */
 .jbrFieldValue {
   font-size: 0.95rem;
   color: #e2e8f0;
   padding: 0.75rem 1rem;
-  background: linear-gradient(145deg, 
-    rgba(30, 41, 59, 0.7) 0%,
-    rgba(15, 23, 42, 0.85) 100%);
-  backdrop-filter: blur(15px);
-  border: 1px solid rgba(59, 130, 246, 0.2);
-  border-radius: 10px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
   min-height: 42px;
   display: flex;
   align-items: center;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
+  transition: all 0.2s ease;
   font-weight: 500;
   line-height: 1.4;
 }
 
 .jbrFieldValue:hover {
-  background: linear-gradient(145deg, 
-    rgba(51, 65, 85, 0.6) 0%,
-    rgba(30, 41, 59, 0.8) 100%);
-  border-color: rgba(59, 130, 246, 0.25);
+  background: #1e293b;
+  border-color: #3b82f6;
 }
 
-/* Enhanced Interactive Elements */
+/* Clean Interactive Elements */
 .jbrInteractiveIcon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  font-size: 1rem;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(59, 130, 246, 0.15) 100%);
-  border-radius: 6px;
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  backdrop-filter: blur(10px);
-  transition: all 0.3s ease;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.125rem;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 8px;
+  border: 1px solid #3b82f6;
+  transition: all 0.2s ease;
   color: #60a5fa;
+  padding: 0.25rem;
 }
 
 .jbrInteractiveIcon svg {
@@ -416,8 +315,8 @@
 }
 
 .jbrInteractiveIcon:hover {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(59, 130, 246, 0.2) 100%);
-  border-color: rgba(59, 130, 246, 0.4);
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #60a5fa;
 }
 
 /* Simple hover effects */
@@ -425,12 +324,9 @@
   transition: all 0.3s ease;
 }
 
-/* Enhanced gradient text */
+/* Clean gradient text */
 .jbrGradientText {
-  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #60a5fa;
   font-weight: 700;
 }
 
@@ -440,41 +336,40 @@
   justify-content: center;
   gap: 1rem;
   margin-bottom: 2rem;
-  padding: 1rem 2rem;
-  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
-  position: relative;
-  z-index: 2;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #334155;
 }
 
 .jbrPageBtn {
-  padding: 0.75rem 1.5rem;
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  background: linear-gradient(145deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+  padding: 0.875rem 1.75rem;
+  border: 1px solid #334155;
+  background: #1e293b;
   color: #cbd5e1;
-  border-radius: 12px;
+  border-radius: 10px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s ease;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  gap: 0.625rem;
+}
+
+.jbrPageBtn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
 }
 
 .jbrPageBtn:hover {
-  background: linear-gradient(145deg, rgba(59, 130, 246, 0.2) 0%, rgba(30, 41, 59, 0.9) 100%);
-  border-color: rgba(59, 130, 246, 0.4);
+  background: #334155;
+  border-color: #3b82f6;
   color: #60a5fa;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
 }
 
 .jbrPageBtn.active {
   background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
   border-color: #3b82f6;
   color: #ffffff;
-  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
 }
 
 /* Loading States and Animations */
@@ -662,28 +557,18 @@ body.modal-open {
   position: relative;
   width: 150px;
   height: 180px;
-  background: linear-gradient(145deg, 
-    rgba(51, 65, 85, 0.9) 0%, 
-    rgba(30, 41, 59, 0.85) 100%);
-  backdrop-filter: blur(25px) saturate(180%);
-  -webkit-backdrop-filter: blur(25px) saturate(180%);
-  border: 2px solid rgba(59, 130, 246, 0.3);
+  background: #1e293b;
+  border: 2px solid #3b82f6;
   border-radius: 12px;
   padding: 8px;
-  box-shadow: 
-    0 20px 40px rgba(0, 0, 0, 0.3),
-    0 8px 16px rgba(59, 130, 246, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
   overflow: hidden;
 }
 
 .jbrPhotoFrame:hover {
-  border-color: rgba(59, 130, 246, 0.4);
-  box-shadow: 
-    0 25px 50px rgba(0, 0, 0, 0.4),
-    0 12px 24px rgba(59, 130, 246, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-color: #60a5fa;
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.3);
   transform: translateY(-2px);
 }
 
@@ -705,9 +590,7 @@ body.modal-open {
   justify-content: center;
   gap: 0.75rem;
   color: #94a3b8;
-  background: linear-gradient(145deg, 
-    rgba(15, 23, 42, 0.8) 0%, 
-    rgba(30, 41, 59, 0.6) 100%);
+  background: #0f172a;
   border-radius: 8px;
   font-size: 0.8rem;
   font-weight: 500;
@@ -716,21 +599,16 @@ body.modal-open {
 }
 
 .jbrPhotoPlaceholder svg {
-  opacity: 0.6;
   color: #60a5fa;
 }
 
 .jbrPhotoLabel {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: #60a5fa;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   text-align: center;
-  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 /* Additional missing classes */
@@ -811,46 +689,38 @@ body.modal-open {
 
 .jbrNextBtn {
   padding: 0.75rem 1.5rem;
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  border: 1px solid #3b82f6;
   background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-  border-color: #3b82f6;
   color: #ffffff;
-  border-radius: 12px;
+  border-radius: 10px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .jbrNextBtn:hover {
   background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
 }
 
 .jbrBackBtn {
   padding: 0.75rem 1.5rem;
-  border: 1px solid rgba(100, 116, 139, 0.3);
-  background: linear-gradient(135deg, #64748b 0%, #475569 100%);
-  border-color: #64748b;
+  border: 1px solid #64748b;
+  background: #64748b;
   color: #ffffff;
-  border-radius: 12px;
+  border-radius: 10px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .jbrBackBtn:hover {
-  background: linear-gradient(135deg, #78716c 0%, #57534e 100%);
+  background: #78716c;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(100, 116, 139, 0.3);
 }

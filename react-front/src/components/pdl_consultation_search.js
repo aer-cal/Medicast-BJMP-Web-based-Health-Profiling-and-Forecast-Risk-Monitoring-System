@@ -12,6 +12,7 @@ function PdlConsultationSearch() {
   const [isModalLoading, setIsModalLoading] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [userData, setUserData] = useState(null);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [selectedMonth, setSelectedMonth] = useState('');
   const [selectedDay, setSelectedDay] = useState('');
@@ -54,6 +55,18 @@ function PdlConsultationSearch() {
     return () => clearInterval(timer);
   }, []);
 
+  // Load user data from localStorage
+  React.useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      try {
+        setUserData(JSON.parse(storedUser));
+      } catch (error) {
+        console.error('Error parsing user data:', error);
+      }
+    }
+  }, []);
+
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
   };
@@ -74,6 +87,7 @@ function PdlConsultationSearch() {
   };
 
   const handleLogout = () => {
+    localStorage.removeItem('user');
     navigate('/login');
   };
 
@@ -512,8 +526,12 @@ function PdlConsultationSearch() {
               <div className={styles.profileDropdown}>
                 <div className={styles.dropdownHeader}>
                   <div className={styles.userInfo}>
-                    <div className={styles.userName}>Healthcare Admin</div>
-                    <div className={styles.userRole}>System Administrator</div>
+                    <div className={styles.userRole}>Unit Nurse</div>
+                    <div className={styles.userName}>
+                      {userData ? 
+                        `${userData.last_name || ''}, ${userData.first_name || ''} ${userData.middle_name || ''}`.trim() 
+                        : 'User Name'}
+                    </div>
                   </div>
                 </div>
                 

@@ -21,6 +21,7 @@ function FrontPage() {
   const navigate = useNavigate();
   const [currentTime, setCurrentTime] = React.useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
+  const [userData, setUserData] = React.useState(null);
   
   // Analytics data state
   const [analyticsData, setAnalyticsData] = React.useState({
@@ -37,6 +38,18 @@ function FrontPage() {
     dailyConsultationCount: null
   });
   const [loading, setLoading] = React.useState(true);
+
+  // Load user data from localStorage
+  React.useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      try {
+        setUserData(JSON.parse(storedUser));
+      } catch (error) {
+        console.error('Error parsing user data:', error);
+      }
+    }
+  }, []);
 
   React.useEffect(() => {
     const timer = setInterval(() => {
@@ -201,8 +214,12 @@ function FrontPage() {
               <div className="profile-dropdown">
                 <div className="dropdown-header">
                   <div className="user-info">
-                    <div className="user-name">Administrator</div>
-                    <div className="user-role">System Admin</div>
+                    <div className="user-role">Unit Nurse</div>
+                    <div className="user-name">
+                      {userData ? 
+                        `${userData.last_name || ''}, ${userData.first_name || ''} ${userData.middle_name || ''}`.trim() 
+                        : 'User Name'}
+                    </div>
                   </div>
                 </div>
                 <div className="dropdown-divider"></div>

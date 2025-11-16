@@ -8,6 +8,7 @@ function FinalRemarks() {
   const [isLoading, setIsLoading] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [userData, setUserData] = useState(null);
   const [showRemarksModal, setShowRemarksModal] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState(null);
   const [selectedRemarks, setSelectedRemarks] = useState('');
@@ -54,6 +55,18 @@ function FinalRemarks() {
       setCurrentTime(new Date());
     }, 1000);
     return () => clearInterval(timer);
+  }, []);
+
+  // Load user data from localStorage
+  React.useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      try {
+        setUserData(JSON.parse(storedUser));
+      } catch (error) {
+        console.error('Error parsing user data:', error);
+      }
+    }
   }, []);
 
   const toggleDropdown = () => {
@@ -183,8 +196,12 @@ function FinalRemarks() {
               <div className={styles.profileDropdown}>
                 <div className={styles.dropdownHeader}>
                   <div className={styles.userInfo}>
-                    <div className={styles.userName}>Administrator</div>
-                    <div className={styles.userRole}>System Admin</div>
+                    <div className={styles.userRole}>Unit Nurse</div>
+                    <div className={styles.userName}>
+                      {userData ? 
+                        `${userData.last_name || ''}, ${userData.first_name || ''} ${userData.middle_name || ''}`.trim() 
+                        : 'User Name'}
+                    </div>
                   </div>
                 </div>
                 <div className={styles.dropdownDivider}></div>

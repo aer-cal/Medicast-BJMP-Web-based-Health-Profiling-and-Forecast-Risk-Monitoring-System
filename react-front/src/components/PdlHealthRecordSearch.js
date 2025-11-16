@@ -17,6 +17,7 @@ function PdlHealthRecordSearch() {
   const [currentPage, setCurrentPage] = useState(1);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [userData, setUserData] = useState(null);
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -51,6 +52,19 @@ function PdlHealthRecordSearch() {
     }));
   };
 
+  // Load user data from localStorage
+  React.useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      try {
+        const parsedUser = JSON.parse(storedUser);
+        setUserData(parsedUser);
+      } catch (error) {
+        console.error('Error parsing user data:', error);
+      }
+    }
+  }, []);
+
   // Update time every second
   React.useEffect(() => {
     const timer = setInterval(() => {
@@ -64,8 +78,8 @@ function PdlHealthRecordSearch() {
   };
 
   const handleLogout = () => {
-    console.log('Logout clicked');
-    navigate('/');
+    localStorage.clear();
+    navigate('/login');
   };
 
   // Close dropdown when clicking outside
@@ -965,8 +979,12 @@ function PdlHealthRecordSearch() {
               <div className={pdlSearchStyles.profileDropdown}>
                 <div className={pdlSearchStyles.dropdownHeader}>
                   <div className={pdlSearchStyles.userInfo}>
-                    <div className={pdlSearchStyles.userName}>Administrator</div>
-                    <div className={pdlSearchStyles.userRole}>System Admin</div>
+                    <div className={pdlSearchStyles.userRole}>Unit Nurse</div>
+                    <div className={pdlSearchStyles.userName}>
+                      {userData ? 
+                        `${userData.last_name || ''}, ${userData.first_name || ''} ${userData.middle_name || ''}`.trim() 
+                        : 'User Name'}
+                    </div>
                   </div>
                 </div>
                 <div className={pdlSearchStyles.dropdownDivider}></div>
