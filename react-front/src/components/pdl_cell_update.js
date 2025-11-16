@@ -23,6 +23,25 @@ function PdlCellUpdate() {
     cellId: ''
   });
 
+  // Helper function to calculate age from date of birth
+  const calculateAge = (dateOfBirth) => {
+    if (!dateOfBirth) return 'N/A';
+    
+    const birthDate = new Date(dateOfBirth);
+    const today = new Date();
+    
+    if (isNaN(birthDate.getTime())) return 'N/A';
+    
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    
+    return age >= 0 ? age : 'N/A';
+  };
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setSearchData(prev => ({
@@ -416,12 +435,12 @@ function PdlCellUpdate() {
               <table className={styles.resultsTable}>
                 <thead>
                   <tr>
-                    <th className={styles.tableHeader}>Patient</th>
+                    <th className={styles.tableHeader}>Current Cell</th>
                     <th className={styles.tableHeader}>Last Name</th>
                     <th className={styles.tableHeader}>First Name</th>
                     <th className={styles.tableHeader}>Middle Name</th>
                     <th className={styles.tableHeader}>AKA</th>
-                    <th className={styles.tableHeader}>Current Cell</th>
+                    <th className={styles.tableHeader}>Age</th>
                     <th className={styles.tableHeader}>Actions</th>
                   </tr>
                 </thead>
@@ -429,14 +448,9 @@ function PdlCellUpdate() {
                   {searchResults.map((record, index) => (
                     <tr key={index} className={styles.tableRow}>
                       <td className={styles.tableCell}>
-                        <div className={styles.patientCell}>
-                          <div className={styles.patientAvatar}>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                              <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
-                          </div>
-                        </div>
+                        <span className={`${styles.cellBadge} ${record.cell ? styles.cellBadgeAssigned : styles.cellBadgeUnassigned}`}>
+                          {record.cell?.cell_no || 'Unassigned'}
+                        </span>
                       </td>
                       <td className={styles.tableCell}>
                         <span className={styles.cellText}>{record.last_name || 'N/A'}</span>
@@ -451,9 +465,7 @@ function PdlCellUpdate() {
                         <span className={styles.cellText}>{record.alias_nickname || 'N/A'}</span>
                       </td>
                       <td className={styles.tableCell}>
-                        <span className={`${styles.cellBadge} ${record.cell ? styles.cellBadgeAssigned : styles.cellBadgeUnassigned}`}>
-                          {record.cell?.cell_no || 'Unassigned'}
-                        </span>
+                        <span className={styles.cellText}>{calculateAge(record.date_of_birth)}</span>
                       </td>
                       <td className={styles.tableCell}>
                         <div className={styles.actionButtons}>
