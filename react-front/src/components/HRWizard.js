@@ -1500,7 +1500,10 @@ function HRWizard() {
               <div className={styles.profileDropdown}>
                 <div className={styles.dropdownHeader}>
                   <div className={styles.userInfo}>
-                    <div className={styles.userRole}>Unit Nurse</div>
+                    <div className={styles.userRole}>
+                      {userData?.user_type === 'unit_nurse' ? 'Unit Nurse' : 
+                       userData?.user_type === 'chief_nurse' ? 'Chief Nurse' : 'User'}
+                    </div>
                     <div className={styles.userName}>
                       {userData ? 
                         `${userData.last_name || ''}, ${userData.first_name || ''} ${userData.middle_name || ''}`.trim() 

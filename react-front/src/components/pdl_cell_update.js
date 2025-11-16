@@ -98,14 +98,15 @@ function PdlCellUpdate() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('user');
+    localStorage.clear();
+    sessionStorage.clear();
     navigate('/login');
   };
 
   // Close dropdown when clicking outside
   React.useEffect(() => {
     const handleClickOutside = (event) => {
-      if (isDropdownOpen && !event.target.closest('.profile-section')) {
+      if (isDropdownOpen && !event.target.closest(`.${styles.profileSection}`)) {
         setIsDropdownOpen(false);
       }
     };
@@ -224,7 +225,10 @@ function PdlCellUpdate() {
               <div className={styles.profileDropdown}>
                 <div className={styles.dropdownHeader}>
                   <div className={styles.userInfo}>
-                    <div className={styles.userRole}>Unit Nurse</div>
+                    <div className={styles.userRole}>
+                      {userData?.user_type === 'unit_nurse' ? 'Unit Nurse' : 
+                       userData?.user_type === 'chief_nurse' ? 'Chief Nurse' : 'User'}
+                    </div>
                     <div className={styles.userName}>
                       {userData ? 
                         `${userData.last_name || ''}, ${userData.first_name || ''} ${userData.middle_name || ''}`.trim() 

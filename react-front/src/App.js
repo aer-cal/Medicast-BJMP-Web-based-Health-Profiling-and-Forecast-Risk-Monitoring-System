@@ -214,7 +214,10 @@ function FrontPage() {
               <div className="profile-dropdown">
                 <div className="dropdown-header">
                   <div className="user-info">
-                    <div className="user-role">Unit Nurse</div>
+                    <div className="user-role">
+                      {userData?.user_type === 'unit_nurse' ? 'Unit Nurse' : 
+                       userData?.user_type === 'chief_nurse' ? 'Chief Nurse' : 'User'}
+                    </div>
                     <div className="user-name">
                       {userData ? 
                         `${userData.last_name || ''}, ${userData.first_name || ''} ${userData.middle_name || ''}`.trim() 

@@ -79,13 +79,14 @@ function PdlHealthRecordSearch() {
 
   const handleLogout = () => {
     localStorage.clear();
+    sessionStorage.clear();
     navigate('/login');
   };
 
   // Close dropdown when clicking outside
   React.useEffect(() => {
     const handleClickOutside = (event) => {
-      if (isDropdownOpen && !event.target.closest('.profile-section')) {
+      if (isDropdownOpen && !event.target.closest(`.${pdlSearchStyles.profileSection}`)) {
         setIsDropdownOpen(false);
       }
     };
@@ -979,7 +980,10 @@ function PdlHealthRecordSearch() {
               <div className={pdlSearchStyles.profileDropdown}>
                 <div className={pdlSearchStyles.dropdownHeader}>
                   <div className={pdlSearchStyles.userInfo}>
-                    <div className={pdlSearchStyles.userRole}>Unit Nurse</div>
+                    <div className={pdlSearchStyles.userRole}>
+                      {userData?.user_type === 'unit_nurse' ? 'Unit Nurse' : 
+                       userData?.user_type === 'chief_nurse' ? 'Chief Nurse' : 'User'}
+                    </div>
                     <div className={pdlSearchStyles.userName}>
                       {userData ? 
                         `${userData.last_name || ''}, ${userData.first_name || ''} ${userData.middle_name || ''}`.trim() 
