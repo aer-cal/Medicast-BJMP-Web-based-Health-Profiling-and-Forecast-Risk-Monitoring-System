@@ -10,22 +10,42 @@ class Account extends Authenticatable
 {
     protected $table = 'account';
     
-    // Disable timestamps since the table doesn't have created_at/updated_at columns
+    // Disable timestamps - let MySQL handle defaults
     public $timestamps = false;
     
-    protected $fillable = [
-        'first_name',
-        'middle_name', 
-        'last_name',
-        'user_type',
-        'email',
-        'password',
-        'is_forgetpassword',
-    ];
+    // Allow mass assignment for all fields
+    protected $guarded = [];
 
     protected $hidden = [
         'password',
     ];
+
+    protected $casts = [
+        'last_login_at' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+    // Disable email verification feature
+    public function hasVerifiedEmail()
+    {
+        return true;
+    }
+
+    public function markEmailAsVerified()
+    {
+        return true;
+    }
+
+    public function sendEmailVerificationNotification()
+    {
+        // Do nothing - email verification disabled
+    }
+
+    public function getEmailForVerification()
+    {
+        return $this->email;
+    }
 
     public function setPasswordAttribute($password)
     {

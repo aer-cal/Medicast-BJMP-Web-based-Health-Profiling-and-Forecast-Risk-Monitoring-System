@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import styles from '../css-isolated/sa_adduser.module.css';
 
-function SaAdduser() {
+function SaAdduser({ onSuccess, onError }) {
   const [formData, setFormData] = useState({
     firstName: '',
     middleName: '',
@@ -121,19 +121,10 @@ function SaAdduser() {
           confirmPassword: ''
         });
         
-        // Format timestamps
-        const createdAt = data.data.created_at 
-          ? new Date(data.data.created_at).toLocaleString('en-US', {
-              year: 'numeric',
-              month: 'short',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            })
-          : 'N/A';
-        
-        // Show success message with user details
-        alert(`User created successfully!\n\nName: ${data.data.full_name}\nEmail: ${data.data.email}\nUser ID: ${data.data.id}\nRole: ${data.data.user_type}\nCreated At: ${createdAt}`);
+        // Call success callback
+        if (onSuccess) {
+          onSuccess(`User ${data.data.full_name} has been successfully created!`);
+        }
       } else {
         // Handle validation errors
         if (data.errors) {
@@ -146,16 +137,16 @@ function SaAdduser() {
           if (data.errors.password_confirmation) newErrors.confirmPassword = data.errors.password_confirmation[0];
           setErrors(newErrors);
         } else {
-          setErrors({ 
-            general: data.message || 'Failed to create user. Please try again.' 
-          });
+          if (onError) {
+            onError(data.message || 'Failed to create user. Please try again.');
+          }
         }
       }
     } catch (error) {
       console.error('Create user error:', error);
-      setErrors({ 
-        general: 'Network error. Please check your connection and try again.' 
-      });
+      if (onError) {
+        onError('Network error. Please check your connection and try again.');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -274,6 +265,7 @@ function SaAdduser() {
                   <option value="unit_nurse">Unit Nurse</option>
                   <option value="chief_nurse">Chief Nurse</option>
                   <option value="warden">Warden</option>
+                  <option value="jail_officer">Jail Officer</option>
                   <option value="admin">Admin</option>
                 </select>
                 {errors.role && (
