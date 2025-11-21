@@ -23,6 +23,12 @@ Route::post('auth/register', [AuthController::class, 'register']);
 Route::post('auth/login', [AuthController::class, 'login']);
 Route::post('auth/login-superuser', [AuthController::class, 'loginSuperuser']);
 Route::post('auth/login-admin', [AuthController::class, 'loginAdmin']);
+Route::post('auth/send-otp', [AuthController::class, 'sendOtp']);
+Route::post('auth/verify-otp', [AuthController::class, 'verifyOtp']);
+Route::post('auth/send-otp-superuser', [AuthController::class, 'sendOtpSuperuser']);
+Route::post('auth/verify-otp-superuser', [AuthController::class, 'verifyOtpSuperuser']);
+Route::post('auth/send-otp-admin', [AuthController::class, 'sendOtpAdmin']);
+Route::post('auth/verify-otp-admin', [AuthController::class, 'verifyOtpAdmin']);
 
 // User management routes
 Route::get('users', [AuthController::class, 'getAllUsers']);

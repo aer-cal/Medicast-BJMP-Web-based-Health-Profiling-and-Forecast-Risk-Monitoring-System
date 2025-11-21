@@ -120,8 +120,20 @@ function SaAdduser() {
           password: '',
           confirmPassword: ''
         });
+        
+        // Format timestamps
+        const createdAt = data.data.created_at 
+          ? new Date(data.data.created_at).toLocaleString('en-US', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            })
+          : 'N/A';
+        
         // Show success message with user details
-        alert(`User created successfully!\n\nName: ${data.data.full_name}\nEmail: ${data.data.email}\nUser ID: ${data.data.id}`);
+        alert(`User created successfully!\n\nName: ${data.data.full_name}\nEmail: ${data.data.email}\nUser ID: ${data.data.id}\nRole: ${data.data.user_type}\nCreated At: ${createdAt}`);
       } else {
         // Handle validation errors
         if (data.errors) {

@@ -300,6 +300,9 @@ function SaResetUserPassword() {
                     <th>Middle Name</th>
                     <th>Last Name</th>
                     <th>Email</th>
+                    <th>Last Login</th>
+                    <th>Created At</th>
+                    <th>Updated At</th>
                     <th>Action</th>
                   </tr>
                 </thead>
@@ -365,6 +368,48 @@ function SaResetUserPassword() {
                           />
                           {errors.email && <span className={styles.errorText}>{errors.email}</span>}
                         </td>
+                        <td className={styles.timestampCell}>
+                          <span className={styles.timestampText}>
+                            {user.last_login_at 
+                              ? new Date(user.last_login_at).toLocaleString('en-US', {
+                                  month: 'short',
+                                  day: 'numeric',
+                                  year: 'numeric',
+                                  hour: '2-digit',
+                                  minute: '2-digit'
+                                })
+                              : 'Never'
+                            }
+                          </span>
+                        </td>
+                        <td className={styles.timestampCell}>
+                          <span className={styles.timestampText}>
+                            {user.created_at 
+                              ? new Date(user.created_at).toLocaleString('en-US', {
+                                  month: 'short',
+                                  day: 'numeric',
+                                  year: 'numeric',
+                                  hour: '2-digit',
+                                  minute: '2-digit'
+                                })
+                              : 'N/A'
+                            }
+                          </span>
+                        </td>
+                        <td className={styles.timestampCell}>
+                          <span className={styles.timestampText}>
+                            {user.updated_at 
+                              ? new Date(user.updated_at).toLocaleString('en-US', {
+                                  month: 'short',
+                                  day: 'numeric',
+                                  year: 'numeric',
+                                  hour: '2-digit',
+                                  minute: '2-digit'
+                                })
+                              : 'N/A'
+                            }
+                          </span>
+                        </td>
                         <td className={styles.actionCell}>
                           <div className={styles.actionButtons}>
                             <button
@@ -402,6 +447,48 @@ function SaResetUserPassword() {
                       <td className={styles.nameCell}>{user.middle_name || '-'}</td>
                       <td className={styles.nameCell}>{user.last_name}</td>
                       <td className={styles.emailCell}>{user.email}</td>
+                      <td className={styles.timestampCell}>
+                        <span className={`${styles.timestampText} ${!user.last_login_at ? styles.neverLoggedIn : ''}`}>
+                          {user.last_login_at 
+                            ? new Date(user.last_login_at).toLocaleString('en-US', {
+                                month: 'short',
+                                day: 'numeric',
+                                year: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                              })
+                            : 'Never'
+                          }
+                        </span>
+                      </td>
+                      <td className={styles.timestampCell}>
+                        <span className={styles.timestampText}>
+                          {user.created_at 
+                            ? new Date(user.created_at).toLocaleString('en-US', {
+                                month: 'short',
+                                day: 'numeric',
+                                year: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                              })
+                            : 'N/A'
+                          }
+                        </span>
+                      </td>
+                      <td className={styles.timestampCell}>
+                        <span className={styles.timestampText}>
+                          {user.updated_at 
+                            ? new Date(user.updated_at).toLocaleString('en-US', {
+                                month: 'short',
+                                day: 'numeric',
+                                year: 'numeric',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                              })
+                            : 'N/A'
+                          }
+                        </span>
+                      </td>
                       <td className={styles.actionCell}>
                         <div className={styles.actionButtons}>
                           <button

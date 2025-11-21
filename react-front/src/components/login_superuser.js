@@ -6,18 +6,24 @@ function LoginSuperuser() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: '',
-    password: ''
+    password: '',
+    remember: false
   });
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [showOtpModal, setShowOtpModal] = useState(false);
+  const [otp, setOtp] = useState(['', '', '', '', '', '']);
+  const [otpError, setOtpError] = useState('');
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [resendTimer, setResendTimer] = useState(0);
 
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
+    const { name, value, type, checked } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: type === 'checkbox' ? checked : value
     }));
     // Clear error when user starts typing
     if (errors[name]) {
@@ -58,14 +64,14 @@ function LoginSuperuser() {
     setIsLoading(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/login-superuser', {
+      const response = await fetch('http://localhost:8000/api/auth/send-otp-superuser', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
         },
         body: JSON.stringify({
-          username: formData.email,
+          email: formData.email,
           password: formData.password
         })
       });
@@ -73,15 +79,10 @@ function LoginSuperuser() {
       const data = await response.json();
 
       if (response.ok) {
-        // Store user data with role
-        const userData = {
-          ...data.data,
-          role: 'superuser'  // Changed to match ProtectedRoute requirement
-        };
-        localStorage.setItem('user', JSON.stringify(userData));
-        
-        // On successful login, redirect to warden homepage
-        navigate('/su-homepage');
+        // Show OTP modal
+        setShowOtpModal(true);
+        setResendTimer(300); // 5 minutes countdown
+        setErrors({});
       } else {
         setErrors({ 
           general: data.message || 'Invalid email or password. Please try again.' 
@@ -96,6 +97,139 @@ function LoginSuperuser() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  // Timer countdown for OTP
+  React.useEffect(() => {
+    if (resendTimer > 0) {
+      const timer = setTimeout(() => setResendTimer(resendTimer - 1), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [resendTimer]);
+
+  const handleOtpChange = (index, value) => {
+    // Only allow numbers
+    if (value && !/^\d$/.test(value)) return;
+
+    const newOtp = [...otp];
+    newOtp[index] = value;
+    setOtp(newOtp);
+    setOtpError('');
+
+    // Auto-focus next input
+    if (value && index < 5) {
+      document.getElementById(`otp-${index + 1}`)?.focus();
+    }
+  };
+
+  const handleOtpKeyDown = (index, e) => {
+    if (e.key === 'Backspace' && !otp[index] && index > 0) {
+      document.getElementById(`otp-${index - 1}`)?.focus();
+    }
+  };
+
+  const handleOtpPaste = (e) => {
+    e.preventDefault();
+    const pastedData = e.clipboardData.getData('text').slice(0, 6);
+    if (/^\d+$/.test(pastedData)) {
+      const newOtp = pastedData.split('');
+      while (newOtp.length < 6) newOtp.push('');
+      setOtp(newOtp);
+    }
+  };
+
+  const handleVerifyOtp = async () => {
+    const otpCode = otp.join('');
+    
+    if (otpCode.length !== 6) {
+      setOtpError('Please enter all 6 digits');
+      return;
+    }
+
+    setIsVerifying(true);
+    
+    try {
+      const response = await fetch('http://localhost:8000/api/auth/verify-otp-superuser', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          email: formData.email,
+          otp: otpCode,
+          remember: formData.remember
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        // Store user data with role
+        const userData = {
+          ...data.data,
+          role: 'superuser'
+        };
+        localStorage.setItem('user', JSON.stringify(userData));
+        
+        // Redirect to warden homepage
+        navigate('/su-homepage');
+      } else {
+        setOtpError(data.message || 'Invalid OTP code. Please try again.');
+        setOtp(['', '', '', '', '', '']);
+        document.getElementById('otp-0')?.focus();
+      }
+      
+    } catch (error) {
+      console.error('OTP verification error:', error);
+      setOtpError('Verification failed. Please try again.');
+    } finally {
+      setIsVerifying(false);
+    }
+  };
+
+  const handleResendOtp = async () => {
+    if (resendTimer > 0) return;
+
+    setIsLoading(true);
+    
+    try {
+      const response = await fetch('http://localhost:8000/api/auth/send-otp-superuser', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          email: formData.email,
+          password: formData.password
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setResendTimer(300);
+        setOtp(['', '', '', '', '', '']);
+        setOtpError('');
+        document.getElementById('otp-0')?.focus();
+      } else {
+        setOtpError(data.message || 'Failed to resend OTP.');
+      }
+      
+    } catch (error) {
+      console.error('Resend OTP error:', error);
+      setOtpError('Failed to resend OTP. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleCloseOtpModal = () => {
+    setShowOtpModal(false);
+    setOtp(['', '', '', '', '', '']);
+    setOtpError('');
+    setResendTimer(0);
   };
 
   const handleForgotPassword = () => {
@@ -197,7 +331,12 @@ function LoginSuperuser() {
 
               <div className={styles.formOptions}>
                 <label className={styles.rememberMe}>
-                  <input type="checkbox" name="remember" />
+                  <input 
+                    type="checkbox" 
+                    name="remember" 
+                    checked={formData.remember}
+                    onChange={handleInputChange}
+                  />
                   <span className={styles.checkmark}></span>
                   Remember me
                 </label>
@@ -228,6 +367,80 @@ function LoginSuperuser() {
           </div>
         </div>
       </div>
+
+      {/* OTP Modal */}
+      {showOtpModal && (
+        <div className={styles.otpModalOverlay}>
+          <div className={styles.otpModal}>
+            <div className={styles.otpModalHeader}>
+              <h2>Enter Verification Code</h2>
+              <button 
+                className={styles.closeModalBtn}
+                onClick={handleCloseOtpModal}
+                disabled={isVerifying}
+              >
+                ✕
+              </button>
+            </div>
+            
+            <div className={styles.otpModalContent}>
+              <p className={styles.otpInstruction}>
+                We've sent a 6-digit verification code to<br />
+                <strong>{formData.email}</strong>
+              </p>
+
+              <div className={styles.otpInputContainer}>
+                {otp.map((digit, index) => (
+                  <input
+                    key={index}
+                    id={`otp-${index}`}
+                    type="text"
+                    maxLength="1"
+                    value={digit}
+                    onChange={(e) => handleOtpChange(index, e.target.value)}
+                    onKeyDown={(e) => handleOtpKeyDown(index, e)}
+                    onPaste={index === 0 ? handleOtpPaste : undefined}
+                    className={styles.otpInput}
+                    disabled={isVerifying}
+                    autoComplete="off"
+                  />
+                ))}
+              </div>
+
+              {otpError && (
+                <div className={styles.otpError}>{otpError}</div>
+              )}
+
+              <div className={styles.otpTimer}>
+                {resendTimer > 0 ? (
+                  <span>Code expires in {Math.floor(resendTimer / 60)}:{String(resendTimer % 60).padStart(2, '0')}</span>
+                ) : (
+                  <span className={styles.expired}>Code expired</span>
+                )}
+              </div>
+
+              <button 
+                className={`${styles.verifyBtn} ${isVerifying ? styles.loading : ''}`}
+                onClick={handleVerifyOtp}
+                disabled={isVerifying || otp.join('').length !== 6}
+              >
+                {isVerifying ? 'Verifying...' : 'Verify & Login'}
+              </button>
+
+              <div className={styles.resendSection}>
+                <span>Didn't receive the code?</span>
+                <button 
+                  className={styles.resendBtn}
+                  onClick={handleResendOtp}
+                  disabled={resendTimer > 0 || isLoading}
+                >
+                  {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Resend Code'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
