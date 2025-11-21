@@ -110,6 +110,9 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
   // Image upload state and handler
   const [photoPreview, setPhotoPreview] = React.useState(null);
 
+  // Active section state (1 = Personal Info, 2 = Commitment Info, 3 = Case & Contact Info)
+  const [activeSection, setActiveSection] = React.useState(1);
+
   // Update photo preview when photo data changes (for edit mode and clear form)
   React.useEffect(() => {
     const photoData = values.photoUrl || values.photo_of_pdl || values.photoFile;
@@ -180,227 +183,289 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
           {/* Left Column - Form Fields */}
           <div className={styles.leftColumn}>
 
-            {/* Personal Information Section */}
+            {/* Personal Information Section with Photo */}
+            {activeSection === 1 && (
             <div className={styles.compactSection}>
               <div className={styles.sectionTitleCompact}>
                 <span className={styles.personIcon}>👤</span>
                 Personal Information
+                <div className={styles.navigationButtons}>
+                  <button 
+                    className={styles.toggleButton}
+                    onClick={() => setActiveSection(2)}
+                    type="button"
+                  >
+                    Next
+                  </button>
+                </div>
               </div>
-              <div className={styles.compactFormGrid}>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Surname</label>
-                  <input type="text" name="surname" value={values.surname || ''} onChange={handleChange} className={styles.compactInput} />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>First Name</label>
-                  <input type="text" name="firstName" value={values.firstName || ''} onChange={handleChange} className={styles.compactInput} />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Middle Name</label>
-                  <input type="text" name="middleName" value={values.middleName || ''} onChange={handleChange} className={styles.compactInput} />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>AKA (Also Known As)</label>
-                  <input type="text" name="aka" value={values.aka || ''} onChange={handleChange} className={styles.compactInput} placeholder="Also Known As" />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Sex</label>
-                  <select name="sex" value={values.sex || ''} onChange={handleChange} className={styles.compactInput}>
-                    <option value="">Select Sex</option>
-                    <option value="M">Male</option>
-                    <option value="F">Female</option>
-                  </select>
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Civil Status (single/married/widow/others)</label>
-                  <input type="text" name="civilStatus" value={values.civilStatus || ''} onChange={handleChange} className={styles.compactInput} placeholder="single/married/widow/others" />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Date of Birth</label>
-                  <div className={styles.compactDateContainer}>
-                    <select 
-                      value={values.dateOfBirth_month || parseDate(values.dateOfBirth || '').month} 
-                      onChange={(e) => handleDateChange('dateOfBirth', 'month', e.target.value)}
-                      className={styles.compactDateSelect}
-                    >
-                      <option value="">Month</option>
-                      {months.slice(1).map(month => (
-                        <option key={month.value} value={month.value}>{month.label}</option>
-                      ))}
-                    </select>
-                    <select 
-                      value={values.dateOfBirth_day || parseDate(values.dateOfBirth || '').day} 
-                      onChange={(e) => handleDateChange('dateOfBirth', 'day', e.target.value)}
-                      className={styles.compactDateSelect}
-                    >
-                      <option value="">Day</option>
-                      {Array.from({ length: getDaysInMonth(values.dateOfBirth_month || parseDate(values.dateOfBirth || '').month, values.dateOfBirth_year || parseDate(values.dateOfBirth || '').year) }, (_, i) => (
-                        <option key={i + 1} value={String(i + 1).padStart(2, '0')}>{i + 1}</option>
-                      ))}
-                    </select>
-                    <select 
-                      value={values.dateOfBirth_year || parseDate(values.dateOfBirth || '').year} 
-                      onChange={(e) => handleDateChange('dateOfBirth', 'year', e.target.value)}
-                      className={styles.compactDateSelect}
-                    >
-                      <option value="">Year</option>
-                      {Array.from({ length: 100 }, (_, i) => {
-                        const year = new Date().getFullYear() - i;
-                        return <option key={year} value={year}>{year}</option>;
-                      })}
-                    </select>
+              <div className={styles.personalInfoWithPhoto}>
+                {/* Photo Section */}
+                <div className={styles.photoSectionSide}>
+                  <div
+                    className={styles.photoUploadAreaSmall}
+                    onClick={() => document.getElementById('photo-upload-input').click()}
+                    onDrop={handleDrop}
+                    onDragOver={handleDragOver}
+                  >
+                    {photoPreview ? (
+                      <img
+                        src={photoPreview}
+                        alt="PDL Preview"
+                        className={styles.photoPreviewImg}
+                      />
+                    ) : (
+                      <div className={styles.photoContent}>
+                        <div className={styles.photoIcon}>📷</div>
+                        <div className={styles.photoText}>Upload</div>
+                      </div>
+                    )}
+                    <input
+                      id="photo-upload-input"
+                      type="file"
+                      accept="image/*"
+                      className={styles.photoUploadInput}
+                      onChange={handlePhotoChange}
+                    />
                   </div>
                 </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Educational Attainment (grade/year/degree)</label>
-                  <input type="text" name="educationalAttainment" value={values.educationalAttainment || ''} onChange={handleChange} className={styles.compactInput} />
+                
+                {/* Form Fields */}
+                <div className={styles.compactFormGrid}>
+                {/* First Row - Name Fields */}
+                <div className={styles.nameRow}>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Surname</label>
+                    <input type="text" name="surname" value={values.surname || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>First Name</label>
+                    <input type="text" name="firstName" value={values.firstName || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Middle Name</label>
+                    <input type="text" name="middleName" value={values.middleName || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>AKA (Also Known As)</label>
+                    <input type="text" name="aka" value={values.aka || ''} onChange={handleChange} className={styles.compactInput} placeholder="Also Known As" />
+                  </div>
                 </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Municipality/City</label>
-                  <input type="text" name="municipality" value={values.municipality || ''} onChange={handleChange} className={styles.compactInput} />
+                
+                {/* Second Row - 4 columns */}
+                <div className={styles.nameRow}>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Sex</label>
+                    <select name="sex" value={values.sex || ''} onChange={handleChange} className={styles.compactInput}>
+                      <option value="">Select Sex</option>
+                      <option value="M">Male</option>
+                      <option value="F">Female</option>
+                    </select>
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Civil Status (single/married/widow/others)</label>
+                    <input type="text" name="civilStatus" value={values.civilStatus || ''} onChange={handleChange} className={styles.compactInput} placeholder="single/married/widow/others" />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Date of Birth</label>
+                    <div className={styles.compactDateContainer}>
+                      <select 
+                        value={values.dateOfBirth_month || parseDate(values.dateOfBirth || '').month} 
+                        onChange={(e) => handleDateChange('dateOfBirth', 'month', e.target.value)}
+                        className={styles.compactDateSelect}
+                      >
+                        <option value="">Month</option>
+                        {months.slice(1).map(month => (
+                          <option key={month.value} value={month.value}>{month.label}</option>
+                        ))}
+                      </select>
+                      <select 
+                        value={values.dateOfBirth_day || parseDate(values.dateOfBirth || '').day} 
+                        onChange={(e) => handleDateChange('dateOfBirth', 'day', e.target.value)}
+                        className={styles.compactDateSelect}
+                      >
+                        <option value="">Day</option>
+                        {Array.from({ length: getDaysInMonth(values.dateOfBirth_month || parseDate(values.dateOfBirth || '').month, values.dateOfBirth_year || parseDate(values.dateOfBirth || '').year) }, (_, i) => (
+                          <option key={i + 1} value={String(i + 1).padStart(2, '0')}>{i + 1}</option>
+                        ))}
+                      </select>
+                      <select 
+                        value={values.dateOfBirth_year || parseDate(values.dateOfBirth || '').year} 
+                        onChange={(e) => handleDateChange('dateOfBirth', 'year', e.target.value)}
+                        className={styles.compactDateSelect}
+                      >
+                        <option value="">Year</option>
+                        {Array.from({ length: 100 }, (_, i) => {
+                          const year = new Date().getFullYear() - i;
+                          return <option key={year} value={year}>{year}</option>;
+                        })}
+                      </select>
+                    </div>
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Educational Attainment (grade/year/degree)</label>
+                    <input type="text" name="educationalAttainment" value={values.educationalAttainment || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
                 </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Province</label>
-                  <input type="text" name="province" value={values.province || ''} onChange={handleChange} className={styles.compactInput} />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Region</label>
-                  <input type="text" name="region" value={values.region || ''} onChange={handleChange} className={styles.compactInput} />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Country</label>
-                  <input type="text" name="country" value={values.country || ''} onChange={handleChange} className={styles.compactInput} />
+                
+                {/* Third Row - Address fields in 4 columns */}
+                <div className={styles.nameRow}>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Municipality/City</label>
+                    <input type="text" name="municipality" value={values.municipality || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Province</label>
+                    <input type="text" name="province" value={values.province || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Region</label>
+                    <input type="text" name="region" value={values.region || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Country</label>
+                    <input type="text" name="country" value={values.country || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
                 </div>
               </div>
+              </div>
             </div>
+            )}
 
             {/* Commitment Information Section */}
+            {activeSection === 2 && (
             <div className={styles.compactSection}>
               <div className={styles.sectionTitleCompact}>
                 <span className={styles.calendarIcon}>📅</span>
                 Commitment Information
+                <div className={styles.navigationButtons}>
+                  <button 
+                    className={styles.backButton}
+                    onClick={() => setActiveSection(1)}
+                    type="button"
+                  >
+                    Back
+                  </button>
+                  <button 
+                    className={styles.toggleButton}
+                    onClick={() => setActiveSection(3)}
+                    type="button"
+                  >
+                    Next
+                  </button>
+                </div>
               </div>
               <div className={styles.compactFormGrid}>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Date of Commitment</label>
-                  <div className={styles.compactDateContainer}>
-                    <select 
-                      value={values.dateOfCommitment_month || parseDate(values.dateOfCommitment || '').month} 
-                      onChange={(e) => handleDateChange('dateOfCommitment', 'month', e.target.value)}
-                      className={styles.compactDateSelect}
-                    >
-                      <option value="">Month</option>
-                      {months.slice(1).map(month => (
-                        <option key={month.value} value={month.value}>{month.label}</option>
-                      ))}
-                    </select>
-                    <select 
-                      value={values.dateOfCommitment_day || parseDate(values.dateOfCommitment || '').day} 
-                      onChange={(e) => handleDateChange('dateOfCommitment', 'day', e.target.value)}
-                      className={styles.compactDateSelect}
-                    >
-                      <option value="">Day</option>
-                      {Array.from({ length: getDaysInMonth(values.dateOfCommitment_month || parseDate(values.dateOfCommitment || '').month, values.dateOfCommitment_year || parseDate(values.dateOfCommitment || '').year) }, (_, i) => (
-                        <option key={i + 1} value={String(i + 1).padStart(2, '0')}>{i + 1}</option>
-                      ))}
-                    </select>
-                    <select 
-                      value={values.dateOfCommitment_year || parseDate(values.dateOfCommitment || '').year} 
-                      onChange={(e) => handleDateChange('dateOfCommitment', 'year', e.target.value)}
-                      className={styles.compactDateSelect}
-                    >
-                      <option value="">Year</option>
-                      {Array.from({ length: 50 }, (_, i) => {
-                        const year = new Date().getFullYear() - i;
-                        return <option key={year} value={year}>{year}</option>;
-                      })}
-                    </select>
+                {/* First Row - All commitment fields in 4 columns */}
+                <div className={styles.nameRow}>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Date of Commitment</label>
+                    <div className={styles.compactDateContainer}>
+                      <select 
+                        value={values.dateOfCommitment_month || parseDate(values.dateOfCommitment || '').month} 
+                        onChange={(e) => handleDateChange('dateOfCommitment', 'month', e.target.value)}
+                        className={styles.compactDateSelect}
+                      >
+                        <option value="">Month</option>
+                        {months.slice(1).map(month => (
+                          <option key={month.value} value={month.value}>{month.label}</option>
+                        ))}
+                      </select>
+                      <select 
+                        value={values.dateOfCommitment_day || parseDate(values.dateOfCommitment || '').day} 
+                        onChange={(e) => handleDateChange('dateOfCommitment', 'day', e.target.value)}
+                        className={styles.compactDateSelect}
+                      >
+                        <option value="">Day</option>
+                        {Array.from({ length: getDaysInMonth(values.dateOfCommitment_month || parseDate(values.dateOfCommitment || '').month, values.dateOfCommitment_year || parseDate(values.dateOfCommitment || '').year) }, (_, i) => (
+                          <option key={i + 1} value={String(i + 1).padStart(2, '0')}>{i + 1}</option>
+                        ))}
+                      </select>
+                      <select 
+                        value={values.dateOfCommitment_year || parseDate(values.dateOfCommitment || '').year} 
+                        onChange={(e) => handleDateChange('dateOfCommitment', 'year', e.target.value)}
+                        className={styles.compactDateSelect}
+                      >
+                        <option value="">Year</option>
+                        {Array.from({ length: 50 }, (_, i) => {
+                          const year = new Date().getFullYear() - i;
+                          return <option key={year} value={year}>{year}</option>;
+                        })}
+                      </select>
+                    </div>
                   </div>
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Name of Jail</label>
-                  <input type="text" name="nameOfJail" value={values.nameOfJail || ''} onChange={handleChange} className={styles.compactInput} />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Origin Lock-up</label>
-                  <input type="text" name="originLockup" value={values.originLockup || ''} onChange={handleChange} className={styles.compactInput} />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>PhilHealth No.</label>
-                  <input type="text" name="philHealthNo" value={values.philHealthNo || ''} onChange={handleChange} className={styles.compactInput} />
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Name of Jail</label>
+                    <input type="text" name="nameOfJail" value={values.nameOfJail || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Origin Lock-up</label>
+                    <input type="text" name="originLockup" value={values.originLockup || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>PhilHealth No.</label>
+                    <input type="text" name="philHealthNo" value={values.philHealthNo || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
                 </div>
               </div>
             </div>
+            )}
 
             {/* Case & Contact Information Section */}
+            {activeSection === 3 && (
             <div className={styles.compactSection}>
               <div className={styles.sectionTitleCompact}>
                 <span className={styles.contactIcon}>📞</span>
                 Case & Contact Information
+                <div className={styles.navigationButtons}>
+                  <button 
+                    className={styles.backButton}
+                    onClick={() => setActiveSection(2)}
+                    type="button"
+                  >
+                    Back
+                  </button>
+                </div>
               </div>
               <div className={styles.compactFormGrid}>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Case</label>
-                  <input type="text" name="case" value={values.case || ''} onChange={handleChange} className={styles.compactInput} />
+                {/* First Row - Case and contact person info in 4 columns */}
+                <div className={styles.nameRow}>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Case</label>
+                    <input type="text" name="case" value={values.case || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Case No.</label>
+                    <input type="text" name="caseNo" value={values.caseNo || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Name of Contact Person</label>
+                    <input type="text" name="contactPerson" value={values.contactPerson || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Relationship</label>
+                    <input type="text" name="relationship" value={values.relationship || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
                 </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Case No.</label>
-                  <input type="text" name="caseNo" value={values.caseNo || ''} onChange={handleChange} className={styles.compactInput} />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Name of Contact Person</label>
-                  <input type="text" name="contactPerson" value={values.contactPerson || ''} onChange={handleChange} className={styles.compactInput} />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Relationship</label>
-                  <input type="text" name="relationship" value={values.relationship || ''} onChange={handleChange} className={styles.compactInput} />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Address of Contact Person</label>
-                  <input type="text" name="contactAddress" value={values.contactAddress || ''} onChange={handleChange} className={styles.compactInput} />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label className={styles.compactLabel}>Phone / Email</label>
-                  <input type="text" name="contactPhone" value={values.contactPhone || ''} onChange={handleChange} className={styles.compactInput} />
+                
+                {/* Second Row - Address and phone in 2 columns */}
+                <div className={styles.twoColumnRow}>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Address of Contact Person</label>
+                    <input type="text" name="contactAddress" value={values.contactAddress || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Phone / Email</label>
+                    <input type="text" name="contactPhone" value={values.contactPhone || ''} onChange={handleChange} className={styles.compactInput} />
+                  </div>
                 </div>
               </div>
             </div>
+            )}
           </div>
 
-          {/* Right Column - Photo and Actions */}
+          {/* Right Column - Empty for now or future use */}
           <div className={styles.rightColumn}>
-            <div className={styles.photoSection}>
-              <div className={styles.photoTitle}>Photo of PDL</div>
-              <div
-                className={styles.photoUploadArea}
-                onClick={() => document.getElementById('photo-upload-input').click()}
-                onDrop={handleDrop}
-                onDragOver={handleDragOver}
-              >
-                {photoPreview ? (
-                  <img
-                    src={photoPreview}
-                    alt="PDL Preview"
-                    className={styles.photoPreviewImg}
-                  />
-                ) : (
-                  <div className={styles.photoContent}>
-                    <div className={styles.photoIcon}>📷</div>
-                    <div className={styles.photoText}>Click to upload photo</div>
-                    <div className={styles.photoSubtext}>or drag and drop</div>
-                  </div>
-                )}
-                <input
-                  id="photo-upload-input"
-                  type="file"
-                  accept="image/*"
-                  className={styles.photoUploadInput}
-                  onChange={handlePhotoChange}
-                />
-              </div>
-            </div>
-
-           
           </div>
         </div>
     </div>
