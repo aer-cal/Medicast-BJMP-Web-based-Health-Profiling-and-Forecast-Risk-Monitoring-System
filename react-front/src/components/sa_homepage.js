@@ -1,4 +1,5 @@
 import React from 'react';
+import ReactDOM from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import styles from '../css-isolated/sa_homepage.module.css';
 import SaAdduser from './sa_adduser';
@@ -11,6 +12,10 @@ function SaHomepage() {
   const [currentTime, setCurrentTime] = React.useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
   const [currentView, setCurrentView] = React.useState('overview'); // State to manage current view
+  const [showSuccessModal, setShowSuccessModal] = React.useState(false);
+  const [showErrorModal, setShowErrorModal] = React.useState(false);
+  const [successMessage, setSuccessMessage] = React.useState('');
+  const [errorModalMessage, setErrorModalMessage] = React.useState('');
 
   React.useEffect(() => {
     const timer = setInterval(() => {
@@ -277,7 +282,16 @@ function SaHomepage() {
             )}
             
             {currentView === 'adduser' && (
-              <SaAdduser />
+              <SaAdduser 
+                onSuccess={(message) => {
+                  setSuccessMessage(message);
+                  setShowSuccessModal(true);
+                }}
+                onError={(message) => {
+                  setErrorModalMessage(message);
+                  setShowErrorModal(true);
+                }}
+              />
             )}
             
             {currentView === 'resetpassword' && (
@@ -302,6 +316,46 @@ function SaHomepage() {
           </div>
         </main>
       </div>
+
+      {/* Success Modal */}
+      {showSuccessModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay} onClick={() => setShowSuccessModal(false)}>
+          <div className={styles.successModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.successIcon}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                <path d="M8 12L11 15L16 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <h3>User Created Successfully!</h3>
+            <p>{successMessage}</p>
+            <button className={styles.successBtn} onClick={() => setShowSuccessModal(false)}>
+              OK
+            </button>
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {/* Error Modal */}
+      {showErrorModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+          <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.errorIcon}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                <path d="M12 8V12M12 16H12.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
+            </div>
+            <h3>Error Creating User</h3>
+            <p>{errorModalMessage}</p>
+            <button className={styles.errorBtn} onClick={() => setShowErrorModal(false)}>
+              Close
+            </button>
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   );
 }

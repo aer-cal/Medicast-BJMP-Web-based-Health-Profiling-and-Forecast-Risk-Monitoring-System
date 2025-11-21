@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import ReactDOM from 'react-dom';
 import styles from '../css-isolated/sa_edituser.module.css';
 
 function SaResetUserPassword() {
@@ -15,6 +16,14 @@ function SaResetUserPassword() {
     userType: '',
     email: ''
   });
+  
+  // Modal states
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [modalMessage, setModalMessage] = useState('');
+  const [modalTitle, setModalTitle] = useState('');
+  const [pendingDeleteUser, setPendingDeleteUser] = useState(null);
 
   // Fetch all users from the database
   useEffect(() => {
@@ -153,22 +162,29 @@ function SaResetUserPassword() {
         throw new Error(data.message || 'Failed to update user');
       }
 
-      alert('User updated successfully!');
+      setModalTitle('User Updated Successfully!');
+      setModalMessage(`User ${formData.firstName} ${formData.lastName} has been successfully updated.`);
+      setShowSuccessModal(true);
       setEditingUser(null);
       fetchUsers();
     } catch (error) {
       console.error('Update user error:', error);
-      setErrors({ general: error.message || 'Failed to update user. Please try again.' });
+      setModalTitle('Error Updating User');
+      setModalMessage(error.message || 'Failed to update user. Please try again.');
+      setShowErrorModal(true);
     }
   };
 
-  const handleDeleteUser = async (userId, userEmail) => {
-    const confirmed = window.confirm(
-      `Are you sure you want to delete the user: ${userEmail}?\n\nThis action cannot be undone!`
-    );
+  const handleDeleteUser = (userId, userEmail) => {
+    setPendingDeleteUser({ userId, userEmail });
+    setShowConfirmModal(true);
+  };
 
-    if (!confirmed) return;
-
+  const confirmDeleteUser = async () => {
+    if (!pendingDeleteUser) return;
+    
+    const { userId, userEmail } = pendingDeleteUser;
+    setShowConfirmModal(false);
     setIsDeleting(prev => ({ ...prev, [userId]: true }));
     setErrors({});
 
@@ -183,22 +199,30 @@ function SaResetUserPassword() {
       const data = await response.json();
 
       if (response.ok && data.success) {
-        alert(`User deleted successfully!\n\nUser: ${userEmail}`);
+        setModalTitle('User Deleted Successfully!');
+        setModalMessage(`User ${userEmail} has been successfully deleted.`);
+        setShowSuccessModal(true);
         // Refresh the users list
         fetchUsers();
       } else {
-        setErrors({ 
-          general: data.message || 'Failed to delete user. Please try again.' 
-        });
+        setModalTitle('Error Deleting User');
+        setModalMessage(data.message || 'Failed to delete user. Please try again.');
+        setShowErrorModal(true);
       }
     } catch (error) {
       console.error('Delete user error:', error);
-      setErrors({ 
-        general: 'Network error. Please check your connection and try again.' 
-      });
+      setModalTitle('Error Deleting User');
+      setModalMessage('Network error. Please check your connection and try again.');
+      setShowErrorModal(true);
     } finally {
       setIsDeleting(prev => ({ ...prev, [userId]: false }));
+      setPendingDeleteUser(null);
     }
+  };
+
+  const cancelDelete = () => {
+    setShowConfirmModal(false);
+    setPendingDeleteUser(null);
   };
 
   // Filter users based on search term
@@ -300,9 +324,6 @@ function SaResetUserPassword() {
                     <th>Middle Name</th>
                     <th>Last Name</th>
                     <th>Email</th>
-                    <th>Last Login</th>
-                    <th>Created At</th>
-                    <th>Updated At</th>
                     <th>Action</th>
                   </tr>
                 </thead>
@@ -321,6 +342,7 @@ function SaResetUserPassword() {
                             <option value="unit_nurse">Unit Nurse</option>
                             <option value="chief_nurse">Chief Nurse</option>
                             <option value="warden">Warden</option>
+                            <option value="jail_officer">Jail Officer</option>
                             <option value="admin">Admin</option>
                           </select>
                           {errors.userType && <span className={styles.errorText}>{errors.userType}</span>}
@@ -368,48 +390,6 @@ function SaResetUserPassword() {
                           />
                           {errors.email && <span className={styles.errorText}>{errors.email}</span>}
                         </td>
-                        <td className={styles.timestampCell}>
-                          <span className={styles.timestampText}>
-                            {user.last_login_at 
-                              ? new Date(user.last_login_at).toLocaleString('en-US', {
-                                  month: 'short',
-                                  day: 'numeric',
-                                  year: 'numeric',
-                                  hour: '2-digit',
-                                  minute: '2-digit'
-                                })
-                              : 'Never'
-                            }
-                          </span>
-                        </td>
-                        <td className={styles.timestampCell}>
-                          <span className={styles.timestampText}>
-                            {user.created_at 
-                              ? new Date(user.created_at).toLocaleString('en-US', {
-                                  month: 'short',
-                                  day: 'numeric',
-                                  year: 'numeric',
-                                  hour: '2-digit',
-                                  minute: '2-digit'
-                                })
-                              : 'N/A'
-                            }
-                          </span>
-                        </td>
-                        <td className={styles.timestampCell}>
-                          <span className={styles.timestampText}>
-                            {user.updated_at 
-                              ? new Date(user.updated_at).toLocaleString('en-US', {
-                                  month: 'short',
-                                  day: 'numeric',
-                                  year: 'numeric',
-                                  hour: '2-digit',
-                                  minute: '2-digit'
-                                })
-                              : 'N/A'
-                            }
-                          </span>
-                        </td>
                         <td className={styles.actionCell}>
                           <div className={styles.actionButtons}>
                             <button
@@ -447,48 +427,6 @@ function SaResetUserPassword() {
                       <td className={styles.nameCell}>{user.middle_name || '-'}</td>
                       <td className={styles.nameCell}>{user.last_name}</td>
                       <td className={styles.emailCell}>{user.email}</td>
-                      <td className={styles.timestampCell}>
-                        <span className={`${styles.timestampText} ${!user.last_login_at ? styles.neverLoggedIn : ''}`}>
-                          {user.last_login_at 
-                            ? new Date(user.last_login_at).toLocaleString('en-US', {
-                                month: 'short',
-                                day: 'numeric',
-                                year: 'numeric',
-                                hour: '2-digit',
-                                minute: '2-digit'
-                              })
-                            : 'Never'
-                          }
-                        </span>
-                      </td>
-                      <td className={styles.timestampCell}>
-                        <span className={styles.timestampText}>
-                          {user.created_at 
-                            ? new Date(user.created_at).toLocaleString('en-US', {
-                                month: 'short',
-                                day: 'numeric',
-                                year: 'numeric',
-                                hour: '2-digit',
-                                minute: '2-digit'
-                              })
-                            : 'N/A'
-                          }
-                        </span>
-                      </td>
-                      <td className={styles.timestampCell}>
-                        <span className={styles.timestampText}>
-                          {user.updated_at 
-                            ? new Date(user.updated_at).toLocaleString('en-US', {
-                                month: 'short',
-                                day: 'numeric',
-                                year: 'numeric',
-                                hour: '2-digit',
-                                minute: '2-digit'
-                              })
-                            : 'N/A'
-                          }
-                        </span>
-                      </td>
                       <td className={styles.actionCell}>
                         <div className={styles.actionButtons}>
                           <button
@@ -544,20 +482,85 @@ function SaResetUserPassword() {
               </div>
               <div className={styles.statItem}>
                 <span className={styles.statNumber}>
-                  {filteredUsers.filter(user => user.is_forgetpassword === 1).length}
+                  {filteredUsers.filter(user => user.last_login_at !== null).length}
                 </span>
-                <span className={styles.statLabel}>Need Password Reset</span>
+                <span className={styles.statLabel}>Active Users</span>
               </div>
               <div className={styles.statItem}>
                 <span className={styles.statNumber}>
-                  {filteredUsers.filter(user => user.is_forgetpassword === 0).length}
+                  {filteredUsers.filter(user => user.last_login_at === null).length}
                 </span>
-                <span className={styles.statLabel}>Normal Status</span>
+                <span className={styles.statLabel}>Never Logged In</span>
               </div>
             </div>
           </div>
         )}
       </div>
+
+      {/* Confirmation Modal */}
+      {showConfirmModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay} onClick={cancelDelete}>
+          <div className={styles.confirmModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.confirmIcon}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 9V13M12 17H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2"/>
+              </svg>
+            </div>
+            <h3>Confirm Delete</h3>
+            <p>Are you sure you want to delete the user: <strong>{pendingDeleteUser?.userEmail}</strong>?</p>
+            <p className={styles.warningText}>This action cannot be undone!</p>
+            <div className={styles.confirmActions}>
+              <button className={styles.cancelBtn} onClick={cancelDelete}>
+                Cancel
+              </button>
+              <button className={styles.confirmBtn} onClick={confirmDeleteUser}>
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {/* Success Modal */}
+      {showSuccessModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay} onClick={() => setShowSuccessModal(false)}>
+          <div className={styles.successModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.successIcon}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                <path d="M8 12L11 15L16 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <h3>{modalTitle}</h3>
+            <p>{modalMessage}</p>
+            <button className={styles.successBtn} onClick={() => setShowSuccessModal(false)}>
+              OK
+            </button>
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {/* Error Modal */}
+      {showErrorModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+          <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.errorIcon}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                <path d="M12 8V12M12 16H12.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
+            </div>
+            <h3>{modalTitle}</h3>
+            <p>{modalMessage}</p>
+            <button className={styles.errorBtn} onClick={() => setShowErrorModal(false)}>
+              Close
+            </button>
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   );
 }

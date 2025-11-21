@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 use App\Models\Account;
 use App\Models\Superuser;
 use App\Models\Admin;
@@ -22,6 +23,9 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         try {
+            // Log incoming request
+            Log::info('Registration attempt:', $request->all());
+
             // Validate the request
             $validator = Validator::make($request->all(), [
                 'first_name' => 'required|string|max:255',
@@ -42,7 +46,7 @@ class AuthController extends Controller
             }
 
             // Check if email already exists
-            $existingUser = Account::where('email', $request->email)->first();
+            $existingUser = DB::table('account')->where('email', $request->email)->first();
             if ($existingUser) {
                 return response()->json([
                     'success' => false,
@@ -50,16 +54,37 @@ class AuthController extends Controller
                 ], 409);
             }
 
-            // Create new user using the Account model
-            $account = Account::create([
+            // Get table column names to debug
+            $columns = DB::select("SHOW COLUMNS FROM account");
+            Log::info('Account table columns:', ['columns' => $columns]);
+
+            // Prepare data for insertion - only include columns that exist
+            $currentTimestamp = now();
+            
+            $insertData = [
                 'first_name' => $request->first_name,
-                'middle_name' => $request->middle_name,
                 'last_name' => $request->last_name,
                 'user_type' => $request->user_type,
                 'email' => $request->email,
-                'password' => $request->password, // This will be automatically hashed by the model
-                'is_forgetpassword' => 0 // Set default value
-            ]);
+                'password' => Hash::make($request->password),
+                'created_at' => $currentTimestamp,
+                'updated_at' => $currentTimestamp,
+            ];
+
+            // Add optional fields if they exist
+            if ($request->middle_name) {
+                $insertData['middle_name'] = $request->middle_name;
+            }
+
+            Log::info('Data to insert:', $insertData);
+
+            // Create new user using direct DB insert
+            $userId = DB::table('account')->insertGetId($insertData);
+
+            Log::info('User created with ID:', ['id' => $userId]);
+
+            // Fetch the created account using raw query to avoid model issues
+            $account = DB::table('account')->where('id', $userId)->first();
 
             // Return success response
             return response()->json([
@@ -68,18 +93,31 @@ class AuthController extends Controller
                 'data' => [
                     'id' => $account->id,
                     'first_name' => $account->first_name,
-                    'middle_name' => $account->middle_name,
+                    'middle_name' => $account->middle_name ?? '',
                     'last_name' => $account->last_name,
                     'email' => $account->email,
-                    'full_name' => $account->full_name
+                    'user_type' => $account->user_type,
+                    'full_name' => trim($account->first_name . ' ' . ($account->middle_name ?? '') . ' ' . $account->last_name),
+                    'created_at' => $account->created_at ?? now()
                 ]
             ], 201);
 
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
+            Log::error('Registration error:', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'line' => $e->getLine(),
+                'file' => $e->getFile()
+            ]);
+            
             return response()->json([
                 'success' => false,
                 'message' => 'Registration failed. Please try again.',
-                'error' => $e->getMessage()
+                'error' => $e->getMessage(),
+                'debug' => [
+                    'line' => $e->getLine(),
+                    'file' => basename($e->getFile())
+                ]
             ], 500);
         }
     }
@@ -303,10 +341,12 @@ class AuthController extends Controller
     public function getAllUsers()
     {
         try {
-            $users = Account::select('id', 'first_name', 'middle_name', 'last_name', 'user_type', 'email', 'is_forgetpassword')
-                          ->orderBy('first_name')
-                          ->orderBy('last_name')
-                          ->get();
+            // Use raw DB query to avoid Eloquent issues
+            $users = DB::table('account')
+                ->select('id', 'first_name', 'middle_name', 'last_name', 'user_type', 'email', 'last_login_at', 'created_at', 'updated_at')
+                ->orderBy('first_name')
+                ->orderBy('last_name')
+                ->get();
 
             return response()->json([
                 'success' => true,
@@ -314,11 +354,20 @@ class AuthController extends Controller
                 'data' => $users
             ], 200);
 
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
+            Log::error('Get all users error:', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+            
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to retrieve users',
-                'error' => $e->getMessage()
+                'error' => $e->getMessage(),
+                'debug' => [
+                    'line' => $e->getLine(),
+                    'file' => basename($e->getFile())
+                ]
             ], 500);
         }
     }
@@ -371,8 +420,8 @@ class AuthController extends Controller
     public function updateUser(Request $request, $id)
     {
         try {
-            // Find the user
-            $user = Account::find($id);
+            // Find the user using raw DB query
+            $user = DB::table('account')->where('id', $id)->first();
 
             if (!$user) {
                 return response()->json([
@@ -387,7 +436,7 @@ class AuthController extends Controller
                 'middle_name' => 'nullable|string|max:255',
                 'last_name' => 'required|string|max:255',
                 'user_type' => 'required|string|max:100',
-                'email' => 'required|string|email|max:255|unique:account,email,' . $id
+                'email' => 'required|string|email|max:255'
             ]);
 
             if ($validator->fails()) {
@@ -398,29 +447,54 @@ class AuthController extends Controller
                 ], 400);
             }
 
-            // Update user details
-            $user->first_name = $request->first_name;
-            $user->middle_name = $request->middle_name;
-            $user->last_name = $request->last_name;
-            $user->user_type = $request->user_type;
-            $user->email = $request->email;
-            $user->save();
+            // Check if email is already used by another user
+            $emailExists = DB::table('account')
+                ->where('email', $request->email)
+                ->where('id', '!=', $id)
+                ->exists();
+
+            if ($emailExists) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Email is already in use by another account'
+                ], 400);
+            }
+
+            // Update user details using raw DB query
+            $updateData = [
+                'first_name' => $request->first_name,
+                'middle_name' => $request->middle_name,
+                'last_name' => $request->last_name,
+                'user_type' => $request->user_type,
+                'email' => $request->email,
+                'updated_at' => now()
+            ];
+
+            DB::table('account')->where('id', $id)->update($updateData);
+
+            // Fetch updated user
+            $updatedUser = DB::table('account')->where('id', $id)->first();
 
             return response()->json([
                 'success' => true,
                 'message' => 'User updated successfully',
                 'data' => [
-                    'id' => $user->id,
-                    'first_name' => $user->first_name,
-                    'middle_name' => $user->middle_name,
-                    'last_name' => $user->last_name,
-                    'user_type' => $user->user_type,
-                    'email' => $user->email,
-                    'full_name' => $user->full_name
+                    'id' => $updatedUser->id,
+                    'first_name' => $updatedUser->first_name,
+                    'middle_name' => $updatedUser->middle_name,
+                    'last_name' => $updatedUser->last_name,
+                    'user_type' => $updatedUser->user_type,
+                    'email' => $updatedUser->email,
+                    'full_name' => trim($updatedUser->first_name . ' ' . ($updatedUser->middle_name ?? '') . ' ' . $updatedUser->last_name)
                 ]
             ], 200);
 
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
+            Log::error('Update user error:', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+            
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to update user',
@@ -435,8 +509,8 @@ class AuthController extends Controller
     public function deleteUser($id)
     {
         try {
-            // Find the user
-            $user = Account::find($id);
+            // Find the user using raw DB query
+            $user = DB::table('account')->where('id', $id)->first();
 
             if (!$user) {
                 return response()->json([
@@ -449,8 +523,8 @@ class AuthController extends Controller
             $userEmail = $user->email;
             $userName = $user->first_name . ' ' . $user->last_name;
 
-            // Delete the user
-            $user->delete();
+            // Delete the user using raw DB query
+            DB::table('account')->where('id', $id)->delete();
 
             return response()->json([
                 'success' => true,
@@ -461,7 +535,12 @@ class AuthController extends Controller
                 ]
             ], 200);
 
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
+            Log::error('Delete user error:', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+            
             return response()->json([
                 'success' => false,
                 'message' => 'Failed to delete user',
