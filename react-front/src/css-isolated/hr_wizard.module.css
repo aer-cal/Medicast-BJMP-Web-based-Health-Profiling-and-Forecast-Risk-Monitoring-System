@@ -271,41 +271,43 @@
 .hrContentWrapper {
   display: flex;
   width: 100%;
-  min-height: calc(100vh - 70px);
-  margin-top: 70px; /* Only account for header */
-  background: transparent;
+  height: calc(100vh - 70px);
+  margin-top: 70px;
+  background: linear-gradient(135deg, 
+    rgba(15, 23, 42, 0.95) 0%,
+    rgba(30, 41, 59, 0.9) 50%,
+    rgba(51, 65, 85, 0.85) 100%);
+  backdrop-filter: blur(20px);
   position: relative;
-  z-index: 2;
 }
 
 /* Sidebar Styles - Match JBR wizard exactly */
 .sidebar {
-  width: 70px;
+  width: 60px;
   background: rgba(30, 41, 59, 0.95);
   border-right: 1px solid rgba(148, 163, 184, 0.2);
   display: flex;
   flex-direction: column;
   backdrop-filter: blur(20px);
-  position: fixed;
-  top: 70px;
-  left: 0;
+  position: relative;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   overflow-y: auto;
   overflow-x: hidden;
-  z-index: 100;
-  height: calc(100vh - 70px);
+  z-index: 150;
+  height: 100%;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .sidebar:hover {
   width: 250px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  z-index: 150;
 }
 
 /* Sidebar Section */
 .sidebarSection {
   padding: 0.75rem 0;
   border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  min-width: 250px;
 }
 
 .sidebarTitle {
@@ -318,11 +320,12 @@
   margin-bottom: 0.5rem;
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
 }
 
 .sidebar:hover .sidebarTitle {
   opacity: 1;
+  transition-delay: 0.1s;
 }
 
 .sidebarMenu {
@@ -336,8 +339,8 @@
 }
 
 .sidebarIcon {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   color: #3b82f6;
   transition: all 0.3s ease;
   filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
@@ -350,8 +353,7 @@
 .sidebarLink {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0.75rem;
+  padding: 0.75rem 1rem;
   color: #8b949e;
   background: transparent;
   border: none;
@@ -366,23 +368,18 @@
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-}
-
-.sidebar:hover .sidebarLink {
-  justify-content: flex-start;
-  padding: 0.75rem 1.5rem;
+  overflow: hidden;
 }
 
 .sidebarLink span {
   opacity: 0;
-  max-width: 0;
-  overflow: hidden;
-  transition: opacity 0.3s ease, max-width 0.3s ease;
+  transition: opacity 0.2s ease;
+  display: inline-block;
 }
 
 .sidebar:hover .sidebarLink span {
   opacity: 1;
-  max-width: 200px;
+  transition-delay: 0.1s;
 }
 
 .sidebarLink::before {
@@ -428,20 +425,9 @@
 /* Main Content - Match JBR wizard exactly */
 .mainContent {
   flex: 1;
-  margin-left: 70px;
-  background: rgba(15, 23, 42, 0.3);
-  padding: 2rem 1.5rem 2rem 1.5rem;
+  padding: 1rem 2rem 1rem 2rem;
   overflow-y: auto;
-  backdrop-filter: blur(10px);
-  position: relative;
-  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Adjust main content when sidebar is hovered */
-.hrWizardContainer:has(.sidebar:hover) .mainContent {
-  margin-left: 250px;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  background: transparent;
 }
 
 /* Content Header - Match App.css home page design exactly */

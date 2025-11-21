@@ -660,3 +660,273 @@
     align-items: flex-start;
   }
 }
+
+/* OTP Modal Styles */
+.otpModalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.otpModal {
+  background: white;
+  border-radius: 16px;
+  padding: 0;
+  max-width: 450px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.otpModalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 30px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.otpModalHeader h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.closeModalBtn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.closeModalBtn:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.closeModalBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.otpModalContent {
+  padding: 30px;
+}
+
+.otpInstruction {
+  text-align: center;
+  color: #64748b;
+  font-size: 15px;
+  margin: 0 0 30px 0;
+  line-height: 1.6;
+}
+
+.otpInstruction strong {
+  color: #1e293b;
+  display: block;
+  margin-top: 8px;
+  word-break: break-all;
+}
+
+.otpInputContainer {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.otpInput {
+  width: 50px;
+  height: 56px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.2s ease;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.otpInput:focus {
+  border-color: #3b82f6;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.otpInput:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.otpError {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 16px;
+  border: 1px solid #fecaca;
+}
+
+.otpTimer {
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.otpTimer .expired {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.verifyBtn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.verifyBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.verifyBtn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.verifyBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.verifyBtn.loading {
+  position: relative;
+  color: transparent;
+}
+
+.verifyBtn.loading::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 50%;
+  left: 50%;
+  margin-left: -10px;
+  margin-top: -10px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+}
+
+.resendSection {
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.resendSection span {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.resendBtn {
+  background: none;
+  border: none;
+  color: #3b82f6;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.resendBtn:hover:not(:disabled) {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.resendBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .otpModal {
+    width: 95%;
+  }
+
+  .otpModalHeader {
+    padding: 20px;
+  }
+
+  .otpModalHeader h2 {
+    font-size: 18px;
+  }
+
+  .otpModalContent {
+    padding: 20px;
+  }
+
+  .otpInputContainer {
+    gap: 8px;
+  }
+
+  .otpInput {
+    width: 42px;
+    height: 50px;
+    font-size: 20px;
+  }
+}
