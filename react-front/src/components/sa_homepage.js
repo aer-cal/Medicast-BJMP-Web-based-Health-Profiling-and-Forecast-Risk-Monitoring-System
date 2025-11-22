@@ -16,6 +16,10 @@ function SaHomepage() {
   const [showErrorModal, setShowErrorModal] = React.useState(false);
   const [successMessage, setSuccessMessage] = React.useState('');
   const [errorModalMessage, setErrorModalMessage] = React.useState('');
+  const [showCellSuccessModal, setShowCellSuccessModal] = React.useState(false);
+  const [showCellErrorModal, setShowCellErrorModal] = React.useState(false);
+  const [cellSuccessMessage, setCellSuccessMessage] = React.useState('');
+  const [cellErrorMessage, setCellErrorMessage] = React.useState('');
 
   React.useEffect(() => {
     const timer = setInterval(() => {
@@ -299,7 +303,16 @@ function SaHomepage() {
             )}
             
             {currentView === 'addcell' && (
-              <SaAddCell />
+              <SaAddCell 
+                onSuccess={(message) => {
+                  setCellSuccessMessage(message);
+                  setShowCellSuccessModal(true);
+                }}
+                onError={(message) => {
+                  setCellErrorMessage(message);
+                  setShowCellErrorModal(true);
+                }}
+              />
             )}
             
             {currentView === 'editcell' && (
@@ -350,6 +363,47 @@ function SaHomepage() {
             <h3>Error Creating User</h3>
             <p>{errorModalMessage}</p>
             <button className={styles.errorBtn} onClick={() => setShowErrorModal(false)}>
+              Close
+            </button>
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {/* Cell Success Modal */}
+      {showCellSuccessModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay} onClick={() => setShowCellSuccessModal(false)}>
+          <div className={styles.successModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.successIcon}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <h3>Cell Added Successfully!</h3>
+            <p>{cellSuccessMessage}</p>
+            <button className={styles.successBtn} onClick={() => setShowCellSuccessModal(false)}>
+              OK
+            </button>
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {/* Cell Error Modal */}
+      {showCellErrorModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay} onClick={() => setShowCellErrorModal(false)}>
+          <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.errorIcon}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                <line x1="15" y1="9" x2="9" y2="15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                <line x1="9" y1="9" x2="15" y2="15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
+            </div>
+            <h3>Error Adding Cell</h3>
+            <p>{cellErrorMessage}</p>
+            <button className={styles.errorBtn} onClick={() => setShowCellErrorModal(false)}>
               Close
             </button>
           </div>

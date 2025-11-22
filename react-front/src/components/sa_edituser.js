@@ -125,6 +125,19 @@ function SaResetUserPassword() {
       return;
     }
 
+    // Check if trying to change the last admin's role
+    const currentUser = users.find(user => user.id === userId);
+    const adminUsers = users.filter(user => user.user_type === 'admin');
+    
+    if (currentUser?.user_type === 'admin' && 
+        formData.userType !== 'admin' && 
+        adminUsers.length === 1) {
+      setModalTitle('Cannot Change Admin Role');
+      setModalMessage('You cannot change the role of the last admin user. There must be at least one admin in the system.');
+      setShowErrorModal(true);
+      return;
+    }
+
     try {
       const response = await fetch(`http://localhost:8000/api/users/${userId}`, {
         method: 'PUT',
@@ -175,7 +188,16 @@ function SaResetUserPassword() {
     }
   };
 
-  const handleDeleteUser = (userId, userEmail) => {
+  const handleDeleteUser = (userId, userEmail, userType) => {
+    // Check if this is the last admin
+    const adminUsers = users.filter(user => user.user_type === 'admin');
+    if (userType === 'admin' && adminUsers.length === 1) {
+      setModalTitle('Cannot Delete Admin');
+      setModalMessage('You cannot delete the last admin user. There must be at least one admin in the system.');
+      setShowErrorModal(true);
+      return;
+    }
+    
     setPendingDeleteUser({ userId, userEmail });
     setShowConfirmModal(true);
   };
@@ -440,7 +462,7 @@ function SaResetUserPassword() {
                             Edit
                           </button>
                           <button
-                            onClick={() => handleDeleteUser(user.id, user.email)}
+                            onClick={() => handleDeleteUser(user.id, user.email, user.user_type)}
                             disabled={isDeleting[user.id]}
                             className={`${styles.deleteButton} ${isDeleting[user.id] ? styles.deleting : ''}`}
                           >

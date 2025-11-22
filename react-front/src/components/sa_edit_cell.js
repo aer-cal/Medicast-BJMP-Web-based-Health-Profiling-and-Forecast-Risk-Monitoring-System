@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import ReactDOM from 'react-dom';
 import styles from '../css-isolated/sa_edit_cell.module.css';
 
 function SaEditCell() {
@@ -7,6 +8,11 @@ function SaEditCell() {
   const [editingCell, setEditingCell] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [errors, setErrors] = useState({});
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [modalMessage, setModalMessage] = useState('');
+  const [pendingDeleteCell, setPendingDeleteCell] = useState(null);
   const [formData, setFormData] = useState({
     typeOfCell: '',
     cellNo: '',
@@ -142,21 +148,27 @@ function SaEditCell() {
         throw new Error(data.message || 'Failed to update cell');
       }
 
-      alert('Cell updated successfully!');
+      setModalMessage(`Cell ${formData.cellNo} updated successfully!`);
+      setShowSuccessModal(true);
       setEditingCell(null);
       fetchCells();
     } catch (error) {
       console.error('Update cell error:', error);
-      setErrors({ general: error.message || 'Failed to update cell. Please try again.' });
+      setModalMessage(error.message || 'Failed to update cell. Please try again.');
+      setShowErrorModal(true);
     }
   };
 
-  const handleDelete = async (cellId, cellNo) => {
-    const confirmed = window.confirm(
-      `Are you sure you want to delete cell ${cellNo}?\n\nThis action cannot be undone.`
-    );
+  const handleDelete = (cellId, cellNo) => {
+    setPendingDeleteCell({ id: cellId, cellNo: cellNo });
+    setShowConfirmModal(true);
+  };
 
-    if (!confirmed) return;
+  const confirmDelete = async () => {
+    if (!pendingDeleteCell) return;
+
+    const { id: cellId, cellNo } = pendingDeleteCell;
+    setShowConfirmModal(false);
 
     try {
       const response = await fetch(`http://localhost:8000/api/cells/${cellId}`, {
@@ -169,19 +181,25 @@ function SaEditCell() {
       const data = await response.json();
 
       if (response.ok && data.success) {
-        alert(`Cell ${cellNo} deleted successfully!`);
+        setModalMessage(`Cell ${cellNo} deleted successfully!`);
+        setShowSuccessModal(true);
         fetchCells();
       } else {
-        setErrors({ 
-          general: data.message || 'Failed to delete cell. Please try again.' 
-        });
+        setModalMessage(data.message || 'Failed to delete cell. Please try again.');
+        setShowErrorModal(true);
       }
     } catch (error) {
       console.error('Delete cell error:', error);
-      setErrors({ 
-        general: 'Network error. Please check your connection and try again.' 
-      });
+      setModalMessage('Network error. Please check your connection and try again.');
+      setShowErrorModal(true);
+    } finally {
+      setPendingDeleteCell(null);
     }
+  };
+
+  const cancelDelete = () => {
+    setShowConfirmModal(false);
+    setPendingDeleteCell(null);
   };
 
   // Filter cells based on search term
@@ -453,6 +471,70 @@ function SaEditCell() {
           </div>
         )}
       </div>
+
+      {/* Confirmation Modal */}
+      {showConfirmModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay}>
+          <div className={styles.confirmModal}>
+            <div className={styles.confirmIcon}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <h3>Delete Cell?</h3>
+            <p>Are you sure you want to delete cell <strong>{pendingDeleteCell?.cellNo}</strong>?</p>
+            <p className={styles.warningText}>This action cannot be undone.</p>
+            <div className={styles.confirmActions}>
+              <button onClick={cancelDelete} className={styles.cancelBtn}>Cancel</button>
+              <button onClick={confirmDelete} className={styles.confirmBtn}>Delete</button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {/* Success Modal */}
+      {showSuccessModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay} onClick={() => setShowSuccessModal(false)}>
+          <div className={styles.successModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.successIcon}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <h3>Success!</h3>
+            <p>{modalMessage}</p>
+            <button className={styles.successBtn} onClick={() => setShowSuccessModal(false)}>
+              OK
+            </button>
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {/* Error Modal */}
+      {showErrorModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+          <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.errorIcon}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                <line x1="15" y1="9" x2="9" y2="15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                <line x1="9" y1="9" x2="15" y2="15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
+            </div>
+            <h3>Error</h3>
+            <p>{modalMessage}</p>
+            <button className={styles.errorBtn} onClick={() => setShowErrorModal(false)}>
+              Close
+            </button>
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   );
 }

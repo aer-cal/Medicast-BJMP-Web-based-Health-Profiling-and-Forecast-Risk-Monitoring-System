@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import styles from '../css-isolated/sa_add_cell.module.css';
 
-function SaAddCell() {
+function SaAddCell({ onSuccess, onError }) {
   const [formData, setFormData] = useState({
     typeOfCell: '',
     cellNo: '',
@@ -100,14 +100,18 @@ function SaAddCell() {
 
       console.log('Cell added successfully:', data);
 
+      // Show success modal via callback with cell number
+      if (onSuccess) {
+        onSuccess(`Cell ${formData.cellNo} added successfully!`);
+      }
+
       // Reset form on success
       handleReset();
-      
-      // Show success message
-      alert('Cell added successfully!');
     } catch (error) {
       console.error('Error adding cell:', error);
-      setErrors({ submit: error.message || 'Failed to add cell. Please try again.' });
+      if (onError) {
+        onError(error.message || 'Failed to add cell. Please try again.');
+      }
     } finally {
       setIsLoading(false);
     }
