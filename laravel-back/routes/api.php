@@ -29,6 +29,15 @@ Route::post('auth/send-otp-superuser', [AuthController::class, 'sendOtpSuperuser
 Route::post('auth/verify-otp-superuser', [AuthController::class, 'verifyOtpSuperuser']);
 Route::post('auth/send-otp-admin', [AuthController::class, 'sendOtpAdmin']);
 Route::post('auth/verify-otp-admin', [AuthController::class, 'verifyOtpAdmin']);
+Route::post('auth/forgot-password', [AuthController::class, 'forgotPassword']);
+Route::post('auth/verify-reset-otp', [AuthController::class, 'verifyResetOtp']);
+Route::post('auth/reset-password', [AuthController::class, 'resetPassword']);
+Route::post('auth/forgot-password-admin', [AuthController::class, 'forgotPasswordAdmin']);
+Route::post('auth/verify-reset-otp-admin', [AuthController::class, 'verifyResetOtpAdmin']);
+Route::post('auth/reset-password-admin', [AuthController::class, 'resetPasswordAdmin']);
+Route::post('auth/forgot-password-superuser', [AuthController::class, 'forgotPasswordSuperuser']);
+Route::post('auth/verify-reset-otp-superuser', [AuthController::class, 'verifyResetOtpSuperuser']);
+Route::post('auth/reset-password-superuser', [AuthController::class, 'resetPasswordSuperuser']);
 
 // User management routes
 Route::get('users', [AuthController::class, 'getAllUsers']);

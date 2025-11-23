@@ -241,6 +241,7 @@
 .formGroup {
   display: flex;
   flex-direction: column;
+  margin-bottom: 20px;
 }
 
 .formGroup label {
@@ -687,14 +688,18 @@
 }
 
 .otpModal {
-  background: #1a1a1a;
-  border-radius: 16px;
+  background: rgba(30, 41, 59, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
   padding: 0;
   max-width: 450px;
   width: 90%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04),
+    0 0 0 1px rgba(59, 130, 246, 0.1);
   animation: slideUp 0.3s ease;
-  border: 1px solid #333;
+  border: 1px solid rgba(59, 130, 246, 0.2);
 }
 
 @keyframes slideUp {
@@ -781,18 +786,18 @@
   text-align: center;
   font-size: 24px;
   font-weight: 600;
-  border: 2px solid #333;
-  border-radius: 10px;
+  border: 2px solid rgba(59, 130, 246, 0.2);
+  border-radius: 12px;
   outline: none;
   transition: all 0.2s ease;
-  background: #0a0a0a;
+  background: rgba(15, 23, 42, 0.8);
   color: #ffffff;
 }
 
 .otpInput:focus {
-  border-color: #666;
-  background: #1a1a1a;
-  box-shadow: 0 0 0 3px rgba(102, 102, 102, 0.1);
+  border-color: rgba(59, 130, 246, 0.6);
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
 .otpInput:disabled {
@@ -826,7 +831,7 @@
 .verifyBtn {
   width: 100%;
   padding: 14px;
-  background: #333;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
   color: white;
   border: none;
   border-radius: 10px;
@@ -835,15 +840,18 @@
   cursor: pointer;
   transition: all 0.3s ease;
   margin-bottom: 20px;
+  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.25);
 }
 
 .verifyBtn:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: #444;
+  background: linear-gradient(135deg, #4f46e5, #2563eb);
+  box-shadow: 0 8px 25px 0 rgba(59, 130, 246, 0.35);
 }
 
 .verifyBtn:active:not(:disabled) {
   transform: translateY(0);
+  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.25);
 }
 
 .verifyBtn:disabled {
@@ -865,7 +873,7 @@
   left: 50%;
   margin-left: -10px;
   margin-top: -10px;
-  border: 3px solid #666;
+  border: 3px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
   border-top-color: white;
   animation: spin 0.8s linear infinite;

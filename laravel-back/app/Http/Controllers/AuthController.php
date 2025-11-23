@@ -12,6 +12,7 @@ use App\Models\Account;
 use App\Models\Superuser;
 use App\Models\Admin;
 use App\Models\Otp;
+use App\Models\OtpForgotPass;
 use App\Mail\OtpMail;
 use Exception;
 
@@ -607,8 +608,8 @@ class AuthController extends Controller
             if (!in_array($account->user_type, $allowedRoles)) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Access denied. Only Unit Nurse and Chief Nurse can login here.'
-                ], 403);
+                    'message' => 'Invalid email or password'
+                ], 401);
             }
 
             // Invalidate any existing OTPs for this email
@@ -781,8 +782,8 @@ class AuthController extends Controller
             if ($account->user_type !== 'warden') {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Access denied. Only Warden can login here.'
-                ], 403);
+                    'message' => 'Invalid email or password'
+                ], 401);
             }
 
             Otp::where('email', $request->email)
@@ -944,8 +945,8 @@ class AuthController extends Controller
             if ($account->user_type !== 'admin') {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Access denied. Only Admin can login here.'
-                ], 403);
+                    'message' => 'Invalid email or password'
+                ], 401);
             }
 
             Otp::where('email', $request->email)
@@ -1064,6 +1065,557 @@ class AuthController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'OTP verification failed. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function forgotPassword(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 422);
+            }
+
+            $email = $request->email;
+
+            // Check if account exists in Account table
+            $account = Account::where('email', $email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No account found with this email address.'
+                ], 404);
+            }
+
+            // Check if user has allowed role (only unit_nurse and chief_nurse can reset password)
+            $allowedRoles = ['unit_nurse', 'chief_nurse'];
+            if (!in_array($account->user_type, $allowedRoles)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No account found with this email address.'
+                ], 404);
+            }
+
+            // Invalidate any existing OTPs for this email in forgot password table
+            OtpForgotPass::where('email', $email)
+                ->where('is_used', false)
+                ->update(['is_used' => true]);
+
+            // Generate 6-digit OTP
+            $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+
+            // Store OTP in forgot password table (expires in 5 minutes)
+            OtpForgotPass::create([
+                'email' => $email,
+                'otp' => $otpCode,
+                'expires_at' => now()->addMinutes(5),
+                'is_used' => false
+            ]);
+
+            // Send OTP via email
+            $userName = $account->first_name . ' ' . $account->last_name;
+            Mail::to($email)->send(new OtpMail($otpCode, $userName));
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Verification code sent successfully to your email.',
+                'data' => [
+                    'email' => $email,
+                    'expires_in' => 300
+                ]
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to send verification code. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function verifyResetOtp(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+                'otp' => 'required|string|size:6',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 422);
+            }
+
+            $email = $request->email;
+            $otpCode = $request->otp;
+
+            // Find valid OTP in forgot password table
+            $otp = OtpForgotPass::where('email', $email)
+                ->where('otp', $otpCode)
+                ->where('is_used', false)
+                ->where('expires_at', '>', now())
+                ->first();
+
+            if (!$otp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid or expired OTP code.'
+                ], 400);
+            }
+
+            // Mark OTP as used (but don't delete it yet, we need it for password reset)
+            $otp->is_used = true;
+            $otp->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'OTP verified successfully. You can now reset your password.'
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'OTP verification failed. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function resetPassword(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+                'password' => 'required|string|min:8|confirmed',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 422);
+            }
+
+            $email = $request->email;
+
+            // Check if there's a recently verified OTP in forgot password table (within last 10 minutes)
+            $recentOtp = OtpForgotPass::where('email', $email)
+                ->where('is_used', true)
+                ->where('expires_at', '>', now()->subMinutes(10))
+                ->orderBy('created_at', 'desc')
+                ->first();
+
+            if (!$recentOtp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Please verify OTP first or OTP session has expired.'
+                ], 400);
+            }
+
+            // Find account
+            $account = Account::where('email', $email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Account not found.'
+                ], 404);
+            }
+
+            // Update password (the Account model will automatically hash it via setPasswordAttribute)
+            $account->password = $request->password;
+            $account->save();
+
+            // Delete all OTPs for this email from forgot password table
+            OtpForgotPass::where('email', $email)->delete();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Password reset successfully. You can now login with your new password.'
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Password reset failed. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    // Admin Forgot Password Methods
+    public function forgotPasswordAdmin(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 422);
+            }
+
+            $email = $request->email;
+
+            // Check if account exists in Account table
+            $account = Account::where('email', $email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No account found with this email address.'
+                ], 404);
+            }
+
+            // Check if user has admin role
+            if ($account->user_type !== 'admin') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No account found with this email address.'
+                ], 404);
+            }
+
+            // Invalidate any existing OTPs for this email in forgot password table
+            OtpForgotPass::where('email', $email)
+                ->where('is_used', false)
+                ->update(['is_used' => true]);
+
+            // Generate 6-digit OTP
+            $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+
+            // Store OTP in forgot password table (expires in 5 minutes)
+            OtpForgotPass::create([
+                'email' => $email,
+                'otp' => $otpCode,
+                'expires_at' => now()->addMinutes(5),
+                'is_used' => false
+            ]);
+
+            // Send OTP via email
+            $userName = $account->first_name . ' ' . $account->last_name;
+            Mail::to($email)->send(new OtpMail($otpCode, $userName));
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Verification code sent successfully to your email.',
+                'data' => [
+                    'email' => $email,
+                    'expires_in' => 300
+                ]
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to send verification code. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function verifyResetOtpAdmin(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+                'otp' => 'required|string|size:6',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 422);
+            }
+
+            $email = $request->email;
+            $otpCode = $request->otp;
+
+            // Find valid OTP in forgot password table
+            $otp = OtpForgotPass::where('email', $email)
+                ->where('otp', $otpCode)
+                ->where('is_used', false)
+                ->where('expires_at', '>', now())
+                ->first();
+
+            if (!$otp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid or expired OTP code.'
+                ], 400);
+            }
+
+            // Mark OTP as used (but don't delete it yet, we need it for password reset)
+            $otp->is_used = true;
+            $otp->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'OTP verified successfully. You can now reset your password.'
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'OTP verification failed. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function resetPasswordAdmin(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+                'password' => 'required|string|min:8|confirmed',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 422);
+            }
+
+            $email = $request->email;
+
+            // Check if there's a recently verified OTP in forgot password table (within last 10 minutes)
+            $recentOtp = OtpForgotPass::where('email', $email)
+                ->where('is_used', true)
+                ->where('expires_at', '>', now()->subMinutes(10))
+                ->orderBy('created_at', 'desc')
+                ->first();
+
+            if (!$recentOtp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Please verify OTP first or OTP session has expired.'
+                ], 400);
+            }
+
+            // Find account
+            $account = Account::where('email', $email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Account not found.'
+                ], 404);
+            }
+
+            // Update password (the Account model will automatically hash it via setPasswordAttribute)
+            $account->password = $request->password;
+            $account->save();
+
+            // Delete all OTPs for this email from forgot password table
+            OtpForgotPass::where('email', $email)->delete();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Password reset successfully. You can now login with your new password.'
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Password reset failed. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function forgotPasswordSuperuser(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 422);
+            }
+
+            $email = $request->email;
+
+            // Check if account exists and has warden role
+            $account = Account::where('email', $email)->first();
+
+            if (!$account || $account->user_type !== 'warden') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid email or password'
+                ], 401);
+            }
+
+            // Invalidate any existing OTPs for this email in forgot password table
+            OtpForgotPass::where('email', $email)
+                ->where('is_used', false)
+                ->update(['is_used' => true]);
+
+            // Generate 6-digit OTP
+            $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+
+            // Store OTP in forgot password table
+            OtpForgotPass::create([
+                'email' => $email,
+                'otp' => $otpCode,
+                'expires_at' => now()->addMinutes(5),
+                'is_used' => false
+            ]);
+
+            // Send OTP via email
+            $userName = $account->first_name . ' ' . $account->last_name;
+            Mail::to($email)->send(new OtpMail($otpCode, $userName));
+
+            return response()->json([
+                'success' => true,
+                'message' => 'OTP has been sent to your email. Please check your inbox.'
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to send OTP. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function verifyResetOtpSuperuser(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+                'otp' => 'required|string|size:6',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 422);
+            }
+
+            $email = $request->email;
+            $otpCode = $request->otp;
+
+            // Find valid OTP in forgot password table
+            $otp = OtpForgotPass::where('email', $email)
+                ->where('otp', $otpCode)
+                ->where('is_used', false)
+                ->where('expires_at', '>', now())
+                ->first();
+
+            if (!$otp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid or expired OTP code.'
+                ], 401);
+            }
+
+            // Mark OTP as used
+            $otp->is_used = true;
+            $otp->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'OTP verified successfully. You can now reset your password.'
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'OTP verification failed. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function resetPasswordSuperuser(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+                'password' => 'required|string|min:8|confirmed',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 422);
+            }
+
+            $email = $request->email;
+
+            // Verify there's a recent verified OTP (within last 10 minutes from creation)
+            $recentOtp = OtpForgotPass::where('email', $email)
+                ->where('is_used', true)
+                ->where('created_at', '>', now()->subMinutes(10))
+                ->orderBy('created_at', 'desc')
+                ->first();
+
+            if (!$recentOtp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Please verify OTP first or OTP session has expired.'
+                ], 400);
+            }
+
+            // Find account
+            $account = Account::where('email', $email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Account not found.'
+                ], 404);
+            }
+
+            // Update password (the Account model will automatically hash it via setPasswordAttribute)
+            $account->password = $request->password;
+            $account->save();
+
+            // Delete all OTPs for this email from forgot password table
+            OtpForgotPass::where('email', $email)->delete();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Password reset successfully. You can now login with your new password.'
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Password reset failed. Please try again.',
                 'error' => $e->getMessage()
             ], 500);
         }

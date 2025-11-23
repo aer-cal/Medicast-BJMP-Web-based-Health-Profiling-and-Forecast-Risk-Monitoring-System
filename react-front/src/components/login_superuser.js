@@ -17,6 +17,19 @@ function LoginSuperuser() {
   const [otpError, setOtpError] = useState('');
   const [isVerifying, setIsVerifying] = useState(false);
   const [resendTimer, setResendTimer] = useState(0);
+  const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
+  const [forgotPasswordEmail, setForgotPasswordEmail] = useState('');
+  const [forgotPasswordError, setForgotPasswordError] = useState('');
+  const [isSendingOtp, setIsSendingOtp] = useState(false);
+  const [showResetPasswordModal, setShowResetPasswordModal] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [resetPasswordError, setResetPasswordError] = useState('');
+  const [isResettingPassword, setIsResettingPassword] = useState(false);
+  const [generalError, setGeneralError] = useState('');
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
 
   const handleInputChange = (e) => {
@@ -149,14 +162,20 @@ function LoginSuperuser() {
     setIsVerifying(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/verify-otp-superuser', {
+      // Check if this is for forgot password flow
+      const isForgotPassword = forgotPasswordEmail !== '';
+      const endpoint = isForgotPassword 
+        ? 'http://localhost:8000/api/auth/verify-reset-otp-superuser'
+        : 'http://localhost:8000/api/auth/verify-otp-superuser';
+      
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
         },
         body: JSON.stringify({
-          email: formData.email,
+          email: isForgotPassword ? forgotPasswordEmail : formData.email,
           otp: otpCode,
           remember: formData.remember
         })
@@ -165,15 +184,22 @@ function LoginSuperuser() {
       const data = await response.json();
 
       if (response.ok) {
-        // Store user data with role
-        const userData = {
-          ...data.data,
-          role: 'superuser'
-        };
-        localStorage.setItem('user', JSON.stringify(userData));
-        
-        // Redirect to warden homepage
-        navigate('/su-homepage');
+        if (isForgotPassword) {
+          // For forgot password, move to reset password modal
+          setShowOtpModal(false);
+          setShowResetPasswordModal(true);
+          setOtp(['', '', '', '', '', '']);
+        } else {
+          // Store user data with role
+          const userData = {
+            ...data.data,
+            role: 'superuser'
+          };
+          localStorage.setItem('user', JSON.stringify(userData));
+          
+          // Redirect to warden homepage
+          navigate('/su-homepage');
+        }
       } else {
         setOtpError(data.message || 'Invalid OTP code. Please try again.');
         setOtp(['', '', '', '', '', '']);
@@ -194,16 +220,23 @@ function LoginSuperuser() {
     setIsLoading(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/send-otp-superuser', {
+      // Check if this is for forgot password flow
+      const isForgotPassword = forgotPasswordEmail !== '';
+      const endpoint = isForgotPassword
+        ? 'http://localhost:8000/api/auth/forgot-password-superuser'
+        : 'http://localhost:8000/api/auth/send-otp-superuser';
+      
+      const requestBody = isForgotPassword
+        ? { email: forgotPasswordEmail }
+        : { email: formData.email, password: formData.password };
+      
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
         },
-        body: JSON.stringify({
-          email: formData.email,
-          password: formData.password
-        })
+        body: JSON.stringify(requestBody)
       });
 
       const data = await response.json();
@@ -230,11 +263,129 @@ function LoginSuperuser() {
     setOtp(['', '', '', '', '', '']);
     setOtpError('');
     setResendTimer(0);
+    // Reset forgot password email when closing OTP modal
+    if (forgotPasswordEmail) {
+      setForgotPasswordEmail('');
+    }
   };
 
   const handleForgotPassword = () => {
-    // Navigate to forgot password page or show modal
-    console.log('Forgot password clicked');
+    setShowForgotPasswordModal(true);
+    setForgotPasswordEmail('');
+    setForgotPasswordError('');
+  };
+
+  const handleSendForgotPasswordOtp = async () => {
+    if (!forgotPasswordEmail.trim()) {
+      setForgotPasswordError('Email is required');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(forgotPasswordEmail)) {
+      setForgotPasswordError('Please enter a valid email address');
+      return;
+    }
+
+    setIsSendingOtp(true);
+    setForgotPasswordError('');
+
+    try {
+      const response = await fetch('http://localhost:8000/api/auth/forgot-password-superuser', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({ email: forgotPasswordEmail })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setShowForgotPasswordModal(false);
+        setShowOtpModal(true);
+        setResendTimer(300);
+        setOtp(['', '', '', '', '', '']);
+        setOtpError('');
+      } else {
+        setForgotPasswordError(data.message || 'Failed to send OTP. Please try again.');
+      }
+    } catch (error) {
+      console.error('Send OTP error:', error);
+      setForgotPasswordError('Failed to send OTP. Please check your connection and try again.');
+    } finally {
+      setIsSendingOtp(false);
+    }
+  };
+
+  const handleResetPassword = async () => {
+    if (!newPassword) {
+      setResetPasswordError('New password is required');
+      return;
+    }
+
+    if (newPassword.length < 8) {
+      setResetPasswordError('Password must be at least 8 characters long');
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setResetPasswordError('Passwords do not match');
+      return;
+    }
+
+    setIsResettingPassword(true);
+    setResetPasswordError('');
+
+    try {
+      const response = await fetch('http://localhost:8000/api/auth/reset-password-superuser', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          email: forgotPasswordEmail,
+          password: newPassword,
+          password_confirmation: confirmPassword
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setShowResetPasswordModal(false);
+        setForgotPasswordEmail('');
+        setNewPassword('');
+        setConfirmPassword('');
+        setGeneralError('');
+        setShowSuccessModal(true);
+      } else {
+        setResetPasswordError(data.message || 'Failed to reset password. Please try again.');
+      }
+    } catch (error) {
+      console.error('Reset password error:', error);
+      setResetPasswordError('Failed to reset password. Please check your connection and try again.');
+    } finally {
+      setIsResettingPassword(false);
+    }
+  };
+
+  const handleCloseForgotPasswordModal = () => {
+    setShowForgotPasswordModal(false);
+    setForgotPasswordEmail('');
+    setForgotPasswordError('');
+  };
+
+  const handleCloseResetPasswordModal = () => {
+    setShowResetPasswordModal(false);
+    setNewPassword('');
+    setConfirmPassword('');
+    setResetPasswordError('');
+    setShowNewPassword(false);
+    setShowConfirmPassword(false);
+    setForgotPasswordEmail('');
   };
 
   return (
@@ -384,9 +535,14 @@ function LoginSuperuser() {
             </div>
             
             <div className={styles.otpModalContent}>
+              {generalError && (
+                <div className={`${styles.errorMessage} ${styles.generalError}`}>
+                  {generalError}
+                </div>
+              )}
               <p className={styles.otpInstruction}>
                 We've sent a 6-digit verification code to<br />
-                <strong>{formData.email}</strong>
+                <strong>{forgotPasswordEmail || formData.email}</strong>
               </p>
 
               <div className={styles.otpInputContainer}>
@@ -437,6 +593,204 @@ function LoginSuperuser() {
                   {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Resend Code'}
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Forgot Password Modal */}
+      {showForgotPasswordModal && (
+        <div className={styles.otpModalOverlay}>
+          <div className={styles.otpModal}>
+            <div className={styles.otpModalHeader}>
+              <h2>Reset Password</h2>
+              <button 
+                className={styles.closeModalBtn}
+                onClick={handleCloseForgotPasswordModal}
+                disabled={isSendingOtp}
+              >
+                ✕
+              </button>
+            </div>
+            
+            <div className={styles.otpModalContent}>
+              {forgotPasswordError && (
+                <div className={`${styles.errorMessage} ${styles.generalError}`}>
+                  {forgotPasswordError}
+                </div>
+              )}
+              <p className={styles.otpInstruction}>
+                Enter your email address and we'll send you a verification code to reset your password.
+              </p>
+
+              <div className={styles.formGroup}>
+                <input
+                  type="email"
+                  value={forgotPasswordEmail}
+                  onChange={(e) => {
+                    setForgotPasswordEmail(e.target.value);
+                    setForgotPasswordError('');
+                  }}
+                  placeholder="Enter your email address"
+                  className={styles.otpInput}
+                  disabled={isSendingOtp}
+                  autoComplete="email"
+                  style={{ width: '100%', height: '50px', fontSize: '16px', textAlign: 'left', padding: '0 16px' }}
+                />
+              </div>
+
+              <button 
+                className={`${styles.verifyBtn} ${isSendingOtp ? styles.loading : ''}`}
+                onClick={handleSendForgotPasswordOtp}
+                disabled={isSendingOtp}
+              >
+                {isSendingOtp ? 'Sending...' : 'Send Verification Code'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Reset Password Modal */}
+      {showResetPasswordModal && (
+        <div className={styles.otpModalOverlay}>
+          <div className={styles.otpModal}>
+            <div className={styles.otpModalHeader}>
+              <h2>Create New Password</h2>
+              <button 
+                className={styles.closeModalBtn}
+                onClick={handleCloseResetPasswordModal}
+                disabled={isResettingPassword}
+              >
+                ✕
+              </button>
+            </div>
+            
+            <div className={styles.otpModalContent}>
+              {resetPasswordError && (
+                <div className={`${styles.errorMessage} ${styles.generalError}`}>
+                  {resetPasswordError}
+                </div>
+              )}
+              <p className={styles.otpInstruction}>
+                Enter your new password below.
+              </p>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="new-password" style={{ color: '#f1f5f9', fontSize: '0.9rem', fontWeight: '600', marginBottom: '8px' }}>New Password</label>
+                <div className={styles.passwordInputContainer}>
+                  <input
+                    type={showNewPassword ? "text" : "password"}
+                    id="new-password"
+                    value={newPassword}
+                    onChange={(e) => {
+                      setNewPassword(e.target.value);
+                      setResetPasswordError('');
+                    }}
+                    placeholder="Enter new password"
+                    disabled={isResettingPassword}
+                    autoComplete="new-password"
+                    style={{ width: '100%', background: 'rgba(15, 23, 42, 0.8)', border: '2px solid rgba(59, 130, 246, 0.2)', borderRadius: '12px', padding: '14px 50px 14px 16px', color: '#ffffff', fontSize: '1rem' }}
+                  />
+                  <button
+                    type="button"
+                    className={styles.passwordToggle}
+                    onClick={() => setShowNewPassword(!showNewPassword)}
+                    style={{ right: '14px' }}
+                  >
+                    {showNewPassword ? (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.88 9.88C10.1546 9.58525 10.4859 9.34884 10.8538 9.18488C11.2218 9.02091 11.6191 8.93274 12.0219 8.92563C12.4247 8.91853 12.8248 8.99262 13.1984 9.14351C13.5719 9.29439 13.9113 9.51897 14.1962 9.80385C14.4811 10.0887 14.7056 10.4281 14.8565 10.8016C15.0074 11.1752 15.0815 11.5753 15.0744 11.9781C15.0673 12.3809 14.9791 12.7782 14.8151 13.1462C14.6512 13.5141 14.4148 13.8454 14.12 14.12M9.88 9.88L14.12 14.12M9.88 9.88L3 3M14.12 14.12L21 21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        <path d="M9.9 4.24C10.5883 4.0789 11.2931 3.99836 12 4C19 4 23 12 23 12C22.393 13.1356 21.6691 14.2048 20.84 15.19L17.94 17.94C16.2306 19.243 14.1491 19.9649 12 20C5 20 1 12 1 12C2.24389 9.68192 4.23086 7.65663 6.69 6.31L9.9 4.24Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    ) : (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5"/>
+                      </svg>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <div className={styles.formGroup}>
+                <label htmlFor="confirm-password" style={{ color: '#f1f5f9', fontSize: '0.9rem', fontWeight: '600', marginBottom: '8px' }}>Confirm Password</label>
+                <div className={styles.passwordInputContainer}>
+                  <input
+                    type={showConfirmPassword ? "text" : "password"}
+                    id="confirm-password"
+                    value={confirmPassword}
+                    onChange={(e) => {
+                      setConfirmPassword(e.target.value);
+                      setResetPasswordError('');
+                    }}
+                    placeholder="Confirm new password"
+                    disabled={isResettingPassword}
+                    autoComplete="new-password"
+                    style={{ width: '100%', background: 'rgba(15, 23, 42, 0.8)', border: '2px solid rgba(59, 130, 246, 0.2)', borderRadius: '12px', padding: '14px 50px 14px 16px', color: '#ffffff', fontSize: '1rem' }}
+                  />
+                  <button
+                    type="button"
+                    className={styles.passwordToggle}
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    style={{ right: '14px' }}
+                  >
+                    {showConfirmPassword ? (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.88 9.88C10.1546 9.58525 10.4859 9.34884 10.8538 9.18488C11.2218 9.02091 11.6191 8.93274 12.0219 8.92563C12.4247 8.91853 12.8248 8.99262 13.1984 9.14351C13.5719 9.29439 13.9113 9.51897 14.1962 9.80385C14.4811 10.0887 14.7056 10.4281 14.8565 10.8016C15.0074 11.1752 15.0815 11.5753 15.0744 11.9781C15.0673 12.3809 14.9791 12.7782 14.8151 13.1462C14.6512 13.5141 14.4148 13.8454 14.12 14.12M9.88 9.88L14.12 14.12M9.88 9.88L3 3M14.12 14.12L21 21" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        <path d="M9.9 4.24C10.5883 4.0789 11.2931 3.99836 12 4C19 4 23 12 23 12C22.393 13.1356 21.6691 14.2048 20.84 15.19L17.94 17.94C16.2306 19.243 14.1491 19.9649 12 20C5 20 1 12 1 12C2.24389 9.68192 4.23086 7.65663 6.69 6.31L9.9 4.24Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    ) : (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5"/>
+                      </svg>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <button 
+                className={`${styles.verifyBtn} ${isResettingPassword ? styles.loading : ''}`}
+                onClick={handleResetPassword}
+                disabled={isResettingPassword}
+              >
+                {isResettingPassword ? 'Resetting...' : 'Reset Password'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Success Modal */}
+      {showSuccessModal && (
+        <div className={styles.otpModalOverlay}>
+          <div className={styles.otpModal}>
+            <div className={styles.otpModalHeader}>
+              <h2>Password Reset Successful</h2>
+            </div>
+            
+            <div className={styles.otpModalContent}>
+              <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ margin: '0 auto' }}>
+                  <circle cx="12" cy="12" r="10" stroke="#22c55e" strokeWidth="2" fill="rgba(34, 197, 94, 0.1)"/>
+                  <path d="M8 12L11 15L16 9" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <p className={styles.otpInstruction} style={{ fontSize: '16px', marginBottom: '24px' }}>
+                Your password has been reset successfully!<br />
+                You can now login with your new password.
+              </p>
+
+              <button 
+                className={styles.verifyBtn}
+                onClick={() => {
+                  setShowSuccessModal(false);
+                  setErrors({});
+                }}
+              >
+                OK
+              </button>
             </div>
           </div>
         </div>
