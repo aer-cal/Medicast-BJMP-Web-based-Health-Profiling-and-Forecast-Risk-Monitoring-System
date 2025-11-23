@@ -24,6 +24,19 @@ function PdlCellUpdate() {
     cellId: ''
   });
 
+  // Pagination constants
+  const ITEMS_PER_PAGE = 10;
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = Math.ceil(searchResults.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = startIndex + ITEMS_PER_PAGE;
+  const currentPageData = searchResults.slice(startIndex, endIndex);
+
+  // Reset to page 1 when search results change
+  React.useEffect(() => {
+    setCurrentPage(1);
+  }, [searchResults]);
+
   // Helper function to calculate age from date of birth
   const calculateAge = (dateOfBirth) => {
     if (!dateOfBirth) return 'N/A';
@@ -101,6 +114,11 @@ function PdlCellUpdate() {
     localStorage.clear();
     sessionStorage.clear();
     navigate('/login');
+  };
+
+  const formatDate = (date) => {
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    return date.toLocaleDateString('en-US', options);
   };
 
   // Close dropdown when clicking outside
@@ -212,7 +230,7 @@ function PdlCellUpdate() {
         <div className={styles.headerRight}>
           <div className={styles.systemInfo}>
             <div className={styles.systemTime}>{currentTime.toLocaleTimeString()}</div>
-            <div className={styles.systemUser}>Administrator</div>
+            <div className={styles.systemUser}>{formatDate(currentTime)}</div>
           </div>
           <div className={styles.profileSection}>
             <div className={styles.profileIcon} onClick={toggleDropdown}>
@@ -466,7 +484,7 @@ function PdlCellUpdate() {
                   </tr>
                 </thead>
                 <tbody>
-                  {searchResults.map((record, index) => (
+                  {currentPageData.map((record, index) => (
                     <tr key={index} className={styles.tableRow}>
                       <td className={styles.tableCell}>
                         <span className={`${styles.cellBadge} ${record.cell ? styles.cellBadgeAssigned : styles.cellBadgeUnassigned}`}>
@@ -507,6 +525,43 @@ function PdlCellUpdate() {
                 </tbody>
               </table>
             </div>
+
+            {/* Pagination Controls */}
+            {totalPages > 1 && (
+              <div className={styles.paginationContainer}>
+                <button
+                  className={styles.paginationButton}
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  disabled={currentPage === 1}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Previous
+                </button>
+
+                <div className={styles.paginationInfo}>
+                  <span className={styles.paginationText}>
+                    Page <strong>{currentPage}</strong> of <strong>{totalPages}</strong>
+                  </span>
+                  <span className={styles.paginationDivider}>•</span>
+                  <span className={styles.paginationText}>
+                    Showing <strong>{startIndex + 1}</strong> to <strong>{Math.min(endIndex, searchResults.length)}</strong> of <strong>{searchResults.length}</strong> records
+                  </span>
+                </div>
+
+                <button
+                  className={styles.paginationButton}
+                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                  disabled={currentPage === totalPages}
+                >
+                  Next
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            )}
           </div>
         )}
 

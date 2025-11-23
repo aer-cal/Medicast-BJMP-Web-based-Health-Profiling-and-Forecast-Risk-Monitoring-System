@@ -25,6 +25,18 @@ function PdlHealthRecordSearch() {
     akaNickname: ''
   });
 
+  // Pagination constants
+  const ITEMS_PER_PAGE = 10;
+  const totalPages = Math.ceil(searchResults.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = startIndex + ITEMS_PER_PAGE;
+  const currentPageData = searchResults.slice(startIndex, endIndex);
+
+  // Reset to page 1 when search results change
+  React.useEffect(() => {
+    setCurrentPage(1);
+  }, [searchResults]);
+
   // Helper function to calculate age from date of birth
   const calculateAge = (dateOfBirth) => {
     if (!dateOfBirth) return 'N/A';
@@ -1196,7 +1208,7 @@ function PdlHealthRecordSearch() {
                   </tr>
                 </thead>
                 <tbody>
-                  {searchResults.map((record, index) => (
+                  {currentPageData.map((record, index) => (
                     <tr key={record.id} className={pdlSearchStyles.tableRow}>
                       <td className={pdlSearchStyles.tableCell}>
                         <span className={`${pdlSearchStyles.cellBadge} ${record.cell ? pdlSearchStyles.cellBadgeAssigned : pdlSearchStyles.cellBadgeUnassigned}`}>
@@ -1249,6 +1261,43 @@ function PdlHealthRecordSearch() {
                 </tbody>
               </table>
             </div>
+
+            {/* Pagination Controls */}
+            {totalPages > 1 && (
+              <div className={pdlSearchStyles.paginationContainer}>
+                <button
+                  className={pdlSearchStyles.paginationButton}
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  disabled={currentPage === 1}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Previous
+                </button>
+
+                <div className={pdlSearchStyles.paginationInfo}>
+                  <span className={pdlSearchStyles.paginationText}>
+                    Page <strong>{currentPage}</strong> of <strong>{totalPages}</strong>
+                  </span>
+                  <span className={pdlSearchStyles.paginationDivider}>•</span>
+                  <span className={pdlSearchStyles.paginationText}>
+                    Showing <strong>{startIndex + 1}</strong> to <strong>{Math.min(endIndex, searchResults.length)}</strong> of <strong>{searchResults.length}</strong> records
+                  </span>
+                </div>
+
+                <button
+                  className={pdlSearchStyles.paginationButton}
+                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                  disabled={currentPage === totalPages}
+                >
+                  Next
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}

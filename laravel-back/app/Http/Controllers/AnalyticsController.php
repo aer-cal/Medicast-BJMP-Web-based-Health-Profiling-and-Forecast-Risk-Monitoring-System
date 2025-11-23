@@ -608,6 +608,55 @@ class AnalyticsController extends Controller
     }
 
     /**
+     * Get total count of unassigned PDLs (hr_info rows where cell_id is NULL)
+     */
+    public function getUnassignedPdlsCount()
+    {
+        try {
+            $query = HrInfo::whereNull('cell_id');
+            $totalRecords = $query->count();
+
+            // Time based stats
+            $todayRecords = (clone $query)->whereDate('created_at', Carbon::today())->count();
+            $thisWeekRecords = (clone $query)->whereBetween('created_at', [
+                Carbon::now()->startOfWeek(),
+                Carbon::now()->endOfWeek()
+            ])->count();
+            $thisMonthRecords = (clone $query)->whereBetween('created_at', [
+                Carbon::now()->startOfMonth(),
+                Carbon::now()->endOfMonth()
+            ])->count();
+            $lastMonthRecords = (clone $query)->whereBetween('created_at', [
+                Carbon::now()->subMonth()->startOfMonth(),
+                Carbon::now()->subMonth()->endOfMonth()
+            ])->count();
+
+            $growthTrend = $lastMonthRecords > 0 ?
+                round((($thisMonthRecords - $lastMonthRecords) / $lastMonthRecords) * 100, 1) : 0;
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'total' => $totalRecords,
+                    'today' => $todayRecords,
+                    'thisWeek' => $thisWeekRecords,
+                    'thisMonth' => $thisMonthRecords,
+                    'lastMonth' => $lastMonthRecords,
+                    'growthTrend' => $growthTrend,
+                    'trendDirection' => $growthTrend >= 0 ? 'positive' : 'negative'
+                ],
+                'message' => "Successfully retrieved unassigned PDLs count: {$totalRecords} total unassigned"
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Failed to fetch unassigned PDLs count',
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
      * Get total count of all consultations in health_consult table
      */
     public function getDailyConsultationCount()

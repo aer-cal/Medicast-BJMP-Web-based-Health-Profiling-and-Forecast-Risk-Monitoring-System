@@ -651,6 +651,7 @@ body::before {
 .kpi-card.quaternary { border-left: 4px solid #f59e0b; }
 .kpi-card.quinary { border-left: 4px solid #ef4444; }
 .kpi-card.senary { border-left: 4px solid #06b6d4; }
+.kpi-card.unassigned { border-left: 4px solid #ec4899; }
 
 .kpi-header {
   display: flex;
@@ -696,6 +697,11 @@ body::before {
 
 .kpi-card.senary .kpi-icon {
   background: linear-gradient(135deg, #06b6d4, #0891b2);
+  color: white;
+}
+
+.kpi-card.unassigned .kpi-icon {
+  background: linear-gradient(135deg, #ec4899, #db2777);
   color: white;
 }
 

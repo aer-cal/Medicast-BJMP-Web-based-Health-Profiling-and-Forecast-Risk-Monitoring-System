@@ -12,8 +12,10 @@ import ConsultSearch from './components/consult_seach';
 import Login from './components/login';
 import LoginAdmin from './components/login_admin';
 import LoginSuperuser from './components/login_superuser';
+import LoginJO from './components/login_jo';
 import SuHomepage from './components/su_homepage'; // SU Homepage component
 import SaHomepage from './components/sa_homepage'; // SA Homepage component
+import JoHomepage from './components/jo_homepage'; // JO Homepage component
 import ProtectedRoute from './components/ProtectedRoute'; // Route protection
 import analyticsService from './services/analyticsService';
 
@@ -35,7 +37,8 @@ function FrontPage() {
     generalDormitoryCount: null,
     isolationCount: null,
     hospitalCount: null,
-    dailyConsultationCount: null
+    dailyConsultationCount: null,
+    unassignedPdlCount: null
   });
   const [loading, setLoading] = React.useState(true);
 
@@ -116,6 +119,13 @@ function FrontPage() {
             setAnalyticsData(prev => ({ ...prev, hospitalCount }));
           } catch (error) {
             console.warn('Failed to load hospital count:', error);
+          }
+
+          try {
+            const unassignedPdlCount = await analyticsService.getUnassignedPdlCount();
+            setAnalyticsData(prev => ({ ...prev, unassignedPdlCount }));
+          } catch (error) {
+            console.warn('Failed to load unassigned PDLs count:', error);
           }
         };
         
@@ -588,6 +598,51 @@ function FrontPage() {
                 </div>
               </div>
             </div>
+
+            {/* Unassigned PDLs Card */}
+            <div className="kpi-card unassigned">
+              <div className="kpi-header">
+                <div className="kpi-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 4H20V20H4V4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M8 8H16V10H8V8Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M8 12H13V14H8V12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M8 16H11V18H8V16Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <div className="kpi-trend">
+                  <span className={`trend-value ${
+                    (analyticsData.unassignedPdlCount?.data?.trendDirection) || 'neutral'
+                  }`}>
+                    {
+                      analyticsData.unassignedPdlCount?.data?.growthTrend !== undefined ?
+                        (analyticsData.unassignedPdlCount.data.growthTrend >= 0 ? '+' : '') + analyticsData.unassignedPdlCount.data.growthTrend :
+                        '0'
+                    }%
+                  </span>
+                </div>
+              </div>
+              <div className="kpi-content">
+                <div className="kpi-value">
+                  {loading ? '...' :
+                    analyticsData.unassignedPdlCount?.data?.total || 0
+                  }
+                </div>
+                <div className="kpi-label">Unassigned PDLs</div>
+                <div className="kpi-sublabel">
+                  {loading ? 'Loading...' :
+                    analyticsData.unassignedPdlCount?.data ?
+                      `Total PDLs without assigned cell (${analyticsData.unassignedPdlCount.data.thisMonth} this month)` :
+                      'Cell assignment pending'
+                  }
+                </div>
+              </div>
+              <div className="kpi-chart">
+                <div className="mini-chart">
+                  <div className="chart-line" style={{background: 'linear-gradient(90deg, rgba(236,72,153,0.3) 0%, rgba(236,72,153,1) 100%)'}}></div>
+                </div>
+              </div>
+            </div>
               </>
             )}
           </div>
@@ -786,6 +841,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/login-admin" element={<LoginAdmin />} />
         <Route path="/login-superuser" element={<LoginSuperuser />} />
+        <Route path="/login-jailofficers" element={<LoginJO />} />
 
         {/* Superuser ONLY Routes - Only superusers can access */}
         <Route 
@@ -803,6 +859,16 @@ function App() {
           element={
             <ProtectedRoute requiredRole="admin" redirectTo="/login-admin">
               <SaHomepage />
+            </ProtectedRoute>
+          } 
+        />
+
+        {/* Jail Officer ONLY Routes - Only jail officers can access */}
+        <Route 
+          path="/jo-homepage" 
+          element={
+            <ProtectedRoute requiredRole="jail_officer" redirectTo="/login-jailofficers">
+              <JoHomepage />
             </ProtectedRoute>
           } 
         />

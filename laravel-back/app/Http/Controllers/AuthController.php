@@ -1620,4 +1620,366 @@ class AuthController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * Send OTP for jail officer login
+     */
+    public function sendOtpJO(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|string|email',
+                'password' => 'required|string',
+                'user_type' => 'required|string'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 400);
+            }
+
+            $account = Account::where('email', $request->email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid email or password'
+                ], 401);
+            }
+
+            if (!Hash::check($request->password, $account->password)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid email or password'
+                ], 401);
+            }
+
+            // Validate user type is jail_officer
+            if ($account->user_type !== 'jail_officer') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid email or password'
+                ], 401);
+            }
+
+            // Invalidate previous OTPs
+            Otp::where('email', $request->email)
+                ->where('is_used', false)
+                ->update(['is_used' => true]);
+
+            // Generate new OTP
+            $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+
+            Otp::create([
+                'email' => $request->email,
+                'otp' => $otpCode,
+                'expires_at' => now()->addMinutes(5),
+                'is_used' => false
+            ]);
+
+            $userName = $account->full_name;
+            Mail::to($request->email)->send(new OtpMail($otpCode, $userName));
+
+            return response()->json([
+                'success' => true,
+                'message' => 'OTP sent successfully to your email',
+                'data' => [
+                    'email' => $request->email,
+                    'expires_in' => 300
+                ]
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to send OTP. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Verify OTP and complete jail officer login
+     */
+    public function verifyOtpJO(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|string|email',
+                'otp' => 'required|string|size:6'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 400);
+            }
+
+            $otp = Otp::where('email', $request->email)
+                ->where('otp', $request->otp)
+                ->where('is_used', false)
+                ->latest()
+                ->first();
+
+            if (!$otp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid OTP code'
+                ], 401);
+            }
+
+            if (now()->greaterThan($otp->expires_at)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'OTP has expired. Please request a new one.'
+                ], 401);
+            }
+
+            $account = Account::where('email', $request->email)->first();
+
+            if (!$account || $account->user_type !== 'jail_officer') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid account'
+                ], 401);
+            }
+
+            // Mark OTP as used
+            $otp->is_used = true;
+            $otp->save();
+
+            // Generate token
+            $token = bin2hex(random_bytes(32));
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Login successful',
+                'data' => [
+                    'id' => $account->id,
+                    'first_name' => $account->first_name,
+                    'middle_name' => $account->middle_name,
+                    'last_name' => $account->last_name,
+                    'email' => $account->email,
+                    'user_type' => $account->user_type,
+                    'role' => 'jail_officer',
+                    'full_name' => $account->full_name,
+                    'token' => $token
+                ]
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'OTP verification failed. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Send forgot password OTP for jail officer
+     */
+    public function forgotPasswordJO(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|string|email'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 400);
+            }
+
+            $account = Account::where('email', $request->email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No account found with this email address'
+                ], 404);
+            }
+
+            // Validate user type is jail_officer
+            if ($account->user_type !== 'jail_officer') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No jail officer account found with this email address'
+                ], 404);
+            }
+
+            // Invalidate previous OTPs for forgot password
+            OtpForgotPass::where('email', $request->email)
+                ->where('is_used', false)
+                ->update(['is_used' => true]);
+
+            // Generate new OTP
+            $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+
+            OtpForgotPass::create([
+                'email' => $request->email,
+                'otp' => $otpCode,
+                'expires_at' => now()->addMinutes(5),
+                'is_used' => false
+            ]);
+
+            $userName = $account->full_name;
+            Mail::to($request->email)->send(new OtpMail($otpCode, $userName));
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Password reset OTP sent successfully to your email',
+                'data' => [
+                    'email' => $request->email,
+                    'expires_in' => 300
+                ]
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to send OTP. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Verify reset OTP for jail officer
+     */
+    public function verifyResetOtpJO(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|string|email',
+                'otp' => 'required|string|size:6'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 400);
+            }
+
+            $otp = OtpForgotPass::where('email', $request->email)
+                ->where('otp', $request->otp)
+                ->where('is_used', false)
+                ->latest()
+                ->first();
+
+            if (!$otp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid OTP code'
+                ], 401);
+            }
+
+            if (now()->greaterThan($otp->expires_at)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'OTP has expired. Please request a new one.'
+                ], 401);
+            }
+
+            $account = Account::where('email', $request->email)->first();
+            
+            if (!$account || $account->user_type !== 'jail_officer') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid account'
+                ], 401);
+            }
+
+            // Mark OTP as used
+            $otp->is_used = true;
+            $otp->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'OTP verified successfully. You can now reset your password.'
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'OTP verification failed. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Reset password for jail officer
+     */
+    public function resetPasswordJO(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|string|email',
+                'password' => 'required|string|min:8|confirmed'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 400);
+            }
+
+            $email = $request->email;
+
+            // Verify OTP was verified within last 10 minutes
+            $recentOtp = OtpForgotPass::where('email', $email)
+                ->where('is_used', true)
+                ->where('updated_at', '>=', now()->subMinutes(10))
+                ->latest()
+                ->first();
+
+            if (!$recentOtp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'OTP verification expired. Please start the password reset process again.'
+                ], 401);
+            }
+
+            $account = Account::where('email', $email)->first();
+
+            if (!$account || $account->user_type !== 'jail_officer') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Account not found'
+                ], 404);
+            }
+
+            // Update password
+            $account->password = $request->password;
+            $account->save();
+
+            // Delete all OTPs for this email from forgot password table
+            OtpForgotPass::where('email', $email)->delete();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Password reset successfully. You can now login with your new password.'
+            ], 200);
+
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Password reset failed. Please try again.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
 }

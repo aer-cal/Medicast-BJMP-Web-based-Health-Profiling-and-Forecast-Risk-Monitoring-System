@@ -38,6 +38,11 @@ Route::post('auth/reset-password-admin', [AuthController::class, 'resetPasswordA
 Route::post('auth/forgot-password-superuser', [AuthController::class, 'forgotPasswordSuperuser']);
 Route::post('auth/verify-reset-otp-superuser', [AuthController::class, 'verifyResetOtpSuperuser']);
 Route::post('auth/reset-password-superuser', [AuthController::class, 'resetPasswordSuperuser']);
+Route::post('auth/send-otp-jo', [AuthController::class, 'sendOtpJO']);
+Route::post('auth/verify-otp-jo', [AuthController::class, 'verifyOtpJO']);
+Route::post('auth/forgot-password-jo', [AuthController::class, 'forgotPasswordJO']);
+Route::post('auth/verify-reset-otp-jo', [AuthController::class, 'verifyResetOtpJO']);
+Route::post('auth/reset-password-jo', [AuthController::class, 'resetPasswordJO']);
 
 // User management routes
 Route::get('users', [AuthController::class, 'getAllUsers']);
@@ -110,6 +115,7 @@ Route::prefix('analytics')->group(function () {
     Route::get('isolation-count', [AnalyticsController::class, 'getIsolationCount']);
     Route::get('hospital-count', [AnalyticsController::class, 'getHospitalCount']);
     Route::get('daily-consultation-count', [AnalyticsController::class, 'getDailyConsultationCount']);
+    Route::get('unassigned-pdls-count', [AnalyticsController::class, 'getUnassignedPdlsCount']);
 });
 
 // Route to serve stored images

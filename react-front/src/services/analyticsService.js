@@ -211,6 +211,22 @@ class AnalyticsService {
       throw error;
     }
   }
+
+  /**
+   * Fetch count of unassigned PDLs (hr_info rows with NULL cell_id)
+   */
+  async getUnassignedPdlCount() {
+    try {
+      const response = await fetch(`${API_BASE_URL}/analytics/unassigned-pdls-count`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch unassigned PDLs count');
+      }
+      return await response.json();
+    } catch (error) {
+      console.error('Error fetching unassigned PDLs count:', error);
+      throw error;
+    }
+  }
 }
 
 // Create and export instance

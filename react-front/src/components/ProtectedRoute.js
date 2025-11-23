@@ -19,6 +19,8 @@ const ProtectedRoute = ({ children, requiredRole, redirectTo }) => {
         return <Navigate to="/su-homepage" replace />;
       } else if (user.role === 'admin') {
         return <Navigate to="/sa-homepage" replace />;
+      } else if (user.role === 'jail_officer') {
+        return <Navigate to="/jo-homepage" replace />;
       } else {
         return <Navigate to={redirectTo} replace />;
       }
@@ -32,6 +34,10 @@ const ProtectedRoute = ({ children, requiredRole, redirectTo }) => {
     // Admins should only access their homepage  
     if (user.role === 'admin') {
       return <Navigate to="/sa-homepage" replace />;
+    }
+    // Jail officers should only access their homepage
+    if (user.role === 'jail_officer') {
+      return <Navigate to="/jo-homepage" replace />;
     }
   }
   
