@@ -18,6 +18,7 @@ function PdlHealthRecordSearch() {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [userData, setUserData] = useState(null);
+  const [remarksFilter, setRemarksFilter] = useState('not_archived');
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -25,17 +26,30 @@ function PdlHealthRecordSearch() {
     akaNickname: ''
   });
 
-  // Pagination constants
+  // Filtering & Pagination
   const ITEMS_PER_PAGE = 10;
-  const totalPages = Math.ceil(searchResults.length / ITEMS_PER_PAGE);
+  const filteredResults = React.useMemo(() => {
+    switch (remarksFilter) {
+      case 'all':
+        return searchResults;
+      case 'Release':
+      case 'Transfer':
+      case 'Death':
+        return searchResults.filter(r => (r.final_remarks || '').toLowerCase() === remarksFilter.toLowerCase());
+      case 'not_archived':
+      default:
+        return searchResults.filter(r => !r.final_remarks);
+    }
+  }, [searchResults, remarksFilter]);
+  const totalPages = Math.ceil(filteredResults.length / ITEMS_PER_PAGE);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = startIndex + ITEMS_PER_PAGE;
-  const currentPageData = searchResults.slice(startIndex, endIndex);
+  const currentPageData = filteredResults.slice(startIndex, endIndex);
 
-  // Reset to page 1 when search results change
+  // Reset to page 1 when search results or filter change
   React.useEffect(() => {
     setCurrentPage(1);
-  }, [searchResults]);
+  }, [searchResults, remarksFilter]);
 
   // Helper function to calculate age from date of birth
   const calculateAge = (dateOfBirth) => {
@@ -93,6 +107,11 @@ function PdlHealthRecordSearch() {
     localStorage.clear();
     sessionStorage.clear();
     navigate('/login');
+  };
+
+  const formatDate = (date) => {
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    return date.toLocaleDateString('en-US', options);
   };
 
   // Close dropdown when clicking outside
@@ -979,7 +998,7 @@ function PdlHealthRecordSearch() {
         <div className={pdlSearchStyles.headerRight}>
           <div className={pdlSearchStyles.systemInfo}>
             <div className={pdlSearchStyles.systemTime}>{currentTime.toLocaleTimeString()}</div>
-            <div className={pdlSearchStyles.systemUser}>Administrator</div>
+            <div className={pdlSearchStyles.systemUser}>{formatDate(currentTime)}</div>
           </div>
           <div className={pdlSearchStyles.profileSection}>
             <div className={pdlSearchStyles.profileIcon} onClick={toggleDropdown}>
@@ -1189,7 +1208,21 @@ function PdlHealthRecordSearch() {
             </div>
             <div className={pdlSearchStyles.resultsHeaderText}>
               <h3>Health Records Found</h3>
-              <p>{searchResults.length} record(s) found</p>
+              <p>Showing {filteredResults.length} of {searchResults.length} record(s)</p>
+            </div>
+            <div style={{ marginLeft: 'auto', minWidth: '220px' }}>
+              <select
+                className={pdlSearchStyles.searchInput}
+                value={remarksFilter}
+                onChange={(e) => setRemarksFilter(e.target.value)}
+                style={{ marginTop: 0 }}
+              >
+                <option value="not_archived">Not Archived (No Remarks)</option>
+                <option value="all">All (Archived + Not)</option>
+                <option value="Release">Release</option>
+                <option value="Transfer">Transfer</option>
+                <option value="Death">Death</option>
+              </select>
             </div>
           </div>
 
@@ -1282,7 +1315,7 @@ function PdlHealthRecordSearch() {
                   </span>
                   <span className={pdlSearchStyles.paginationDivider}>•</span>
                   <span className={pdlSearchStyles.paginationText}>
-                    Showing <strong>{startIndex + 1}</strong> to <strong>{Math.min(endIndex, searchResults.length)}</strong> of <strong>{searchResults.length}</strong> records
+                    Showing <strong>{startIndex + 1}</strong> to <strong>{Math.min(endIndex, filteredResults.length)}</strong> of <strong>{filteredResults.length}</strong> records
                   </span>
                 </div>
 
@@ -1299,6 +1332,17 @@ function PdlHealthRecordSearch() {
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {/* No records after filter */}
+      {!isLoading && searchResults.length > 0 && filteredResults.length === 0 && (
+        <div className={pdlSearchStyles.emptyState}>
+          <svg className={pdlSearchStyles.emptyStateIcon} width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 10L14 14M14 10L10 14M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          <h4>No Records For Filter</h4>
+          <p>No records match the selected final remarks filter option.</p>
         </div>
       )}
 

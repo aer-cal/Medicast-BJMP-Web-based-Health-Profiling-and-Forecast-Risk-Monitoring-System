@@ -707,6 +707,90 @@ class AnalyticsController extends Controller
     }
 
     /**
+     * Get cell distribution data showing all cells and their inmate counts
+     */
+    public function getCellDistribution()
+    {
+        try {
+            $cells = DB::table('no_of_cell')
+                ->leftJoin('hr_info', 'no_of_cell.id', '=', 'hr_info.cell_id')
+                ->select(
+                    'no_of_cell.id',
+                    'no_of_cell.type_of_cell',
+                    'no_of_cell.cell_no',
+                    DB::raw('CAST(no_of_cell.capacity AS UNSIGNED) as capacity'),
+                    DB::raw('COUNT(hr_info.id) as current_occupancy')
+                )
+                ->groupBy('no_of_cell.id', 'no_of_cell.type_of_cell', 'no_of_cell.cell_no', 'no_of_cell.capacity')
+                ->orderBy('no_of_cell.type_of_cell')
+                ->orderBy('no_of_cell.cell_no')
+                ->get();
+
+            $totalCells = $cells->count();
+            $totalCapacity = $cells->sum('capacity');
+            $totalOccupancy = $cells->sum('current_occupancy');
+            $occupancyRate = $totalCapacity > 0 ? round(($totalOccupancy / $totalCapacity) * 100, 1) : 0;
+
+            // Group cells by type
+            $cellsByType = $cells->groupBy('type_of_cell')->map(function ($typeCells, $type) {
+                $typeCapacity = $typeCells->sum('capacity');
+                $typeOccupancy = $typeCells->sum('current_occupancy');
+                return [
+                    'type' => $type,
+                    'count' => $typeCells->count(),
+                    'capacity' => $typeCapacity,
+                    'occupancy' => $typeOccupancy,
+                    'occupancyRate' => $typeCapacity > 0 ? round(($typeOccupancy / $typeCapacity) * 100, 1) : 0,
+                    'cells' => $typeCells->map(function ($cell) {
+                        return [
+                            'id' => $cell->id,
+                            'cellNo' => $cell->cell_no,
+                            'capacity' => $cell->capacity,
+                            'occupancy' => $cell->current_occupancy,
+                            'occupancyRate' => $cell->capacity > 0 ? round(($cell->current_occupancy / $cell->capacity) * 100, 1) : 0,
+                            'status' => $cell->current_occupancy >= $cell->capacity ? 'full' : 
+                                       ($cell->current_occupancy / $cell->capacity >= 0.8 ? 'near_full' : 'available')
+                        ];
+                    })->values()
+                ];
+            })->values();
+
+            return response()->json([
+                'success' => true,
+                'data' => [
+                    'summary' => [
+                        'totalCells' => $totalCells,
+                        'totalCapacity' => $totalCapacity,
+                        'totalOccupancy' => $totalOccupancy,
+                        'occupancyRate' => $occupancyRate,
+                        'availableSpace' => $totalCapacity - $totalOccupancy
+                    ],
+                    'cellsByType' => $cellsByType,
+                    'allCells' => $cells->map(function ($cell) {
+                        return [
+                            'id' => $cell->id,
+                            'type' => $cell->type_of_cell,
+                            'cellNo' => $cell->cell_no,
+                            'capacity' => $cell->capacity,
+                            'occupancy' => $cell->current_occupancy,
+                            'occupancyRate' => $cell->capacity > 0 ? round(($cell->current_occupancy / $cell->capacity) * 100, 1) : 0,
+                            'status' => $cell->current_occupancy >= $cell->capacity ? 'full' : 
+                                       ($cell->current_occupancy / $cell->capacity >= 0.8 ? 'near_full' : 'available')
+                        ];
+                    })->values()
+                ],
+                'message' => "Successfully retrieved cell distribution data: {$totalCells} cells with {$totalOccupancy}/{$totalCapacity} occupancy"
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Failed to fetch cell distribution',
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
      * Get comprehensive dashboard data in one request
      */
     public function getDashboardData()

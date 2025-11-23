@@ -3178,3 +3178,53 @@ body::before {
 .scrolling::-webkit-scrollbar-thumb {
   animation: scrollGlow 2s ease-in-out infinite;
 }
+
+/* Cell Distribution Styles */
+.cell-no-data {
+  text-align: center;
+  padding: 20px;
+  color: #6b7280;
+}
+
+.cell-summary-stats {
+  margin-bottom: 20px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cell-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cell-pagination-btn {
+  padding: 6px 12px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  background: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+  cursor: pointer;
+}
+
+.cell-pagination-btn:disabled {
+  background: rgba(255, 255, 255, 0.05);
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.cell-pagination-btn:not(:disabled):hover {
+  background: rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+.cell-pagination-info {
+  color: #9ca3af;
+  font-size: 14px;
+  font-weight: 500;
+}

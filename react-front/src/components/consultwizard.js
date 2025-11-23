@@ -44,6 +44,11 @@ function ConsultWizard() {
     navigate('/login');
   };
 
+  const formatDate = (date) => {
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    return date.toLocaleDateString('en-US', options);
+  };
+
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -883,7 +888,7 @@ function ConsultWizard() {
           </button>
           <div className={styles.systemInfo}>
             <div className={styles.systemTime}>{currentTime.toLocaleTimeString()}</div>
-            <div className={styles.systemUser}>Administrator</div>
+            <div className={styles.systemUser}>{formatDate(currentTime)}</div>
           </div>
           <div className={styles.profileSection}>
             <div className={styles.profileIcon} onClick={toggleDropdown}>

@@ -38,7 +38,8 @@ function FrontPage() {
     isolationCount: null,
     hospitalCount: null,
     dailyConsultationCount: null,
-    unassignedPdlCount: null
+    unassignedPdlCount: null,
+    cellDistribution: null
   });
   const [loading, setLoading] = React.useState(true);
 
@@ -127,6 +128,14 @@ function FrontPage() {
           } catch (error) {
             console.warn('Failed to load unassigned PDLs count:', error);
           }
+
+          try {
+            const cellDistribution = await analyticsService.getCellDistribution();
+            console.log('Cell Distribution Data:', cellDistribution);
+            setAnalyticsData(prev => ({ ...prev, cellDistribution }));
+          } catch (error) {
+            console.warn('Failed to load cell distribution:', error);
+          }
         };
         
         // Load additional data after core data is set
@@ -151,6 +160,11 @@ function FrontPage() {
     // Clear any stored authentication data here if needed
     // localStorage.removeItem('authToken'); // Example
     navigate('/login');
+  };
+
+  const formatDate = (date) => {
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    return date.toLocaleDateString('en-US', options);
   };
 
   // Close dropdown when clicking outside
@@ -211,7 +225,7 @@ function FrontPage() {
         <div className="header-right">
           <div className="system-info">
             <div className="system-time">{currentTime.toLocaleTimeString()}</div>
-            <div className="system-user">Administrator</div>
+            <div className="system-user">{formatDate(currentTime)}</div>
           </div>
           <div className="profile-section">
             <div className="profile-icon" onClick={toggleDropdown}>
@@ -825,10 +839,146 @@ function FrontPage() {
               </div>
             </div>
 
+            {/* Cell Distribution */}
+            <div className="analytics-card">
+              <div className="card-header">
+                <h3>Cell Distribution</h3>
+                <p className="chart-subtitle">Inmate distribution across all cells</p>
+              </div>
+              <div className="chart-container medium">
+                {loading ? (
+                  <div className="skeleton-analytics-content">
+                    <div className="skeleton-bar-item">
+                      <div className="skeleton-bar-label"></div>
+                      <div className="skeleton-bar-full"></div>
+                    </div>
+                    <div className="skeleton-bar-item">
+                      <div className="skeleton-bar-label"></div>
+                      <div className="skeleton-bar-full"></div>
+                    </div>
+                    <div className="skeleton-bar-item">
+                      <div className="skeleton-bar-label"></div>
+                      <div className="skeleton-bar-full"></div>
+                    </div>
+                  </div>
+                ) : (
+                  <CellDistributionCard cellData={analyticsData.cellDistribution} />
+                )}
+              </div>
+            </div>
+
           </div>
         </main>
       </div>
 
+    </div>
+  );
+}
+
+// Cell Distribution Component with Pagination
+function CellDistributionCard({ cellData }) {
+  const [currentPage, setCurrentPage] = React.useState(1);
+  const ITEMS_PER_PAGE = 5;
+  
+  // Debug logging
+  React.useEffect(() => {
+    console.log('CellDistributionCard - cellData:', cellData);
+  }, [cellData]);
+  
+  if (!cellData?.data?.allCells || cellData.data.allCells.length === 0) {
+    return (
+      <div className="cell-no-data">
+        No cell data available
+      </div>
+    );
+  }
+
+  const allCells = cellData.data.allCells;
+  console.log('allCells array:', allCells);
+  console.log('allCells length:', allCells.length);
+  const totalPages = Math.ceil(allCells.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = startIndex + ITEMS_PER_PAGE;
+  const currentCells = allCells.slice(startIndex, endIndex);
+  console.log('currentCells to display:', currentCells);
+  console.log('currentPage:', currentPage, 'totalPages:', totalPages);
+
+  const handlePrevPage = () => {
+    setCurrentPage(prev => Math.max(1, prev - 1));
+  };
+
+  const handleNextPage = () => {
+    setCurrentPage(prev => Math.min(totalPages, prev + 1));
+  };
+
+  return (
+    <div className="demographics-chart">
+      <div className="age-distribution">
+        {cellData.data.summary && (
+          <div className="gender-stats cell-summary-stats">
+            <div className="stat-item">
+              <span className="stat-label">Total Cells</span>
+              <span className="stat-value total">
+                {cellData.data.summary.totalCells}
+              </span>
+            </div>
+            <div className="stat-item">
+              <span className="stat-label">Occupancy</span>
+              <span className="stat-value male">
+                {cellData.data.summary.totalOccupancy}/{cellData.data.summary.totalCapacity}
+              </span>
+            </div>
+            <div className="stat-item">
+              <span className="stat-label">Occupancy Rate</span>
+              <span className={`stat-value ${cellData.data.summary.occupancyRate >= 90 ? 'female' : 'male'}`}>
+                {cellData.data.summary.occupancyRate}%
+              </span>
+            </div>
+          </div>
+        )}
+        <div className="age-bars">
+          {currentCells.map((cell) => (
+            <div key={cell.id} className="age-bar">
+              <div className="bar-info">
+                <span className="age-label">{cell.type} - {cell.cellNo}</span>
+                <span className="age-value">{cell.occupancy}/{cell.capacity}</span>
+              </div>
+              <div className="bar-container">
+                <div 
+                  className={`bar-fill ${
+                    cell.status === 'full' ? 'age-46-plus' : 
+                    cell.status === 'near_full' ? 'age-36-45' : 
+                    'age-18-25'
+                  }`}
+                  style={{width: `${Math.max(cell.occupancyRate, 2)}%`}}
+                ></div>
+              </div>
+              <span className="bar-percentage">{cell.occupancyRate}%</span>
+            </div>
+          ))}
+        </div>
+        {totalPages > 1 && (
+          <div className="cell-pagination">
+            <button
+              onClick={handlePrevPage}
+              disabled={currentPage === 1}
+              className="cell-pagination-btn"
+            >
+              Previous
+            </button>
+            <span className="cell-pagination-info">
+              Page {currentPage} of {totalPages}
+            </span>
+            <button
+              onClick={handleNextPage}
+              disabled={currentPage === totalPages}
+              className="cell-pagination-btn"
+            >
+              Next
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

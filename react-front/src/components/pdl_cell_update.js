@@ -153,7 +153,10 @@ function PdlCellUpdate() {
         throw new Error('Network response was not ok');
       }
       const data = await response.json();
-      setSearchResults(data);
+      
+      // Filter out archived records (those with final_remarks)
+      const nonArchivedData = data.filter(record => !record.final_remarks);
+      setSearchResults(nonArchivedData);
     } catch (error) {
       console.error('Error searching records:', error);
       setSearchResults([]);

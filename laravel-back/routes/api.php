@@ -116,6 +116,7 @@ Route::prefix('analytics')->group(function () {
     Route::get('hospital-count', [AnalyticsController::class, 'getHospitalCount']);
     Route::get('daily-consultation-count', [AnalyticsController::class, 'getDailyConsultationCount']);
     Route::get('unassigned-pdls-count', [AnalyticsController::class, 'getUnassignedPdlsCount']);
+    Route::get('cell-distribution', [AnalyticsController::class, 'getCellDistribution']);
 });
 
 // Route to serve stored images

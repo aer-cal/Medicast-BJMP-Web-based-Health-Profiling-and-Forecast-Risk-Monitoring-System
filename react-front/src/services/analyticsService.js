@@ -227,6 +227,22 @@ class AnalyticsService {
       throw error;
     }
   }
+
+  /**
+   * Fetch cell distribution data showing all cells and their inmate counts
+   */
+  async getCellDistribution() {
+    try {
+      const response = await fetch(`${API_BASE_URL}/analytics/cell-distribution`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch cell distribution');
+      }
+      return await response.json();
+    } catch (error) {
+      console.error('Error fetching cell distribution:', error);
+      throw error;
+    }
+  }
 }
 
 // Create and export instance

@@ -15,6 +15,8 @@ function FinalRemarks() {
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [showErrorModal, setShowErrorModal] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [remarksFilter, setRemarksFilter] = useState('not_archived');
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -22,18 +24,31 @@ function FinalRemarks() {
     akaNickname: ''
   });
 
-  // Pagination constants
+  // Filtering & Pagination
   const ITEMS_PER_PAGE = 10;
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = Math.ceil(searchResults.length / ITEMS_PER_PAGE);
+  const filteredResults = React.useMemo(() => {
+    switch (remarksFilter) {
+      case 'all':
+        return searchResults;
+      case 'Release':
+      case 'Transfer':
+      case 'Death':
+        return searchResults.filter(r => (r.final_remarks || '').toLowerCase() === remarksFilter.toLowerCase());
+      case 'not_archived':
+      default:
+        return searchResults.filter(r => !r.final_remarks);
+    }
+  }, [searchResults, remarksFilter]);
+  const totalPages = Math.ceil(filteredResults.length / ITEMS_PER_PAGE);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = startIndex + ITEMS_PER_PAGE;
-  const currentPageData = searchResults.slice(startIndex, endIndex);
+  const currentPageData = filteredResults.slice(startIndex, endIndex);
 
   // Reset to page 1 when search results change
   React.useEffect(() => {
     setCurrentPage(1);
-  }, [searchResults]);
+  }, [searchResults, remarksFilter]);
 
   // Helper function to calculate age from date of birth
   const calculateAge = (dateOfBirth) => {
@@ -143,6 +158,15 @@ function FinalRemarks() {
     setShowRemarksModal(true);
   };
 
+  const handleShowConfirm = () => {
+    if (!selectedRemarks) {
+      setErrorMessage('Please select a final remark');
+      setShowErrorModal(true);
+      return;
+    }
+    setShowConfirmModal(true);
+  };
+
   const handleRemarksUpdate = async () => {
     if (!selectedRemarks) {
       setErrorMessage('Please select a final remark');
@@ -156,7 +180,11 @@ function FinalRemarks() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ final_remarks: selectedRemarks }),
+        body: JSON.stringify({
+          final_remarks: selectedRemarks,
+          archive_previous: selectedRecord.final_remarks || null,
+          unassign_cell: true
+        }),
       });
 
       const data = await response.json();
@@ -169,6 +197,7 @@ function FinalRemarks() {
       setShowRemarksModal(false);
       setSelectedRecord(null);
       setSelectedRemarks('');
+      setShowConfirmModal(false);
       setShowSuccessModal(true);
       
       // Refresh search results
@@ -411,7 +440,20 @@ function FinalRemarks() {
               </div>
               <div className={styles.resultsHeaderText}>
                 <h3>Search Results</h3>
-                <p>Found {searchResults.length} record(s)</p>
+                <p>Showing {filteredResults.length} of {searchResults.length} record(s)</p>
+              </div>
+              <div style={{ marginLeft: 'auto', minWidth: '220px' }}>
+                <select
+                  className={styles.cellSelect}
+                  value={remarksFilter}
+                  onChange={(e) => setRemarksFilter(e.target.value)}
+                >
+                  <option value="not_archived">Not Archived (No Remarks)</option>
+                  <option value="all">All (Archived + Not)</option>
+                  <option value="Release">Release</option>
+                  <option value="Transfer">Transfer</option>
+                  <option value="Death">Death</option>
+                </select>
               </div>
             </div>
             
@@ -493,7 +535,7 @@ function FinalRemarks() {
                     </span>
                     <span className={styles.paginationDivider}>•</span>
                     <span className={styles.paginationText}>
-                      Showing <strong>{startIndex + 1}</strong> to <strong>{Math.min(endIndex, searchResults.length)}</strong> of <strong>{searchResults.length}</strong> records
+                      Showing <strong>{startIndex + 1}</strong> to <strong>{Math.min(endIndex, filteredResults.length)}</strong> of <strong>{filteredResults.length}</strong> records
                     </span>
                   </div>
 
@@ -527,6 +569,16 @@ function FinalRemarks() {
         {/* No Results */}
         {!isLoading && searchResults.length === 0 && (searchData.lastName !== '' || searchData.firstName !== '' || searchData.middleName !== '' || searchData.akaNickname !== '') && (
           <div className={styles.emptyState}>
+                    {/* No records after filter */}
+                    {!isLoading && searchResults.length > 0 && filteredResults.length === 0 && (
+                      <div className={styles.emptyState}>
+                        <svg className={styles.emptyStateIcon} width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M10 10L14 14M14 10L10 14M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                        <h4>No Records For Filter</h4>
+                        <p>No records match the selected final remarks filter option.</p>
+                      </div>
+                    )}
             <svg className={styles.emptyStateIcon} width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M10 10L14 14M14 10L10 14M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
@@ -637,9 +689,30 @@ function FinalRemarks() {
               <button className={styles.cancelBtn} onClick={handleCloseModal}>
                 Cancel
               </button>
-              <button className={styles.assignBtn} onClick={handleRemarksUpdate} disabled={!selectedRemarks}>
+              <button className={styles.assignBtn} onClick={handleShowConfirm} disabled={!selectedRemarks}>
                 Update Remarks
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Confirmation Modal */}
+      {showConfirmModal && (
+        <div className={styles.modalOverlay} onClick={() => setShowConfirmModal(false)}>
+          <div className={styles.confirmModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.confirmIcon}>
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 9V13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M12 17H12.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <h3>Confirm Update & Archive</h3>
+            <p>Current remark: <strong>{selectedRecord?.final_remarks || 'None'}</strong><br/>New remark: <strong>{selectedRemarks}</strong><br/><br/>Proceed? The PDL Health Record will be archived.</p>
+            <div className={styles.confirmActions}>
+              <button className={styles.cancelBtn} onClick={() => setShowConfirmModal(false)}>Cancel</button>
+              <button className={styles.confirmBtn} onClick={handleRemarksUpdate} disabled={!selectedRemarks}>Confirm & Archive</button>
             </div>
           </div>
         </div>

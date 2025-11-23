@@ -325,7 +325,9 @@ class HrInfoController extends Controller
         try {
             // Validate the request
             $validated = $request->validate([
-                'final_remarks' => 'required|string|in:Release,Transfer,Death'
+                'final_remarks' => 'required|string|in:Release,Transfer,Death',
+                'archive_previous' => 'nullable|string',
+                'unassign_cell' => 'nullable|boolean'
             ]);
 
             // Find the hr_info record
@@ -333,11 +335,17 @@ class HrInfoController extends Controller
 
             // Update the final remarks
             $hrInfo->final_remarks = $validated['final_remarks'];
+            
+            // Set cell_id to null when unassigning cell (archiving)
+            if (isset($validated['unassign_cell']) && $validated['unassign_cell'] === true) {
+                $hrInfo->cell_id = null;
+            }
+            
             $hrInfo->save();
 
             return response()->json([
                 'success' => true,
-                'message' => 'Final remarks updated successfully',
+                'message' => 'Final remarks updated successfully and PDL unassigned from cell',
                 'data' => $hrInfo
             ], 200);
 

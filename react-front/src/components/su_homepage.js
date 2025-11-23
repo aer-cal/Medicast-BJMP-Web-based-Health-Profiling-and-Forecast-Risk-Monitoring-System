@@ -20,7 +20,8 @@ function SuHomepage() {
     dailyConsultationCount: null,
     generalDormitoryCount: null,
     isolationCount: null,
-    hospitalCount: null
+    hospitalCount: null,
+    cellDistribution: null
   });
   const [loading, setLoading] = React.useState(true);
 
@@ -46,7 +47,8 @@ function SuHomepage() {
           dailyConsultationCount,
           generalDormitoryCount,
           isolationCount,
-          hospitalCount
+          hospitalCount,
+          cellDistribution
         ] = await Promise.all([
           analyticsService.getDashboardData(),
           analyticsService.getAgeDistribution(),
@@ -55,8 +57,11 @@ function SuHomepage() {
           analyticsService.getDailyConsultationCount(),
           analyticsService.getGeneralDormitoryCount(),
           analyticsService.getIsolationCount(),
-          analyticsService.getHospitalCount()
+          analyticsService.getHospitalCount(),
+          analyticsService.getCellDistribution()
         ]);
+        
+        console.log('Cell Distribution Data (SU):', cellDistribution);
         
         setAnalyticsData({
           kpis: dashboardData.kpis,
@@ -69,7 +74,8 @@ function SuHomepage() {
           dailyConsultationCount,
           generalDormitoryCount,
           isolationCount,
-          hospitalCount
+          hospitalCount,
+          cellDistribution
         });
       } catch (error) {
         console.error('Failed to load analytics data:', error);
@@ -90,6 +96,11 @@ function SuHomepage() {
     // Clear any stored authentication data here if needed
     localStorage.removeItem('user');
     navigate('/login-superuser');
+  };
+
+  const formatDate = (date) => {
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    return date.toLocaleDateString('en-US', options);
   };
 
   // Close dropdown when clicking outside
@@ -122,7 +133,7 @@ function SuHomepage() {
         <div className={styles.headerRight}>
           <div className={styles.systemInfo}>
             <div className={styles.systemTime}>{currentTime.toLocaleTimeString()}</div>
-            <div className={styles.systemUser}>Administrator</div>
+            <div className={styles.systemUser}>{formatDate(currentTime)}</div>
           </div>
           <div className={`${styles.profileSection} profile-section`}>
             <div className={styles.profileIcon} onClick={toggleDropdown}>
@@ -624,6 +635,17 @@ function SuHomepage() {
               </div>
             </div>
 
+            {/* Cell Distribution */}
+            <div className={`${styles.analyticsCard} ${styles.mediumChart}`}>
+              <div className={styles.cardHeader}>
+                <h3>Cell Distribution</h3>
+                <p className={styles.chartSubtitle}>Inmate distribution across all cells</p>
+              </div>
+              <div className={`${styles.chartContainer} ${styles.medium}`}>
+                <CellDistributionCardSU cellData={analyticsData.cellDistribution} styles={styles} />
+              </div>
+            </div>
+
             {/* System Activity Timeline */}
             <div className={`${styles.analyticsCard} ${styles.activityTimeline}`}>
               <div className={styles.cardHeader}>
@@ -688,6 +710,136 @@ function SuHomepage() {
             </div>
           </div>
         </main>
+      </div>
+    </div>
+  );
+}
+
+// Cell Distribution Component with Pagination for SU Homepage
+function CellDistributionCardSU({ cellData, styles }) {
+  const [currentPage, setCurrentPage] = React.useState(1);
+  const ITEMS_PER_PAGE = 5;
+  
+  if (!cellData?.data?.allCells || cellData.data.allCells.length === 0) {
+    return (
+      <div style={{ textAlign: 'center', padding: '20px', color: '#6b7280' }}>
+        No cell data available
+      </div>
+    );
+  }
+
+  const allCells = cellData.data.allCells;
+  const totalPages = Math.ceil(allCells.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = startIndex + ITEMS_PER_PAGE;
+  const currentCells = allCells.slice(startIndex, endIndex);
+
+  const handlePrevPage = () => {
+    setCurrentPage(prev => Math.max(1, prev - 1));
+  };
+
+  const handleNextPage = () => {
+    setCurrentPage(prev => Math.min(totalPages, prev + 1));
+  };
+
+  return (
+    <div className={styles.demographicsChart}>
+      <div className={styles.ageDistribution}>
+        {cellData.data.summary && (
+          <div className={styles.genderStats} style={{ marginBottom: '20px', gridTemplateColumns: 'repeat(3, 1fr)' }}>
+            <div className={styles.statItem}>
+              <span className={styles.statLabel}>Total Cells</span>
+              <span className={`${styles.statValue} ${styles.total}`}>
+                {cellData.data.summary.totalCells}
+              </span>
+            </div>
+            <div className={styles.statItem}>
+              <span className={styles.statLabel}>Occupancy</span>
+              <span className={`${styles.statValue} ${styles.male}`}>
+                {cellData.data.summary.totalOccupancy}/{cellData.data.summary.totalCapacity}
+              </span>
+            </div>
+            <div className={styles.statItem}>
+              <span className={styles.statLabel}>Occupancy Rate</span>
+              <span className={`${styles.statValue} ${cellData.data.summary.occupancyRate >= 90 ? styles.female : styles.male}`}>
+                {cellData.data.summary.occupancyRate}%
+              </span>
+            </div>
+          </div>
+        )}
+        <div className={styles.ageBars}>
+          {currentCells.map((cell) => (
+            <div key={cell.id} className={styles.ageBar}>
+              <div className={styles.barInfo}>
+                <span className={styles.ageLabel}>{cell.type} - {cell.cellNo}</span>
+                <span className={styles.ageValue}>{cell.occupancy}/{cell.capacity}</span>
+              </div>
+              <div className={styles.barContainer}>
+                <div 
+                  className={`${styles.barFill} ${
+                    cell.status === 'full' ? styles.age46Plus : 
+                    cell.status === 'near_full' ? styles.age3645 : 
+                    styles.age1825
+                  }`}
+                  style={{width: `${cell.occupancyRate}%`}}
+                ></div>
+              </div>
+              <span className={styles.barPercentage}>{cell.occupancyRate}%</span>
+            </div>
+          ))}
+        </div>
+        {totalPages > 1 && (
+          <div style={{ 
+            display: 'flex', 
+            justifyContent: 'space-between', 
+            alignItems: 'center',
+            marginTop: '15px',
+            padding: '10px 0',
+            borderTop: '1px solid rgba(255,255,255,0.1)'
+          }}>
+            <button
+              onClick={handlePrevPage}
+              disabled={currentPage === 1}
+              style={{
+                padding: '6px 12px',
+                background: currentPage === 1 ? 'rgba(255,255,255,0.05)' : 'rgba(59,130,246,0.2)',
+                border: '1px solid rgba(59,130,246,0.3)',
+                borderRadius: '6px',
+                color: currentPage === 1 ? '#6b7280' : '#3b82f6',
+                cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
+                fontSize: '14px',
+                fontWeight: '500',
+                transition: 'all 0.2s'
+              }}
+            >
+              Previous
+            </button>
+            <span style={{ 
+              color: '#9ca3af',
+              fontSize: '14px',
+              fontWeight: '500'
+            }}>
+              Page {currentPage} of {totalPages}
+            </span>
+            <button
+              onClick={handleNextPage}
+              disabled={currentPage === totalPages}
+              style={{
+                padding: '6px 12px',
+                background: currentPage === totalPages ? 'rgba(255,255,255,0.05)' : 'rgba(59,130,246,0.2)',
+                border: '1px solid rgba(59,130,246,0.3)',
+                borderRadius: '6px',
+                color: currentPage === totalPages ? '#6b7280' : '#3b82f6',
+                cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
+                fontSize: '14px',
+                fontWeight: '500',
+                transition: 'all 0.2s'
+              }}
+            >
+              Next
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
