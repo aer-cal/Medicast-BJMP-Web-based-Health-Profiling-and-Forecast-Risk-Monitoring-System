@@ -6,6 +6,7 @@ import SaAdduser from './sa_adduser';
 import SaResetUserPassword from './sa_edituser'; // Updated import path
 import SaAddCell from './sa_add_cell';
 import SaEditCell from './sa_edit_cell';
+import SaAuditLogin from './sa_auditlogin';
 
 function SaHomepage() {
   const navigate = useNavigate();
@@ -226,7 +227,10 @@ function SaHomepage() {
             <div className={styles.sidebarTitle}>Security & Audit</div>
             <ul className={styles.sidebarMenu}>
               <li className={styles.sidebarItem}>
-                <button className={styles.sidebarLink}>
+                <button 
+                  className={`${styles.sidebarLink} ${currentView === 'auditlogs' ? styles.active : ''}`}
+                  onClick={() => setCurrentView('auditlogs')}
+                >
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <path d="M21 12c.552 0 1-.448 1-1V5c0-.552-.448-1-1-1H3c-.552 0-1 .448-1 1v6c0 .552.448 1 1 1h18z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -235,6 +239,7 @@ function SaHomepage() {
                   Audit Logs
                 </button>
               </li>
+              
               <li className={styles.sidebarItem}>
                 <button className={styles.sidebarLink}>
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -262,6 +267,7 @@ function SaHomepage() {
                   {currentView === 'addcell' && 'Add Cell'}
                   {currentView === 'editcell' && 'Edit Cell'}
                   {currentView === 'analytics' && 'Analytics'}
+                  {currentView === 'auditlogs' && 'Audit Logs'}
                 </h1>
                 <p className={styles.pageSubtitle}>
                   {currentView === 'overview' && 'System administration and management overview'}
@@ -270,6 +276,7 @@ function SaHomepage() {
                   {currentView === 'addcell' && 'Add new cells to the facility'}
                   {currentView === 'editcell' && 'Edit existing cell information'}
                   {currentView === 'analytics' && 'System analytics and reporting'}
+                  {currentView === 'auditlogs' && 'Track and monitor user login activity'}
                 </p>
               </div>
             </div>
@@ -325,6 +332,10 @@ function SaHomepage() {
                   Analytics content will be displayed here.
                 </p>
               </div>
+            )}
+            
+            {currentView === 'auditlogs' && (
+              <SaAuditLogin />
             )}
           </div>
         </main>

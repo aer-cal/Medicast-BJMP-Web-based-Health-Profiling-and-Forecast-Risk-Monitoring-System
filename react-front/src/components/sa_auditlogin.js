@@ -1,0 +1,360 @@
+import React, { useState, useEffect } from 'react';
+import styles from '../css-isolated/sa_auditlogin.module.css';
+
+function SaAuditLogin() {
+  const [auditLogs, setAuditLogs] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [filterUserType, setFilterUserType] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [dateFilter, setDateFilter] = useState('all');
+
+  const ITEMS_PER_PAGE = 15;
+
+  // Fetch audit logs
+  useEffect(() => {
+    fetchAuditLogs();
+  }, []);
+
+  const fetchAuditLogs = async () => {
+    setIsLoading(true);
+    try {
+      const response = await fetch('/api/audit/login-logs');
+      if (!response.ok) {
+        throw new Error('Failed to fetch audit logs');
+      }
+      const data = await response.json();
+      setAuditLogs(data);
+    } catch (error) {
+      console.error('Error fetching audit logs:', error);
+      setAuditLogs([]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Filter logs
+  const filteredLogs = React.useMemo(() => {
+    let filtered = auditLogs;
+
+    // Filter by user type
+    if (filterUserType !== 'all') {
+      filtered = filtered.filter(log => log.user_type === filterUserType);
+    }
+
+    // Filter by search query
+    if (searchQuery) {
+      filtered = filtered.filter(log => 
+        (log.username && log.username.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        (log.email && log.email.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        (log.ip_address && log.ip_address.includes(searchQuery))
+      );
+    }
+
+    // Filter by date
+    if (dateFilter !== 'all') {
+      const now = new Date();
+      filtered = filtered.filter(log => {
+        const logDate = new Date(log.login_time);
+        switch (dateFilter) {
+          case 'today':
+            return logDate.toDateString() === now.toDateString();
+          case 'week':
+            const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+            return logDate >= weekAgo;
+          case 'month':
+            const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+            return logDate >= monthAgo;
+          default:
+            return true;
+        }
+      });
+    }
+
+    return filtered;
+  }, [auditLogs, filterUserType, searchQuery, dateFilter]);
+
+  // Pagination
+  const totalPages = Math.ceil(filteredLogs.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = startIndex + ITEMS_PER_PAGE;
+  const currentPageData = filteredLogs.slice(startIndex, endIndex);
+
+  // Reset to page 1 when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filterUserType, searchQuery, dateFilter]);
+
+  const formatDateTime = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit'
+    });
+  };
+
+  const getUserTypeLabel = (userType) => {
+    const labels = {
+      'superuser': 'Super User',
+      'admin': 'Admin',
+      'unit_nurse': 'Unit Nurse',
+      'chief_nurse': 'Chief Nurse'
+    };
+    return labels[userType] || userType;
+  };
+
+  const getUserTypeBadgeClass = (userType) => {
+    const classes = {
+      'superuser': styles.badgeSuperuser,
+      'admin': styles.badgeAdmin,
+      'unit_nurse': styles.badgeUnitNurse,
+      'chief_nurse': styles.badgeChiefNurse
+    };
+    return classes[userType] || styles.badgeDefault;
+  };
+
+  return (
+    <div className={styles.auditContainer}>
+      {/* Filters Section */}
+      <div className={styles.filtersCard}>
+        <div className={styles.filterRow}>
+          <div className={styles.filterGroup}>
+            <label className={styles.filterLabel}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
+                <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+              </svg>
+              User Type
+            </label>
+            <select 
+              className={styles.filterSelect}
+              value={filterUserType}
+              onChange={(e) => setFilterUserType(e.target.value)}
+            >
+              <option value="all">All Users</option>
+              <option value="superuser">Super User</option>
+              <option value="admin">Admin</option>
+              <option value="chief_nurse">Chief Nurse</option>
+              <option value="unit_nurse">Unit Nurse</option>
+            </select>
+          </div>
+
+          <div className={styles.filterGroup}>
+            <label className={styles.filterLabel}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2"/>
+                <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2"/>
+                <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+              </svg>
+              Date Range
+            </label>
+            <select 
+              className={styles.filterSelect}
+              value={dateFilter}
+              onChange={(e) => setDateFilter(e.target.value)}
+            >
+              <option value="all">All Time</option>
+              <option value="today">Today</option>
+              <option value="week">Last 7 Days</option>
+              <option value="month">Last 30 Days</option>
+            </select>
+          </div>
+
+          <div className={styles.filterGroup}>
+            <label className={styles.filterLabel}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="2"/>
+                <path d="M21 21l-4.35-4.35" stroke="currentColor" strokeWidth="2"/>
+              </svg>
+              Search
+            </label>
+            <input
+              type="text"
+              className={styles.searchInput}
+              placeholder="Search by username, email, or IP..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+
+          <button className={styles.refreshBtn} onClick={fetchAuditLogs}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M23 4v6h-6M1 20v-6h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      {/* Stats Cards */}
+      <div className={styles.statsGrid}>
+        <div className={styles.statCard}>
+          <div className={styles.statIcon} style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#3b82f6' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
+              <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2"/>
+            </svg>
+          </div>
+          <div className={styles.statInfo}>
+            <div className={styles.statValue}>{filteredLogs.length}</div>
+            <div className={styles.statLabel}>Total Logins</div>
+          </div>
+        </div>
+
+        <div className={styles.statCard}>
+          <div className={styles.statIcon} style={{ background: 'rgba(34, 197, 94, 0.1)', color: '#22c55e' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <div className={styles.statInfo}>
+            <div className={styles.statValue}>{filteredLogs.filter(log => log.status === 'success').length}</div>
+            <div className={styles.statLabel}>Successful</div>
+          </div>
+        </div>
+
+        <div className={styles.statCard}>
+          <div className={styles.statIcon} style={{ background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+              <line x1="15" y1="9" x2="9" y2="15" stroke="currentColor" strokeWidth="2"/>
+              <line x1="9" y1="9" x2="15" y2="15" stroke="currentColor" strokeWidth="2"/>
+            </svg>
+          </div>
+          <div className={styles.statInfo}>
+            <div className={styles.statValue}>{filteredLogs.filter(log => log.status === 'failed').length}</div>
+            <div className={styles.statLabel}>Failed</div>
+          </div>
+        </div>
+
+        <div className={styles.statCard}>
+          <div className={styles.statIcon} style={{ background: 'rgba(168, 85, 247, 0.1)', color: '#a855f7' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+              <polyline points="12 6 12 12 16 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <div className={styles.statInfo}>
+            <div className={styles.statValue}>{new Set(filteredLogs.map(log => log.user_id)).size}</div>
+            <div className={styles.statLabel}>Unique Users</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Audit Logs Table */}
+      <div className={styles.tableCard}>
+        <div className={styles.tableHeader}>
+          <h3>Login Activity Logs</h3>
+          <span className={styles.recordCount}>
+            Showing {startIndex + 1}-{Math.min(endIndex, filteredLogs.length)} of {filteredLogs.length}
+          </span>
+        </div>
+
+        {isLoading ? (
+          <div className={styles.loadingState}>
+            <div className={styles.spinner}></div>
+            <p>Loading audit logs...</p>
+          </div>
+        ) : filteredLogs.length === 0 ? (
+          <div className={styles.emptyState}>
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+              <path d="M9 11H15M9 15H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L19.7071 9.70711C19.8946 9.89464 20 10.149 20 10.4142V19C20 20.1046 19.1046 21 18 21H17Z" stroke="currentColor" strokeWidth="2"/>
+            </svg>
+            <h4>No Audit Logs Found</h4>
+            <p>No login activity matches your current filters.</p>
+          </div>
+        ) : (
+          <>
+            <div className={styles.tableWrapper}>
+              <table className={styles.auditTable}>
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>User</th>
+                    <th>User Type</th>
+                    <th>Email</th>
+                    <th>IP Address</th>
+                    <th>Status</th>
+                    <th>Device/Browser</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {currentPageData.map((log, index) => (
+                    <tr key={log.id || index}>
+                      <td className={styles.timestampCell}>
+                        {formatDateTime(log.login_time || log.created_at)}
+                      </td>
+                      <td className={styles.userCell}>
+                        <div className={styles.userInfo}>
+                          <div className={styles.userAvatar}>
+                            {(log.username || log.email || 'U').charAt(0).toUpperCase()}
+                          </div>
+                          <span>{log.username || 'N/A'}</span>
+                        </div>
+                      </td>
+                      <td>
+                        <span className={`${styles.badge} ${getUserTypeBadgeClass(log.user_type)}`}>
+                          {getUserTypeLabel(log.user_type)}
+                        </span>
+                      </td>
+                      <td className={styles.emailCell}>{log.email || 'N/A'}</td>
+                      <td className={styles.ipCell}>
+                        <code>{log.ip_address || 'Unknown'}</code>
+                      </td>
+                      <td>
+                        <span className={`${styles.statusBadge} ${log.status === 'success' ? styles.statusSuccess : styles.statusFailed}`}>
+                          {log.status === 'success' ? 'Success' : 'Failed'}
+                        </span>
+                      </td>
+                      <td className={styles.deviceCell}>{log.user_agent || 'N/A'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className={styles.pagination}>
+                <button
+                  className={styles.paginationBtn}
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  disabled={currentPage === 1}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Previous
+                </button>
+
+                <div className={styles.pageInfo}>
+                  Page <strong>{currentPage}</strong> of <strong>{totalPages}</strong>
+                </div>
+
+                <button
+                  className={styles.paginationBtn}
+                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                  disabled={currentPage === totalPages}
+                >
+                  Next
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default SaAuditLogin;

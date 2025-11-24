@@ -612,8 +612,8 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            // Invalidate any existing OTPs for this email
-            Otp::where('email', $request->email)
+            // Invalidate any existing OTPs for this account
+            Otp::where('account_id', $account->id)
                 ->where('is_used', false)
                 ->update(['is_used' => true]);
 
@@ -622,7 +622,7 @@ class AuthController extends Controller
 
             // Store OTP in database (expires in 5 minutes)
             $otp = Otp::create([
-                'email' => $request->email,
+                'account_id' => $account->id,
                 'otp' => $otpCode,
                 'expires_at' => now()->addMinutes(5),
                 'is_used' => false
@@ -670,8 +670,18 @@ class AuthController extends Controller
                 ], 400);
             }
 
-            // Find the OTP
-            $otp = Otp::where('email', $request->email)
+            // Get user data first
+            $account = Account::where('email', $request->email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'User not found'
+                ], 404);
+            }
+
+            // Find the OTP using account_id
+            $otp = Otp::where('account_id', $account->id)
                 ->where('otp', $request->otp)
                 ->where('is_used', false)
                 ->latest()
@@ -695,16 +705,6 @@ class AuthController extends Controller
             // Mark OTP as used
             $otp->is_used = true;
             $otp->save();
-
-            // Get user data
-            $account = Account::where('email', $request->email)->first();
-
-            if (!$account) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'User not found'
-                ], 404);
-            }
 
             // Update last login timestamp
             $account->last_login_at = now();
@@ -786,14 +786,14 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            Otp::where('email', $request->email)
+            Otp::where('account_id', $account->id)
                 ->where('is_used', false)
                 ->update(['is_used' => true]);
 
             $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 
             Otp::create([
-                'email' => $request->email,
+                'account_id' => $account->id,
                 'otp' => $otpCode,
                 'expires_at' => now()->addMinutes(5),
                 'is_used' => false
@@ -839,7 +839,18 @@ class AuthController extends Controller
                 ], 400);
             }
 
-            $otp = Otp::where('email', $request->email)
+            // Get account first
+            $account = Account::where('email', $request->email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'User not found'
+                ], 404);
+            }
+
+            // Find OTP using account_id
+            $otp = Otp::where('account_id', $account->id)
                 ->where('otp', $request->otp)
                 ->where('is_used', false)
                 ->latest()
@@ -861,8 +872,6 @@ class AuthController extends Controller
 
             $otp->is_used = true;
             $otp->save();
-
-            $account = Account::where('email', $request->email)->first();
 
             if (!$account) {
                 return response()->json([
@@ -949,14 +958,14 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            Otp::where('email', $request->email)
+            Otp::where('account_id', $account->id)
                 ->where('is_used', false)
                 ->update(['is_used' => true]);
 
             $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 
             Otp::create([
-                'email' => $request->email,
+                'account_id' => $account->id,
                 'otp' => $otpCode,
                 'expires_at' => now()->addMinutes(5),
                 'is_used' => false
@@ -1002,7 +1011,18 @@ class AuthController extends Controller
                 ], 400);
             }
 
-            $otp = Otp::where('email', $request->email)
+            // Get account first
+            $account = Account::where('email', $request->email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'User not found'
+                ], 404);
+            }
+
+            // Find OTP using account_id
+            $otp = Otp::where('account_id', $account->id)
                 ->where('otp', $request->otp)
                 ->where('is_used', false)
                 ->latest()
@@ -1024,15 +1044,6 @@ class AuthController extends Controller
 
             $otp->is_used = true;
             $otp->save();
-
-            $account = Account::where('email', $request->email)->first();
-
-            if (!$account) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'User not found'
-                ], 404);
-            }
 
             $account->last_login_at = now();
 
@@ -1106,8 +1117,8 @@ class AuthController extends Controller
                 ], 404);
             }
 
-            // Invalidate any existing OTPs for this email in forgot password table
-            OtpForgotPass::where('email', $email)
+            // Invalidate any existing OTPs for this account in forgot password table
+            OtpForgotPass::where('account_id', $account->id)
                 ->where('is_used', false)
                 ->update(['is_used' => true]);
 
@@ -1116,7 +1127,7 @@ class AuthController extends Controller
 
             // Store OTP in forgot password table (expires in 5 minutes)
             OtpForgotPass::create([
-                'email' => $email,
+                'account_id' => $account->id,
                 'otp' => $otpCode,
                 'expires_at' => now()->addMinutes(5),
                 'is_used' => false
@@ -1163,8 +1174,18 @@ class AuthController extends Controller
             $email = $request->email;
             $otpCode = $request->otp;
 
-            // Find valid OTP in forgot password table
-            $otp = OtpForgotPass::where('email', $email)
+            // Get account first
+            $account = Account::where('email', $email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Account not found.'
+                ], 404);
+            }
+
+            // Find valid OTP in forgot password table using account_id
+            $otp = OtpForgotPass::where('account_id', $account->id)
                 ->where('otp', $otpCode)
                 ->where('is_used', false)
                 ->where('expires_at', '>', now())
@@ -1213,10 +1234,21 @@ class AuthController extends Controller
 
             $email = $request->email;
 
-            // Check if there's a recently verified OTP in forgot password table (within last 10 minutes)
-            $recentOtp = OtpForgotPass::where('email', $email)
-                ->where('is_used', true)
-                ->where('expires_at', '>', now()->subMinutes(10))
+            // Find account first
+            $account = Account::where('email', $email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Account not found.'
+                ], 404);
+            }
+
+            // Check if there's a valid OTP in forgot password table (not expired, within last 10 minutes)
+            $recentOtp = OtpForgotPass::where('account_id', $account->id)
+                ->where('is_used', false)
+                ->where('expires_at', '>', now())
+                ->where('created_at', '>', now()->subMinutes(10))
                 ->orderBy('created_at', 'desc')
                 ->first();
 
@@ -1227,22 +1259,14 @@ class AuthController extends Controller
                 ], 400);
             }
 
-            // Find account
-            $account = Account::where('email', $email)->first();
-
-            if (!$account) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Account not found.'
-                ], 404);
-            }
-
             // Update password (the Account model will automatically hash it via setPasswordAttribute)
             $account->password = $request->password;
             $account->save();
 
-            // Delete all OTPs for this email from forgot password table
-            OtpForgotPass::where('email', $email)->delete();
+            // Mark all OTPs as used (keep historical data)
+            OtpForgotPass::where('account_id', $account->id)
+                ->where('is_used', false)
+                ->update(['is_used' => true]);
 
             return response()->json([
                 'success' => true,
@@ -1294,8 +1318,8 @@ class AuthController extends Controller
                 ], 404);
             }
 
-            // Invalidate any existing OTPs for this email in forgot password table
-            OtpForgotPass::where('email', $email)
+            // Invalidate any existing OTPs for this account in forgot password table
+            OtpForgotPass::where('account_id', $account->id)
                 ->where('is_used', false)
                 ->update(['is_used' => true]);
 
@@ -1304,7 +1328,7 @@ class AuthController extends Controller
 
             // Store OTP in forgot password table (expires in 5 minutes)
             OtpForgotPass::create([
-                'email' => $email,
+                'account_id' => $account->id,
                 'otp' => $otpCode,
                 'expires_at' => now()->addMinutes(5),
                 'is_used' => false
@@ -1351,8 +1375,18 @@ class AuthController extends Controller
             $email = $request->email;
             $otpCode = $request->otp;
 
-            // Find valid OTP in forgot password table
-            $otp = OtpForgotPass::where('email', $email)
+            // Get account first
+            $account = Account::where('email', $email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Account not found.'
+                ], 404);
+            }
+
+            // Find valid OTP in forgot password table using account_id
+            $otp = OtpForgotPass::where('account_id', $account->id)
                 ->where('otp', $otpCode)
                 ->where('is_used', false)
                 ->where('expires_at', '>', now())
@@ -1401,10 +1435,21 @@ class AuthController extends Controller
 
             $email = $request->email;
 
-            // Check if there's a recently verified OTP in forgot password table (within last 10 minutes)
-            $recentOtp = OtpForgotPass::where('email', $email)
-                ->where('is_used', true)
-                ->where('expires_at', '>', now()->subMinutes(10))
+            // Find account first
+            $account = Account::where('email', $email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Account not found.'
+                ], 404);
+            }
+
+            // Check if there's a valid OTP in forgot password table (not expired, within last 10 minutes)
+            $recentOtp = OtpForgotPass::where('account_id', $account->id)
+                ->where('is_used', false)
+                ->where('expires_at', '>', now())
+                ->where('created_at', '>', now()->subMinutes(10))
                 ->orderBy('created_at', 'desc')
                 ->first();
 
@@ -1415,22 +1460,14 @@ class AuthController extends Controller
                 ], 400);
             }
 
-            // Find account
-            $account = Account::where('email', $email)->first();
-
-            if (!$account) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Account not found.'
-                ], 404);
-            }
-
             // Update password (the Account model will automatically hash it via setPasswordAttribute)
             $account->password = $request->password;
             $account->save();
 
-            // Delete all OTPs for this email from forgot password table
-            OtpForgotPass::where('email', $email)->delete();
+            // Mark all OTPs as used (keep historical data)
+            OtpForgotPass::where('account_id', $account->id)
+                ->where('is_used', false)
+                ->update(['is_used' => true]);
 
             return response()->json([
                 'success' => true,
@@ -1473,8 +1510,8 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            // Invalidate any existing OTPs for this email in forgot password table
-            OtpForgotPass::where('email', $email)
+            // Invalidate any existing OTPs for this account in forgot password table
+            OtpForgotPass::where('account_id', $account->id)
                 ->where('is_used', false)
                 ->update(['is_used' => true]);
 
@@ -1483,7 +1520,7 @@ class AuthController extends Controller
 
             // Store OTP in forgot password table
             OtpForgotPass::create([
-                'email' => $email,
+                'account_id' => $account->id,
                 'otp' => $otpCode,
                 'expires_at' => now()->addMinutes(5),
                 'is_used' => false
@@ -1526,8 +1563,18 @@ class AuthController extends Controller
             $email = $request->email;
             $otpCode = $request->otp;
 
-            // Find valid OTP in forgot password table
-            $otp = OtpForgotPass::where('email', $email)
+            // Get account first
+            $account = Account::where('email', $email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Account not found.'
+                ], 404);
+            }
+
+            // Find valid OTP in forgot password table using account_id
+            $otp = OtpForgotPass::where('account_id', $account->id)
                 ->where('otp', $otpCode)
                 ->where('is_used', false)
                 ->where('expires_at', '>', now())
@@ -1540,9 +1587,8 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            // Mark OTP as used
-            $otp->is_used = true;
-            $otp->save();
+            // Don't mark as used yet - only mark when password is actually changed
+            // Just verify the OTP is valid
 
             return response()->json([
                 'success' => true,
@@ -1576,9 +1622,20 @@ class AuthController extends Controller
 
             $email = $request->email;
 
+            // Find account first
+            $account = Account::where('email', $email)->first();
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Account not found.'
+                ], 404);
+            }
+
             // Verify there's a recent verified OTP (within last 10 minutes from creation)
-            $recentOtp = OtpForgotPass::where('email', $email)
-                ->where('is_used', true)
+            $recentOtp = OtpForgotPass::where('account_id', $account->id)
+                ->where('is_used', false)
+                ->where('expires_at', '>', now())
                 ->where('created_at', '>', now()->subMinutes(10))
                 ->orderBy('created_at', 'desc')
                 ->first();
@@ -1590,22 +1647,14 @@ class AuthController extends Controller
                 ], 400);
             }
 
-            // Find account
-            $account = Account::where('email', $email)->first();
-
-            if (!$account) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Account not found.'
-                ], 404);
-            }
-
             // Update password (the Account model will automatically hash it via setPasswordAttribute)
             $account->password = $request->password;
             $account->save();
 
-            // Delete all OTPs for this email from forgot password table
-            OtpForgotPass::where('email', $email)->delete();
+            // Mark all OTPs as used (keep historical data)
+            OtpForgotPass::where('account_id', $account->id)
+                ->where('is_used', false)
+                ->update(['is_used' => true]);
 
             return response()->json([
                 'success' => true,
@@ -1666,7 +1715,7 @@ class AuthController extends Controller
             }
 
             // Invalidate previous OTPs
-            Otp::where('email', $request->email)
+            Otp::where('account_id', $account->id)
                 ->where('is_used', false)
                 ->update(['is_used' => true]);
 
@@ -1674,7 +1723,7 @@ class AuthController extends Controller
             $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 
             Otp::create([
-                'email' => $request->email,
+                'account_id' => $account->id,
                 'otp' => $otpCode,
                 'expires_at' => now()->addMinutes(5),
                 'is_used' => false
@@ -1720,7 +1769,18 @@ class AuthController extends Controller
                 ], 400);
             }
 
-            $otp = Otp::where('email', $request->email)
+            // Get account first
+            $account = Account::where('email', $request->email)->first();
+
+            if (!$account || $account->user_type !== 'jail_officer') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid account'
+                ], 401);
+            }
+
+            // Find OTP using account_id
+            $otp = Otp::where('account_id', $account->id)
                 ->where('otp', $request->otp)
                 ->where('is_used', false)
                 ->latest()
@@ -1737,15 +1797,6 @@ class AuthController extends Controller
                 return response()->json([
                     'success' => false,
                     'message' => 'OTP has expired. Please request a new one.'
-                ], 401);
-            }
-
-            $account = Account::where('email', $request->email)->first();
-
-            if (!$account || $account->user_type !== 'jail_officer') {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Invalid account'
                 ], 401);
             }
 
@@ -1817,7 +1868,7 @@ class AuthController extends Controller
             }
 
             // Invalidate previous OTPs for forgot password
-            OtpForgotPass::where('email', $request->email)
+            OtpForgotPass::where('account_id', $account->id)
                 ->where('is_used', false)
                 ->update(['is_used' => true]);
 
@@ -1825,7 +1876,7 @@ class AuthController extends Controller
             $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 
             OtpForgotPass::create([
-                'email' => $request->email,
+                'account_id' => $account->id,
                 'otp' => $otpCode,
                 'expires_at' => now()->addMinutes(5),
                 'is_used' => false
@@ -1871,7 +1922,16 @@ class AuthController extends Controller
                 ], 400);
             }
 
-            $otp = OtpForgotPass::where('email', $request->email)
+            $account = Account::where('email', $request->email)->first();
+            
+            if (!$account || $account->user_type !== 'jail_officer') {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid account'
+                ], 401);
+            }
+
+            $otp = OtpForgotPass::where('account_id', $account->id)
                 ->where('otp', $request->otp)
                 ->where('is_used', false)
                 ->latest()
@@ -1891,18 +1951,8 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            $account = Account::where('email', $request->email)->first();
-            
-            if (!$account || $account->user_type !== 'jail_officer') {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Invalid account'
-                ], 401);
-            }
-
-            // Mark OTP as used
-            $otp->is_used = true;
-            $otp->save();
+            // Don't mark as used yet - only mark when password is actually changed
+            // Just verify the OTP is valid
 
             return response()->json([
                 'success' => true,
@@ -1939,20 +1989,6 @@ class AuthController extends Controller
 
             $email = $request->email;
 
-            // Verify OTP was verified within last 10 minutes
-            $recentOtp = OtpForgotPass::where('email', $email)
-                ->where('is_used', true)
-                ->where('updated_at', '>=', now()->subMinutes(10))
-                ->latest()
-                ->first();
-
-            if (!$recentOtp) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'OTP verification expired. Please start the password reset process again.'
-                ], 401);
-            }
-
             $account = Account::where('email', $email)->first();
 
             if (!$account || $account->user_type !== 'jail_officer') {
@@ -1962,12 +1998,29 @@ class AuthController extends Controller
                 ], 404);
             }
 
+            // Verify there's a valid OTP (not expired, within last 10 minutes)
+            $recentOtp = OtpForgotPass::where('account_id', $account->id)
+                ->where('is_used', false)
+                ->where('expires_at', '>', now())
+                ->where('created_at', '>', now()->subMinutes(10))
+                ->orderBy('created_at', 'desc')
+                ->first();
+
+            if (!$recentOtp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'OTP verification expired. Please start the password reset process again.'
+                ], 401);
+            }
+
             // Update password
             $account->password = $request->password;
             $account->save();
 
-            // Delete all OTPs for this email from forgot password table
-            OtpForgotPass::where('email', $email)->delete();
+            // Mark all OTPs as used (keep historical data)
+            OtpForgotPass::where('account_id', $account->id)
+                ->where('is_used', false)
+                ->update(['is_used' => true]);
 
             return response()->json([
                 'success' => true,

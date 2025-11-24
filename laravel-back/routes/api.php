@@ -17,6 +17,7 @@ use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\HealthConsultController;
 use App\Http\Controllers\MedicationController;
 use App\Http\Controllers\CellController;
+use App\Http\Controllers\AuditController;
 
 // Authentication routes
 Route::post('auth/register', [AuthController::class, 'register']);
@@ -49,6 +50,9 @@ Route::get('users', [AuthController::class, 'getAllUsers']);
 Route::put('users/{id}', [AuthController::class, 'updateUser']);
 Route::post('users/{id}/reset-password', [AuthController::class, 'resetUserPassword']);
 Route::delete('users/{id}', [AuthController::class, 'deleteUser']);
+
+// Audit routes
+Route::get('audit/login-logs', [AuditController::class, 'getLoginLogs']);
 
 
 

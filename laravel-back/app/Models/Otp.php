@@ -10,7 +10,7 @@ class Otp extends Model
     use HasFactory;
 
     protected $fillable = [
-        'email',
+        'account_id',
         'otp',
         'expires_at',
         'is_used'
@@ -35,5 +35,13 @@ class Otp extends Model
     public function isValid()
     {
         return !$this->is_used && !$this->isExpired();
+    }
+
+    /**
+     * Get the account that owns the OTP
+     */
+    public function account()
+    {
+        return $this->belongsTo(Account::class, 'account_id');
     }
 }

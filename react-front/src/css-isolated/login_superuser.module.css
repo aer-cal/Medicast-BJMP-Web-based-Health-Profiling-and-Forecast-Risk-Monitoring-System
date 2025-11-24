@@ -241,7 +241,7 @@
 .formGroup {
   display: flex;
   flex-direction: column;
-  margin-bottom: 0px;
+  margin-bottom: 20px;
 }
 
 .formGroup label {
