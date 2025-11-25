@@ -566,22 +566,18 @@
 
 /* Form Container - Enhanced Professional Design */
 .hrWizardContainer .formContainer {
-  background: 
-    linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.9) 100%);
-  border: 2px solid rgba(59, 130, 246, 0.3);
-  border-radius: 20px;
-  padding: 2.5rem;
-  backdrop-filter: blur(25px);
+  background: transparent;
+  border: 2px solid rgba(59, 130, 246, 0.6);
+  border-radius: 16px;
+  padding: 2rem;
   position: relative;
-  overflow: hidden;
   max-width: 2200px;
-  margin: 0 0 0 0;
-  box-shadow: 
-    0 20px 60px rgba(0, 0, 0, 0.3),
-    0 8px 32px rgba(59, 130, 246, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  margin: 0;
   width: auto;
+  /* Removed light effects: gradients, backdrop blur, multi-layer shadows, inset highlight */
+  box-shadow: none;
+  overflow: visible;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 /* Adjust form container when sidebar is hovered */
@@ -590,30 +586,11 @@
   width: auto;
 }
 
-.hrWizardContainer .formContainer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #60a5fa, #3b82f6, #8b5cf6, #10b981);
-  background-size: 200% 100%;
-  animation: gradientShift 3s ease-in-out infinite;
-}
-
-@keyframes gradientShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
+/* Removed decorative animated top bar */
 
 .hrWizardContainer .formContainer:hover {
-  transform: translateY(-2px);
-  border-color: rgba(59, 130, 246, 0.5);
-  box-shadow: 
-    0 25px 75px rgba(0, 0, 0, 0.4),
-    0 12px 40px rgba(59, 130, 246, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: transparent;
+  border-color: rgba(59, 130, 246, 0.8);
 }
 
 /* Navigation Buttons - Match JBR wizard exactly */
@@ -2239,20 +2216,70 @@
   transform: none;
 }
 
-/* Progress Bar Styles */
+/* Progress Bar Styles
+ * 
+ * DESIGN INSTRUCTIONS (hr_wizard_progressBar):
+ * Design a horizontal step progress indicator inside a rounded rectangle.
+ * 
+ * Step Structure:
+ * - Each step should be a circle containing a number (1, 2, 3..etc)
+ * - Each step has a label below: "Step 1", "Step 2", "Step 3"
+ * 
+ * Step States:
+ * - Completed steps (Step 1, Step 2): Filled with dark blue to indicate completion
+ * - Current step (Step 3): Outlined in gray to show it's active/upcoming
+ * - Pending steps: Outlined in gray to show they're upcoming
+ * 
+ * Visual Design:
+ * - Connect the steps with horizontal lines to show progression
+ * - Container should have soft rounded corners
+ * - Container should have padding for breathing room
+ * - Container should have a subtle drop shadow for depth
+ * 
+ * Color Scheme:
+ * - Completed: Dark blue (#1d4ed8, #3b82f6)
+ * - Current: Gray outline with blue highlights
+ * - Pending: Light gray
+ * - Lines: Connecting horizontal lines between steps
+ */
 .progressBarContainer {
-  background: rgba(30, 41, 59, 0.95);
-  border: 1px solid rgba(71, 85, 105, 0.3);
-  border-radius: 1rem;
-  padding: 1.5rem 2rem;
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(96, 165, 250, 0.15);
+  border-radius: 0.75rem;
+  padding: 1rem 1.5rem;
   margin: 0 0 1.5rem 0;
   height: auto;
-  min-height: 110px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  min-height: 70px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   position: relative;
   z-index: 10;
-  border-bottom: 1px solid rgba(71, 85, 105, 0.4);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.progressBarContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent,
+    rgba(59, 130, 246, 0.3),
+    transparent
+  );
+}
+
+.progressBarContainer:hover {
+  border-color: rgba(96, 165, 250, 0.25);
+}
+
+@keyframes progressGradientShift {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
 }
 
 /* Adjust progress bar when sidebar is hovered */
@@ -2265,70 +2292,103 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .progressText {
-  color: #cbd5e1;
+  color: #e2e8f0;
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   letter-spacing: 0.025em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.progressText::before {
+  display: none;
 }
 
 .currentStepDetail {
-  color: #94a3b8;
-  font-weight: 400;
-  font-size: 0.8rem;
+  display: none;
 }
 
 .progressPercentage {
-  color: #3b82f6;
+  color: #ffffff;
   font-weight: 700;
-  font-size: 1rem;
-  background: rgba(59, 130, 246, 0.1);
-  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  background: rgba(59, 130, 246, 0.2);
+  padding: 0.375rem 0.75rem;
   border-radius: 0.5rem;
-  border: 1px solid rgba(59, 130, 246, 0.2);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  transition: all 0.2s ease;
+}
+
+.progressPercentage:hover {
+  background: rgba(59, 130, 246, 0.25);
+}
+
+.progressPercentage::after {
+  display: none;
+}
+
+/* Encouragement message */
+.encouragementMessage {
+  display: none;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
 }
 
 .progressBarContainer .progressBar {
   width: 100%;
-  height: 8px;
+  height: 6px;
   background: rgba(71, 85, 105, 0.3);
-  border-radius: 1rem;
-  overflow: hidden;
-  margin-bottom: 1.5rem;
+  border-radius: 0.5rem;
+  overflow: visible;
+  margin-bottom: 1rem;
   position: relative;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(71, 85, 105, 0.2);
+}
+
+/* Step markers along the progress bar */
+.progressBar::before {
+  display: none;
 }
 
 .currentStepIndicator {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  background: rgba(59, 130, 246, 0.4);
-  border-radius: 1rem;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
+  display: none;
 }
 
 .progressBarContainer .progressFill {
   height: 100%;
-  background: linear-gradient(90deg, #3b82f6, #1d4ed8);
-  border-radius: 1rem;
+  background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+  border-radius: 0.5rem;
   transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding-right: 0.5rem;
+  box-shadow: 0 1px 3px rgba(59, 130, 246, 0.3);
+  overflow: visible;
+}
+
+/* Animated progress indicator at the end */
+.progressFill::before {
+  display: none;
 }
 
 .progressBarContainer .progressFill .progressText {
-  color: white;
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-  z-index: 2;
+  display: none;
 }
 
 .progressBarContainer .progressFill::after {
@@ -2338,8 +2398,23 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.2), 
+    transparent
+  );
   animation: progressShimmer 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    transform: translateY(-50%) scale(1);
+    opacity: 1;
+  }
+  50% { 
+    transform: translateY(-50%) scale(1.3);
+    opacity: 0.7;
+  }
 }
 
 @keyframes progressShimmer {
@@ -2351,23 +2426,82 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: 0.75rem;
   overflow-x: auto;
-  padding-bottom: 0.5rem;
+  overflow-y: visible;
+  padding: 0.25rem 0 0.5rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 130, 246, 0.3) transparent;
+}
+
+.progressSteps::-webkit-scrollbar {
+  height: 4px;
+}
+
+.progressSteps::-webkit-scrollbar-track {
+  background: rgba(71, 85, 105, 0.15);
+  border-radius: 2px;
+}
+
+.progressSteps::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.3);
+  border-radius: 2px;
+}
+
+.progressSteps::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.5);
 }
 
 .progressStep {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 120px;
+  min-width: 100px;
   text-align: center;
   position: relative;
+  padding: 0.25rem;
+  transition: all 0.2s ease;
+}
+
+.progressStep:hover {
+  transform: translateY(-2px);
+}
+
+/* Hover tooltip */
+.progressStep:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: -2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.95);
+  color: #e2e8f0;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  z-index: 100;
+  animation: tooltipFadeIn 0.2s ease-out;
+  pointer-events: none;
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 }
 
 .stepCircle {
-  width: 18px;
-  height: 18px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -2375,70 +2509,127 @@
   font-size: 0.75rem;
   font-weight: 600;
   margin-bottom: 0.5rem;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   border: 2px solid transparent;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 2;
+}
+
+.stepCircle:hover {
+  transform: scale(1.1);
 }
 
 .stepCompleted {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
   color: white;
   border-color: #10b981;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.stepCompleted::before {
+  content: '✓';
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.stepCompleted:hover {
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.4);
 }
 
 .stepCurrent {
-  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
   color: white;
-  border-color: #3b82f6;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  border-color: #60a5fa;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
   position: relative;
+}
+
+.stepCurrent::before {
+  content: '';
 }
 
 .stepCurrent::after {
   content: '';
   position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
   border-radius: 50%;
-  border: 2px solid rgba(59, 130, 246, 0.4);
+  border: 2px solid rgba(96, 165, 250, 0.4);
   animation: currentStepPulse 2s ease-in-out infinite;
 }
 
 @keyframes currentStepPulse {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
+  0%, 100% { 
+    opacity: 0.4; 
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1.1);
+  }
+}
+
+@keyframes currentStepBounce {
+  0%, 100% { 
+    transform: translateY(0);
+  }
+  50% { 
+    transform: translateY(-2px);
+  }
 }
 
 .stepPending {
   background: rgba(71, 85, 105, 0.3);
-  color: #94a3b8;
-  border-color: rgba(71, 85, 105, 0.5);
+  color: #cbd5e1;
+  border-color: rgba(100, 116, 139, 0.4);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.stepPending::before {
+  content: '';
+}
+
+.stepPending:hover {
+  background: rgba(71, 85, 105, 0.4);
+  border-color: rgba(100, 116, 139, 0.5);
 }
 
 .stepLabel {
-  font-size: 0.6rem;
-  color: #94a3b8;
+  font-size: 0.65rem;
+  color: #cbd5e1;
   font-weight: 500;
-  line-height: 1.2;
-  transition: color 0.3s ease;
+  line-height: 1.3;
+  transition: all 0.2s ease;
   max-width: 100px;
   word-wrap: break-word;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
 .stepActive {
-  color: #3b82f6 !important;
-  font-weight: 600;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 0.7rem;
+}
+
+.stepCompleted .stepLabel {
+  color: #10b981;
+}
+
+.stepPending .stepLabel {
+  color: #94a3b8;
+  opacity: 0.8;
 }
 
 .stepProgress {
-  display: block;
-  font-size: 0.65rem;
-  color: #60a5fa;
-  font-weight: 500;
-  margin-top: 0.25rem;
-  opacity: 0.9;
+  display: none;
+}
+
+/* Step descriptions on hover */
+.stepDescription {
+  display: none;
 }
 
 /* Current step highlight */
@@ -2476,29 +2667,82 @@
 }
 
 /* Responsive adjustments */
+/* Responsive Design for Mobile - Horizontal Scrollable Layout */
 @media (max-width: 768px) {
   .progressBarContainer {
     margin: 0.75rem;
     margin-top: 80px;
-    padding: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    min-height: 60px;
+  }
+  
+  .progressBarHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .progressText {
+    font-size: 0.75rem;
+  }
+  
+  .progressPercentage {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+    align-self: flex-end;
+  }
+  
+  .progressBarContainer .progressBar {
+    height: 5px;
+    margin-bottom: 0.75rem;
   }
   
   .progressSteps {
-    gap: 0.25rem;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    overflow-x: scroll;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
   }
   
   .progressStep {
     min-width: 80px;
+    scroll-snap-align: center;
+    padding: 0.25rem;
+  }
+  
+  .progressStep:hover::after {
+    display: none;
   }
   
   .stepCircle {
-    width: 25px;
-    height: 25px;
+    width: 24px;
+    height: 24px;
     font-size: 0.7rem;
+    margin-bottom: 0.375rem;
   }
   
   .stepLabel {
-    font-size: 0.1rem;
-    max-width: 70px;
+    font-size: 0.6rem;
+    max-width: 80px;
+    padding: 0;
+  }
+  
+  .stepActive {
+    font-size: 0.65rem;
+  }
+  
+  .stepProgress {
+    display: none;
+  }
+  
+  .encouragementMessage {
+    display: none;
+  }
+  
+  .progressFill::before {
+    display: none;
   }
 }
