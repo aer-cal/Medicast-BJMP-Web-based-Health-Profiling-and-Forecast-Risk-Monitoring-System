@@ -1198,9 +1198,7 @@ class AuthController extends Controller
                 ], 400);
             }
 
-            // Mark OTP as used (but don't delete it yet, we need it for password reset)
-            $otp->is_used = true;
-            $otp->save();
+            // Do not mark as used here. Only mark as used after a successful password reset.
 
             return response()->json([
                 'success' => true,
@@ -1399,9 +1397,7 @@ class AuthController extends Controller
                 ], 400);
             }
 
-            // Mark OTP as used (but don't delete it yet, we need it for password reset)
-            $otp->is_used = true;
-            $otp->save();
+            // Do not mark as used here. Only mark as used after a successful password reset.
 
             return response()->json([
                 'success' => true,
