@@ -203,7 +203,7 @@ function SuHomepage() {
             <div className={styles.sidebarTitle}>Search & Reports</div>
             <ul className={styles.sidebarMenu}>
               <li className={styles.sidebarItem}>
-                <button type="button" className={styles.sidebarLink}>
+                <button type="button" className={styles.sidebarLink} onClick={() => navigate('/su-jo-search-health-record')}>
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -214,7 +214,7 @@ function SuHomepage() {
                 </button>
               </li>
               <li className={styles.sidebarItem}>
-                <button type="button" className={styles.sidebarLink}>
+                <button type="button" className={styles.sidebarLink} onClick={() => navigate('/su-jo-search-consultation')}>
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M16 4H18C18.5304 4 19.0391 4.21071 19.4142 4.58579C19.7893 4.96086 20 5.46957 20 6V20C20 20.5304 19.7893 21.0391 19.4142 21.4142C19.0391 21.7893 18.5304 22 18 22H6C5.46957 22 4.96086 21.7893 4.58579 21.4142C4.21071 21.0391 4 20.5304 4 20V6C4 5.46957 4.21071 4.96086 4.58579 4.58579C4.96086 4.21071 5.46957 4 6 4H8M16 4C16 2.89543 15.1046 2 14 2H10C8.89543 2 8 2.89543 8 4M16 4C16 5.10457 15.1046 6 14 6H10C8.89543 6 8 5.10457 8 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <circle cx="11" cy="14" r="2" stroke="currentColor" strokeWidth="1.5"/>
@@ -643,69 +643,6 @@ function SuHomepage() {
               </div>
               <div className={`${styles.chartContainer} ${styles.medium}`}>
                 <CellDistributionCardSU cellData={analyticsData.cellDistribution} styles={styles} />
-              </div>
-            </div>
-
-            {/* System Activity Timeline */}
-            <div className={`${styles.analyticsCard} ${styles.activityTimeline}`}>
-              <div className={styles.cardHeader}>
-                <h3>System Activity</h3>
-                <p className={styles.chartSubtitle}>Real-time operations monitoring</p>
-                <button className={styles.autoRefresh}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M23 4V10H17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M20.49 15C19.9828 16.8412 18.8504 18.4205 17.3214 19.4721C15.7923 20.5237 13.9730 20.9762 12.1654 20.7513C10.3578 20.5264 8.6902 19.6394 7.46249 18.2417C6.23477 16.8441 5.53693 15.0296 5.49075 13.1411C5.44457 11.2525 6.05282 9.40588 7.21431 7.94374C8.3758 6.48159 10.0026 5.49492 11.7913 5.15195C13.5801 4.80898 15.4221 5.12842 17.0166 6.05711C18.6112 6.98581 19.8505 8.46225 20.49 10.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Auto-refresh
-                </button>
-              </div>
-              <div className={styles.timelineContainer}>
-                <div className={styles.timelineItems}>
-                  <div className={`${styles.timelineItem} ${styles.priorityHigh}`}>
-                    <div className={styles.timelineMarker}></div>
-                    <div className={styles.timelineContent}>
-                      <div className={styles.activityHeader}>
-                        <span className={styles.activityType}>New Booking</span>
-                        <span className={styles.activityTime}>5 min ago</span>
-                      </div>
-                      <div className={styles.activityDescription}>John Doe - Case #2024-0156</div>
-                      <div className={styles.activityDetails}>Charge: Theft • Location: Block A</div>
-                    </div>
-                  </div>
-                  <div className={`${styles.timelineItem} ${styles.priorityMedium}`}>
-                    <div className={styles.timelineMarker}></div>
-                    <div className={styles.timelineContent}>
-                      <div className={styles.activityHeader}>
-                        <span className={styles.activityType}>Health Update</span>
-                        <span className={styles.activityTime}>12 min ago</span>
-                      </div>
-                      <div className={styles.activityDescription}>Medical examination completed</div>
-                      <div className={styles.activityDetails}>Patient: Jane Smith • Status: Cleared</div>
-                    </div>
-                  </div>
-                  <div className={`${styles.timelineItem} ${styles.priorityLow}`}>
-                    <div className={styles.timelineMarker}></div>
-                    <div className={styles.timelineContent}>
-                      <div className={styles.activityHeader}>
-                        <span className={styles.activityType}>Release</span>
-                        <span className={styles.activityTime}>25 min ago</span>
-                      </div>
-                      <div className={styles.activityDescription}>Inmate released</div>
-                      <div className={styles.activityDetails}>Case #2024-0142 • Duration: 30 days</div>
-                    </div>
-                  </div>
-                  <div className={`${styles.timelineItem} ${styles.priorityLow}`}>
-                    <div className={styles.timelineMarker}></div>
-                    <div className={styles.timelineContent}>
-                      <div className={styles.activityHeader}>
-                        <span className={styles.activityType}>System Access</span>
-                        <span className={styles.activityTime}>1 hour ago</span>
-                      </div>
-                      <div className={styles.activityDescription}>Officer Martinez logged in</div>
-                      <div className={styles.activityDetails}>Session: Active • Location: Station 3</div>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>

@@ -5,6 +5,7 @@ import PDLHealthRecord from './components/hr_info';
 import HRWizard from './components/HRWizard';
 import PdlHealthRecordSearch from './components/PdlHealthRecordSearch'; // New
 import PdlConsultationSearch from './components/pdl_consultation_search'; // New
+import SuJoConsultationSearch from './components/su_jo_search_consultation';
 import FinalRemarks from './components/final_remarks'; // Final Remarks
 import PdlCellUpdate from './components/pdl_cell_update'; // PDL Cell Update
 import ConsultWizard from './components/consultwizard';
@@ -18,6 +19,7 @@ import SaHomepage from './components/sa_homepage'; // SA Homepage component
 import JoHomepage from './components/jo_homepage'; // JO Homepage component
 import ProtectedRoute from './components/ProtectedRoute'; // Route protection
 import analyticsService from './services/analyticsService';
+import SuJoHealthRecordSearch from './components/su_jo_search_healthrecord';
 
 function FrontPage() {
   const navigate = useNavigate();
@@ -999,6 +1001,22 @@ function App() {
           element={
             <ProtectedRoute requiredRole="superuser" redirectTo="/login-superuser">
               <SuHomepage />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/su-jo-search-consultation" 
+          element={
+            <ProtectedRoute requiredRole={["superuser","jail_officer"]} redirectTo="/login-superuser">
+              <SuJoConsultationSearch />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/su-jo-search-health-record" 
+          element={
+            <ProtectedRoute requiredRole={["superuser","jail_officer"]} redirectTo="/login-superuser">
+              <SuJoHealthRecordSearch />
             </ProtectedRoute>
           } 
         />

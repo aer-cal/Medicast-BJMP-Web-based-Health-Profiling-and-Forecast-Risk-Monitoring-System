@@ -283,7 +283,7 @@ function SaAuditLogin() {
                     <th>User Type</th>
                     <th>Email</th>
                     <th>Status</th>
-                    <th>Device/Browser</th>
+                    <th>Activity</th>
                   </tr>
                 </thead>
                 <tbody>

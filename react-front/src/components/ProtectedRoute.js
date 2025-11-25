@@ -12,8 +12,9 @@ const ProtectedRoute = ({ children, requiredRole, redirectTo }) => {
   
   // If specific role is required
   if (requiredRole) {
-    // User must have the exact required role
-    if (user.role !== requiredRole) {
+    const roles = Array.isArray(requiredRole) ? requiredRole : [requiredRole];
+    // User must have one of the required roles
+    if (!roles.includes(user.role)) {
       // Redirect based on user's actual role
       if (user.role === 'superuser') {
         return <Navigate to="/su-homepage" replace />;

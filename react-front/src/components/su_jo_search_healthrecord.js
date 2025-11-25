@@ -1,0 +1,2292 @@
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { FaUserMd } from 'react-icons/fa';
+// Use CSS modules for isolated styling
+import pdlSearchStyles from '../css-isolated/su_jo_search_healthrecord.module.css';
+import modalStyles from '../css-isolated/su_jo_modal_healthrecord.module.css';
+import bodyMarkingService from '../services/bodyMarkingService';
+
+function PdlHealthRecordSearch() {
+  const navigate = useNavigate();
+  const [searchResults, setSearchResults] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [showViewModal, setShowViewModal] = useState(false);
+  const [selectedRecord, setSelectedRecord] = useState(null);
+  const [bodyMarkings, setBodyMarkings] = useState({ front: [], back: [] });
+  const [isModalLoading, setIsModalLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [currentTime, setCurrentTime] = useState(new Date());
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [userData, setUserData] = useState(null);
+  const [remarksFilter, setRemarksFilter] = useState('not_archived');
+  const [searchData, setSearchData] = useState({
+    lastName: '',
+    firstName: '',
+    middleName: '',
+    akaNickname: ''
+  });
+
+  // Filtering & Pagination
+  const ITEMS_PER_PAGE = 10;
+  const filteredResults = React.useMemo(() => {
+    switch (remarksFilter) {
+      case 'all':
+        return searchResults;
+      case 'Release':
+      case 'Transfer':
+      case 'Death':
+        return searchResults.filter(r => (r.final_remarks || '').toLowerCase() === remarksFilter.toLowerCase());
+      case 'not_archived':
+      default:
+        return searchResults.filter(r => !r.final_remarks);
+    }
+  }, [searchResults, remarksFilter]);
+  const totalPages = Math.ceil(filteredResults.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = startIndex + ITEMS_PER_PAGE;
+  const currentPageData = filteredResults.slice(startIndex, endIndex);
+
+  // Reset to page 1 when search results or filter change
+  React.useEffect(() => {
+    setCurrentPage(1);
+  }, [searchResults, remarksFilter]);
+
+  // Helper function to calculate age from date of birth
+  const calculateAge = (dateOfBirth) => {
+    if (!dateOfBirth) return 'N/A';
+    
+    const birthDate = new Date(dateOfBirth);
+    const today = new Date();
+    
+    if (isNaN(birthDate.getTime())) return 'N/A';
+    
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    
+    return age >= 0 ? age : 'N/A';
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setSearchData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  // Load user data from localStorage
+  React.useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      try {
+        const parsedUser = JSON.parse(storedUser);
+        setUserData(parsedUser);
+      } catch (error) {
+        console.error('Error parsing user data:', error);
+      }
+    }
+  }, []);
+
+  // Update time every second
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const handleLogout = () => {
+    localStorage.clear();
+    sessionStorage.clear();
+    navigate('/login');
+  };
+
+  const formatDate = (date) => {
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    return date.toLocaleDateString('en-US', options);
+  };
+
+  // Close dropdown when clicking outside
+  React.useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (isDropdownOpen && !event.target.closest(`.${pdlSearchStyles.profileSection}`)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    if (isDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isDropdownOpen]);
+
+  const handleSearch = async (e) => {
+    e.preventDefault();
+    setIsLoading(true);
+    try {
+      const queryParams = new URLSearchParams(searchData).toString();
+      const response = await fetch(`/api/hr-info/search?${queryParams}`);
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      const data = await response.json();
+      setSearchResults(data);
+    } catch (error) {
+      console.error('Error fetching search results:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleView = async (record) => {
+    setShowViewModal(true);
+    setIsModalLoading(true);
+    try {
+      const response = await fetch(`http://localhost:8000/api/hr-info/${record.id}`);
+      if (!response.ok) {
+        throw new Error('Network response was not ok');
+      }
+      const data = await response.json();
+      setSelectedRecord(data);
+      
+      // Fetch body markings
+      try {
+        const markings = await bodyMarkingService.getByHrInfoId(record.id);
+        setBodyMarkings(markings);
+      } catch (markingError) {
+        console.error('Error fetching body markings:', markingError);
+        setBodyMarkings({ front: [], back: [] });
+      }
+    } catch (error) {
+      console.error('Error fetching record details:', error);
+    } finally {
+      setIsModalLoading(false);
+    }
+  };
+
+  const closeModal = () => {
+    setShowViewModal(false);
+    setSelectedRecord(null);
+    setBodyMarkings({ front: [], back: [] });
+    setCurrentPage(1);
+  };
+
+  // Removed update handler as Update action is no longer available
+
+
+  const handleExportToPDF = () => {
+    if (!selectedRecord) return;
+    
+    try {
+      // Create a new window for printing
+      const printWindow = window.open('', '_blank');
+      if (!printWindow) {
+        alert('Please allow pop-ups for this site to export PDF');
+        return;
+      }
+
+      // Create the filename with the specified format
+      const lastName = selectedRecord.last_name || '';
+      const firstName = selectedRecord.first_name || '';
+      const middleName = selectedRecord.middle_name || '';
+      const aka = selectedRecord.alias_nickname || '';
+      
+      let filename = `PDL Health Record - ${lastName}, ${firstName}`;
+      if (middleName) {
+        filename += ` ${middleName}`;
+      }
+      if (aka) {
+        filename += ` aka "${aka}"`;
+      }
+
+      // Generate HTML content for the PDF
+      const htmlContent = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>${filename}</title>
+          <style>
+            * {
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+            }
+            body { 
+              font-family: Arial, sans-serif; 
+              margin: 15px; 
+              color: #333; 
+              font-size: 12px;
+              line-height: 1.4;
+            }
+            .header { 
+              text-align: center; 
+              margin-bottom: 25px; 
+              border-bottom: 2px solid #3b82f6; 
+              padding-bottom: 15px; 
+            }
+            .header h1 { 
+              font-size: 18px; 
+              margin: 0 0 5px 0; 
+              color: #1e40af; 
+            }
+            .header h2 { 
+              font-size: 16px; 
+              margin: 0 0 5px 0; 
+              color: #1e40af; 
+            }
+            .header h3 { 
+              font-size: 14px; 
+              margin: 0; 
+              color: #1e40af; 
+            }
+            .section { 
+              margin-bottom: 20px; 
+              page-break-inside: avoid;
+            }
+            .section-title { 
+              font-size: 14px; 
+              font-weight: bold; 
+              color: #3b82f6; 
+              margin-bottom: 10px; 
+              border-bottom: 1px solid #ddd; 
+              padding-bottom: 5px; 
+              background: #f8fafc;
+              padding: 8px;
+            }
+            .field-grid { 
+              display: grid; 
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+              gap: 10px; 
+              margin-bottom: 15px;
+            }
+            .field { 
+              margin-bottom: 8px; 
+              break-inside: avoid;
+            }
+            .field-label { 
+              font-weight: bold; 
+              color: #555; 
+              font-size: 11px; 
+              margin-bottom: 2px; 
+            }
+            .field-value { 
+              color: #333; 
+              padding: 4px 6px; 
+              background: #f8f9fa; 
+              border-radius: 3px; 
+              border: 1px solid #e2e8f0;
+              font-size: 11px;
+            }
+            .full-width {
+              grid-column: 1 / -1;
+            }
+            table { 
+              width: 100%; 
+              border-collapse: collapse; 
+              margin: 10px 0;
+              font-size: 10px;
+            }
+            th, td { 
+              padding: 6px; 
+              text-align: center; 
+              border: 1px solid #ddd; 
+            }
+            th { 
+              background: #f1f5f9; 
+              font-weight: bold; 
+              color: #475569; 
+            }
+            .page-break { 
+              page-break-before: always; 
+            }
+            .subsection-title {
+              font-size: 12px;
+              font-weight: bold;
+              color: #64748b;
+              margin: 15px 0 8px 0;
+              border-bottom: 1px solid #e2e8f0;
+              padding-bottom: 3px;
+            }
+            @media print { 
+              body { margin: 10px; }
+              .section { page-break-inside: avoid; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <h1>🏛️ Republic of the Philippines</h1>
+            <h2>BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h2>
+            <h3>PDL HEALTH RECORD</h3>
+            <p style="margin: 10px 0 0 0; font-size: 11px; color: #666;">Generated on: ${new Date().toLocaleDateString('en-US', { 
+              year: 'numeric', 
+              month: 'long', 
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            })}</p>
+          </div>
+          
+          ${selectedRecord.photo_of_pdl ? `
+          <div class="section" style="text-align: center; margin-bottom: 20px;">
+            <div style="display: inline-block; padding: 10px; border: 2px solid #3b82f6; border-radius: 8px; background: #f8fafc;">
+              <img src="http://localhost:8000/api/storage/${selectedRecord.photo_of_pdl}" alt="PDL Photo" style="width: 120px; height: 150px; object-fit: cover; border-radius: 4px; display: block;" />
+              <p style="margin: 8px 0 0 0; font-size: 11px; color: #666; font-weight: bold;">PDL Photograph</p>
+            </div>
+          </div>
+          ` : ''}
+          
+          <div class="section">
+            <div class="section-title">I. Basic Information</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">Last Name</div>
+                <div class="field-value">${selectedRecord.last_name || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">First Name</div>
+                <div class="field-value">${selectedRecord.first_name || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Middle Name</div>
+                <div class="field-value">${selectedRecord.middle_name || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Alias/Nickname</div>
+                <div class="field-value">${selectedRecord.alias_nickname || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Sex</div>
+                <div class="field-value">${selectedRecord.sex || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Age</div>
+                <div class="field-value">${calculateAge(selectedRecord.date_of_birth)}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Civil Status</div>
+                <div class="field-value">${selectedRecord.civil_status || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Educational Attainment</div>
+                <div class="field-value">${selectedRecord.educ_attainment || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Date of Birth</div>
+                <div class="field-value">${selectedRecord.date_of_birth || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Place of Birth</div>
+                <div class="field-value">${selectedRecord.place_of_birth || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Date of Commitment</div>
+                <div class="field-value">${selectedRecord.date_of_commitment || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Name of Jail</div>
+                <div class="field-value">${selectedRecord.name_of_jail || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Origin Lock-up</div>
+                <div class="field-value">${selectedRecord.origin_lock_up || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Philhealth No.</div>
+                <div class="field-value">${selectedRecord.philhealth_no || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Case No.</div>
+                <div class="field-value">${selectedRecord.case_no || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Contact Person</div>
+                <div class="field-value">${selectedRecord.name_of_contact_person || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Relationship</div>
+                <div class="field-value">${selectedRecord.relationship || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Contact Address</div>
+                <div class="field-value">${selectedRecord.add_of_contact_person || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Contact Phone/Email</div>
+                <div class="field-value">${selectedRecord.phone_email || 'N/A'}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">II. Initial Health Assessment</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">Present Health Condition</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.present_health_condition || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Blood Type</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.blood_type || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Pediatric History</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.pediatric_history || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Major Adult Illnesses</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.major_adult_illnesses || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Major Surgeries</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.major_surgeries || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Serious Physical Injuries</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.serious_physical_injuries || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Limitations in Motion</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.limit_in_range_of_motion || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Medications History</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.medications_history || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">History of Transfusions</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.history_of_transfusions || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Mental/Emotional Problems</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.mental_emotional_problems || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Allergies</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.allergies || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Family History - Others</div>
+                <div class="field-value">${selectedRecord.hr_a_medical_history?.fm_others || 'N/A'}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">III. Psychiatric History</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">Consulted Psychiatrist</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.consulted_psychiatrist ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Consultation Date</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.consultation_date || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Confined in Facility</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.confined ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Confinement Date</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.confinement_date || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Confinement Place</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.confinement_place || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Diagnosis</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.diagnosis || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Medication Taken</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.medication || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">ARV Treatment</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.arv_treatment ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">ARV Start Date</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.arv_start || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">ARV Place</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.arv_place || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">OB/GYNE - LMP</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.lmp || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">OB/GYNE - G/P</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.g_gravida || ''} / ${selectedRecord.hr_a_psychiatric_history?.p_para || ''}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Vaccines</div>
+                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.vaccines || 'N/A'}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">IV. Alcohol, Smoking, and Drugs History</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">Alcohol Drinker</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.alcohol_drinker ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Alcohol Age of Onset</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.alcohol_age_at_onset || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Frequency (Alcohol)</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.use_per_week || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Type of Drinks</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.type_of_drinks || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Volume of Alcohol</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.volume_of_alcohol || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Smoking Status</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.smoking || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Smoking Age of Onset</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.smoking_age_at_onset || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Cigarettes a Day</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.cigarette_a_day || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Use of Illicit Drugs</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.use_drugs ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Drugs Age of Onset</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.drugs_age_at_onset || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Injecting Drugs</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.injecting_drugs ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Uses More Than One Drug</div>
+                <div class="field-value">${selectedRecord.hr_a_drugs_history?.use_more_than_one_drugs ? 'Yes' : 'No'}</div>
+              </div>
+            </div>
+            
+            <div class="subsection-title">Drug Use Details</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Drug</th>
+                  <th>Frequency</th>
+                  <th>Last Intake</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Primary</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.primary_use || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.pri_frequency || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.pri_last_intake || 'N/A'}</td>
+                </tr>
+                <tr>
+                  <td>Secondary</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.secondary_use || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.sec_frequency || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.sec_last_intake || 'N/A'}</td>
+                </tr>
+                <tr>
+                  <td>Other</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.other_use || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.oth_frequency || 'N/A'}</td>
+                  <td>${selectedRecord.hr_a_drugs_history?.oth_last_intake || 'N/A'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="page-break"></div>
+
+          <div class="section">
+            <div class="section-title">B. Physical Examination on Arrival</div>
+            <div class="subsection-title">Vital Signs & Measurements</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">Temperature (°C)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.temp || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">BP (mmHg)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.bp || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">HR (bpm)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.hr || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">RR (cpm)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.rr || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Height (m)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.height || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Weight (kg)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.weight || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">BMI (kg/m²)</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.bmi || 'N/A'}</div>
+              </div>
+            </div>
+
+            <div class="subsection-title">Physical Examination Findings</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">General Appearance</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.general_appearance ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Head, Eyes, Ears, Nose and Throat</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.head ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Neck</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.neck ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Chest/Lungs</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.chest ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Heart</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.heart ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Abdomen</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.abdomen ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Genito-urinary</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.genito_urinary ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Musculo-skeletal</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.musculo_skeletal ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Extremities</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.extremities ? 'Abnormal' : 'Normal'}</div>
+              </div>
+              <div class="field full-width">
+                <div class="field-label">Other Significant Findings</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.other_findings || 'N/A'}</div>
+              </div>
+              <div class="field full-width">
+                <div class="field-label">Detailed Findings</div>
+                <div class="field-value">${selectedRecord.hr_b_physical_examination?.detailed_findings || 'N/A'}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">C. TB Entry Screening Checklist</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">Unexplained Cough</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.unexplained_cough ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">BMI < 18.5</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.bmi_low ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Known Medical Condition</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.known_medical_condition ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Blood-streaked Sputum</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.blood_streaked_sputum ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Weight Loss</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.weight_loss ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Persistent Fever</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.persistent_fever ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Chest X-ray Suggestion of TB</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.xray_suggestion ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">History of Previous TB Treatment</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.tb_treatment_history ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">TB Treatment Specify</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.tb_tratment_specify || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Exposure to TB</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.exposure_to_tb ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Exposure Specify</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.exposure_specify || 'N/A'}</div>
+              </div>
+              <div class="field full-width">
+                <div class="field-label">Remarks</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.remarks || 'N/A'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Final Result</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_screening?.final_result || 'N/A'}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-title">Conclusion</div>
+            <div class="field-grid">
+              <div class="field">
+                <div class="field-label">No Physical Injury</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.no_physical_injury ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">No Skin Markings</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.no_skin_markings ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Practically Healthy</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.practically_healthy ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Require SBIRT</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_sbirt ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Require PHILPEN</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_philpen ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Require Neuro Evaluation</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_neuro_eval ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field">
+                <div class="field-label">Require Ill Treatment Documentation</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_ill_treatment_doc ? 'Yes' : 'No'}</div>
+              </div>
+              <div class="field full-width">
+                <div class="field-label">Other Impressions</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.other_impressions || 'N/A'}</div>
+              </div>
+              <div class="field full-width">
+                <div class="field-label">Recommendation</div>
+                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.recommendation || 'N/A'}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Body Markings Section -->
+          <div class="section">
+            <div class="section-title">Body Markings</div>
+            <div style="display: flex; gap: 30px; margin-top: 15px;">
+              <!-- Front Body Markings -->
+              <div style="flex: 1;">
+                <h4 style="text-align: center; color: #1e40af; font-size: 13px; margin-bottom: 10px;">Front</h4>
+                
+                <!-- Front Body Image with Markings -->
+                <div style="position: relative; width: 100%; display: flex; justify-content: center; margin-bottom: 15px;">
+                  <div style="position: relative; display: inline-block;">
+                    <img src="http://localhost:3000/front_body.png" alt="Body front" style="max-width: 200px; height: auto; border-radius: 8px; border: 1px solid #ddd; display: block;" />
+                    ${bodyMarkings.front.map((mark, index) => `
+                      <div style="
+                        position: absolute;
+                        left: ${mark.position_x}%;
+                        top: ${mark.position_y}%;
+                        width: 12px;
+                        height: 12px;
+                        border-radius: 50%;
+                        background-color: ${
+                          mark.mark_type === 'tattoo' ? '#3b82f6' :
+                          mark.mark_type === 'scar' ? '#ef4444' :
+                          mark.mark_type === 'burn' ? '#f97316' :
+                          mark.mark_type === 'bruise' ? '#8b5cf6' :
+                          mark.mark_type === 'wound' ? '#dc2626' :
+                          mark.mark_type === 'piercing' ? '#10b981' : '#64748b'
+                        };
+                        border: 2px solid #000;
+                        transform: translate(-50%, -50%);
+                        -webkit-print-color-adjust: exact;
+                        print-color-adjust: exact;
+                      "></div>
+                    `).join('')}
+                  </div>
+                </div>
+                
+                ${bodyMarkings.front.length === 0 ? 
+                  '<p style="text-align: center; color: #666; font-size: 11px;">No markings on front body</p>' : 
+                  bodyMarkings.front.map((mark, index) => `
+                    <div style="padding: 8px; margin-bottom: 8px; background-color: #f1f5f9; border-left: 3px solid ${
+                      mark.mark_type === 'tattoo' ? '#3b82f6' :
+                      mark.mark_type === 'scar' ? '#ef4444' :
+                      mark.mark_type === 'burn' ? '#f97316' :
+                      mark.mark_type === 'bruise' ? '#8b5cf6' :
+                      mark.mark_type === 'wound' ? '#dc2626' :
+                      mark.mark_type === 'piercing' ? '#10b981' : '#64748b'
+                    }; border-radius: 4px;">
+                      <div style="font-weight: bold; color: #1e293b; font-size: 11px; text-transform: capitalize; margin-bottom: 3px;">
+                        ${mark.mark_type}
+                      </div>
+                      <div style="color: #475569; font-size: 10px;">
+                        ${mark.description || 'No description'}
+                      </div>
+                      <div style="color: #94a3b8; font-size: 9px; margin-top: 3px;">
+                        Position: ${mark.position_x}% x ${mark.position_y}%
+                      </div>
+                    </div>
+                  `).join('')
+                }
+              </div>
+              
+              <!-- Back Body Markings -->
+              <div style="flex: 1;">
+                <h4 style="text-align: center; color: #1e40af; font-size: 13px; margin-bottom: 10px;">Back</h4>
+                
+                <!-- Back Body Image with Markings -->
+                <div style="position: relative; width: 100%; display: flex; justify-content: center; margin-bottom: 15px;">
+                  <div style="position: relative; display: inline-block;">
+                    <img src="http://localhost:3000/back_body.png" alt="Body back" style="max-width: 200px; height: auto; border-radius: 8px; border: 1px solid #ddd; display: block;" />
+                    ${bodyMarkings.back.map((mark, index) => `
+                      <div style="
+                        position: absolute;
+                        left: ${mark.position_x}%;
+                        top: ${mark.position_y}%;
+                        width: 12px;
+                        height: 12px;
+                        border-radius: 50%;
+                        background-color: ${
+                          mark.mark_type === 'tattoo' ? '#3b82f6' :
+                          mark.mark_type === 'scar' ? '#ef4444' :
+                          mark.mark_type === 'burn' ? '#f97316' :
+                          mark.mark_type === 'bruise' ? '#8b5cf6' :
+                          mark.mark_type === 'wound' ? '#dc2626' :
+                          mark.mark_type === 'piercing' ? '#10b981' : '#64748b'
+                        };
+                        border: 2px solid #000;
+                        transform: translate(-50%, -50%);
+                        -webkit-print-color-adjust: exact;
+                        print-color-adjust: exact;
+                      "></div>
+                    `).join('')}
+                  </div>
+                </div>
+                
+                ${bodyMarkings.back.length === 0 ? 
+                  '<p style="text-align: center; color: #666; font-size: 11px;">No markings on back body</p>' : 
+                  bodyMarkings.back.map((mark, index) => `
+                    <div style="padding: 8px; margin-bottom: 8px; background-color: #f1f5f9; border-left: 3px solid ${
+                      mark.mark_type === 'tattoo' ? '#3b82f6' :
+                      mark.mark_type === 'scar' ? '#ef4444' :
+                      mark.mark_type === 'burn' ? '#f97316' :
+                      mark.mark_type === 'bruise' ? '#8b5cf6' :
+                      mark.mark_type === 'wound' ? '#dc2626' :
+                      mark.mark_type === 'piercing' ? '#10b981' : '#64748b'
+                    }; border-radius: 4px;">
+                      <div style="font-weight: bold; color: #1e293b; font-size: 11px; text-transform: capitalize; margin-bottom: 3px;">
+                        ${mark.mark_type}
+                      </div>
+                      <div style="color: #475569; font-size: 10px;">
+                        ${mark.description || 'No description'}
+                      </div>
+                      <div style="color: #94a3b8; font-size: 9px; margin-top: 3px;">
+                        Position: ${mark.position_x}% x ${mark.position_y}%
+                      </div>
+                    </div>
+                  `).join('')
+                }
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 40px; text-align: center; font-size: 10px; color: #666; border-top: 1px solid #ddd; padding-top: 15px;">
+            <p><strong>PDL Health Record</strong> - Bureau of Jail Management and Penology</p>
+            <p>This document is confidential and contains sensitive medical information.</p>
+          </div>
+        </body>
+        </html>
+      `;
+
+      // Write content to the new window
+      printWindow.document.write(htmlContent);
+      printWindow.document.close();
+
+      // Wait for content to load then trigger print
+      setTimeout(() => {
+        printWindow.print();
+        printWindow.close();
+      }, 500);
+
+    } catch (error) {
+      console.error('Error exporting to PDF:', error);
+      alert('Failed to export PDF. Please try again.');
+    }
+  };
+
+  return (
+    <div className={pdlSearchStyles.systemApp}>
+      {/* System Header */}
+      <header className={pdlSearchStyles.systemHeader}>
+        <div className={pdlSearchStyles.headerLeft}>
+          <div className={pdlSearchStyles.systemLogo}>
+            <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className={pdlSearchStyles.systemLogoImg} />
+            <div className={pdlSearchStyles.systemTitle}>
+              <h1>BJMP Health Record System</h1>
+              <p>Bureau of Jail Management and Penology</p>
+            </div>
+          </div>
+        </div>
+        <div className={pdlSearchStyles.headerRight}>
+          <div className={pdlSearchStyles.systemInfo}>
+            <div className={pdlSearchStyles.systemTime}>{currentTime.toLocaleTimeString()}</div>
+            <div className={pdlSearchStyles.systemUser}>{formatDate(currentTime)}</div>
+          </div>
+          <div className={pdlSearchStyles.profileSection}>
+            <div className={pdlSearchStyles.profileIcon} onClick={toggleDropdown}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16 14 12 14Z" fill="currentColor"/>
+              </svg>
+            </div>
+            {isDropdownOpen && (
+              <div className={pdlSearchStyles.profileDropdown}>
+                <div className={pdlSearchStyles.dropdownHeader}>
+                  <div className={pdlSearchStyles.userInfo}>
+                    <div className={pdlSearchStyles.userRole}>
+                      {userData?.user_type === 'unit_nurse' ? 'Unit Nurse' : 
+                       userData?.user_type === 'chief_nurse' ? 'Chief Nurse' : 'User'}
+                    </div>
+                    <div className={pdlSearchStyles.userName}>
+                      {userData ? 
+                        `${userData.last_name || ''}, ${userData.first_name || ''} ${userData.middle_name || ''}`.trim() 
+                        : 'User Name'}
+                    </div>
+                  </div>
+                </div>
+                <div className={pdlSearchStyles.dropdownDivider}></div>
+                <button className={pdlSearchStyles.dropdownItem} onClick={handleLogout}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="16,17 21,12 16,7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Logout
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <div className={pdlSearchStyles.jbrSearchPage}>
+        {/* Header with home button */}
+        <div className={pdlSearchStyles.jbrHeader}>
+          <button onClick={() => navigate('/')} className={pdlSearchStyles.jbrBackBtn}>← Back to Dashboard</button>
+          <h1 className={pdlSearchStyles.jbrTitle}>Search PDL Health Records</h1>
+        </div>
+
+      {/* Search Form */}
+      <div className={pdlSearchStyles.searchCard}>
+        <div className={pdlSearchStyles.searchHeader}>
+          <div className={pdlSearchStyles.searchHeaderIcon}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <div className={pdlSearchStyles.searchHeaderText}>
+            <h2>Search PDL Health Records</h2>
+            <p>Enter patient information to find health records</p>
+          </div>
+        </div>
+          
+        
+        <form onSubmit={handleSearch} className={pdlSearchStyles.searchForm}>
+          <div className={pdlSearchStyles.searchFormGrid}>
+            <div className={pdlSearchStyles.inputGroup}>
+              <div className={pdlSearchStyles.inputIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className={pdlSearchStyles.inputWrapper}>
+                <label className={pdlSearchStyles.inputLabel}>Last Name</label>
+                <input
+                  type="text"
+                  name="lastName"
+                  value={searchData.lastName}
+                  onChange={handleInputChange}
+                  className={pdlSearchStyles.searchInput}
+                  placeholder="Enter last name"
+                  autoComplete="off"
+                />
+              </div>
+            </div>
+
+            <div className={pdlSearchStyles.inputGroup}>
+              <div className={pdlSearchStyles.inputIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className={pdlSearchStyles.inputWrapper}>
+                <label className={pdlSearchStyles.inputLabel}>First Name</label>
+                <input
+                  type="text"
+                  name="firstName"
+                  value={searchData.firstName}
+                  onChange={handleInputChange}
+                  className={pdlSearchStyles.searchInput}
+                  placeholder="Enter first name"
+                  autoComplete="off"
+                />
+              </div>
+            </div>
+
+            <div className={pdlSearchStyles.inputGroup}>
+              <div className={pdlSearchStyles.inputIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className={pdlSearchStyles.inputWrapper}>
+                <label className={pdlSearchStyles.inputLabel}>Middle Name</label>
+                <input
+                  type="text"
+                  name="middleName"
+                  value={searchData.middleName}
+                  onChange={handleInputChange}
+                  className={pdlSearchStyles.searchInput}
+                  placeholder="Enter middle name"
+                  autoComplete="off"
+                />
+              </div>
+            </div>
+
+            <div className={pdlSearchStyles.inputGroup}>
+              <div className={pdlSearchStyles.inputIcon}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className={pdlSearchStyles.inputWrapper}>
+                <label className={pdlSearchStyles.inputLabel}>AKA/Nickname</label>
+                <input
+                  type="text"
+                  name="akaNickname"
+                  value={searchData.akaNickname}
+                  onChange={handleInputChange}
+                  className={pdlSearchStyles.searchInput}
+                  placeholder="Enter AKA/nickname"
+                  autoComplete="off"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className={pdlSearchStyles.searchActions}>
+            <button type="submit" className={pdlSearchStyles.searchButton} disabled={isLoading}>
+              {isLoading ? (
+                <>
+                  <div className={pdlSearchStyles.searchSpinner}></div>
+                  Searching...
+                </>
+              ) : (
+                <>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Search Records
+                </>
+              )}
+            </button>
+            
+            <button 
+              type="button" 
+              className={pdlSearchStyles.clearButton}
+              onClick={() => setSearchData({ lastName: '', firstName: '', middleName: '', akaNickname: '' })}
+            >
+              Clear
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {/* Loading State */}
+      {isLoading && (
+        <div className={pdlSearchStyles.resultsSection}>
+          <div className={pdlSearchStyles.resultsHeader}>
+            <div className={pdlSearchStyles.resultsHeaderIcon}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 11H15M9 15H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L19.7071 9.70711C19.8946 9.89464 20 10.149 20 10.4142V19C20 20.1046 19.1046 21 18 21H17Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <div className={pdlSearchStyles.resultsHeaderText}>
+              <h3>Searching...</h3>
+              <p>Please wait while we search for health records</p>
+            </div>
+          </div>
+          <div className={pdlSearchStyles.resultsContainer}>
+            <div className={pdlSearchStyles.loadingState}>
+              <div className={pdlSearchStyles.loadingSpinner}></div>
+              <p>Searching health records...</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Results Section */}
+      {searchResults.length > 0 && (
+        <div className={pdlSearchStyles.resultsSection}>
+          <div className={pdlSearchStyles.resultsHeader}>
+            <div className={pdlSearchStyles.resultsHeaderIcon}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 11H15M9 15H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L19.7071 9.70711C19.8946 9.89464 20 10.149 20 10.4142V19C20 20.1046 19.1046 21 18 21H17Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <div className={pdlSearchStyles.resultsHeaderText}>
+              <h3>Health Records Found</h3>
+              <p>Showing {filteredResults.length} of {searchResults.length} record(s)</p>
+            </div>
+            <div style={{ marginLeft: 'auto', minWidth: '220px' }}>
+              <select
+                className={pdlSearchStyles.searchInput}
+                value={remarksFilter}
+                onChange={(e) => setRemarksFilter(e.target.value)}
+                style={{ marginTop: 0 }}
+              >
+                <option value="not_archived">Not Archived (No Remarks)</option>
+                <option value="all">All (Archived + Not)</option>
+                <option value="Release">Release</option>
+                <option value="Transfer">Transfer</option>
+                <option value="Death">Death</option>
+              </select>
+            </div>
+          </div>
+
+          <div className={pdlSearchStyles.resultsContainer}>
+            <div className={pdlSearchStyles.resultsTableContainer}>
+              <table className={pdlSearchStyles.resultsTable}>
+                <thead>
+                  <tr className={pdlSearchStyles.tableHeader}>
+                    <th className={pdlSearchStyles.tableCell}>Current Cell</th>
+                    <th className={pdlSearchStyles.tableCell}>Last Name</th>
+                    <th className={pdlSearchStyles.tableCell}>First Name</th>
+                    <th className={pdlSearchStyles.tableCell}>Middle Name</th>
+                    <th className={pdlSearchStyles.tableCell}>AKA</th>
+                    <th className={pdlSearchStyles.tableCell}>Age</th>
+                    <th className={pdlSearchStyles.tableCell}>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {currentPageData.map((record, index) => (
+                    <tr key={record.id} className={pdlSearchStyles.tableRow}>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <span className={`${pdlSearchStyles.cellBadge} ${record.cell ? pdlSearchStyles.cellBadgeAssigned : pdlSearchStyles.cellBadgeUnassigned}`}>
+                          {record.cell?.cell_no || 'Unassigned'}
+                        </span>
+                      </td>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <span className={pdlSearchStyles.cellText}>{record.last_name || 'N/A'}</span>
+                      </td>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <span className={pdlSearchStyles.cellText}>{record.first_name || 'N/A'}</span>
+                      </td>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <span className={pdlSearchStyles.cellText}>{record.middle_name || 'N/A'}</span>
+                      </td>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <span className={pdlSearchStyles.cellText}>{record.alias_nickname || 'N/A'}</span>
+                      </td>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <span className={pdlSearchStyles.cellText}>{calculateAge(record.date_of_birth)}</span>
+                      </td>
+                      <td className={pdlSearchStyles.tableCell}>
+                        <div className={pdlSearchStyles.actionButtons}>
+                          <button
+                            className={`${pdlSearchStyles.actionButton} ${pdlSearchStyles.viewButton}`}
+                            onClick={() => handleView(record)}
+                            title="View Details"
+                          >
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                            View
+                          </button>
+                          
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Pagination Controls */}
+            {totalPages > 1 && (
+              <div className={pdlSearchStyles.paginationContainer}>
+                <button
+                  className={pdlSearchStyles.paginationButton}
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  disabled={currentPage === 1}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Previous
+                </button>
+
+                <div className={pdlSearchStyles.paginationInfo}>
+                  <span className={pdlSearchStyles.paginationText}>
+                    Page <strong>{currentPage}</strong> of <strong>{totalPages}</strong>
+                  </span>
+                  <span className={pdlSearchStyles.paginationDivider}>•</span>
+                  <span className={pdlSearchStyles.paginationText}>
+                    Showing <strong>{startIndex + 1}</strong> to <strong>{Math.min(endIndex, filteredResults.length)}</strong> of <strong>{filteredResults.length}</strong> records
+                  </span>
+                </div>
+
+                <button
+                  className={pdlSearchStyles.paginationButton}
+                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                  disabled={currentPage === totalPages}
+                >
+                  Next
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* No records after filter */}
+      {!isLoading && searchResults.length > 0 && filteredResults.length === 0 && (
+        <div className={pdlSearchStyles.emptyState}>
+          <svg className={pdlSearchStyles.emptyStateIcon} width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 10L14 14M14 10L10 14M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          <h4>No Records For Filter</h4>
+          <p>No records match the selected final remarks filter option.</p>
+        </div>
+      )}
+
+      {/* Empty State */}
+      {!isLoading && searchResults.length === 0 && (
+        <div className={pdlSearchStyles.emptyState}>
+          <div className={pdlSearchStyles.emptyStateIcon}>
+            <FaUserMd size={48} />
+          </div>
+          <h4>No health records found</h4>
+          <p>Try adjusting your search criteria or check if the patient information is correct.</p>
+        </div>
+      )}
+
+      {/* View Modal */}
+      {showViewModal && (
+        <div className={modalStyles.jbrModalOverlay} onClick={closeModal}>
+          <div className={modalStyles.jbrModalContent} onClick={(e) => e.stopPropagation()}>
+            <div className={modalStyles.jbrModalHeader}>
+              <div className={modalStyles.jbrHeaderLeft}>
+                <div className={modalStyles.jbrLogo}>🏛️</div>
+                <div className={modalStyles.jbrHeaderText}>
+                  <h4 className={modalStyles.jbrGradientText}>Republic of the Philippines</h4>
+                  <h5 className={modalStyles.jbrGradientText}>BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h5>
+                </div>
+              </div>
+              <div className={modalStyles.jbrHeaderActions}>
+                <button className={modalStyles.jbrPdfBtn} onClick={handleExportToPDF} title="Save as PDF">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="10,9 9,9 8,9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  PDF
+                </button>
+                <button className={modalStyles.jbrCloseBtn} onClick={closeModal}>×</button>
+              </div>
+            </div>
+
+            <div className={modalStyles.jbrModalBody}>
+              {isModalLoading ? (
+                <div className={modalStyles.jbrLoadingContainer}>
+                  <div className={modalStyles.jbrLoadingSpinner}></div>
+                  <span className={modalStyles.jbrGradientText}>Loading...</span>
+                </div>
+              ) : selectedRecord && (
+                <>
+                  <h2 className={modalStyles.jbrFormTitle}>
+                    <span className={modalStyles.jbrInteractiveIcon}>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11H15M9 15H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L19.7071 9.70711C19.8946 9.89464 20 10.149 20 10.4142V19C20 20.1046 19.1046 21 18 21H17ZM17 21V10L13 6H7V19H17Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </span>
+                    PDL Health Record
+                  </h2>
+                  
+                  {/* Page Navigation */}
+                  <div className={modalStyles.jbrPageNavigation}>
+                    <button 
+                      className={`${modalStyles.jbrPageBtn} ${currentPage === 1 ? modalStyles.active : ''}`}
+                      onClick={() => setCurrentPage(1)}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                      Page 1
+                    </button>
+                    <button 
+                      className={`${modalStyles.jbrPageBtn} ${currentPage === 2 ? modalStyles.active : ''}`}
+                      onClick={() => setCurrentPage(2)}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                      Page 2
+                    </button>
+                    <button 
+                      className={`${modalStyles.jbrPageBtn} ${currentPage === 3 ? modalStyles.active : ''}`}
+                      onClick={() => setCurrentPage(3)}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                      Body Markings
+                    </button>
+                  </div>
+
+                  {/* Page 1 Content */}
+                  {currentPage === 1 && (
+                    <>
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          I. Basic Information
+                        </h3>
+                        
+                        {/* PDL Photo Section */}
+                        <div className={modalStyles.jbrPhotoSection}>
+                          <div className={modalStyles.jbrPhotoContainer}>
+                            <div className={modalStyles.jbrPhotoFrame}>
+                              {selectedRecord.photo_of_pdl ? (
+                                <>
+                                  <img 
+                                    src={`http://localhost:8000/api/storage/${selectedRecord.photo_of_pdl}`} 
+                                    alt="Person detained under law" 
+                                    className={modalStyles.jbrPdlPhoto}
+                                    onError={(e) => {
+                                      e.target.style.display = 'none';
+                                      e.target.nextSibling.style.display = 'flex';
+                                    }}
+                                  />
+                                  <div className={modalStyles.jbrPhotoPlaceholder} style={{ display: 'none' }}>
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                      <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                    </svg>
+                                    <span>Photo Load Error</span>
+                                  </div>
+                                </>
+                              ) : (
+                                <div className={modalStyles.jbrPhotoPlaceholder}>
+                                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                    <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                  </svg>
+                                  <span>No Photo Available</span>
+                                </div>
+                              )}
+                            </div>
+                            <div className={modalStyles.jbrPhotoLabel}>Photo of PDL</div>
+                          </div>
+                        </div>
+                        
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Last Name</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.last_name || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>First Name</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.first_name || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Middle Name</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.middle_name || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Alias/Nickname</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.alias_nickname || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Sex</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.sex || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Age</label>
+                            <div className={modalStyles.jbrFieldValue}>{calculateAge(selectedRecord.date_of_birth)}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Civil Status</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.civil_status || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Educational Attainment</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.educ_attainment || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Date of Birth</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.date_of_birth || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Place of Birth</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.place_of_birth || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Date of Commitment</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.date_of_commitment || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Name of Jail</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.name_of_jail || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Origin Lock-up</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.origin_lock_up || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Philhealth No.</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.philhealth_no || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Case No.</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.case_no || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Contact Person</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.name_of_contact_person || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Relationship</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.relationship || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Contact Address</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.add_of_contact_person || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Contact Phone/Email</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.phone_email || 'N/A'}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M12 2L12 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                              <path d="M17 5H9.5C8.11929 5 7 6.11929 7 7.5C7 8.88071 8.11929 10 9.5 10H14.5C15.8807 10 17 11.1193 17 12.5C17 13.8807 15.8807 15 14.5 15H7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M8 19L16 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                            </svg>
+                          </span>
+                          II. Initial Health Assessment
+                        </h3>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Present Health Condition</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.present_health_condition || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Blood Type</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.blood_type || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Pediatric History</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.pediatric_history || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Major Adult Illnesses</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.major_adult_illnesses || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Major Surgeries</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.major_surgeries || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Serious Physical Injuries</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.serious_physical_injuries || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Limitations in Motion</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.limit_in_range_of_motion || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Medications History</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.medications_history || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>History of Transfusions</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.history_of_transfusions || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Mental/Emotional Problems</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.mental_emotional_problems || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Allergies</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.allergies || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Family History - Others</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_medical_history?.fm_others || 'N/A'}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M9 12C9 13.3807 10.1193 14.5 11.5 14.5S14 13.3807 14 12S12.8807 9.5 11.5 9.5S9 10.6193 9 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M12 1V3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M12 21V23" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M4.22 4.22L5.64 5.64" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M18.36 18.36L19.78 19.78" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M1 12H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M21 12H23" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          III. Psychiatric History
+                        </h3>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Consulted Psychiatrist</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.consulted_psychiatrist ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Consultation Date</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.consultation_date || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Confined in Facility</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.confined ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Confinement Date</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.confinement_date || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Confinement Place</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.confinement_place || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Diagnosis</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.diagnosis || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Medication Taken</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.medication || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>ARV Treatment</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.arv_treatment ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>ARV Start Date</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.arv_start || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>ARV Place</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.arv_place || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>OB/GYNE - LMP</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.lmp || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>OB/GYNE - G/P</label>
+                            <div className={modalStyles.jbrFieldValue}>{`${selectedRecord.hr_a_psychiatric_history?.g_gravida || ''} / ${selectedRecord.hr_a_psychiatric_history?.p_para || ''}`}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Vaccines</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_psychiatric_history?.vaccines || 'N/A'}</div>
+                          </div>
+                        </div>
+                      </div>
+                  
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M5 12V7C5 5.89543 5.89543 5 7 5H10C11.1046 5 12 5.89543 12 7V12C12 13.1046 11.1046 14 10 14H7C5.89543 14 5 13.1046 5 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M19 12V7C19 5.89543 18.1046 5 17 5H14C12.8954 5 12 5.89543 12 7V12C12 13.1046 12.8954 14 14 14H17C18.1046 14 19 13.1046 19 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M12 5V2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M12 22V19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          IV. Alcohol, Smoking, and Drugs History
+                        </h3>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Alcohol Drinker</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.alcohol_drinker ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Alcohol Age of Onset</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.alcohol_age_at_onset || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Frequency (Alcohol)</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.use_per_week || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Type of Drinks</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.type_of_drinks || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Volume of Alcohol</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.volume_of_alcohol || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Smoking Status</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.smoking || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Smoking Age of Onset</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.smoking_age_at_onset || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Cigarettes a Day</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.cigarette_a_day || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Use of Illicit Drugs</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.use_drugs ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Drugs Age of Onset</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.drugs_age_at_onset || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Injecting Drugs</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.injecting_drugs ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Uses More Than One Drug</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_a_drugs_history?.use_more_than_one_drugs ? 'Yes' : 'No'}</div>
+                          </div>
+                        </div>
+                        
+                        <h5 style={{marginTop: '2rem', marginBottom: '1rem', color: '#cbd5e1', fontSize: '1rem', fontWeight: '600'}}>Drug Use Details</h5>
+                        <div className={modalStyles.jbrTable}>
+                          <table style={{width: '100%', borderCollapse: 'collapse'}}>
+                            <thead>
+                              <tr>
+                                <th style={{padding: '1rem', background: 'rgba(51, 65, 85, 0.8)', color: '#cbd5e1', fontWeight: '600', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.3)'}}>Type</th>
+                                <th style={{padding: '1rem', background: 'rgba(51, 65, 85, 0.8)', color: '#cbd5e1', fontWeight: '600', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.3)'}}>Drug</th>
+                                <th style={{padding: '1rem', background: 'rgba(51, 65, 85, 0.8)', color: '#cbd5e1', fontWeight: '600', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.3)'}}>Frequency</th>
+                                <th style={{padding: '1rem', background: 'rgba(51, 65, 85, 0.8)', color: '#cbd5e1', fontWeight: '600', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.3)'}}>Last Intake</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>Primary</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.primary_use || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.pri_frequency || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.pri_last_intake || 'N/A'}</td>
+                              </tr>
+                              <tr>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>Secondary</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.secondary_use || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.sec_frequency || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.sec_last_intake || 'N/A'}</td>
+                              </tr>
+                              <tr>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>Other</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.hr_a_drugs_history?.other_use || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.hr_a_drugs_history?.oth_frequency || 'N/A'}</td>
+                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.hr_a_drugs_history?.oth_last_intake || 'N/A'}</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                      
+                      {/* Page 1 Navigation - Next Button */}
+                      <div className={modalStyles.jbrPageNavFooter}>
+                        <div className={modalStyles.jbrPageNavFooterRight}>
+                          <button 
+                            className={modalStyles.jbrNextBtn}
+                            onClick={() => setCurrentPage(2)}
+                          >
+                            Next
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Page 2 Content */}
+                  {currentPage === 2 && (
+                    <>
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          B. Physical Examination on Arrival
+                        </h3>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Temperature (°C)</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.temp || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>BP (mmHg)</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.bp || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>HR (bpm)</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.hr || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>RR (cpm)</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.rr || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Height (m)</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.height || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Weight (kg)</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.weight || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>BMI (kg/m²)</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.bmi || 'N/A'}</div>
+                          </div>
+                        </div>
+
+                        <h5 style={{marginTop: '2rem', marginBottom: '1rem', color: '#cbd5e1', fontSize: '1rem', fontWeight: '600'}}>Physical Examination Findings</h5>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>General Appearance</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.general_appearance ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Head, Eyes, Ears, Nose and Throat</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.head ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Neck</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.neck ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Chest/Lungs</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.chest ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Heart</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.heart ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Abdomen</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.abdomen ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Genito-urinary</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.genito_urinary ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Musculo-skeletal</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.musculo_skeletal ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Extremities</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.extremities ? 'Abnormal' : 'Normal'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
+                            <label>Other Significant Findings</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.other_findings || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
+                            <label>Detailed Findings</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_b_physical_examination?.detailed_findings || 'N/A'}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          C. TB Entry Screening Checklist
+                        </h3>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Unexplained Cough</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.unexplained_cough ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>BMI &lt; 18.5</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.bmi_low ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Known Medical Condition</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.known_medical_condition ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Blood-streaked Sputum</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.blood_streaked_sputum ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Weight Loss</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.weight_loss ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Persistent Fever</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.persistent_fever ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Chest X-ray Suggestion of TB</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.xray_suggestion ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>History of Previous TB Treatment</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.tb_treatment_history ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>TB Treatment Specify</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.tb_tratment_specify || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Exposure to TB</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.exposure_to_tb ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Exposure Specify</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.exposure_specify || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Remarks</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.remarks || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Final Result</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_screening?.final_result || 'N/A'}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          Conclusion
+                        </h3>
+                        <div className={modalStyles.jbrGrid}>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>No Physical Injury</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.no_physical_injury ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>No Skin Markings</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.no_skin_markings ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Practically Healthy</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.practically_healthy ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Require SBIRT</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.require_sbirt ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Require PHILPEN</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.require_philpen ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Require Neuro Evaluation</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.require_neuro_eval ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup}>
+                            <label>Require Ill Treatment Documentation</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.require_ill_treatment_doc ? 'Yes' : 'No'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
+                            <label>Other Impressions</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.other_impressions || 'N/A'}</div>
+                          </div>
+                          <div className={modalStyles.jbrFieldGroup} style={{ gridColumn: '1 / -1' }}>
+                            <label>Recommendation</label>
+                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.hr_c_tb_conclusion?.recommendation || 'N/A'}</div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Page 2 Navigation - Back and Next Buttons */}
+                      <div className={modalStyles.jbrPageNavFooter}>
+                        <div className={modalStyles.jbrPageNavFooterLeft}>
+                          <button 
+                            className={modalStyles.jbrBackBtn}
+                            onClick={() => setCurrentPage(1)}
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                            Back
+                          </button>
+                        </div>
+                        <div className={modalStyles.jbrPageNavFooterRight}>
+                          <button 
+                            className={modalStyles.jbrNextBtn}
+                            onClick={() => setCurrentPage(3)}
+                          >
+                            Next
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Page 3 Content - Body Markings */}
+                  {currentPage === 3 && (
+                    <>
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          Body Markings
+                        </h3>
+
+                        {/* Body Markings Display */}
+                        <div style={{ 
+                          display: 'grid', 
+                          gridTemplateColumns: '1fr 1fr', 
+                          gap: '2rem',
+                          marginTop: '1.5rem'
+                        }}>
+                          {/* Front Body */}
+                          <div>
+                            <h4 style={{ 
+                              color: '#94a3b8', 
+                              fontSize: '0.95rem', 
+                              marginBottom: '1rem',
+                              textAlign: 'center',
+                              fontWeight: '500'
+                            }}>
+                              Front
+                            </h4>
+                            <div style={{ 
+                              position: 'relative', 
+                              width: '100%',
+                              display: 'flex',
+                              justifyContent: 'center'
+                            }}>
+                              <img 
+                                src="/front_body.png" 
+                                alt="Body front" 
+                                style={{ 
+                                  maxWidth: '100%',
+                                  maxHeight: '500px',
+                                  objectFit: 'contain',
+                                  borderRadius: '12px'
+                                }} 
+                              />
+                              {bodyMarkings.front.map((mark, index) => (
+                                <div
+                                  key={index}
+                                  style={{
+                                    position: 'absolute',
+                                    left: `${mark.position_x}%`,
+                                    top: `${mark.position_y}%`,
+                                    width: '12px',
+                                    height: '12px',
+                                    borderRadius: '50%',
+                                    backgroundColor: mark.mark_type === 'tattoo' ? '#3b82f6' :
+                                                    mark.mark_type === 'scar' ? '#ef4444' :
+                                                    mark.mark_type === 'burn' ? '#f97316' :
+                                                    mark.mark_type === 'bruise' ? '#8b5cf6' :
+                                                    mark.mark_type === 'wound' ? '#dc2626' :
+                                                    mark.mark_type === 'piercing' ? '#10b981' : '#64748b',
+                                    border: '2px solid white',
+                                    boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+                                    transform: 'translate(-50%, -50%)',
+                                    cursor: 'pointer',
+                                    zIndex: 10
+                                  }}
+                                  title={`${mark.mark_type}: ${mark.description || 'No description'}`}
+                                />
+                              ))}
+                            </div>
+                            
+                            {/* Front Marks List */}
+                            <div style={{ marginTop: '1.5rem' }}>
+                              {bodyMarkings.front.length === 0 ? (
+                                <p style={{ color: '#64748b', textAlign: 'center', fontSize: '0.9rem' }}>
+                                  No markings on front body
+                                </p>
+                              ) : (
+                                bodyMarkings.front.map((mark, index) => (
+                                  <div 
+                                    key={index}
+                                    style={{
+                                      padding: '0.75rem',
+                                      marginBottom: '0.5rem',
+                                      backgroundColor: 'rgba(51, 65, 85, 0.5)',
+                                      borderRadius: '6px',
+                                      border: '1px solid rgba(148, 163, 184, 0.2)'
+                                    }}
+                                  >
+                                    <div style={{ 
+                                      display: 'flex', 
+                                      alignItems: 'center',
+                                      gap: '0.5rem',
+                                      marginBottom: '0.25rem'
+                                    }}>
+                                      <span style={{
+                                        display: 'inline-block',
+                                        width: '10px',
+                                        height: '10px',
+                                        borderRadius: '50%',
+                                        backgroundColor: mark.mark_type === 'tattoo' ? '#3b82f6' :
+                                                        mark.mark_type === 'scar' ? '#ef4444' :
+                                                        mark.mark_type === 'burn' ? '#f97316' :
+                                                        mark.mark_type === 'bruise' ? '#8b5cf6' :
+                                                        mark.mark_type === 'wound' ? '#dc2626' :
+                                                        mark.mark_type === 'piercing' ? '#10b981' : '#64748b'
+                                      }}></span>
+                                      <strong style={{ 
+                                        color: '#e2e8f0',
+                                        fontSize: '0.9rem',
+                                        textTransform: 'capitalize'
+                                      }}>
+                                        {mark.mark_type}
+                                      </strong>
+                                    </div>
+                                    <p style={{ 
+                                      color: '#cbd5e1', 
+                                      fontSize: '0.85rem',
+                                      margin: '0',
+                                      paddingLeft: '1.5rem'
+                                    }}>
+                                      {mark.description || 'No description'}
+                                    </p>
+                                  </div>
+                                ))
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Back Body */}
+                          <div>
+                            <h4 style={{ 
+                              color: '#94a3b8', 
+                              fontSize: '0.95rem', 
+                              marginBottom: '1rem',
+                              textAlign: 'center',
+                              fontWeight: '500'
+                            }}>
+                              Back
+                            </h4>
+                            <div style={{ 
+                              position: 'relative', 
+                              width: '100%',
+                              display: 'flex',
+                              justifyContent: 'center'
+                            }}>
+                              <img 
+                                src="/back_body.png" 
+                                alt="Body back" 
+                                style={{ 
+                                  maxWidth: '100%',
+                                  maxHeight: '500px',
+                                  objectFit: 'contain',
+                                  borderRadius: '12px'
+                                }} 
+                              />
+                              {bodyMarkings.back.map((mark, index) => (
+                                <div
+                                  key={index}
+                                  style={{
+                                    position: 'absolute',
+                                    left: `${mark.position_x}%`,
+                                    top: `${mark.position_y}%`,
+                                    width: '12px',
+                                    height: '12px',
+                                    borderRadius: '50%',
+                                    backgroundColor: mark.mark_type === 'tattoo' ? '#3b82f6' :
+                                                    mark.mark_type === 'scar' ? '#ef4444' :
+                                                    mark.mark_type === 'burn' ? '#f97316' :
+                                                    mark.mark_type === 'bruise' ? '#8b5cf6' :
+                                                    mark.mark_type === 'wound' ? '#dc2626' :
+                                                    mark.mark_type === 'piercing' ? '#10b981' : '#64748b',
+                                    border: '2px solid white',
+                                    boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+                                    transform: 'translate(-50%, -50%)',
+                                    cursor: 'pointer',
+                                    zIndex: 10
+                                  }}
+                                  title={`${mark.mark_type}: ${mark.description || 'No description'}`}
+                                />
+                              ))}
+                            </div>
+                            
+                            {/* Back Marks List */}
+                            <div style={{ marginTop: '1.5rem' }}>
+                              {bodyMarkings.back.length === 0 ? (
+                                <p style={{ color: '#64748b', textAlign: 'center', fontSize: '0.9rem' }}>
+                                  No markings on back body
+                                </p>
+                              ) : (
+                                bodyMarkings.back.map((mark, index) => (
+                                  <div 
+                                    key={index}
+                                    style={{
+                                      padding: '0.75rem',
+                                      marginBottom: '0.5rem',
+                                      backgroundColor: 'rgba(51, 65, 85, 0.5)',
+                                      borderRadius: '6px',
+                                      border: '1px solid rgba(148, 163, 184, 0.2)'
+                                    }}
+                                  >
+                                    <div style={{ 
+                                      display: 'flex', 
+                                      alignItems: 'center',
+                                      gap: '0.5rem',
+                                      marginBottom: '0.25rem'
+                                    }}>
+                                      <span style={{
+                                        display: 'inline-block',
+                                        width: '10px',
+                                        height: '10px',
+                                        borderRadius: '50%',
+                                        backgroundColor: mark.mark_type === 'tattoo' ? '#3b82f6' :
+                                                        mark.mark_type === 'scar' ? '#ef4444' :
+                                                        mark.mark_type === 'burn' ? '#f97316' :
+                                                        mark.mark_type === 'bruise' ? '#8b5cf6' :
+                                                        mark.mark_type === 'wound' ? '#dc2626' :
+                                                        mark.mark_type === 'piercing' ? '#10b981' : '#64748b'
+                                      }}></span>
+                                      <strong style={{ 
+                                        color: '#e2e8f0',
+                                        fontSize: '0.9rem',
+                                        textTransform: 'capitalize'
+                                      }}>
+                                        {mark.mark_type}
+                                      </strong>
+                                    </div>
+                                    <p style={{ 
+                                      color: '#cbd5e1', 
+                                      fontSize: '0.85rem',
+                                      margin: '0',
+                                      paddingLeft: '1.5rem'
+                                    }}>
+                                      {mark.description || 'No description'}
+                                    </p>
+                                  </div>
+                                ))
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Page 3 Navigation - Back Button */}
+                      <div className={modalStyles.jbrPageNavFooter}>
+                        <div className={modalStyles.jbrPageNavFooterLeft}>
+                          <button 
+                            className={modalStyles.jbrBackBtn}
+                            onClick={() => setCurrentPage(2)}
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                            Back
+                          </button>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      </div>
+    </div>
+  );
+}
+
+export default PdlHealthRecordSearch;

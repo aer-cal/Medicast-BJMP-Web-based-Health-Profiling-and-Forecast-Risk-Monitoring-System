@@ -14,6 +14,7 @@ use App\Models\Admin;
 use App\Models\Otp;
 use App\Models\OtpForgotPass;
 use App\Mail\OtpMail;
+use App\Mail\OtpPasswordResetMail;
 use Exception;
 
 class AuthController extends Controller
@@ -612,10 +613,8 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            // Invalidate any existing OTPs for this account
-            Otp::where('account_id', $account->id)
-                ->where('is_used', false)
-                ->update(['is_used' => true]);
+            // Do not invalidate previous OTPs here. We keep history and only
+            // mark OTPs as used after a successful login verification.
 
             // Generate 6-digit OTP
             $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
@@ -680,22 +679,29 @@ class AuthController extends Controller
                 ], 404);
             }
 
-            // Find the OTP using account_id
-            $otp = Otp::where('account_id', $account->id)
-                ->where('otp', $request->otp)
+            // Get the latest OTP for this account
+            $latestOtp = Otp::where('account_id', $account->id)
                 ->where('is_used', false)
-                ->latest()
+                ->orderBy('created_at', 'desc')
                 ->first();
 
-            if (!$otp) {
+            if (!$latestOtp) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Invalid OTP code'
+                    'message' => 'No valid OTP found. Please request a new one.'
+                ], 401);
+            }
+
+            // Check if the submitted OTP matches the latest one
+            if ($latestOtp->otp !== $request->otp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid OTP code. Please use the latest OTP sent to your email.'
                 ], 401);
             }
 
             // Check if OTP is expired
-            if ($otp->isExpired()) {
+            if ($latestOtp->isExpired()) {
                 return response()->json([
                     'success' => false,
                     'message' => 'OTP has expired. Please request a new one.'
@@ -703,8 +709,8 @@ class AuthController extends Controller
             }
 
             // Mark OTP as used
-            $otp->is_used = true;
-            $otp->save();
+            $latestOtp->is_used = true;
+            $latestOtp->save();
 
             // Update last login timestamp
             $account->last_login_at = now();
@@ -786,9 +792,8 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            Otp::where('account_id', $account->id)
-                ->where('is_used', false)
-                ->update(['is_used' => true]);
+            // Do not invalidate previous OTPs here. We keep history and only
+            // mark OTPs as used after a successful login verification.
 
             $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 
@@ -849,29 +854,36 @@ class AuthController extends Controller
                 ], 404);
             }
 
-            // Find OTP using account_id
-            $otp = Otp::where('account_id', $account->id)
-                ->where('otp', $request->otp)
+            // Get the latest OTP for this account
+            $latestOtp = Otp::where('account_id', $account->id)
                 ->where('is_used', false)
-                ->latest()
+                ->orderBy('created_at', 'desc')
                 ->first();
 
-            if (!$otp) {
+            if (!$latestOtp) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Invalid OTP code'
+                    'message' => 'No valid OTP found. Please request a new one.'
                 ], 401);
             }
 
-            if ($otp->isExpired()) {
+            // Check if the submitted OTP matches the latest one
+            if ($latestOtp->otp !== $request->otp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid OTP code. Please use the latest OTP sent to your email.'
+                ], 401);
+            }
+
+            if ($latestOtp->isExpired()) {
                 return response()->json([
                     'success' => false,
                     'message' => 'OTP has expired. Please request a new one.'
                 ], 401);
             }
 
-            $otp->is_used = true;
-            $otp->save();
+            $latestOtp->is_used = true;
+            $latestOtp->save();
 
             if (!$account) {
                 return response()->json([
@@ -958,9 +970,8 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            Otp::where('account_id', $account->id)
-                ->where('is_used', false)
-                ->update(['is_used' => true]);
+            // Do not invalidate previous OTPs here. We keep history and only
+            // mark OTPs as used after a successful login verification.
 
             $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 
@@ -1021,29 +1032,36 @@ class AuthController extends Controller
                 ], 404);
             }
 
-            // Find OTP using account_id
-            $otp = Otp::where('account_id', $account->id)
-                ->where('otp', $request->otp)
+            // Get the latest OTP for this account
+            $latestOtp = Otp::where('account_id', $account->id)
                 ->where('is_used', false)
-                ->latest()
+                ->orderBy('created_at', 'desc')
                 ->first();
 
-            if (!$otp) {
+            if (!$latestOtp) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Invalid OTP code'
+                    'message' => 'No valid OTP found. Please request a new one.'
                 ], 401);
             }
 
-            if ($otp->isExpired()) {
+            // Check if the submitted OTP matches the latest one
+            if ($latestOtp->otp !== $request->otp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid OTP code. Please use the latest OTP sent to your email.'
+                ], 401);
+            }
+
+            if ($latestOtp->isExpired()) {
                 return response()->json([
                     'success' => false,
                     'message' => 'OTP has expired. Please request a new one.'
                 ], 401);
             }
 
-            $otp->is_used = true;
-            $otp->save();
+            $latestOtp->is_used = true;
+            $latestOtp->save();
 
             $account->last_login_at = now();
 
@@ -1117,10 +1135,8 @@ class AuthController extends Controller
                 ], 404);
             }
 
-            // Invalidate any existing OTPs for this account in forgot password table
-            OtpForgotPass::where('account_id', $account->id)
-                ->where('is_used', false)
-                ->update(['is_used' => true]);
+            // Do not invalidate previous OTPs here. We keep history and only
+            // mark OTPs as used after a successful password reset.
 
             // Generate 6-digit OTP
             $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
@@ -1135,7 +1151,7 @@ class AuthController extends Controller
 
             // Send OTP via email
             $userName = $account->first_name . ' ' . $account->last_name;
-            Mail::to($email)->send(new OtpMail($otpCode, $userName));
+            Mail::to($email)->send(new OtpPasswordResetMail($otpCode, $userName));
 
             return response()->json([
                 'success' => true,
@@ -1184,17 +1200,32 @@ class AuthController extends Controller
                 ], 404);
             }
 
-            // Find valid OTP in forgot password table using account_id
-            $otp = OtpForgotPass::where('account_id', $account->id)
-                ->where('otp', $otpCode)
+            // Get the latest OTP for this account
+            $latestOtp = OtpForgotPass::where('account_id', $account->id)
                 ->where('is_used', false)
-                ->where('expires_at', '>', now())
+                ->orderBy('created_at', 'desc')
                 ->first();
 
-            if (!$otp) {
+            if (!$latestOtp) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Invalid or expired OTP code.'
+                    'message' => 'No valid OTP found. Please request a new one.'
+                ], 400);
+            }
+
+            // Check if the submitted OTP matches the latest one
+            if ($latestOtp->otp !== $otpCode) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid OTP code. Please use the latest OTP sent to your email.'
+                ], 400);
+            }
+
+            // Check if OTP is expired
+            if (now()->greaterThan($latestOtp->expires_at)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'OTP has expired. Please request a new one.'
                 ], 400);
             }
 
@@ -1316,10 +1347,8 @@ class AuthController extends Controller
                 ], 404);
             }
 
-            // Invalidate any existing OTPs for this account in forgot password table
-            OtpForgotPass::where('account_id', $account->id)
-                ->where('is_used', false)
-                ->update(['is_used' => true]);
+            // Do not invalidate previous OTPs here. We keep history and only
+            // mark OTPs as used after a successful password reset.
 
             // Generate 6-digit OTP
             $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
@@ -1334,7 +1363,7 @@ class AuthController extends Controller
 
             // Send OTP via email
             $userName = $account->first_name . ' ' . $account->last_name;
-            Mail::to($email)->send(new OtpMail($otpCode, $userName));
+            Mail::to($email)->send(new OtpPasswordResetMail($otpCode, $userName));
 
             return response()->json([
                 'success' => true,
@@ -1383,17 +1412,32 @@ class AuthController extends Controller
                 ], 404);
             }
 
-            // Find valid OTP in forgot password table using account_id
-            $otp = OtpForgotPass::where('account_id', $account->id)
-                ->where('otp', $otpCode)
+            // Get the latest OTP for this account
+            $latestOtp = OtpForgotPass::where('account_id', $account->id)
                 ->where('is_used', false)
-                ->where('expires_at', '>', now())
+                ->orderBy('created_at', 'desc')
                 ->first();
 
-            if (!$otp) {
+            if (!$latestOtp) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Invalid or expired OTP code.'
+                    'message' => 'No valid OTP found. Please request a new one.'
+                ], 400);
+            }
+
+            // Check if the submitted OTP matches the latest one
+            if ($latestOtp->otp !== $otpCode) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid OTP code. Please use the latest OTP sent to your email.'
+                ], 400);
+            }
+
+            // Check if OTP is expired
+            if (now()->greaterThan($latestOtp->expires_at)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'OTP has expired. Please request a new one.'
                 ], 400);
             }
 
@@ -1460,10 +1504,9 @@ class AuthController extends Controller
             $account->password = $request->password;
             $account->save();
 
-            // Mark all OTPs as used (keep historical data)
-            OtpForgotPass::where('account_id', $account->id)
-                ->where('is_used', false)
-                ->update(['is_used' => true]);
+            // Mark only the specific OTP as used (keep historical data)
+            $recentOtp->is_used = true;
+            $recentOtp->save();
 
             return response()->json([
                 'success' => true,
@@ -1506,10 +1549,8 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            // Invalidate any existing OTPs for this account in forgot password table
-            OtpForgotPass::where('account_id', $account->id)
-                ->where('is_used', false)
-                ->update(['is_used' => true]);
+            // Do not invalidate previous OTPs here. We keep history and only
+            // mark OTPs as used after a successful password reset.
 
             // Generate 6-digit OTP
             $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
@@ -1524,7 +1565,7 @@ class AuthController extends Controller
 
             // Send OTP via email
             $userName = $account->first_name . ' ' . $account->last_name;
-            Mail::to($email)->send(new OtpMail($otpCode, $userName));
+            Mail::to($email)->send(new OtpPasswordResetMail($otpCode, $userName));
 
             return response()->json([
                 'success' => true,
@@ -1569,17 +1610,32 @@ class AuthController extends Controller
                 ], 404);
             }
 
-            // Find valid OTP in forgot password table using account_id
-            $otp = OtpForgotPass::where('account_id', $account->id)
-                ->where('otp', $otpCode)
+            // Get the latest OTP for this account
+            $latestOtp = OtpForgotPass::where('account_id', $account->id)
                 ->where('is_used', false)
-                ->where('expires_at', '>', now())
+                ->orderBy('created_at', 'desc')
                 ->first();
 
-            if (!$otp) {
+            if (!$latestOtp) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Invalid or expired OTP code.'
+                    'message' => 'No valid OTP found. Please request a new one.'
+                ], 401);
+            }
+
+            // Check if the submitted OTP matches the latest one
+            if ($latestOtp->otp !== $otpCode) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid OTP code. Please use the latest OTP sent to your email.'
+                ], 401);
+            }
+
+            // Check if OTP is expired
+            if (now()->greaterThan($latestOtp->expires_at)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'OTP has expired. Please request a new one.'
                 ], 401);
             }
 
@@ -1647,10 +1703,9 @@ class AuthController extends Controller
             $account->password = $request->password;
             $account->save();
 
-            // Mark all OTPs as used (keep historical data)
-            OtpForgotPass::where('account_id', $account->id)
-                ->where('is_used', false)
-                ->update(['is_used' => true]);
+            // Mark only the specific OTP as used (keep historical data)
+            $recentOtp->is_used = true;
+            $recentOtp->save();
 
             return response()->json([
                 'success' => true,
@@ -1710,10 +1765,8 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            // Invalidate previous OTPs
-            Otp::where('account_id', $account->id)
-                ->where('is_used', false)
-                ->update(['is_used' => true]);
+            // Do not invalidate previous OTPs here. We keep history and only
+            // mark OTPs as used after a successful login verification.
 
             // Generate new OTP
             $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
@@ -1775,21 +1828,28 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            // Find OTP using account_id
-            $otp = Otp::where('account_id', $account->id)
-                ->where('otp', $request->otp)
+            // Get the latest OTP for this account
+            $latestOtp = Otp::where('account_id', $account->id)
                 ->where('is_used', false)
-                ->latest()
+                ->orderBy('created_at', 'desc')
                 ->first();
 
-            if (!$otp) {
+            if (!$latestOtp) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Invalid OTP code'
+                    'message' => 'No valid OTP found. Please request a new one.'
                 ], 401);
             }
 
-            if (now()->greaterThan($otp->expires_at)) {
+            // Check if the submitted OTP matches the latest one
+            if ($latestOtp->otp !== $request->otp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid OTP code. Please use the latest OTP sent to your email.'
+                ], 401);
+            }
+
+            if (now()->greaterThan($latestOtp->expires_at)) {
                 return response()->json([
                     'success' => false,
                     'message' => 'OTP has expired. Please request a new one.'
@@ -1797,8 +1857,8 @@ class AuthController extends Controller
             }
 
             // Mark OTP as used
-            $otp->is_used = true;
-            $otp->save();
+            $latestOtp->is_used = true;
+            $latestOtp->save();
 
             // Generate token
             $token = bin2hex(random_bytes(32));
@@ -1863,10 +1923,8 @@ class AuthController extends Controller
                 ], 404);
             }
 
-            // Invalidate previous OTPs for forgot password
-            OtpForgotPass::where('account_id', $account->id)
-                ->where('is_used', false)
-                ->update(['is_used' => true]);
+            // Do not invalidate previous OTPs here. We keep history and only
+            // mark OTPs as used after a successful password reset.
 
             // Generate new OTP
             $otpCode = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
@@ -1879,7 +1937,7 @@ class AuthController extends Controller
             ]);
 
             $userName = $account->full_name;
-            Mail::to($request->email)->send(new OtpMail($otpCode, $userName));
+            Mail::to($request->email)->send(new OtpPasswordResetMail($otpCode, $userName));
 
             return response()->json([
                 'success' => true,
@@ -1927,20 +1985,28 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            $otp = OtpForgotPass::where('account_id', $account->id)
-                ->where('otp', $request->otp)
+            // Get the latest OTP for this account
+            $latestOtp = OtpForgotPass::where('account_id', $account->id)
                 ->where('is_used', false)
-                ->latest()
+                ->orderBy('created_at', 'desc')
                 ->first();
 
-            if (!$otp) {
+            if (!$latestOtp) {
                 return response()->json([
                     'success' => false,
-                    'message' => 'Invalid OTP code'
+                    'message' => 'No valid OTP found. Please request a new one.'
                 ], 401);
             }
 
-            if (now()->greaterThan($otp->expires_at)) {
+            // Check if the submitted OTP matches the latest one
+            if ($latestOtp->otp !== $request->otp) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Invalid OTP code. Please use the latest OTP sent to your email.'
+                ], 401);
+            }
+
+            if (now()->greaterThan($latestOtp->expires_at)) {
                 return response()->json([
                     'success' => false,
                     'message' => 'OTP has expired. Please request a new one.'
@@ -2013,10 +2079,9 @@ class AuthController extends Controller
             $account->password = $request->password;
             $account->save();
 
-            // Mark all OTPs as used (keep historical data)
-            OtpForgotPass::where('account_id', $account->id)
-                ->where('is_used', false)
-                ->update(['is_used' => true]);
+            // Mark only the specific OTP as used (keep historical data)
+            $recentOtp->is_used = true;
+            $recentOtp->save();
 
             return response()->json([
                 'success' => true,
