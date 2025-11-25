@@ -9,7 +9,7 @@ function SaAuditLogin() {
   const [searchQuery, setSearchQuery] = useState('');
   const [dateFilter, setDateFilter] = useState('all');
 
-  const ITEMS_PER_PAGE = 15;
+  const ITEMS_PER_PAGE = 10;
 
   // Fetch audit logs
   useEffect(() => {
@@ -46,8 +46,7 @@ function SaAuditLogin() {
     if (searchQuery) {
       filtered = filtered.filter(log => 
         (log.username && log.username.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        (log.email && log.email.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        (log.ip_address && log.ip_address.includes(searchQuery))
+        (log.email && log.email.toLowerCase().includes(searchQuery.toLowerCase()))
       );
     }
 
@@ -102,7 +101,8 @@ function SaAuditLogin() {
       'superuser': 'Super User',
       'admin': 'Admin',
       'unit_nurse': 'Unit Nurse',
-      'chief_nurse': 'Chief Nurse'
+      'chief_nurse': 'Chief Nurse',
+      'jail_officer': 'Jail Officer'
     };
     return labels[userType] || userType;
   };
@@ -112,7 +112,8 @@ function SaAuditLogin() {
       'superuser': styles.badgeSuperuser,
       'admin': styles.badgeAdmin,
       'unit_nurse': styles.badgeUnitNurse,
-      'chief_nurse': styles.badgeChiefNurse
+      'chief_nurse': styles.badgeChiefNurse,
+      'jail_officer': styles.badgeJailOfficer
     };
     return classes[userType] || styles.badgeDefault;
   };
@@ -140,6 +141,7 @@ function SaAuditLogin() {
               <option value="admin">Admin</option>
               <option value="chief_nurse">Chief Nurse</option>
               <option value="unit_nurse">Unit Nurse</option>
+              <option value="jail_officer">Jail Officer</option>
             </select>
           </div>
 
@@ -176,7 +178,7 @@ function SaAuditLogin() {
             <input
               type="text"
               className={styles.searchInput}
-              placeholder="Search by username, email, or IP..."
+              placeholder="Search by username or email..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -277,10 +279,9 @@ function SaAuditLogin() {
                 <thead>
                   <tr>
                     <th>Timestamp</th>
-                    <th>User</th>
+                    <th>Username</th>
                     <th>User Type</th>
                     <th>Email</th>
-                    <th>IP Address</th>
                     <th>Status</th>
                     <th>Device/Browser</th>
                   </tr>
@@ -293,9 +294,6 @@ function SaAuditLogin() {
                       </td>
                       <td className={styles.userCell}>
                         <div className={styles.userInfo}>
-                          <div className={styles.userAvatar}>
-                            {(log.username || log.email || 'U').charAt(0).toUpperCase()}
-                          </div>
                           <span>{log.username || 'N/A'}</span>
                         </div>
                       </td>
@@ -305,9 +303,6 @@ function SaAuditLogin() {
                         </span>
                       </td>
                       <td className={styles.emailCell}>{log.email || 'N/A'}</td>
-                      <td className={styles.ipCell}>
-                        <code>{log.ip_address || 'Unknown'}</code>
-                      </td>
                       <td>
                         <span className={`${styles.statusBadge} ${log.status === 'success' ? styles.statusSuccess : styles.statusFailed}`}>
                           {log.status === 'success' ? 'Success' : 'Failed'}
