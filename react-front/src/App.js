@@ -17,6 +17,7 @@ import LoginJO from './components/login_jo';
 import SuHomepage from './components/su_homepage'; // SU Homepage component
 import SaHomepage from './components/sa_homepage'; // SA Homepage component
 import JoHomepage from './components/jo_homepage'; // JO Homepage component
+import SuActivityLogs from './components/su_activity_logs'; // SU Activity Logs
 import ProtectedRoute from './components/ProtectedRoute'; // Route protection
 import analyticsService from './services/analyticsService';
 import SuJoHealthRecordSearch from './components/su_jo_search_healthrecord';
@@ -1017,6 +1018,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole={["superuser","jail_officer"]} redirectTo="/login-superuser">
               <SuJoHealthRecordSearch />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/su-activity-logs" 
+          element={
+            <ProtectedRoute requiredRole="superuser" redirectTo="/login-superuser">
+              <SuActivityLogs />
             </ProtectedRoute>
           } 
         />

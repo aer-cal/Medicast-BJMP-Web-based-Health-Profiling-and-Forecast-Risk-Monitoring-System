@@ -223,6 +223,16 @@ function SuHomepage() {
                   Search Consultations
                 </button>
               </li>
+              <li className={styles.sidebarItem}>
+                <button type="button" className={styles.sidebarLink} onClick={() => navigate('/su-activity-logs')}>
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 8V12L15 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M3.05 11H1M5.2 5.2L3.8 3.8M12 1V3.05M18.8 5.2L20.2 3.8M21 12H22.95M18.8 18.8L20.2 20.2M12 22.95V21M5.2 18.8L3.8 20.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                  </svg>
+                  Activity Logs
+                </button>
+              </li>
             </ul>
           </div>
 

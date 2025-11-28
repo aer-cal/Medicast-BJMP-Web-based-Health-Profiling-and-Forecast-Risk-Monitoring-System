@@ -707,9 +707,15 @@ function ConsultWizard() {
         chief_complaint: symptomsData.chiefComplaint,
         diagnosis: symptomsData.diagnosis || null,
         diagnostics: medicationData.diagnostics || null,
-        referral: medicationData.referral || null,
-        nod_md: currentUserId ? parseInt(currentUserId) : null  // Convert to integer for foreign key
+        referral: medicationData.referral || null
       };
+      
+      // Add the appropriate nod_md field based on create or update mode
+      if (isEditMode) {
+        healthConsultData.nod_md_update = currentUserId ? parseInt(currentUserId) : null;
+      } else {
+        healthConsultData.nod_md_create = currentUserId ? parseInt(currentUserId) : null;
+      }
 
       // Debug: Log the data being sent
       console.log('Sending health consultation data:', healthConsultData);

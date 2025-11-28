@@ -22,7 +22,8 @@ class HealthConsult extends Model
         'diagnosis',
         'diagnostics',
         'referral',
-        'nod_md',
+        'nod_md_create',
+        'nod_md_update',
         'is_archive'
     ];
 
@@ -50,10 +51,18 @@ class HealthConsult extends Model
     }
 
     /**
-     * Relationship with Account (NOD/MD)
+     * Relationship with Account (NOD/MD who created)
      */
-    public function account()
+    public function accountCreator()
     {
-        return $this->belongsTo(Account::class, 'nod_md');
+        return $this->belongsTo(Account::class, 'nod_md_create');
+    }
+
+    /**
+     * Relationship with Account (NOD/MD who updated)
+     */
+    public function accountUpdater()
+    {
+        return $this->belongsTo(Account::class, 'nod_md_update');
     }
 }

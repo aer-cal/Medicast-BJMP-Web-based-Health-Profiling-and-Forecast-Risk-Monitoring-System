@@ -52,7 +52,7 @@ class HealthConsultController extends Controller
                 'diagnosis' => 'nullable|string|max:255',
                 'diagnostics' => 'nullable|string|max:255',
                 'referral' => 'nullable|string|max:255',
-                'nod_md' => 'nullable|integer'  // Removed exists validation to test
+                'nod_md_create' => 'nullable|integer|exists:account,id'
             ]);
 
             Log::info('Validated Data:', $validatedData);
@@ -66,7 +66,7 @@ class HealthConsultController extends Controller
                 'diagnosis' => $validatedData['diagnosis'] ?? null,
                 'diagnostics' => $validatedData['diagnostics'] ?? null,
                 'referral' => $validatedData['referral'] ?? null,
-                'nod_md' => $validatedData['nod_md'] ?? null,
+                'nod_md_create' => $validatedData['nod_md_create'] ?? null,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -103,7 +103,7 @@ class HealthConsultController extends Controller
     public function show($id): JsonResponse
     {
         try {
-            $consultation = HealthConsult::with(['hrInfo.cell', 'medications', 'account'])->find($id);
+            $consultation = HealthConsult::with(['hrInfo.cell', 'medications', 'accountCreator', 'accountUpdater'])->find($id);
 
             if (!$consultation) {
                 return response()->json([
@@ -123,7 +123,8 @@ class HealthConsultController extends Controller
                 'diagnosis' => $consultation->diagnosis,
                 'diagnostics' => $consultation->diagnostics,
                 'referral' => $consultation->referral,
-                'nod_md' => $consultation->nod_md,
+                'nod_md_create' => $consultation->nod_md_create,
+                'nod_md_update' => $consultation->nod_md_update,
                 'is_archive' => $consultation->is_archive ?? false,
                 'created_at' => $consultation->created_at,
                 'updated_at' => $consultation->updated_at,
@@ -176,7 +177,7 @@ class HealthConsultController extends Controller
                 'diagnosis' => 'nullable|string|max:255',
                 'diagnostics' => 'nullable|string|max:255',
                 'referral' => 'nullable|string|max:255',
-                'nod_md' => 'nullable|string|max:255'
+                'nod_md_update' => 'nullable|integer|exists:account,id'
             ]);
 
             $consultation->update($validatedData);
@@ -301,7 +302,7 @@ class HealthConsultController extends Controller
             // Log the incoming request for debugging
             Log::info('Search consultations request', $request->all());
             
-            $query = HealthConsult::with(['hrInfo.cell', 'medications', 'account']);
+            $query = HealthConsult::with(['hrInfo.cell', 'medications', 'accountCreator', 'accountUpdater']);
 
             // Filter by last name (accept both snake_case and camelCase)
             if ($request->filled('last_name') || $request->filled('lastName')) {
@@ -347,8 +348,8 @@ class HealthConsultController extends Controller
             Log::info('Search results count: ' . $consultations->count());
             if ($consultations->count() > 0) {
                 $firstConsult = $consultations->first();
-                Log::info('First consultation nod_md: ' . $firstConsult->nod_md);
-                Log::info('First consultation account: ' . json_encode($firstConsult->account));
+                Log::info('First consultation nod_md_create: ' . $firstConsult->nod_md_create);
+                Log::info('First consultation accountCreator: ' . json_encode($firstConsult->accountCreator));
             }
 
             // Transform the data to match frontend expectations
@@ -369,12 +370,14 @@ class HealthConsultController extends Controller
                     'diagnosis' => $consultation->diagnosis,
                     'diagnostics' => $consultation->diagnostics,
                     'referral' => $consultation->referral,
-                    'nod_md' => $consultation->nod_md,
+                    'nod_md_create' => $consultation->nod_md_create,
+                    'nod_md_update' => $consultation->nod_md_update,
                     'is_archive' => $consultation->is_archive ?? false,
                     'hr_info_id' => $consultation->hr_info_id,
                     'hr_info' => $consultation->hrInfo,
                     'cell' => $consultation->hrInfo && $consultation->hrInfo->cell ? $consultation->hrInfo->cell : null,
-                    'account' => $consultation->account,
+                    'accountCreator' => $consultation->accountCreator,
+                    'accountUpdater' => $consultation->accountUpdater,
                     'medications' => $consultation->medications
                 ];
             });
