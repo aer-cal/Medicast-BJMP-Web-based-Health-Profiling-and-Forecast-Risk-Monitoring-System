@@ -11,6 +11,21 @@ function SuActivityLogs() {
   const [searchTerm, setSearchTerm] = React.useState('');
   const [filterType, setFilterType] = React.useState('all'); // all, consultation, health_record
   const [dateFilter, setDateFilter] = React.useState('all'); // all, today, week, month
+  const [specificDate, setSpecificDate] = React.useState('');
+  const [dateRangeFrom, setDateRangeFrom] = React.useState('');
+  const [dateRangeTo, setDateRangeTo] = React.useState('');
+
+  // Helper function to format nurse name
+  const formatNurseName = (account) => {
+    if (!account) return 'Unknown';
+    const { last_name, first_name, middle_name } = account;
+    
+    const lastName = last_name ? last_name.charAt(0).toUpperCase() + last_name.slice(1).toLowerCase() : '';
+    const firstName = first_name ? first_name.charAt(0).toUpperCase() + first_name.slice(1).toLowerCase() : '';
+    const middleInitial = middle_name ? middle_name.charAt(0).toUpperCase() + '.' : '';
+    
+    return `${lastName}, ${firstName} ${middleInitial}`.trim().replace(/,$/, '');
+  };
   const [currentPage, setCurrentPage] = React.useState(1);
   const itemsPerPage = 15;
 
@@ -26,26 +41,35 @@ function SuActivityLogs() {
     const fetchActivityLogs = async () => {
       try {
         setLoading(true);
-        const token = localStorage.getItem('token');
-        
         // Fetch both health consult and health record activities
         const [consultResponse, recordResponse] = await Promise.all([
-          fetch('http://localhost:8000/api/health-consults', {
+          fetch('http://localhost:8000/api/health-consult', {
             headers: {
-              'Authorization': `Bearer ${token}`,
-              'Content-Type': 'application/json'
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
             }
           }),
-          fetch('http://localhost:8000/api/health-records', {
+          fetch('http://localhost:8000/api/hr-info', {
             headers: {
-              'Authorization': `Bearer ${token}`,
-              'Content-Type': 'application/json'
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
             }
           })
         ]);
 
+        // Check response status
+        if (!consultResponse.ok) {
+          throw new Error(`Health consult API error: ${consultResponse.status}`);
+        }
+        if (!recordResponse.ok) {
+          throw new Error(`Health records API error: ${recordResponse.status}`);
+        }
+
         const consultData = await consultResponse.json();
         const recordData = await recordResponse.json();
+
+        console.log('Consult data:', consultData);
+        console.log('Record data:', recordData);
 
         // Combine and format activity logs
         const logs = [];
@@ -54,26 +78,26 @@ function SuActivityLogs() {
         if (consultData.data) {
           consultData.data.forEach(consult => {
             // Created activity
-            if (consult.created_at && consult.nod_md_create) {
+            if (consult.created_at && consult.account_creator) {
               logs.push({
                 id: `consult-create-${consult.id}`,
                 type: 'consultation',
                 action: 'created',
                 recordId: consult.id,
-                nurseName: consult.nod_md_create,
+                nurseName: formatNurseName(consult.account_creator),
                 timestamp: consult.created_at,
                 details: `Health Consultation #${consult.id} - ${consult.chief_complaint || 'N/A'}`,
                 patientInfo: consult.hr_info || null
               });
             }
             // Updated activity
-            if (consult.updated_at && consult.nod_md_update && consult.updated_at !== consult.created_at) {
+            if (consult.updated_at && consult.account_updater && consult.updated_at !== consult.created_at) {
               logs.push({
                 id: `consult-update-${consult.id}`,
                 type: 'consultation',
                 action: 'updated',
                 recordId: consult.id,
-                nurseName: consult.nod_md_update,
+                nurseName: formatNurseName(consult.account_updater),
                 timestamp: consult.updated_at,
                 details: `Health Consultation #${consult.id} - ${consult.chief_complaint || 'N/A'}`,
                 patientInfo: consult.hr_info || null
@@ -82,20 +106,20 @@ function SuActivityLogs() {
           });
         }
 
-        // Process health records
-        if (recordData.data) {
-          recordData.data.forEach(record => {
+        // Process health records (hr-info returns direct array, not wrapped in data property)
+        if (Array.isArray(recordData)) {
+          recordData.forEach(record => {
             // Created activity
             if (record.created_at && record.nurse_created) {
               logs.push({
                 id: `record-create-${record.id}`,
                 type: 'health_record',
                 action: 'created',
-                recordId: record.hr_info_id,
-                nurseName: record.nurse_created,
+                recordId: record.id,
+                nurseName: formatNurseName(record.nurse_created),
                 timestamp: record.created_at,
-                details: `Health Record #${record.hr_info_id}`,
-                patientInfo: record.hr_info || null
+                details: `Health Record - ${record.first_name} ${record.last_name}`,
+                patientInfo: record
               });
             }
             // Updated activity
@@ -104,11 +128,11 @@ function SuActivityLogs() {
                 id: `record-update-${record.id}`,
                 type: 'health_record',
                 action: 'updated',
-                recordId: record.hr_info_id,
-                nurseName: record.nurse_updated,
+                recordId: record.id,
+                nurseName: formatNurseName(record.nurse_updated),
                 timestamp: record.updated_at,
-                details: `Health Record #${record.hr_info_id}`,
-                patientInfo: record.hr_info || null
+                details: `Health Record - ${record.first_name} ${record.last_name}`,
+                patientInfo: record
               });
             }
           });
@@ -133,7 +157,7 @@ function SuActivityLogs() {
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('token');
+    localStorage.removeItem('user');
     navigate('/login-superuser');
   };
 
@@ -174,11 +198,27 @@ function SuActivityLogs() {
 
     // Filter by search query
     if (searchTerm) {
-      filtered = filtered.filter(log => 
-        log.nurseName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        log.details?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        log.recordId?.toString().includes(searchTerm)
-      );
+      filtered = filtered.filter(log => {
+        const searchLower = searchTerm.toLowerCase();
+        
+        // Search in nurse name
+        const nurseNameMatch = log.nurseName?.toLowerCase().includes(searchLower);
+        
+        // Search in PDL name
+        const pdlName = log.patientInfo 
+          ? `${log.patientInfo.last_name || ''} ${log.patientInfo.first_name || ''} ${log.patientInfo.middle_name || ''}`.toLowerCase()
+          : '';
+        const pdlNameMatch = pdlName.includes(searchLower);
+        
+        // Search in type
+        const typeText = log.type === 'consultation' ? 'consultation' : 'health record';
+        const typeMatch = typeText.includes(searchLower);
+        
+        // Search in action
+        const actionMatch = log.action?.toLowerCase().includes(searchLower);
+        
+        return nurseNameMatch || pdlNameMatch || typeMatch || actionMatch;
+      });
     }
 
     // Filter by date
@@ -195,6 +235,27 @@ function SuActivityLogs() {
           case 'month':
             const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
             return logDate >= monthAgo;
+          case 'specific':
+            if (specificDate) {
+              const selectedDate = new Date(specificDate);
+              return logDate.toDateString() === selectedDate.toDateString();
+            }
+            return true;
+          case 'range':
+            if (dateRangeFrom && dateRangeTo) {
+              const fromDate = new Date(dateRangeFrom);
+              const toDate = new Date(dateRangeTo);
+              toDate.setHours(23, 59, 59, 999); // Include the entire end date
+              return logDate >= fromDate && logDate <= toDate;
+            } else if (dateRangeFrom) {
+              const fromDate = new Date(dateRangeFrom);
+              return logDate >= fromDate;
+            } else if (dateRangeTo) {
+              const toDate = new Date(dateRangeTo);
+              toDate.setHours(23, 59, 59, 999);
+              return logDate <= toDate;
+            }
+            return true;
           default:
             return true;
         }
@@ -202,14 +263,15 @@ function SuActivityLogs() {
     }
 
     return filtered;
-  }, [activityLogs, filterType, searchTerm, dateFilter]);
+  }, [activityLogs, filterType, searchTerm, dateFilter, specificDate, dateRangeFrom, dateRangeTo]);
 
   // Stats calculations
   const stats = React.useMemo(() => ({
     totalActivities: filteredLogs.length,
     createdActivities: filteredLogs.filter(log => log.action === 'created').length,
     updatedActivities: filteredLogs.filter(log => log.action === 'updated').length,
-    uniqueNurses: new Set(filteredLogs.map(log => log.nurseName).filter(Boolean)).size
+    uniqueNurses: new Set(filteredLogs.map(log => log.nurseName).filter(Boolean)).size,
+    uniquePDLs: new Set(filteredLogs.map(log => log.patientInfo?.id).filter(Boolean)).size
   }), [filteredLogs]);
 
   // Pagination
@@ -221,7 +283,7 @@ function SuActivityLogs() {
   // Reset to page 1 when filters change
   React.useEffect(() => {
     setCurrentPage(1);
-  }, [filterType, searchTerm, dateFilter]);
+  }, [filterType, searchTerm, dateFilter, specificDate, dateRangeFrom, dateRangeTo]);
 
   // Close dropdown when clicking outside
   React.useEffect(() => {
@@ -332,8 +394,68 @@ function SuActivityLogs() {
                   <option value="today">Today</option>
                   <option value="week">Last 7 Days</option>
                   <option value="month">Last 30 Days</option>
+                  <option value="specific">Specific Date</option>
+                  <option value="range">Date Range</option>
                 </select>
               </div>
+
+              {/* Specific Date Input */}
+              {dateFilter === 'specific' && (
+                <div className={styles.filterGroup}>
+                  <label className={styles.filterLabel}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                      <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2"/>
+                      <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2"/>
+                    </svg>
+                    Select Date
+                  </label>
+                  <input
+                    type="date"
+                    className={styles.dateInput}
+                    value={specificDate}
+                    onChange={(e) => setSpecificDate(e.target.value)}
+                  />
+                </div>
+              )}
+
+              {/* Date Range Inputs */}
+              {dateFilter === 'range' && (
+                <>
+                  <div className={styles.filterGroup}>
+                    <label className={styles.filterLabel}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2"/>
+                        <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2"/>
+                      </svg>
+                      From Date
+                    </label>
+                    <input
+                      type="date"
+                      className={styles.dateInput}
+                      value={dateRangeFrom}
+                      onChange={(e) => setDateRangeFrom(e.target.value)}
+                    />
+                  </div>
+                  <div className={styles.filterGroup}>
+                    <label className={styles.filterLabel}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2"/>
+                        <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2"/>
+                      </svg>
+                      To Date
+                    </label>
+                    <input
+                      type="date"
+                      className={styles.dateInput}
+                      value={dateRangeTo}
+                      onChange={(e) => setDateRangeTo(e.target.value)}
+                    />
+                  </div>
+                </>
+              )}
 
               <div className={styles.filterGroup}>
                 <label className={styles.filterLabel}>
@@ -346,7 +468,7 @@ function SuActivityLogs() {
                 <input
                   type="text"
                   className={styles.searchInput}
-                  placeholder="Search by nurse name or record ID..."
+                  placeholder="Search by nurse name, PDL name, type, or action..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
@@ -415,6 +537,21 @@ function SuActivityLogs() {
                 <div className={styles.statLabel}>Unique Nurses</div>
               </div>
             </div>
+
+            <div className={styles.statCard}>
+              <div className={styles.statIcon} style={{ background: 'rgba(168, 85, 247, 0.1)', color: '#a855f7' }}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div className={styles.statInfo}>
+                <div className={styles.statValue}>{stats.uniquePDLs}</div>
+                <div className={styles.statLabel}>Unique PDLs</div>
+              </div>
+            </div>
           </div>
 
           {/* Activity Logs Table */}
@@ -449,41 +586,54 @@ function SuActivityLogs() {
                         <th>Type</th>
                         <th>Action</th>
                         <th>Nurse Name</th>
-                        <th>Record ID</th>
-                        <th>Details</th>
+                        <th>PDL Name</th>
                         <th>Time Ago</th>
+                        <th>View</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {currentLogs.map((log) => (
-                        <tr key={log.id} className={styles.activityRow}>
-                          <td className={styles.timestamp}>
-                            {formatDate(log.timestamp)}
-                          </td>
-                          <td>
-                            <span className={`${styles.typeBadge} ${styles[log.type]}`}>
-                              {log.type === 'consultation' ? 'Consultation' : 'Health Record'}
-                            </span>
-                          </td>
-                          <td>
-                            <span className={`${styles.actionBadge} ${styles[log.action]}`}>
-                              {log.action === 'created' ? 'Created' : 'Updated'}
-                            </span>
-                          </td>
-                          <td className={styles.nurseName}>
-                            <div className={styles.nurseInfo}>
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                                <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
-                              </svg>
+                      {currentLogs.map((log) => {
+                        const pdlName = log.patientInfo 
+                          ? (() => {
+                              const lastName = log.patientInfo.last_name ? log.patientInfo.last_name.charAt(0).toUpperCase() + log.patientInfo.last_name.slice(1).toLowerCase() : '';
+                              const firstName = log.patientInfo.first_name ? log.patientInfo.first_name.charAt(0).toUpperCase() + log.patientInfo.first_name.slice(1).toLowerCase() : '';
+                              const middleInitial = log.patientInfo.middle_name ? log.patientInfo.middle_name.charAt(0).toUpperCase() + '.' : '';
+                              return `${lastName}, ${firstName} ${middleInitial}`.trim().replace(/,$/, '');
+                            })()
+                          : 'N/A';
+                        
+                        return (
+                          <tr key={log.id} className={styles.activityRow}>
+                            <td className={styles.timestamp}>
+                              {formatDate(log.timestamp)}
+                            </td>
+                            <td>
+                              <span className={`${styles.typeBadge} ${styles[log.type]}`}>
+                                {log.type === 'consultation' ? 'Consultation' : 'Health Record'}
+                              </span>
+                            </td>
+                            <td>
+                              <span className={`${styles.actionBadge} ${styles[log.action]}`}>
+                                {log.action === 'created' ? 'Created' : 'Updated'}
+                              </span>
+                            </td>
+                            <td className={styles.nurseName}>
                               {log.nurseName || 'N/A'}
-                            </div>
-                          </td>
-                          <td className={styles.recordId}>#{log.recordId}</td>
-                          <td className={styles.details}>{log.details}</td>
-                          <td className={styles.timeAgo}>{formatTimestamp(log.timestamp)}</td>
-                        </tr>
-                      ))}
+                            </td>
+                            <td className={styles.pdlName}>{pdlName}</td>
+                            <td className={styles.timeAgo}>{formatTimestamp(log.timestamp)}</td>
+                            <td className={styles.viewCell}>
+                              <button className={styles.viewBtn} title="View Details">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" strokeWidth="2"/>
+                                  <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
+                                </svg>
+                                <span>View</span>
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>

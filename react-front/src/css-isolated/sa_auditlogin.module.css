@@ -45,7 +45,8 @@
 }
 
 .filterSelect,
-.searchInput {
+.searchInput,
+.dateInput {
   width: 100%;
   padding: 0.75rem 1rem;
   background: rgba(15, 23, 42, 0.8);
@@ -59,9 +60,19 @@
 }
 
 .filterSelect:focus,
-.searchInput:focus {
+.searchInput:focus,
+.dateInput:focus {
   border-color: #3b82f6;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.dateInput {
+  color-scheme: dark;
+}
+
+.dateInput::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
 }
 
 .filterSelect option {

@@ -18,7 +18,7 @@ class HrInfoController extends Controller
 {
     // CRUD for hr_info
     public function index() {
-        $hrInfos = HrInfo::all();
+        $hrInfos = HrInfo::with(['nurseCreated', 'nurseUpdated'])->get();
         return response()->json($hrInfos);
     }
     public function show($id) {

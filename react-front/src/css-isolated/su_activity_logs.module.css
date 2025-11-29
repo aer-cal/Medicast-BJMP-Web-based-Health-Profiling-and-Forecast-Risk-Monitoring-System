@@ -324,7 +324,7 @@
 
 .filterRow {
   display: grid;
-  grid-template-columns: 1fr 1fr 2fr auto;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
   align-items: end;
 }
@@ -353,7 +353,8 @@
 }
 
 .filterSelect,
-.searchInput {
+.searchInput,
+.dateInput {
   width: 100%;
   padding: 0.75rem 1rem;
   background: rgba(15, 23, 42, 0.8);
@@ -367,9 +368,19 @@
 }
 
 .filterSelect:focus,
-.searchInput:focus {
+.searchInput:focus,
+.dateInput:focus {
   border-color: #3b82f6;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.dateInput {
+  color-scheme: dark;
+}
+
+.dateInput::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
 }
 
 .filterSelect option {
@@ -598,18 +609,53 @@
   flex-shrink: 0;
 }
 
-.recordId {
-  font-weight: 600;
-  color: #3b82f6;
-  font-family: 'Courier New', monospace;
-}
-
-.details {
+.pdlName {
   color: #cbd5e1;
-  max-width: 300px;
+  font-weight: 500;
+  max-width: 250px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.viewCell {
+  text-align: left;
+  padding-left: 8px;
+}
+
+.viewBtn {
+  padding: 6px 12px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 6px;
+  color: #3b82f6;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.viewBtn:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.5);
+  transform: translateY(-1px);
+}
+
+.viewBtn:active {
+  transform: translateY(0);
+}
+
+.viewBtn svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.viewBtn span {
+  line-height: 1;
 }
 
 .timeAgo {
@@ -1224,18 +1270,53 @@
   flex-shrink: 0;
 }
 
-.recordId {
-  font-weight: 600;
-  color: #3b82f6;
-  font-family: 'Courier New', monospace;
-}
-
-.details {
+.pdlName {
   color: #cbd5e1;
-  max-width: 300px;
+  font-weight: 500;
+  max-width: 250px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.viewCell {
+  text-align: left;
+  padding-left: 8px;
+}
+
+.viewBtn {
+  padding: 6px 12px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 6px;
+  color: #3b82f6;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.viewBtn:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.5);
+  transform: translateY(-1px);
+}
+
+.viewBtn:active {
+  transform: translateY(0);
+}
+
+.viewBtn svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.viewBtn span {
+  line-height: 1;
 }
 
 .timeAgo {

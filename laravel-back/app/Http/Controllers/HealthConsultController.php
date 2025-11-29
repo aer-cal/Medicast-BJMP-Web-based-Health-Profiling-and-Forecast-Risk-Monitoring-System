@@ -18,7 +18,7 @@ class HealthConsultController extends Controller
     public function index(): JsonResponse
     {
         try {
-            $consultations = HealthConsult::with(['hrInfo', 'medications'])
+            $consultations = HealthConsult::with(['hrInfo', 'medications', 'accountCreator', 'accountUpdater'])
                 ->orderBy('created_at', 'desc')
                 ->get();
 
