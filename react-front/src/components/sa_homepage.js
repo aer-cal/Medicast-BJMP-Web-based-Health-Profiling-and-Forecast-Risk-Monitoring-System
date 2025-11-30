@@ -12,7 +12,13 @@ function SaHomepage() {
   const navigate = useNavigate();
   const [currentTime, setCurrentTime] = React.useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
-  const [currentView, setCurrentView] = React.useState('overview'); // State to manage current view
+  const [currentView, setCurrentView] = React.useState(() => {
+    try {
+      return localStorage.getItem('sa_current_view') || 'auditlogs';
+    } catch (e) {
+      return 'auditlogs';
+    }
+  }); // Persisted current view with fallback
   const [showSuccessModal, setShowSuccessModal] = React.useState(false);
   const [showErrorModal, setShowErrorModal] = React.useState(false);
   const [successMessage, setSuccessMessage] = React.useState('');
@@ -36,6 +42,16 @@ function SaHomepage() {
   const handleLogout = () => {
     localStorage.removeItem('user');
     navigate('/login-admin');
+  };
+
+  // Persist view changes
+  const handleSetView = (view) => {
+    setCurrentView(view);
+    try {
+      localStorage.setItem('sa_current_view', view);
+    } catch (e) {
+      // ignore storage errors
+    }
   };
 
   // Close dropdown when clicking outside
@@ -126,35 +142,21 @@ function SaHomepage() {
       <div className={styles.dashboardContainer}>
         {/* Sidebar */}
         <nav className={styles.sidebar}>
+          {/* Security & Audit moved to top; Security Settings removed */}
           <div className={styles.sidebarSection}>
-            <div className={styles.sidebarTitle}>Dashboard</div>
+            <div className={styles.sidebarTitle}>Security & Audit</div>
             <ul className={styles.sidebarMenu}>
               <li className={styles.sidebarItem}>
                 <button 
-                  className={`${styles.sidebarLink} ${currentView === 'overview' ? styles.active : ''}`}
-                  onClick={() => setCurrentView('overview')}
+                  className={`${styles.sidebarLink} ${currentView === 'auditlogs' ? styles.active : ''}`}
+                  onClick={() => handleSetView('auditlogs')}
                 >
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
-                    <rect x="3" y="3" width="7" height="7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <rect x="14" y="3" width="7" height="7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <rect x="14" y="14" width="7" height="7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <rect x="3" y="14" width="7" height="7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M21 12c.552 0 1-.448 1-1V5c0-.552-.448-1-1-1H3c-.552 0-1 .448-1 1v6c0 .552.448 1 1 1h18z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M12 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1v-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                  Overview
-                </button>
-              </li>
-              <li className={styles.sidebarItem}>
-                <button 
-                  className={`${styles.sidebarLink} ${currentView === 'analytics' ? styles.active : ''}`}
-                  onClick={() => setCurrentView('analytics')}
-                >
-                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
-                    <path d="M3 3h7v9H3z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M14 3h7v5h-7z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M14 12h7v9h-7z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M3 16h7v5H3z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Analytics
+                  Audit Logs
                 </button>
               </li>
             </ul>
@@ -166,7 +168,7 @@ function SaHomepage() {
               <li className={styles.sidebarItem}>
                 <button 
                   className={`${styles.sidebarLink} ${currentView === 'adduser' ? styles.active : ''}`}
-                  onClick={() => setCurrentView('adduser')}
+                  onClick={() => handleSetView('adduser')}
                 >
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -180,7 +182,7 @@ function SaHomepage() {
               <li className={styles.sidebarItem}>
                 <button 
                   className={`${styles.sidebarLink} ${currentView === 'resetpassword' ? styles.active : ''}`}
-                  onClick={() => setCurrentView('resetpassword')}
+                  onClick={() => handleSetView('resetpassword')}
                 >
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -198,7 +200,7 @@ function SaHomepage() {
               <li className={styles.sidebarItem}>
                 <button 
                   className={`${styles.sidebarLink} ${currentView === 'addcell' ? styles.active : ''}`}
-                  onClick={() => setCurrentView('addcell')}
+                  onClick={() => handleSetView('addcell')}
                 >
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -211,43 +213,13 @@ function SaHomepage() {
               <li className={styles.sidebarItem}>
                 <button 
                   className={`${styles.sidebarLink} ${currentView === 'editcell' ? styles.active : ''}`}
-                  onClick={() => setCurrentView('editcell')}
+                  onClick={() => handleSetView('editcell')}
                 >
                   <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                   Edit Cell
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <div className={styles.sidebarSection}>
-            <div className={styles.sidebarTitle}>Security & Audit</div>
-            <ul className={styles.sidebarMenu}>
-              <li className={styles.sidebarItem}>
-                <button 
-                  className={`${styles.sidebarLink} ${currentView === 'auditlogs' ? styles.active : ''}`}
-                  onClick={() => setCurrentView('auditlogs')}
-                >
-                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
-                    <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M21 12c.552 0 1-.448 1-1V5c0-.552-.448-1-1-1H3c-.552 0-1 .448-1 1v6c0 .552.448 1 1 1h18z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M12 12v7a1 1 0 01-1 1H5a1 1 0 01-1-1v-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Audit Logs
-                </button>
-              </li>
-              
-              <li className={styles.sidebarItem}>
-                <button className={styles.sidebarLink}>
-                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <circle cx="12" cy="16" r="1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Security Settings
                 </button>
               </li>
             </ul>

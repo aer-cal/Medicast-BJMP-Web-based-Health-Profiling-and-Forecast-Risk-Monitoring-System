@@ -164,6 +164,61 @@ function SaAuditLogin() {
     return classes[userType] || styles.badgeDefault;
   };
 
+  // Format username: Last, First M.
+  const formatDisplayName = (log) => {
+    const pick = (obj, keys) => {
+      if (!obj) return '';
+      for (const k of keys) {
+        const v = obj[k];
+        if (typeof v === 'string' && v.trim()) return v.trim();
+      }
+      return '';
+    };
+    const ln = pick(log, ['last_name','lastName']) || pick(log.account, ['last_name','lastName']) || pick(log.user, ['last_name','lastName']);
+    const fn = pick(log, ['first_name','firstName']) || pick(log.account, ['first_name','firstName']) || pick(log.user, ['first_name','firstName']);
+    const mn = pick(log, ['middle_name','middleName']) || pick(log.account, ['middle_name','middleName']) || pick(log.user, ['middle_name','middleName']);
+
+    const cap = (s) => s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : '';
+    const last = cap(ln);
+    const first = cap(fn);
+    const middleInitial = mn ? `${mn.charAt(0).toUpperCase()}.` : '';
+
+    if (last || first || middleInitial) {
+      const part1 = last;
+      const sep = last && (first || middleInitial) ? ', ' : '';
+      const part2 = first;
+      const space = first && middleInitial ? ' ' : '';
+      const formatted = `${part1}${sep}${part2}${space}${middleInitial}`.trim();
+      return formatted || 'N/A';
+    }
+    // Fallback: parse log.username like "first middle last" or "first last"
+    const uname = (log.username || '').toString().trim();
+    if (!uname) return 'N/A';
+    const parts = uname.split(/\s+/).filter(Boolean);
+    let uFirst = '';
+    let uMiddle = '';
+    let uLast = '';
+    if (parts.length === 1) {
+      // Single token: treat as first name
+      uFirst = parts[0];
+    } else if (parts.length === 2) {
+      // Two tokens: first last
+      [uFirst, uLast] = parts;
+    } else {
+      // Three or more: first, middle, last (use last token as last name)
+      uFirst = parts[0];
+      uLast = parts[parts.length - 1];
+      uMiddle = parts.slice(1, -1).join(' ');
+    }
+    const uLastCap = cap(uLast);
+    const uFirstCap = cap(uFirst);
+    const uMiddleInitial = uMiddle ? `${uMiddle.charAt(0).toUpperCase()}.` : '';
+    const sep2 = uLastCap && (uFirstCap || uMiddleInitial) ? ', ' : '';
+    const space2 = uFirstCap && uMiddleInitial ? ' ' : '';
+    const formattedU = `${uLastCap}${sep2}${uFirstCap}${space2}${uMiddleInitial}`.trim();
+    return formattedU || uname;
+  };
+
   return (
     <div className={styles.auditContainer}>
       {/* Date Modal */}
@@ -681,7 +736,7 @@ function SaAuditLogin() {
                       </td>
                       <td className={styles.userCell}>
                         <div className={styles.userInfo}>
-                          <span>{log.username || 'N/A'}</span>
+                          <span>{formatDisplayName(log)}</span>
                         </div>
                       </td>
                       <td>
