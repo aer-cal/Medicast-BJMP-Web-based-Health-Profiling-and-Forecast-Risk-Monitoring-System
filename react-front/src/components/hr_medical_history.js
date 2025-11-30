@@ -188,17 +188,17 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 </div>
                 Past Medical History
                 <div className={styles.navigationButtons}>
-                  <button
-                    type="button"
+                  <button 
                     className={styles.backButton}
                     onClick={() => setActiveSection(1)}
+                    type="button"
                   >
                     Back
                   </button>
-                  <button
-                    type="button"
+                  <button 
                     className={styles.toggleButton}
                     onClick={() => setActiveSection(3)}
+                    type="button"
                   >
                     Next
                   </button>
@@ -337,10 +337,10 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 </div>
                 Family History (1° degree)
                 <div className={styles.navigationButtons}>
-                  <button
-                    type="button"
+                  <button 
                     className={styles.backButton}
                     onClick={() => setActiveSection(2)}
+                    type="button"
                   >
                     Back
                   </button>

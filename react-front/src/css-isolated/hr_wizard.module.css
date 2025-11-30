@@ -574,6 +574,8 @@
   max-width: 2200px;
   margin: 0;
   width: auto;
+  min-height: auto;
+  height: auto;
   /* Removed light effects: gradients, backdrop blur, multi-layer shadows, inset highlight */
   box-shadow: none;
   overflow: visible;
@@ -1621,6 +1623,16 @@
   background: linear-gradient(90deg, #3b82f6, #60a5fa) !important;
 }
 
+/* Dark mode sticky progress bar */
+.hrWizardContainer.darkMode .progressBarContainer {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border-color: rgba(96, 165, 250, 0.3) !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+  backdrop-filter: blur(25px) !important;
+}
+
 /* Additional Dark Mode Styles for Form Elements */
 
 /* Radio Buttons */
@@ -2257,6 +2269,15 @@
   z-index: 10;
   overflow: hidden;
   transition: all 0.3s ease;
+}
+
+/* Make progress bar sticky */
+.progressBarContainer {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+  background: rgba(30, 41, 59, 0.9) !important;
+  backdrop-filter: blur(20px) !important;
 }
 
 .progressBarContainer::before {

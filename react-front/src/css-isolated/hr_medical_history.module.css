@@ -49,42 +49,7 @@
     box-sizing: border-box;
   }
   
-  .backButton {
-    position: absolute;
-    top: 24px;
-    left: 300px;
-    padding: 14px 20px;
-    background-color: rgba(61, 82, 160, 0.9);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    font-size: 15px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 8px 25px rgba(61, 82, 160, 0.2);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    backdrop-filter: blur(10px);
-    font-weight: 500;
-  }
-  
-  .backButton:hover {
-    background-color: rgba(112, 145, 230, 0.9);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 35px rgba(61, 82, 160, 0.3);
-  }
-  
-  .backButton.inactive {
-    background-color: transparent;
-    color: rgba(255, 255, 255, 0.8);
-  }
-  
-  .backButton.inactive:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: white;
-    transform: translateX(4px);
-  }
+  /* Navigation context - removed old absolute positioned backButton that was conflicting */
   
   .headerContainer {
     text-align: center;
@@ -231,27 +196,34 @@
   /* Navigation Buttons Container */
   .navigationButtons {
     margin-left: auto;
-    display: flex;
+    display: flex !important;
     gap: 0.75rem;
     align-items: center;
+    flex-shrink: 0;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
 
   /* Back Button */
   .backButton {
-    background: linear-gradient(135deg, rgba(71, 85, 105, 0.3) 0%, rgba(71, 85, 105, 0.4) 100%);
-    border: 2px solid rgba(148, 163, 184, 0.4);
+    background: linear-gradient(135deg, rgba(71, 85, 105, 0.9) 0%, rgba(71, 85, 105, 1) 100%) !important;
+    border: 2px solid rgba(148, 163, 184, 0.8) !important;
     border-radius: 0.5rem;
-    color: #cbd5e1;
-    font-size: 1rem;
-    font-weight: 700;
+    color: #f1f5f9 !important;
+    font-size: 0.9rem;
+    font-weight: 600;
     padding: 0.5rem 1rem;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-    display: flex;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    display: flex !important;
     align-items: center;
     gap: 0.5rem;
     position: relative;
+    min-width: fit-content;
+    white-space: nowrap;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
 
   .backButton::before {
@@ -276,33 +248,42 @@
   }
 
   .backButton:hover {
-    background: linear-gradient(135deg, rgba(71, 85, 105, 0.4) 0%, rgba(71, 85, 105, 0.5) 100%);
-    border-color: rgba(148, 163, 184, 0.6);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(71, 85, 105, 0.3);
+    background: linear-gradient(135deg, rgba(71, 85, 105, 1) 0%, rgba(148, 163, 184, 0.8) 100%) !important;
+    border-color: rgba(148, 163, 184, 1) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   }
 
   .backButton:active {
     transform: translateY(0);
-    box-shadow: 0 2px 6px rgba(71, 85, 105, 0.2);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+
+  .backButton:active::before {
+    transform: translateX(-8px);
   }
 
   /* Next Button */
   .toggleButton {
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.3) 100%);
-    border: 2px solid rgba(96, 165, 250, 0.4);
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.9) 0%, rgba(59, 130, 246, 1) 100%) !important;
+    border: 2px solid rgba(96, 165, 250, 0.8) !important;
     border-radius: 0.5rem;
-    color: #60a5fa;
-    font-size: 1rem;
-    font-weight: 700;
+    color: #ffffff !important;
+    font-size: 0.9rem;
+    font-weight: 600;
     padding: 0.5rem 1rem;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-    display: flex;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+    display: flex !important;
     align-items: center;
     gap: 0.5rem;
     position: relative;
+    min-width: fit-content;
+    white-space: nowrap;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
 
   .toggleButton::after {
@@ -327,15 +308,19 @@
   }
 
   .toggleButton:hover {
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(59, 130, 246, 0.4) 100%);
-    border-color: rgba(96, 165, 250, 0.6);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    background: linear-gradient(135deg, rgba(59, 130, 246, 1) 0%, rgba(96, 165, 250, 0.9) 100%) !important;
+    border-color: rgba(96, 165, 250, 1) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.5);
   }
 
   .toggleButton:active {
     transform: translateY(0);
-    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.2);
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.4);
+  }
+
+  .toggleButton:active::after {
+    transform: translateX(8px);
   }
 
   @keyframes slideInFromRight {
