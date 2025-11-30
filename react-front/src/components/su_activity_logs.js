@@ -15,6 +15,30 @@ function SuActivityLogs() {
   const [dateRangeFrom, setDateRangeFrom] = React.useState('');
   const [dateRangeTo, setDateRangeTo] = React.useState('');
 
+  // Date modal state
+  const [isDateModalOpen, setIsDateModalOpen] = React.useState(false);
+  const [modalMonth, setModalMonth] = React.useState('');
+  const [modalDay, setModalDay] = React.useState('');
+  const [modalYear, setModalYear] = React.useState('');
+  const [modalTextDate, setModalTextDate] = React.useState('');
+  const [modalError, setModalError] = React.useState('');
+  const [modalType, setModalType] = React.useState(''); // 'specific', 'from', or 'to'
+
+  // Helper function to get days in month
+  const getDaysInMonth = (month, year) => {
+    if (!month) return 31;
+    const monthNum = parseInt(month);
+    if (monthNum === 2) {
+      if (!year) return 29;
+      const yearNum = parseInt(year);
+      // Leap year calculation
+      return (yearNum % 4 === 0 && yearNum % 100 !== 0) || (yearNum % 400 === 0) ? 29 : 28;
+    }
+    // April, June, September, November have 30 days
+    if ([4, 6, 9, 11].includes(monthNum)) return 30;
+    return 31;
+  };
+
   // Helper function to format nurse name
   const formatNurseName = (account) => {
     if (!account) return 'Unknown';
@@ -27,7 +51,7 @@ function SuActivityLogs() {
     return `${lastName}, ${firstName} ${middleInitial}`.trim().replace(/,$/, '');
   };
   const [currentPage, setCurrentPage] = React.useState(1);
-  const itemsPerPage = 15;
+  const itemsPerPage = 10;
 
   React.useEffect(() => {
     const timer = setInterval(() => {
@@ -74,30 +98,28 @@ function SuActivityLogs() {
         // Combine and format activity logs
         const logs = [];
 
-        // Process consultations
+        // Process consultations (include entries even without NOD/MD info)
         if (consultData.data) {
           consultData.data.forEach(consult => {
-            // Created activity
-            if (consult.created_at && consult.account_creator) {
+            if (consult.created_at) {
               logs.push({
                 id: `consult-create-${consult.id}`,
                 type: 'consultation',
                 action: 'created',
                 recordId: consult.id,
-                nurseName: formatNurseName(consult.account_creator),
+                nurseName: consult.account_creator ? formatNurseName(consult.account_creator) : 'N/A',
                 timestamp: consult.created_at,
                 details: `Health Consultation #${consult.id} - ${consult.chief_complaint || 'N/A'}`,
                 patientInfo: consult.hr_info || null
               });
             }
-            // Updated activity
-            if (consult.updated_at && consult.account_updater && consult.updated_at !== consult.created_at) {
+            if (shouldShowUpdate(consult.created_at, consult.updated_at)) {
               logs.push({
                 id: `consult-update-${consult.id}`,
                 type: 'consultation',
                 action: 'updated',
                 recordId: consult.id,
-                nurseName: formatNurseName(consult.account_updater),
+                nurseName: consult.account_updater ? formatNurseName(consult.account_updater) : 'N/A',
                 timestamp: consult.updated_at,
                 details: `Health Consultation #${consult.id} - ${consult.chief_complaint || 'N/A'}`,
                 patientInfo: consult.hr_info || null
@@ -106,30 +128,28 @@ function SuActivityLogs() {
           });
         }
 
-        // Process health records (hr-info returns direct array, not wrapped in data property)
+        // Process health records (include entries even without nurse info)
         if (Array.isArray(recordData)) {
           recordData.forEach(record => {
-            // Created activity
-            if (record.created_at && record.nurse_created) {
+            if (record.created_at) {
               logs.push({
                 id: `record-create-${record.id}`,
                 type: 'health_record',
                 action: 'created',
                 recordId: record.id,
-                nurseName: formatNurseName(record.nurse_created),
+                nurseName: record.nurse_created ? formatNurseName(record.nurse_created) : 'N/A',
                 timestamp: record.created_at,
                 details: `Health Record - ${record.first_name} ${record.last_name}`,
                 patientInfo: record
               });
             }
-            // Updated activity
-            if (record.updated_at && record.nurse_updated && record.updated_at !== record.created_at) {
+            if (shouldShowUpdate(record.created_at, record.updated_at)) {
               logs.push({
                 id: `record-update-${record.id}`,
                 type: 'health_record',
                 action: 'updated',
                 recordId: record.id,
-                nurseName: formatNurseName(record.nurse_updated),
+                nurseName: record.nurse_updated ? formatNurseName(record.nurse_updated) : 'N/A',
                 timestamp: record.updated_at,
                 details: `Health Record - ${record.first_name} ${record.last_name}`,
                 patientInfo: record
@@ -185,6 +205,15 @@ function SuActivityLogs() {
     if (diffDays < 7) return `${diffDays} day${diffDays > 1 ? 's' : ''} ago`;
     
     return formatDate(timestamp);
+  };
+
+  // Helper: only show update when timestamps differ
+  const shouldShowUpdate = (createdAt, updatedAt) => {
+    if (!updatedAt) return false;
+    if (!createdAt) return true; // if no created timestamp, treat as update
+    const c = new Date(createdAt).getTime();
+    const u = new Date(updatedAt).getTime();
+    return Number.isFinite(c) && Number.isFinite(u) ? u !== c : updatedAt !== createdAt;
   };
 
   // Filter activities
@@ -347,6 +376,273 @@ function SuActivityLogs() {
       {/* Main Content */}
       <div className={styles.contentWrapper}>
         <main className={styles.mainContent}>
+          {/* Date Modal */}
+          {isDateModalOpen && (
+            <div className={styles.modalOverlay} onClick={() => setIsDateModalOpen(false)}>
+              <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+                <div className={styles.modalHeader}>
+                  <h3>Select Date</h3>
+                </div>
+                <div className={styles.modalBody}>
+                  <div className={styles.modalRow}>
+                    <div className={styles.modalField}>
+                      <label>Month</label>
+                      <select value={modalMonth} onChange={(e) => {
+                        const newMonth = e.target.value;
+                        setModalMonth(newMonth);
+                        // Update text date field
+                        if (newMonth && modalDay && modalYear) {
+                          setModalTextDate(`${newMonth}/${modalDay}/${modalYear}`);
+                        }
+                        // Reset day if current day exceeds max days in new month
+                        if (modalDay) {
+                          const maxDays = getDaysInMonth(newMonth, modalYear);
+                          if (parseInt(modalDay) > maxDays) {
+                            setModalDay('');
+                            setModalTextDate('');
+                          }
+                        }
+                      }}>
+                        <option value="">Select month</option>
+                        {[
+                          { label: 'January', value: '01' },
+                          { label: 'February', value: '02' },
+                          { label: 'March', value: '03' },
+                          { label: 'April', value: '04' },
+                          { label: 'May', value: '05' },
+                          { label: 'June', value: '06' },
+                          { label: 'July', value: '07' },
+                          { label: 'August', value: '08' },
+                          { label: 'September', value: '09' },
+                          { label: 'October', value: '10' },
+                          { label: 'November', value: '11' },
+                          { label: 'December', value: '12' }
+                        ].map(m => (
+                          <option key={m.value} value={m.value}>{m.label}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className={styles.modalField}>
+                      <label>Day</label>
+                      <select value={modalDay} onChange={(e) => {
+                        const newDay = e.target.value;
+                        setModalDay(newDay);
+                        // Update text date field
+                        if (modalMonth && newDay && modalYear) {
+                          setModalTextDate(`${modalMonth}/${newDay}/${modalYear}`);
+                        }
+                      }}>
+                        <option value="">Select day</option>
+                        {Array.from({length: getDaysInMonth(modalMonth, modalYear)}, (_,i)=>String(i+1).padStart(2,'0')).map(d => (
+                          <option key={d} value={d}>{d}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className={styles.modalField}>
+                      <label>Year</label>
+                      <select value={modalYear} onChange={(e) => {
+                        const newYear = e.target.value;
+                        setModalYear(newYear);
+                        // Update text date field
+                        if (modalMonth && modalDay && newYear) {
+                          setModalTextDate(`${modalMonth}/${modalDay}/${newYear}`);
+                        }
+                        // Reset day if current day exceeds max days (affects Feb leap year)
+                        if (modalDay && modalMonth) {
+                          const maxDays = getDaysInMonth(modalMonth, newYear);
+                          if (parseInt(modalDay) > maxDays) {
+                            setModalDay('');
+                            setModalTextDate('');
+                          }
+                        }
+                      }}>
+                        <option value="">Select year</option>
+                        {Array.from({length: 50}, (_,i)=>String(new Date().getFullYear()-i)).map(y => (
+                          <option key={y} value={y}>{y}</option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                  <div className={styles.modalRow}>
+                    <div className={styles.modalField} style={{flex:1}}>
+                      <label>Type date (mm/dd/yyyy)</label>
+                      <input
+                        type="text"
+                        placeholder="mm/dd/yyyy"
+                        value={modalTextDate}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          
+                          // Handle backspace/deletion by allowing any valid partial input
+                          if (val.length < modalTextDate.length) {
+                            setModalTextDate(val);
+                            return;
+                          }
+                          
+                          // Allow only numbers and slashes
+                          if (/^[\d/]*$/.test(val)) {
+                            let formatted = val.replace(/\//g, '');
+                            
+                            // Validate month as we type (01-12)
+                            if (formatted.length >= 1) {
+                              const firstDigit = parseInt(formatted[0]);
+                              if (firstDigit > 1) {
+                                formatted = '0' + formatted;
+                              }
+                            }
+                            if (formatted.length >= 2) {
+                              const month = parseInt(formatted.slice(0, 2));
+                              if (month > 12 || month === 0) {
+                                return; // Don't allow invalid month
+                              }
+                              formatted = formatted.slice(0, 2) + '/' + formatted.slice(2);
+                            }
+                            
+                            // Validate day based on month
+                            if (formatted.length >= 4) {
+                              const dayPart = formatted.slice(3).replace('/', '');
+                              
+                              if (dayPart.length >= 1) {
+                                const firstDigit = parseInt(dayPart[0]);
+                                if (firstDigit > 3) {
+                                  return; // Day can't start with > 3
+                                }
+                              }
+                              
+                              formatted = formatted.slice(0, 5) + '/' + formatted.slice(5);
+                            }
+                            
+                            // Validate complete day against month/year
+                            if (formatted.length >= 5) {
+                              const parts = formatted.split('/');
+                              if (parts.length >= 2) {
+                                const month = parts[0];
+                                const day = parts[1];
+                                const year = parts[2] || '';
+                                
+                                if (day.length === 2) {
+                                  const dayNum = parseInt(day);
+                                  const maxDays = getDaysInMonth(month, year || modalYear || new Date().getFullYear().toString());
+                                  
+                                  if (dayNum > maxDays || dayNum === 0) {
+                                    return; // Don't allow invalid day
+                                  }
+                                }
+                                
+                                // Validate year (cannot exceed current year 2025)
+                                if (year.length === 4) {
+                                  const yearNum = parseInt(year);
+                                  if (yearNum > 2025) {
+                                    return; // Don't allow years after 2025
+                                  }
+                                }
+                              }
+                            }
+                            
+                            if (formatted.length <= 10) {
+                              setModalTextDate(formatted);
+                              
+                              // Update dropdowns when text is complete
+                              if (formatted.length === 10) {
+                                const [mm, dd, yyyy] = formatted.split('/');
+                                if (mm && dd && yyyy) {
+                                  setModalMonth(mm);
+                                  setModalDay(dd);
+                                  setModalYear(yyyy);
+                                }
+                              }
+                            }
+                          }
+                        }}
+                        maxLength="10"
+                      />
+                    </div>
+                  </div>
+                  {modalError && (
+                    <div className={styles.modalError}>{modalError}</div>
+                  )}
+                  <div className={styles.modalHelper}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                      <path d="M12 16v-4M12 8h.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    </svg>
+                    <span>Select a date using the dropdowns above or type it in mm/dd/yyyy format</span>
+                  </div>
+                </div>
+                <div className={styles.modalFooter}>
+                  <button className={styles.modalBtnGhost} onClick={() => setIsDateModalOpen(false)}>Cancel</button>
+                  <button
+                    className={styles.modalBtn}
+                    onClick={() => {
+                      let final = '';
+                      setModalError('');
+                      if (modalTextDate) {
+                        const m = /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(modalTextDate);
+                        if (m) {
+                          let [mm,dd,yyyy] = modalTextDate.split('/');
+                          // Pad month and day with leading zeros if needed
+                          mm = mm.padStart(2, '0');
+                          dd = dd.padStart(2, '0');
+                          
+                          // Validate the date
+                          const monthNum = parseInt(mm);
+                          const dayNum = parseInt(dd);
+                          const yearNum = parseInt(yyyy);
+                          
+                          if (monthNum < 1 || monthNum > 12) {
+                            setModalError('Invalid month. Please enter a month between 01 and 12.');
+                            return;
+                          }
+                          
+                          const maxDays = getDaysInMonth(mm, yyyy);
+                          if (dayNum < 1 || dayNum > maxDays) {
+                            if (monthNum === 2 && dayNum === 29) {
+                              setModalError(`February ${dayNum} is not valid for ${yearNum}. ${yearNum} is not a leap year.`);
+                            } else {
+                              setModalError(`Invalid day. ${monthNum === 2 ? 'February' : 'This month'} only has ${maxDays} days${monthNum === 2 ? ` in ${yearNum}` : ''}.`);
+                            }
+                            return;
+                          }
+                          
+                          final = `${yyyy}-${mm}-${dd}`;
+                        } else {
+                          setModalError('Please enter a valid date in mm/dd/yyyy format.');
+                        }
+                      } else if (modalMonth && modalDay && modalYear) {
+                        // Validate dropdown selections
+                        const maxDays = getDaysInMonth(modalMonth, modalYear);
+                        const dayNum = parseInt(modalDay);
+                        if (dayNum > maxDays) {
+                          const monthNum = parseInt(modalMonth);
+                          if (monthNum === 2 && dayNum === 29) {
+                            setModalError(`February ${dayNum} is not valid for ${modalYear}. ${modalYear} is not a leap year.`);
+                          } else {
+                            setModalError(`Invalid day selected.`);
+                          }
+                          return;
+                        }
+                        final = `${modalYear}-${modalMonth}-${modalDay}`;
+                      } else {
+                        setModalError('Please select month, day, and year.');
+                      }
+                      if (final) {
+                        if (modalType === 'specific') {
+                          setSpecificDate(final);
+                        } else if (modalType === 'from') {
+                          setDateRangeFrom(final);
+                        } else if (modalType === 'to') {
+                          setDateRangeTo(final);
+                        }
+                        setIsDateModalOpen(false);
+                        setModalMonth(''); setModalDay(''); setModalYear(''); setModalTextDate(''); setModalType('');
+                      }
+                    }}
+                    disabled={!(modalTextDate || (modalMonth && modalDay && modalYear))}
+                  >Apply</button>
+                </div>
+              </div>
+            </div>
+          )}
           {/* Page Title */}
           <div className={styles.pageHeader}>
             <h1 className={styles.pageTitle}>Activity Logs</h1>
@@ -411,10 +707,26 @@ function SuActivityLogs() {
                     Select Date
                   </label>
                   <input
-                    type="date"
+                    type="text"
+                    readOnly
                     className={styles.dateInput}
-                    value={specificDate}
-                    onChange={(e) => setSpecificDate(e.target.value)}
+                    value={specificDate ? (() => {
+                      const [yyyy, mm, dd] = specificDate.split('-');
+                      return `${mm}/${dd}/${yyyy}`;
+                    })() : ''}
+                    placeholder="mm/dd/yyyy"
+                    onClick={() => {
+                      // Pre-fill modal with existing date if present
+                      if (specificDate) {
+                        const [yyyy, mm, dd] = specificDate.split('-');
+                        setModalMonth(mm);
+                        setModalDay(dd);
+                        setModalYear(yyyy);
+                        setModalTextDate(`${mm}/${dd}/${yyyy}`);
+                      }
+                      setModalType('specific');
+                      setIsDateModalOpen(true);
+                    }}
                   />
                 </div>
               )}
@@ -432,10 +744,25 @@ function SuActivityLogs() {
                       From Date
                     </label>
                     <input
-                      type="date"
+                      type="text"
+                      readOnly
                       className={styles.dateInput}
-                      value={dateRangeFrom}
-                      onChange={(e) => setDateRangeFrom(e.target.value)}
+                      value={dateRangeFrom ? (() => {
+                        const [yyyy, mm, dd] = dateRangeFrom.split('-');
+                        return `${mm}/${dd}/${yyyy}`;
+                      })() : ''}
+                      placeholder="mm/dd/yyyy"
+                      onClick={() => {
+                        if (dateRangeFrom) {
+                          const [yyyy, mm, dd] = dateRangeFrom.split('-');
+                          setModalMonth(mm);
+                          setModalDay(dd);
+                          setModalYear(yyyy);
+                          setModalTextDate(`${mm}/${dd}/${yyyy}`);
+                        }
+                        setModalType('from');
+                        setIsDateModalOpen(true);
+                      }}
                     />
                   </div>
                   <div className={styles.filterGroup}>
@@ -448,10 +775,25 @@ function SuActivityLogs() {
                       To Date
                     </label>
                     <input
-                      type="date"
+                      type="text"
+                      readOnly
                       className={styles.dateInput}
-                      value={dateRangeTo}
-                      onChange={(e) => setDateRangeTo(e.target.value)}
+                      value={dateRangeTo ? (() => {
+                        const [yyyy, mm, dd] = dateRangeTo.split('-');
+                        return `${mm}/${dd}/${yyyy}`;
+                      })() : ''}
+                      placeholder="mm/dd/yyyy"
+                      onClick={() => {
+                        if (dateRangeTo) {
+                          const [yyyy, mm, dd] = dateRangeTo.split('-');
+                          setModalMonth(mm);
+                          setModalDay(dd);
+                          setModalYear(yyyy);
+                          setModalTextDate(`${mm}/${dd}/${yyyy}`);
+                        }
+                        setModalType('to');
+                        setIsDateModalOpen(true);
+                      }}
                     />
                   </div>
                 </>
