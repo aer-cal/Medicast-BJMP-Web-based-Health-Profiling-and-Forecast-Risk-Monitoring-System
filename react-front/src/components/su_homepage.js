@@ -21,6 +21,7 @@ function SuHomepage() {
     generalDormitoryCount: null,
     isolationCount: null,
     hospitalCount: null,
+    unassignedPdlCount: null,
     cellDistribution: null
   });
   const [loading, setLoading] = React.useState(true);
@@ -48,6 +49,7 @@ function SuHomepage() {
           generalDormitoryCount,
           isolationCount,
           hospitalCount,
+          unassignedPdlCount,
           cellDistribution
         ] = await Promise.all([
           analyticsService.getDashboardData(),
@@ -58,6 +60,7 @@ function SuHomepage() {
           analyticsService.getGeneralDormitoryCount(),
           analyticsService.getIsolationCount(),
           analyticsService.getHospitalCount(),
+          analyticsService.getUnassignedPdlCount(),
           analyticsService.getCellDistribution()
         ]);
         
@@ -75,6 +78,7 @@ function SuHomepage() {
           generalDormitoryCount,
           isolationCount,
           hospitalCount,
+          unassignedPdlCount,
           cellDistribution
         });
       } catch (error) {
@@ -460,6 +464,50 @@ function SuHomepage() {
                 </div>
               </div>
             </div>
+
+            <div 
+              className={`${styles.kpiCard} ${styles.unassigned}`}
+              onClick={() => navigate('/pdl-cell-update')}
+              style={{cursor: 'pointer'}}
+            >
+              <div className={styles.kpiHeader}>
+                <div className={styles.kpiIcon}>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89318 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <div className={styles.kpiTrend}>
+                  <span className={`${styles.trendValue} ${styles[analyticsData.kpis?.unassignedPdls?.trendDirection || 'negative']}`}>
+                    {analyticsData.kpis?.unassignedPdls?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.unassignedPdls?.trend || '-100'}%
+                  </span>
+                </div>
+              </div>
+              <div className={styles.kpiContent}>
+                <div className={styles.kpiValue}>
+                  {loading ? '...' : 
+                    analyticsData.unassignedPdlCount?.data?.total || 
+                    analyticsData.kpis?.unassignedPdls?.value || 
+                    0
+                  }
+                </div>
+                <div className={styles.kpiLabel}>Unassigned PDLs</div>
+                <div className={styles.kpiSublabel}>
+                  {loading ? 'Loading...' : 
+                    analyticsData.unassignedPdlCount?.data ? 
+                      `Total PDLs without assigned cell (${analyticsData.unassignedPdlCount.data.thisMonth} this month)` :
+                      'PDLs without cell assignment'
+                  }
+                </div>
+              </div>
+              <div className={styles.kpiChart}>
+                <div className={styles.miniChart}>
+                  <div className={styles.chartLine} style={{background: 'linear-gradient(90deg, rgba(236,72,153,0.3) 0%, rgba(236,72,153,1) 100%)'}}></div>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Analytics Dashboard Grid */}
@@ -624,8 +672,8 @@ function SuHomepage() {
 
 // Cell Distribution Component with Pagination for SU Homepage
 function CellDistributionCardSU({ cellData, styles }) {
-  const [currentPage, setCurrentPage] = React.useState(1);
-  const ITEMS_PER_PAGE = 5;
+  const [currentPage, setCurrentPage] = React.useState(0);
+  const ITEMS_PER_PAGE = 4;
   
   if (!cellData?.data?.allCells || cellData.data.allCells.length === 0) {
     return (
@@ -636,112 +684,96 @@ function CellDistributionCardSU({ cellData, styles }) {
   }
 
   const allCells = cellData.data.allCells;
-  const totalPages = Math.ceil(allCells.length / ITEMS_PER_PAGE);
+  const totalPages = Math.ceil(allCells.length / ITEMS_PER_PAGE) + 1; // +1 for summary page
+  const isOnSummaryPage = currentPage === 0;
+  
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = startIndex + ITEMS_PER_PAGE;
-  const currentCells = allCells.slice(startIndex, endIndex);
+  const currentCells = isOnSummaryPage ? [] : allCells.slice(startIndex, endIndex);
+
+  console.log('Cell Distribution Debug:', {
+    totalCells: allCells.length,
+    totalPages,
+    currentPage,
+    isOnSummaryPage,
+    showPagination: totalPages > 1
+  });
 
   const handlePrevPage = () => {
-    setCurrentPage(prev => Math.max(1, prev - 1));
+    setCurrentPage(prev => Math.max(0, prev - 1));
   };
 
   const handleNextPage = () => {
-    setCurrentPage(prev => Math.min(totalPages, prev + 1));
+    setCurrentPage(prev => Math.min(totalPages - 1, prev + 1));
   };
 
   return (
     <div className={styles.demographicsChart}>
       <div className={styles.ageDistribution}>
-        {cellData.data.summary && (
-          <div className={styles.genderStats} style={{ marginBottom: '20px', gridTemplateColumns: 'repeat(3, 1fr)' }}>
-            <div className={styles.statItem}>
-              <span className={styles.statLabel}>Total Cells</span>
-              <span className={`${styles.statValue} ${styles.total}`}>
-                {cellData.data.summary.totalCells}
-              </span>
+        {isOnSummaryPage ? (
+          // Summary page
+          cellData.data.summary && (
+            <div className={`${styles.genderStats} ${styles.cellSummaryStats}`}>
+              <div className={styles.statItem}>
+                <span className={styles.statLabel}>Total Cells</span>
+                <span className={`${styles.statValue} ${styles.total}`}>
+                  {cellData.data.summary.totalCells}
+                </span>
+              </div>
+              <div className={styles.statItem}>
+                <span className={styles.statLabel}>Occupancy</span>
+                <span className={`${styles.statValue} ${styles.male}`}>
+                  {cellData.data.summary.totalOccupancy}/{cellData.data.summary.totalCapacity}
+                </span>
+              </div>
+              <div className={styles.statItem}>
+                <span className={styles.statLabel}>Occupancy Rate</span>
+                <span className={`${styles.statValue} ${cellData.data.summary.occupancyRate >= 90 ? styles.female : styles.male}`}>
+                  {cellData.data.summary.occupancyRate}%
+                </span>
+              </div>
             </div>
-            <div className={styles.statItem}>
-              <span className={styles.statLabel}>Occupancy</span>
-              <span className={`${styles.statValue} ${styles.male}`}>
-                {cellData.data.summary.totalOccupancy}/{cellData.data.summary.totalCapacity}
-              </span>
-            </div>
-            <div className={styles.statItem}>
-              <span className={styles.statLabel}>Occupancy Rate</span>
-              <span className={`${styles.statValue} ${cellData.data.summary.occupancyRate >= 90 ? styles.female : styles.male}`}>
-                {cellData.data.summary.occupancyRate}%
-              </span>
-            </div>
+          )
+        ) : (
+          // Cell distribution pages
+          <div className={styles.ageBars}>
+            {currentCells.map((cell) => (
+              <div key={cell.id} className={styles.ageBar}>
+                <div className={styles.barInfo}>
+                  <span className={styles.ageLabel}>{cell.type} - {cell.cellNo}</span>
+                  <span className={styles.ageValue}>{cell.occupancy}/{cell.capacity}</span>
+                </div>
+                <div className={styles.barContainer}>
+                  <div 
+                    className={`${styles.barFill} ${
+                      cell.status === 'full' ? styles.age46Plus : 
+                      cell.status === 'near_full' ? styles.age3645 : 
+                      styles.age1825
+                    }`}
+                    style={{width: `${Math.max(cell.occupancyRate, 2)}%`}}
+                  ></div>
+                </div>
+                <span className={styles.barPercentage}>{cell.occupancyRate}%</span>
+              </div>
+            ))}
           </div>
         )}
-        <div className={styles.ageBars}>
-          {currentCells.map((cell) => (
-            <div key={cell.id} className={styles.ageBar}>
-              <div className={styles.barInfo}>
-                <span className={styles.ageLabel}>{cell.type} - {cell.cellNo}</span>
-                <span className={styles.ageValue}>{cell.occupancy}/{cell.capacity}</span>
-              </div>
-              <div className={styles.barContainer}>
-                <div 
-                  className={`${styles.barFill} ${
-                    cell.status === 'full' ? styles.age46Plus : 
-                    cell.status === 'near_full' ? styles.age3645 : 
-                    styles.age1825
-                  }`}
-                  style={{width: `${cell.occupancyRate}%`}}
-                ></div>
-              </div>
-              <span className={styles.barPercentage}>{cell.occupancyRate}%</span>
-            </div>
-          ))}
-        </div>
         {totalPages > 1 && (
-          <div style={{ 
-            display: 'flex', 
-            justifyContent: 'space-between', 
-            alignItems: 'center',
-            marginTop: '15px',
-            padding: '10px 0',
-            borderTop: '1px solid rgba(255,255,255,0.1)'
-          }}>
+          <div className={styles.cellPagination}>
             <button
               onClick={handlePrevPage}
-              disabled={currentPage === 1}
-              style={{
-                padding: '6px 12px',
-                background: currentPage === 1 ? 'rgba(255,255,255,0.05)' : 'rgba(59,130,246,0.2)',
-                border: '1px solid rgba(59,130,246,0.3)',
-                borderRadius: '6px',
-                color: currentPage === 1 ? '#6b7280' : '#3b82f6',
-                cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
-                fontSize: '14px',
-                fontWeight: '500',
-                transition: 'all 0.2s'
-              }}
+              disabled={currentPage === 0}
+              className={styles.cellPaginationBtn}
             >
               Previous
             </button>
-            <span style={{ 
-              color: '#9ca3af',
-              fontSize: '14px',
-              fontWeight: '500'
-            }}>
-              Page {currentPage} of {totalPages}
+            <span className={styles.cellPaginationInfo}>
+              Page {currentPage + 1} of {totalPages}
             </span>
             <button
               onClick={handleNextPage}
-              disabled={currentPage === totalPages}
-              style={{
-                padding: '6px 12px',
-                background: currentPage === totalPages ? 'rgba(255,255,255,0.05)' : 'rgba(59,130,246,0.2)',
-                border: '1px solid rgba(59,130,246,0.3)',
-                borderRadius: '6px',
-                color: currentPage === totalPages ? '#6b7280' : '#3b82f6',
-                cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
-                fontSize: '14px',
-                fontWeight: '500',
-                transition: 'all 0.2s'
-              }}
+              disabled={currentPage === totalPages - 1}
+              className={styles.cellPaginationBtn}
             >
               Next
             </button>

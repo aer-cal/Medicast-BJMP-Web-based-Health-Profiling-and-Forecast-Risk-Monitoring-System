@@ -6,8 +6,6 @@ function ConsultSearch() {
   const navigate = useNavigate();
   const [searchResults, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [showViewModal, setShowViewModal] = useState(false);
-  const [selectedRecord, setSelectedRecord] = useState(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [recordToDelete, setRecordToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -24,6 +22,11 @@ function ConsultSearch() {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [selectedPDLForConfirm, setSelectedPDLForConfirm] = useState(null);
   const [pdlDetailsLoading, setPdlDetailsLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+  const [selectedPDL, setSelectedPDL] = useState(null);
+
+  console.log('ConsultSearch component rendered, selectedPDL:', selectedPDL);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -39,6 +42,21 @@ function ConsultSearch() {
       setCurrentTime(new Date());
     }, 1000);
     return () => clearInterval(timer);
+  }, []);
+
+  // Load selected PDL from localStorage on mount
+  useEffect(() => {
+    const storedPDL = localStorage.getItem('selectedPDL');
+    console.log('Loading selected PDL from localStorage:', storedPDL);
+    if (storedPDL) {
+      try {
+        const pdlData = JSON.parse(storedPDL);
+        console.log('Parsed PDL data:', pdlData);
+        setSelectedPDL(pdlData);
+      } catch (error) {
+        console.error('Error parsing selected PDL:', error);
+      }
+    }
   }, []);
 
   const toggleDropdown = () => {
@@ -69,11 +87,6 @@ function ConsultSearch() {
 
   const handleSearch = async (e) => {
     e.preventDefault();
-    
-    if (!searchData.lastName && !searchData.firstName && !searchData.middleName && !searchData.aka) {
-      alert('Please enter at least one search criteria');
-      return;
-    }
 
     setIsLoading(true);
     
@@ -85,7 +98,7 @@ function ConsultSearch() {
       if (searchData.middleName) searchParams.append('middleName', searchData.middleName);
       if (searchData.aka) searchParams.append('akaNickname', searchData.aka);
 
-      // API call to search hr_info table
+      // API call to search hr_info table - if no params, it will return all records
       const response = await fetch(`http://localhost:8000/api/hr-info/search?${searchParams.toString()}`, {
         method: 'GET',
         headers: {
@@ -105,7 +118,9 @@ function ConsultSearch() {
         last_name: item.last_name || item.surname,
         first_name: item.first_name || item.firstName,
         middle_name: item.middle_name || item.middleName,
-        aka: item.alias_nickname || item.aka || 'N/A'
+        aka: item.alias_nickname || item.aka || 'N/A',
+        date_of_birth: item.date_of_birth || item.dateOfBirth,
+        current_cell: item.current_cell || item.currentCell
       }));
       
       setSearchResults(transformedResults);
@@ -144,6 +159,33 @@ function ConsultSearch() {
       aka: ''
     });
     setSearchResults([]);
+    setCurrentPage(1);
+  };
+
+  // Pagination calculations
+  const totalPages = Math.ceil(searchResults.length / itemsPerPage);
+  const indexOfLastItem = currentPage * itemsPerPage;
+  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
+  const currentItems = searchResults.slice(indexOfFirstItem, indexOfLastItem);
+
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+    // Scroll to top of results
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handlePrevPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleSelectRecord = async (record) => {
@@ -229,6 +271,11 @@ function ConsultSearch() {
   const cancelSelection = () => {
     setShowConfirmModal(false);
     setSelectedPDLForConfirm(null);
+  };
+
+  const clearSelectedPDL = () => {
+    setSelectedPDL(null);
+    localStorage.removeItem('selectedPDL');
   };
 
   const confirmDelete = async () => {
@@ -327,6 +374,59 @@ function ConsultSearch() {
               <p className={styles.subTitle}>Search and manage PDL records</p>
             </div>
           </div>
+
+          {/* Selected PDL Display */}
+          {selectedPDL && (
+            <div className={styles.selectedPdlContainer}>
+              <div className={styles.selectedPdlCard}>
+                <div className={styles.selectedPdlHeader}>
+                  <div className={styles.selectedPdlHeaderTitle}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      <circle cx="8.5" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                      <path d="M20 8V14M23 11H17" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    </svg>
+                    <h3>Selected PDL</h3>
+                  </div>
+                  <button 
+                    type="button" 
+                    onClick={clearSelectedPDL}
+                    className={styles.clearPdlButton}
+                    title="Clear selection"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+                <div className={styles.selectedPdlContent}>
+                  <div className={styles.selectedPdlInfo}>
+                    <div className={styles.selectedPdlRow}>
+                      <span className={styles.selectedPdlLabel}>Full Name:</span>
+                      <span className={styles.selectedPdlValue}>{selectedPDL.fullName}</span>
+                    </div>
+                    <div className={styles.selectedPdlRow}>
+                      <span className={styles.selectedPdlLabel}>Also Known As:</span>
+                      <span className={styles.selectedPdlValue}>{selectedPDL.alsoKnownAs || 'N/A'}</span>
+                    </div>
+                    <div className={styles.selectedPdlRow}>
+                      <span className={styles.selectedPdlLabel}>Age:</span>
+                      <span className={styles.selectedPdlValue}>{selectedPDL.age}</span>
+                    </div>
+                    <div className={styles.selectedPdlRow}>
+                      <span className={styles.selectedPdlLabel}>Current Cell:</span>
+                      <span className={styles.selectedPdlValue}>{selectedPDL.currentCell || 'Unassigned'}</span>
+                    </div>
+                  </div>
+                  {selectedPDL.photo && (
+                    <div className={styles.selectedPdlPhoto}>
+                      <img src={selectedPDL.photo} alt={selectedPDL.fullName} />
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Search Form Section */}
           <div className={`${styles.formSection} ${styles.searchFormSection}`}>
@@ -433,106 +533,124 @@ function ConsultSearch() {
 
           {/* Search Results Section */}
           {searchResults.length > 0 && (
-            <div className={styles.formSection}>
-              <div className={styles.sectionHeader}>
-                <div className={styles.sectionIcon}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                </div>
-                <h2 className={styles.sectionTitle}>Search Results ({searchResults.length} found)</h2>
+            <div className={styles.resultsTableCard}>
+              <div className={styles.tableCardHeader}>
+                <h3>Search Results</h3>
+                <span className={styles.recordCount}>Showing {indexOfFirstItem + 1}-{Math.min(indexOfLastItem, searchResults.length)} of {searchResults.length}</span>
               </div>
               
-              <div className={styles.resultsTable}>
-                <div className={styles.tableHeader}>
-                  <div className={styles.tableHeaderCell}>Last Name</div>
-                  <div className={styles.tableHeaderCell}>First Name</div>
-                  <div className={styles.tableHeaderCell}>Middle Name</div>
-                  <div className={styles.tableHeaderCell}>AKA</div>
-                  <div className={styles.tableHeaderCell}>Actions</div>
-                </div>
-                
-                {searchResults.map((record) => (
-                  <div key={record.id} className={styles.tableRow}>
-                    <div className={styles.tableCell}>{record.last_name}</div>
-                    <div className={styles.tableCell}>{record.first_name}</div>
-                    <div className={styles.tableCell}>{record.middle_name}</div>
-                    <div className={styles.tableCell}>{record.aka || 'N/A'}</div>
-                    <div className={styles.tableCell}>
-                      <button 
-                        onClick={() => handleSelectRecord(record)} 
-                        className={styles.selectButton}
-                        title="Select Record"
-                        disabled={pdlDetailsLoading}
-                      >
-                        {pdlDetailsLoading ? (
-                          <>
-                            <div className={styles.spinner}></div>
-                            Loading...
-                          </>
-                        ) : (
-                          'Select'
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                ))}
+              <div className={styles.tableWrapper}>
+                <table className={styles.resultsTable}>
+                  <thead>
+                    <tr>
+                      <th>Current Cell</th>
+                      <th>Last Name</th>
+                      <th>First Name</th>
+                      <th>Middle Name</th>
+                      <th>AKA</th>
+                      <th>Age</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {currentItems.map((record) => (
+                      <tr key={record.id}>
+                        <td>
+                          <span className={styles.cellBadge}>
+                            {record.current_cell || 'UNASSIGNED'}
+                          </span>
+                        </td>
+                        <td>{record.last_name}</td>
+                        <td>{record.first_name}</td>
+                        <td>{record.middle_name}</td>
+                        <td>{record.aka || 'N/A'}</td>
+                        <td>{calculateAge(record.date_of_birth)}</td>
+                        <td>
+                          <button 
+                            onClick={() => handleSelectRecord(record)} 
+                            className={styles.selectButton}
+                            title="Select Record"
+                            disabled={pdlDetailsLoading}
+                          >
+                            {pdlDetailsLoading ? (
+                              <>
+                                <div className={styles.spinner}></div>
+                                Loading...
+                              </>
+                            ) : (
+                              <>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
+                                </svg>
+                                Select
+                              </>
+                            )}
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
+              
+              {/* Pagination Controls */}
+              {totalPages > 1 && (
+                <div className={styles.paginationContainer}>
+                  <button 
+                    onClick={handlePrevPage}
+                    disabled={currentPage === 1}
+                    className={styles.paginationButton}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    Previous
+                  </button>
+                  
+                  <div className={styles.paginationNumbers}>
+                    {[...Array(totalPages)].map((_, index) => {
+                      const pageNumber = index + 1;
+                      // Show first page, last page, current page, and pages around current
+                      if (
+                        pageNumber === 1 ||
+                        pageNumber === totalPages ||
+                        (pageNumber >= currentPage - 1 && pageNumber <= currentPage + 1)
+                      ) {
+                        return (
+                          <button
+                            key={pageNumber}
+                            onClick={() => handlePageChange(pageNumber)}
+                            className={`${styles.paginationNumber} ${currentPage === pageNumber ? styles.active : ''}`}
+                          >
+                            {pageNumber}
+                          </button>
+                        );
+                      } else if (
+                        pageNumber === currentPage - 2 ||
+                        pageNumber === currentPage + 2
+                      ) {
+                        return <span key={pageNumber} className={styles.paginationEllipsis}>...</span>;
+                      }
+                      return null;
+                    })}
+                  </div>
+                  
+                  <button 
+                    onClick={handleNextPage}
+                    disabled={currentPage === totalPages}
+                    className={styles.paginationButton}
+                  >
+                    Next
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>
       </main>
-
-      {/* View Modal */}
-      {showViewModal && selectedRecord && (
-        <div className={styles.modalOverlay}>
-          <div className={styles.modalContent}>
-            <div className={styles.modalHeader}>
-              <h3>Consultation Record Details</h3>
-              <button onClick={() => setShowViewModal(false)} className={styles.closeButton}>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </button>
-            </div>
-            <div className={styles.modalBody}>
-              <div className={styles.recordDetails}>
-                <div className={styles.detailGroup}>
-                  <label>Patient ID:</label>
-                  <span>{selectedRecord.patient_id}</span>
-                </div>
-                <div className={styles.detailGroup}>
-                  <label>Patient Name:</label>
-                  <span>{selectedRecord.last_name}, {selectedRecord.first_name} {selectedRecord.middle_name}</span>
-                </div>
-                <div className={styles.detailGroup}>
-                  <label>Consultation Date:</label>
-                  <span>{selectedRecord.consultation_date}</span>
-                </div>
-                <div className={styles.detailGroup}>
-                  <label>Diagnosis:</label>
-                  <span>{selectedRecord.diagnosis}</span>
-                </div>
-                <div className={styles.detailGroup}>
-                  <label>Doctor:</label>
-                  <span>{selectedRecord.doctor_name}</span>
-                </div>
-                <div className={styles.detailGroup}>
-                  <label>Treatment Plan:</label>
-                  <span>{selectedRecord.treatment_plan}</span>
-                </div>
-                <div className={styles.detailGroup}>
-                  <label>Status:</label>
-                  <span className={`${styles.statusBadge} ${selectedRecord.status === 'Completed' ? styles.statusCompleted : styles.statusPending}`}>
-                    {selectedRecord.status}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* PDL Selection Confirmation Modal */}
       {showConfirmModal && selectedPDLForConfirm && (
@@ -559,7 +677,7 @@ function ConsultSearch() {
                   {selectedPDLForConfirm.photo_of_pdl ? (
                     <img 
                       src={`/api/storage/${selectedPDLForConfirm.photo_of_pdl}`} 
-                      alt="PDL Photo"
+                      alt="PDL"
                       className={styles.pdlPhoto}
                       onError={(e) => {
                         e.target.style.display = 'none';

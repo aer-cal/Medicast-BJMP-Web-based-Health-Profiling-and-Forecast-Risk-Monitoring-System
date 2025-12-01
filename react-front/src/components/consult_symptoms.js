@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import ReactDOM from 'react-dom';
 import styles from '../css-isolated/consult_symptoms.module.css';
 
 function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData, setFormData: setExternalFormData }) {
@@ -9,6 +10,14 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
     diagnosis: ''
   });
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  
+  // Date Modal State
+  const [isDateModalOpen, setIsDateModalOpen] = useState(false);
+  const [modalMonth, setModalMonth] = useState('');
+  const [modalDay, setModalDay] = useState('');
+  const [modalYear, setModalYear] = useState('');
+  const [modalTextDate, setModalTextDate] = useState('');
+  const [modalError, setModalError] = useState('');
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -97,6 +106,271 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
     console.log('Logout clicked');
   };
 
+  // Helper function for date validation
+  const getDaysInMonth = (month, year) => {
+    if (!month || !year) return 31;
+    const monthNum = parseInt(month);
+    if (monthNum === 2) {
+      const yearNum = parseInt(year);
+      const isLeapYear = (yearNum % 4 === 0 && yearNum % 100 !== 0) || (yearNum % 400 === 0);
+      return isLeapYear ? 29 : 28;
+    }
+    if ([4, 6, 9, 11].includes(monthNum)) return 30;
+    return 31;
+  };
+
+  // Format date to MM/DD/YYYY for display
+  const formatDateForDisplay = (dateString) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${month}/${day}/${year}`;
+  };
+
+  const openDatePicker = () => {
+    setIsDateModalOpen(true);
+  };
+
+  // Render date picker modal using Portal
+  const renderDatePickerModal = () => {
+    if (!isDateModalOpen) return null;
+
+    return ReactDOM.createPortal(
+      <div className={styles.modalOverlay} onClick={() => {
+        setIsDateModalOpen(false);
+        setModalError('');
+      }}>
+        <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+          <div className={styles.modalHeader}>
+            <h3>📅 Select Consultation Date</h3>
+            <button 
+              className={styles.modalCloseBtn}
+              onClick={() => {
+                setIsDateModalOpen(false);
+                setModalError('');
+              }}
+            >
+              ×
+            </button>
+          </div>
+          
+          <div className={styles.modalBody}>
+            <div className={styles.modalRow}>
+              <div className={styles.modalField}>
+                <label>MONTH</label>
+                <select 
+                  value={modalMonth}
+                  onChange={(e) => {
+                    setModalMonth(e.target.value);
+                    setModalError('');
+                    if (e.target.value && modalDay && modalYear) {
+                      const m = e.target.value.padStart(2, '0');
+                      const d = modalDay.padStart(2, '0');
+                      setModalTextDate(`${m}/${d}/${modalYear}`);
+                    }
+                    if (modalDay && modalYear) {
+                      const maxDays = getDaysInMonth(e.target.value, modalYear);
+                      if (parseInt(modalDay) > maxDays) {
+                        setModalDay(String(maxDays));
+                        const m = e.target.value.padStart(2, '0');
+                        setModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${modalYear}`);
+                      }
+                    }
+                  }}
+                >
+                  <option value="">Month</option>
+                  <option value="1">January</option>
+                  <option value="2">February</option>
+                  <option value="3">March</option>
+                  <option value="4">April</option>
+                  <option value="5">May</option>
+                  <option value="6">June</option>
+                  <option value="7">July</option>
+                  <option value="8">August</option>
+                  <option value="9">September</option>
+                  <option value="10">October</option>
+                  <option value="11">November</option>
+                  <option value="12">December</option>
+                </select>
+              </div>
+
+              <div className={styles.modalField}>
+                <label>DAY</label>
+                <select 
+                  value={modalDay}
+                  onChange={(e) => {
+                    setModalDay(e.target.value);
+                    setModalError('');
+                    if (modalMonth && e.target.value && modalYear) {
+                      const m = modalMonth.padStart(2, '0');
+                      const d = e.target.value.padStart(2, '0');
+                      setModalTextDate(`${m}/${d}/${modalYear}`);
+                    }
+                  }}
+                >
+                  <option value="">Day</option>
+                  {Array.from({ length: getDaysInMonth(modalMonth, modalYear) }, (_, i) => i + 1).map(day => (
+                    <option key={day} value={day}>{day}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className={styles.modalField}>
+                <label>YEAR</label>
+                <select 
+                  value={modalYear}
+                  onChange={(e) => {
+                    setModalYear(e.target.value);
+                    setModalError('');
+                    if (modalMonth && modalDay && e.target.value) {
+                      const m = modalMonth.padStart(2, '0');
+                      const d = modalDay.padStart(2, '0');
+                      setModalTextDate(`${m}/${d}/${e.target.value}`);
+                    }
+                    if (modalMonth && modalDay) {
+                      const maxDays = getDaysInMonth(modalMonth, e.target.value);
+                      if (parseInt(modalDay) > maxDays) {
+                        setModalDay(String(maxDays));
+                        const m = modalMonth.padStart(2, '0');
+                        setModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${e.target.value}`);
+                      }
+                    }
+                  }}
+                >
+                  <option value="">Year</option>
+                  {Array.from({ length: 2025 - 1900 + 1 }, (_, i) => 2025 - i).map(year => (
+                    <option key={year} value={year}>{year}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className={styles.modalRow}>
+              <div className={styles.modalField} style={{ flex: 1 }}>
+                <label>TYPE DATE (MM/DD/YYYY)</label>
+                <input
+                  type="text"
+                  placeholder="mm/dd/yyyy"
+                  value={modalTextDate}
+                  onChange={(e) => {
+                    let val = e.target.value;
+                    if (val.length < modalTextDate.length) {
+                      setModalTextDate(val);
+                      setModalError('');
+                      return;
+                    }
+                    val = val.replace(/\D/g, '');
+                    if (val.length >= 2) {
+                      val = val.slice(0, 2) + '/' + val.slice(2);
+                    }
+                    if (val.length >= 5) {
+                      val = val.slice(0, 5) + '/' + val.slice(5);
+                    }
+                    if (val.length > 10) {
+                      val = val.slice(0, 10);
+                    }
+                    setModalTextDate(val);
+                    setModalError('');
+                    const parts = val.split('/');
+                    if (parts[0] && parts[0].length === 2) {
+                      const m = parseInt(parts[0]);
+                      if (m >= 1 && m <= 12) {
+                        setModalMonth(String(m));
+                      }
+                    }
+                    if (parts[1] && parts[1].length === 2) {
+                      const d = parseInt(parts[1]);
+                      const maxDays = getDaysInMonth(parts[0], parts[2]);
+                      if (d >= 1 && d <= maxDays) {
+                        setModalDay(String(d));
+                      }
+                    }
+                    if (parts[2] && parts[2].length === 4) {
+                      const y = parseInt(parts[2]);
+                      if (y <= 2025) {
+                        setModalYear(String(y));
+                      }
+                    }
+                  }}
+                  maxLength={10}
+                />
+              </div>
+            </div>
+
+            {modalError && (
+              <div className={styles.modalError}>
+                ⚠️ {modalError}
+              </div>
+            )}
+
+            <div className={styles.modalHelper}>
+              ℹ️ Select from dropdowns or type the date directly
+            </div>
+          </div>
+
+          <div className={styles.modalFooter}>
+            <button 
+              className={styles.modalBtnGhost}
+              onClick={() => {
+                setIsDateModalOpen(false);
+                setModalMonth('');
+                setModalDay('');
+                setModalYear('');
+                setModalTextDate('');
+                setModalError('');
+              }}
+            >
+              Cancel
+            </button>
+            <button 
+              className={styles.modalBtn}
+              onClick={() => {
+                if (!modalMonth || !modalDay || !modalYear) {
+                  setModalError('Please select month, day, and year');
+                  return;
+                }
+                const m = parseInt(modalMonth);
+                const d = parseInt(modalDay);
+                const y = parseInt(modalYear);
+                if (m < 1 || m > 12) {
+                  setModalError('Invalid month');
+                  return;
+                }
+                const maxDays = getDaysInMonth(modalMonth, modalYear);
+                if (d < 1 || d > maxDays) {
+                  setModalError(`Invalid day for selected month (max ${maxDays})`);
+                  return;
+                }
+                if (y > 2025) {
+                  setModalError('Year cannot be greater than 2025');
+                  return;
+                }
+                const formattedMonth = modalMonth.padStart(2, '0');
+                const formattedDay = modalDay.padStart(2, '0');
+                const isoDate = `${modalYear}-${formattedMonth}-${formattedDay}`;
+                const newData = {
+                  ...formData,
+                  date: isoDate
+                };
+                setFormData(newData);
+                if (setExternalFormData) {
+                  setExternalFormData(newData);
+                }
+                setIsDateModalOpen(false);
+                setModalError('');
+              }}
+            >
+              Apply
+            </button>
+          </div>
+        </div>
+      </div>,
+      document.body
+    );
+  };
+
   // Render embedded version when hideSystemHeader is true
   if (hideSystemHeader) {
     return (
@@ -119,11 +393,13 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Date *</label>
                 <input 
-                  type="date" 
+                  type="text"
                   name="date" 
-                  value={formData.date} 
-                  onChange={handleInputChange} 
-                  className={styles.formInput} 
+                  value={formData.date ? formatDateForDisplay(formData.date) : ''} 
+                  onClick={openDatePicker}
+                  readOnly
+                  className={`${styles.formInput} ${styles.datePickerInput}`}
+                  placeholder="Select date..."
                   required
                 />
               </div>
@@ -169,6 +445,9 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
             </div>
           )}
         </div>
+
+        {/* Date Modal - Rendered via Portal */}
+        {renderDatePickerModal()}
       </div>
     );
   }
@@ -269,11 +548,13 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Date *</label>
                   <input 
-                    type="date" 
+                    type="text"
                     name="date" 
-                    value={formData.date} 
-                    onChange={handleInputChange} 
-                    className={styles.formInput} 
+                    value={formData.date ? formatDateForDisplay(formData.date) : ''} 
+                    onClick={openDatePicker}
+                    readOnly
+                    className={`${styles.formInput} ${styles.datePickerInput}`}
+                    placeholder="Select date..."
                     required
                   />
                 </div>
@@ -319,6 +600,9 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
               </div>
             )}
           </div>
+
+          {/* Date Modal - Rendered via Portal */}
+          {renderDatePickerModal()}
         </div>
         </div>
       </main>

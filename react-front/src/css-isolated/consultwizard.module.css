@@ -482,21 +482,139 @@
   z-index: 1;
 }
 
+/* Form Container - Full width container for embedded forms */
+.formContainer {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Selected PDL Display */
+.selectedPdlCard {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(16, 185, 129, 0.1));
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+  backdrop-filter: blur(10px);
+  margin-bottom: 1.25rem;
+}
+
+.selectedPdlHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.4);
+}
+
+.selectedPdlHeaderTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #3b82f6;
+}
+
+.selectedPdlHeaderTitle svg {
+  flex-shrink: 0;
+}
+
+.selectedPdlHeaderTitle h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.clearPdlButton {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 6px;
+  padding: 0.5rem;
+  color: #ef4444;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clearPdlButton:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.5);
+  transform: scale(1.05);
+}
+
+.selectedPdlContent {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.selectedPdlInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.selectedPdlRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.2);
+}
+
+.selectedPdlRow:last-child {
+  border-bottom: none;
+}
+
+.selectedPdlLabel {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  font-weight: 500;
+  min-width: 120px;
+}
+
+.selectedPdlValue {
+  font-size: 0.9375rem;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.selectedPdlPhoto {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.selectedPdlPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Form Section */
 .formSection {
-  background: transparent;
-  border: 2px solid rgba(59, 130, 246, 0.4);
-  border-radius: 1rem;
-  padding: 1.5rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(10px);
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(20px);
   transition: all 0.3s ease;
   animation: slideUp 0.6s ease-out;
 }
 
 .formSection:hover {
-  border-color: rgba(59, 130, 246, 0.6);
-  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
   transform: translateY(-1px);
 }
 
@@ -697,14 +815,117 @@
   margin: 0;
 }
 
-/* Results Table */
-.resultsTable {
-  background: rgba(15, 23, 42, 0.6);
-  border-radius: 1rem;
+/* Results Table Card - Match Audit Login Design */
+.resultsTableCard {
+  background: rgba(30, 41, 59, 0.95) !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(71, 85, 105, 0.3) !important;
+  backdrop-filter: blur(20px);
   overflow: hidden;
-  border: 1px solid rgba(71, 85, 105, 0.3);
+  display: block !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  margin-top: 1.5rem;
 }
 
+.tableCardHeader {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem !important;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3) !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+.tableCardHeader h3 {
+  font-size: 1.25rem !important;
+  font-weight: 700;
+  color: #e2e8f0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+.recordCount {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* Table Wrapper */
+.tableWrapper {
+  overflow-x: auto;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+.resultsTable {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  font-size: 0.875rem;
+  display: table !important;
+  background: transparent !important;
+  margin: 0 !important;
+}
+
+.resultsTable thead {
+  background: rgba(51, 65, 85, 0.8) !important;
+  display: table-header-group !important;
+}
+
+.resultsTable th {
+  padding: 1rem 1.5rem !important;
+  text-align: left !important;
+  font-weight: 600;
+  color: #cbd5e1 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem !important;
+  border-bottom: 2px solid rgba(71, 85, 105, 0.5) !important;
+  background: transparent !important;
+}
+
+.resultsTable tbody {
+  display: table-row-group !important;
+  background: transparent !important;
+}
+
+.resultsTable tbody tr {
+  border-bottom: 1px solid rgba(71, 85, 105, 0.2) !important;
+  transition: all 0.2s ease;
+  display: table-row !important;
+  background: transparent !important;
+}
+
+.resultsTable tbody tr:hover {
+  background: rgba(59, 130, 246, 0.05) !important;
+}
+
+.resultsTable td {
+  padding: 1rem 1.5rem !important;
+  color: #cbd5e1 !important;
+  vertical-align: middle;
+  display: table-cell !important;
+  background: transparent !important;
+}
+
+/* Cell Badge */
+.cellBadge {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Old grid-based styles - kept for backwards compatibility but overridden above */
 .tableHeader {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
@@ -767,22 +988,35 @@
 
 /* Select Button */
 .selectButton {
-  padding: 0.5rem 1rem;
-  background: linear-gradient(135deg, #06b6d4, #2563eb);
-  border: none;
-  border-radius: 8px;
-  color: white;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
-  font-size: 0.875rem;
-  min-width: 80px;
+  transition: all 0.3s ease;
+  border: 1px solid;
+  background: rgba(34, 197, 94, 0.1);
+  color: #4ade80;
+  border-color: rgba(34, 197, 94, 0.3);
 }
 
-.selectButton:hover {
-  background: linear-gradient(135deg, #0891b2, #1d4ed8);
+.selectButton svg {
+  flex-shrink: 0;
+}
+
+.selectButton:hover:not(:disabled) {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.5);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+.selectButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* Search Results Section - Add spacing from search form */
@@ -2080,40 +2314,126 @@
 
 .cancelConfirmButton {
   padding: 0.75rem 1.5rem;
-  background: #64748b;
-  border: none;
+  background: rgba(71, 85, 105, 0.8);
+  border: 1px solid rgba(100, 116, 139, 0.3);
   border-radius: 0.5rem;
-  color: white;
-  font-weight: 600;
+  color: #cbd5e1;
+  font-weight: 500;
   font-size: 0.9375rem;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.3s ease;
   min-width: 120px;
 }
 
 .cancelConfirmButton:hover {
-  background: #475569;
+  background: rgba(100, 116, 139, 0.8);
+  border-color: #64748b;
   transform: translateY(-1px);
 }
 
 .confirmSelectButton {
   padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
   border: none;
   border-radius: 0.5rem;
   color: white;
   font-weight: 600;
   font-size: 0.9375rem;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.3s ease;
   min-width: 120px;
-  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
 }
 
 .confirmSelectButton:hover {
-  background: linear-gradient(135deg, #0891b2, #2563eb);
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(6, 182, 212, 0.4);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+/* Pagination Styles */
+.paginationContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid rgba(71, 85, 105, 0.3);
+  background: rgba(15, 23, 42, 0.3);
+  gap: 1rem;
+}
+
+.paginationButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  background: rgba(71, 85, 105, 0.6);
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  border-radius: 0.5rem;
+  color: #cbd5e1;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.paginationButton:hover:not(:disabled) {
+  background: rgba(100, 116, 139, 0.8);
+  border-color: #64748b;
+  transform: translateY(-1px);
+}
+
+.paginationButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.paginationButton svg {
+  flex-shrink: 0;
+}
+
+.paginationNumbers {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.paginationNumber {
+  min-width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  background: rgba(71, 85, 105, 0.4);
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  border-radius: 0.5rem;
+  color: #cbd5e1;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.paginationNumber:hover {
+  background: rgba(100, 116, 139, 0.6);
+  border-color: #64748b;
+  transform: translateY(-1px);
+}
+
+.paginationNumber.active {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-color: #3b82f6;
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.paginationEllipsis {
+  color: #94a3b8;
+  padding: 0 0.5rem;
+  font-weight: 500;
+  user-select: none;
 }
 
 /* Responsive PDL Modal */
@@ -2142,5 +2462,21 @@
   .pdlPhotoPlaceholder {
     width: 100px;
     height: 100px;
+  }
+  
+  .paginationContainer {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .paginationNumbers {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .paginationButton {
+    width: 100%;
+    justify-content: center;
   }
 }

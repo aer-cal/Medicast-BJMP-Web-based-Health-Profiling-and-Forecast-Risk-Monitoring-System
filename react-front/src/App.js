@@ -880,13 +880,8 @@ function FrontPage() {
 
 // Cell Distribution Component with Pagination
 function CellDistributionCard({ cellData }) {
-  const [currentPage, setCurrentPage] = React.useState(1);
-  const ITEMS_PER_PAGE = 5;
-  
-  // Debug logging
-  React.useEffect(() => {
-    console.log('CellDistributionCard - cellData:', cellData);
-  }, [cellData]);
+  const [currentPage, setCurrentPage] = React.useState(0);
+  const ITEMS_PER_PAGE = 4;
   
   if (!cellData?.data?.allCells || cellData.data.allCells.length === 0) {
     return (
@@ -897,84 +892,95 @@ function CellDistributionCard({ cellData }) {
   }
 
   const allCells = cellData.data.allCells;
-  console.log('allCells array:', allCells);
-  console.log('allCells length:', allCells.length);
-  const totalPages = Math.ceil(allCells.length / ITEMS_PER_PAGE);
+  const totalPages = Math.ceil(allCells.length / ITEMS_PER_PAGE) + 1; // +1 for summary page
+  const isOnSummaryPage = currentPage === 0;
+  
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = startIndex + ITEMS_PER_PAGE;
-  const currentCells = allCells.slice(startIndex, endIndex);
-  console.log('currentCells to display:', currentCells);
-  console.log('currentPage:', currentPage, 'totalPages:', totalPages);
+  const currentCells = isOnSummaryPage ? [] : allCells.slice(startIndex, endIndex);
+
+  console.log('Cell Distribution Debug:', {
+    totalCells: allCells.length,
+    totalPages,
+    currentPage,
+    isOnSummaryPage,
+    showPagination: totalPages > 1
+  });
 
   const handlePrevPage = () => {
-    setCurrentPage(prev => Math.max(1, prev - 1));
+    setCurrentPage(prev => Math.max(0, prev - 1));
   };
 
   const handleNextPage = () => {
-    setCurrentPage(prev => Math.min(totalPages, prev + 1));
+    setCurrentPage(prev => Math.min(totalPages - 1, prev + 1));
   };
 
   return (
     <div className="demographics-chart">
       <div className="age-distribution">
-        {cellData.data.summary && (
-          <div className="gender-stats cell-summary-stats">
-            <div className="stat-item">
-              <span className="stat-label">Total Cells</span>
-              <span className="stat-value total">
-                {cellData.data.summary.totalCells}
-              </span>
+        {isOnSummaryPage ? (
+          // Summary page
+          cellData.data.summary && (
+            <div className="gender-stats cell-summary-stats">
+              <div className="stat-item">
+                <span className="stat-label">Total Cells</span>
+                <span className="stat-value total">
+                  {cellData.data.summary.totalCells}
+                </span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-label">Occupancy</span>
+                <span className="stat-value male">
+                  {cellData.data.summary.totalOccupancy}/{cellData.data.summary.totalCapacity}
+                </span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-label">Occupancy Rate</span>
+                <span className={`stat-value ${cellData.data.summary.occupancyRate >= 90 ? 'female' : 'male'}`}>
+                  {cellData.data.summary.occupancyRate}%
+                </span>
+              </div>
             </div>
-            <div className="stat-item">
-              <span className="stat-label">Occupancy</span>
-              <span className="stat-value male">
-                {cellData.data.summary.totalOccupancy}/{cellData.data.summary.totalCapacity}
-              </span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-label">Occupancy Rate</span>
-              <span className={`stat-value ${cellData.data.summary.occupancyRate >= 90 ? 'female' : 'male'}`}>
-                {cellData.data.summary.occupancyRate}%
-              </span>
-            </div>
+          )
+        ) : (
+          // Cell distribution pages
+          <div className="age-bars">
+            {currentCells.map((cell) => (
+              <div key={cell.id} className="age-bar">
+                <div className="bar-info">
+                  <span className="age-label">{cell.type} - {cell.cellNo}</span>
+                  <span className="age-value">{cell.occupancy}/{cell.capacity}</span>
+                </div>
+                <div className="bar-container">
+                  <div 
+                    className={`bar-fill ${
+                      cell.status === 'full' ? 'age-46-plus' : 
+                      cell.status === 'near_full' ? 'age-36-45' : 
+                      'age-18-25'
+                    }`}
+                    style={{width: `${Math.max(cell.occupancyRate, 2)}%`}}
+                  ></div>
+                </div>
+                <span className="bar-percentage">{cell.occupancyRate}%</span>
+              </div>
+            ))}
           </div>
         )}
-        <div className="age-bars">
-          {currentCells.map((cell) => (
-            <div key={cell.id} className="age-bar">
-              <div className="bar-info">
-                <span className="age-label">{cell.type} - {cell.cellNo}</span>
-                <span className="age-value">{cell.occupancy}/{cell.capacity}</span>
-              </div>
-              <div className="bar-container">
-                <div 
-                  className={`bar-fill ${
-                    cell.status === 'full' ? 'age-46-plus' : 
-                    cell.status === 'near_full' ? 'age-36-45' : 
-                    'age-18-25'
-                  }`}
-                  style={{width: `${Math.max(cell.occupancyRate, 2)}%`}}
-                ></div>
-              </div>
-              <span className="bar-percentage">{cell.occupancyRate}%</span>
-            </div>
-          ))}
-        </div>
         {totalPages > 1 && (
           <div className="cell-pagination">
             <button
               onClick={handlePrevPage}
-              disabled={currentPage === 1}
+              disabled={currentPage === 0}
               className="cell-pagination-btn"
             >
               Previous
             </button>
             <span className="cell-pagination-info">
-              Page {currentPage} of {totalPages}
+              Page {currentPage + 1} of {totalPages}
             </span>
             <button
               onClick={handleNextPage}
-              disabled={currentPage === totalPages}
+              disabled={currentPage === totalPages - 1}
               className="cell-pagination-btn"
             >
               Next
