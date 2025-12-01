@@ -1,8 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styles from '../css-isolated/hr_drugs_history.module.css';
 
 
 function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
+  // Active section state (1 = Alcohol History, 2 = Smoking History, 3 = Drugs History)
+  const [activeSection, setActiveSection] = useState(1);
+
   const defaultFormData = {
     alcoholDrinker: '',
     alcoholAgeAtOnset: '',
@@ -84,11 +87,10 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
 
   return (
     <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
-      <div className={styles.drugsContainer}>
-        <div className={styles.contentWrapper}>
-          <form onSubmit={handleSubmit} autoComplete="off">
-            {/* Alcohol History Section */}
-            <div className={styles.formSection} style={{ animationDelay: '0.1s' }}>
+      <form onSubmit={handleSubmit} autoComplete="off">
+        {/* Section 1: Alcohol History */}
+        {activeSection === 1 && (
+            <div className={styles.formSection}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -96,6 +98,15 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>Alcohol History</h2>
+                <div className={styles.navigationButtons}>
+                  <button
+                    type="button"
+                    className={styles.toggleButton}
+                    onClick={() => setActiveSection(2)}
+                  >
+                    Next
+                  </button>
+                </div>
               </div>
               <div className={styles.formGrid}>
                 <div className={styles.formRow}>
@@ -176,15 +187,33 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                 </div>
               </div>
             </div>
-            {/* Smoking History Section */}
-            <div className={styles.formSection} style={{ animationDelay: '0.2s' }}>
+            )}
+            {/* Section 2: Smoking History */}
+            {activeSection === 2 && (
+            <div className={styles.formSection}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M8 16l2.879-2.879m0 0a3 3 0 104.243-4.242 3 3 0 00-4.243 4.242zM21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M4 12h12m0 0l-3-3m3 3l-3 3m9-3a4 4 0 00-8 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>Smoking History</h2>
+                <div className={styles.navigationButtons}>
+                  <button
+                    type="button"
+                    className={styles.backButton}
+                    onClick={() => setActiveSection(1)}
+                  >
+                    Back
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.toggleButton}
+                    onClick={() => setActiveSection(3)}
+                  >
+                    Next
+                  </button>
+                </div>
               </div>
               <div className={styles.formGrid}>
                 <div className={styles.formRow}>
@@ -240,8 +269,10 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                 </div>
               </div>
             </div>
-            {/* Drugs History Section */}
-            <div className={styles.formSection} style={{ animationDelay: '0.3s' }}>
+            )}
+            {/* Section 3: Drugs History */}
+            {activeSection === 3 && (
+            <div className={styles.formSection}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -249,6 +280,15 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>Drugs History</h2>
+                <div className={styles.navigationButtons}>
+                  <button
+                    type="button"
+                    className={styles.backButton}
+                    onClick={() => setActiveSection(2)}
+                  >
+                    Back
+                  </button>
+                </div>
               </div>
               <div className={styles.formGrid}>
                 <div className={styles.formRow}>
@@ -371,10 +411,9 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                 </div>
               </div>
             </div>
+        )}
 
-          </form>
-        </div>
-      </div>
+      </form>
     </div>
   );
 }

@@ -1,13 +1,192 @@
 /* Psychiatric History Styles */
 
+/* Compact Section for Navigation - Match hr_info style */
+.compactSection {
+  background: transparent;
+  border: none;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(20px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  animation: slideInFromRight 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.compactSection:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.sectionTitleCompact {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #60a5fa;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+  position: relative;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.sectionTitleCompact .sectionIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: rgba(59, 130, 246, 0.15);
+  border-radius: 0.25rem;
+  color: #60a5fa;
+  transition: background-color 0.3s ease;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.sectionTitleCompact:hover .sectionIcon {
+  background: rgba(59, 130, 246, 0.25);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.navigationButtons {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  background: linear-gradient(135deg, rgba(71, 85, 105, 0.9) 0%, rgba(71, 85, 105, 1) 100%) !important;
+  color: #f1f5f9 !important;
+  border: 2px solid rgba(148, 163, 184, 0.8) !important;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.backButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(71, 85, 105, 1) 0%, rgba(148, 163, 184, 0.8) 100%) !important;
+  border-color: rgba(148, 163, 184, 1) !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.backButton:hover:not(:disabled) .arrowLeft {
+  animation: arrowSlideLeft 0.6s ease-in-out infinite;
+}
+
+.backButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: rgba(55, 65, 81, 0.5);
+  border-color: rgba(75, 85, 99, 0.4);
+}
+
+.toggleButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.3) 100%) !important;
+  color: #60a5fa !important;
+  border: 2px solid rgba(96, 165, 250, 0.4) !important;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.toggleButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(59, 130, 246, 0.4) 100%) !important;
+  border-color: rgba(96, 165, 250, 0.6) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.toggleButton:hover:not(:disabled) .arrowRight {
+  animation: arrowSlide 0.6s ease-in-out infinite;
+}
+
+.toggleButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.15) 100%) !important;
+  border-color: rgba(96, 165, 250, 0.2) !important;
+}
+
+@keyframes arrowSlideLeft {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes arrowSlide {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .psychiatricContainer {
-    height: calc(100vh - 120px);
-    max-height: calc(100vh - 120px);
+    min-height: calc(100vh - 200px);
+    max-height: calc(100vh - 200px);
     background: transparent;
     padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    overflow: hidden;
-    position: relative;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(71, 85, 105, 0.5) transparent;
+}
+
+.psychiatricContainer::-webkit-scrollbar {
+  width: 8px;
+}
+
+.psychiatricContainer::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.psychiatricContainer::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.5);
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.psychiatricContainer::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.7);
 }
 
 .psychiatricContainer::before {
@@ -25,51 +204,16 @@
   z-index: -1;
 }
 
-/* Content Wrapper - Single View */
+/* Content Wrapper - Grid Layout */
 .contentWrapper {
-    /*max-width: 1200px;*/
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    height: 100%;
-    max-height: 100%;
-    padding: 0.75rem;
-    box-sizing: border-box;
-    overflow-y: auto;
-  }
-  
-  .backButton {
-    position: absolute;
-    top: 24px;
-    left: 300px;
-    padding: 14px 20px;
-    background-color: rgba(61, 82, 160, 0.9);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    font-size: 15px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 8px 25px rgba(61, 82, 160, 0.2);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    backdrop-filter: blur(10px);
-    font-weight: 500;
-  }
-
-  .backButton:hover {
-    background-color: rgba(112, 145, 230, 0.9);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 35px rgba(61, 82, 160, 0.3);
-  }
-  
-  .backButton.inactive {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: white;
-    transform: translateX(4px);
-  }
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  gap: 1rem;
+  min-height: max-content;
+  padding: 1rem;
+}
   
   .headerContainer {
     text-align: center;
@@ -179,54 +323,25 @@
     backdrop-filter: blur(20px);
   }
 
-  /* Form Section - Single View Compact Design */
+  /* Second Row Container - Side by Side Sections */
+  .secondRowContainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  /* Form Section - Compact Design */
   .formSection {
-    background: 
-      linear-gradient(135deg, rgba(30, 41, 59, 0.98) 0%, rgba(15, 23, 42, 0.95) 100%);
-    border: 2px solid rgba(59, 130, 246, 0.3);
-    border-radius: 0.75rem;
-    padding: 0.75rem;
-    box-shadow: 
-      0 4px 12px rgba(0, 0, 0, 0.15),
-      0 2px 6px rgba(59, 130, 246, 0.08),
-      inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(25px);
+    background: rgba(30, 41, 59, 0.95);
+    border: 1px solid rgba(71, 85, 105, 0.3);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(20px);
     transition: all 0.3s ease;
-    animation: sectionSlideIn 0.4s ease-out forwards;
-    margin-bottom: 0.5rem;
-    position: relative;
-    overflow: hidden;
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  .formSection::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #60a5fa, #3b82f6, #8b5cf6);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .formSection:hover::before {
-    opacity: 1;
-  }
-  
-  .formSection:last-child {
     margin-bottom: 0;
-  }
-
-  .formSection:hover {
-    box-shadow: 
-      0 8px 25px rgba(0, 0, 0, 0.2),
-      0 4px 12px rgba(59, 130, 246, 0.15),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    transform: translateY(-2px);
-    border-color: rgba(59, 130, 246, 0.4);
+    height: auto;
+    overflow: visible;
   }
 
   /* Animation Keyframes */
@@ -247,85 +362,56 @@
   .formSection:nth-child(3) { animation-delay: 0.3s; }
   .formSection:nth-child(4) { animation-delay: 0.4s; }
 
-  /* Section Header - Ultra Compact */
+  /* Section Header - Compact */
   .sectionHeader {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
-    padding-bottom: 0.25rem;
-    border-bottom: 1px solid rgba(59, 130, 246, 0.3);
-    position: relative;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
   }
 
   .sectionHeader::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #60a5fa, #3b82f6);
-    transition: width 0.3s ease;
-  }
-
-  .formSection:hover .sectionHeader::after {
-    width: 100%;
+    display: none;
   }
 
   .sectionIcon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    background: 
-      linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(139, 92, 246, 0.1) 100%);
-    border-radius: 0.25rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: rgba(59, 130, 246, 0.1);
+    border-radius: 0.5rem;
     color: #60a5fa;
     transition: all 0.3s ease;
-    box-shadow: 
-      0 1px 4px rgba(59, 130, 246, 0.15),
-      inset 0 1px 0 rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.3);
-  }
-
-  .sectionHeader:hover .sectionIcon {
-    background: 
-      linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(139, 92, 246, 0.2) 100%);
-    transform: scale(1.1) translateY(-2px);
-    box-shadow: 
-      0 2px 8px rgba(59, 130, 246, 0.25),
-      inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    border-color: rgba(59, 130, 246, 0.5);
   }
 
   .sectionTitle {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     font-weight: 600;
     margin: 0;
     color: #60a5fa;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-    letter-spacing: 0.025em;
   }
 
   /* Form Grid and Row Layouts - Ultra Compact */
   .formGrid {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 1rem;
   }
 
   .formRow {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
+    gap: 1rem;
   }
 
   .formGroup {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.5rem;
   }
 
   /* Form Labels and Inputs - Compact */
@@ -364,13 +450,6 @@
     min-height: 40px;
     resize: vertical;
     line-height: 1.4;
-  }
-
-  .formInput:hover,
-  .formTextarea:hover {
-    border-color: rgba(59, 130, 246, 0.7);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   }
 
   .formInput:focus,
@@ -597,6 +676,11 @@
     .psychiatricContainer {
       height: calc(100vh - 80px);
       padding: 0;
+    }
+    
+    .secondRowContainer {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
     }
     
     .contentWrapper {

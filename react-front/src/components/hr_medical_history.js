@@ -98,33 +98,6 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
           <form onSubmit={handleSubmit}>
             {/* Section 1: Present Health Condition */}
             {activeSection === 1 && (
-            <div className={styles.compactSection}>
-              <div className={styles.sectionTitleCompact}>
-                <div className={styles.sectionIcon}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                </div>
-                Present Health Condition
-                <div className={styles.navigationButtons}>
-                  <button
-                    type="button"
-                    className={styles.backButton}
-                    onClick={() => setActiveSection(1)}
-                    disabled
-                    style={{ opacity: 0.5, cursor: 'not-allowed' }}
-                  >
-                    Back
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.toggleButton}
-                    onClick={() => setActiveSection(2)}
-                  >
-                    Next
-                  </button>
-                </div>
-              </div>
             <div className={styles.formSection}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
@@ -133,6 +106,15 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>Present Health Condition</h2>
+                <div className={styles.navigationButtons}>
+                  <button
+                    type="button"
+                    className={styles.toggleButton}
+                    onClick={() => setActiveSection(2)}
+                  >
+                    Next
+                  </button>
+                </div>
               </div>
               <div className={styles.formGrid}>
                 <div className={styles.formRow}>
@@ -171,39 +153,10 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 </div>
               </div>
             </div>
-            </div>
             )}
 
             {/* Section 2: Past Medical History */}
             {activeSection === 2 && (
-            <div className={styles.compactSection}>
-              <div className={styles.sectionTitleCompact}>
-                <div className={styles.sectionIcon}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeWidth="2"/>
-                    <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2"/>
-                    <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" strokeWidth="2"/>
-                    <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                </div>
-                Past Medical History
-                <div className={styles.navigationButtons}>
-                  <button 
-                    className={styles.backButton}
-                    onClick={() => setActiveSection(1)}
-                    type="button"
-                  >
-                    Back
-                  </button>
-                  <button 
-                    className={styles.toggleButton}
-                    onClick={() => setActiveSection(3)}
-                    type="button"
-                  >
-                    Next
-                  </button>
-                </div>
-              </div>
             <div className={styles.formSection}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
@@ -215,6 +168,22 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>Past Medical History</h2>
+                <div className={styles.navigationButtons}>
+                  <button
+                    type="button"
+                    className={styles.backButton}
+                    onClick={() => setActiveSection(1)}
+                  >
+                    Back
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.toggleButton}
+                    onClick={() => setActiveSection(3)}
+                  >
+                    Next
+                  </button>
+                </div>
               </div>
               <div className={styles.formGrid}>
                 {/* Compact Three Column Layout */}
@@ -320,32 +289,11 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 </div>
               </div>
             </div>
-            </div>
             )}
 
 
             {/* Section 3: Family History */}
             {activeSection === 3 && (
-            <div className={styles.compactSection}>
-              <div className={styles.sectionTitleCompact}>
-                <div className={styles.sectionIcon}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
-                    <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                </div>
-                Family History (1° degree)
-                <div className={styles.navigationButtons}>
-                  <button 
-                    className={styles.backButton}
-                    onClick={() => setActiveSection(2)}
-                    type="button"
-                  >
-                    Back
-                  </button>
-                </div>
-              </div>
             <div className={styles.formSection}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
@@ -356,6 +304,15 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>Family History (1° degree)</h2>
+                <div className={styles.navigationButtons}>
+                  <button
+                    type="button"
+                    className={styles.backButton}
+                    onClick={() => setActiveSection(2)}
+                  >
+                    Back
+                  </button>
+                </div>
               </div>
               <div className={styles.formGrid}>
                 <div className={styles.familyHistoryGrid}>
@@ -402,7 +359,6 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                   </div>
                 </div>
               </div>
-            </div>
             </div>
             )}
 

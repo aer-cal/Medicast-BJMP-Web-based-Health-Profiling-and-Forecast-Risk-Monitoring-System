@@ -1,8 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from '../css-isolated/hr_tb_screening.module.css';
 
 
 function TBScreening({ values = {}, onChange, isDarkMode = false, formState }) {
+  // Active section state (1 = TB Screening Checklist, 2 = Assessment & Results, 3 = TB Guidelines)
+  const [activeSection, setActiveSection] = useState(1);
   // Destructure or default the values for each section
   const checklist = values.checklist || {
     A: null,
@@ -90,19 +92,28 @@ function TBScreening({ values = {}, onChange, isDarkMode = false, formState }) {
 
   return (
     <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
-      <div className={styles.tbContainer}>
-        <form onSubmit={handleSubmit} autoComplete="off" className={styles.contentWrapper}>
-            {/* TB Screening Checklist Section */}
-            <div className={styles.formSection} style={{ gridColumn: '1 / 3', gridRow: '1 / 2' }}>
-              <div className={styles.sectionHeader}>
-                <div className={styles.sectionIcon}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                </div>
-                <h2 className={styles.sectionTitle}>TB Screening Checklist</h2>
+      <form onSubmit={handleSubmit} autoComplete="off" className={styles.contentWrapper}>
+          {/* Section 1: TB Screening Checklist */}
+          {activeSection === 1 && (
+          <div className={styles.formSection} style={{ gridColumn: '1 / 3', gridRow: '1 / 2' }}>
+            <div className={styles.sectionHeader}>
+              <div className={styles.sectionIcon}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
+                </svg>
               </div>
-              <div className={styles.tbChecklist}>
+              <h2 className={styles.sectionTitle}>TB Screening Checklist</h2>
+              <div className={styles.navigationButtons}>
+                <button
+                  type="button"
+                  className={styles.toggleButton}
+                  onClick={() => setActiveSection(2)}
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+            <div className={styles.tbChecklist}>
             {/* Checklist Header */}
             <div className={`${styles.tbRow} ${styles.tbHeaderRow}`}>
               <div className={styles.tbLabel}></div>
@@ -232,18 +243,21 @@ function TBScreening({ values = {}, onChange, isDarkMode = false, formState }) {
             </div>
               </div>
             </div>
+          )}
 
-            {/* Remarks and Results Section */}
-            <div className={styles.formSection} style={{ gridColumn: '1 / 2', gridRow: '2 / 3' }}>
-              <div className={styles.sectionHeader}>
-                <div className={styles.sectionIcon}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                </div>
-                <h2 className={styles.sectionTitle}>Assessment & Results</h2>
+          {/* Section 2: Assessment & Results and TB Guidelines (side-by-side) */}
+          {activeSection === 2 && (
+          <>
+          <div className={styles.formSection} style={{ gridColumn: '1 / 2', gridRow: '1 / 2' }}>
+            <div className={styles.sectionHeader}>
+              <div className={styles.sectionIcon}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" stroke="currentColor" strokeWidth="2"/>
+                </svg>
               </div>
-              <div className={styles.formGrid}>
+              <h2 className={styles.sectionTitle}>Assessment & Results</h2>
+            </div>
+            <div className={styles.formGrid}>
                 <div className={styles.formRow}>
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>Remarks:</label>
@@ -268,18 +282,25 @@ function TBScreening({ values = {}, onChange, isDarkMode = false, formState }) {
                 </div>
               </div>
             </div>
-
-            {/* TB Information Section */}
-            <div className={styles.formSection} style={{ gridColumn: '2 / 3', gridRow: '2 / 3' }}>
-              <div className={styles.sectionHeader}>
-                <div className={styles.sectionIcon}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                </div>
-                <h2 className={styles.sectionTitle}>TB Assessment Guidelines</h2>
+          <div className={styles.formSection} style={{ gridColumn: '2 / 3', gridRow: '1 / 2' }}>
+            <div className={styles.sectionHeader}>
+              <div className={styles.sectionIcon}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
+                </svg>
               </div>
-              <div className={styles.tbInfoBox}>
+              <h2 className={styles.sectionTitle}>TB Assessment Guidelines</h2>
+              <div className={styles.navigationButtons}>
+                <button
+                  type="button"
+                  className={styles.backButton}
+                  onClick={() => setActiveSection(1)}
+                >
+                  Back
+                </button>
+              </div>
+            </div>
+            <div className={styles.tbInfoBox}>
                 <strong>Presumptive TB if:</strong>
                 <ul>
                   <li>Unexplained cough of any duration (A) with/without other signs/symptoms (C) or risk factors (B).</li>
@@ -294,9 +315,10 @@ function TBScreening({ values = {}, onChange, isDarkMode = false, formState }) {
                 </ul>
               </div>
             </div>
+          </>
+          )}
 
         </form>
-      </div>
     </div>
   );
 }
