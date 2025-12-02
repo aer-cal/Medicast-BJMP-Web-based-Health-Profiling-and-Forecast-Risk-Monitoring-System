@@ -165,10 +165,95 @@ function PdlCellUpdate() {
     }
   };
 
-  const handleUpdateCell = (record) => {
-    setSelectedRecord(record);
+  const handleUpdateCell = async (record) => {
+    console.log('Selected record full data:', record);
+    console.log('Record recommendation:', record.recommendation);
+    console.log('Record hr_c_tb_conclusion:', record.hr_c_tb_conclusion);
+    
+    // Fetch the TB conclusion data to get the recommendation
+    try {
+      const response = await fetch(`http://localhost:8000/api/hr-info/${record.id}/tb-conclusion`);
+      if (response.ok) {
+        const tbConclusion = await response.json();
+        console.log('TB Conclusion data:', tbConclusion);
+        // Merge the recommendation into the record
+        const enrichedRecord = {
+          ...record,
+          recommendation: tbConclusion?.recommendation || null,
+          hr_c_tb_conclusion: tbConclusion
+        };
+        setSelectedRecord(enrichedRecord);
+      } else {
+        // If no TB conclusion found, use the record as is
+        setSelectedRecord(record);
+      }
+    } catch (error) {
+      console.error('Error fetching TB conclusion:', error);
+      // If fetch fails, use the record as is
+      setSelectedRecord(record);
+    }
+    
     setSelectedCell(record.cell?.id || '');
     setShowCellModal(true);
+  };
+
+  // Filter cells based on PDL sex and recommendation
+  const getFilteredCells = () => {
+    if (!selectedRecord || !cells || cells.length === 0) return [];
+    
+    const pdlSex = selectedRecord.sex ? selectedRecord.sex.toLowerCase().trim() : '';
+    
+    // Check multiple possible locations for recommendation
+    let recommendation = '';
+    if (selectedRecord.recommendation) {
+      recommendation = selectedRecord.recommendation.toLowerCase().trim();
+    } else if (selectedRecord.hr_c_tb_conclusion?.recommendation) {
+      recommendation = selectedRecord.hr_c_tb_conclusion.recommendation.toLowerCase().trim();
+    }
+    
+    console.log('PDL Sex:', pdlSex);
+    console.log('PDL Recommendation:', recommendation);
+    console.log('Selected Record:', selectedRecord);
+    console.log('Available cells:', cells);
+    
+    // If PDL recommendation is "hospitalized", don't show any cells (overrides sex filtering)
+    if (recommendation === 'hospitalized') {
+      console.log('PDL is hospitalized - no cells available');
+      return [];
+    }
+    
+    // If PDL recommendation is "isolated", only show isolation cells (overrides sex filtering)
+    if (recommendation === 'isolated') {
+      return cells.filter(cell => {
+        const cellType = cell.type_of_cell ? cell.type_of_cell.toLowerCase().trim() : '';
+        const isIsolation = cellType.includes('isolation');
+        console.log('Isolated check - Cell:', cell.cell_no, 'isIsolation:', isIsolation);
+        return isIsolation;
+      });
+    }
+    
+    // Normal filtering by sex (only when not hospitalized or isolated)
+    return cells.filter(cell => {
+      const cellType = cell.type_of_cell ? cell.type_of_cell.toLowerCase().trim() : '';
+      
+      console.log('Checking cell:', cell.cell_no, 'Type:', cellType);
+      
+      // Filter by sex - match PDL sex with cell type
+      if (pdlSex === 'male' || pdlSex === 'm') {
+        const isMaleCell = cellType.includes('male') && !cellType.includes('female');
+        console.log('Male check - Cell:', cell.cell_no, 'isMaleCell:', isMaleCell);
+        return isMaleCell;
+      } else if (pdlSex === 'female' || pdlSex === 'f') {
+        const isFemaleCell = cellType.includes('female');
+        console.log('Female check - Cell:', cell.cell_no, 'isFemaleCell:', isFemaleCell);
+        return isFemaleCell;
+      }
+      
+      // If sex is not specified, show all non-isolation cells
+      const isNotIsolation = !cellType.includes('isolation');
+      console.log('No sex check - Cell:', cell.cell_no, 'isNotIsolation:', isNotIsolation);
+      return isNotIsolation;
+    });
   };
 
   const handleCellAssignment = async () => {
@@ -225,7 +310,7 @@ function PdlCellUpdate() {
           <div className={styles.systemLogo}>
             <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className={styles.systemLogoImg} />
             <div className={styles.systemTitle}>
-              <h1>BJMP Health Record System</h1>
+              <h1>MediCast: BJMP Health Monitoring System</h1>
               <p>Bureau of Jail Management and Penology</p>
             </div>
           </div>
@@ -635,6 +720,10 @@ function PdlCellUpdate() {
                         <span className={styles.infoValue}>{selectedRecord?.sex || 'N/A'}</span>
                       </div>
                       <div className={styles.infoItem}>
+                        <span className={styles.infoLabel}>Recommendation:</span>
+                        <span className={styles.infoValue}>{selectedRecord?.recommendation || 'N/A'}</span>
+                      </div>
+                      <div className={styles.infoItem}>
                         <span className={styles.infoLabel}>Civil Status:</span>
                         <span className={styles.infoValue}>{selectedRecord?.civil_status || 'N/A'}</span>
                       </div>
@@ -663,7 +752,7 @@ function PdlCellUpdate() {
                       onChange={(e) => setSelectedCell(e.target.value)}
                     >
                       <option value="">-- Select a Cell --</option>
-                      {Array.isArray(cells) && cells.map((cell) => (
+                      {getFilteredCells().map((cell) => (
                         <option key={cell.id} value={cell.id}>
                           {cell.cell_no} - {cell.type_of_cell} (Capacity: {cell.capacity}, Current: {cell.current_occupancy})
                         </option>
@@ -671,12 +760,12 @@ function PdlCellUpdate() {
                     </select>
                   </div>
 
-                  {selectedCell && Array.isArray(cells) && cells.find(c => c.id === parseInt(selectedCell)) && (
+                  {selectedCell && getFilteredCells().find(c => c.id === parseInt(selectedCell)) && (
                     <div className={styles.cellDetails}>
                       <h5>Cell Details</h5>
                       <div className={styles.detailsGrid}>
                         {(() => {
-                          const cell = cells.find(c => c.id === parseInt(selectedCell));
+                          const cell = getFilteredCells().find(c => c.id === parseInt(selectedCell));
                           return (
                             <>
                               <div className={styles.detailItem}>

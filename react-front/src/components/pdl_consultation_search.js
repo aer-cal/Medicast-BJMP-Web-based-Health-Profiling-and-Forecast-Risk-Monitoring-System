@@ -456,24 +456,6 @@ function PdlConsultationSearch() {
     });
   };
 
-  const openDatePicker = () => {
-    // Pre-populate with existing date if available
-    if (searchData.consultationDate) {
-      const date = new Date(searchData.consultationDate);
-      setSelectedDate(date);
-      setCalendarMonth(date.getMonth());
-      setCalendarYear(date.getFullYear());
-      setSelectedMonth((date.getMonth() + 1).toString().padStart(2, '0'));
-      setSelectedDay(date.getDate().toString().padStart(2, '0'));
-      setSelectedYear(date.getFullYear().toString());
-    } else {
-      const today = new Date();
-      setCalendarMonth(today.getMonth());
-      setCalendarYear(today.getFullYear());
-    }
-    setShowDatePicker(true);
-  };
-
   // Calendar helper functions
   const getDaysInCalendarMonth = (month, year) => {
     return new Date(year, month + 1, 0).getDate();
@@ -552,7 +534,7 @@ function PdlConsultationSearch() {
               className={styles.systemLogoImg}
             />
             <div className={styles.systemTitle}>
-              <h1>BJMP Health Record System</h1>
+              <h1>MediCast: BJMP Health Monitoring System</h1>
               <p>Bureau of Jail Management and Penology</p>
             </div>
           </div>

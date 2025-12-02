@@ -1482,7 +1482,7 @@ function HRWizard() {
           <div className={styles.systemLogo}>
             <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className={styles.systemLogoImg} />
             <div className={styles.systemTitle}>
-              <h1>BJMP Health Record System</h1>
+              <h1>MediCast: BJMP Health Monitoring System</h1>
               <p>Bureau of Jail Management and Penology</p>
             </div>
           </div>

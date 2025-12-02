@@ -220,7 +220,7 @@ function FrontPage() {
           <div className="system-logo">
             <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className="system-logo-img" />
             <div className="system-title">
-              <h1>BJMP Health Record System</h1>
+              <h1>MediCast: BJMP Health Monitoring System</h1>
               <p>Bureau of Jail Management and Penology</p>
             </div>
           </div>
@@ -455,7 +455,7 @@ function FrontPage() {
                     0
                   }
                 </div>
-                <div className="kpi-label">Daily Consultation</div>
+                <div className="kpi-label">Consultation</div>
                 <div className="kpi-sublabel">
                   {loading ? 'Loading...' : 
                     analyticsData.dailyConsultationCount?.data ? 

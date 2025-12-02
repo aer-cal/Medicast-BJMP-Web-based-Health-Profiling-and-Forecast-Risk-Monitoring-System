@@ -676,8 +676,6 @@ function ConsultWizard() {
     const missing = [];
 
     // Validate symptoms data
-    if (!symptomsData.lastName) missing.push({ field: 'Last Name', section: 'Consultation Symptoms' });
-    if (!symptomsData.firstName) missing.push({ field: 'First Name', section: 'Consultation Symptoms' });
     if (!symptomsData.date) missing.push({ field: 'Date', section: 'Consultation Symptoms' });
     if (!symptomsData.chiefComplaint) missing.push({ field: 'Chief Complaint', section: 'Consultation Symptoms' });
 
@@ -930,6 +928,12 @@ function ConsultWizard() {
         referral: '',
         nodMdInitials: ''
       });
+      
+      // Clear selected PDL
+      localStorage.removeItem('selectedPDL');
+      setSelectedPDLDisplay(null);
+      setSelectedHrInfoId(null);
+      
       setCurrentView('search'); // Return to search view
     }
   };
@@ -942,7 +946,7 @@ function ConsultWizard() {
           <div className={styles.systemLogo}>
             <img src="/BJMPRO-CAR.png" alt="BJMP CAR Logo" className={styles.systemLogoImg} />
             <div className={styles.systemTitle}>
-              <h1>BJMP Health Record System</h1>
+              <h1>MediCast: BJMP Health Monitoring System</h1>
               <p>Bureau of Jail Management and Penology</p>
             </div>
           </div>

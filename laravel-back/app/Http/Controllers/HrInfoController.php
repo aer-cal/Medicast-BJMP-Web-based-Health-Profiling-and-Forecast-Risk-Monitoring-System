@@ -276,6 +276,33 @@ class HrInfoController extends Controller
     }
 
     /**
+     * Get TB Conclusion (recommendation) for a specific hr_info record
+     */
+    public function getTbConclusion($id)
+    {
+        try {
+            // Find the TB conclusion record for this hr_info_id
+            $tbConclusion = HrCTbConclusion::where('hr_info_id', $id)->first();
+
+            if (!$tbConclusion) {
+                return response()->json([
+                    'recommendation' => null,
+                    'message' => 'No TB conclusion found for this PDL'
+                ], 200);
+            }
+
+            return response()->json($tbConclusion, 200);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to fetch TB conclusion',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
      * Assign a cell to a PDL (hr_info record)
      */
     public function assignCell(Request $request, $id)

@@ -58,6 +58,7 @@ Route::get('audit/login-logs', [AuditController::class, 'getLoginLogs']);
 
 // HR Health Record API endpoints
 Route::get('hr-info/search', [HrInfoController::class, 'search']);
+Route::get('hr-info/{id}/tb-conclusion', [HrInfoController::class, 'getTbConclusion']);
 Route::put('hr-info/{id}/assign-cell', [HrInfoController::class, 'assignCell']);
 Route::put('hr-info/{id}/update-remarks', [HrInfoController::class, 'updateRemarks']);
 Route::apiResource('hr-info', HrInfoController::class);
