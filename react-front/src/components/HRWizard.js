@@ -776,12 +776,16 @@ function HRWizard() {
           if (!data.arvTreatmentPlace?.trim()) missing.push({ field: 'ARV Treatment Place' });
         }
         
-        if (!data.obGyneApplicable?.trim()) missing.push({ field: 'OB/GYNE Applicable' });
-        if (data.obGyneApplicable === 'Yes') {
-          if (!data.lmp?.trim()) missing.push({ field: 'LMP (Last Menstrual Period)' });
-          if (!data.gravida?.trim()) missing.push({ field: 'Gravida' });
-          if (!data.parity?.trim()) missing.push({ field: 'Parity' });
-          if (!data.vaccines?.trim()) missing.push({ field: 'Vaccines' });
+        // OB/GYNE fields are only required for female PDLs
+        const pdlSex = formState.basic?.sex;
+        if (pdlSex === 'F') {
+          if (!data.obGyneApplicable?.trim()) missing.push({ field: 'OB/GYNE Applicable' });
+          if (data.obGyneApplicable === 'Yes') {
+            if (!data.lmp?.trim()) missing.push({ field: 'LMP (Last Menstrual Period)' });
+            if (!data.gravida?.trim()) missing.push({ field: 'Gravida' });
+            if (!data.parity?.trim()) missing.push({ field: 'Parity' });
+            if (!data.vaccines?.trim()) missing.push({ field: 'Vaccines' });
+          }
         }
         break;
         
