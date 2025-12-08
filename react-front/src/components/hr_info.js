@@ -4,6 +4,14 @@ import styles from '../css-isolated/hr_info.module.css';
 // Stateless, wizard-compatible HR Info step
 function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
   
+  // Location data states
+  const [regions, setRegions] = React.useState([]);
+  const [provinces, setProvinces] = React.useState([]);
+  const [municipalities, setMunicipalities] = React.useState([]);
+  const [countries, setCountries] = React.useState([]);
+  const [selectedRegionCode, setSelectedRegionCode] = React.useState('');
+  const [selectedProvinceCode, setSelectedProvinceCode] = React.useState('');
+  
   // Helper functions for date handling
   const months = [
     { value: '', label: 'Month' },
@@ -104,6 +112,113 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
     onChange && onChange({
       ...values,
       [name]: type === 'checkbox' ? checked : value
+    });
+  };
+
+  // Fetch regions on component mount
+  React.useEffect(() => {
+    fetch('https://psgc.gitlab.io/api/regions/')
+      .then(res => res.json())
+      .then(data => {
+        setRegions(data || []);
+      })
+      .catch(err => console.error('Error fetching regions:', err));
+
+    // Fetch countries
+    fetch('https://restcountries.com/v3.1/all')
+      .then(res => res.json())
+      .then(data => {
+        const sortedCountries = (data || [])
+          .map(country => country.name.common)
+          .sort();
+        setCountries(sortedCountries);
+      })
+      .catch(err => console.error('Error fetching countries:', err));
+  }, []);
+
+  // Fetch provinces when region changes
+  const handleRegionChange = (e) => {
+    const regionCode = e.target.value;
+    const regionName = regions.find(r => r.code === regionCode)?.name || '';
+    
+    setSelectedRegionCode(regionCode);
+    setSelectedProvinceCode('');
+    setProvinces([]);
+    setMunicipalities([]);
+    
+    onChange && onChange({
+      ...values,
+      region: regionName,
+      province: '',
+      municipality: ''
+    });
+
+    if (regionCode) {
+      // NCR (National Capital Region) has no provinces, fetch cities directly
+      if (regionCode === '130000000') {
+        fetch(`https://psgc.gitlab.io/api/regions/${regionCode}/cities-municipalities/`)
+          .then(res => res.json())
+          .then(data => {
+            setMunicipalities(data || []);
+            // Set province as "Metro Manila" for NCR
+            onChange && onChange({
+              ...values,
+              region: regionName,
+              province: 'Metro Manila',
+              municipality: ''
+            });
+          })
+          .catch(err => console.error('Error fetching NCR cities:', err));
+      } else {
+        fetch(`https://psgc.gitlab.io/api/regions/${regionCode}/provinces/`)
+          .then(res => res.json())
+          .then(data => {
+            setProvinces(data || []);
+          })
+          .catch(err => console.error('Error fetching provinces:', err));
+      }
+    }
+  };
+
+  // Fetch municipalities when province changes
+  const handleProvinceChange = (e) => {
+    const provinceCode = e.target.value;
+    const provinceName = provinces.find(p => p.code === provinceCode)?.name || '';
+    
+    setSelectedProvinceCode(provinceCode);
+    setMunicipalities([]);
+    
+    onChange && onChange({
+      ...values,
+      province: provinceName,
+      municipality: ''
+    });
+
+    if (provinceCode) {
+      fetch(`https://psgc.gitlab.io/api/provinces/${provinceCode}/cities-municipalities/`)
+        .then(res => res.json())
+        .then(data => {
+          setMunicipalities(data || []);
+        })
+        .catch(err => console.error('Error fetching municipalities:', err));
+    }
+  };
+
+  // Handle municipality change
+  const handleMunicipalityChange = (e) => {
+    const municipalityName = municipalities.find(m => m.code === e.target.value)?.name || '';
+    
+    onChange && onChange({
+      ...values,
+      municipality: municipalityName
+    });
+  };
+
+  // Handle country change
+  const handleCountryChange = (e) => {
+    onChange && onChange({
+      ...values,
+      country: e.target.value
     });
   };
 
@@ -268,8 +383,16 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                     </select>
                   </div>
                   <div className={styles.inputGroup}>
-                    <label className={styles.compactLabel}>Civil Status (single/married/widow/others)</label>
-                    <input type="text" name="civilStatus" value={values.civilStatus || ''} onChange={handleChange} className={styles.compactInput} placeholder="single/married/widow/others" />
+                    <label className={styles.compactLabel}>Civil Status</label>
+                    <select name="civilStatus" value={values.civilStatus || ''} onChange={handleChange} className={styles.compactInput}>
+                      <option value="">Select Civil Status</option>
+                      <option value="Single">Single</option>
+                      <option value="Married">Married</option>
+                      <option value="Widowed">Widowed</option>
+                      <option value="Separated">Separated</option>
+                      <option value="Divorced">Divorced</option>
+                      <option value="Live-in">Live-in</option>
+                    </select>
                   </div>
                   <div className={styles.inputGroup}>
                     <label className={styles.compactLabel}>Date of Birth</label>
@@ -308,28 +431,103 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                     </div>
                   </div>
                   <div className={styles.inputGroup}>
-                    <label className={styles.compactLabel}>Educational Attainment (grade/year/degree)</label>
-                    <input type="text" name="educationalAttainment" value={values.educationalAttainment || ''} onChange={handleChange} className={styles.compactInput} />
+                    <label className={styles.compactLabel}>Educational Attainment</label>
+                    <select name="educationalAttainment" value={values.educationalAttainment || ''} onChange={handleChange} className={styles.compactInput}>
+                      <option value="">Select Educational Attainment</option>
+                      <option value="No Formal Education">No Formal Education</option>
+                      <option value="Elementary Undergraduate">Elementary Undergraduate</option>
+                      <option value="Elementary Graduate">Elementary Graduate</option>
+                      <option value="High School Undergraduate">High School Undergraduate</option>
+                      <option value="High School Graduate">High School Graduate</option>
+                      <option value="Senior High School Undergraduate">Senior High School Undergraduate</option>
+                      <option value="Senior High School Graduate">Senior High School Graduate</option>
+                      <option value="Vocational/Technical Course">Vocational/Technical Course</option>
+                      <option value="College Undergraduate">College Undergraduate</option>
+                      <option value="College Graduate">College Graduate</option>
+                      <option value="Post Graduate (Masters)">Post Graduate (Masters)</option>
+                      <option value="Post Graduate (Doctorate)">Post Graduate (Doctorate)</option>
+                    </select>
                   </div>
                 </div>
                 
                 {/* Third Row - Address fields in 4 columns */}
                 <div className={styles.nameRow}>
                   <div className={styles.inputGroup}>
-                    <label className={styles.compactLabel}>Municipality/City</label>
-                    <input type="text" name="municipality" value={values.municipality || ''} onChange={handleChange} className={styles.compactInput} />
-                  </div>
-                  <div className={styles.inputGroup}>
-                    <label className={styles.compactLabel}>Province</label>
-                    <input type="text" name="province" value={values.province || ''} onChange={handleChange} className={styles.compactInput} />
+                    <label className={styles.compactLabel}>Country</label>
+                    <select 
+                      name="country" 
+                      value={values.country || ''} 
+                      onChange={handleCountryChange} 
+                      className={styles.compactInput}
+                    >
+                      <option value="">Select Country</option>
+                      {countries.map((country, index) => (
+                        <option key={index} value={country}>
+                          {country}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                   <div className={styles.inputGroup}>
                     <label className={styles.compactLabel}>Region</label>
-                    <input type="text" name="region" value={values.region || ''} onChange={handleChange} className={styles.compactInput} />
+                    <select 
+                      name="region" 
+                      value={selectedRegionCode} 
+                      onChange={handleRegionChange} 
+                      className={styles.compactInput}
+                    >
+                      <option value="">Select Region</option>
+                      {regions.map(region => (
+                        <option key={region.code} value={region.code}>
+                          {region.name}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                   <div className={styles.inputGroup}>
-                    <label className={styles.compactLabel}>Country</label>
-                    <input type="text" name="country" value={values.country || ''} onChange={handleChange} className={styles.compactInput} />
+                    <label className={styles.compactLabel}>Province</label>
+                    {selectedRegionCode === '130000000' ? (
+                      <input 
+                        type="text" 
+                        name="province" 
+                        value="Metro Manila" 
+                        className={styles.compactInput}
+                        disabled
+                        readOnly
+                      />
+                    ) : (
+                      <select 
+                        name="province" 
+                        value={selectedProvinceCode} 
+                        onChange={handleProvinceChange} 
+                        className={styles.compactInput}
+                        disabled={!selectedRegionCode}
+                      >
+                        <option value="">Select Province</option>
+                        {provinces.map(province => (
+                          <option key={province.code} value={province.code}>
+                            {province.name}
+                          </option>
+                        ))}
+                      </select>
+                    )}
+                  </div>
+                  <div className={styles.inputGroup}>
+                    <label className={styles.compactLabel}>Municipality/City</label>
+                    <select 
+                      name="municipality" 
+                      value={municipalities.find(m => m.name === values.municipality)?.code || ''} 
+                      onChange={handleMunicipalityChange} 
+                      className={styles.compactInput}
+                      disabled={selectedRegionCode === '130000000' ? !municipalities.length : !selectedProvinceCode}
+                    >
+                      <option value="">Select Municipality/City</option>
+                      {municipalities.map(municipality => (
+                        <option key={municipality.code} value={municipality.code}>
+                          {municipality.name}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 </div>
               </div>

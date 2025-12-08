@@ -382,21 +382,6 @@ function FrontPage() {
                     <path d="M12 2V22M17 7H7M17 17H7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
                   </svg>
                 </div>
-                <div className="kpi-trend">
-                  <span className={`trend-value ${
-                    (analyticsData.healthRecordsCount?.data?.trendDirection) || 
-                    (analyticsData.kpis?.healthRecords?.trendDirection) || 
-                    'neutral'
-                  }`}>
-                    {
-                      analyticsData.healthRecordsCount?.data?.growthTrend !== undefined ? 
-                        (analyticsData.healthRecordsCount.data.growthTrend >= 0 ? '+' : '') + analyticsData.healthRecordsCount.data.growthTrend :
-                      analyticsData.kpis?.healthRecords?.trend !== undefined ?
-                        (analyticsData.kpis.healthRecords.trend >= 0 ? '+' : '') + analyticsData.kpis.healthRecords.trend :
-                        '0'
-                    }%
-                  </span>
-                </div>
               </div>
               <div className="kpi-content">
                 <div className="kpi-value">
@@ -431,21 +416,6 @@ function FrontPage() {
                     <path d="M16 4H18C18.5304 4 19.0391 4.21071 19.4142 4.58579C19.7893 4.96086 20 5.46957 20 6V20C20 20.5304 19.7893 21.0391 19.4142 21.4142C19.0391 21.7893 18.5304 22 18 22H6C5.46957 22 4.96086 21.7893 4.58579 21.4142C4.21071 21.0391 4 20.5304 4 20V6C4 5.46957 4.21071 4.96086 4.58579 4.58579C4.96086 4.21071 5.46957 4 6 4H8M16 4C16 2.89543 15.1046 2 14 2H10C8.89543 2 8 2.89543 8 4M16 4C16 5.10457 15.1046 6 14 6H10C8.89543 6 8 5.10457 8 4M9 12L11 14L15 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
-                <div className="kpi-trend">
-                  <span className={`trend-value ${
-                    (analyticsData.dailyConsultationCount?.data?.trendDirection) || 
-                    (analyticsData.kpis?.dailyConsultation?.trendDirection) || 
-                    'neutral'
-                  }`}>
-                    {
-                      analyticsData.dailyConsultationCount?.data?.growthTrend !== undefined ? 
-                        (analyticsData.dailyConsultationCount.data.growthTrend >= 0 ? '+' : '') + analyticsData.dailyConsultationCount.data.growthTrend :
-                      analyticsData.kpis?.dailyConsultation?.trend !== undefined ?
-                        (analyticsData.kpis.dailyConsultation.trend >= 0 ? '+' : '') + analyticsData.kpis.dailyConsultation.trend :
-                        '0'
-                    }%
-                  </span>
-                </div>
               </div>
               <div className="kpi-content">
                 <div className="kpi-value">
@@ -478,21 +448,6 @@ function FrontPage() {
                     <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                </div>
-                <div className="kpi-trend">
-                  <span className={`trend-value ${
-                    (analyticsData.generalDormitoryCount?.data?.trendDirection) || 
-                    (analyticsData.kpis?.generalDormitory?.trendDirection) || 
-                    'neutral'
-                  }`}>
-                    {
-                      analyticsData.generalDormitoryCount?.data?.growthTrend !== undefined ? 
-                        (analyticsData.generalDormitoryCount.data.growthTrend >= 0 ? '+' : '') + analyticsData.generalDormitoryCount.data.growthTrend :
-                      analyticsData.kpis?.generalDormitory?.trend !== undefined ?
-                        (analyticsData.kpis.generalDormitory.trend >= 0 ? '+' : '') + analyticsData.kpis.generalDormitory.trend :
-                        '0'
-                    }%
-                  </span>
                 </div>
               </div>
               <div className="kpi-content">
@@ -528,21 +483,6 @@ function FrontPage() {
                     <path d="M12 8V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
-                <div className="kpi-trend">
-                  <span className={`trend-value ${
-                    (analyticsData.isolationCount?.data?.trendDirection) || 
-                    (analyticsData.kpis?.isolation?.trendDirection) || 
-                    'neutral'
-                  }`}>
-                    {
-                      analyticsData.isolationCount?.data?.growthTrend !== undefined ? 
-                        (analyticsData.isolationCount.data.growthTrend >= 0 ? '+' : '') + analyticsData.isolationCount.data.growthTrend :
-                      analyticsData.kpis?.isolation?.trend !== undefined ?
-                        (analyticsData.kpis.isolation.trend >= 0 ? '+' : '') + analyticsData.kpis.isolation.trend :
-                        '0'
-                    }%
-                  </span>
-                </div>
               </div>
               <div className="kpi-content">
                 <div className="kpi-value">
@@ -575,21 +515,6 @@ function FrontPage() {
                     <path d="M12 2V22M17 7H7M17 17H7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
                     <path d="M20 9V15C20 15.5304 19.7893 16.0391 19.4142 16.4142C19.0391 16.7893 18.5304 17 18 17H6C5.46957 17 4.96086 16.7893 4.58579 16.4142C4.21071 16.0391 4 15.5304 4 15V9C4 8.46957 4.21071 7.96086 4.58579 7.58579C4.96086 7.21071 5.46957 7 6 7H18C18.5304 7 19.0391 7.21071 19.4142 7.58579C19.7893 7.96086 20 8.46957 20 9Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                </div>
-                <div className="kpi-trend">
-                  <span className={`trend-value ${
-                    (analyticsData.hospitalCount?.data?.trendDirection) || 
-                    (analyticsData.kpis?.hospital?.trendDirection) || 
-                    'neutral'
-                  }`}>
-                    {
-                      analyticsData.hospitalCount?.data?.growthTrend !== undefined ? 
-                        (analyticsData.hospitalCount.data.growthTrend >= 0 ? '+' : '') + analyticsData.hospitalCount.data.growthTrend :
-                      analyticsData.kpis?.hospital?.trend !== undefined ?
-                        (analyticsData.kpis.hospital.trend >= 0 ? '+' : '') + analyticsData.kpis.hospital.trend :
-                        '0'
-                    }%
-                  </span>
                 </div>
               </div>
               <div className="kpi-content">
@@ -626,17 +551,6 @@ function FrontPage() {
                     <path d="M8 12H13V14H8V12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <path d="M8 16H11V18H8V16Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                </div>
-                <div className="kpi-trend">
-                  <span className={`trend-value ${
-                    (analyticsData.unassignedPdlCount?.data?.trendDirection) || 'neutral'
-                  }`}>
-                    {
-                      analyticsData.unassignedPdlCount?.data?.growthTrend !== undefined ?
-                        (analyticsData.unassignedPdlCount.data.growthTrend >= 0 ? '+' : '') + analyticsData.unassignedPdlCount.data.growthTrend :
-                        '0'
-                    }%
-                  </span>
                 </div>
               </div>
               <div className="kpi-content">
