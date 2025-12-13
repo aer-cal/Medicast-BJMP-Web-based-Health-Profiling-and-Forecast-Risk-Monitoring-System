@@ -628,6 +628,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+  transition: all 0.2s ease;
 }
 
 .tableHeader:first-child {
@@ -636,6 +637,11 @@
 
 .tableHeader:last-child {
   text-align: center;
+}
+
+.tableHeader:hover {
+  background: #3d4d66;
+  color: #e2e8f0;
 }
 
 .tableRow {

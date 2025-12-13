@@ -628,6 +628,12 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.tableHeader:hover {
+  background: #3d4d66;
+  color: #e2e8f0;
 }
 
 .tableRow {

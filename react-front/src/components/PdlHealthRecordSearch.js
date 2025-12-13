@@ -19,12 +19,33 @@ function PdlHealthRecordSearch() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [userData, setUserData] = useState(null);
   const [remarksFilter, setRemarksFilter] = useState('not_archived');
+  const [sortColumn, setSortColumn] = useState(null);
+  const [sortDirection, setSortDirection] = useState('asc'); // 'asc' or 'desc'
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
     middleName: '',
     akaNickname: ''
   });
+
+  // Helper function to calculate age from date of birth
+  const calculateAge = React.useCallback((dateOfBirth) => {
+    if (!dateOfBirth) return 'N/A';
+    
+    const birthDate = new Date(dateOfBirth);
+    const today = new Date();
+    
+    if (isNaN(birthDate.getTime())) return 'N/A';
+    
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    
+    return age >= 0 ? age : 'N/A';
+  }, []);
 
   // Filtering & Pagination
   const ITEMS_PER_PAGE = 10;
@@ -41,33 +62,105 @@ function PdlHealthRecordSearch() {
         return searchResults.filter(r => !r.final_remarks);
     }
   }, [searchResults, remarksFilter]);
-  const totalPages = Math.ceil(filteredResults.length / ITEMS_PER_PAGE);
+
+  // Sorting logic
+  const sortedResults = React.useMemo(() => {
+    if (!sortColumn) return filteredResults;
+
+    const sorted = [...filteredResults].sort((a, b) => {
+      let aValue, bValue;
+
+      switch (sortColumn) {
+        case 'lastName':
+          aValue = a.last_name || '';
+          bValue = b.last_name || '';
+          break;
+        case 'firstName':
+          aValue = a.first_name || '';
+          bValue = b.first_name || '';
+          break;
+        case 'middleName':
+          aValue = a.middle_name || '';
+          bValue = b.middle_name || '';
+          break;
+        case 'aka':
+          aValue = a.alias_nickname || '';
+          bValue = b.alias_nickname || '';
+          break;
+        case 'age':
+          aValue = calculateAge(a.date_of_birth);
+          bValue = calculateAge(b.date_of_birth);
+          // Handle 'N/A' values - treat as very high number so they appear at the end
+          aValue = aValue === 'N/A' ? 999999 : Number(aValue);
+          bValue = bValue === 'N/A' ? 999999 : Number(bValue);
+          // Direct numeric comparison for age
+          return sortDirection === 'asc' ? aValue - bValue : bValue - aValue;
+        default:
+          return 0;
+      }
+
+      // String comparison
+      if (typeof aValue === 'string' && typeof bValue === 'string') {
+        aValue = aValue.toLowerCase();
+        bValue = bValue.toLowerCase();
+      }
+
+      if (aValue < bValue) return sortDirection === 'asc' ? -1 : 1;
+      if (aValue > bValue) return sortDirection === 'asc' ? 1 : -1;
+      return 0;
+    });
+
+    return sorted;
+  }, [filteredResults, sortColumn, sortDirection, calculateAge]);
+
+  const totalPages = Math.ceil(sortedResults.length / ITEMS_PER_PAGE);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = startIndex + ITEMS_PER_PAGE;
-  const currentPageData = filteredResults.slice(startIndex, endIndex);
+  const currentPageData = sortedResults.slice(startIndex, endIndex);
 
   // Reset to page 1 when search results or filter change
   React.useEffect(() => {
     setCurrentPage(1);
   }, [searchResults, remarksFilter]);
 
-  // Helper function to calculate age from date of birth
-  const calculateAge = (dateOfBirth) => {
-    if (!dateOfBirth) return 'N/A';
-    
-    const birthDate = new Date(dateOfBirth);
-    const today = new Date();
-    
-    if (isNaN(birthDate.getTime())) return 'N/A';
-    
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const monthDiff = today.getMonth() - birthDate.getMonth();
-    
-    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
-      age--;
+  // Handle column header click for sorting
+  const handleSort = (column) => {
+    if (sortColumn === column) {
+      // Toggle sort direction if same column
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      // Set new column and default to ascending
+      setSortColumn(column);
+      setSortDirection('asc');
     }
-    
-    return age >= 0 ? age : 'N/A';
+  };
+
+  // Get tooltip text for column sorting
+  const getSortTooltip = (column) => {
+    if (sortColumn === column && sortDirection === 'asc') {
+      return 'Sort Z to A';
+    }
+    return 'Sort A to Z';
+  };
+
+  // Render sort indicator
+  const renderSortIndicator = (column) => {
+    if (sortColumn !== column) {
+      return (
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ opacity: 0.3, marginLeft: '4px' }}>
+          <path d="M7 10L12 5L17 10M7 14L12 19L17 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      );
+    }
+    return sortDirection === 'asc' ? (
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginLeft: '4px' }}>
+        <path d="M7 14L12 9L17 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    ) : (
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginLeft: '4px' }}>
+        <path d="M7 10L12 15L17 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    );
   };
 
   const handleInputChange = (e) => {
@@ -204,6 +297,35 @@ function PdlHealthRecordSearch() {
     } catch (error) {
       console.error('Error fetching HR record for update:', error);
       alert('Failed to load record data for editing. Please try again.');
+    } finally {
+      setIsModalLoading(false);
+    }
+  };
+
+  const handleCopyRecord = async () => {
+    if (!selectedRecord) return;
+
+    setIsModalLoading(true);
+    try {
+      // Fetch complete record data including all related information
+      const response = await fetch(`http://localhost:8000/api/hr-info/${selectedRecord.id}`);
+      if (!response.ok) {
+        throw new Error('Failed to fetch record data');
+      }
+      const fullRecord = await response.json();
+      console.log('Full HR record data for copying:', fullRecord);
+      
+      // Navigate to HR wizard with the record data in copy mode
+      navigate('/pdl-health-wizard', { 
+        state: { 
+          mode: 'copy', 
+          recordId: selectedRecord.id,
+          initialData: fullRecord 
+        } 
+      });
+    } catch (error) {
+      console.error('Error fetching HR record for copying:', error);
+      alert('Failed to load record data for copying. Please try again.');
     } finally {
       setIsModalLoading(false);
     }
@@ -1231,12 +1353,41 @@ function PdlHealthRecordSearch() {
               <table className={pdlSearchStyles.resultsTable}>
                 <thead>
                   <tr className={pdlSearchStyles.tableHeader}>
-                    <th className={pdlSearchStyles.tableCell}>Current Cell</th>
-                    <th className={pdlSearchStyles.tableCell}>Last Name</th>
-                    <th className={pdlSearchStyles.tableCell}>First Name</th>
-                    <th className={pdlSearchStyles.tableCell}>Middle Name</th>
-                    <th className={pdlSearchStyles.tableCell}>AKA</th>
-                    <th className={pdlSearchStyles.tableCell}>Age</th>
+                    <th className={pdlSearchStyles.tableCell}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        Current Cell
+                      </div>
+                    </th>
+                    <th className={pdlSearchStyles.tableCell} onClick={() => handleSort('lastName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('lastName')}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        Last Name
+                        {renderSortIndicator('lastName')}
+                      </div>
+                    </th>
+                    <th className={pdlSearchStyles.tableCell} onClick={() => handleSort('firstName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('firstName')}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        First Name
+                        {renderSortIndicator('firstName')}
+                      </div>
+                    </th>
+                    <th className={pdlSearchStyles.tableCell} onClick={() => handleSort('middleName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('middleName')}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        Middle Name
+                        {renderSortIndicator('middleName')}
+                      </div>
+                    </th>
+                    <th className={pdlSearchStyles.tableCell} onClick={() => handleSort('aka')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('aka')}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        AKA
+                        {renderSortIndicator('aka')}
+                      </div>
+                    </th>
+                    <th className={pdlSearchStyles.tableCell} onClick={() => handleSort('age')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('age')}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        Age
+                        {renderSortIndicator('age')}
+                      </div>
+                    </th>
                     <th className={pdlSearchStyles.tableCell}>Actions</th>
                   </tr>
                 </thead>
@@ -1370,6 +1521,15 @@ function PdlHealthRecordSearch() {
                 </div>
               </div>
               <div className={modalStyles.jbrHeaderActions}>
+                {selectedRecord?.final_remarks && (
+                  <button className={modalStyles.jbrCopyBtn} onClick={handleCopyRecord} title="Copy Record as New PDL">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      <path d="M5 15H4C3.46957 15 2.96086 14.7893 2.58579 14.4142C2.21071 14.0391 2 13.5304 2 13V4C2 3.46957 2.21071 2.96086 2.58579 2.58579C2.96086 2.21071 3.46957 2 4 2H13C13.5304 2 14.0391 2.21071 14.4142 2.58579C14.7893 2.96086 15 3.46957 15 4V5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    Copy
+                  </button>
+                )}
                 <button className={modalStyles.jbrPdfBtn} onClick={handleExportToPDF} title="Save as PDF">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>

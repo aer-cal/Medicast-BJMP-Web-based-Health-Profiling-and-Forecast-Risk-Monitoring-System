@@ -27,6 +27,7 @@ function HRWizard() {
   // Get edit mode data from navigation state
   const { mode, initialData } = location.state || {};
   const isEditMode = mode === 'edit';
+  const isCopyMode = mode === 'copy';
   
   // System header time state
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -78,15 +79,15 @@ function HRWizard() {
 
   // Load step from localStorage or default to 0
   const [step, setStep] = useState(() => {
-    if (isEditMode) return 0; // Always start from step 0 in edit mode
+    if (isEditMode || isCopyMode) return 0; // Always start from step 0 in edit or copy mode
     const savedStep = localStorage.getItem('hr-current-step');
     return savedStep ? parseInt(savedStep, 10) : 0;
   });
 
   // Load form state from localStorage or default empty state
   const [formState, setFormState] = useState(() => {
-    if (isEditMode) {
-      // In edit mode, don't load from localStorage initially
+    if (isEditMode || isCopyMode) {
+      // In edit or copy mode, don't load from localStorage initially
       return {};
     }
     
@@ -122,7 +123,7 @@ function HRWizard() {
 
   // Check if we have saved data on component mount (only for new forms)
   useEffect(() => {
-    if (!isEditMode) {
+    if (!isEditMode && !isCopyMode) {
       const savedFormState = localStorage.getItem('hr-form-state');
       if (savedFormState) {
         try {
@@ -152,25 +153,31 @@ function HRWizard() {
         }
       }
     }
-  }, [isEditMode]);
+  }, [isEditMode, isCopyMode]);
 
-  // Initialize form state with data if in edit mode
+  // Initialize form state with data if in edit or copy mode
   useEffect(() => {
-    if (isEditMode && initialData) {
+    if ((isEditMode || isCopyMode) && initialData) {
       // Convert backend data to frontend format
-      const convertedData = convertBackendToFrontend(initialData);
+      const convertedData = convertBackendToFrontend(initialData, isCopyMode);
+      
+      // In copy mode, keep the photo URL from the fetched data
+      // (it will be copied as part of the new record)
+      
       setFormState(convertedData);
       
-      // Load body markings if we have an hr_info_id
-      if (initialData.id) {
+      // Load body markings if we have an hr_info_id (only in copy mode, will create new ones)
+      if (isCopyMode && initialData.id) {
+        loadBodyMarkings(initialData.id);
+      } else if (isEditMode && initialData.id) {
         loadBodyMarkings(initialData.id);
       }
       
-      // Clear localStorage for edit mode to prevent conflicts
+      // Clear localStorage for edit/copy mode to prevent conflicts
       localStorage.removeItem('hr-form-state');
       localStorage.removeItem('hr-current-step');
     }
-  }, [isEditMode, initialData]);
+  }, [isEditMode, isCopyMode, initialData]);
 
   // Function to load body markings
   const loadBodyMarkings = async (hrInfoId) => {
@@ -210,7 +217,7 @@ function HRWizard() {
   };
 
   // Function to convert backend data to frontend format
-  const convertBackendToFrontend = (data) => {
+  const convertBackendToFrontend = (data, isCopyMode = false) => {
     if (!data) return {};
 
     return {
@@ -238,20 +245,20 @@ function HRWizard() {
         originLockup: data.origin_lock_up || '',
         philHealthNo: data.philhealth_no || '',
         
-        // Case and Contact Information
-        case: data.case_ || '',
-        caseNo: data.case_no || '',
+        // Case and Contact Information - exclude in copy mode
+        case: isCopyMode ? '' : (data.case_ || ''),
+        caseNo: isCopyMode ? '' : (data.case_no || ''),
         contactPerson: data.name_of_contact_person || '',
         relationship: data.relationship || '',
         contactAddress: data.add_of_contact_person || '',
         contactPhone: data.phone_email || '',
         
-        // Final Remarks
-        finalRemarks: data.final_remarks || '',
+        // Final Remarks - exclude in copy mode
+        finalRemarks: isCopyMode ? '' : (data.final_remarks || ''),
       },
       // Medical History (hr_a_medical_history table)
       assessment: {
-        presentHealthCondition: data.hr_a_medical_history?.present_health_condition || '',
+        presentHealthCondition: isCopyMode ? '' : (data.hr_a_medical_history?.present_health_condition || ''),
         pediatricHistory: data.hr_a_medical_history?.pediatric_history || '',
         majorAdultIllnesses: data.hr_a_medical_history?.major_adult_illnesses || '',
         majorSurgeries: data.hr_a_medical_history?.major_surgeries || '',
@@ -318,7 +325,30 @@ function HRWizard() {
           lastIntake: data.hr_a_drugs_history?.oth_last_intake || ''
         }
       },
-      physical: {
+      physical: isCopyMode ? {
+        vitals: {
+          temperature: '',
+          bp: '',
+          hr: '',
+          rr: '',
+          height: '',
+          weight: '',
+          bmi: ''
+        },
+        findings: [
+          { label: 'General appearance', note: 'upright with coordinated movement, no signs of distress', value: null },
+          { label: 'Head, eyes, ears, nose and throat', note: 'Normocephalic, pink palpebral conjunctiva, white and clear sclera, PERLA, no nasal/aural discharges, no tonsillo-pharyngeal congestion', value: null },
+          { label: 'Neck', note: 'no lymph nodes palpable', value: null },
+          { label: 'Chest/lungs', note: 'symmetrical chest and lung expansion, clear both sounds', value: null },
+          { label: 'Heart', note: 'regular rhythm, no abnormal heart sounds', value: null },
+          { label: 'Abdomen', note: 'flat, soft, no masses, normal bowel sounds', value: null },
+          { label: 'Genito-urinary', note: 'no lesions, no urethral discharges, no palpable hernia', value: null },
+          { label: 'Musculo-skeletal', note: 'no gross deformities, no limitation of movement', value: null },
+          { label: 'Extremities', note: 'no swelling/deformity, no weakness, good capillary refill, strong pulses, normal flexes', value: null },
+          { label: 'Other significant findings (specify)', note: '', value: null }
+        ],
+        detailedFindings: ''
+      } : {
         vitals: {
           temperature: data.hr_b_physical_examination?.temp || '',
           bp: data.hr_b_physical_examination?.bp || '',
@@ -343,7 +373,36 @@ function HRWizard() {
         detailedFindings: data.hr_b_physical_examination?.detailed_findings || ''
       },
       // TB Screening (hr_c_tb_screening table)
-      tb: {
+      tb: isCopyMode ? {
+        checklist: {
+          A: null,
+          B: null,
+          B_known: null,
+          C_blood: null,
+          C_weight: null,
+          C_fever: null,
+          D: null,
+          E: null,
+          F: null
+        },
+        tbOutcome: '',
+        tbExposure: '',
+        remarks: {
+          presumptiveTB: false,
+          presumptiveDRTB: false,
+          notTB: false,
+          ongoing: false,
+          other: false,
+          otherText: ''
+        },
+        finalResult: {
+          newCase: false,
+          retreatment: false,
+          negative: false,
+          bc: false,
+          cd: false
+        }
+      } : {
         checklist: {
           A: data.hr_c_tb_screening?.unexplained_cough === 1 ? true : data.hr_c_tb_screening?.unexplained_cough === 0 ? false : null,
           B: data.hr_c_tb_screening?.bmi_low === 1 ? true : data.hr_c_tb_screening?.bmi_low === 0 ? false : null,
@@ -374,7 +433,22 @@ function HRWizard() {
           cd: data.hr_c_tb_screening?.final_result === 'CD'
         }
       },
-      tb_conclusion: {
+      tb_conclusion: isCopyMode ? {
+        conclusion: false,
+        furtherExam: {
+          sbirt: false,
+          philpen: false,
+          neuro: false,
+          allegation: false
+        },
+        findings: {
+          noInjury: false,
+          noMarkings: false
+        },
+        impressions: ['', '', ''],
+        recommendation: '',
+        bodyMarks: { front: [], back: [] }
+      } : {
         conclusion: data.hr_c_tb_conclusion?.practically_healthy === 1 ? true : false,
         furtherExam: {
           sbirt: data.hr_c_tb_conclusion?.require_sbirt === 1 ? true : false,
@@ -393,33 +467,33 @@ function HRWizard() {
     };
   };
 
-  // Save form state to localStorage whenever it changes (except in edit mode)
+  // Save form state to localStorage whenever it changes (except in edit or copy mode)
   useEffect(() => {
-    if (!isEditMode) {
+    if (!isEditMode && !isCopyMode) {
       localStorage.setItem('hr-form-state', JSON.stringify(formState));
     }
-  }, [formState, isEditMode]);
+  }, [formState, isEditMode, isCopyMode]);
 
-  // Save current step to localStorage whenever it changes (except in edit mode)
+  // Save current step to localStorage whenever it changes (except in edit or copy mode)
   useEffect(() => {
-    if (!isEditMode) {
+    if (!isEditMode && !isCopyMode) {
       localStorage.setItem('hr-current-step', step.toString());
     }
-  }, [step, isEditMode]);
+  }, [step, isEditMode, isCopyMode]);
 
   // Auto-save notification state
   const [showAutoSaveIndicator, setShowAutoSaveIndicator] = useState(false);
 
   // Show auto-save indicator when form data changes
   useEffect(() => {
-    if (!isEditMode) {
+    if (!isEditMode && !isCopyMode) {
       setShowAutoSaveIndicator(true);
       const timer = setTimeout(() => {
         setShowAutoSaveIndicator(false);
       }, 2000);
       return () => clearTimeout(timer);
     }
-  }, [formState, isEditMode]);
+  }, [formState, isEditMode, isCopyMode]);
 
   const CurrentForm = formSteps[step].component;
   const currentKey = formSteps[step].key;
@@ -1296,7 +1370,7 @@ function HRWizard() {
         
         hr_info_id = initialData.id; // Use the existing ID
       } else {
-        // Create new HR info record
+        // Create new HR info record (for both new and copy mode)
         const hrInfoData = mapHrInfoFields(formState.basic);
         hrInfoData.nurse_created = nurseId; // Track who created the record
         
@@ -1536,7 +1610,7 @@ function HRWizard() {
       </header>
 
       {/* Auto-save indicator */}
-      {!isEditMode && showAutoSaveIndicator && (
+      {!isEditMode && !isCopyMode && showAutoSaveIndicator && (
         <div className={styles.autoSaveIndicator}>
           <span className={styles.autoSaveIcon}>💾</span>
           <span className={styles.autoSaveText}>Auto-saved</span>
@@ -1734,7 +1808,7 @@ function HRWizard() {
               formState={formState}
             />
             <div className={`${styles.hrwizardNavBtns} ${styles.jbrNavButtons}`}>
-              {!isEditMode && (
+              {!isEditMode && !isCopyMode && (
                 <button 
                   onClick={clearFormData} 
                   className={styles.clearFormButton}
@@ -1787,7 +1861,7 @@ function HRWizard() {
                       marginLeft: 0
                     }}
                   >
-                    {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : 'Submit All')}
+                    {isSubmitting ? 'Submitting...' : (isEditMode ? 'Update Record' : isCopyMode ? 'Create Copy' : 'Submit All')}
                   </button>
                 )}
               </div>
@@ -1802,7 +1876,7 @@ function HRWizard() {
           <div className={styles.loadingContainer}>
             <div className={styles.loadingSpinnerLarge}></div>
             <div className={styles.loadingText}>
-              <h3>{isEditMode ? 'Updating Health Record...' : 'Submitting Health Record...'}</h3>
+              <h3>{isEditMode ? 'Updating Health Record...' : isCopyMode ? 'Creating Copy of Health Record...' : 'Submitting Health Record...'}</h3>
               <p>Please wait while we process your data</p>
               <div className={styles.loadingProgress}>
                 <div className={styles.progressBar}>

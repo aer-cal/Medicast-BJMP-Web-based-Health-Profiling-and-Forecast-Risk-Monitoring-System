@@ -16,6 +16,8 @@ function PdlCellUpdate() {
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [showErrorModal, setShowErrorModal] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [sortColumn, setSortColumn] = useState(null);
+  const [sortDirection, setSortDirection] = useState('asc'); // 'asc' or 'desc'
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -23,19 +25,6 @@ function PdlCellUpdate() {
     akaNickname: '',
     cellId: ''
   });
-
-  // Pagination constants
-  const ITEMS_PER_PAGE = 10;
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = Math.ceil(searchResults.length / ITEMS_PER_PAGE);
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const endIndex = startIndex + ITEMS_PER_PAGE;
-  const currentPageData = searchResults.slice(startIndex, endIndex);
-
-  // Reset to page 1 when search results change
-  React.useEffect(() => {
-    setCurrentPage(1);
-  }, [searchResults]);
 
   // Helper function to calculate age from date of birth
   const calculateAge = (dateOfBirth) => {
@@ -54,6 +43,109 @@ function PdlCellUpdate() {
     }
     
     return age >= 0 ? age : 'N/A';
+  };
+
+  // Sorting logic
+  const sortedResults = React.useMemo(() => {
+    if (!sortColumn) return searchResults;
+
+    const sorted = [...searchResults].sort((a, b) => {
+      let aValue, bValue;
+
+      switch (sortColumn) {
+        case 'lastName':
+          aValue = a.last_name || '';
+          bValue = b.last_name || '';
+          break;
+        case 'firstName':
+          aValue = a.first_name || '';
+          bValue = b.first_name || '';
+          break;
+        case 'middleName':
+          aValue = a.middle_name || '';
+          bValue = b.middle_name || '';
+          break;
+        case 'aka':
+          aValue = a.alias_nickname || '';
+          bValue = b.alias_nickname || '';
+          break;
+        case 'age':
+          aValue = calculateAge(a.date_of_birth);
+          bValue = calculateAge(b.date_of_birth);
+          // Handle 'N/A' values - treat as very high number so they appear at the end
+          aValue = aValue === 'N/A' ? 999999 : Number(aValue);
+          bValue = bValue === 'N/A' ? 999999 : Number(bValue);
+          // Direct numeric comparison for age
+          return sortDirection === 'asc' ? aValue - bValue : bValue - aValue;
+        default:
+          return 0;
+      }
+
+      // String comparison
+      if (typeof aValue === 'string' && typeof bValue === 'string') {
+        aValue = aValue.toLowerCase();
+        bValue = bValue.toLowerCase();
+      }
+
+      if (aValue < bValue) return sortDirection === 'asc' ? -1 : 1;
+      if (aValue > bValue) return sortDirection === 'asc' ? 1 : -1;
+      return 0;
+    });
+
+    return sorted;
+  }, [searchResults, sortColumn, sortDirection]);
+
+  // Pagination constants
+  const ITEMS_PER_PAGE = 10;
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = Math.ceil(sortedResults.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = startIndex + ITEMS_PER_PAGE;
+  const currentPageData = sortedResults.slice(startIndex, endIndex);
+
+  // Reset to page 1 when search results change
+  React.useEffect(() => {
+    setCurrentPage(1);
+  }, [searchResults]);
+
+  // Handle column header click for sorting
+  const handleSort = (column) => {
+    if (sortColumn === column) {
+      // Toggle sort direction if same column
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      // Set new column and default to ascending
+      setSortColumn(column);
+      setSortDirection('asc');
+    }
+  };
+
+  // Get tooltip text for column sorting
+  const getSortTooltip = (column) => {
+    if (sortColumn === column && sortDirection === 'asc') {
+      return 'Sort Z to A';
+    }
+    return 'Sort A to Z';
+  };
+
+  // Render sort indicator
+  const renderSortIndicator = (column) => {
+    if (sortColumn !== column) {
+      return (
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ opacity: 0.3, marginLeft: '4px' }}>
+          <path d="M7 10L12 5L17 10M7 14L12 19L17 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      );
+    }
+    return sortDirection === 'asc' ? (
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginLeft: '4px' }}>
+        <path d="M7 14L12 9L17 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    ) : (
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginLeft: '4px' }}>
+        <path d="M7 10L12 15L17 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    );
   };
 
   const handleInputChange = (e) => {
@@ -562,12 +654,41 @@ function PdlCellUpdate() {
               <table className={styles.resultsTable}>
                 <thead>
                   <tr>
-                    <th className={styles.tableHeader}>Current Cell</th>
-                    <th className={styles.tableHeader}>Last Name</th>
-                    <th className={styles.tableHeader}>First Name</th>
-                    <th className={styles.tableHeader}>Middle Name</th>
-                    <th className={styles.tableHeader}>AKA</th>
-                    <th className={styles.tableHeader}>Age</th>
+                    <th className={styles.tableHeader}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        Current Cell
+                      </div>
+                    </th>
+                    <th className={styles.tableHeader} onClick={() => handleSort('lastName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('lastName')}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        Last Name
+                        {renderSortIndicator('lastName')}
+                      </div>
+                    </th>
+                    <th className={styles.tableHeader} onClick={() => handleSort('firstName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('firstName')}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        First Name
+                        {renderSortIndicator('firstName')}
+                      </div>
+                    </th>
+                    <th className={styles.tableHeader} onClick={() => handleSort('middleName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('middleName')}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        Middle Name
+                        {renderSortIndicator('middleName')}
+                      </div>
+                    </th>
+                    <th className={styles.tableHeader} onClick={() => handleSort('aka')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('aka')}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        AKA
+                        {renderSortIndicator('aka')}
+                      </div>
+                    </th>
+                    <th className={styles.tableHeader} onClick={() => handleSort('age')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('age')}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                        Age
+                        {renderSortIndicator('age')}
+                      </div>
+                    </th>
                     <th className={styles.tableHeader}>Actions</th>
                   </tr>
                 </thead>
