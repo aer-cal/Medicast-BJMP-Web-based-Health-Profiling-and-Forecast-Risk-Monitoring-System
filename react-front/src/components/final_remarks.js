@@ -558,43 +558,43 @@ function FinalRemarks() {
               <div className={styles.resultsTableContainer}>
                 <table className={styles.resultsTable}>
                   <thead>
-                    <tr className={styles.tableHeader}>
-                      <th className={styles.tableCell}>
+                    <tr>
+                      <th className={styles.tableHeader}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           Current Cell
                         </div>
                       </th>
-                      <th className={styles.tableCell} onClick={() => handleSort('lastName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('lastName')}>
+                      <th className={styles.tableHeader} onClick={() => handleSort('lastName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('lastName')}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           Last Name
                           {renderSortIndicator('lastName')}
                         </div>
                       </th>
-                      <th className={styles.tableCell} onClick={() => handleSort('firstName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('firstName')}>
+                      <th className={styles.tableHeader} onClick={() => handleSort('firstName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('firstName')}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           First Name
                           {renderSortIndicator('firstName')}
                         </div>
                       </th>
-                      <th className={styles.tableCell} onClick={() => handleSort('middleName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('middleName')}>
+                      <th className={styles.tableHeader} onClick={() => handleSort('middleName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('middleName')}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           Middle Name
                           {renderSortIndicator('middleName')}
                         </div>
                       </th>
-                      <th className={styles.tableCell} onClick={() => handleSort('aka')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('aka')}>
+                      <th className={styles.tableHeader} onClick={() => handleSort('aka')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('aka')}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           AKA
                           {renderSortIndicator('aka')}
                         </div>
                       </th>
-                      <th className={styles.tableCell} onClick={() => handleSort('age')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('age')}>
+                      <th className={styles.tableHeader} onClick={() => handleSort('age')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('age')}>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                           Age
                           {renderSortIndicator('age')}
                         </div>
                       </th>
-                      <th className={styles.tableCell}>Actions</th>
+                      <th className={styles.tableHeader}>Actions</th>
                     </tr>
                   </thead>
                   <tbody>

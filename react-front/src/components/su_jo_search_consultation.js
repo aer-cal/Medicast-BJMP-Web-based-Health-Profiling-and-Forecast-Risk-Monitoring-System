@@ -28,6 +28,8 @@ function PdlConsultationSearch() {
   const [modalYear, setModalYear] = useState('');
   const [modalTextDate, setModalTextDate] = useState('');
   const [modalError, setModalError] = useState('');
+  const [sortColumn, setSortColumn] = useState(null);
+  const [sortDirection, setSortDirection] = useState('asc'); // 'asc' or 'desc'
   
   const [searchData, setSearchData] = useState({
     lastName: '',
@@ -92,7 +94,7 @@ function PdlConsultationSearch() {
     setIsDropdownOpen(!isDropdownOpen);
   };
 
-  const calculateAge = (dateOfBirth) => {
+  const calculateAge = React.useCallback((dateOfBirth) => {
     if (!dateOfBirth) return 'N/A';
     
     const today = new Date();
@@ -105,6 +107,85 @@ function PdlConsultationSearch() {
     }
     
     return age;
+  }, []);
+
+  // Sorting logic
+  const sortedResults = React.useMemo(() => {
+    if (!sortColumn) return searchResults;
+
+    const sorted = [...searchResults].sort((a, b) => {
+      let aValue, bValue;
+
+      switch (sortColumn) {
+        case 'lastName':
+          aValue = (a.lastName || '').toLowerCase();
+          bValue = (b.lastName || '').toLowerCase();
+          break;
+        case 'firstName':
+          aValue = (a.firstName || '').toLowerCase();
+          bValue = (b.firstName || '').toLowerCase();
+          break;
+        case 'middleName':
+          aValue = (a.middleName || '').toLowerCase();
+          bValue = (b.middleName || '').toLowerCase();
+          break;
+        case 'aka':
+          aValue = (a.akaNickname || '').toLowerCase();
+          bValue = (b.akaNickname || '').toLowerCase();
+          break;
+        case 'age':
+          const ageA = calculateAge(a.date_of_birth);
+          const ageB = calculateAge(b.date_of_birth);
+          aValue = ageA === 'N/A' ? 999999 : parseInt(ageA);
+          bValue = ageB === 'N/A' ? 999999 : parseInt(ageB);
+          break;
+        case 'consultationDate':
+          aValue = a.consultationDate ? new Date(a.consultationDate).getTime() : 0;
+          bValue = b.consultationDate ? new Date(b.consultationDate).getTime() : 0;
+          break;
+        default:
+          return 0;
+      }
+
+      if (aValue < bValue) return sortDirection === 'asc' ? -1 : 1;
+      if (aValue > bValue) return sortDirection === 'asc' ? 1 : -1;
+      return 0;
+    });
+
+    return sorted;
+  }, [searchResults, sortColumn, sortDirection, calculateAge]);
+
+  const handleSort = (column) => {
+    if (sortColumn === column) {
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortColumn(column);
+      setSortDirection('asc');
+    }
+  };
+
+  const getSortTooltip = (column) => {
+    if (sortColumn !== column) return 'Sort A to Z';
+    return sortDirection === 'asc' ? 'Sort Z to A' : 'Sort A to Z';
+  };
+
+  const renderSortIndicator = (column) => {
+    if (sortColumn !== column) {
+      return (
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ opacity: 0.3, marginLeft: '4px' }}>
+          <path d="M7 10L12 5L17 10M7 14L12 19L17 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      );
+    }
+    return sortDirection === 'asc' ? (
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginLeft: '4px' }}>
+        <path d="M7 14L12 9L17 14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    ) : (
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ marginLeft: '4px' }}>
+        <path d="M7 10L12 15L17 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    );
   };
 
   const handleLogout = () => {
@@ -913,19 +994,53 @@ function PdlConsultationSearch() {
               <div className={styles.resultsTableContainer}>
                 <table className={styles.resultsTable}>
                   <thead>
-                    <tr className={styles.tableHeader}>
-                      <th className={styles.tableCell}>Current Cell</th>
-                      <th className={styles.tableCell}>Last Name</th>
-                      <th className={styles.tableCell}>First Name</th>
-                      <th className={styles.tableCell}>Middle Name</th>
-                      <th className={styles.tableCell}>AKA</th>
-                      <th className={styles.tableCell}>Age</th>
-                      <th className={styles.tableCell}>Consultation Date</th>
-                      <th className={styles.tableCell}>Actions</th>
+                    <tr>
+                      <th className={styles.tableHeader}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          Current Cell
+                        </div>
+                      </th>
+                      <th className={styles.tableHeader} onClick={() => handleSort('lastName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('lastName')}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          Last Name
+                          {renderSortIndicator('lastName')}
+                        </div>
+                      </th>
+                      <th className={styles.tableHeader} onClick={() => handleSort('firstName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('firstName')}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          First Name
+                          {renderSortIndicator('firstName')}
+                        </div>
+                      </th>
+                      <th className={styles.tableHeader} onClick={() => handleSort('middleName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('middleName')}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          Middle Name
+                          {renderSortIndicator('middleName')}
+                        </div>
+                      </th>
+                      <th className={styles.tableHeader} onClick={() => handleSort('aka')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('aka')}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          AKA
+                          {renderSortIndicator('aka')}
+                        </div>
+                      </th>
+                      <th className={styles.tableHeader} onClick={() => handleSort('age')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('age')}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          Age
+                          {renderSortIndicator('age')}
+                        </div>
+                      </th>
+                      <th className={styles.tableHeader} onClick={() => handleSort('consultationDate')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('consultationDate')}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          Consultation Date
+                          {renderSortIndicator('consultationDate')}
+                        </div>
+                      </th>
+                      <th className={styles.tableHeader}>Actions</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {searchResults.map((record, index) => (
+                    {sortedResults.map((record, index) => (
                       <tr key={record.id} className={styles.tableRow}>
                         <td className={styles.tableCell}>
                           <span className={`${styles.cellBadge} ${record.cell?.cell_no ? styles.cellBadgeAssigned : styles.cellBadgeUnassigned}`}>

@@ -1352,43 +1352,43 @@ function PdlHealthRecordSearch() {
             <div className={pdlSearchStyles.resultsTableContainer}>
               <table className={pdlSearchStyles.resultsTable}>
                 <thead>
-                  <tr className={pdlSearchStyles.tableHeader}>
-                    <th className={pdlSearchStyles.tableCell}>
+                  <tr>
+                    <th className={pdlSearchStyles.tableHeader}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         Current Cell
                       </div>
                     </th>
-                    <th className={pdlSearchStyles.tableCell} onClick={() => handleSort('lastName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('lastName')}>
+                    <th className={pdlSearchStyles.tableHeader} onClick={() => handleSort('lastName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('lastName')}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         Last Name
                         {renderSortIndicator('lastName')}
                       </div>
                     </th>
-                    <th className={pdlSearchStyles.tableCell} onClick={() => handleSort('firstName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('firstName')}>
+                    <th className={pdlSearchStyles.tableHeader} onClick={() => handleSort('firstName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('firstName')}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         First Name
                         {renderSortIndicator('firstName')}
                       </div>
                     </th>
-                    <th className={pdlSearchStyles.tableCell} onClick={() => handleSort('middleName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('middleName')}>
+                    <th className={pdlSearchStyles.tableHeader} onClick={() => handleSort('middleName')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('middleName')}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         Middle Name
                         {renderSortIndicator('middleName')}
                       </div>
                     </th>
-                    <th className={pdlSearchStyles.tableCell} onClick={() => handleSort('aka')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('aka')}>
+                    <th className={pdlSearchStyles.tableHeader} onClick={() => handleSort('aka')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('aka')}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         AKA
                         {renderSortIndicator('aka')}
                       </div>
                     </th>
-                    <th className={pdlSearchStyles.tableCell} onClick={() => handleSort('age')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('age')}>
+                    <th className={pdlSearchStyles.tableHeader} onClick={() => handleSort('age')} style={{ cursor: 'pointer', userSelect: 'none' }} title={getSortTooltip('age')}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         Age
                         {renderSortIndicator('age')}
                       </div>
                     </th>
-                    <th className={pdlSearchStyles.tableCell}>Actions</th>
+                    <th className={pdlSearchStyles.tableHeader}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>

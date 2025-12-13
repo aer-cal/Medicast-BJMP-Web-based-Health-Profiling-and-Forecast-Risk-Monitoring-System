@@ -822,17 +822,22 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.tableHeader:hover {
+  background: #3d4d66;
+  color: #e2e8f0;
 }
 
 .tableRow {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border-bottom: 1px solid rgba(71, 85, 105, 0.2);
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  transition: all 0.2s ease;
+  background: rgba(30, 41, 59, 0.4);
 }
 
 .tableRow:hover {
-  background: rgba(59, 130, 246, 0.05);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.1);
+  background: rgba(51, 65, 85, 0.4);
 }
 
 .tableRow:last-child {
