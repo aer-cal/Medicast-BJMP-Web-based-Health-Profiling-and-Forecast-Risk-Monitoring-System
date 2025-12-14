@@ -1,5 +1,4 @@
  import React from 'react';
-import ReactDOM from 'react-dom';
 import styles from '../css-isolated/hr_info.module.css';
 
 // Stateless, wizard-compatible HR Info step
@@ -12,6 +11,150 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
   const [countries, setCountries] = React.useState([]);
   const [selectedRegionCode, setSelectedRegionCode] = React.useState('');
   const [selectedProvinceCode, setSelectedProvinceCode] = React.useState('');
+  
+  // Philippine Criminal Cases with specific sections and RA numbers
+  const philippineCriminalCases = [
+    // RA 9165 - Comprehensive Dangerous Drugs Act of 2002
+    'Viol of Sec 5 RA 9165 (Sale of Dangerous Drugs)',
+    'Viol of Sec 11 RA 9165 (Possession of Dangerous Drugs)',
+    'Viol of Sec 5 and 11 RA 9165',
+    'Viol of Sec 12 RA 9165 (Possession of Equipment/Paraphernalia)',
+    'Viol of Sec 13 RA 9165 (Possession During Party)',
+    'Viol of Sec 14 RA 9165 (Possession of Equipment/Instrument)',
+    'Viol of Sec 15 RA 9165 (Use of Dangerous Drugs)',
+    'Viol of Sec 16 RA 9165 (Cultivation/Culture of Dangerous Drugs)',
+    
+    // RA 10591 - Comprehensive Firearms and Ammunition Regulation Act
+    'Viol of Sec 28 RA 10591 (Illegal Possession of Firearms)',
+    'Viol of Sec 29 RA 10591 (Illegal Possession of Ammunition)',
+    
+    // RA 9262 - Anti-Violence Against Women and Their Children Act
+    'Viol of RA 9262 (VAWC)',
+    'Viol of Sec 5(a) RA 9262 (Physical Violence)',
+    'Viol of Sec 5(e) RA 9262 (Economic Abuse)',
+    'Viol of Sec 5(h) RA 9262 (Psychological Violence)',
+    
+    // RA 7610 - Special Protection of Children Against Abuse, Exploitation and Discrimination Act
+    'Viol of RA 7610 (Child Abuse)',
+    'Viol of Sec 10(a) RA 7610 (Child Abuse)',
+    
+    // RA 9344 - Juvenile Justice and Welfare Act
+    'Viol of RA 9344 (Juvenile Delinquency)',
+    
+    // RA 8049 - Anti-Hazing Law
+    'Viol of RA 8049 (Hazing)',
+    
+    // BP 22 - Bouncing Checks Law
+    'Viol of BP 22 (Bouncing Checks)',
+    
+    // RA 3815 - Revised Penal Code
+    'Murder (Art 248 RPC)',
+    'Homicide (Art 249 RPC)',
+    'Parricide (Art 246 RPC)',
+    'Infanticide (Art 255 RPC)',
+    'Frustrated Murder (Art 248 RPC)',
+    'Frustrated Homicide (Art 249 RPC)',
+    'Physical Injuries (Art 263 RPC)',
+    'Serious Physical Injuries (Art 263 RPC)',
+    'Less Serious Physical Injuries (Art 265 RPC)',
+    'Slight Physical Injuries (Art 266 RPC)',
+    'Rape (Art 266-A RPC)',
+    'Rape by Sexual Assault (Art 266-A RPC)',
+    'Acts of Lasciviousness (Art 336 RPC)',
+    'Qualified Rape',
+    'Robbery (Art 293 RPC)',
+    'Robbery with Homicide (Art 294 RPC)',
+    'Robbery with Rape (Art 294 RPC)',
+    'Robbery with Physical Injuries (Art 294 RPC)',
+    'Robbery in Band (Art 296 RPC)',
+    'Theft (Art 308 RPC)',
+    'Qualified Theft (Art 310 RPC)',
+    'Estafa (Art 315 RPC)',
+    'Syndicated Estafa',
+    'Kidnapping (Art 267 RPC)',
+    'Kidnapping for Ransom (Art 267 RPC)',
+    'Illegal Detention (Art 267 RPC)',
+    'Serious Illegal Detention (Art 267 RPC)',
+    'Carnapping (RA 6539)',
+    'Qualified Carnapping',
+    'Arson (Art 320 RPC)',
+    'Destructive Arson (PD 1613)',
+    'Malicious Mischief (Art 327 RPC)',
+    'Grave Threats (Art 282 RPC)',
+    'Light Threats (Art 285 RPC)',
+    'Grave Coercion (Art 286 RPC)',
+    'Unjust Vexation (Art 287 RPC)',
+    'Trespassing to Dwelling (Art 280 RPC)',
+    'Qualified Trespassing (Art 280 RPC)',
+    'Alarm and Scandal (Art 155 RPC)',
+    'Falsification of Public Documents (Art 171 RPC)',
+    'Falsification of Private Documents (Art 172 RPC)',
+    'Use of Falsified Documents (Art 172 RPC)',
+    'Perjury (Art 183 RPC)',
+    'Libel (Art 353 RPC)',
+    'Oral Defamation/Slander (Art 358 RPC)',
+    'Grave Slander (Art 358 RPC)',
+    'Slight Slander (Art 358 RPC)',
+    'Bigamy (Art 349 RPC)',
+    'Adultery (Art 333 RPC)',
+    'Concubinage (Art 334 RPC)',
+    'Seduction (Art 337 RPC)',
+    'Qualified Seduction (Art 337 RPC)',
+    'Abduction (Art 342 RPC)',
+    'Direct Assault (Art 148 RPC)',
+    'Indirect Assault (Art 149 RPC)',
+    'Resistance and Disobedience (Art 151 RPC)',
+    'Tumults and Other Disturbances (Art 153 RPC)',
+    'Unlawful Arrest (Art 269 RPC)',
+    'Arbitrary Detention (Art 124 RPC)',
+    'Bribery (Art 210 RPC)',
+    'Corruption of Public Officials (Art 212 RPC)',
+    'Swindling/Estafa (Art 315 RPC)',
+    
+    // RA 3019 - Anti-Graft and Corrupt Practices Act
+    'Viol of RA 3019 (Graft and Corruption)',
+    'Viol of Sec 3(e) RA 3019',
+    
+    // RA 9165 Additional
+    'Drug Trafficking',
+    'Maintaining a Drug Den (Sec 6 RA 9165)',
+    
+    // RA 10175 - Cybercrime Prevention Act
+    'Viol of RA 10175 (Cybercrime)',
+    'Cyberlibel (RA 10175)',
+    'Online Sexual Exploitation',
+    'Computer-Related Fraud',
+    'Illegal Access',
+    
+    // RA 9208 - Anti-Trafficking in Persons Act
+    'Viol of RA 9208 (Human Trafficking)',
+    'Qualified Trafficking in Persons',
+    
+    // RA 9775 - Anti-Child Pornography Act
+    'Viol of RA 9775 (Child Pornography)',
+    
+    // RA 11313 - Safe Spaces Act (Bawal Bastos Law)
+    'Viol of RA 11313 (Gender-Based Sexual Harassment)',
+    
+    // Other Common Cases
+    'Illegal Gambling (PD 1602)',
+    'Illegal Recruitment (RA 8042)',
+    'Qualified Illegal Recruitment',
+    'Anti-Fencing Law (PD 1612)',
+    'Vote Buying (RA 9369)',
+    'Election Offense',
+    'Cattle Rustling (PD 533)',
+    'Illegal Logging (PD 705)',
+    'Illegal Fishing (RA 8550)',
+    'Wildlife Trafficking (RA 9147)',
+    'Rebellion (Art 134 RPC)',
+    'Sedition (Art 139 RPC)',
+    'Inciting to Sedition (Art 142 RPC)',
+    'Coup d\'Etat (Art 134-A RPC)',
+    'Tax Evasion (NIRC)',
+    'Smuggling (CMTA)',
+    'Others'
+  ];
   
   // Helper functions for date handling
   const months = [
@@ -113,6 +256,24 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
     onChange && onChange({
       ...values,
       [name]: type === 'checkbox' ? checked : value
+    });
+  };
+
+  // Handler for case dropdown - allows switching to input when "Others" is selected
+  const handleCaseChange = (e) => {
+    const value = e.target.value;
+    onChange && onChange({
+      ...values,
+      case: value,
+      isOtherCase: value === 'Others'
+    });
+  };
+
+  // Handler for manual case input when "Others" is selected
+  const handleOtherCaseInput = (e) => {
+    onChange && onChange({
+      ...values,
+      case: e.target.value
     });
   };
 
@@ -225,10 +386,6 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
 
   // Image upload state and handler
   const [photoPreview, setPhotoPreview] = React.useState(null);
-  const [showCamera, setShowCamera] = React.useState(false);
-  const [stream, setStream] = React.useState(null);
-  const videoRef = React.useRef(null);
-  const canvasRef = React.useRef(null);
 
   // Active section state (1 = Personal Info, 2 = Commitment Info, 3 = Case & Contact Info)
   const [activeSection, setActiveSection] = React.useState(1);
@@ -296,73 +453,6 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
   const handleDragOver = (e) => {
     e.preventDefault();
   };
-
-  // Camera functionality
-  const startCamera = async () => {
-    try {
-      const mediaStream = await navigator.mediaDevices.getUserMedia({ 
-        video: { facingMode: 'user' } 
-      });
-      setStream(mediaStream);
-      setShowCamera(true);
-      
-      // Wait for video element to be ready
-      setTimeout(() => {
-        if (videoRef.current) {
-          videoRef.current.srcObject = mediaStream;
-        }
-      }, 100);
-    } catch (err) {
-      console.error('Error accessing camera:', err);
-      alert('Unable to access camera. Please make sure you have granted camera permissions.');
-    }
-  };
-
-  const stopCamera = () => {
-    if (stream) {
-      stream.getTracks().forEach(track => track.stop());
-      setStream(null);
-    }
-    setShowCamera(false);
-  };
-
-  const capturePhoto = () => {
-    if (videoRef.current && canvasRef.current) {
-      const video = videoRef.current;
-      const canvas = canvasRef.current;
-      
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      
-      const context = canvas.getContext('2d');
-      context.drawImage(video, 0, 0, canvas.width, canvas.height);
-      
-      canvas.toBlob((blob) => {
-        const file = new File([blob], 'camera-photo.jpg', { type: 'image/jpeg' });
-        const dataUrl = canvas.toDataURL('image/jpeg');
-        
-        setPhotoPreview(dataUrl);
-        onChange && onChange({
-          ...values,
-          photoUrl: dataUrl,
-          photo_of_pdl: dataUrl,
-          photoFile: file
-        });
-        
-        stopCamera();
-      }, 'image/jpeg', 0.95);
-    }
-  };
-
-  // Cleanup camera on unmount
-  React.useEffect(() => {
-    return () => {
-      if (stream) {
-        stream.getTracks().forEach(track => track.stop());
-      }
-    };
-  }, [stream]);
-
   return (
     <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
       {/* Two Column Layout */}
@@ -396,6 +486,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                 <div className={styles.photoSectionSide}>
                   <div
                     className={styles.photoUploadAreaSmall}
+                    onClick={() => document.getElementById('photo-upload-input').click()}
                     onDrop={handleDrop}
                     onDragOver={handleDragOver}
                   >
@@ -408,33 +499,17 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                     ) : (
                       <div className={styles.photoContent}>
                         <div className={styles.photoIcon}>📷</div>
-                        <div className={styles.photoText}>Photo</div>
+                        <div className={styles.photoText}>Upload</div>
                       </div>
                     )}
+                    <input
+                      id="photo-upload-input"
+                      type="file"
+                      accept="image/*"
+                      className={styles.photoUploadInput}
+                      onChange={handlePhotoChange}
+                    />
                   </div>
-                  <div className={styles.photoActionButtons}>
-                    <button
-                      type="button"
-                      onClick={() => document.getElementById('photo-upload-input').click()}
-                      className={styles.photoUploadBtn}
-                    >
-                      📁 Upload
-                    </button>
-                    <button
-                      type="button"
-                      onClick={startCamera}
-                      className={styles.photoCameraBtn}
-                    >
-                      📷 Camera
-                    </button>
-                  </div>
-                  <input
-                    id="photo-upload-input"
-                    type="file"
-                    accept="image/*"
-                    className={styles.photoUploadInput}
-                    onChange={handlePhotoChange}
-                  />
                 </div>
                 
                 {/* Form Fields */}
@@ -687,11 +762,11 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                     </div>
                     <div className={styles.inputGroup}>
                       <label className={styles.compactLabel}>Name of Jail</label>
-                      <input type="text" name="nameOfJail" value={values.nameOfJail || ''} onChange={handleChange} className={styles.compactInput} />
+                      <input type="text" name="nameOfJail" value={values.nameOfJail || 'Santa Cruz District Jail'} onChange={handleChange} className={styles.compactInput} />
                     </div>
                     <div className={styles.inputGroup}>
                       <label className={styles.compactLabel}>Origin Lock-up</label>
-                      <input type="text" name="originLockup" value={values.originLockup || ''} onChange={handleChange} className={styles.compactInput} />
+                      <input type="text" name="originLockup" value={values.originLockup || 'Santa Cruz MPS'} onChange={handleChange} className={styles.compactInput} />
                     </div>
                     <div className={styles.inputGroup}>
                       <label className={styles.compactLabel}>PhilHealth No.</label>
@@ -716,11 +791,74 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                   <div className={styles.nameRow}>
                     <div className={styles.inputGroup}>
                       <label className={styles.compactLabel}>Case</label>
-                      <input type="text" name="case" value={values.case || ''} onChange={handleChange} className={styles.compactInput} />
+                      {values.isOtherCase ? (
+                        <div style={{ position: 'relative', width: '100%' }}>
+                          <input 
+                            type="text" 
+                            name="case" 
+                            value={values.case === 'Others' ? '' : values.case || ''} 
+                            onChange={handleOtherCaseInput} 
+                            className={styles.compactInput} 
+                            placeholder="Type case/offense manually"
+                            autoFocus
+                            style={{ paddingRight: '2.5rem', width: '100%' }}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => onChange && onChange({ ...values, case: '', isOtherCase: false })}
+                            style={{
+                              position: 'absolute',
+                              right: '0.5rem',
+                              top: '50%',
+                              transform: 'translateY(-50%)',
+                              width: '1.5rem',
+                              height: '1.5rem',
+                              padding: '0',
+                              background: 'rgba(239, 68, 68, 0.2)',
+                              border: '1px solid rgba(239, 68, 68, 0.4)',
+                              borderRadius: '0.25rem',
+                              color: '#ef4444',
+                              cursor: 'pointer',
+                              fontSize: '1rem',
+                              fontWeight: '700',
+                              transition: 'all 0.3s ease',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              lineHeight: '1'
+                            }}
+                            onMouseEnter={(e) => {
+                              e.target.style.background = 'rgba(239, 68, 68, 0.3)';
+                              e.target.style.borderColor = 'rgba(239, 68, 68, 0.6)';
+                            }}
+                            onMouseLeave={(e) => {
+                              e.target.style.background = 'rgba(239, 68, 68, 0.2)';
+                              e.target.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+                            }}
+                          >
+                            ×
+                          </button>
+                        </div>
+                      ) : (
+                        <select 
+                          name="case" 
+                          value={values.case || ''} 
+                          onChange={handleCaseChange} 
+                          className={styles.compactInput}
+                          style={{ width: '100%', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}
+                        >
+                          <option value="">Select Case/Offense</option>
+                          {philippineCriminalCases.map((caseOption, index) => (
+                            <option key={index} value={caseOption}>
+                              {caseOption}
+                            </option>
+                          ))}
+                        </select>
+                      )}
                     </div>
                     <div className={styles.inputGroup}>
                       <label className={styles.compactLabel}>Case No.</label>
-                      <input type="text" name="caseNo" value={values.caseNo || ''} onChange={handleChange} className={styles.compactInput} />
+                      <input type="text" name="caseNo" value={values.caseNo || ''} onChange={handleChange} className={styles.compactInput} placeholder="e.g., 2024-001" />
                     </div>
                     <div className={styles.inputGroup}>
                       <label className={styles.compactLabel}>Name of Contact Person</label>
@@ -728,7 +866,30 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                     </div>
                     <div className={styles.inputGroup}>
                       <label className={styles.compactLabel}>Relationship</label>
-                      <input type="text" name="relationship" value={values.relationship || ''} onChange={handleChange} className={styles.compactInput} />
+                      <select name="relationship" value={values.relationship || ''} onChange={handleChange} className={styles.compactInput}>
+                        <option value="">Select Relationship</option>
+                        <option value="Spouse">Spouse</option>
+                        <option value="Wife">Wife</option>
+                        <option value="Husband">Husband</option>
+                        <option value="Mother">Mother</option>
+                        <option value="Father">Father</option>
+                        <option value="Son">Son</option>
+                        <option value="Daughter">Daughter</option>
+                        <option value="Brother">Brother</option>
+                        <option value="Sister">Sister</option>
+                        <option value="Grandmother">Grandmother</option>
+                        <option value="Grandfather">Grandfather</option>
+                        <option value="Aunt">Aunt</option>
+                        <option value="Uncle">Uncle</option>
+                        <option value="Cousin">Cousin</option>
+                        <option value="Nephew">Nephew</option>
+                        <option value="Niece">Niece</option>
+                        <option value="Partner">Partner</option>
+                        <option value="Friend">Friend</option>
+                        <option value="Lawyer">Lawyer</option>
+                        <option value="Guardian">Guardian</option>
+                        <option value="Other">Other</option>
+                      </select>
                     </div>
                   </div>
 
@@ -753,50 +914,6 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
           <div className={styles.rightColumn}>
           </div>
         </div>
-        
-        {/* Camera Modal - Rendered at document body level using Portal */}
-        {showCamera && ReactDOM.createPortal(
-          <div className={styles.cameraModal} onClick={stopCamera}>
-            <div className={styles.cameraModalContent} onClick={(e) => e.stopPropagation()}>
-              <div className={styles.cameraModalHeader}>
-                <h3 className={styles.cameraModalTitle}>📷 Take Photo</h3>
-                <button
-                  type="button"
-                  onClick={stopCamera}
-                  className={styles.cameraModalClose}
-                >
-                  ✖
-                </button>
-              </div>
-              <div className={styles.cameraVideoContainer}>
-                <video
-                  ref={videoRef}
-                  autoPlay
-                  playsInline
-                  className={styles.cameraVideo}
-                />
-                <canvas ref={canvasRef} style={{ display: 'none' }} />
-              </div>
-              <div className={styles.cameraModalButtons}>
-                <button
-                  type="button"
-                  onClick={stopCamera}
-                  className={styles.cameraCancelBtn}
-                >
-                  ✖ Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={capturePhoto}
-                  className={styles.cameraCaptureBtn}
-                >
-                  📸 Capture Photo
-                </button>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
     </div>
   );
 }
