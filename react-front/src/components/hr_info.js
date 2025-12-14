@@ -1,4 +1,5 @@
  import React from 'react';
+import ReactDOM from 'react-dom';
 import styles from '../css-isolated/hr_info.module.css';
 
 // Stateless, wizard-compatible HR Info step
@@ -386,6 +387,10 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
 
   // Image upload state and handler
   const [photoPreview, setPhotoPreview] = React.useState(null);
+  const [showCamera, setShowCamera] = React.useState(false);
+  const [stream, setStream] = React.useState(null);
+  const videoRef = React.useRef(null);
+  const canvasRef = React.useRef(null);
 
   // Active section state (1 = Personal Info, 2 = Commitment Info, 3 = Case & Contact Info)
   const [activeSection, setActiveSection] = React.useState(1);
@@ -453,6 +458,73 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
   const handleDragOver = (e) => {
     e.preventDefault();
   };
+
+  // Camera functionality
+  const startCamera = async () => {
+    try {
+      const mediaStream = await navigator.mediaDevices.getUserMedia({ 
+        video: { facingMode: 'user' } 
+      });
+      setStream(mediaStream);
+      setShowCamera(true);
+      
+      // Wait for video element to be ready
+      setTimeout(() => {
+        if (videoRef.current) {
+          videoRef.current.srcObject = mediaStream;
+        }
+      }, 100);
+    } catch (err) {
+      console.error('Error accessing camera:', err);
+      alert('Unable to access camera. Please make sure you have granted camera permissions.');
+    }
+  };
+
+  const stopCamera = () => {
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+      setStream(null);
+    }
+    setShowCamera(false);
+  };
+
+  const capturePhoto = () => {
+    if (videoRef.current && canvasRef.current) {
+      const video = videoRef.current;
+      const canvas = canvasRef.current;
+      
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      
+      const context = canvas.getContext('2d');
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      
+      canvas.toBlob((blob) => {
+        const file = new File([blob], 'camera-photo.jpg', { type: 'image/jpeg' });
+        const dataUrl = canvas.toDataURL('image/jpeg');
+        
+        setPhotoPreview(dataUrl);
+        onChange && onChange({
+          ...values,
+          photoUrl: dataUrl,
+          photo_of_pdl: dataUrl,
+          photoFile: file
+        });
+        
+        stopCamera();
+      }, 'image/jpeg', 0.95);
+    }
+  };
+
+  // Cleanup camera on unmount
+  React.useEffect(() => {
+    return () => {
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+      }
+    };
+  }, [stream]);
+
   return (
     <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
       {/* Two Column Layout */}
@@ -486,7 +558,6 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                 <div className={styles.photoSectionSide}>
                   <div
                     className={styles.photoUploadAreaSmall}
-                    onClick={() => document.getElementById('photo-upload-input').click()}
                     onDrop={handleDrop}
                     onDragOver={handleDragOver}
                   >
@@ -499,7 +570,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                     ) : (
                       <div className={styles.photoContent}>
                         <div className={styles.photoIcon}>📷</div>
-                        <div className={styles.photoText}>Upload</div>
+                        <div className={styles.photoText}>Click buttons below</div>
                       </div>
                     )}
                     <input
@@ -509,6 +580,26 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
                       className={styles.photoUploadInput}
                       onChange={handlePhotoChange}
                     />
+                  </div>
+                  
+                  {/* Photo Action Buttons */}
+                  <div className={styles.photoActionButtons}>
+                    <button
+                      type="button"
+                      className={styles.photoUploadBtn}
+                      onClick={() => document.getElementById('photo-upload-input').click()}
+                    >
+                      <span className={styles.btnIcon}>📁</span>
+                      Upload
+                    </button>
+                    <button
+                      type="button"
+                      className={styles.photoCameraBtn}
+                      onClick={startCamera}
+                    >
+                      <span className={styles.btnIcon}>📷</span>
+                      Camera
+                    </button>
                   </div>
                 </div>
                 
@@ -914,6 +1005,53 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false }) {
           <div className={styles.rightColumn}>
           </div>
         </div>
+        
+        {/* Camera Modal - Rendered using React Portal to bypass container constraints */}
+        {showCamera && ReactDOM.createPortal(
+          <div className={styles.cameraModal}>
+            <div className={styles.cameraModalContent}>
+              <div className={styles.cameraModalHeader}>
+                <h3 className={styles.cameraModalTitle}>Capture Photo</h3>
+                <button 
+                  type="button"
+                  className={styles.cameraModalClose}
+                  onClick={stopCamera}
+                >
+                  ×
+                </button>
+              </div>
+              <div className={styles.cameraVideoContainer}>
+                <video 
+                  ref={videoRef}
+                  className={styles.cameraVideo}
+                  autoPlay 
+                  playsInline
+                ></video>
+                <canvas 
+                  ref={canvasRef}
+                  style={{ display: 'none' }}
+                ></canvas>
+              </div>
+              <div className={styles.cameraModalButtons}>
+                <button
+                  type="button"
+                  className={styles.cameraCaptureBtn}
+                  onClick={capturePhoto}
+                >
+                  📸 Capture
+                </button>
+                <button
+                  type="button"
+                  className={styles.cameraCancelBtn}
+                  onClick={stopCamera}
+                >
+                  ✖ Cancel
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
