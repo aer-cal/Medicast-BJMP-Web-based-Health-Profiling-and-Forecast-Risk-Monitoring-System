@@ -121,6 +121,15 @@ function HRWizard() {
     show: false
   });
 
+  // Centralized Date Picker Modal State
+  const [isDateModalOpen, setIsDateModalOpen] = useState(false);
+  const [modalMonth, setModalMonth] = useState('');
+  const [modalDay, setModalDay] = useState('');
+  const [modalYear, setModalYear] = useState('');
+  const [modalTextDate, setModalTextDate] = useState('');
+  const [modalError, setModalError] = useState('');
+  const [datePickerCallback, setDatePickerCallback] = useState(null);
+
   // Check if we have saved data on component mount (only for new forms)
   useEffect(() => {
     if (!isEditMode && !isCopyMode) {
@@ -541,6 +550,154 @@ function HRWizard() {
     // Update the ref for next comparison
     previousSexRef.current = currentSex;
   }, [formState.basic?.sex]);
+
+  // Date Picker Helper Functions
+  const months = [
+    { value: '', label: 'Month' },
+    { value: '01', label: 'January' },
+    { value: '02', label: 'February' },
+    { value: '03', label: 'March' },
+    { value: '04', label: 'April' },
+    { value: '05', label: 'May' },
+    { value: '06', label: 'June' },
+    { value: '07', label: 'July' },
+    { value: '08', label: 'August' },
+    { value: '09', label: 'September' },
+    { value: '10', label: 'October' },
+    { value: '11', label: 'November' },
+    { value: '12', label: 'December' }
+  ];
+
+  const getDaysInMonth = (month, year) => {
+    if (!month) return 31;
+    const monthNum = parseInt(month);
+    if (monthNum === 2) {
+      if (!year) return 29;
+      const yearNum = parseInt(year);
+      if ((yearNum % 4 === 0 && yearNum % 100 !== 0) || (yearNum % 400 === 0)) {
+        return 29;
+      } else {
+        return 28;
+      }
+    } else if ([4, 6, 9, 11].includes(monthNum)) {
+      return 30;
+    } else {
+      return 31;
+    }
+  };
+
+  const formatDateForDisplay = (dateString) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return '';
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${month}/${day}/${year}`;
+  };
+
+  const formatDateToISO = (month, day, year) => {
+    if (!month || !day || !year) return '';
+    return `${year}-${month}-${day}`;
+  };
+
+  // Open Date Picker - Called by child components
+  const openDatePicker = (currentValue, callback) => {
+    let parsedMonth = '', parsedDay = '', parsedYear = '';
+    
+    if (currentValue) {
+      const date = new Date(currentValue);
+      if (!isNaN(date.getTime())) {
+        parsedMonth = String(date.getMonth() + 1).padStart(2, '0');
+        parsedDay = String(date.getDate()).padStart(2, '0');
+        parsedYear = String(date.getFullYear());
+      }
+    }
+    
+    setModalMonth(parsedMonth);
+    setModalDay(parsedDay);
+    setModalYear(parsedYear);
+    setModalTextDate(currentValue ? formatDateForDisplay(currentValue) : '');
+    setModalError('');
+    setDatePickerCallback(() => callback);
+    setIsDateModalOpen(true);
+  };
+
+  const closeDateModal = () => {
+    setIsDateModalOpen(false);
+    setModalError('');
+  };
+
+  const handleModalTextDateChange = (e) => {
+    let val = e.target.value;
+    const prevVal = modalTextDate;
+    
+    // Allow deleting
+    if (val.length < prevVal.length) {
+      setModalTextDate(val);
+      setModalError('');
+      return;
+    }
+    
+    // Remove non-digits
+    val = val.replace(/\D/g, '');
+    
+    // Auto-format with slashes
+    if (val.length >= 2) {
+      val = val.slice(0, 2) + '/' + val.slice(2);
+    }
+    if (val.length >= 5) {
+      val = val.slice(0, 5) + '/' + val.slice(5);
+    }
+    if (val.length > 10) {
+      val = val.slice(0, 10);
+    }
+    
+    setModalTextDate(val);
+    setModalError('');
+    
+    // Parse and update dropdowns
+    const parts = val.split('/');
+    if (parts[0] && parts[0].length === 2) {
+      const m = parseInt(parts[0]);
+      if (m >= 1 && m <= 12) {
+        setModalMonth(String(m));
+      }
+    }
+    if (parts[1] && parts[1].length === 2) {
+      const d = parseInt(parts[1]);
+      const maxDays = getDaysInMonth(parts[0], parts[2]);
+      if (d >= 1 && d <= maxDays) {
+        setModalDay(String(d));
+      }
+    }
+    if (parts[2] && parts[2].length === 4) {
+      const y = parseInt(parts[2]);
+      if (y <= new Date().getFullYear()) {
+        setModalYear(String(y));
+      }
+    }
+  };
+
+  const handleModalApply = () => {
+    if (modalMonth && modalDay && modalYear) {
+      const formattedDate = formatDateToISO(modalMonth, modalDay, modalYear);
+      if (datePickerCallback) {
+        datePickerCallback(formattedDate);
+      }
+      closeDateModal();
+    } else {
+      setModalError('Please select or enter a valid date');
+    }
+  };
+
+  const handleModalClear = () => {
+    setModalMonth('');
+    setModalDay('');
+    setModalYear('');
+    setModalTextDate('');
+    setModalError('');
+  };
 
   // Calculate completion percentage for each form section
   const calculateSectionCompletion = (sectionKey, data) => {
@@ -1806,6 +1963,7 @@ function HRWizard() {
               isDarkMode={true}
               sex={formState.basic?.sex}
               formState={formState}
+              openDatePicker={openDatePicker}
             />
             <div className={`${styles.hrwizardNavBtns} ${styles.jbrNavButtons}`}>
               {!isEditMode && !isCopyMode && (
@@ -1989,6 +2147,138 @@ function HRWizard() {
                 onClick={confirmClearFormData}
               >
                 Clear Form
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Centralized Date Picker Modal */}
+      {isDateModalOpen && (
+        <div className={styles.datePickerOverlay} onClick={closeDateModal}>
+          <div className={styles.datePickerModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.datePickerHeader}>
+              <h3>📅 Select Date</h3>
+              <button className={styles.datePickerCloseBtn} onClick={closeDateModal}>
+                ✕
+              </button>
+            </div>
+            <div className={styles.datePickerContent}>
+              <div className={styles.dateSelectionGrid}>
+                <div className={styles.dateSelectGroup}>
+                  <label className={styles.dateLabel}>Month</label>
+                  <select
+                    className={styles.dateSelect}
+                    value={modalMonth}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setModalMonth(value);
+                      setModalError('');
+                      const maxDays = getDaysInMonth(value, modalYear);
+                      if (modalDay && parseInt(modalDay) > maxDays) {
+                        setModalDay('');
+                      }
+                      // Update text date field
+                      if (value && modalDay && modalYear) {
+                        const m = value.padStart(2, '0');
+                        const d = modalDay.padStart(2, '0');
+                        setModalTextDate(`${m}/${d}/${modalYear}`);
+                      }
+                    }}
+                  >
+                    <option value="">Month</option>
+                    {months.slice(1).map(month => (
+                      <option key={month.value} value={month.value}>{month.label}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className={styles.dateSelectGroup}>
+                  <label className={styles.dateLabel}>Day</label>
+                  <select
+                    className={styles.dateSelect}
+                    value={modalDay}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setModalDay(value);
+                      setModalError('');
+                      // Update text date field
+                      if (modalMonth && value && modalYear) {
+                        const m = modalMonth.padStart(2, '0');
+                        const d = value.padStart(2, '0');
+                        setModalTextDate(`${m}/${d}/${modalYear}`);
+                      }
+                    }}
+                    disabled={!modalMonth}
+                  >
+                    <option value="">Day</option>
+                    {Array.from({ length: getDaysInMonth(modalMonth, modalYear) }, (_, i) => (
+                      <option key={i + 1} value={String(i + 1).padStart(2, '0')}>{i + 1}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className={styles.dateSelectGroup}>
+                  <label className={styles.dateLabel}>Year</label>
+                  <select
+                    className={styles.dateSelect}
+                    value={modalYear}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setModalYear(value);
+                      setModalError('');
+                      const maxDays = getDaysInMonth(modalMonth, value);
+                      if (modalDay && parseInt(modalDay) > maxDays) {
+                        setModalDay('');
+                      }
+                      // Update text date field
+                      if (modalMonth && modalDay && value) {
+                        const m = modalMonth.padStart(2, '0');
+                        const d = modalDay.padStart(2, '0');
+                        setModalTextDate(`${m}/${d}/${value}`);
+                      }
+                    }}
+                  >
+                    <option value="">Year</option>
+                    {Array.from({ length: 100 }, (_, i) => {
+                      const year = new Date().getFullYear() - i;
+                      return <option key={year} value={year}>{year}</option>;
+                    })}
+                  </select>
+                </div>
+              </div>
+
+              <div className={styles.modalRow}>
+                <div className={styles.modalField} style={{ flex: 1 }}>
+                  <label>Type Date (mm/dd/yyyy)</label>
+                  <input
+                    type="text"
+                    placeholder="mm/dd/yyyy"
+                    value={modalTextDate}
+                    onChange={handleModalTextDateChange}
+                  />
+                  {modalError && (
+                    <div className={styles.modalError}>{modalError}</div>
+                  )}
+                  {!modalError && modalMonth && modalDay && modalYear && (
+                    <div className={styles.modalHelper}>
+                      📋 Select from dropdowns or type the date directly
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+            <div className={styles.datePickerActions}>
+              <button
+                className={styles.datePickerClearBtn}
+                onClick={handleModalClear}
+              >
+                Cancel
+              </button>
+              <button
+                className={styles.datePickerConfirmBtn}
+                onClick={handleModalApply}
+                disabled={!modalMonth || !modalDay || !modalYear}
+              >
+                Apply
               </button>
             </div>
           </div>

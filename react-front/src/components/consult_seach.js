@@ -255,10 +255,31 @@ function ConsultSearch() {
   const confirmSelection = () => {
     if (!selectedPDLForConfirm) return;
     
-    // Store the selected PDL data for use in consultation
-    localStorage.setItem('selectedPDL', JSON.stringify(selectedPDLForConfirm));
+    console.log('=== PDL Confirmation Debug ===');
+    console.log('selectedPDLForConfirm:', selectedPDLForConfirm);
+    console.log('photo_2x2 field:', selectedPDLForConfirm.photo_2x2);
+    console.log('All keys:', Object.keys(selectedPDLForConfirm));
     
-    console.log('PDL selected and stored:', selectedPDLForConfirm);
+    // Format PDL data with proper structure including photo
+    const pdlDataForStorage = {
+      id: selectedPDLForConfirm.id,
+      fullName: `${selectedPDLForConfirm.first_name || ''} ${selectedPDLForConfirm.middle_name || ''} ${selectedPDLForConfirm.last_name || ''}`.trim(),
+      alsoKnownAs: selectedPDLForConfirm.alias_nickname || selectedPDLForConfirm.aka || '',
+      age: selectedPDLForConfirm.age || calculateAge(selectedPDLForConfirm.date_of_birth),
+      currentCell: selectedPDLForConfirm.cell_no || selectedPDLForConfirm.cell?.cell_no || 'Unassigned',
+      photo: selectedPDLForConfirm.photo_of_pdl || null
+    };
+    
+    // Store the formatted PDL data for use in consultation
+    localStorage.setItem('selectedPDL', JSON.stringify(pdlDataForStorage));
+    
+    console.log('=== PDL Photo Debug ===');
+    console.log('Photo field from API (photo_of_pdl):', selectedPDLForConfirm.photo_of_pdl);
+    console.log('Full photo URL:', pdlDataForStorage.photo);
+    console.log('Complete PDL data for storage:', pdlDataForStorage);
+    
+    // Update the displayed selected PDL
+    setSelectedPDL(pdlDataForStorage);
     
     // Close modal and show success
     setShowConfirmModal(false);
@@ -418,11 +439,35 @@ function ConsultSearch() {
                       <span className={styles.selectedPdlValue}>{selectedPDL.currentCell || 'Unassigned'}</span>
                     </div>
                   </div>
-                  {selectedPDL.photo && (
-                    <div className={styles.selectedPdlPhoto}>
-                      <img src={selectedPDL.photo} alt={selectedPDL.fullName} />
-                    </div>
-                  )}
+                  <div className={styles.selectedPdlPhoto}>
+                    {selectedPDL.photo ? (
+                      <>
+                        <img 
+                          src={`/api/storage/${selectedPDL.photo}`} 
+                          alt={selectedPDL.fullName}
+                          onError={(e) => {
+                            e.target.style.display = 'none';
+                            e.target.nextSibling.style.display = 'flex';
+                          }}
+                        />
+                        <div className={styles.photoPlaceholder} style={{display: 'none'}}>
+                          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                          </svg>
+                          <span>No Photo</span>
+                        </div>
+                      </>
+                    ) : (
+                      <div className={styles.photoPlaceholder}>
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                          </svg>
+                          <span>No Photo</span>
+                        </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

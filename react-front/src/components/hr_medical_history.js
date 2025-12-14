@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import styles from '../css-isolated/hr_medical_history.module.css';
 
 function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = false }) {
-  // Active section state (1 = Present Health, 2 = Past Medical History, 3 = Family History)
+  // Active section state (1 = Present Health + Family History, 2 = Past Medical History)
   const [activeSection, setActiveSection] = useState(1);
 
   // Always provide all familyHistory keys, even if values is empty or missing fields
@@ -155,6 +155,67 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
             </div>
             )}
 
+            {/* Family History - Now on Page 1 */}
+            {activeSection === 1 && (
+            <div className={styles.formSection}>
+              <div className={styles.sectionHeader}>
+                <div className={styles.sectionIcon}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
+                    <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </div>
+                <h2 className={styles.sectionTitle}>Family History (1° degree)</h2>
+              </div>
+              <div className={styles.formGrid}>
+                <div className={styles.familyHistoryGrid}>
+                  {[
+                    { name: 'hypertension', label: 'Hypertension' },
+                    { name: 'stroke', label: 'Stroke' },
+                    { name: 'heartAttack', label: 'Heart Attack' },
+                    { name: 'diabetes', label: 'Diabetes' },
+                    { name: 'asthma', label: 'Asthma' },
+                    { name: 'kidneyDisease', label: 'Kidney Disease' },
+                    { name: 'cancer', label: 'Cancer' }
+                  ].map(condition => (
+                    <label key={condition.name} className={styles.familyHistoryOption}>
+                      <input
+                        type="checkbox"
+                        name={condition.name}
+                        checked={formData.familyHistory[condition.name]}
+                        onChange={handleInputChange}
+                        className={styles.familyHistoryCheckbox}
+                      />
+                      <span className={styles.familyHistoryLabel}>
+                        {condition.label}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+
+                <div className={styles.formRow}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Other Family History</label>
+                    <textarea
+                      name="otherFamilyHistory"
+                      value={formData.otherFamilyHistory}
+                      onChange={handleInputChange}
+                      className={styles.formTextarea}
+                      placeholder="Additional family history..."
+                    />
+                  </div>
+                  <div className={styles.formGroup}>
+                    {/* Empty for layout balance */}
+                  </div>
+                  <div className={styles.formGroup}>
+                    {/* Empty for layout balance */}
+                  </div>
+                </div>
+              </div>
+            </div>
+            )}
+
             {/* Section 2: Past Medical History */}
             {activeSection === 2 && (
             <div className={styles.formSection}>
@@ -175,13 +236,6 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                     onClick={() => setActiveSection(1)}
                   >
                     Back
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.toggleButton}
-                    onClick={() => setActiveSection(3)}
-                  >
-                    Next
                   </button>
                 </div>
               </div>
@@ -285,77 +339,6 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                       className={styles.formTextarea}
                       placeholder="Known allergies..."
                     />
-                  </div>
-                </div>
-              </div>
-            </div>
-            )}
-
-
-            {/* Section 3: Family History */}
-            {activeSection === 3 && (
-            <div className={styles.formSection}>
-              <div className={styles.sectionHeader}>
-                <div className={styles.sectionIcon}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
-                    <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                </div>
-                <h2 className={styles.sectionTitle}>Family History (1° degree)</h2>
-                <div className={styles.navigationButtons}>
-                  <button
-                    type="button"
-                    className={styles.backButton}
-                    onClick={() => setActiveSection(2)}
-                  >
-                    Back
-                  </button>
-                </div>
-              </div>
-              <div className={styles.formGrid}>
-                <div className={styles.familyHistoryGrid}>
-                  {[
-                    { name: 'hypertension', label: 'Hypertension' },
-                    { name: 'stroke', label: 'Stroke' },
-                    { name: 'heartAttack', label: 'Heart Attack' },
-                    { name: 'diabetes', label: 'Diabetes' },
-                    { name: 'asthma', label: 'Asthma' },
-                    { name: 'kidneyDisease', label: 'Kidney Disease' },
-                    { name: 'cancer', label: 'Cancer' }
-                  ].map(condition => (
-                    <label key={condition.name} className={styles.familyHistoryOption}>
-                      <input
-                        type="checkbox"
-                        name={condition.name}
-                        checked={formData.familyHistory[condition.name]}
-                        onChange={handleInputChange}
-                        className={styles.familyHistoryCheckbox}
-                      />
-                      <span className={styles.familyHistoryLabel}>
-                        {condition.label}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-
-                <div className={styles.formRow}>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Other Family History</label>
-                    <textarea
-                      name="otherFamilyHistory"
-                      value={formData.otherFamilyHistory}
-                      onChange={handleInputChange}
-                      className={styles.formTextarea}
-                      placeholder="Additional family history..."
-                    />
-                  </div>
-                  <div className={styles.formGroup}>
-                    {/* Empty for layout balance */}
-                  </div>
-                  <div className={styles.formGroup}>
-                    {/* Empty for layout balance */}
                   </div>
                 </div>
               </div>

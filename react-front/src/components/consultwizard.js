@@ -569,10 +569,13 @@ function ConsultWizard() {
       alsoKnownAs: selectedPDLForConfirm.alias_nickname || selectedPDLForConfirm.aka || '',
       age: calculateFormAge(selectedPDLForConfirm.date_of_birth),
       currentCell: selectedPDLForConfirm.cell_no || selectedPDLForConfirm.cell?.cell_no || 'Unassigned',
-      photo: selectedPDLForConfirm.photo_2x2 || null
+      photo: selectedPDLForConfirm.photo_of_pdl || null
     };
     
-    console.log('Storing PDL data to localStorage:', pdlDataForStorage);
+    console.log('=== PDL Photo Debug ===');
+    console.log('Photo field from API (photo_of_pdl):', selectedPDLForConfirm.photo_of_pdl);
+    console.log('Full photo URL:', pdlDataForStorage.photo);
+    console.log('Complete PDL data for storage:', pdlDataForStorage);
     localStorage.setItem('selectedPDL', JSON.stringify(pdlDataForStorage));
     
     // Update the selected PDL display state immediately
@@ -1300,11 +1303,35 @@ function ConsultWizard() {
                           <span className={styles.selectedPdlValue}>{selectedPDLDisplay.currentCell || 'Unassigned'}</span>
                         </div>
                       </div>
-                      {selectedPDLDisplay.photo && (
-                        <div className={styles.selectedPdlPhoto}>
-                          <img src={selectedPDLDisplay.photo} alt={selectedPDLDisplay.fullName} />
-                        </div>
-                      )}
+                      <div className={styles.selectedPdlPhoto}>
+                        {selectedPDLDisplay.photo ? (
+                          <>
+                            <img 
+                              src={`/api/storage/${selectedPDLDisplay.photo}`} 
+                              alt={selectedPDLDisplay.fullName}
+                              onError={(e) => {
+                                e.target.style.display = 'none';
+                                e.target.nextSibling.style.display = 'flex';
+                              }}
+                            />
+                            <div className={styles.photoPlaceholder} style={{display: 'none'}}>
+                              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                              </svg>
+                              <span>No Photo</span>
+                            </div>
+                          </>
+                        ) : (
+                          <div className={styles.photoPlaceholder}>
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                            </svg>
+                            <span>No Photo</span>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>

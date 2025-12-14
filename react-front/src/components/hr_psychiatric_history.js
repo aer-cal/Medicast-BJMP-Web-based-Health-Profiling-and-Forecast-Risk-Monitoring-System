@@ -2,105 +2,19 @@ import React, { useState } from 'react';
 // ...existing code...
 import styles from '../css-isolated/hr_psychiatric_history.module.css';
 
-function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex }) {
-  // Active section state (1 = Psychiatric History, 2 = ARV Treatment, 3 = OB/GYNE & Vaccines)
+function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex, openDatePicker }) {
+  // Active section state (1 = Psychiatric History, 2 = ARV Treatment + OB/GYNE & Vaccines)
   const [activeSection, setActiveSection] = useState(1);
 
-  // Helper functions for date handling
-  const months = [
-    { value: '', label: 'Month' },
-    { value: '01', label: 'January' },
-    { value: '02', label: 'February' },
-    { value: '03', label: 'March' },
-    { value: '04', label: 'April' },
-    { value: '05', label: 'May' },
-    { value: '06', label: 'June' },
-    { value: '07', label: 'July' },
-    { value: '08', label: 'August' },
-    { value: '09', label: 'September' },
-    { value: '10', label: 'October' },
-    { value: '11', label: 'November' },
-    { value: '12', label: 'December' }
-  ];
-
-  const getDaysInMonth = (month, year) => {
-    if (!month) return 31; // Default to 31 if no month selected
-    
-    const monthNum = parseInt(month);
-    
-    // Handle different months
-    if (monthNum === 2) { // February
-      if (!year) return 29; // Show 29 if no year selected yet
-      const yearNum = parseInt(year);
-      // Leap year calculation
-      if ((yearNum % 4 === 0 && yearNum % 100 !== 0) || (yearNum % 400 === 0)) {
-        return 29; // Leap year February
-      } else {
-        return 28; // Regular February
-      }
-    } else if ([4, 6, 9, 11].includes(monthNum)) { // April, June, September, November
-      return 30;
-    } else { // January, March, May, July, August, October, December
-      return 31;
-    }
-  };
-
-  const parseDate = (dateString) => {
-    if (!dateString) return { month: '', day: '', year: '' };
+  // Helper function to format date for display (MM/DD/YYYY)
+  const formatDateForDisplay = (dateString) => {
+    if (!dateString) return 'Select Date';
     const date = new Date(dateString);
-    if (isNaN(date.getTime())) return { month: '', day: '', year: '' };
-    return {
-      month: String(date.getMonth() + 1).padStart(2, '0'),
-      day: String(date.getDate()).padStart(2, '0'),
-      year: String(date.getFullYear())
-    };
-  };
-
-  const formatDate = (month, day, year) => {
-    if (!month || !day || !year) return '';
-    return `${year}-${month}-${day}`;
-  };
-
-  const handleDateChange = (field, type, value) => {
-    // Get current individual values, preserving existing ones
-    const currentMonth = formData[`${field}_month`] || parseDate(formData[field] || '').month;
-    const currentDay = formData[`${field}_day`] || parseDate(formData[field] || '').day;
-    const currentYear = formData[`${field}_year`] || parseDate(formData[field] || '').year;
-    
-    // Update only the specific part that changed
-    let newDate = {
-      month: type === 'month' ? value : currentMonth,
-      day: type === 'day' ? value : currentDay,
-      year: type === 'year' ? value : currentYear
-    };
-    
-    // If month or year changed, validate the day
-    if (type === 'month' || type === 'year') {
-      const maxDays = getDaysInMonth(newDate.month, newDate.year);
-      const currentDayNum = parseInt(newDate.day);
-      
-      // If current selected day exceeds the max days for the new month/year, reset day
-      if (newDate.day && currentDayNum > maxDays) {
-        newDate.day = '';
-      }
-    }
-    
-    // Create the new date string if we have all components, or empty string if not
-    let formattedDate = '';
-    if (newDate.month && newDate.day && newDate.year) {
-      formattedDate = formatDate(newDate.month, newDate.day, newDate.year);
-    }
-    
-    const updated = {
-      ...formData,
-      [field]: formattedDate,
-      [`${field}_month`]: newDate.month,
-      [`${field}_day`]: newDate.day,
-      [`${field}_year`]: newDate.year
-    };
-    
-    setFormData(updated);
-    if (onChange) onChange(updated);
+    if (isNaN(date.getTime())) return 'Select Date';
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${month}/${day}/${year}`;
   };
 
   const [formData, setFormData] = useState(values || {
@@ -227,41 +141,26 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex
                   </div>
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>When (MM/DD/YY)</label>
-                    <div className={styles.datePickerContainer}>
-                      <select 
-                        value={formData.consultationWhen_month || parseDate(formData.consultationWhen || '').month} 
-                        onChange={(e) => handleDateChange('consultationWhen', 'month', e.target.value)}
-                        className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={formData.consultationWithPsychiatrist !== 'Yes'}
-                      >
-                        {months.map(month => (
-                          <option key={month.value} value={month.value}>{month.label}</option>
-                        ))}
-                      </select>
-                      <select 
-                        value={formData.consultationWhen_day || parseDate(formData.consultationWhen || '').day} 
-                        onChange={(e) => handleDateChange('consultationWhen', 'day', e.target.value)}
-                        className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={formData.consultationWithPsychiatrist !== 'Yes'}
-                      >
-                        <option value="">Day</option>
-                        {Array.from({ length: getDaysInMonth(formData.consultationWhen_month || parseDate(formData.consultationWhen || '').month, formData.consultationWhen_year || parseDate(formData.consultationWhen || '').year) }, (_, i) => {
-                          const day = String(i + 1).padStart(2, '0');
-                          return <option key={day} value={day}>{i + 1}</option>;
-                        })}
-                      </select>
-                      <select 
-                        value={formData.consultationWhen_year || parseDate(formData.consultationWhen || '').year} 
-                        onChange={(e) => handleDateChange('consultationWhen', 'year', e.target.value)}
-                        className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={formData.consultationWithPsychiatrist !== 'Yes'}
-                      >
-                        <option value="">Year</option>
-                        {Array.from({ length: 50 }, (_, i) => {
-                          const year = new Date().getFullYear() - i;
-                          return <option key={year} value={year}>{year}</option>;
-                        })}
-                      </select>
+                    <div 
+                      className={styles.datePickerField}
+                      onClick={() => {
+                        if (formData.consultationWithPsychiatrist === 'Yes' && openDatePicker) {
+                          openDatePicker(formData.consultationWhen || '', (selectedDate) => {
+                            const updated = { ...formData, consultationWhen: selectedDate };
+                            setFormData(updated);
+                            if (onChange) onChange(updated);
+                          });
+                        }
+                      }}
+                      style={{ 
+                        opacity: formData.consultationWithPsychiatrist !== 'Yes' ? 0.5 : 1,
+                        cursor: formData.consultationWithPsychiatrist !== 'Yes' ? 'not-allowed' : 'pointer'
+                      }}
+                    >
+                      <span className={styles.datePickerIcon}>📅</span>
+                      <span className={formData.consultationWhen ? styles.datePickerValue : styles.datePickerPlaceholder}>
+                        {formatDateForDisplay(formData.consultationWhen)}
+                      </span>
                     </div>
                   </div>
                   <div className={styles.formGroup}>
@@ -301,41 +200,26 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex
                   </div>
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>When (MM/DD/YY)</label>
-                    <div className={styles.datePickerContainer}>
-                      <select 
-                        value={formData.confinementWhen_month || parseDate(formData.confinementWhen || '').month} 
-                        onChange={(e) => handleDateChange('confinementWhen', 'month', e.target.value)}
-                        className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={formData.confinementInPsychiatricFacility !== 'Yes'}
-                      >
-                        {months.map(month => (
-                          <option key={month.value} value={month.value}>{month.label}</option>
-                        ))}
-                      </select>
-                      <select 
-                        value={formData.confinementWhen_day || parseDate(formData.confinementWhen || '').day} 
-                        onChange={(e) => handleDateChange('confinementWhen', 'day', e.target.value)}
-                        className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={formData.confinementInPsychiatricFacility !== 'Yes'}
-                      >
-                        <option value="">Day</option>
-                        {Array.from({ length: getDaysInMonth(formData.confinementWhen_month || parseDate(formData.confinementWhen || '').month, formData.confinementWhen_year || parseDate(formData.confinementWhen || '').year) }, (_, i) => {
-                          const day = String(i + 1).padStart(2, '0');
-                          return <option key={day} value={day}>{i + 1}</option>;
-                        })}
-                      </select>
-                      <select 
-                        value={formData.confinementWhen_year || parseDate(formData.confinementWhen || '').year} 
-                        onChange={(e) => handleDateChange('confinementWhen', 'year', e.target.value)}
-                        className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={formData.confinementInPsychiatricFacility !== 'Yes'}
-                      >
-                        <option value="">Year</option>
-                        {Array.from({ length: 50 }, (_, i) => {
-                          const year = new Date().getFullYear() - i;
-                          return <option key={year} value={year}>{year}</option>;
-                        })}
-                      </select>
+                    <div 
+                      className={styles.datePickerField}
+                      onClick={() => {
+                        if (formData.confinementInPsychiatricFacility === 'Yes' && openDatePicker) {
+                          openDatePicker(formData.confinementWhen || '', (selectedDate) => {
+                            const updated = { ...formData, confinementWhen: selectedDate };
+                            setFormData(updated);
+                            if (onChange) onChange(updated);
+                          });
+                        }
+                      }}
+                      style={{ 
+                        opacity: formData.confinementInPsychiatricFacility !== 'Yes' ? 0.5 : 1,
+                        cursor: formData.confinementInPsychiatricFacility !== 'Yes' ? 'not-allowed' : 'pointer'
+                      }}
+                    >
+                      <span className={styles.datePickerIcon}>📅</span>
+                      <span className={formData.confinementWhen ? styles.datePickerValue : styles.datePickerPlaceholder}>
+                        {formatDateForDisplay(formData.confinementWhen)}
+                      </span>
                     </div>
                   </div>
                   <div className={styles.formGroup}>
@@ -377,7 +261,8 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex
 
             {/* Section 2: ARV Treatment */}
             {activeSection === 2 && (
-              <div className={styles.formSection}>
+            <>
+            <div className={styles.formSection}>
                 <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -392,13 +277,6 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex
                     onClick={() => setActiveSection(1)}
                   >
                     Back
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.toggleButton}
-                    onClick={() => setActiveSection(3)}
-                  >
-                    Next
                   </button>
                 </div>
               </div>
@@ -424,41 +302,26 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex
                   </div>
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>From (MM/DD/YY)</label>
-                    <div className={styles.datePickerContainer}>
-                      <select 
-                        value={formData.arvTreatmentFrom_month || parseDate(formData.arvTreatmentFrom || '').month} 
-                        onChange={(e) => handleDateChange('arvTreatmentFrom', 'month', e.target.value)}
-                        className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={formData.arvTreatment !== 'Yes'}
-                      >
-                        {months.map(month => (
-                          <option key={month.value} value={month.value}>{month.label}</option>
-                        ))}
-                      </select>
-                      <select 
-                        value={formData.arvTreatmentFrom_day || parseDate(formData.arvTreatmentFrom || '').day} 
-                        onChange={(e) => handleDateChange('arvTreatmentFrom', 'day', e.target.value)}
-                        className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={formData.arvTreatment !== 'Yes'}
-                      >
-                        <option value="">Day</option>
-                        {Array.from({ length: getDaysInMonth(formData.arvTreatmentFrom_month || parseDate(formData.arvTreatmentFrom || '').month, formData.arvTreatmentFrom_year || parseDate(formData.arvTreatmentFrom || '').year) }, (_, i) => {
-                          const day = String(i + 1).padStart(2, '0');
-                          return <option key={day} value={day}>{i + 1}</option>;
-                        })}
-                      </select>
-                      <select 
-                        value={formData.arvTreatmentFrom_year || parseDate(formData.arvTreatmentFrom || '').year} 
-                        onChange={(e) => handleDateChange('arvTreatmentFrom', 'year', e.target.value)}
-                        className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={formData.arvTreatment !== 'Yes'}
-                      >
-                        <option value="">Year</option>
-                        {Array.from({ length: 50 }, (_, i) => {
-                          const year = new Date().getFullYear() - i;
-                          return <option key={year} value={year}>{year}</option>;
-                        })}
-                      </select>
+                    <div 
+                      className={styles.datePickerField}
+                      onClick={() => {
+                        if (formData.arvTreatment === 'Yes' && openDatePicker) {
+                          openDatePicker(formData.arvTreatmentFrom || '', (selectedDate) => {
+                            const updated = { ...formData, arvTreatmentFrom: selectedDate };
+                            setFormData(updated);
+                            if (onChange) onChange(updated);
+                          });
+                        }
+                      }}
+                      style={{ 
+                        opacity: formData.arvTreatment !== 'Yes' ? 0.5 : 1,
+                        cursor: formData.arvTreatment !== 'Yes' ? 'not-allowed' : 'pointer'
+                      }}
+                    >
+                      <span className={styles.datePickerIcon}>📅</span>
+                      <span className={formData.arvTreatmentFrom ? styles.datePickerValue : styles.datePickerPlaceholder}>
+                        {formatDateForDisplay(formData.arvTreatmentFrom)}
+                      </span>
                     </div>
                   </div>
                   <div className={styles.formGroup}>
@@ -477,11 +340,9 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex
                 </div>
               </div>
             </div>
-            )}
 
-              {/* Section 3: OB/GYNE History & Vaccines */}
-              {activeSection === 3 && (
-              <div className={`${styles.formSection} ${isObGyneDisabled ? styles.disabledSection : ''}`}>
+            {/* Section 3: OB/GYNE History & Vaccines - Now on Page 2 */}
+            <div className={`${styles.formSection} ${isObGyneDisabled ? styles.disabledSection : ''}`}>
               <div className={styles.sectionHeader}>
                 <div className={styles.sectionIcon}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -489,15 +350,6 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>OB/GYNE History & Vaccines</h2>
-                <div className={styles.navigationButtons}>
-                  <button
-                    type="button"
-                    className={styles.backButton}
-                    onClick={() => setActiveSection(2)}
-                  >
-                    Back
-                  </button>
-                </div>
               </div>
               <div className={styles.formGrid}>
                 {/* Compact Layout */}
@@ -523,41 +375,26 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex
                   </div>
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>LMP (MM/DD/YY)</label>
-                    <div className={styles.datePickerContainer}>
-                      <select 
-                        value={formData.lmp_month || parseDate(formData.lmp || '').month} 
-                        onChange={(e) => handleDateChange('lmp', 'month', e.target.value)}
-                        className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={isObGyneDisabled || formData.obGyneApplicable !== 'Yes'}
-                      >
-                        {months.map(month => (
-                          <option key={month.value} value={month.value}>{month.label}</option>
-                        ))}
-                      </select>
-                      <select 
-                        value={formData.lmp_day || parseDate(formData.lmp || '').day} 
-                        onChange={(e) => handleDateChange('lmp', 'day', e.target.value)}
-                        className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={isObGyneDisabled || formData.obGyneApplicable !== 'Yes'}
-                      >
-                        <option value="">Day</option>
-                        {Array.from({ length: getDaysInMonth(formData.lmp_month || parseDate(formData.lmp || '').month, formData.lmp_year || parseDate(formData.lmp || '').year) }, (_, i) => {
-                          const day = String(i + 1).padStart(2, '0');
-                          return <option key={day} value={day}>{i + 1}</option>;
-                        })}
-                      </select>
-                      <select 
-                        value={formData.lmp_year || parseDate(formData.lmp || '').year} 
-                        onChange={(e) => handleDateChange('lmp', 'year', e.target.value)}
-                        className={`${styles.formInput} ${styles.dateSelect}`}
-                        disabled={isObGyneDisabled || formData.obGyneApplicable !== 'Yes'}
-                      >
-                        <option value="">Year</option>
-                        {Array.from({ length: 30 }, (_, i) => {
-                          const year = new Date().getFullYear() - i;
-                          return <option key={year} value={year}>{year}</option>;
-                        })}
-                      </select>
+                    <div 
+                      className={styles.datePickerField}
+                      onClick={() => {
+                        if (!isObGyneDisabled && formData.obGyneApplicable === 'Yes' && openDatePicker) {
+                          openDatePicker(formData.lmp || '', (selectedDate) => {
+                            const updated = { ...formData, lmp: selectedDate };
+                            setFormData(updated);
+                            if (onChange) onChange(updated);
+                          });
+                        }
+                      }}
+                      style={{ 
+                        opacity: (isObGyneDisabled || formData.obGyneApplicable !== 'Yes') ? 0.5 : 1,
+                        cursor: (isObGyneDisabled || formData.obGyneApplicable !== 'Yes') ? 'not-allowed' : 'pointer'
+                      }}
+                    >
+                      <span className={styles.datePickerIcon}>📅</span>
+                      <span className={formData.lmp ? styles.datePickerValue : styles.datePickerPlaceholder}>
+                        {formatDateForDisplay(formData.lmp)}
+                      </span>
                     </div>
                   </div>
                   <div className={styles.formGroup}>
@@ -606,8 +443,9 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex
                   </div>
                 </div>
               </div>
-              </div>
-              )}
+            </div>
+            </>
+            )}
 
         </form>
   );
