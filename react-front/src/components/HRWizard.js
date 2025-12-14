@@ -321,18 +321,15 @@ function HRWizard() {
         drugsAgeAtOnset: data.hr_a_drugs_history?.drugs_age_at_onset || '',
         injectingDrugs: data.hr_a_drugs_history?.injecting_drugs === 1 ? 'Yes' : data.hr_a_drugs_history?.injecting_drugs === 0 ? 'No' : '',
         multipleDrugsAtOnce: data.hr_a_drugs_history?.use_more_than_one_drugs === 1 ? 'Yes' : data.hr_a_drugs_history?.use_more_than_one_drugs === 0 ? 'No' : '',
-        primaryUse: {
-          frequency: data.hr_a_drugs_history?.pri_frequency || '',
-          lastIntake: data.hr_a_drugs_history?.pri_last_intake || ''
-        },
-        secondaryUse: {
-          frequency: data.hr_a_drugs_history?.sec_frequency || '',
-          lastIntake: data.hr_a_drugs_history?.sec_last_intake || ''
-        },
-        otherUse: {
-          frequency: data.hr_a_drugs_history?.oth_frequency || '',
-          lastIntake: data.hr_a_drugs_history?.oth_last_intake || ''
-        }
+        primary_use: data.hr_a_drugs_history?.primary_use || '',
+        pri_frequency: data.hr_a_drugs_history?.pri_frequency || '',
+        pri_last_intake: data.hr_a_drugs_history?.pri_last_intake || '',
+        secondary_use: data.hr_a_drugs_history?.secondary_use || '',
+        sec_frequency: data.hr_a_drugs_history?.sec_frequency || '',
+        sec_last_intake: data.hr_a_drugs_history?.sec_last_intake || '',
+        other_use: data.hr_a_drugs_history?.other_use || '',
+        oth_frequency: data.hr_a_drugs_history?.oth_frequency || '',
+        oth_last_intake: data.hr_a_drugs_history?.oth_last_intake || ''
       },
       physical: isCopyMode ? {
         vitals: {
@@ -827,9 +824,9 @@ function HRWizard() {
             if (data.multipleDrugsAtOnce?.trim()) {
               drugsCompleted++;
               if (data.multipleDrugsAtOnce === 'Yes') {
-                drugsTotal += 2; // primaryUse frequency and lastIntake
-                if (data.primaryUse?.frequency?.trim()) drugsCompleted++;
-                if (data.primaryUse?.lastIntake?.trim()) drugsCompleted++;
+                drugsTotal += 2; // primary_use frequency and lastIntake
+                if (data.pri_frequency?.trim()) drugsCompleted++;
+                if (data.pri_last_intake?.trim()) drugsCompleted++;
               }
             }
           }
@@ -1044,8 +1041,8 @@ function HRWizard() {
           
           // Only require drug use details if user uses multiple drugs at once
           if (data.multipleDrugsAtOnce === 'Yes') {
-            if (!data.primaryUse?.frequency?.trim()) missing.push({ field: 'Primary Use Frequency' });
-            if (!data.primaryUse?.lastIntake?.trim()) missing.push({ field: 'Primary Use Last Intake' });
+            if (!data.pri_frequency?.trim()) missing.push({ field: 'Primary Use Frequency' });
+            if (!data.pri_last_intake?.trim()) missing.push({ field: 'Primary Use Last Intake' });
           }
         }
         break;
@@ -1343,15 +1340,15 @@ function HRWizard() {
       drugs_age_at_onset: convertToString(data.drugsAgeAtOnset),
       injecting_drugs: convertToBool(data.injectingDrugs),
       use_more_than_one_drugs: convertToBool(data.multipleDrugsAtOnce),
-      primary_use: convertToString(data.primaryUse?.frequency), // Set primary_use based on frequency availability
-      pri_frequency: convertToString(data.primaryUse?.frequency),
-      pri_last_intake: convertToString(data.primaryUse?.lastIntake),
-      secondary_use: convertToString(data.secondaryUse?.frequency), // Set secondary_use based on frequency availability
-      sec_frequency: convertToString(data.secondaryUse?.frequency),
-      sec_last_intake: convertToString(data.secondaryUse?.lastIntake),
-      other_use: convertToString(data.otherUse?.frequency), // Set other_use based on frequency availability
-      oth_frequency: convertToString(data.otherUse?.frequency),
-      oth_last_intake: convertToString(data.otherUse?.lastIntake),
+      primary_use: convertToString(data.primary_use),
+      pri_frequency: convertToString(data.pri_frequency),
+      pri_last_intake: convertToString(data.pri_last_intake),
+      secondary_use: convertToString(data.secondary_use),
+      sec_frequency: convertToString(data.sec_frequency),
+      sec_last_intake: convertToString(data.sec_last_intake),
+      other_use: convertToString(data.other_use),
+      oth_frequency: convertToString(data.oth_frequency),
+      oth_last_intake: convertToString(data.oth_last_intake),
     };
   };
 

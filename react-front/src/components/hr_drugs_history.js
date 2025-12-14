@@ -19,9 +19,15 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
     drugsAgeAtOnset: '',
     injectingDrugs: '',
     multipleDrugsAtOnce: '',
-    primaryUse: { frequency: '', lastIntake: '' },
-    secondaryUse: { frequency: '', lastIntake: '' },
-    otherUse: { frequency: '', lastIntake: '' }
+    primary_use: '',
+    pri_frequency: '',
+    pri_last_intake: '',
+    secondary_use: '',
+    sec_frequency: '',
+    sec_last_intake: '',
+    other_use: '',
+    oth_frequency: '',
+    oth_last_intake: ''
   };
   const formData = { ...defaultFormData, ...values };
 
@@ -52,31 +58,32 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
         drugsAgeAtOnset: '',
         injectingDrugs: '',
         multipleDrugsAtOnce: '',
-        primaryUse: { frequency: '', lastIntake: '' },
-        secondaryUse: { frequency: '', lastIntake: '' },
-        otherUse: { frequency: '', lastIntake: '' }
+        primary_use: '',
+        pri_frequency: '',
+        pri_last_intake: '',
+        secondary_use: '',
+        sec_frequency: '',
+        sec_last_intake: '',
+        other_use: '',
+        oth_frequency: '',
+        oth_last_intake: ''
       };
     }
     // Clear drug use details if user selects 'No' for multiple drugs at once
     if (name === 'multipleDrugsAtOnce' && value === 'No') {
       updated = {
         ...updated,
-        primaryUse: { frequency: '', lastIntake: '' },
-        secondaryUse: { frequency: '', lastIntake: '' },
-        otherUse: { frequency: '', lastIntake: '' }
+        primary_use: '',
+        pri_frequency: '',
+        pri_last_intake: '',
+        secondary_use: '',
+        sec_frequency: '',
+        sec_last_intake: '',
+        other_use: '',
+        oth_frequency: '',
+        oth_last_intake: ''
       };
     }
-    onChange && onChange(updated);
-  };
-
-  const handleDrugUseChange = (drugType, field, value) => {
-    const updated = {
-      ...formData,
-      [drugType]: {
-        ...formData[drugType],
-        [field]: value
-      }
-    };
     onChange && onChange(updated);
   };
 
@@ -375,19 +382,32 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                       </div>
                       {/* Table Rows */}
                       {[
-                        { key: 'primaryUse', label: 'Primary' },
-                        { key: 'secondaryUse', label: 'Secondary' },
-                        { key: 'otherUse', label: 'Other' }
+                        { label: 'Primary', useField: 'primary_use', freqField: 'pri_frequency', intakeField: 'pri_last_intake' },
+                        { label: 'Secondary', useField: 'secondary_use', freqField: 'sec_frequency', intakeField: 'sec_last_intake' },
+                        { label: 'Other', useField: 'other_use', freqField: 'oth_frequency', intakeField: 'oth_last_intake' }
                       ].map((drugType, index) => (
-                        <div key={drugType.key} className={`${styles.drugTableRow} ${index < 2 ? styles.drugTableRowBorder : ''}`}>
-                          <div className={`${styles.drugTableCell} ${styles.drugTableLabelCell}`}>
-                            {drugType.label}
+                        <div key={drugType.label} className={`${styles.drugTableRow} ${index < 2 ? styles.drugTableRowBorder : ''}`}>
+                          <div className={`${styles.drugTableCell} ${styles.drugTableInputCell}`}>
+                            <input
+                              type="text"
+                              value={formData[drugType.useField]}
+                              onChange={(e) => {
+                                const updated = { ...formData, [drugType.useField]: e.target.value };
+                                onChange && onChange(updated);
+                              }}
+                              className={styles.drugsTableInput}
+                              placeholder={drugType.label}
+                              disabled={formData.useOfIllicitDrugs !== 'Yes' || formData.multipleDrugsAtOnce !== 'Yes'}
+                            />
                           </div>
                           <div className={`${styles.drugTableCell} ${styles.drugTableInputCell}`}>
                             <input
                               type="text"
-                              value={formData[drugType.key].frequency}
-                              onChange={(e) => handleDrugUseChange(drugType.key, 'frequency', e.target.value)}
+                              value={formData[drugType.freqField]}
+                              onChange={(e) => {
+                                const updated = { ...formData, [drugType.freqField]: e.target.value };
+                                onChange && onChange(updated);
+                              }}
                               className={styles.drugsTableInput}
                               placeholder="Frequency"
                               disabled={formData.useOfIllicitDrugs !== 'Yes' || formData.multipleDrugsAtOnce !== 'Yes'}
@@ -396,8 +416,11 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                           <div className={`${styles.drugTableCell} ${styles.drugTableInputCell} ${styles.drugTableLastCell}`}>
                             <input
                               type="text"
-                              value={formData[drugType.key].lastIntake}
-                              onChange={(e) => handleDrugUseChange(drugType.key, 'lastIntake', e.target.value)}
+                              value={formData[drugType.intakeField]}
+                              onChange={(e) => {
+                                const updated = { ...formData, [drugType.intakeField]: e.target.value };
+                                onChange && onChange(updated);
+                              }}
                               className={styles.drugsTableInput}
                               placeholder="Last intake"
                               disabled={formData.useOfIllicitDrugs !== 'Yes' || formData.multipleDrugsAtOnce !== 'Yes'}

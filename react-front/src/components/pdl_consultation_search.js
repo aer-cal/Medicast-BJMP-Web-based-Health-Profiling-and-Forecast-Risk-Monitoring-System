@@ -1250,7 +1250,10 @@ function PdlConsultationSearch() {
                   />
                 </div>
               </div>
+            </div>
 
+            {/* Second Row - Date Filter Fields */}
+            <div className={styles.searchFormGrid} style={{ marginTop: '1.5rem' }}>
               {/* Date Range Mode Selector */}
               <div className={styles.inputGroup}>
                 <div className={styles.inputIcon}>
