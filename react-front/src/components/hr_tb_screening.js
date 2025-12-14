@@ -266,7 +266,13 @@ function TBScreening({ values = {}, onChange, isDarkMode = false, formState }) {
                       <label className={styles.radioOption}><input type="radio" name="remarks" checked={remarks.presumptiveDRTB} onChange={() => onChange({ ...values, remarks: { presumptiveTB: false, presumptiveDRTB: true, notTB: false, ongoing: false, other: false, otherText: '' } })} className={styles.radioInput} /> Presumptive DR-TB</label>
                       <label className={styles.radioOption}><input type="radio" name="remarks" checked={remarks.notTB} onChange={() => onChange({ ...values, remarks: { presumptiveTB: false, presumptiveDRTB: false, notTB: true, ongoing: false, other: false, otherText: '' } })} className={styles.radioInput} /> Not TB</label>
                       <label className={styles.radioOption}><input type="radio" name="remarks" checked={remarks.ongoing} onChange={() => onChange({ ...values, remarks: { presumptiveTB: false, presumptiveDRTB: false, notTB: false, ongoing: true, other: false, otherText: '' } })} className={styles.radioInput} /> On-going TB treatment <span className={styles.tbNote}>(Ask for NTP Referral Form)</span></label>
-                      <label className={styles.radioOption}><input type="radio" name="remarks" checked={remarks.other} onChange={() => onChange({ ...values, remarks: { presumptiveTB: false, presumptiveDRTB: false, notTB: false, ongoing: false, other: true, otherText: remarks.otherText } })} className={styles.radioInput} /> Other follow-up, specify: <input type="text" className={styles.formInput} value={remarks.otherText} onChange={e => handleRemarks('otherText', e.target.value)} disabled={!remarks.other} placeholder="Specify other follow-up" /></label>
+                      <div className={styles.radioOptionWithInput}>
+                        <label className={styles.radioOption}>
+                          <input type="radio" name="remarks" checked={remarks.other} onChange={() => onChange({ ...values, remarks: { presumptiveTB: false, presumptiveDRTB: false, notTB: false, ongoing: false, other: true, otherText: remarks.otherText } })} className={styles.radioInput} /> 
+                          Other follow-up, specify:
+                        </label>
+                        <input type="text" className={styles.formInput} style={{marginLeft: '1.7rem', marginTop: '0.25rem', width: 'calc(100% - 1.7rem)'}} value={remarks.otherText} onChange={e => handleRemarks('otherText', e.target.value)} disabled={!remarks.other} placeholder="Specify other follow-up" />
+                      </div>
                     </div>
                   </div>
                   <div className={styles.formGroup}>

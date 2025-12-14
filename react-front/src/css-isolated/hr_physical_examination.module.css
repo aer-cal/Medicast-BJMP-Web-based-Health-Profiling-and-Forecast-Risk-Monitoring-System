@@ -341,6 +341,20 @@ input[type=number] {
   align-items: center;
   gap: 0.25rem;
   margin-bottom: 0.25rem;
+  position: relative;
+  padding-left: 0.75rem;
+}
+
+.formLabel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, #60a5fa, #3b82f6);
+  border-radius: 1px;
 }
 
 .formInput,
@@ -448,7 +462,7 @@ input[type=number] {
   background: rgba(30, 41, 59, 0.8);
   border-radius: 0.5rem 0.5rem 0 0;
   padding: 6px 16px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   position: sticky;
   top: 0;
   z-index: 1;
@@ -459,7 +473,7 @@ input[type=number] {
   align-items: flex-start;
   padding: 4px 16px;
   border-bottom: 1px solid rgba(71, 85, 105, 0.2);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 
 .checklistOtherRow {
@@ -472,7 +486,7 @@ input[type=number] {
   padding: 0.5rem 0.75rem;
   border: 1px solid rgba(71, 85, 105, 0.5);
   border-radius: 0.375rem;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   background: rgba(15, 23, 42, 0.8);
   color: #e2e8f0;
   font-weight: 400;
@@ -502,7 +516,7 @@ input[type=number] {
 
 .checklistNote {
   color: #94a3b8;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-style: italic;
   margin-left: 4px;
 }
