@@ -197,7 +197,13 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                           <div className={styles.imageOverlay}>
                             <div className={styles.overlayText}>Click to Edit</div>
                           </div>
-                          {bodyMarks.front.map(mark => (
+                          {bodyMarks.front.map((mark, index) => {
+                            // Count how many marks of the same type appear before this one
+                            const markTypeCount = bodyMarks.front
+                              .slice(0, index)
+                              .filter(m => m.type === mark.type).length + 1;
+                            
+                            return (
                             <div
                               key={mark.id}
                               className={styles.markIndicator}
@@ -206,8 +212,22 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                                 top: `${mark.y}%`,
                                 backgroundColor: getMarkColor(mark.type)
                               }}
-                            />
-                          ))}
+                            >
+                              <span style={{
+                                position: 'absolute',
+                                top: '50%',
+                                left: '50%',
+                                transform: 'translate(-50%, -50%)',
+                                color: 'white',
+                                fontWeight: 'bold',
+                                fontSize: '10px',
+                                pointerEvents: 'none'
+                              }}>
+                                {markTypeCount}
+                              </span>
+                            </div>
+                            );
+                          })}
                         </div>
                         <div className={styles.tbImageLabel}>Front ({bodyMarks.front.length})</div>
                       </div>
@@ -217,7 +237,13 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                           <div className={styles.imageOverlay}>
                             <div className={styles.overlayText}>Click to Edit</div>
                           </div>
-                          {bodyMarks.back.map(mark => (
+                          {bodyMarks.back.map((mark, index) => {
+                            // Count how many marks of the same type appear before this one
+                            const markTypeCount = bodyMarks.back
+                              .slice(0, index)
+                              .filter(m => m.type === mark.type).length + 1;
+                            
+                            return (
                             <div
                               key={mark.id}
                               className={styles.markIndicator}
@@ -226,8 +252,22 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                                 top: `${mark.y}%`,
                                 backgroundColor: getMarkColor(mark.type)
                               }}
-                            />
-                          ))}
+                            >
+                              <span style={{
+                                position: 'absolute',
+                                top: '50%',
+                                left: '50%',
+                                transform: 'translate(-50%, -50%)',
+                                color: 'white',
+                                fontWeight: 'bold',
+                                fontSize: '10px',
+                                pointerEvents: 'none'
+                              }}>
+                                {markTypeCount}
+                              </span>
+                            </div>
+                            );
+                          })}
                         </div>
                         <div className={styles.tbImageLabel}>Back ({bodyMarks.back.length})</div>
                       </div>
@@ -478,7 +518,13 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                           onClick={handleBodyImageClick}
                         />
                         {/* Render marks */}
-                        {bodyMarks[activeBodyType].map(mark => (
+                        {bodyMarks[activeBodyType].map((mark, index) => {
+                          // Count how many marks of the same type appear before this one
+                          const markTypeCount = bodyMarks[activeBodyType]
+                            .slice(0, index)
+                            .filter(m => m.type === mark.type).length + 1;
+                          
+                          return (
                           <div
                             key={mark.id}
                             className={styles.bodyMark}
@@ -487,13 +533,27 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                               top: `${mark.y}%`,
                               backgroundColor: getMarkColor(mark.type)
                             }}
-                            title={`${mark.type}${mark.description ? ': ' + mark.description : ''}`}
+                            title={`${mark.type} ${markTypeCount}${mark.description ? ': ' + mark.description : ''}`}
                             onClick={(e) => {
                               e.stopPropagation();
                               handleRemoveMark(mark.id);
                             }}
-                          />
-                        ))}
+                          >
+                            <span style={{
+                              position: 'absolute',
+                              top: '50%',
+                              left: '50%',
+                              transform: 'translate(-50%, -50%)',
+                              color: 'white',
+                              fontWeight: 'bold',
+                              fontSize: '12px',
+                              pointerEvents: 'none'
+                            }}>
+                              {markTypeCount}
+                            </span>
+                          </div>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
@@ -504,7 +564,13 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                       <div className={styles.marksList}>
                         <h4 className={styles.marksListTitle}>Current Marks ({bodyMarks[activeBodyType].length})</h4>
                         <div className={styles.marksListContent}>
-                          {bodyMarks[activeBodyType].map((mark, index) => (
+                          {bodyMarks[activeBodyType].map((mark, index) => {
+                            // Count how many marks of the same type appear before this one
+                            const markTypeCount = bodyMarks[activeBodyType]
+                              .slice(0, index)
+                              .filter(m => m.type === mark.type).length + 1;
+                            
+                            return (
                             <div key={mark.id} className={styles.markItem}>
                               <div className={styles.markInfo}>
                                 <span 
@@ -512,7 +578,7 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                                   style={{ backgroundColor: getMarkColor(mark.type) }}
                                 />
                                 <span className={styles.markType}>
-                                  {markTypes.find(t => t.key === mark.type)?.label}
+                                  {markTypes.find(t => t.key === mark.type)?.label} {markTypeCount}
                                 </span>
                                 <span className={styles.markPosition}>
                                   ({Math.round(mark.x)}%, {Math.round(mark.y)}%)
@@ -534,7 +600,8 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                                 className={styles.markDescriptionInput}
                               />
                             </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       </div>
                     ) : (

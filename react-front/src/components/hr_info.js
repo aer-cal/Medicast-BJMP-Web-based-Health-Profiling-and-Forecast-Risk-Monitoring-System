@@ -13,6 +13,11 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
   const [selectedRegionCode, setSelectedRegionCode] = React.useState('');
   const [selectedProvinceCode, setSelectedProvinceCode] = React.useState('');
   
+  // Country search/filter states
+  const [countrySearch, setCountrySearch] = React.useState('');
+  const [showCountryDropdown, setShowCountryDropdown] = React.useState(false);
+  const countryDropdownRef = React.useRef(null);
+  
   // Philippine Criminal Cases with specific sections and RA numbers
   const philippineCriminalCases = [
     // RA 9165 - Comprehensive Dangerous Drugs Act of 2002
@@ -204,17 +209,82 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
       })
       .catch(err => console.error('Error fetching regions:', err));
 
-    // Fetch countries
-    fetch('https://restcountries.com/v3.1/all')
-      .then(res => res.json())
-      .then(data => {
-        const sortedCountries = (data || [])
-          .map(country => country.name.common)
-          .sort();
-        setCountries(sortedCountries);
-      })
-      .catch(err => console.error('Error fetching countries:', err));
+    // Use complete hardcoded list of all countries (195+)
+    const allCountries = [
+      'Afghanistan', 'Albania', 'Algeria', 'Andorra', 'Angola', 'Antigua and Barbuda',
+      'Argentina', 'Armenia', 'Australia', 'Austria', 'Azerbaijan', 'Bahamas', 'Bahrain',
+      'Bangladesh', 'Barbados', 'Belarus', 'Belgium', 'Belize', 'Benin', 'Bhutan',
+      'Bolivia', 'Bosnia and Herzegovina', 'Botswana', 'Brazil', 'Brunei Darussalam',
+      'Bulgaria', 'Burkina Faso', 'Burundi', 'Cabo Verde', 'Cambodia', 'Cameroon',
+      'Canada', 'Central African Republic', 'Chad', 'Chile', 'China', 'Colombia',
+      'Comoros', 'Congo', 'Costa Rica', 'Croatia', 'Cuba', 'Cyprus', 'Czech Republic',
+      'Denmark', 'Djibouti', 'Dominica', 'Dominican Republic', 'Ecuador', 'Egypt',
+      'El Salvador', 'Equatorial Guinea', 'Eritrea', 'Estonia', 'Eswatini', 'Ethiopia',
+      'Fiji', 'Finland', 'France', 'Gabon', 'Gambia', 'Georgia', 'Germany', 'Ghana',
+      'Greece', 'Grenada', 'Guatemala', 'Guinea', 'Guinea-Bissau', 'Guyana', 'Haiti',
+      'Honduras', 'Hungary', 'Iceland', 'India', 'Indonesia', 'Iran', 'Iraq', 'Ireland',
+      'Israel', 'Italy', 'Jamaica', 'Japan', 'Jordan', 'Kazakhstan', 'Kenya', 'Kiribati',
+      'Korea, North', 'Korea, South', 'Kosovo', 'Kuwait', 'Kyrgyzstan', 'Laos', 'Latvia',
+      'Lebanon', 'Lesotho', 'Liberia', 'Libya', 'Liechtenstein', 'Lithuania', 'Luxembourg',
+      'Madagascar', 'Malawi', 'Malaysia', 'Maldives', 'Mali', 'Malta', 'Marshall Islands',
+      'Mauritania', 'Mauritius', 'Mexico', 'Micronesia', 'Moldova', 'Monaco', 'Mongolia',
+      'Montenegro', 'Morocco', 'Mozambique', 'Myanmar', 'Namibia', 'Nauru', 'Nepal',
+      'Netherlands', 'New Zealand', 'Nicaragua', 'Niger', 'Nigeria', 'North Macedonia',
+      'Norway', 'Oman', 'Pakistan', 'Palau', 'Palestine', 'Panama', 'Papua New Guinea',
+      'Paraguay', 'Peru', 'Philippines', 'Poland', 'Portugal', 'Qatar', 'Romania',
+      'Russia', 'Rwanda', 'Saint Kitts and Nevis', 'Saint Lucia',
+      'Saint Vincent and the Grenadines', 'Samoa', 'San Marino', 'Sao Tome and Principe',
+      'Saudi Arabia', 'Senegal', 'Serbia', 'Seychelles', 'Sierra Leone', 'Singapore',
+      'Slovakia', 'Slovenia', 'Solomon Islands', 'Somalia', 'South Africa', 'South Sudan',
+      'Spain', 'Sri Lanka', 'Sudan', 'Suriname', 'Sweden', 'Switzerland', 'Syria',
+      'Taiwan', 'Tajikistan', 'Tanzania', 'Thailand', 'Timor-Leste', 'Togo', 'Tonga',
+      'Trinidad and Tobago', 'Tunisia', 'Turkey', 'Turkmenistan', 'Tuvalu', 'Uganda',
+      'Ukraine', 'United Arab Emirates', 'United Kingdom', 'United States of America',
+      'Uruguay', 'Uzbekistan', 'Vanuatu', 'Vatican City', 'Venezuela', 'Vietnam',
+      'Yemen', 'Zambia', 'Zimbabwe'
+    ];
+    
+    console.log('Countries loaded:', allCountries.length, 'countries');
+    setCountries(allCountries);
   }, []);
+
+  // Restore region code and load provinces when component mounts with existing region value
+  React.useEffect(() => {
+    if (values.region && regions.length > 0) {
+      // Find the region object that matches the saved region name
+      const regionObj = regions.find(r => r.name === values.region);
+      if (regionObj) {
+        setSelectedRegionCode(regionObj.code);
+        
+        // Load provinces for this region
+        fetch(`https://psgc.gitlab.io/api/regions/${regionObj.code}/provinces/`)
+          .then(res => res.json())
+          .then(data => {
+            setProvinces(data || []);
+          })
+          .catch(err => console.error('Error loading provinces:', err));
+      }
+    }
+  }, [values.region, regions]);
+
+  // Restore province code and load municipalities when component mounts with existing province value
+  React.useEffect(() => {
+    if (values.province && provinces.length > 0 && selectedRegionCode) {
+      // Find the province object that matches the saved province name
+      const provinceObj = provinces.find(p => p.name === values.province);
+      if (provinceObj) {
+        setSelectedProvinceCode(provinceObj.code);
+        
+        // Load municipalities for this province
+        fetch(`https://psgc.gitlab.io/api/provinces/${provinceObj.code}/cities-municipalities/`)
+          .then(res => res.json())
+          .then(data => {
+            setMunicipalities(data || []);
+          })
+          .catch(err => console.error('Error loading municipalities:', err));
+      }
+    }
+  }, [values.province, provinces, selectedRegionCode]);
 
   // Fetch provinces when region changes
   const handleRegionChange = (e) => {
@@ -294,13 +364,74 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
     });
   };
 
-  // Handle country change
-  const handleCountryChange = (e) => {
-    onChange && onChange({
-      ...values,
-      country: e.target.value
-    });
+  // Handle country search input - only update search, don't auto-select
+  const handleCountrySearchChange = (e) => {
+    const newValue = e.target.value;
+    setCountrySearch(newValue);
+    setShowCountryDropdown(true);
+    
+    // Clear the country value in the form when user is typing/editing
+    // This prevents auto-completion - only set when explicitly clicked from dropdown
+    if (newValue !== values.country) {
+      onChange && onChange({
+        ...values,
+        country: '' // Clear the country until user explicitly selects
+      });
+    }
   };
+
+  // Handle country selection from filtered list
+  const handleCountrySelect = (country) => {
+    console.log('Selected country:', country);
+    // Only update if explicitly clicked (not from typing)
+    setCountrySearch(country);
+    setShowCountryDropdown(false);
+    
+    // Update form data after a brief delay to ensure state settles
+    setTimeout(() => {
+      onChange && onChange({
+        ...values,
+        country: country
+      });
+    }, 0);
+  };
+
+  // Filter countries based on search input
+  const getFilteredCountries = () => {
+    if (!countrySearch.trim()) {
+      return countries;
+    }
+    const searchLower = countrySearch.toLowerCase();
+    return countries.filter(country => 
+      country.toLowerCase().includes(searchLower)
+    );
+  };
+
+  // Update country search when values.country changes (for edit mode)
+  React.useEffect(() => {
+    if (values.country && !countrySearch) {
+      setCountrySearch(values.country);
+    }
+  }, [values.country, countrySearch]);
+
+  // Close dropdown when clicking outside
+  React.useEffect(() => {
+    const handleClickOutside = (event) => {
+      // Only close if the click target is NOT within the country input group
+      const inputElement = countryDropdownRef.current?.querySelector('input[placeholder*="Search country"]');
+      const isClickOnInput = inputElement && inputElement.contains(event.target);
+      const isClickOnDropdown = event.target.closest('div[style*="position: fixed"]');
+      
+      if (!isClickOnInput && !isClickOnDropdown) {
+        setShowCountryDropdown(false);
+      }
+    };
+
+    if (showCountryDropdown) {
+      document.addEventListener('mousedown', handleClickOutside);
+      return () => document.removeEventListener('mousedown', handleClickOutside);
+    }
+  }, [showCountryDropdown, countryDropdownRef]);
 
   // Image upload state and handler
   const [photoPreview, setPhotoPreview] = React.useState(null);
@@ -311,6 +442,18 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
 
   // Active section state (1 = Personal Info, 2 = Commitment Info, 3 = Case & Contact Info)
   const [activeSection, setActiveSection] = React.useState(1);
+
+  // Set default values for Name of Jail and Origin Lock-up if empty
+  React.useEffect(() => {
+    if (!values.nameOfJail || !values.originLockup) {
+      onChange && onChange({
+        ...values,
+        nameOfJail: values.nameOfJail || 'Santa Cruz District Jail',
+        originLockup: values.originLockup || 'Santa Cruz MPS'
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Run only once on mount
 
   // Update photo preview when photo data changes (for edit mode and clear form)
   React.useEffect(() => {
@@ -609,19 +752,87 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                 <div className={styles.nameRow}>
                   <div className={styles.inputGroup}>
                     <label className={styles.compactLabel}>Country</label>
-                    <select 
-                      name="country" 
-                      value={values.country || ''} 
-                      onChange={handleCountryChange} 
-                      className={styles.compactInput}
-                    >
-                      <option value="">Select Country</option>
-                      {countries.map((country, index) => (
-                        <option key={index} value={country}>
-                          {country}
-                        </option>
-                      ))}
-                    </select>
+                    <div ref={countryDropdownRef} style={{ position: 'relative', width: '100%' }}>
+                      <input 
+                        type="text"
+                        placeholder="Search country..."
+                        value={countrySearch}
+                        onChange={handleCountrySearchChange}
+                        onFocus={() => setShowCountryDropdown(true)}
+                        onKeyDown={(e) => {
+                          // Don't auto-select on Enter or other keys
+                          if (e.key === 'Escape') {
+                            setShowCountryDropdown(false);
+                          }
+                        }}
+                        className={styles.compactInput}
+                        style={{ width: '100%' }}
+                      />
+                      {showCountryDropdown && ReactDOM.createPortal(
+                        <div style={{
+                          position: 'fixed',
+                          top: countryDropdownRef.current ? 
+                            (countryDropdownRef.current.getBoundingClientRect().bottom + 2) : 0,
+                          left: countryDropdownRef.current ? 
+                            countryDropdownRef.current.getBoundingClientRect().left : 0,
+                          width: countryDropdownRef.current ? 
+                            countryDropdownRef.current.getBoundingClientRect().width : 'auto',
+                          backgroundColor: '#1e293b',
+                          border: '1px solid #334155',
+                          borderRadius: '4px',
+                          maxHeight: '250px',
+                          overflowY: 'auto',
+                          zIndex: 10000,
+                          boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+                          padding: '4px 0'
+                        }}>
+                          {getFilteredCountries().length > 0 ? (
+                            getFilteredCountries().map((country, index) => (
+                              <div
+                                key={`country-${country}-${index}`}
+                                onMouseDown={(e) => {
+                                  e.preventDefault();
+                                  e.stopPropagation();
+                                  handleCountrySelect(country);
+                                }}
+                                style={{
+                                  padding: '6px 12px',
+                                  cursor: 'pointer',
+                                  color: countrySearch === country ? '#ffffff' : '#e2e8f0',
+                                  fontSize: '14px',
+                                  fontWeight: '400',
+                                  backgroundColor: countrySearch === country ? '#0066ff' : 'transparent',
+                                  transition: 'none',
+                                  userSelect: 'none'
+                                }}
+                                onMouseEnter={(e) => {
+                                  if (countrySearch !== country) {
+                                    e.currentTarget.style.backgroundColor = '#334155';
+                                  }
+                                }}
+                                onMouseLeave={(e) => {
+                                  if (countrySearch !== country) {
+                                    e.currentTarget.style.backgroundColor = 'transparent';
+                                  }
+                                }}
+                              >
+                                {country}
+                              </div>
+                            ))
+                          ) : (
+                            <div style={{
+                              padding: '12px',
+                              color: '#94a3b8',
+                              textAlign: 'center',
+                              fontSize: '14px'
+                            }}>
+                              No countries found
+                            </div>
+                          )}
+                        </div>,
+                        document.body
+                      )}
+                    </div>
                   </div>
                   <div className={styles.inputGroup}>
                     <label className={styles.compactLabel}>Region</label>
@@ -630,9 +841,11 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                       value={selectedRegionCode} 
                       onChange={handleRegionChange} 
                       className={styles.compactInput}
+                      disabled={values.country !== 'Philippines'}
+                      title={values.country !== 'Philippines' ? 'Only available for Philippines' : ''}
                     >
                       <option value="">Select Region</option>
-                      {regions.map(region => (
+                      {values.country === 'Philippines' && regions.map(region => (
                         <option key={region.code} value={region.code}>
                           {region.name}
                         </option>
@@ -656,10 +869,11 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                         value={selectedProvinceCode} 
                         onChange={handleProvinceChange} 
                         className={styles.compactInput}
-                        disabled={!selectedRegionCode}
+                        disabled={!selectedRegionCode || values.country !== 'Philippines'}
+                        title={values.country !== 'Philippines' ? 'Only available for Philippines' : ''}
                       >
                         <option value="">Select Province</option>
-                        {provinces.map(province => (
+                        {values.country === 'Philippines' && provinces.map(province => (
                           <option key={province.code} value={province.code}>
                             {province.name}
                           </option>
@@ -674,10 +888,11 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                       value={municipalities.find(m => m.name === values.municipality)?.code || ''} 
                       onChange={handleMunicipalityChange} 
                       className={styles.compactInput}
-                      disabled={selectedRegionCode === '130000000' ? !municipalities.length : !selectedProvinceCode}
+                      disabled={(selectedRegionCode === '130000000' ? !municipalities.length : !selectedProvinceCode) || values.country !== 'Philippines'}
+                      title={values.country !== 'Philippines' ? 'Only available for Philippines' : ''}
                     >
                       <option value="">Select Municipality/City</option>
-                      {municipalities.map(municipality => (
+                      {values.country === 'Philippines' && municipalities.map(municipality => (
                         <option key={municipality.code} value={municipality.code}>
                           {municipality.name}
                         </option>
