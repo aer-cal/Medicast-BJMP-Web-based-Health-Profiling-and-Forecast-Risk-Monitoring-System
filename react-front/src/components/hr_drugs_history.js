@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import styles from '../css-isolated/hr_drugs_history.module.css';
 
 
-function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
+function DrugsHistory({ values = {}, onChange, isDarkMode = false, activeSection: externalActiveSection, setActiveSection: externalSetActiveSection }) {
   // Active section state (1 = Alcohol History, 2 = Smoking History, 3 = Drugs History)
-  const [activeSection, setActiveSection] = useState(1);
+  // Use external state if provided (from HRWizard), otherwise use internal state
+  const [internalActiveSection] = useState(1);
+  const activeSection = externalActiveSection !== undefined ? externalActiveSection : internalActiveSection;
 
   const defaultFormData = {
     alcoholDrinker: '',
@@ -105,15 +107,6 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>Alcohol History</h2>
-                <div className={styles.navigationButtons}>
-                  <button
-                    type="button"
-                    className={styles.toggleButton}
-                    onClick={() => setActiveSection(2)}
-                  >
-                    Next
-                  </button>
-                </div>
               </div>
               <div className={styles.formGrid}>
                 <div className={styles.formRow}>
@@ -205,22 +198,6 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>Smoking History</h2>
-                <div className={styles.navigationButtons}>
-                  <button
-                    type="button"
-                    className={styles.backButton}
-                    onClick={() => setActiveSection(1)}
-                  >
-                    Back
-                  </button>
-                  <button
-                    type="button"
-                    className={styles.toggleButton}
-                    onClick={() => setActiveSection(3)}
-                  >
-                    Next
-                  </button>
-                </div>
               </div>
               <div className={styles.formGrid}>
                 <div className={styles.formRow}>
@@ -287,15 +264,6 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false }) {
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>Drugs History</h2>
-                <div className={styles.navigationButtons}>
-                  <button
-                    type="button"
-                    className={styles.backButton}
-                    onClick={() => setActiveSection(2)}
-                  >
-                    Back
-                  </button>
-                </div>
               </div>
               <div className={styles.formGrid}>
                 <div className={styles.formRow}>

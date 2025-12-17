@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom';
 import styles from '../css-isolated/hr_info.module.css';
 
 // Stateless, wizard-compatible HR Info step
-function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDatePicker }) {
+function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDatePicker, activeSection: externalActiveSection, setActiveSection: externalSetActiveSection }) {
   
   // Location data states
   const [regions, setRegions] = React.useState([]);
@@ -441,7 +441,9 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
   const canvasRef = React.useRef(null);
 
   // Active section state (1 = Personal Info, 2 = Commitment Info, 3 = Case & Contact Info)
-  const [activeSection, setActiveSection] = React.useState(1);
+  // Use external state if provided (from HRWizard), otherwise use internal state
+  const [internalActiveSection] = React.useState(1);
+  const activeSection = externalActiveSection !== undefined ? externalActiveSection : internalActiveSection;
 
   // Set default values for Name of Jail and Origin Lock-up if empty
   React.useEffect(() => {
@@ -603,15 +605,6 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                   </svg>
                 </div>
                 Personal Information
-                <div className={styles.navigationButtons}>
-                  <button 
-                    className={styles.toggleButton}
-                    onClick={() => setActiveSection(2)}
-                    type="button"
-                  >
-                    Next
-                  </button>
-                </div>
               </div>
               <div className={styles.personalInfoWithPhoto}>
                 {/* Photo Section */}
@@ -919,15 +912,6 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                     </svg>
                   </div>
                   Commitment Information
-                  <div className={styles.navigationButtons}>
-                    <button 
-                      className={styles.backButton}
-                      onClick={() => setActiveSection(1)}
-                      type="button"
-                    >
-                      Back
-                    </button>
-                  </div>
                 </div>
                 <div className={styles.compactFormGrid}>
                   {/* First Row - All commitment fields in 4 columns */}

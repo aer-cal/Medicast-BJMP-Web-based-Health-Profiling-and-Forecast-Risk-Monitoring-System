@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react';
 import styles from '../css-isolated/hr_tb_screening.module.css';
 
 
-function TBScreening({ values = {}, onChange, isDarkMode = false, formState }) {
+function TBScreening({ values = {}, onChange, isDarkMode = false, formState, activeSection: externalActiveSection, setActiveSection: externalSetActiveSection }) {
   // Active section state (1 = TB Screening Checklist, 2 = Assessment & Results, 3 = TB Guidelines)
-  const [activeSection, setActiveSection] = useState(1);
+  // Use external state if provided (from HRWizard), otherwise use internal state
+  const [internalActiveSection] = useState(1);
+  const activeSection = externalActiveSection !== undefined ? externalActiveSection : internalActiveSection;
   // Destructure or default the values for each section
   const checklist = values.checklist || {
     A: null,
@@ -103,15 +105,6 @@ function TBScreening({ values = {}, onChange, isDarkMode = false, formState }) {
                 </svg>
               </div>
               <h2 className={styles.sectionTitle}>TB Screening Checklist</h2>
-              <div className={styles.navigationButtons}>
-                <button
-                  type="button"
-                  className={styles.toggleButton}
-                  onClick={() => setActiveSection(2)}
-                >
-                  Next
-                </button>
-              </div>
             </div>
             <div className={styles.tbChecklist}>
             {/* Checklist Header */}
@@ -296,15 +289,6 @@ function TBScreening({ values = {}, onChange, isDarkMode = false, formState }) {
                 </svg>
               </div>
               <h2 className={styles.sectionTitle}>TB Assessment Guidelines</h2>
-              <div className={styles.navigationButtons}>
-                <button
-                  type="button"
-                  className={styles.backButton}
-                  onClick={() => setActiveSection(1)}
-                >
-                  Back
-                </button>
-              </div>
             </div>
             <div className={styles.tbInfoBox}>
                 <strong>Presumptive TB if:</strong>

@@ -1002,91 +1002,6 @@ function ConsultWizard() {
         </div>
       </header>
 
-      {/* Progress Bar - Show on all views */}
-      <div className={styles.progressBarContainer}>
-        <div className={styles.progressBar}>
-          <div 
-            className={styles.progressFill}
-            style={{ 
-              width: `${Math.round(Math.max(0, Math.min(100, overallProgress)))}%` 
-            }}
-          >
-            {overallProgress > 5 && (
-              <span className={styles.progressText}>
-                {Math.round(overallProgress)}%
-              </span>
-            )}
-          </div>
-        </div>
-        <div className={styles.progressSteps}>
-          <div className={styles.progressStep}>
-            <div 
-              className={`${styles.stepCircle} ${
-                currentView === 'search' 
-                  ? styles.stepCurrent 
-                  : selectedHrInfoId 
-                    ? styles.stepCompleted 
-                    : styles.stepPending
-              }`}
-            >
-              {selectedHrInfoId && currentView !== 'search' ? '✓' : '1'}
-            </div>
-            <span className={`${styles.stepLabel} ${
-              currentView === 'search' ? styles.stepActive : ''
-            }`}>
-              Search PDL
-              {currentView === 'search' && searchProgress > 0 && (
-                <span className={styles.stepProgress}>
-                  ({searchProgress}%)
-                </span>
-              )}
-            </span>
-          </div>
-          <div className={styles.progressStep}>
-            <div 
-              className={`${styles.stepCircle} ${
-                currentView === 'symptoms' 
-                  ? styles.stepCurrent 
-                  : currentView === 'medication' && symptomsProgress === 100 
-                    ? styles.stepCompleted 
-                    : styles.stepPending
-              }`}
-            >
-              {currentView === 'medication' && symptomsProgress === 100 ? '✓' : '2'}
-            </div>
-            <span className={`${styles.stepLabel} ${
-              currentView === 'symptoms' ? styles.stepActive : ''
-            }`}>
-              Consultation Symptoms
-              {currentView === 'symptoms' && symptomsProgress > 0 && (
-                <span className={styles.stepProgress}>
-                  ({symptomsProgress}%)
-                </span>
-              )}
-            </span>
-          </div>
-          <div className={styles.progressStep}>
-            <div 
-              className={`${styles.stepCircle} ${
-                currentView === 'medication' ? styles.stepCurrent : styles.stepPending
-              }`}
-            >
-              {currentView === 'medication' && medicationProgress === 100 ? '✓' : '3'}
-            </div>
-            <span className={`${styles.stepLabel} ${
-              currentView === 'medication' ? styles.stepActive : ''
-            }`}>
-              Consultation Medication
-              {currentView === 'medication' && medicationProgress > 0 && (
-                <span className={styles.stepProgress}>
-                  ({medicationProgress}%)
-                </span>
-              )}
-            </span>
-          </div>
-        </div>
-      </div>
-      
       {/* Consultation Content Wrapper */}
       <div className={styles.consultContentWrapper}>
         {/* Sidebar Navigation */}
@@ -1164,6 +1079,91 @@ function ConsultWizard() {
 
         {/* Main Content Area */}
         <main className={styles.mainContent}>
+          {/* Progress Bar - Show on all views */}
+          <div className={styles.progressBarContainer}>
+            <div className={styles.progressBar}>
+              <div 
+                className={styles.progressFill}
+                style={{ 
+                  width: `${Math.round(Math.max(0, Math.min(100, overallProgress)))}%` 
+                }}
+              >
+                {overallProgress > 5 && (
+                  <span className={styles.progressText}>
+                    {Math.round(overallProgress)}%
+                  </span>
+                )}
+              </div>
+            </div>
+            <div className={styles.progressSteps}>
+              <div className={styles.progressStep}>
+                <div 
+                  className={`${styles.stepCircle} ${
+                    currentView === 'search' 
+                      ? styles.stepCurrent 
+                      : selectedHrInfoId 
+                        ? styles.stepCompleted 
+                        : styles.stepPending
+                  }`}
+                >
+                  {selectedHrInfoId && currentView !== 'search' ? '✓' : '1'}
+                </div>
+                <span className={`${styles.stepLabel} ${
+                  currentView === 'search' ? styles.stepActive : ''
+                }`}>
+                  Search PDL
+                  {currentView === 'search' && searchProgress > 0 && (
+                    <span className={styles.stepProgress}>
+                      ({searchProgress}%)
+                    </span>
+                  )}
+                </span>
+              </div>
+              <div className={styles.progressStep}>
+                <div 
+                  className={`${styles.stepCircle} ${
+                    currentView === 'symptoms' 
+                      ? styles.stepCurrent 
+                      : currentView === 'medication' && symptomsProgress === 100 
+                        ? styles.stepCompleted 
+                        : styles.stepPending
+                  }`}
+                >
+                  {currentView === 'medication' && symptomsProgress === 100 ? '✓' : '2'}
+                </div>
+                <span className={`${styles.stepLabel} ${
+                  currentView === 'symptoms' ? styles.stepActive : ''
+                }`}>
+                  Consultation Symptoms
+                  {currentView === 'symptoms' && symptomsProgress > 0 && (
+                    <span className={styles.stepProgress}>
+                      ({symptomsProgress}%)
+                    </span>
+                  )}
+                </span>
+              </div>
+              <div className={styles.progressStep}>
+                <div 
+                  className={`${styles.stepCircle} ${
+                    currentView === 'medication' ? styles.stepCurrent : styles.stepPending
+                  }`}
+                >
+                  {currentView === 'medication' && medicationProgress === 100 ? '✓' : '3'}
+                </div>
+                <span className={`${styles.stepLabel} ${
+                  currentView === 'medication' ? styles.stepActive : ''
+                }`}>
+                  Consultation Medication
+                  {currentView === 'medication' && medicationProgress > 0 && (
+                    <span className={styles.stepProgress}>
+                      ({medicationProgress}%)
+                    </span>
+                  )}
+                </span>
+              </div>
+            </div>
+          </div>
+
           {currentView === 'wizard' ? (
             <>
               <div className={styles.contentHeader}>

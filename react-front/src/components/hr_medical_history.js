@@ -2,9 +2,12 @@ import React, { useState } from 'react';
 // ...existing code...
 import styles from '../css-isolated/hr_medical_history.module.css';
 
-function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = false }) {
+function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = false, activeSection: externalActiveSection, setActiveSection: externalSetActiveSection }) {
   // Active section state (1 = Present Health + Family History, 2 = Past Medical History)
-  const [activeSection, setActiveSection] = useState(1);
+  // Use external state if provided (from HRWizard), otherwise use internal state
+  const [internalActiveSection] = useState(1);
+  const activeSection = externalActiveSection !== undefined ? externalActiveSection : internalActiveSection;
+
 
   // Always provide all familyHistory keys, even if values is empty or missing fields
   const defaultFamilyHistory = {
@@ -106,15 +109,6 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>Present Health Condition</h2>
-                <div className={styles.navigationButtons}>
-                  <button
-                    type="button"
-                    className={styles.toggleButton}
-                    onClick={() => setActiveSection(2)}
-                  >
-                    Next
-                  </button>
-                </div>
               </div>
               <div className={styles.formGrid}>
                 <div className={styles.formRow}>
@@ -229,15 +223,6 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>Past Medical History</h2>
-                <div className={styles.navigationButtons}>
-                  <button
-                    type="button"
-                    className={styles.backButton}
-                    onClick={() => setActiveSection(1)}
-                  >
-                    Back
-                  </button>
-                </div>
               </div>
               <div className={styles.formGrid}>
                 {/* Compact Three Column Layout */}

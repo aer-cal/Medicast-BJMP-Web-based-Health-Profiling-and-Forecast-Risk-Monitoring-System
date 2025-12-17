@@ -11,9 +11,11 @@ const resizeObserverErrorHandler = (e) => {
 
 window.addEventListener('error', resizeObserverErrorHandler);
 
-function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
+function PhysicalExamination({ values = {}, onChange, isDarkMode = false, activeSection: externalActiveSection, setActiveSection: externalSetActiveSection }) {
   // Active section state (1 = Vital Signs + Detailed Findings, 2 = Physical Examination Checklist)
-  const [activeSection, setActiveSection] = useState(1);
+  // Use external state if provided (from HRWizard), otherwise use internal state
+  const [internalActiveSection] = useState(1);
+  const activeSection = externalActiveSection !== undefined ? externalActiveSection : internalActiveSection;
   const defaultVitals = {
     temperature: '',
     bp: '',
@@ -224,15 +226,6 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>Detailed Findings</h2>
-                <div className={styles.navigationButtons}>
-                  <button
-                    type="button"
-                    className={styles.toggleButton}
-                    onClick={() => setActiveSection(2)}
-                  >
-                    Next
-                  </button>
-                </div>
               </div>
               <div className={styles.formGrid}>
                 <div className={styles.formGroup}>
@@ -259,15 +252,6 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false }) {
                   </svg>
                 </div>
                 <h2 className={styles.sectionTitle}>Physical Examination Checklist</h2>
-                <div className={styles.navigationButtons}>
-                  <button
-                    type="button"
-                    className={styles.backButton}
-                    onClick={() => setActiveSection(1)}
-                  >
-                    Back
-                  </button>
-                </div>
               </div>
               <div className={styles.physicalChecklist}>
                 <div className={`${styles.checklistRow} ${styles.checklistHeader}`}>

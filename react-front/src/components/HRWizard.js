@@ -84,6 +84,9 @@ function HRWizard() {
     return savedStep ? parseInt(savedStep, 10) : 0;
   });
 
+  // Track active section within hr_info (PDL Information has 2 internal sections)
+  const [activeSection, setActiveSection] = useState(1);
+
   // Load form state from localStorage or default empty state
   const [formState, setFormState] = useState(() => {
     if (isEditMode || isCopyMode) {
@@ -485,6 +488,10 @@ function HRWizard() {
     if (!isEditMode && !isCopyMode) {
       localStorage.setItem('hr-current-step', step.toString());
     }
+    // Reset activeSection to 1 when navigating to step 0
+    if (step === 0) {
+      setActiveSection(1);
+    }
   }, [step, isEditMode, isCopyMode]);
 
   // Auto-save notification state
@@ -506,11 +513,50 @@ function HRWizard() {
 
   // Navigation handlers
   const handleNext = () => {
-    if (step < formSteps.length - 1) setStep(step + 1);
+    // If on PDL Information (step 0) and not on last section, go to next section
+    if (step === 0 && activeSection < 2) {
+      setActiveSection(activeSection + 1);
+    } else if (step === 1 && activeSection < 2) {
+      // If on Medical History (step 1) and not on last section, go to next section
+      setActiveSection(activeSection + 1);
+    } else if (step === 2 && activeSection < 2) {
+      // If on Psychiatric History (step 2) and not on last section, go to next section
+      setActiveSection(activeSection + 1);
+    } else if (step === 3 && activeSection < 3) {
+      // If on Substance Use History (step 3) and not on last section (has 3 sections), go to next section
+      setActiveSection(activeSection + 1);
+    } else if (step === 4 && activeSection < 2) {
+      // If on Physical Exam (step 4) and not on last section (has 2 sections), go to next section
+      setActiveSection(activeSection + 1);
+    } else if (step === 5 && activeSection < 2) {
+      // If on TB Screening (step 5) and not on last section (has 2 sections), go to next section
+      setActiveSection(activeSection + 1);
+    } else if (step < formSteps.length - 1) {
+      // Move to next step and reset to first section
+      setStep(step + 1);
+      setActiveSection(1);
+    }
   };
 
   const handleBack = () => {
-    if (step > 0) setStep(step - 1);
+    // If on multi-section steps and not on first section, go to previous section
+    if ((step === 0 || step === 1 || step === 2 || step === 3 || step === 4 || step === 5) && activeSection > 1) {
+      setActiveSection(activeSection - 1);
+    } else if (step > 0) {
+      // Move to previous step and set to last section if it's a multi-section step
+      const newStep = step - 1;
+      setStep(newStep);
+      // Set to last section based on the step
+      if (newStep === 3) {
+        // Substance Use History has 3 sections
+        setActiveSection(3);
+      } else if (newStep === 0 || newStep === 1 || newStep === 2 || newStep === 4 || newStep === 5) {
+        // PDL Info, Medical History, Psychiatric History, Physical Exam, TB Screening have 2 sections
+        setActiveSection(2);
+      } else {
+        setActiveSection(1);
+      }
+    }
   };
 
   // Reference to track previous sex value
@@ -1674,10 +1720,12 @@ function HRWizard() {
     };
     setFormState(emptyState);
     setStep(0);
+    setActiveSection(1);
     
     // Clear localStorage
     localStorage.removeItem('hr-form-state');
     localStorage.removeItem('hr-current-step');
+    localStorage.removeItem('hr-active-section');
     
     // Close modal
     setClearFormModal({ show: false });
@@ -1696,6 +1744,7 @@ function HRWizard() {
   // Handle success modal OK button click
   const handleSuccessModalOk = () => {
     setShowSuccessModal(false);
+    setActiveSection(1);
     // Only navigate if this was a successful submission (not an error or clear form message)
     if (successTitle.includes('Successfully') && !successTitle.includes('Form Cleared')) {
       navigate(isEditMode ? '/pdl-health-record-search' : '/');
@@ -1775,6 +1824,25 @@ function HRWizard() {
       <div className={styles.hrContentWrapper}>
         {/* Slim Sidebar Navigation */}
         <aside className={styles.sidebar}>
+          <div className={styles.sidebarSection}>
+            <div className={styles.sidebarTitle}>Navigation</div>
+            <ul className={styles.sidebarMenu}>
+              <li className={styles.sidebarItem}>
+                <button
+                  type="button"
+                  className={styles.sidebarLink}
+                  onClick={() => navigate('/')}
+                  title="Dashboard"
+                >
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 12L5 10M5 10L12 3L19 10M5 10V20C5 20.5523 5.44772 21 6 21H9M19 10L21 12M19 10V20C19 20.5523 18.5523 21 18 21H15M9 21C9.55228 21 10 20.5523 10 20V16C10 15.4477 10.4477 15 11 15H13C13.5523 15 14 15.4477 14 16V20C14 20.5523 14.4477 21 15 21M9 21H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  <span>Dashboard</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+          
           <div className={styles.sidebarSection}>
             <div className={styles.sidebarTitle}>Health Record</div>
             <ul className={styles.sidebarMenu}>
@@ -1961,6 +2029,8 @@ function HRWizard() {
               sex={formState.basic?.sex}
               formState={formState}
               openDatePicker={openDatePicker}
+              activeSection={(step === 0 || step === 1 || step === 2 || step === 3 || step === 4 || step === 5) ? activeSection : undefined}
+              setActiveSection={(step === 0 || step === 1 || step === 2 || step === 3 || step === 4 || step === 5) ? setActiveSection : undefined}
             />
             <div className={`${styles.hrwizardNavBtns} ${styles.jbrNavButtons}`}>
               {!isEditMode && !isCopyMode && (
@@ -1974,8 +2044,8 @@ function HRWizard() {
               )}
               
               <div style={{ display: 'flex', alignItems: 'center', gap: '0' }}>
-                {/* Back Button - Only show when not on first step, positioned right beside next button */}
-                {step > 0 && (
+                {/* Back Button - Show when not on first step OR when on step 0/1/2/3/4/5 with activeSection > 1 */}
+                {(step > 0 || ((step === 0 || step === 1 || step === 2 || step === 3 || step === 4 || step === 5) && activeSection > 1)) && (
                   <button 
                     onClick={handleBack} 
                     className={styles.backButton}
@@ -1997,12 +2067,17 @@ function HRWizard() {
                     onClick={handleNext} 
                     className={styles.nextButton}
                     style={{ 
-                      borderTopLeftRadius: step > 0 ? 0 : 14, 
-                      borderBottomLeftRadius: step > 0 ? 0 : 14,
+                      borderTopLeftRadius: (step > 0 || ((step === 0 || step === 1 || step === 2 || step === 3 || step === 4 || step === 5) && activeSection > 1)) ? 0 : 14, 
+                      borderBottomLeftRadius: (step > 0 || ((step === 0 || step === 1 || step === 2 || step === 3 || step === 4 || step === 5) && activeSection > 1)) ? 0 : 14,
                       marginLeft: 0
                     }}
                   >
-                    Next
+                    {step === 0 && activeSection === 2 ? 'Medical Record' : 
+                     step === 1 && activeSection === 2 ? 'Psychiatric History' : 
+                     step === 2 && activeSection === 2 ? 'Substance Use History' : 
+                     step === 3 && activeSection === 3 ? 'Physical Exam' : 
+                     step === 4 && activeSection === 2 ? 'TB Screening' : 
+                     step === 5 && activeSection === 2 ? 'TB Conclusion' : 'Next'}
                     <span style={{ marginLeft: 6, fontSize: 16 }}>→</span>
                   </button>
                 ) : (
