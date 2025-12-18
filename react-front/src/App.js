@@ -21,6 +21,7 @@ import SuActivityLogs from './components/su_activity_logs'; // SU Activity Logs
 import ProtectedRoute from './components/ProtectedRoute'; // Route protection
 import analyticsService from './services/analyticsService';
 import SuJoHealthRecordSearch from './components/su_jo_search_healthrecord';
+import JoSearchPdl from './components/jo_search_pdl';
 
 function FrontPage() {
   const navigate = useNavigate();
@@ -966,6 +967,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole="jail_officer" redirectTo="/login-jailofficers">
               <JoHomepage />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/jo-search-pdl" 
+          element={
+            <ProtectedRoute requiredRole="jail_officer" redirectTo="/login-jailofficers">
+              <JoSearchPdl />
             </ProtectedRoute>
           } 
         />
