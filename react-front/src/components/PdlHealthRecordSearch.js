@@ -1658,6 +1658,26 @@ function PdlHealthRecordSearch() {
                       </svg>
                       Body Markings
                     </button>
+                    <button 
+                      className={`${modalStyles.jbrPageBtn} ${currentPage === 4 ? modalStyles.active : ''}`}
+                      onClick={() => setCurrentPage(4)}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                      Front Form
+                    </button>
+                    <button 
+                      className={`${modalStyles.jbrPageBtn} ${currentPage === 5 ? modalStyles.active : ''}`}
+                      onClick={() => setCurrentPage(5)}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                      Back Form
+                    </button>
                   </div>
 
                   {/* Page 1 Content */}
@@ -2637,6 +2657,549 @@ function PdlHealthRecordSearch() {
                           <button 
                             className={modalStyles.jbrBackBtn}
                             onClick={() => setCurrentPage(2)}
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                            Back
+                          </button>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Page 4 Content - Front Form Image */}
+                  {currentPage === 4 && (
+                    <>
+                      <div style={{ 
+                        maxWidth: '1100px', 
+                        margin: '0 auto 1.5rem auto', 
+                        background: '#ffffff', 
+                        padding: '20px', 
+                        fontFamily: 'Arial, sans-serif',
+                        color: '#000000',
+                        boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+                        border: '1px solid #ddd'
+                      }}>
+                        
+                        {/* Header Section - Top */}
+                        <div style={{ 
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          marginBottom: '10px',
+                          gap: '15px'
+                        }}>
+                          
+                          {/* Logo */}
+                          <div style={{ 
+                            width: '90px',
+                            height: '90px',
+                            border: '2px solid #000',
+                            borderRadius: '50%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            overflow: 'hidden',
+                            background: '#fff',
+                            flexShrink: 0
+                          }}>
+                            <img 
+                              src="/BJMPRO-CAR.png" 
+                              alt="BJMP Logo" 
+                              style={{ width: '85px', height: '85px', objectFit: 'contain' }}
+                              onError={(e) => {
+                                e.target.style.display = 'none';
+                                e.target.parentElement.innerHTML = '<div style="font-size: 9px; text-align: center; font-weight: bold; line-height: 1.2;">BJMP<br/>LOGO</div>';
+                              }}
+                            />
+                          </div>
+                          
+                          {/* Center Header Text */}
+                          <div style={{ flex: 1, paddingTop: '8px' }}>
+                            <div style={{ fontSize: '11px', fontWeight: 'normal', marginBottom: '1px', letterSpacing: '0.2px' }}>
+                              REPUBLIC OF THE PHILIPPINES
+                            </div>
+                            <div style={{ fontSize: '11px', fontWeight: 'normal', marginBottom: '1px', letterSpacing: '0.2px' }}>
+                              DEPARTMENT OF INTERIOR AND LOCAL GOVERNMENT
+                            </div>
+                            <div style={{ fontSize: '13px', fontWeight: 'bold', marginBottom: '0', letterSpacing: '0.3px' }}>
+                              BUREAU OF JAIL MANAGEMENT AND PENOLOGY
+                            </div>
+                          </div>
+                          
+                          {/* Right Side - Form No and Final Remarks */}
+                          <div style={{ textAlign: 'right', paddingTop: '8px', minWidth: '280px' }}>
+                            <div style={{ fontSize: '14px', fontWeight: 'normal', marginBottom: '20px' }}>
+                              Form No. <span style={{ borderBottom: '1px solid #000', display: 'inline-block', width: '100px', marginLeft: '5px' }}></span>
+                            </div>
+                            <div style={{ fontSize: '12px', marginBottom: '6px' }}>
+                              Final Remarks:
+                            </div>
+                            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', fontSize: '11px' }}>
+                              <label style={{ display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}>
+                                <input type="checkbox" disabled style={{ width: '13px', height: '13px', cursor: 'pointer' }} />
+                                <span>Release</span>
+                              </label>
+                              <label style={{ display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}>
+                                <input type="checkbox" disabled style={{ width: '13px', height: '13px', cursor: 'pointer' }} />
+                                <span>Transfer</span>
+                              </label>
+                              <label style={{ display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}>
+                                <input type="checkbox" disabled style={{ width: '13px', height: '13px', cursor: 'pointer' }} />
+                                <span>Death</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Black Header Bar - PDL HEALTH RECORD */}
+                        <div style={{ 
+                          background: '#000', 
+                          color: '#fff', 
+                          padding: '5px 10px',
+                          marginBottom: '0',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center'
+                        }}>
+                          <div style={{ fontSize: '13px', fontWeight: 'bold', letterSpacing: '0.5px' }}>
+                            PDL HEALTH RECORD
+                          </div>
+                          <div style={{ fontSize: '10px', fontStyle: 'italic', letterSpacing: '0.2px' }}>
+                            CONFIDENTIAL - Authorized Health Personnel only.
+                          </div>
+                        </div>
+
+                        {/* Form Table */}
+                        <table style={{ 
+                          width: '100%', 
+                          borderCollapse: 'collapse',
+                          border: '1px solid #000',
+                          fontSize: '11px'
+                        }}>
+                          <tbody>
+                            {/* Name Row */}
+                            <tr>
+                              <td colSpan="7" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+                                  <strong style={{ fontSize: '11px', minWidth: '45px' }}>Name:</strong>
+                                  <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 0.8fr', gap: '15px' }}>
+                                    <div>
+                                      <div style={{ fontSize: '8px', color: '#666', marginBottom: '2px' }}>Surname</div>
+                                      <div style={{ minHeight: '18px', fontSize: '11px', paddingBottom: '2px' }}>
+                                        {selectedRecord?.last_name || ''}
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <div style={{ fontSize: '8px', color: '#666', marginBottom: '2px' }}>First Name</div>
+                                      <div style={{ minHeight: '18px', fontSize: '11px', paddingBottom: '2px' }}>
+                                        {selectedRecord?.first_name || ''}
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <div style={{ fontSize: '8px', color: '#666', marginBottom: '2px' }}>Middle Name</div>
+                                      <div style={{ minHeight: '18px', fontSize: '11px', paddingBottom: '2px' }}>
+                                        {selectedRecord?.middle_name || ''}
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <div style={{ fontSize: '8px', color: '#666', marginBottom: '2px' }}>A.K.A.</div>
+                                      <div style={{ minHeight: '18px', fontSize: '11px', paddingBottom: '2px' }}>
+                                        {selectedRecord?.alias_nickname || ''}
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td rowSpan="4" style={{ 
+                                border: '1px solid #000', 
+                                padding: '8px',
+                                verticalAlign: 'middle',
+                                textAlign: 'center',
+                                width: '140px',
+                                background: '#f9f9f9'
+                              }}>
+                                <div style={{ fontSize: '9px', fontStyle: 'italic', color: '#666', marginBottom: '6px' }}>
+                                  (photo of PDL)
+                                </div>
+                                <div style={{ 
+                                  width: '110px', 
+                                  height: '130px', 
+                                  border: '1px solid #ccc',
+                                  margin: '0 auto',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  background: '#fff',
+                                  overflow: 'hidden'
+                                }}>
+                                  {selectedRecord?.photo_of_pdl ? (
+                                    <img 
+                                      src={`http://localhost:8000/api/storage/${selectedRecord.photo_of_pdl}`}
+                                      alt="PDL"
+                                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                    />
+                                  ) : (
+                                    <div style={{ fontSize: '9px', color: '#999', textAlign: 'center', padding: '10px' }}>
+                                      No Photo
+                                    </div>
+                                  )}
+                                </div>
+                              </td>
+                            </tr>
+                            
+                            {/* Sex, Age, Civil Status, Educational Attainment Row */}
+                            <tr>
+                              <td style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px',
+                                width: '15%'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px' }}>
+                                  <strong>Sex:</strong>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
+                                    <input type="checkbox" checked={selectedRecord?.sex === 'M'} disabled style={{ width: '12px', height: '12px', margin: '0' }} />
+                                    <span>M</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '2px', marginLeft: '6px' }}>
+                                    <input type="checkbox" checked={selectedRecord?.sex === 'F'} disabled style={{ width: '12px', height: '12px', margin: '0' }} />
+                                    <span>F</span>
+                                  </label>
+                                </div>
+                              </td>
+                              <td style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px',
+                                width: '10%'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Age:</strong>
+                                  <div style={{ minHeight: '18px', textAlign: 'center', marginTop: '2px' }}>
+                                    {selectedRecord ? calculateAge(selectedRecord.date_of_birth) : ''}
+                                  </div>
+                                </div>
+                              </td>
+                              <td style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px',
+                                width: '22%'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Civil status:</strong>
+                                  <div style={{ fontSize: '8px', color: '#666', marginBottom: '1px' }}>(single/married/widow/others, specify)</div>
+                                  <div style={{ minHeight: '18px', paddingBottom: '2px' }}>
+                                    {selectedRecord?.civil_status || ''}
+                                  </div>
+                                </div>
+                              </td>
+                              <td colSpan="4" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Educational attainment:</strong>
+                                  <div style={{ fontSize: '8px', color: '#666', marginBottom: '1px' }}>(grade/year/degree)</div>
+                                  <div style={{ minHeight: '18px', paddingBottom: '2px' }}>
+                                    {selectedRecord?.educ_attainment || ''}
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Date of Birth, Place of Birth, Photo Row */}
+                            <tr>
+                              <td colSpan="2" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px',
+                                verticalAlign: 'top',
+                                width: '25%'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Date of birth:</strong>
+                                  <div style={{ display: 'flex', gap: '6px', marginTop: '4px', alignItems: 'center' }}>
+                                    <div style={{ flex: 1, textAlign: 'center' }}>
+                                      <div style={{ minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                        {selectedRecord?.date_of_birth ? String(new Date(selectedRecord.date_of_birth).getMonth() + 1).padStart(2, '0') : ''}
+                                      </div>
+                                      <div style={{ fontSize: '8px', color: '#666' }}>MM</div>
+                                    </div>
+                                    <div style={{ fontSize: '14px', fontWeight: 'normal', paddingBottom: '14px' }}>/</div>
+                                    <div style={{ flex: 1, textAlign: 'center' }}>
+                                      <div style={{ minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                        {selectedRecord?.date_of_birth ? String(new Date(selectedRecord.date_of_birth).getDate()).padStart(2, '0') : ''}
+                                      </div>
+                                      <div style={{ fontSize: '8px', color: '#666' }}>DD</div>
+                                    </div>
+                                    <div style={{ fontSize: '14px', fontWeight: 'normal', paddingBottom: '14px' }}>/</div>
+                                    <div style={{ flex: 1, textAlign: 'center' }}>
+                                      <div style={{ minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                        {selectedRecord?.date_of_birth ? new Date(selectedRecord.date_of_birth).getFullYear() : ''}
+                                      </div>
+                                      <div style={{ fontSize: '8px', color: '#666' }}>YY</div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td colSpan="4" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px',
+                                verticalAlign: 'top'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Place of birth:</strong>
+                                  <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
+                                    <div style={{ flex: 1, textAlign: 'center' }}>
+                                      <div style={{ minHeight: '18px', marginBottom: '2px' }}></div>
+                                      <div style={{ fontSize: '8px', color: '#666' }}>Municipality/City</div>
+                                    </div>
+                                    <div style={{ flex: 1, textAlign: 'center' }}>
+                                      <div style={{ minHeight: '18px', marginBottom: '2px' }}></div>
+                                      <div style={{ fontSize: '8px', color: '#666' }}>Province</div>
+                                    </div>
+                                    <div style={{ flex: 1, textAlign: 'center' }}>
+                                      <div style={{ minHeight: '18px', marginBottom: '2px' }}></div>
+                                      <div style={{ fontSize: '8px', color: '#666' }}>Region</div>
+                                    </div>
+                                    <div style={{ flex: 1, textAlign: 'center' }}>
+                                      <div style={{ minHeight: '18px', marginBottom: '2px' }}></div>
+                                      <div style={{ fontSize: '8px', color: '#666' }}>Country</div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Date of Commitment, Name of Jail Row */}
+                            <tr>
+                              <td colSpan="2" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px',
+                                verticalAlign: 'top'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Date of commitment:</strong>
+                                  <div style={{ display: 'flex', gap: '6px', marginTop: '4px', alignItems: 'center' }}>
+                                    <div style={{ flex: 1, textAlign: 'center' }}>
+                                      <div style={{ minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                        {selectedRecord?.date_of_commitment ? String(new Date(selectedRecord.date_of_commitment).getMonth() + 1).padStart(2, '0') : ''}
+                                      </div>
+                                      <div style={{ fontSize: '8px', color: '#666' }}>MM</div>
+                                    </div>
+                                    <div style={{ fontSize: '14px', fontWeight: 'normal', paddingBottom: '14px' }}>/</div>
+                                    <div style={{ flex: 1, textAlign: 'center' }}>
+                                      <div style={{ minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                        {selectedRecord?.date_of_commitment ? String(new Date(selectedRecord.date_of_commitment).getDate()).padStart(2, '0') : ''}
+                                      </div>
+                                      <div style={{ fontSize: '8px', color: '#666' }}>DD</div>
+                                    </div>
+                                    <div style={{ fontSize: '14px', fontWeight: 'normal', paddingBottom: '14px' }}>/</div>
+                                    <div style={{ flex: 1, textAlign: 'center' }}>
+                                      <div style={{ minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                        {selectedRecord?.date_of_commitment ? new Date(selectedRecord.date_of_commitment).getFullYear() : ''}
+                                      </div>
+                                      <div style={{ fontSize: '8px', color: '#666' }}>YY</div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td colSpan="4" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Name of jail:</strong>
+                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
+                                    {selectedRecord?.name_of_jail || ''}
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Origin Lock-up, PhilHealth No Row */}
+                            <tr>
+                              <td colSpan="3" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Origin lock-up:</strong>
+                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
+                                    {selectedRecord?.origin_lock_up || ''}
+                                  </div>
+                                </div>
+                              </td>
+                              <td colSpan="3" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>PhilHealth No:</strong>
+                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
+                                    {selectedRecord?.philhealth_no || ''}
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Case, Case No Row */}
+                            <tr>
+                              <td colSpan="3" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Case:</strong>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}></div>
+                                </div>
+                              </td>
+                              <td colSpan="3" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Case No:</strong>
+                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
+                                    {selectedRecord?.case_no || ''}
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Name of Contact Person, Relationship Row */}
+                            <tr>
+                              <td colSpan="4" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Name of contact person:</strong>
+                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
+                                    {selectedRecord?.name_of_contact_person || ''}
+                                  </div>
+                                </div>
+                              </td>
+                              <td colSpan="3" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Relationship:</strong>
+                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
+                                    {selectedRecord?.relationship || ''}
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Address of Contact Person, Phone/Email Row */}
+                            <tr>
+                              <td colSpan="4" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Address of contact person:</strong>
+                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
+                                    {selectedRecord?.add_of_contact_person || ''}
+                                  </div>
+                                </div>
+                              </td>
+                              <td colSpan="3" style={{ 
+                                border: '1px solid #000', 
+                                padding: '6px 10px'
+                              }}>
+                                <div style={{ fontSize: '11px' }}>
+                                  <strong>Phone / Email:</strong>
+                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
+                                    {selectedRecord?.phone_email || ''}
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+
+                      </div>
+
+                      {/* Page 4 Navigation - Back Button */}
+                      <div className={modalStyles.jbrPageNavFooter}>
+                        <div className={modalStyles.jbrPageNavFooterLeft}>
+                          <button 
+                            className={modalStyles.jbrBackBtn}
+                            onClick={() => setCurrentPage(3)}
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                            Back
+                          </button>
+                        </div>
+                        <div className={modalStyles.jbrPageNavFooterRight}>
+                          <button 
+                            className={modalStyles.jbrNextBtn}
+                            onClick={() => setCurrentPage(5)}
+                          >
+                            Next
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Page 5 Content - Back Form Image */}
+                  {currentPage === 5 && (
+                    <>
+                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
+                        <h3 className={modalStyles.jbrSectionTitle}>
+                          <span className={modalStyles.jbrInteractiveIcon}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </span>
+                          Health Record Form - Back
+                        </h3>
+
+                        {/* Back Form Image Display */}
+                        <div style={{ 
+                          display: 'flex',
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                          padding: '2rem',
+                          backgroundColor: 'rgba(51, 65, 85, 0.3)',
+                          borderRadius: '12px',
+                          minHeight: '500px'
+                        }}>
+                          <img 
+                            src="/back.jpg" 
+                            alt="Health Record Form - Back" 
+                            style={{ 
+                              width: '100%',
+                              height: 'auto',
+                              objectFit: 'contain',
+                              borderRadius: '8px',
+                              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
+                            }}
+                            onError={(e) => {
+                              e.target.style.display = 'none';
+                              e.target.parentElement.innerHTML = '<div style="color: #ef4444; text-align: center; font-size: 1rem;"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; margin-bottom: 1rem;"><path d="M12 9V11M12 15H12.01M5.07183 19H18.9282C20.4678 19 21.4301 17.3333 20.6603 16L13.7321 4C12.9623 2.66667 11.0377 2.66667 10.2679 4L3.33975 16C2.56995 17.3333 3.53223 19 5.07183 19Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg><br/>Back form image not found<br/><small style="color: #94a3b8;">Please ensure back.jpg exists in the public folder</small></div>';
+                            }}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Page 5 Navigation - Back Button */}
+                      <div className={modalStyles.jbrPageNavFooter}>
+                        <div className={modalStyles.jbrPageNavFooterLeft}>
+                          <button 
+                            className={modalStyles.jbrBackBtn}
+                            onClick={() => setCurrentPage(4)}
                           >
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                               <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
