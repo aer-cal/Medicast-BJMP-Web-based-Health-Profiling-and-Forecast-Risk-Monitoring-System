@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import styles from '../css-isolated/consultwizard.module.css';
 import ConsultSymptoms from './consult_symptoms';
 import ConsultMedication from './consult_medication';
+import ConsultFollowup from './consult_followup';
 
 function ConsultWizard() {
   const navigate = useNavigate();
@@ -46,11 +47,28 @@ function ConsultWizard() {
         const pdlData = JSON.parse(storedPDL);
         console.log('ConsultWizard: Parsed PDL data:', pdlData);
         setSelectedPDLDisplay(pdlData);
+        setSelectedHrInfoId(pdlData.id);
+        
+        // Auto-fill symptoms form with PDL data when coming from follow-up
+        if (location.state?.autoShowSymptoms) {
+          console.log('Auto-filling symptoms form with PDL data');
+          setSymptomsData(prev => ({
+            ...prev,
+            lastName: pdlData.lastName || '',
+            firstName: pdlData.firstName || '',
+            middleName: pdlData.middleName || '',
+            aka: pdlData.aka || '',
+            age: pdlData.age || ''
+          }));
+          
+          // Switch to symptoms view
+          setCurrentView('symptoms');
+        }
       } catch (error) {
         console.error('Error parsing selected PDL:', error);
       }
     }
-  }, []);
+  }, [location.state]);
 
   const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
 
@@ -263,6 +281,14 @@ function ConsultWizard() {
   const [showPDLConfirmModal, setShowPDLConfirmModal] = useState(false);
   const [selectedPDLForConfirm, setSelectedPDLForConfirm] = useState(null);
   const [pdlDetailsLoading, setPdlDetailsLoading] = useState(false);
+
+  // Follow-up consultation modal state
+  const [showFollowUpModal, setShowFollowUpModal] = useState(false);
+  
+  // Follow-up date picker modal state
+  const [showFollowUpDateModal, setShowFollowUpDateModal] = useState(false);
+  const [followUpCurrentDate, setFollowUpCurrentDate] = useState(new Date());
+  const [followUpSelectedDates, setFollowUpSelectedDates] = useState([]);
 
   // Progress calculation functions with useMemo for optimal performance
   const searchProgress = useMemo(() => {
@@ -726,8 +752,8 @@ function ConsultWizard() {
     setShowValidationModal(false);
   };
 
-  // Handle form submission
-  const handleFinalSubmit = async () => {
+  // Handle submit button click - show follow-up modal first
+  const handleSubmitClick = () => {
     // Validate all required fields
     const missing = validateConsultationData();
     
@@ -736,6 +762,57 @@ function ConsultWizard() {
       return;
     }
 
+    // Show follow-up consultation modal
+    setShowFollowUpModal(true);
+  };
+
+  // Handle follow-up modal response
+  const handleFollowUpResponse = (addFollowUp) => {
+    setShowFollowUpModal(false);
+    
+    if (addFollowUp) {
+      // Show date picker modal
+      setShowFollowUpDateModal(true);
+    } else {
+      // Proceed with submission
+      proceedWithSubmission();
+    }
+  };
+  
+  // Handle follow-up date selection
+  const handleFollowUpDateConfirm = () => {
+    setShowFollowUpDateModal(false);
+    setShowFollowUpModal(false);
+    // Proceed with submission including the follow-up dates
+    proceedWithSubmission(followUpSelectedDates);
+  };
+  
+  // Handle follow-up date modal close
+  const handleFollowUpDateCancel = () => {
+    setShowFollowUpDateModal(false);
+    setFollowUpSelectedDates([]);
+  };
+  
+  // Toggle date selection (add or remove from array)
+  const toggleDateSelection = (date) => {
+    const dateStr = date.toDateString();
+    setFollowUpSelectedDates(prev => {
+      const exists = prev.some(d => d.toDateString() === dateStr);
+      if (exists) {
+        return prev.filter(d => d.toDateString() !== dateStr);
+      } else {
+        return [...prev, date];
+      }
+    });
+  };
+  
+  // Clear all selected dates
+  const clearAllSelectedDates = () => {
+    setFollowUpSelectedDates([]);
+  };
+
+  // Actual submission logic (extracted from handleFinalSubmit)
+  const proceedWithSubmission = async (followUpDates = []) => {
     setIsSubmitting(true);
     
     try {
@@ -894,9 +971,82 @@ function ConsultWizard() {
         throw new Error(`Failed to submit ${failedMedications.length} medication(s)`);
       }
 
+      // Handle follow-up consultation dates if provided
+      if (followUpDates && followUpDates.length > 0) {
+        const followUpPayload = {
+          hr_info_id: hr_info_id,
+          dates: followUpDates.map(date => {
+            // Format date as YYYY-MM-DD for the backend
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+          }),
+          nod_md: currentUserId ? parseInt(currentUserId) : null
+        };
+
+        console.log('Submitting follow-up consultations:', followUpPayload);
+
+        const followUpResponse = await fetch('http://localhost:8000/api/followup-consult', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(followUpPayload),
+        });
+
+        if (!followUpResponse.ok) {
+          let errorDetails;
+          try {
+            errorDetails = await followUpResponse.json();
+          } catch {
+            errorDetails = await followUpResponse.text();
+          }
+          console.error('Follow-up consultation submission error:', errorDetails);
+          // Don't throw error here - consultation was saved successfully, just log the follow-up error
+          console.warn('Main consultation saved but follow-up dates failed to save');
+        } else {
+          const followUpResult = await followUpResponse.json();
+          console.log('Follow-up consultations saved successfully:', followUpResult);
+        }
+      }
+
+      // Delete follow-up consultation if it exists (when coming from follow-up calendar)
+      const storedPDL = localStorage.getItem('selectedPDL');
+      if (storedPDL) {
+        try {
+          const pdlData = JSON.parse(storedPDL);
+          if (pdlData.followUpConsultationId) {
+            console.log('Deleting follow-up consultation with ID:', pdlData.followUpConsultationId);
+            try {
+              const deleteResponse = await fetch(`http://localhost:8000/api/followup-consult/${pdlData.followUpConsultationId}`, {
+                method: 'DELETE',
+                headers: {
+                  'Content-Type': 'application/json',
+                }
+              });
+              
+              if (deleteResponse.ok) {
+                console.log('Follow-up consultation deleted successfully');
+              } else {
+                console.warn('Failed to delete follow-up consultation, but consultation was saved');
+              }
+            } catch (deleteError) {
+              console.error('Error deleting follow-up consultation:', deleteError);
+              // Don't throw - consultation was saved successfully
+            }
+          }
+        } catch (parseError) {
+          console.error('Error parsing PDL data:', parseError);
+        }
+      }
+
       setIsSubmitting(false);
       setSuccessTitle(isEditMode ? 'Consultation Updated Successfully' : 'Consultation Submitted Successfully');
-      setSuccessMessage(`Health consultation and ${medicationData.medications.filter(med => med.medicationName && med.dosage).length} medication(s) have been ${isEditMode ? 'updated' : 'saved'} successfully.`);
+      const followUpMessage = followUpDates && followUpDates.length > 0 
+        ? ` with ${followUpDates.length} follow-up date(s)` 
+        : '';
+      setSuccessMessage(`Health consultation and ${medicationData.medications.filter(med => med.medicationName && med.dosage).length} medication(s) have been ${isEditMode ? 'updated' : 'saved'} successfully${followUpMessage}.`);
       setShowSuccessModal(true);
       
     } catch (error) {
@@ -940,6 +1090,9 @@ function ConsultWizard() {
       setCurrentView('search'); // Return to search view
     }
   };
+
+  // Keep original handleFinalSubmit for backward compatibility
+  const handleFinalSubmit = handleSubmitClick;
 
   return (
     <div className={`${styles.consultWizardContainer} ${styles.darkMode}`}>
@@ -1071,6 +1224,23 @@ function ConsultWizard() {
                     <path d="M12 19L9 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                   <span>{isEditMode ? 'Edit Medication' : 'Consultation Medication'}</span>
+                </button>
+              </li>
+              <li className={styles.sidebarItem}>
+                <button
+                  type="button"
+                  className={`${styles.sidebarLink}${currentView === 'followup' ? ` ${styles.active}` : ''}`}
+                  onClick={() => setCurrentView('followup')}
+                  title="Schedule Follow-up Consultation"
+                >
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="currentColor" strokeWidth="2" fill="none"/>
+                    <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M12 14v4M10 16h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                  </svg>
+                  <span>Follow-up Consultation</span>
                 </button>
               </li>
             </ul>
@@ -1254,6 +1424,15 @@ function ConsultWizard() {
                     </button>
                   </div>
                 </div>
+              </div>
+            </>
+          ) : currentView === 'followup' ? (
+            <>
+              <div className={styles.formContainer}>
+                <ConsultFollowup 
+                  hideSystemHeader={true}
+                  selectedPDL={selectedPDLDisplay}
+                />
               </div>
             </>
           ) : (
@@ -1859,6 +2038,304 @@ function ConsultWizard() {
           </div>
         </div>
       )}
+
+      {/* Follow-up Consultation Modal */}
+      {showFollowUpModal && (
+        <div className={styles.followUpModalOverlay}>
+          <div className={styles.followUpModalContent}>
+            <div className={styles.followUpModalHeader}>
+              <button 
+                onClick={() => setShowFollowUpModal(false)} 
+                className={styles.followUpCloseButton}
+                title="Close"
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+              <div className={styles.followUpIcon}>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M12 14v4M10 16h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <h3>Follow-up Consultation</h3>
+            </div>
+            <div className={styles.followUpModalBody}>
+              <div className={styles.followUpMessage}>
+                Would you like to schedule a follow-up consultation for this PDL?
+              </div>
+              <div className={styles.followUpDescription}>
+                You can add follow-up details or proceed to submit the current consultation.
+              </div>
+            </div>
+            <div className={styles.followUpModalActions}>
+              <button 
+                onClick={() => handleFollowUpResponse(false)}
+                className={styles.btnNoFollowUp}
+              >
+                No, Submit Now
+              </button>
+              <button 
+                onClick={() => handleFollowUpResponse(true)}
+                className={styles.btnYesFollowUp}
+              >
+                Yes, Add Follow-up
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Follow-up Date Picker Modal */}
+      {showFollowUpDateModal && (() => {
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+          'July', 'August', 'September', 'October', 'November', 'December'];
+        
+        const currentMonth = monthNames[followUpCurrentDate.getMonth()];
+        const currentYear = followUpCurrentDate.getFullYear();
+        
+        const firstDayOfMonth = new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth(), 1);
+        const lastDayOfMonth = new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth() + 1, 0);
+        const firstDayWeekday = firstDayOfMonth.getDay();
+        const daysInMonth = lastDayOfMonth.getDate();
+        const prevMonthLastDay = new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth(), 0).getDate();
+        const prevMonthDays = firstDayWeekday;
+        const totalCells = 42;
+        
+        const calendarDays = [];
+        
+        for (let i = prevMonthDays - 1; i >= 0; i--) {
+          calendarDays.push({
+            day: prevMonthLastDay - i,
+            isCurrentMonth: false,
+            date: new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth() - 1, prevMonthLastDay - i)
+          });
+        }
+        
+        for (let i = 1; i <= daysInMonth; i++) {
+          calendarDays.push({
+            day: i,
+            isCurrentMonth: true,
+            date: new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth(), i)
+          });
+        }
+        
+        const remainingCells = totalCells - calendarDays.length;
+        for (let i = 1; i <= remainingCells; i++) {
+          calendarDays.push({
+            day: i,
+            isCurrentMonth: false,
+            date: new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth() + 1, i)
+          });
+        }
+        
+        const isToday = (date) => {
+          const today = new Date();
+          return date.getDate() === today.getDate() &&
+                 date.getMonth() === today.getMonth() &&
+                 date.getFullYear() === today.getFullYear();
+        };
+        
+        const isPastOrToday = (date) => {
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          const checkDate = new Date(date);
+          checkDate.setHours(0, 0, 0, 0);
+          return checkDate <= today;
+        };
+        
+        const isSelected = (date) => {
+          return followUpSelectedDates.some(selectedDate => 
+            date.getDate() === selectedDate.getDate() &&
+            date.getMonth() === selectedDate.getMonth() &&
+            date.getFullYear() === selectedDate.getFullYear()
+          );
+        };
+        
+        return (
+          <div className={styles.followUpDateModalOverlay}>
+            <div className={styles.followUpDateModalContent}>
+              <button 
+                className={styles.followUpCloseButton}
+                onClick={handleFollowUpDateCancel}
+                aria-label="Close modal"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+              
+              <div className={styles.followUpDateHeader}>
+                <div className={styles.followUpModalIcon}>
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </div>
+                <h3>Select Follow-up Date</h3>
+                <p>Choose a date for the follow-up consultation</p>
+              </div>
+              
+              <div className={styles.followUpCalendarWrapper}>
+                <div className={styles.followUpCalendarMainContent}>
+                  <div className={styles.followUpCalendarLeft}>
+                    <div className={styles.followUpCalendarHeader}>
+                      <h4>{currentMonth} {currentYear}</h4>
+                      <div className={styles.followUpNavButtons}>
+                        <button 
+                          className={styles.followUpBtnNav}
+                          onClick={() => setFollowUpCurrentDate(new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth() - 1, 1))}
+                        >
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          </svg>
+                        </button>
+                        <button 
+                          className={styles.followUpBtnNav}
+                          onClick={() => setFollowUpCurrentDate(new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth() + 1, 1))}
+                        >
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18l6-6-6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                    
+                    <div className={styles.followUpCalendarGrid}>
+                      <div className={styles.followUpDayHeaders}>
+                        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
+                          <div key={day} className={styles.followUpDayHeader}>{day}</div>
+                        ))}
+                      </div>
+                      
+                      <div className={styles.followUpDaysGrid}>
+                        {calendarDays.map((dayObj, index) => {
+                          const isDisabled = isPastOrToday(dayObj.date);
+                          return (
+                            <div
+                              key={index}
+                              className={`${styles.followUpDayCell} ${
+                                !dayObj.isCurrentMonth ? styles.otherMonth : ''
+                              } ${
+                                isToday(dayObj.date) ? styles.today : ''
+                              } ${
+                                isSelected(dayObj.date) ? styles.selected : ''
+                              } ${
+                                isDisabled ? styles.disabled : ''
+                              }`}
+                              onClick={() => !isDisabled && toggleDateSelection(dayObj.date)}
+                              style={{ cursor: isDisabled ? 'not-allowed' : 'pointer' }}
+                            >
+                              <span className={styles.followUpDayNumber}>{dayObj.day}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className={styles.followUpCalendarRight}>
+                    <div className={styles.followUpSelectedInfo}>
+                      <div className={styles.followUpSelectedHeader}>
+                        <div className={styles.followUpSelectedLabel}>
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 11l3 3L22 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          </svg>
+                          Selected Dates ({followUpSelectedDates.length})
+                        </div>
+                        {followUpSelectedDates.length > 0 && (
+                          <button 
+                            className={styles.btnClearAllDates}
+                            onClick={clearAllSelectedDates}
+                            title="Clear all dates"
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                            Clear All
+                          </button>
+                        )}
+                      </div>
+                      
+                      <div className={styles.followUpSelectedDatesScroll}>
+                        {followUpSelectedDates.length === 0 ? (
+                          <div className={styles.followUpNoSelection}>
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2"/>
+                              <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                              <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                              <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+                            </svg>
+                            <p>No dates selected</p>
+                            <span>Click on dates in the calendar to select</span>
+                          </div>
+                        ) : (
+                          <div className={styles.followUpSelectedDatesList}>
+                            {[...followUpSelectedDates].sort((a, b) => a - b).map((date, index) => (
+                              <div key={index} className={styles.followUpSelectedDateItem}>
+                                <div className={styles.followUpDateItemContent}>
+                                  <div className={styles.followUpDateItemIcon}>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2"/>
+                                      <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+                                    </svg>
+                                  </div>
+                                  <div className={styles.followUpDateItemText}>
+                                    <div className={styles.followUpDateItemDay}>
+                                      {date.toLocaleDateString('en-US', { weekday: 'long' })}
+                                    </div>
+                                    <div className={styles.followUpDateItemFull}>
+                                      {date.toLocaleDateString('en-US', { 
+                                        year: 'numeric', 
+                                        month: 'long', 
+                                        day: 'numeric' 
+                                      })}
+                                    </div>
+                                  </div>
+                                </div>
+                                <button 
+                                  className={styles.btnRemoveDate}
+                                  onClick={() => toggleDateSelection(date)}
+                                  title="Remove this date"
+                                >
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                  </svg>
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className={styles.followUpDateActions}>
+                <button 
+                  className={styles.btnFollowUpDateCancel}
+                  onClick={handleFollowUpDateCancel}
+                >
+                  Cancel
+                </button>
+                <button 
+                  className={styles.btnFollowUpDateConfirm}
+                  onClick={handleFollowUpDateConfirm}
+                  disabled={followUpSelectedDates.length === 0}
+                >
+                  Confirm & Submit ({followUpSelectedDates.length} {followUpSelectedDates.length === 1 ? 'date' : 'dates'})
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

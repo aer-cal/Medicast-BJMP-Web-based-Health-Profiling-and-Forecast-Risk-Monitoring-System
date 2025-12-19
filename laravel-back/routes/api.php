@@ -18,6 +18,7 @@ use App\Http\Controllers\HealthConsultController;
 use App\Http\Controllers\MedicationController;
 use App\Http\Controllers\CellController;
 use App\Http\Controllers\AuditController;
+use App\Http\Controllers\FollowUpConsultController;
 
 // Authentication routes
 Route::post('auth/register', [AuthController::class, 'register']);
@@ -100,6 +101,11 @@ Route::apiResource('cells', CellController::class);
 Route::get('medications/consultation/{health_consult_id}', [MedicationController::class, 'getByConsultation']);
 Route::post('medications/batch', [MedicationController::class, 'storeBatch']);
 Route::put('medications/consultation/{health_consult_id}/update-batch', [MedicationController::class, 'updateBatch']);
+
+// Follow-up Consultation API endpoints
+Route::apiResource('followup-consult', FollowUpConsultController::class);
+Route::get('followup-consult/patient/{hr_info_id}', [FollowUpConsultController::class, 'getByPatient']);
+Route::get('followup-consult-upcoming', [FollowUpConsultController::class, 'getUpcoming']);
 
 Route::get('/greeting', function () {
     return response()->json(['message' => 'Hello from Laravel!']);

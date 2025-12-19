@@ -1,0 +1,1179 @@
+/* Follow-up Consultation Container */
+.followupContainer {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Form Container - Match consultation symptoms exactly */
+.formContainer {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 2rem auto;
+  box-sizing: border-box;
+}
+
+.formContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.1), transparent);
+  transition: left 0.6s;
+}
+
+.formContainer:hover::before {
+  left: 100%;
+}
+
+/* Form Section - Match consultation symptoms unified styling */
+.formSection {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(20px);
+  transition: all 0.3s ease;
+  animation: slideUp 0.6s ease-out;
+}
+
+.formSection:hover {
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Section Header - Match consultation symptoms design */
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+}
+
+.sectionIcon {
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 0.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #60a5fa;
+  transition: all 0.3s ease;
+}
+
+.sectionIcon:hover {
+  background: rgba(59, 130, 246, 0.2);
+  transform: scale(1.05);
+}
+
+.sectionIcon svg {
+  color: #60a5fa;
+}
+
+.sectionTitle {
+  color: #60a5fa;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Loading Container */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.loadingSpinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(59, 130, 246, 0.2);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loadingContainer p {
+  color: #94a3b8;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Content Header */
+.contentHeader {
+  background: rgba(30, 41, 59, 0.1);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  margin-bottom: 2rem;
+  border-left: 4px solid rgba(6, 182, 212, 0.6);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.headerText {
+  flex: 1;
+}
+
+.pageTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.pageSubtitle {
+  color: #cbd5e1;
+  margin: 0.25rem 0 0 0;
+  font-size: 0.9rem;
+}
+
+/* Selected PDL Info */
+.selectedPdlInfo {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(16, 185, 129, 0.1));
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.pdlInfoHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #e2e8f0;
+  font-size: 0.9375rem;
+}
+
+.pdlInfoHeader svg {
+  color: #3b82f6;
+  flex-shrink: 0;
+}
+
+.pdlInfoHeader span {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.pdlInfoHeader strong {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+/* Calendar Container */
+.calendarContainer {
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  overflow: hidden;
+}
+
+/* Calendar Wrapper - Contains calendar and side panel */
+.calendarWrapper {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Calendar Main Section - Left side */
+.calendarMainSection {
+  flex: 2;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Calendar Header */
+.calendarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  background: rgba(15, 23, 42, 0.3);
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 0;
+}
+
+.calendarHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.calendarTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+.calendarWeek {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.calendarHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btnToday {
+  padding: 0.5rem 1rem;
+  background: rgba(71, 85, 105, 0.3);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnToday:hover {
+  background: rgba(71, 85, 105, 0.5);
+  border-color: rgba(148, 163, 184, 0.5);
+}
+
+.navButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btnNav {
+  width: 36px;
+  height: 36px;
+  background: rgba(71, 85, 105, 0.3);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.btnNav:hover {
+  background: rgba(71, 85, 105, 0.5);
+  border-color: rgba(148, 163, 184, 0.5);
+}
+
+.viewSelector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(71, 85, 105, 0.3);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.viewSelector:hover {
+  background: rgba(71, 85, 105, 0.5);
+  border-color: rgba(148, 163, 184, 0.5);
+}
+
+.btnView {
+  background: none;
+  border: none;
+  color: #e2e8f0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btnAddEvent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.btnAddEvent:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* Calendar Grid */
+.calendarGrid {
+  padding: 0;
+  background: rgba(15, 23, 42, 0.3);
+  border-radius: 0 0 12px 12px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.dayHeaders {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  background: rgba(15, 23, 42, 0.5);
+  width: 100%;
+}
+
+.dayHeader {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: capitalize;
+  letter-spacing: 0;
+  padding: 0.75rem 1rem;
+  border-right: 1px solid rgba(71, 85, 105, 0.2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dayHeader:last-child {
+  border-right: none;
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  width: 100%;
+}
+
+.dayCell {
+  min-height: 80px;
+  height: auto;
+  aspect-ratio: 1.2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0.5rem 0.75rem;
+  background: rgba(51, 65, 85, 0.2);
+  border-right: 1px solid rgba(71, 85, 105, 0.2);
+  border-bottom: 1px solid rgba(71, 85, 105, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.dayCell:nth-child(7n) {
+  border-right: none;
+}
+
+.dayCell:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.dayNumber {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.dayCell.otherMonth {
+  background: rgba(51, 65, 85, 0.05);
+  border-color: rgba(71, 85, 105, 0.1);
+}
+
+.dayCell.otherMonth .dayNumber {
+  color: #475569;
+}
+
+.dayCell.today {
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.dayCell.today .dayNumber {
+  background: #3b82f6;
+  color: white;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.dayCell.selected {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.dayCell.selected .dayNumber {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.dayCell.selected:hover {
+  background: rgba(59, 130, 246, 0.25);
+}
+
+/* Day cell with consultations */
+.dayCell.hasConsultations {
+  position: relative;
+}
+
+.consultBadge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.4rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4);
+  min-width: 18px;
+  text-align: center;
+  display: inline-block;
+}
+
+/* Selected Date Info */
+.selectedDateInfo {
+  flex: 1;
+  min-width: 350px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.1));
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-self: stretch;
+}
+
+.noSelectionMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #64748b;
+  height: 100%;
+}
+
+.noSelectionMessage svg {
+  opacity: 0.3;
+  margin-bottom: 1.5rem;
+  color: #94a3b8;
+}
+
+.noSelectionMessage p {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: #94a3b8;
+}
+
+.noSelectionMessage span {
+  font-size: 0.875rem;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.selectedDateHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #e2e8f0;
+  font-size: 0.9375rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.selectedDateHeader svg {
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+.selectedDateHeader span {
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.selectedDateDisplay {
+  flex: 1;
+}
+
+.selectedDateDisplay strong {
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  display: block;
+}
+
+.noDateSelected {
+  color: #94a3b8;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  display: block;
+  font-style: italic;
+}
+
+.btnScheduleFollowup {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.btnScheduleFollowup:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.btnScheduleFollowup:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: linear-gradient(135deg, #475569 0%, #334155 100%);
+  box-shadow: none;
+  transform: none;
+}
+
+/* Consultations List */
+.consultationsList {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.consultationsHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #e2e8f0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.consultationsHeader svg {
+  color: #3b82f6;
+  flex-shrink: 0;
+}
+
+.consultationsScroll {
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0.5rem;
+}
+
+.consultationsScroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.consultationsScroll::-webkit-scrollbar-track {
+  background: rgba(71, 85, 105, 0.2);
+  border-radius: 3px;
+}
+
+.consultationsScroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 3px;
+}
+
+.consultationsScroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+.noConsultations {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #64748b;
+}
+
+.noConsultations svg {
+  opacity: 0.3;
+  margin-bottom: 1rem;
+  color: #94a3b8;
+}
+
+.noConsultations p {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+  color: #94a3b8;
+}
+
+.noConsultations span {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.consultationItem {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(71, 85, 105, 0.4);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  gap: 0.75rem;
+  transition: all 0.2s ease;
+  margin-bottom: 0.75rem;
+}
+
+.consultationItem:last-child {
+  margin-bottom: 0;
+}
+
+.consultationItem:hover {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(71, 85, 105, 0.6);
+  transform: translateX(2px);
+}
+
+.consultationIcon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3b82f6;
+}
+
+.consultationDetails {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.consultationPatient {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.consultationTime {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.consultationAlias {
+  font-style: italic;
+  color: #94a3b8;
+}
+
+.consultationCell {
+  font-size: 0.75rem;
+  color: #64748b;
+  display: inline-block;
+  background: rgba(71, 85, 105, 0.3);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  margin-top: 0.25rem;
+}
+
+/* Select PDL Button */
+.btnSelectPDL {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+}
+
+.btnSelectPDL:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btnSelectPDL:active {
+  transform: translateY(0);
+}
+
+.btnSelectPDL:disabled {
+  background: rgba(100, 116, 139, 0.3);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.btnSelectPDL svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Modal Overlay */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Confirm Modal Content */
+.confirmModalContent {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98));
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  border-radius: 16px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.3s ease;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.modalHeader h3 {
+  color: #60a5fa;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.closeButton {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeButton:hover {
+  color: #e2e8f0;
+  transform: rotate(90deg);
+}
+
+.modalBody {
+  padding: 1.5rem;
+}
+
+.confirmMessage {
+  color: #e2e8f0;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.confirmMessage p {
+  margin: 0;
+}
+
+.pdlDetailsCard {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.pdlPhotoSection {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.pdlPhoto {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid rgba(59, 130, 246, 0.3);
+}
+
+.pdlPhotoPlaceholder {
+  width: 120px;
+  height: 120px;
+  background: rgba(71, 85, 105, 0.3);
+  border: 2px dashed rgba(71, 85, 105, 0.5);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #64748b;
+}
+
+.pdlPhotoPlaceholder svg {
+  color: #64748b;
+}
+
+.pdlPhotoPlaceholder span {
+  font-size: 0.75rem;
+}
+
+.pdlDetailsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.pdlDetailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pdlDetailItem label {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.pdlDetailItem span {
+  font-size: 0.875rem;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.cancelConfirmButton,
+.confirmSelectButton {
+  padding: 0.625rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancelConfirmButton {
+  background: rgba(100, 116, 139, 0.3);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.cancelConfirmButton:hover {
+  background: rgba(100, 116, 139, 0.5);
+}
+
+.confirmSelectButton {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+}
+
+.confirmSelectButton:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* Selection Success Modal */
+.selectionSuccessModalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.3s ease;
+}
+
+.selectionSuccessModalContent {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98));
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.3s ease;
+  overflow: hidden;
+}
+
+.selectionSuccessModalHeader {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.2));
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.selectionSuccessIcon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.selectionSuccessModalHeader h3 {
+  color: #10b981;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.selectionSuccessModalBody {
+  padding: 2rem;
+}
+
+.selectionSuccessMessage {
+  color: #e2e8f0;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.selectionSuccessMessage strong {
+  color: #10b981;
+}
+
+.selectionSuccessDetails {
+  color: #94a3b8;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.selectionSuccessModalActions {
+  padding: 0 2rem 2rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.btnCloseSelectionSuccess {
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+}
+
+.btnCloseSelectionSuccess:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .calendarWrapper {
+    flex-direction: column;
+  }
+
+  .calendarMainSection {
+    max-width: 100%;
+  }
+
+  .selectedDateInfo {
+    width: 100%;
+  }
+
+  .calendarHeader {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .calendarHeaderRight {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .calendarWrapper {
+    flex-direction: column;
+  }
+
+  .selectedDateInfo {
+    width: 100%;
+  }
+
+  .calendarGrid {
+    padding: 0;
+  }
+
+  .dayCell {
+    min-height: 60px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .dayNumber {
+    font-size: 0.75rem;
+  }
+
+  .calendarTitle {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .contentHeader {
+    padding: 1.5rem;
+  }
+
+  .pageTitle {
+    font-size: 1.25rem;
+  }
+
+  .calendarHeader {
+    padding: 1rem;
+  }
+
+  .calendarHeaderRight {
+    gap: 0.5rem;
+  }
+
+  .btnToday {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .btnNav {
+    width: 32px;
+    height: 32px;
+  }
+
+  .daysGrid {
+    gap: 0;
+  }
+
+  .dayHeaders {
+    gap: 0;
+  }
+
+  .dayHeader {
+    padding: 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .dayCell {
+    min-height: 60px;
+    padding: 0.5rem;
+  }
+
+  .dayNumber {
+    font-size: 0.75rem;
+  }
+}

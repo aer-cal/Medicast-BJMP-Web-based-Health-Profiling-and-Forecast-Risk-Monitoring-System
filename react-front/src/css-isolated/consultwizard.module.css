@@ -1653,6 +1653,502 @@
   }
 }
 
+/* Follow-up Date Modal Styles */
+.followUpDateModalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.followUpDateModalContent {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98));
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 20px;
+  padding: 2.5rem;
+  width: 90%;
+  max-width: 850px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  position: relative;
+  animation: slideInScale 0.3s ease-out;
+}
+
+/* Close button positioned in top right */
+.followUpDateModalContent .followUpCloseButton {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 32px;
+  height: 32px;
+  background: rgba(71, 85, 105, 0.3);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  z-index: 10;
+}
+
+.followUpDateModalContent .followUpCloseButton:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+  transform: scale(1.05);
+}
+
+.followUpDateModalContent .followUpCloseButton svg {
+  width: 16px;
+  height: 16px;
+}
+
+.followUpDateHeader {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.followUpModalIcon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1rem auto;
+  background: rgba(59, 130, 246, 0.15);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3b82f6;
+}
+
+.followUpDateHeader h3 {
+  color: #e2e8f0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem 0;
+}
+
+.followUpDateHeader p {
+  color: #94a3b8;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.followUpCalendarWrapper {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.followUpCalendarMainContent {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.followUpCalendarLeft {
+  flex: 1;
+  min-width: 0;
+}
+
+.followUpCalendarRight {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.followUpCalendarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.followUpCalendarHeader h4 {
+  color: #e2e8f0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.followUpNavButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.followUpBtnNav {
+  width: 36px;
+  height: 36px;
+  background: rgba(71, 85, 105, 0.3);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.followUpBtnNav:hover {
+  background: rgba(71, 85, 105, 0.5);
+  border-color: rgba(148, 163, 184, 0.5);
+}
+
+
+.followUpDayHeaders {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  margin-bottom: 0;
+}
+
+.followUpDayHeader {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  padding: 0.75rem;
+}
+
+.followUpDaysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+}
+
+.followUpDayCell {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  background: rgba(51, 65, 85, 0.2);
+  border: 1px solid rgba(71, 85, 105, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.followUpDayCell:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.followUpDayNumber {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.followUpDayCell.otherMonth {
+  background: rgba(51, 65, 85, 0.05);
+}
+
+.followUpDayCell.otherMonth .followUpDayNumber {
+  color: #475569;
+}
+
+.followUpDayCell.today .followUpDayNumber {
+  background: #3b82f6;
+  color: white;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.followUpDayCell.selected {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.followUpDayCell.selected .followUpDayNumber {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
+
+.followUpDayCell.disabled {
+  background: rgba(51, 65, 85, 0.1);
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.followUpDayCell.disabled:hover {
+  background: rgba(51, 65, 85, 0.1);
+  border-color: rgba(71, 85, 105, 0.2);
+  transform: none;
+}
+
+.followUpDayCell.disabled .followUpDayNumber {
+  color: #475569;
+  text-decoration: line-through;
+}
+
+.followUpSelectedInfo {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.1));
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 10px;
+  padding: 1rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  max-height: 400px;
+}
+
+.followUpSelectedHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.followUpSelectedLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #94a3b8;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.followUpSelectedLabel svg {
+  color: #10b981;
+}
+
+.btnClearAllDates {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 6px;
+  color: #ef4444;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnClearAllDates:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.5);
+  transform: translateY(-1px);
+}
+
+.btnClearAllDates svg {
+  width: 12px;
+  height: 12px;
+}
+
+.followUpSelectedDatesScroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0.5rem;
+}
+
+.followUpSelectedDatesScroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.followUpSelectedDatesScroll::-webkit-scrollbar-track {
+  background: rgba(71, 85, 105, 0.2);
+  border-radius: 3px;
+}
+
+.followUpSelectedDatesScroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 3px;
+}
+
+.followUpSelectedDatesScroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+.followUpNoSelection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #64748b;
+}
+
+.followUpNoSelection svg {
+  opacity: 0.3;
+  margin-bottom: 1rem;
+}
+
+.followUpNoSelection p {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+  color: #94a3b8;
+}
+
+.followUpNoSelection span {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.followUpSelectedDatesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.followUpSelectedDateItem {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(71, 85, 105, 0.4);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.followUpSelectedDateItem:hover {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(71, 85, 105, 0.6);
+  transform: translateX(2px);
+}
+
+.followUpDateItemContent {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.followUpDateItemIcon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #10b981;
+}
+
+.followUpDateItemText {
+  flex: 1;
+  min-width: 0;
+}
+
+.followUpDateItemDay {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 0.15rem;
+}
+
+.followUpDateItemFull {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.btnRemoveDate {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 6px;
+  color: #ef4444;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.btnRemoveDate:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.5);
+  transform: scale(1.1);
+}
+
+.followUpDateActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.btnFollowUpDateCancel {
+  padding: 0.875rem 1.75rem;
+  background: rgba(71, 85, 105, 0.3);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+  color: #e2e8f0;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnFollowUpDateCancel:hover {
+  background: rgba(71, 85, 105, 0.5);
+  border-color: rgba(148, 163, 184, 0.5);
+  transform: translateY(-1px);
+}
+
+.btnFollowUpDateConfirm {
+  padding: 0.875rem 1.75rem;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.btnFollowUpDateConfirm:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.btnFollowUpDateConfirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: linear-gradient(135deg, #475569 0%, #334155 100%);
+  box-shadow: none;
+  transform: none;
+}
+
 /* Search Validation Modal Styles - Match validation modal design */
 .searchValidationModalOverlay {
   position: fixed;
@@ -2571,5 +3067,313 @@
   .paginationButton {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* Follow-up Consultation Modal Styles */
+.followUpModalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.followUpModalContent {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  max-width: 500px;
+  width: 90%;
+  animation: slideInUp 0.3s ease-out;
+  overflow: hidden;
+}
+
+.followUpModalHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 2rem 1rem 2rem;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  gap: 1rem;
+  position: relative;
+}
+
+.followUpCloseButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 32px;
+  height: 32px;
+  background: rgba(71, 85, 105, 0.3);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.followUpCloseButton:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+  transform: scale(1.05);
+}
+
+.followUpCloseButton svg {
+  width: 18px;
+  height: 18px;
+}
+
+.followUpIcon {
+  width: 64px;
+  height: 64px;
+  background: rgba(59, 130, 246, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3b82f6;
+  animation: bounce 0.6s ease-out;
+}
+
+.followUpModalHeader h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin: 0;
+  text-align: center;
+}
+
+.followUpModalBody {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.followUpMessage {
+  font-size: 1.125rem;
+  color: #e2e8f0;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.followUpDescription {
+  font-size: 0.9375rem;
+  color: #94a3b8;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.followUpModalActions {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem 2rem 2rem 2rem;
+  border-top: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.btnNoFollowUp {
+  flex: 1;
+  padding: 0.875rem 1.5rem;
+  background: rgba(71, 85, 105, 0.3);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+  color: #e2e8f0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnNoFollowUp:hover {
+  background: rgba(71, 85, 105, 0.5);
+  border-color: rgba(148, 163, 184, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(71, 85, 105, 0.3);
+}
+
+.btnYesFollowUp {
+  flex: 1;
+  padding: 0.875rem 1.5rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.btnYesFollowUp:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Responsive styles for follow-up modal */
+@media (max-width: 640px) {
+  .followUpModalContent {
+    width: 95%;
+    max-width: none;
+  }
+  
+  .followUpModalHeader {
+    padding: 1.5rem 1rem 1rem 1rem;
+  }
+  
+  .followUpModalHeader h3 {
+    font-size: 1.25rem;
+  }
+  
+  .followUpModalBody {
+    padding: 1.5rem 1rem;
+  }
+  
+  .followUpMessage {
+    font-size: 1rem;
+  }
+  
+  .followUpDescription {
+    font-size: 0.875rem;
+  }
+  
+  .followUpModalActions {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  
+  .btnNoFollowUp,
+  .btnYesFollowUp {
+    width: 100%;
+  }
+}
+
+/* Responsive styles for calendar date picker modal */
+@media (max-width: 1024px) {
+  .followUpDateModalContent {
+    max-width: 90%;
+  }
+  
+  .followUpCalendarMainContent {
+    flex-direction: column;
+  }
+  
+  .followUpCalendarRight {
+    width: 100%;
+    max-height: 250px;
+  }
+  
+  .followUpSelectedInfo {
+    max-height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .followUpDateModalContent {
+    padding: 1.5rem;
+  }
+  
+  .followUpDateHeader h3 {
+    font-size: 1.5rem;
+  }
+  
+  .followUpDateHeader p {
+    font-size: 0.875rem;
+  }
+  
+  .followUpCalendarWrapper {
+    padding: 1rem;
+  }
+  
+  .followUpCalendarHeader h4 {
+    font-size: 1.1rem;
+  }
+  
+  .followUpDayCell {
+    min-height: 45px;
+  }
+}
+
+@media (max-width: 640px) {
+  .followUpDateModalContent {
+    max-width: 95%;
+    padding: 1rem;
+  }
+  
+  .followUpDateHeader h3 {
+    font-size: 1.25rem;
+  }
+  
+  .followUpCalendarWrapper {
+    padding: 0.75rem;
+  }
+  
+  .followUpCalendarHeader {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  
+  .followUpDayHeader {
+    font-size: 0.65rem;
+    padding: 0.5rem;
+  }
+  
+  .followUpDayCell {
+    min-height: 40px;
+    padding: 0.25rem;
+  }
+  
+  .followUpDayNumber {
+    font-size: 0.75rem;
+  }
+  
+  .followUpSelectedDateItem {
+    padding: 0.6rem;
+  }
+  
+  .followUpDateItemIcon {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .followUpDateItemDay {
+    font-size: 0.7rem;
+  }
+  
+  .followUpDateItemFull {
+    font-size: 0.8rem;
+  }
+  
+  .followUpDateActions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .btnFollowUpDateCancel,
+  .btnFollowUpDateConfirm {
+    width: 100%;
   }
 }
