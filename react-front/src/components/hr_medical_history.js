@@ -60,6 +60,28 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
     if (onChange) onChange(updated);
   };
 
+  // Handler for health condition dropdown - allows switching to input when "Other" is selected
+  const handleHealthConditionChange = (e) => {
+    const value = e.target.value;
+    const updated = {
+      ...formData,
+      presentHealthCondition: value
+    };
+    setFormData(updated);
+    if (onChange) onChange(updated);
+  };
+
+  // Handler for manual health condition input when "Other" is selected
+  const handleOtherHealthInput = (e) => {
+    const value = e.target.value;
+    const updated = {
+      ...formData,
+      presentHealthCondition: value
+    };
+    setFormData(updated);
+    if (onChange) onChange(updated);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     
@@ -114,13 +136,92 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 <div className={styles.formRow}>
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>Current Health Status</label>
-                    <textarea
-                      name="presentHealthCondition"
-                      value={formData.presentHealthCondition}
-                      onChange={handleInputChange}
-                      className={styles.formTextarea}
-                      placeholder="Current health condition..."
-                    />
+                    {formData.presentHealthCondition === 'Other' || 
+                     (formData.presentHealthCondition && 
+                      !['Healthy', 'Anxiety Disorder', 'Arthritis', 'Asthma', 'Chronic Obstructive Pulmonary Disease (COPD)', 
+                        'Depression', 'Diabetes Mellitus', 'Epilepsy', 'Gastritis', 'Heart Disease', 
+                        'Hyperventilation', 'Hypertension', 'Kidney Disease', 'Malnutrition', 
+                        'Migraine', 'Pneumonia', 'Skin Disease', 'Tuberculosis', ''].includes(formData.presentHealthCondition)) ? (
+                      <div style={{ position: 'relative', width: '100%' }}>
+                        <input
+                          type="text"
+                          name="presentHealthCondition"
+                          value={formData.presentHealthCondition === 'Other' ? '' : formData.presentHealthCondition}
+                          onChange={handleOtherHealthInput}
+                          placeholder="Type health condition manually"
+                          className={styles.formInput}
+                          autoFocus
+                          style={{ paddingRight: '2.5rem', width: '100%' }}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const updated = { ...formData, presentHealthCondition: '' };
+                            setFormData(updated);
+                            if (onChange) onChange(updated);
+                          }}
+                          style={{
+                            position: 'absolute',
+                            right: '0.5rem',
+                            top: '50%',
+                            transform: 'translateY(-50%)',
+                            width: '1.5rem',
+                            height: '1.5rem',
+                            padding: '0',
+                            background: 'rgba(239, 68, 68, 0.2)',
+                            border: '1px solid rgba(239, 68, 68, 0.4)',
+                            borderRadius: '0.25rem',
+                            color: '#ef4444',
+                            cursor: 'pointer',
+                            fontSize: '1rem',
+                            fontWeight: '700',
+                            transition: 'all 0.3s ease',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            lineHeight: '1'
+                          }}
+                          onMouseEnter={(e) => {
+                            e.target.style.background = 'rgba(239, 68, 68, 0.3)';
+                            e.target.style.borderColor = 'rgba(239, 68, 68, 0.6)';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.target.style.background = 'rgba(239, 68, 68, 0.2)';
+                            e.target.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+                          }}
+                        >
+                          ×
+                        </button>
+                      </div>
+                    ) : (
+                      <select
+                        name="presentHealthCondition"
+                        value={formData.presentHealthCondition}
+                        onChange={handleHealthConditionChange}
+                        className={styles.formInput}
+                      >
+                        <option value="">Select Health Condition</option>
+                        <option value="Healthy">Healthy</option>
+                        <option value="Anxiety Disorder">Anxiety Disorder</option>
+                        <option value="Arthritis">Arthritis</option>
+                        <option value="Asthma">Asthma</option>
+                        <option value="Chronic Obstructive Pulmonary Disease (COPD)">COPD</option>
+                        <option value="Depression">Depression</option>
+                        <option value="Diabetes Mellitus">Diabetes Mellitus</option>
+                        <option value="Epilepsy">Epilepsy</option>
+                        <option value="Gastritis">Gastritis</option>
+                        <option value="Heart Disease">Heart Disease</option>
+                        <option value="Hyperventilation">Hyperventilation</option>
+                        <option value="Hypertension">Hypertension</option>
+                        <option value="Kidney Disease">Kidney Disease</option>
+                        <option value="Malnutrition">Malnutrition</option>
+                        <option value="Migraine">Migraine</option>
+                        <option value="Pneumonia">Pneumonia</option>
+                        <option value="Skin Disease">Skin Disease</option>
+                        <option value="Tuberculosis">Tuberculosis</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    )}
                   </div>
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>Blood Type</label>

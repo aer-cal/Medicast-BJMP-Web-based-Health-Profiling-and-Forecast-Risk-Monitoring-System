@@ -22,6 +22,7 @@ import ProtectedRoute from './components/ProtectedRoute'; // Route protection
 import analyticsService from './services/analyticsService';
 import SuJoHealthRecordSearch from './components/su_jo_search_healthrecord';
 import JoSearchPdl from './components/jo_search_pdl';
+import FilterPdl from './components/filter_pdl'; // Filter PDL by Health Condition
 
 function FrontPage() {
   const navigate = useNavigate();
@@ -348,6 +349,14 @@ function FrontPage() {
                     <path d="M12.5 15.5L14 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
                   </svg>
                   Search Consultations
+                </button>
+              </li>
+              <li className="sidebar-item">
+                <button type="button" className="sidebar-link" onClick={() => navigate('/filter-health')}>
+                  <svg className="sidebar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                  Filter PDL
                 </button>
               </li>
             </ul>
@@ -1025,6 +1034,14 @@ function App() {
           element={
             <ProtectedRoute redirectTo="/login">
               <PdlConsultationSearch />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/filter-health" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <FilterPdl />
             </ProtectedRoute>
           } 
         />

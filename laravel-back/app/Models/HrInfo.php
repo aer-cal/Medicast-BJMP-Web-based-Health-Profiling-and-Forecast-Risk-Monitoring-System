@@ -26,6 +26,11 @@ class HrInfo extends Model
         return $this->hasOne(HrAMedicalHistory::class, 'hr_info_id');
     }
 
+    public function hrAMedicalHistory()
+    {
+        return $this->hasOne(HrAMedicalHistory::class, 'hr_info_id');
+    }
+
     public function drugsHistory()
     {
         return $this->hasOne(HrADrugsHistory::class, 'hr_info_id');

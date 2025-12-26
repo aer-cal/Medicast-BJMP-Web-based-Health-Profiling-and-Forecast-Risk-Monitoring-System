@@ -276,6 +276,26 @@ class HrInfoController extends Controller
     }
 
     /**
+     * Search by health condition
+     */
+    public function searchByHealthCondition(Request $request)
+    {
+        $healthCondition = $request->healthCondition;
+
+        if (!$healthCondition) {
+            return response()->json(['error' => 'Health condition is required'], 400);
+        }
+
+        $results = HrInfo::with(['cell', 'hrAMedicalHistory'])
+            ->whereHas('hrAMedicalHistory', function ($query) use ($healthCondition) {
+                $query->where('present_health_condition', $healthCondition);
+            })
+            ->get();
+
+        return response()->json($results);
+    }
+
+    /**
      * Get TB Conclusion (recommendation) for a specific hr_info record
      */
     public function getTbConclusion($id)
