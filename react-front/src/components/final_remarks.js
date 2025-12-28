@@ -232,7 +232,7 @@ function FinalRemarks() {
     setIsLoading(true);
     try {
       const queryParams = new URLSearchParams(searchData).toString();
-      const response = await fetch(`/api/hr-info/search?${queryParams}`);
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/search?${queryParams}`);
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }

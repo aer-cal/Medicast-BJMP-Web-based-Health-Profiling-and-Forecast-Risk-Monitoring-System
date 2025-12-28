@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/sa_auditlogin.module.css';
 
 function SaAuditLogin() {
@@ -44,7 +45,7 @@ function SaAuditLogin() {
   const fetchAuditLogs = async () => {
     setIsLoading(true);
     try {
-      const response = await fetch('/api/audit/login-logs');
+      const response = await fetch(`${API_BASE_URL}/api/audit/login-logs`);
       if (!response.ok) {
         throw new Error('Failed to fetch audit logs');
       }

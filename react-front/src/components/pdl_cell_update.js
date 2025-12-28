@@ -184,7 +184,7 @@ function PdlCellUpdate() {
 
   const fetchCells = async () => {
     try {
-      const response = await fetch('/api/cells');
+      const response = await fetch(`${API_BASE_URL}/api/cells`);
       if (!response.ok) {
         throw new Error('Failed to fetch cells');
       }
@@ -241,7 +241,7 @@ function PdlCellUpdate() {
         .reduce((acc, [key, value]) => ({ ...acc, [key]: value }), {});
       
       const queryParams = new URLSearchParams(filteredParams).toString();
-      const response = await fetch(`/api/hr-info/search?${queryParams}`);
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/search?${queryParams}`);
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
