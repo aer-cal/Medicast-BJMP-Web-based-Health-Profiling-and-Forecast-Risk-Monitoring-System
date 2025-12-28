@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import API_BASE_URL from '../config';
 import PDLHealthRecord from './hr_info';
 import InitialHealthAssessment from './hr_medical_history';
 import PsychiatricHistory from './hr_psychiatric_history';
@@ -239,7 +240,7 @@ function HRWizard() {
         firstName: data.first_name || '',
         middleName: data.middle_name || '',
         aka: data.alias_nickname || '',
-        photoUrl: data.photo_of_pdl ? `http://localhost:8000/api/storage/${data.photo_of_pdl}` : '',
+        photoUrl: data.photo_of_pdl ? `${API_BASE_URL}/api/storage/${data.photo_of_pdl}` : '',
         sex: data.sex || '',
         civilStatus: data.civil_status || '',
         educationalAttainment: data.educ_attainment || '',
@@ -1551,7 +1552,7 @@ function HRWizard() {
         const hrInfoData = mapHrInfoFields(formState.basic);
         hrInfoData.nurse_updated = nurseId; // Track who updated the record
         
-        const hrInfoRes = await fetch(`http://localhost:8000/api/hr-info/${initialData.id}`, {
+        const hrInfoRes = await fetch(`${API_BASE_URL}/api/hr-info/${initialData.id}`, {
           method: 'PUT',
           headers: { 
             'Content-Type': 'application/json',
@@ -1574,7 +1575,7 @@ function HRWizard() {
         const hrInfoData = mapHrInfoFields(formState.basic);
         hrInfoData.nurse_created = nurseId; // Track who created the record
         
-        const hrInfoRes = await fetch('http://localhost:8000/api/hr-info', {
+        const hrInfoRes = await fetch(`${API_BASE_URL}/api/hr-info`, {
           method: 'POST',
           headers: { 
             'Content-Type': 'application/json',
@@ -1598,8 +1599,8 @@ function HRWizard() {
       // Helper function for making API calls (both create and update)
       const submitData = async (endpoint, data, recordId = null) => {
         const url = recordId 
-          ? `http://localhost:8000/api/${endpoint}/${recordId}`
-          : `http://localhost:8000/api/${endpoint}`;
+          ? `${API_BASE_URL}/api/${endpoint}/${recordId}`
+          : `${API_BASE_URL}/api/${endpoint}`;
         
         const method = recordId ? 'PUT' : 'POST';
         

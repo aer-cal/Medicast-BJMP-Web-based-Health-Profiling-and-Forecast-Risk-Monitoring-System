@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/sa_edit_cell.module.css';
 
 function SaEditCell() {
@@ -28,7 +29,7 @@ function SaEditCell() {
   const fetchCells = async () => {
     setIsLoading(true);
     try {
-      const response = await fetch('http://localhost:8000/api/cells', {
+      const response = await fetch(`${API_BASE_URL}/api/cells`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -114,7 +115,7 @@ function SaEditCell() {
     }
 
     try {
-      const response = await fetch(`http://localhost:8000/api/cells/${cellId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/cells/${cellId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -171,7 +172,7 @@ function SaEditCell() {
     setShowConfirmModal(false);
 
     try {
-      const response = await fetch(`http://localhost:8000/api/cells/${cellId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/cells/${cellId}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',

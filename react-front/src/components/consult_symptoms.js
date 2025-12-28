@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/consult_symptoms.module.css';
 
 function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData, setFormData: setExternalFormData }) {
@@ -64,7 +65,7 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
 
     try {
       // API call to save consultation symptoms
-      const response = await fetch('http://localhost:8000/api/consultation-symptoms', {
+      const response = await fetch(`${API_BASE_URL}/api/consultation-symptoms`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

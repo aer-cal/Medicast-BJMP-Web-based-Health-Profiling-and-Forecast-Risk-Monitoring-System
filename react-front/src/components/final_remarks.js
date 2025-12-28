@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/final_remarks.module.css';
 
 function FinalRemarks() {
@@ -272,7 +273,7 @@ function FinalRemarks() {
     }
 
     try {
-      const response = await fetch(`http://localhost:8000/api/hr-info/${selectedRecord.id}/update-remarks`, {
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/${selectedRecord.id}/update-remarks`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

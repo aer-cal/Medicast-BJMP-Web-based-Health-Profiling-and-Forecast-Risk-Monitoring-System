@@ -1,5 +1,6 @@
- import React from 'react';
+import React from 'react';
 import ReactDOM from 'react-dom';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/hr_info.module.css';
 
 // Stateless, wizard-compatible HR Info step
@@ -463,7 +464,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
     if (photoData) {
       // If it's a file path from database, construct the full URL
       if (typeof photoData === 'string' && photoData.startsWith('pdl_photos/')) {
-        setPhotoPreview(`http://localhost:8000/api/storage/${photoData}`);
+        setPhotoPreview(`${API_BASE_URL}/api/storage/${photoData}`);
       } 
       // If it's already a data URL or full URL, use as is
       else if (typeof photoData === 'string') {

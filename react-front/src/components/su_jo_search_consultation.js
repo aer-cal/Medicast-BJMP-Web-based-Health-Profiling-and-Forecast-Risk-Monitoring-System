@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import API_BASE_URL from '../config';
 import { FaCalendarAlt } from 'react-icons/fa';
 import styles from '../css-isolated/su_jo_search_consultation.module.css';
 
@@ -235,7 +236,7 @@ function PdlConsultationSearch() {
       }
 
       // Make API call to search consultations
-      const response = await fetch(`http://localhost:8000/api/search-consultations?${searchParams.toString()}`, {
+      const response = await fetch(`${API_BASE_URL}/api/search-consultations?${searchParams.toString()}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -306,7 +307,7 @@ function PdlConsultationSearch() {
       console.log('Full record data:', record);
       
       // Fetch medications using the correct Laravel API endpoint
-      const medicationsResponse = await fetch(`http://localhost:8000/api/medications/consultation/${record.id}`, {
+      const medicationsResponse = await fetch(`${API_BASE_URL}/api/medications/consultation/${record.id}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -314,7 +315,7 @@ function PdlConsultationSearch() {
         },
       });
       
-      console.log('Medications API URL:', `http://localhost:8000/api/medications/consultation/${record.id}`);
+      console.log('Medications API URL:', `${API_BASE_URL}/api/medications/consultation/${record.id}`);
 
       let medications = [];
       if (medicationsResponse.ok) {

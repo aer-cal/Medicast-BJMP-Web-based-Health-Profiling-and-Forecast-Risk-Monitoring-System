@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/login_superuser.module.css';
 
 function LoginSuperuser() {
@@ -77,7 +78,7 @@ function LoginSuperuser() {
     setIsLoading(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/send-otp-superuser', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/send-otp-superuser`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -165,8 +166,8 @@ function LoginSuperuser() {
       // Check if this is for forgot password flow
       const isForgotPassword = forgotPasswordEmail !== '';
       const endpoint = isForgotPassword 
-        ? 'http://localhost:8000/api/auth/verify-reset-otp-superuser'
-        : 'http://localhost:8000/api/auth/verify-otp-superuser';
+        ? `${API_BASE_URL}/api/auth/verify-reset-otp-superuser`
+        : `${API_BASE_URL}/api/auth/verify-otp-superuser`;
       
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -223,8 +224,8 @@ function LoginSuperuser() {
       // Check if this is for forgot password flow
       const isForgotPassword = forgotPasswordEmail !== '';
       const endpoint = isForgotPassword
-        ? 'http://localhost:8000/api/auth/forgot-password-superuser'
-        : 'http://localhost:8000/api/auth/send-otp-superuser';
+        ? `${API_BASE_URL}/api/auth/forgot-password-superuser`
+        : `${API_BASE_URL}/api/auth/send-otp-superuser`;
       
       const requestBody = isForgotPassword
         ? { email: forgotPasswordEmail }
@@ -291,7 +292,7 @@ function LoginSuperuser() {
     setForgotPasswordError('');
 
     try {
-      const response = await fetch('http://localhost:8000/api/auth/forgot-password-superuser', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/forgot-password-superuser`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -339,7 +340,7 @@ function LoginSuperuser() {
     setResetPasswordError('');
 
     try {
-      const response = await fetch('http://localhost:8000/api/auth/reset-password-superuser', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/reset-password-superuser`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

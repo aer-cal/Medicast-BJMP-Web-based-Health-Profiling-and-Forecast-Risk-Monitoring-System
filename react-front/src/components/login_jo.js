@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/login_jo.module.css';
 
 function LoginJO() {
@@ -78,7 +79,7 @@ function LoginJO() {
     setIsLoading(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/send-otp-jo', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/send-otp-jo`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -170,7 +171,7 @@ function LoginJO() {
     setIsVerifying(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/verify-otp-jo', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/verify-otp-jo`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -220,7 +221,7 @@ function LoginJO() {
     setIsLoading(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/send-otp-jo', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/send-otp-jo`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -282,7 +283,7 @@ function LoginJO() {
     setForgotPasswordError('');
 
     try {
-      const response = await fetch('http://localhost:8000/api/auth/forgot-password-jo', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/forgot-password-jo`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -323,7 +324,7 @@ function LoginJO() {
     setIsVerifying(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/verify-reset-otp-jo', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/verify-reset-otp-jo`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -379,7 +380,7 @@ function LoginJO() {
     setIsResetting(true);
 
     try {
-      const response = await fetch('http://localhost:8000/api/auth/reset-password-jo', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/reset-password-jo`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -426,7 +427,7 @@ function LoginJO() {
     setIsSendingOtp(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/forgot-password-jo', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/forgot-password-jo`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

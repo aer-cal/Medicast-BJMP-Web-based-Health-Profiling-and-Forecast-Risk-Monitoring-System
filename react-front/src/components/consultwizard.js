@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/consultwizard.module.css';
 import ConsultSymptoms from './consult_symptoms';
 import ConsultMedication from './consult_medication';
@@ -417,7 +418,7 @@ function ConsultWizard() {
       if (searchData.aka) searchParams.append('akaNickname', searchData.aka);
 
       // API call to search hr_info table - if no params, it will return all records
-      const response = await fetch(`http://localhost:8000/api/hr-info/search?${searchParams.toString()}`, {
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/search?${searchParams.toString()}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -511,7 +512,7 @@ function ConsultWizard() {
     
     try {
       // Fetch complete PDL record from hr_info table with cell relationship
-      const response = await fetch(`http://localhost:8000/api/hr-info/${record.id}`, {
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -866,8 +867,8 @@ function ConsultWizard() {
       // Submit or update health consultation data
       const consultResponse = await fetch(
         isEditMode 
-          ? `http://localhost:8000/api/health-consult/${health_consult_id}`
-          : 'http://localhost:8000/api/health-consult',
+          ? `${API_BASE_URL}/api/health-consult/${health_consult_id}`
+          : `${API_BASE_URL}/api/health-consult`,
         {
           method: isEditMode ? 'PUT' : 'POST',
           headers: {
@@ -925,7 +926,7 @@ function ConsultWizard() {
         console.log('Updating medications with payload:', medicationPayload);
 
         medicationPromises = [
-          fetch(`http://localhost:8000/api/medications/consultation/${health_consult_id}/update-batch`, {
+          fetch(`${API_BASE_URL}/api/medications/consultation/${health_consult_id}/update-batch`, {
             method: 'PUT',
             headers: {
               'Content-Type': 'application/json',
@@ -947,7 +948,7 @@ function ConsultWizard() {
 
             console.log('Creating medication data:', medicationPayload);
 
-            return fetch('http://localhost:8000/api/medications', {
+            return fetch(`${API_BASE_URL}/api/medications`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -987,7 +988,7 @@ function ConsultWizard() {
 
         console.log('Submitting follow-up consultations:', followUpPayload);
 
-        const followUpResponse = await fetch('http://localhost:8000/api/followup-consult', {
+        const followUpResponse = await fetch(`${API_BASE_URL}/api/followup-consult`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -1019,7 +1020,7 @@ function ConsultWizard() {
           if (pdlData.followUpConsultationId) {
             console.log('Deleting follow-up consultation with ID:', pdlData.followUpConsultationId);
             try {
-              const deleteResponse = await fetch(`http://localhost:8000/api/followup-consult/${pdlData.followUpConsultationId}`, {
+              const deleteResponse = await fetch(`${API_BASE_URL}/api/followup-consult/${pdlData.followUpConsultationId}`, {
                 method: 'DELETE',
                 headers: {
                   'Content-Type': 'application/json',

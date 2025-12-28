@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaCalendarAlt } from 'react-icons/fa';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/pdl_consultation_search.module.css';
 
 function PdlConsultationSearch() {
@@ -272,7 +273,7 @@ function PdlConsultationSearch() {
       }
 
       // Make API call to search consultations
-      const response = await fetch(`http://localhost:8000/api/search-consultations?${searchParams.toString()}`, {
+      const response = await fetch(`${API_BASE_URL}/api/search-consultations?${searchParams.toString()}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -343,7 +344,7 @@ function PdlConsultationSearch() {
       console.log('Full record data:', record);
       
       // Fetch medications using the correct Laravel API endpoint
-      const medicationsResponse = await fetch(`http://localhost:8000/api/medications/consultation/${record.id}`, {
+      const medicationsResponse = await fetch(`${API_BASE_URL}/api/medications/consultation/${record.id}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -351,7 +352,7 @@ function PdlConsultationSearch() {
         },
       });
       
-      console.log('Medications API URL:', `http://localhost:8000/api/medications/consultation/${record.id}`);
+      console.log('Medications API URL:', `${API_BASE_URL}/api/medications/consultation/${record.id}`);
 
       let medications = [];
       if (medicationsResponse.ok) {
@@ -435,7 +436,7 @@ function PdlConsultationSearch() {
       console.log('Record data:', record);
       
       // First, fetch the consultation details
-      const consultationResponse = await fetch(`http://localhost:8000/api/health-consult/${record.id}`);
+      const consultationResponse = await fetch(`${API_BASE_URL}/api/health-consult/${record.id}`);
       if (!consultationResponse.ok) {
         throw new Error(`Failed to fetch consultation data: ${consultationResponse.status}`);
       }
@@ -455,7 +456,7 @@ function PdlConsultationSearch() {
       
       if (medications.length === 0) {
         // Fallback: fetch medications separately if not included
-        const medicationsResponse = await fetch(`http://localhost:8000/api/medications/consultation/${record.id}`, {
+        const medicationsResponse = await fetch(`${API_BASE_URL}/api/medications/consultation/${record.id}`, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',

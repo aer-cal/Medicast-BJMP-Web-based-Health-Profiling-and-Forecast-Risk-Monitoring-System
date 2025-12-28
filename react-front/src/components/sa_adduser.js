@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/sa_adduser.module.css';
 
 function SaAdduser({ onSuccess, onError }) {
@@ -98,7 +99,7 @@ function SaAdduser({ onSuccess, onError }) {
     console.log('Sending user data to API:', payload);
 
     try {
-      const response = await fetch('http://localhost:8000/api/auth/register', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

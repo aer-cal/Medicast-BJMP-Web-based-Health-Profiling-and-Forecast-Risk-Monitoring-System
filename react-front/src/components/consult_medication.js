@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styles from '../css-isolated/consult_medication.module.css';
+import API_BASE_URL from '../config';
 
 function ConsultMedication({ hideSystemHeader = false, formData: externalFormData, setFormData: setExternalFormData }) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -98,7 +99,7 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
 
     try {
       // API call to save consultation medication
-      const response = await fetch('http://localhost:8000/api/consultation-medication', {
+      const response = await fetch(`${API_BASE_URL}/api/consultation-medication`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

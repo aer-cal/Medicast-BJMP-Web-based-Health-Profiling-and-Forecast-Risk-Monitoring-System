@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/login_admin.module.css';
 
 function LoginAdmin() {
@@ -68,7 +69,7 @@ function LoginAdmin() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e) => { 
     e.preventDefault();
     
     if (!validateForm()) {
@@ -78,7 +79,7 @@ function LoginAdmin() {
     setIsLoading(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/send-otp-admin', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/send-otp-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -169,7 +170,7 @@ function LoginAdmin() {
     setIsVerifying(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/verify-otp-admin', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/verify-otp-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -220,7 +221,7 @@ function LoginAdmin() {
     setIsLoading(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/send-otp-admin', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/send-otp-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -281,7 +282,7 @@ function LoginAdmin() {
     setForgotPasswordError('');
 
     try {
-      const response = await fetch('http://localhost:8000/api/auth/forgot-password-admin', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/forgot-password-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -310,7 +311,6 @@ function LoginAdmin() {
       setIsSendingOtp(false);
     }
   };
-
   const handleVerifyForgotPasswordOtp = async () => {
     const otpCode = otp.join('');
     
@@ -322,7 +322,7 @@ function LoginAdmin() {
     setIsVerifying(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/verify-reset-otp-admin', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/verify-reset-otp-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -378,7 +378,7 @@ function LoginAdmin() {
     setIsResetting(true);
 
     try {
-      const response = await fetch('http://localhost:8000/api/auth/reset-password-admin', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/reset-password-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -425,7 +425,7 @@ function LoginAdmin() {
     setIsSendingOtp(true);
     
     try {
-      const response = await fetch('http://localhost:8000/api/auth/forgot-password-admin', {
+      const response = await fetch(`${API_BASE_URL}/api/auth/forgot-password-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

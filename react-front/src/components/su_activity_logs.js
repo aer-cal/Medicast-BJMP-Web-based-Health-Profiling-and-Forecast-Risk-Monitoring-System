@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/su_activity_logs.module.css';
 
 function SuActivityLogs() {
@@ -67,13 +68,13 @@ function SuActivityLogs() {
         setLoading(true);
         // Fetch both health consult and health record activities
         const [consultResponse, recordResponse] = await Promise.all([
-          fetch('http://localhost:8000/api/health-consult', {
+          fetch(`${API_BASE_URL}/api/health-consult`, {
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json'
             }
           }),
-          fetch('http://localhost:8000/api/hr-info', {
+          fetch(`${API_BASE_URL}/api/hr-info`, {
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json'

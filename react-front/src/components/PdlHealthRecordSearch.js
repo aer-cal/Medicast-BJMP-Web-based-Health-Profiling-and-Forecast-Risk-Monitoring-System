@@ -5,6 +5,7 @@ import { FaUserMd } from 'react-icons/fa';
 import pdlSearchStyles from '../css-isolated/pdl_health_record_search.module.css';
 import modalStyles from '../css-isolated/pdl_health_record_modal.module.css';
 import bodyMarkingService from '../services/bodyMarkingService';
+import API_BASE_URL from '../config';
 
 function PdlHealthRecordSearch() {
   const navigate = useNavigate();
@@ -246,7 +247,7 @@ function PdlHealthRecordSearch() {
     setShowViewModal(true);
     setIsModalLoading(true);
     try {
-      const response = await fetch(`http://localhost:8000/api/hr-info/${record.id}`);
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -279,7 +280,7 @@ function PdlHealthRecordSearch() {
     setIsModalLoading(true);
     try {
       // Fetch complete record data including all related information
-      const response = await fetch(`http://localhost:8000/api/hr-info/${record.id}`);
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
       if (!response.ok) {
         throw new Error('Failed to fetch record data');
       }
@@ -308,7 +309,7 @@ function PdlHealthRecordSearch() {
     setIsModalLoading(true);
     try {
       // Fetch complete record data including all related information
-      const response = await fetch(`http://localhost:8000/api/hr-info/${selectedRecord.id}`);
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/${selectedRecord.id}`);
       if (!response.ok) {
         throw new Error('Failed to fetch record data');
       }
@@ -487,7 +488,7 @@ function PdlHealthRecordSearch() {
           ${selectedRecord.photo_of_pdl ? `
           <div class="section" style="text-align: center; margin-bottom: 20px;">
             <div style="display: inline-block; padding: 10px; border: 2px solid #3b82f6; border-radius: 8px; background: #f8fafc;">
-              <img src="http://localhost:8000/api/storage/${selectedRecord.photo_of_pdl}" alt="PDL Photo" style="width: 120px; height: 150px; object-fit: cover; border-radius: 4px; display: block;" />
+              <img src="${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}" alt="PDL Photo" style="width: 120px; height: 150px; object-fit: cover; border-radius: 4px; display: block;" />
               <p style="margin: 8px 0 0 0; font-size: 11px; color: #666; font-weight: bold;">PDL Photograph</p>
             </div>
           </div>
@@ -1701,7 +1702,7 @@ function PdlHealthRecordSearch() {
                               {selectedRecord.photo_of_pdl ? (
                                 <>
                                   <img 
-                                    src={`http://localhost:8000/api/storage/${selectedRecord.photo_of_pdl}`} 
+                                    src={`${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}`} 
                                     alt="Person detained under law" 
                                     className={modalStyles.jbrPdlPhoto}
                                     onError={(e) => {
@@ -2838,7 +2839,7 @@ function PdlHealthRecordSearch() {
                                 }}>
                                   {selectedRecord?.photo_of_pdl ? (
                                     <img 
-                                      src={`http://localhost:8000/api/storage/${selectedRecord.photo_of_pdl}`}
+                                      src={`${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}`}
                                       alt="PDL"
                                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                                     />

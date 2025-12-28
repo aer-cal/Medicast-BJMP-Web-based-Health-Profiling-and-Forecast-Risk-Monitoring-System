@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/sa_add_cell.module.css';
 
 function SaAddCell({ onSuccess, onError }) {
@@ -61,7 +62,7 @@ function SaAddCell({ onSuccess, onError }) {
     setIsLoading(true);
 
     try {
-      const response = await fetch('http://localhost:8000/api/cells', {
+      const response = await fetch(`${API_BASE_URL}/api/cells`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

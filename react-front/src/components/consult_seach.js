@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/consult_seach.module.css';
 
 function ConsultSearch() {
@@ -99,7 +100,7 @@ function ConsultSearch() {
       if (searchData.aka) searchParams.append('akaNickname', searchData.aka);
 
       // API call to search hr_info table - if no params, it will return all records
-      const response = await fetch(`http://localhost:8000/api/hr-info/search?${searchParams.toString()}`, {
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/search?${searchParams.toString()}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -194,7 +195,7 @@ function ConsultSearch() {
     
     try {
       // Fetch complete PDL record from hr_info table with cell relationship
-      const response = await fetch(`http://localhost:8000/api/hr-info/${record.id}`, {
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',

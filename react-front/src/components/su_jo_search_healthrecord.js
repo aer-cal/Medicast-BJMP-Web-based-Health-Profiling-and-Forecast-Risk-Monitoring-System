@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import API_BASE_URL from '../config';
 import { FaUserMd } from 'react-icons/fa';
 // Use CSS modules for isolated styling
 import pdlSearchStyles from '../css-isolated/su_jo_search_healthrecord.module.css';
@@ -232,7 +233,7 @@ function PdlHealthRecordSearch() {
     setShowViewModal(true);
     setIsModalLoading(true);
     try {
-      const response = await fetch(`http://localhost:8000/api/hr-info/${record.id}`);
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -419,7 +420,7 @@ function PdlHealthRecordSearch() {
           ${selectedRecord.photo_of_pdl ? `
           <div class="section" style="text-align: center; margin-bottom: 20px;">
             <div style="display: inline-block; padding: 10px; border: 2px solid #3b82f6; border-radius: 8px; background: #f8fafc;">
-              <img src="http://localhost:8000/api/storage/${selectedRecord.photo_of_pdl}" alt="PDL Photo" style="width: 120px; height: 150px; object-fit: cover; border-radius: 4px; display: block;" />
+              <img src="${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}" alt="PDL Photo" style="width: 120px; height: 150px; object-fit: cover; border-radius: 4px; display: block;" />
               <p style="margin: 8px 0 0 0; font-size: 11px; color: #666; font-weight: bold;">PDL Photograph</p>
             </div>
           </div>
@@ -1571,7 +1572,7 @@ function PdlHealthRecordSearch() {
                               {selectedRecord.photo_of_pdl ? (
                                 <>
                                   <img 
-                                    src={`http://localhost:8000/api/storage/${selectedRecord.photo_of_pdl}`} 
+                                    src={`${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}`} 
                                     alt="Person detained under law" 
                                     className={modalStyles.jbrPdlPhoto}
                                     onError={(e) => {

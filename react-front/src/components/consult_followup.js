@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/consult_followup.module.css';
 
 function ConsultFollowup({ hideSystemHeader = false, selectedPDL }) {
@@ -22,7 +23,7 @@ function ConsultFollowup({ hideSystemHeader = false, selectedPDL }) {
   const fetchFollowUpConsultations = async () => {
     try {
       setIsLoading(true);
-      const response = await fetch('http://localhost:8000/api/followup-consult');
+      const response = await fetch(`${API_BASE_URL}/api/followup-consult`);
       if (response.ok) {
         const data = await response.json();
         setFollowUpConsultations(data);

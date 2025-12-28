@@ -1,7 +1,9 @@
 // Analytics API Service for React Frontend
 // File: react-front/src/services/analyticsService.js
 
-const API_BASE_URL = 'http://127.0.0.1:8000/api';
+import { API_BASE_URL } from '../config';
+
+const API_URL = `${API_BASE_URL}/api`;
 
 class AnalyticsService {
   /**
@@ -9,7 +11,7 @@ class AnalyticsService {
    */
   async getKpis() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/kpis`);
+      const response = await fetch(`${API_URL}/analytics/kpis`);
       if (!response.ok) {
         throw new Error('Failed to fetch KPI data');
       }
@@ -25,7 +27,7 @@ class AnalyticsService {
    */
   async getPopulationTrends(period = '7d') {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/population-trends?period=${period}`);
+      const response = await fetch(`${API_URL}/analytics/population-trends?period=${period}`);
       if (!response.ok) {
         throw new Error('Failed to fetch population trends');
       }
@@ -41,7 +43,7 @@ class AnalyticsService {
    */
   async getDemographics() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/demographics`);
+      const response = await fetch(`${API_URL}/analytics/demographics`);
       if (!response.ok) {
         throw new Error('Failed to fetch demographics data');
       }
@@ -57,7 +59,7 @@ class AnalyticsService {
    */
   async getAgeDistribution() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/age-distribution`);
+      const response = await fetch(`${API_URL}/analytics/age-distribution`);
       if (!response.ok) {
         throw new Error('Failed to fetch age distribution data');
       }
@@ -73,7 +75,7 @@ class AnalyticsService {
    */
   async getGenderDistribution() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/gender-distribution`);
+      const response = await fetch(`${API_URL}/analytics/gender-distribution`);
       if (!response.ok) {
         throw new Error('Failed to fetch gender distribution data');
       }
@@ -89,7 +91,7 @@ class AnalyticsService {
    */
   async getSystemActivities() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/activities`);
+      const response = await fetch(`${API_URL}/analytics/activities`);
       if (!response.ok) {
         throw new Error('Failed to fetch system activities');
       }
@@ -105,7 +107,7 @@ class AnalyticsService {
    */
   async getFacilityAnalytics() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/facility`);
+      const response = await fetch(`${API_URL}/analytics/facility`);
       if (!response.ok) {
         throw new Error('Failed to fetch facility analytics');
       }
@@ -121,7 +123,7 @@ class AnalyticsService {
    */
   async getDashboardData() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/dashboard`);
+      const response = await fetch(`${API_URL}/analytics/dashboard`);
       if (!response.ok) {
         throw new Error('Failed to fetch dashboard data');
       }
@@ -137,7 +139,7 @@ class AnalyticsService {
    */
   async getHealthRecordsCount() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/health-records-count`);
+      const response = await fetch(`${API_URL}/analytics/health-records-count`);
       if (!response.ok) {
         throw new Error('Failed to fetch health records count');
       }
@@ -153,7 +155,7 @@ class AnalyticsService {
    */
   async getGeneralDormitoryCount() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/general-dormitory-count`);
+      const response = await fetch(`${API_URL}/analytics/general-dormitory-count`);
       if (!response.ok) {
         throw new Error('Failed to fetch general dormitory count');
       }
@@ -169,7 +171,7 @@ class AnalyticsService {
    */
   async getIsolationCount() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/isolation-count`);
+      const response = await fetch(`${API_URL}/analytics/isolation-count`);
       if (!response.ok) {
         throw new Error('Failed to fetch isolation count');
       }
@@ -185,7 +187,7 @@ class AnalyticsService {
    */
   async getHospitalCount() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/hospital-count`);
+      const response = await fetch(`${API_URL}/analytics/hospital-count`);
       if (!response.ok) {
         throw new Error('Failed to fetch hospital count');
       }
@@ -201,7 +203,7 @@ class AnalyticsService {
    */
   async getDailyConsultationCount() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/daily-consultation-count`);
+      const response = await fetch(`${API_URL}/analytics/daily-consultation-count`);
       if (!response.ok) {
         throw new Error('Failed to fetch daily consultation count');
       }
@@ -217,7 +219,7 @@ class AnalyticsService {
    */
   async getUnassignedPdlCount() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/unassigned-pdls-count`);
+      const response = await fetch(`${API_URL}/analytics/unassigned-pdls-count`);
       if (!response.ok) {
         throw new Error('Failed to fetch unassigned PDLs count');
       }
@@ -233,7 +235,7 @@ class AnalyticsService {
    */
   async getCellDistribution() {
     try {
-      const response = await fetch(`${API_BASE_URL}/analytics/cell-distribution`);
+      const response = await fetch(`${API_URL}/analytics/cell-distribution`);
       if (!response.ok) {
         throw new Error('Failed to fetch cell distribution');
       }

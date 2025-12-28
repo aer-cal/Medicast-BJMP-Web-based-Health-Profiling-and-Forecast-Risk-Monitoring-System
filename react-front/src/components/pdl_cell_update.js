@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import API_BASE_URL from '../config';
 import styles from '../css-isolated/pdl_cell_update.module.css';
 
 function PdlCellUpdate() {
@@ -264,7 +265,7 @@ function PdlCellUpdate() {
     
     // Fetch the TB conclusion data to get the recommendation
     try {
-      const response = await fetch(`http://localhost:8000/api/hr-info/${record.id}/tb-conclusion`);
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}/tb-conclusion`);
       if (response.ok) {
         const tbConclusion = await response.json();
         console.log('TB Conclusion data:', tbConclusion);
@@ -356,7 +357,7 @@ function PdlCellUpdate() {
     }
 
     try {
-      const response = await fetch(`http://localhost:8000/api/hr-info/${selectedRecord.id}/assign-cell`, {
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/${selectedRecord.id}/assign-cell`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
