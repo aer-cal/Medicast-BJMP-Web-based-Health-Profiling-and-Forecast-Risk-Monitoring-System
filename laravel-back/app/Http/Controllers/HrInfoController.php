@@ -16,6 +16,41 @@ use App\Models\HrCTbConclusion;
 
 class HrInfoController extends Controller
 {
+    /**
+     * Categorize blood pressure based on systolic/diastolic values
+     * Format: "systolic/diastolic" (e.g., "120/80")
+     * 
+     * @param string $bp Blood pressure string
+     * @return string Category: 'Normal', 'Low', or 'High'
+     */
+    private function categorizeBP($bp)
+    {
+        if (!$bp || strpos($bp, '/') === false) {
+            return null;
+        }
+
+        $parts = explode('/', $bp);
+        if (count($parts) !== 2) {
+            return null;
+        }
+
+        $systolic = (int)trim($parts[0]);
+        $diastolic = (int)trim($parts[1]);
+
+        // Normal: Systolic 90-120 AND Diastolic 60-80
+        if ($systolic >= 90 && $systolic <= 120 && $diastolic >= 60 && $diastolic <= 80) {
+            return 'Normal';
+        }
+        // High: Systolic > 120 OR Diastolic > 80
+        elseif ($systolic > 120 || $diastolic > 80) {
+            return 'High';
+        }
+        // Low: Systolic < 90 OR Diastolic < 60
+        else {
+            return 'Low';
+        }
+    }
+
     // CRUD for hr_info
     public function index() {
         $hrInfos = HrInfo::with(['nurseCreated', 'nurseUpdated'])->get();
@@ -291,6 +326,400 @@ class HrInfoController extends Controller
                 $query->where('present_health_condition', $healthCondition);
             })
             ->get();
+
+        return response()->json($results);
+    }
+
+    /**
+     * Search by BMI range
+     */
+    public function searchByBmiRange(Request $request)
+    {
+        $min = $request->query('min');
+        $max = $request->query('max');
+
+        if (($min === null || $min === '') && ($max === null || $max === '')) {
+            return response()->json(['error' => 'Provide min or max BMI'], 400);
+        }
+
+        $query = HrInfo::with(['cell', 'physicalExamination'])
+            ->whereHas('physicalExamination', function ($q) use ($min, $max) {
+                if ($min !== null && $min !== '') {
+                    $q->where('bmi', '>=', (float)$min);
+                }
+                if ($max !== null && $max !== '') {
+                    $q->where('bmi', '<=', (float)$max);
+                }
+            });
+
+        return response()->json($query->get());
+    }
+
+    /**
+     * Search by age range (calculated from date_of_birth)
+     */
+    public function searchByAgeRange(Request $request)
+    {
+        $minAge = $request->query('min');
+        $maxAge = $request->query('max');
+
+        if (($minAge === null || $minAge === '') && ($maxAge === null || $maxAge === '')) {
+            return response()->json(['error' => 'Provide min or max age'], 400);
+        }
+
+        $minAge = $minAge !== null && $minAge !== '' ? (int)$minAge : null;
+        $maxAge = $maxAge !== null && $maxAge !== '' ? (int)$maxAge : null;
+
+        // Get all records with cell relation
+        $records = HrInfo::with('cell')->get();
+
+        // Filter by age (calculated from date_of_birth)
+        $results = $records->filter(function ($record) use ($minAge, $maxAge) {
+            if (!$record->date_of_birth) {
+                return false;
+            }
+
+            $birthDate = new \DateTime($record->date_of_birth);
+            $today = new \DateTime();
+            $age = $today->diff($birthDate)->y;
+
+            $meetsMin = $minAge === null || $age >= $minAge;
+            $meetsMax = $maxAge === null || $age <= $maxAge;
+
+            return $meetsMin && $meetsMax;
+        })->values();
+
+        return response()->json($results);
+    }
+
+    /**
+     * Search by blood pressure category
+     */
+    public function searchByBloodPressure(Request $request)
+    {
+        $category = $request->query('category');
+
+        if (!$category) {
+            return response()->json(['error' => 'Provide blood pressure category'], 400);
+        }
+
+        // Get all records with physical examination data
+        $records = HrInfo::with(['cell', 'physicalExamination'])->get();
+
+        // Filter by blood pressure category
+        $results = $records->filter(function ($record) use ($category) {
+            if (!$record->physicalExamination || !$record->physicalExamination->bp) {
+                return false;
+            }
+
+            $bp = $record->physicalExamination->bp;
+            $bpCategory = $this->categorizeBP($bp);
+
+            return $bpCategory === $category;
+        })->values();
+
+        return response()->json($results);
+    }
+
+    /**
+     * Get blood pressure category for a specific BP reading
+     * Endpoint: GET /api/hr-info/bp-category?bp=120/80
+     */
+    public function getBPCategory(Request $request)
+    {
+        $bp = $request->query('bp');
+
+        if (!$bp) {
+            return response()->json(['error' => 'Provide blood pressure value'], 400);
+        }
+
+        $category = $this->categorizeBP($bp);
+
+        if (!$category) {
+            return response()->json(['error' => 'Invalid blood pressure format'], 400);
+        }
+
+        return response()->json([
+            'bp' => $bp,
+            'category' => $category
+        ]);
+    }
+
+    /**
+     * Search by drug history
+     */
+    public function searchByDrugHistory(Request $request)
+    {
+        $hasHistory = $request->query('hasHistory');
+
+        if ($hasHistory === null || $hasHistory === '') {
+            return response()->json(['error' => 'Provide hasHistory value (yes or no)'], 400);
+        }
+
+        $results = HrInfo::with(['cell', 'drugsHistory'])
+            ->whereHas('drugsHistory', function ($q) use ($hasHistory) {
+                if ($hasHistory === 'yes') {
+                    $q->where('use_drugs', 1);
+                } else {
+                    $q->where('use_drugs', 0);
+                }
+            })
+            ->get();
+
+        return response()->json($results);
+    }
+
+    /**
+     * Search by smoking history
+     */
+    public function searchBySmokingHistory(Request $request)
+    {
+        $hasHistory = $request->query('hasHistory');
+
+        if ($hasHistory === null || $hasHistory === '') {
+            return response()->json(['error' => 'Provide hasHistory value (yes or no)'], 400);
+        }
+
+        $results = HrInfo::with(['cell', 'drugsHistory'])
+            ->whereHas('drugsHistory', function ($q) use ($hasHistory) {
+                if ($hasHistory === 'yes') {
+                    $q->where('smoking', 1);
+                } else {
+                    $q->where('smoking', 0);
+                }
+            })
+            ->get();
+
+        return response()->json($results);
+    }
+
+    /**
+     * Search by alcohol history
+     */
+    public function searchByAlcoholHistory(Request $request)
+    {
+        $hasHistory = $request->query('hasHistory');
+
+        if ($hasHistory === null || $hasHistory === '') {
+            return response()->json(['error' => 'Provide hasHistory value (yes or no)'], 400);
+        }
+
+        $results = HrInfo::with(['cell', 'drugsHistory'])
+            ->whereHas('drugsHistory', function ($q) use ($hasHistory) {
+                if ($hasHistory === 'yes') {
+                    $q->where('alcohol_drinker', 1);
+                } else {
+                    $q->where('alcohol_drinker', 0);
+                }
+            })
+            ->get();
+
+        return response()->json($results);
+    }
+
+    /**
+     * Search by sex
+     */
+    public function searchBySex(Request $request)
+    {
+        $sex = $request->query('sex');
+
+        if (!$sex) {
+            return response()->json(['error' => 'Provide sex value'], 400);
+        }
+
+        $results = HrInfo::with('cell')
+            ->where('sex', $sex)
+            ->get();
+
+        return response()->json($results);
+    }
+
+    /**
+     * Search by civil status
+     */
+    public function searchByCivilStatus(Request $request)
+    {
+        $civilStatus = $request->query('civilStatus');
+
+        if (!$civilStatus) {
+            return response()->json(['error' => 'Provide civil status value'], 400);
+        }
+
+        $results = HrInfo::with('cell')
+            ->where('civil_status', $civilStatus)
+            ->get();
+
+        return response()->json($results);
+    }
+
+    /**
+     * Search by educational attainment
+     */
+    public function searchByEducation(Request $request)
+    {
+        $education = $request->query('education');
+
+        if (!$education) {
+            return response()->json(['error' => 'Provide education value'], 400);
+        }
+
+        $results = HrInfo::with('cell')
+            ->where('educ_attainment', $education)
+            ->get();
+
+        return response()->json($results);
+    }
+
+    /**
+     * Search by Date of Commitment range
+     */
+    public function searchByDateOfCommitment(Request $request)
+    {
+        $dateFrom = $request->query('dateFrom');
+        $dateTo = $request->query('dateTo');
+
+        if (($dateFrom === null || $dateFrom === '') && ($dateTo === null || $dateTo === '')) {
+            return response()->json(['error' => 'Provide dateFrom or dateTo'], 400);
+        }
+
+        $query = HrInfo::with('cell');
+
+        if ($dateFrom && $dateTo) {
+            $query->whereBetween('date_of_commitment', [$dateFrom, $dateTo]);
+        } elseif ($dateFrom) {
+            $query->where('date_of_commitment', '>=', $dateFrom);
+        } else {
+            $query->where('date_of_commitment', '<=', $dateTo);
+        }
+
+        return response()->json($query->get());
+    }
+
+    /**
+     * Search by Blood Type (from hr_a_medical_history)
+     */
+    public function searchByBloodType(Request $request)
+    {
+        $bloodType = $request->query('bloodType');
+
+        if ($bloodType === null || $bloodType === '') {
+            return response()->json(['error' => 'Provide bloodType'], 400);
+        }
+
+        $results = HrInfo::with(['cell', 'medicalHistory'])
+            ->whereHas('medicalHistory', function ($query) use ($bloodType) {
+                $query->where('blood_type', $bloodType);
+            })
+            ->get();
+
+        return response()->json($results);
+    }
+
+    /**
+     * Search by Body Mark Type (from hr_body_markings)
+     */
+    public function searchByBodyMark(Request $request)
+    {
+        $markType = $request->query('markType');
+
+        if ($markType === null || $markType === '') {
+            return response()->json(['error' => 'Provide markType'], 400);
+        }
+
+        $normalized = strtolower($markType);
+
+        $results = HrInfo::with(['cell', 'bodyMarkings'])
+            ->whereHas('bodyMarkings', function ($query) use ($normalized) {
+                $query->whereRaw('LOWER(mark_type) = ?', [$normalized]);
+            })
+            ->get();
+
+        return response()->json($results);
+    }
+
+    /**
+     * Search by Case
+     */
+    public function searchByCase(Request $request)
+    {
+        $case = $request->query('case');
+
+        if ($case === null || $case === '') {
+            return response()->json(['error' => 'Provide case'], 400);
+        }
+
+        $results = HrInfo::with('cell')
+            ->where('case_', 'like', '%' . $case . '%')
+            ->get();
+
+        return response()->json($results);
+    }
+
+    /**
+     * Search by address (place of birth - country, region, province, municipality)
+     */
+    public function searchByAddress(Request $request)
+    {
+        $country = $request->query('country');
+        $region = $request->query('region');
+        $province = $request->query('province');
+        $municipality = $request->query('municipality');
+
+        if (!$country && !$region && !$province && !$municipality) {
+            return response()->json(['error' => 'Provide at least one address field'], 400);
+        }
+
+        $query = HrInfo::with('cell');
+
+        if ($country) {
+            $query->where('pob_country', 'like', '%' . $country . '%');
+        }
+        if ($region) {
+            // Map region names to their codes for matching
+            $regionMappings = [
+                'REGION I (ILOCOS REGION)' => ['1', 'I', 'ILOCOS'],
+                'REGION II (CAGAYAN VALLEY)' => ['2', 'II', 'CAGAYAN VALLEY'],
+                'REGION III (CENTRAL LUZON)' => ['3', 'III', 'CENTRAL LUZON'],
+                'REGION IV-A (CALABARZON)' => ['4-A', 'IV-A', 'CALABARZON'],
+                'REGION IV-B (MIMAROPA)' => ['4-B', 'IV-B', 'MIMAROPA'],
+                'REGION V (BICOL REGION)' => ['5', 'V', 'BICOL'],
+                'REGION VI (WESTERN VISAYAS)' => ['6', 'VI', 'WESTERN VISAYAS'],
+                'REGION VII (CENTRAL VISAYAS)' => ['7', 'VII', 'CENTRAL VISAYAS'],
+                'REGION VIII (EASTERN VISAYAS)' => ['8', 'VIII', 'EASTERN VISAYAS'],
+                'REGION IX (ZAMBOANGA PENINSULA)' => ['9', 'IX', 'ZAMBOANGA'],
+                'REGION X (NORTHERN MINDANAO)' => ['10', 'X', 'NORTHERN MINDANAO'],
+                'REGION XI (DAVAO REGION)' => ['11', 'XI', 'DAVAO'],
+                'REGION XII (SOCCSKSARGEN)' => ['12', 'XII', 'SOCCSKSARGEN'],
+                'REGION XIII (CARAGA)' => ['13', 'XIII', 'CARAGA'],
+                'NATIONAL CAPITAL REGION (NCR)' => ['NCR', 'METRO MANILA', 'NATIONAL CAPITAL'],
+                'CORDILLERA ADMINISTRATIVE REGION (CAR)' => ['CAR', 'CORDILLERA'],
+                'BANGSAMORO AUTONOMOUS REGION IN MUSLIM MINDANAO (BARMM)' => ['BARMM', 'ARMM']
+            ];
+
+            // Find matching aliases for the selected region
+            $searchTerms = [$region];
+            foreach ($regionMappings as $fullName => $aliases) {
+                if (stripos($fullName, $region) !== false || in_array($region, $aliases)) {
+                    $searchTerms = array_merge($searchTerms, $aliases);
+                    break;
+                }
+            }
+
+            $query->where(function($q) use ($searchTerms) {
+                foreach ($searchTerms as $term) {
+                    $q->orWhere('pob_region', 'like', '%' . $term . '%');
+                }
+            });
+        }
+        if ($province) {
+            $query->where('pob_province', 'like', '%' . $province . '%');
+        }
+        if ($municipality) {
+            $query->where('pob_municipality', 'like', '%' . $municipality . '%');
+        }
+
+        $results = $query->get();
 
         return response()->json($results);
     }

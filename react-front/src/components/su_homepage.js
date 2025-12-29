@@ -26,6 +26,21 @@ function SuHomepage() {
   });
   const [loading, setLoading] = React.useState(true);
 
+  // Check authentication on mount
+  React.useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (!storedUser) {
+      navigate('/login-superuser', { replace: true });
+      return;
+    }
+    try {
+      JSON.parse(storedUser);
+    } catch (error) {
+      console.error('Error parsing user data:', error);
+      navigate('/login-superuser', { replace: true });
+    }
+  }, [navigate]);
+
   React.useEffect(() => {
     const timer = setInterval(() => {
       setCurrentTime(new Date());
@@ -97,9 +112,14 @@ function SuHomepage() {
   };
 
   const handleLogout = () => {
-    // Clear any stored authentication data here if needed
+    // Clear all stored authentication data
     localStorage.removeItem('user');
-    navigate('/login-superuser');
+    localStorage.clear();
+    sessionStorage.clear();
+    // Use replace to prevent back button navigation
+    navigate('/login-superuser', { replace: true });
+    // Force page reload to clear any cached state
+    window.location.href = '/login-superuser';
   };
 
   const formatDate = (date) => {

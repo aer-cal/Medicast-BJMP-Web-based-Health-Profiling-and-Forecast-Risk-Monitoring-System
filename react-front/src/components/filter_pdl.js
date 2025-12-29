@@ -1,9 +1,125 @@
 import React, { useState } from 'react';
+import ReactDOM from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/filter_pdl.module.css';
 
 function FilterPdl() {
+  // Philippine Criminal Cases
+  const philippineCriminalCases = [
+    'Viol of Sec 5 RA 9165 (Sale of Dangerous Drugs)',
+    'Viol of Sec 11 RA 9165 (Possession of Dangerous Drugs)',
+    'Viol of Sec 5 and 11 RA 9165',
+    'Viol of Sec 12 RA 9165 (Possession of Equipment/Paraphernalia)',
+    'Viol of Sec 13 RA 9165 (Possession During Party)',
+    'Viol of Sec 14 RA 9165 (Possession of Equipment/Instrument)',
+    'Viol of Sec 15 RA 9165 (Use of Dangerous Drugs)',
+    'Viol of Sec 16 RA 9165 (Cultivation/Culture of Dangerous Drugs)',
+    'Viol of Sec 28 RA 10591 (Illegal Possession of Firearms)',
+    'Viol of Sec 29 RA 10591 (Illegal Possession of Ammunition)',
+    'Viol of RA 9262 (VAWC)',
+    'Viol of Sec 5(a) RA 9262 (Physical Violence)',
+    'Viol of Sec 5(e) RA 9262 (Economic Abuse)',
+    'Viol of Sec 5(h) RA 9262 (Psychological Violence)',
+    'Viol of RA 7610 (Child Abuse)',
+    'Viol of Sec 10(a) RA 7610 (Child Abuse)',
+    'Viol of RA 9344 (Juvenile Delinquency)',
+    'Viol of RA 8049 (Hazing)',
+    'Viol of BP 22 (Bouncing Checks)',
+    'Murder (Art 248 RPC)',
+    'Homicide (Art 249 RPC)',
+    'Parricide (Art 246 RPC)',
+    'Infanticide (Art 255 RPC)',
+    'Frustrated Murder (Art 248 RPC)',
+    'Frustrated Homicide (Art 249 RPC)',
+    'Physical Injuries (Art 263 RPC)',
+    'Serious Physical Injuries (Art 263 RPC)',
+    'Less Serious Physical Injuries (Art 265 RPC)',
+    'Slight Physical Injuries (Art 266 RPC)',
+    'Rape (Art 266-A RPC)',
+    'Rape by Sexual Assault (Art 266-A RPC)',
+    'Acts of Lasciviousness (Art 336 RPC)',
+    'Qualified Rape',
+    'Robbery (Art 293 RPC)',
+    'Robbery with Homicide (Art 294 RPC)',
+    'Robbery with Rape (Art 294 RPC)',
+    'Robbery with Physical Injuries (Art 294 RPC)',
+    'Robbery in Band (Art 296 RPC)',
+    'Theft (Art 308 RPC)',
+    'Qualified Theft (Art 310 RPC)',
+    'Estafa (Art 315 RPC)',
+    'Syndicated Estafa',
+    'Kidnapping (Art 267 RPC)',
+    'Kidnapping for Ransom (Art 267 RPC)',
+    'Illegal Detention (Art 267 RPC)',
+    'Serious Illegal Detention (Art 267 RPC)',
+    'Carnapping (RA 6539)',
+    'Qualified Carnapping',
+    'Arson (Art 320 RPC)',
+    'Destructive Arson (PD 1613)',
+    'Malicious Mischief (Art 327 RPC)',
+    'Grave Threats (Art 282 RPC)',
+    'Light Threats (Art 285 RPC)',
+    'Grave Coercion (Art 286 RPC)',
+    'Unjust Vexation (Art 287 RPC)',
+    'Trespassing to Dwelling (Art 280 RPC)',
+    'Qualified Trespassing (Art 280 RPC)',
+    'Alarm and Scandal (Art 155 RPC)',
+    'Falsification of Public Documents (Art 171 RPC)',
+    'Falsification of Private Documents (Art 172 RPC)',
+    'Use of Falsified Documents (Art 172 RPC)',
+    'Perjury (Art 183 RPC)',
+    'Libel (Art 353 RPC)',
+    'Oral Defamation/Slander (Art 358 RPC)',
+    'Grave Slander (Art 358 RPC)',
+    'Slight Slander (Art 358 RPC)',
+    'Bigamy (Art 349 RPC)',
+    'Adultery (Art 333 RPC)',
+    'Concubinage (Art 334 RPC)',
+    'Seduction (Art 337 RPC)',
+    'Qualified Seduction (Art 337 RPC)',
+    'Abduction (Art 342 RPC)',
+    'Direct Assault (Art 148 RPC)',
+    'Indirect Assault (Art 149 RPC)',
+    'Resistance and Disobedience (Art 151 RPC)',
+    'Tumults and Other Disturbances (Art 153 RPC)',
+    'Unlawful Arrest (Art 269 RPC)',
+    'Arbitrary Detention (Art 124 RPC)',
+    'Bribery (Art 210 RPC)',
+    'Corruption of Public Officials (Art 212 RPC)',
+    'Swindling/Estafa (Art 315 RPC)',
+    'Viol of RA 3019 (Graft and Corruption)',
+    'Viol of Sec 3(e) RA 3019',
+    'Drug Trafficking',
+    'Maintaining a Drug Den (Sec 6 RA 9165)',
+    'Viol of RA 10175 (Cybercrime)',
+    'Cyberlibel (RA 10175)',
+    'Online Sexual Exploitation',
+    'Computer-Related Fraud',
+    'Illegal Access',
+    'Viol of RA 9208 (Human Trafficking)',
+    'Qualified Trafficking in Persons',
+    'Viol of RA 9775 (Child Pornography)',
+    'Viol of RA 11313 (Gender-Based Sexual Harassment)',
+    'Illegal Gambling (PD 1602)',
+    'Illegal Recruitment (RA 8042)',
+    'Qualified Illegal Recruitment',
+    'Anti-Fencing Law (PD 1612)',
+    'Vote Buying (RA 9369)',
+    'Election Offense',
+    'Cattle Rustling (PD 533)',
+    'Illegal Logging (PD 705)',
+    'Illegal Fishing (RA 8550)',
+    'Wildlife Trafficking (RA 9147)',
+    'Rebellion (Art 134 RPC)',
+    'Sedition (Art 139 RPC)',
+    'Inciting to Sedition (Art 142 RPC)',
+    'Coup d\'Etat (Art 134-A RPC)',
+    'Tax Evasion (NIRC)',
+    'Smuggling (CMTA)',
+    'Others'
+  ];
+
   const navigate = useNavigate();
   const [searchResults, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -14,9 +130,45 @@ function FilterPdl() {
   const [sortDirection, setSortDirection] = useState('asc');
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [filterType, setFilterType] = useState('healthCondition');
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [isCaseOther, setIsCaseOther] = useState(false);
+  const [isHealthConditionOther, setIsHealthConditionOther] = useState(false);
+  
+  // Location data states for address filter
+  const [regions, setRegions] = useState([]);
+  const [provinces, setProvinces] = useState([]);
+  const [municipalities, setMunicipalities] = useState([]);
+  const [countries, setCountries] = useState([]);
+  const [selectedRegionCode, setSelectedRegionCode] = useState('');
+  const [selectedProvinceCode, setSelectedProvinceCode] = useState('');
+  const [countrySearch, setCountrySearch] = useState('');
+  const [showCountryDropdown, setShowCountryDropdown] = useState(false);
+  const countryDropdownRef = React.useRef(null);
+  
+  // Date picker modal states for date range
+  const [isDateModalOpen, setIsDateModalOpen] = useState(false);
+  const [isStartDateModal, setIsStartDateModal] = useState(true);
+  const [startModalMonth, setStartModalMonth] = useState('');
+  const [startModalDay, setStartModalDay] = useState('');
+  const [startModalYear, setStartModalYear] = useState('');
+  const [startModalTextDate, setStartModalTextDate] = useState('');
+  const [endModalMonth, setEndModalMonth] = useState('');
+  const [endModalDay, setEndModalDay] = useState('');
+  const [endModalYear, setEndModalYear] = useState('');
+  const [endModalTextDate, setEndModalTextDate] = useState('');
+  const [modalError, setModalError] = useState('');
   
   const [searchData, setSearchData] = useState({
-    value: ''
+    value: '',
+    min: '',
+    max: '',
+    dateFrom: '',
+    dateTo: '',
+    country: '',
+    region: '',
+    province: '',
+    municipality: ''
   });
 
   // Helper function to calculate age from date of birth
@@ -133,13 +285,112 @@ function FilterPdl() {
   };
 
   const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setSearchData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCaseChange = (e) => {
     const { value } = e.target;
-    setSearchData({ value });
+    if (value === 'Others') {
+      setIsCaseOther(true);
+      setSearchData((prev) => ({ ...prev, value: '' }));
+    } else {
+      setIsCaseOther(false);
+      setSearchData((prev) => ({ ...prev, value }));
+    }
+  };
+
+  const handleHealthConditionChange = (e) => {
+    const { value } = e.target;
+    if (value === 'Other') {
+      setIsHealthConditionOther(true);
+      setSearchData((prev) => ({ ...prev, value: '' }));
+    } else {
+      setIsHealthConditionOther(false);
+      setSearchData((prev) => ({ ...prev, value }));
+    }
+  };
+
+  // Location handlers for address filter
+  const handleRegionChange = (e) => {
+    const selectedName = e.target.value;
+    const region = regions.find(r => r.name === selectedName);
+    
+    setSearchData(prev => ({
+      ...prev,
+      region: selectedName,
+      province: '',
+      municipality: ''
+    }));
+    
+    if (region) {
+      setSelectedRegionCode(region.code);
+      fetch(`https://psgc.gitlab.io/api/regions/${region.code}/provinces/`)
+        .then(res => res.json())
+        .then(data => {
+          setProvinces(data || []);
+          setMunicipalities([]);
+        })
+        .catch(err => console.error('Error fetching provinces:', err));
+    } else {
+      setProvinces([]);
+      setMunicipalities([]);
+    }
+  };
+
+  const handleProvinceChange = (e) => {
+    const selectedName = e.target.value;
+    const province = provinces.find(p => p.name === selectedName);
+    
+    setSearchData(prev => ({
+      ...prev,
+      province: selectedName,
+      municipality: ''
+    }));
+    
+    if (province) {
+      setSelectedProvinceCode(province.code);
+      fetch(`https://psgc.gitlab.io/api/provinces/${province.code}/cities-municipalities/`)
+        .then(res => res.json())
+        .then(data => setMunicipalities(data || []))
+        .catch(err => console.error('Error fetching municipalities:', err));
+    } else {
+      setMunicipalities([]);
+    }
+  };
+
+  const handleMunicipalityChange = (e) => {
+    setSearchData(prev => ({ ...prev, municipality: e.target.value }));
+  };
+
+  const handleCountrySearchChange = (e) => {
+    const value = e.target.value;
+    setCountrySearch(value);
+    setShowCountryDropdown(true);
+  };
+
+  const handleCountrySelect = (country) => {
+    setSearchData(prev => ({ ...prev, country }));
+    setCountrySearch(country);
+    setShowCountryDropdown(false);
+  };
+
+  const getFilteredCountries = () => {
+    if (!countrySearch) return countries;
+    return countries.filter(country =>
+      country.toLowerCase().includes(countrySearch.toLowerCase())
+    );
   };
 
   const handleFilterTypeSelect = (type) => {
     setFilterType(type);
-    setSearchData({ value: '' });
+    setSearchData({ value: '', min: '', max: '', dateFrom: '', dateTo: '', country: '', region: '', province: '', municipality: '' });
+    setIsCaseOther(false);
+    setCountrySearch('');
+    setSelectedRegionCode('');
+    setSelectedProvinceCode('');
+    setProvinces([]);
+    setMunicipalities([]);
     setShowFilterModal(false);
   };
 
@@ -163,6 +414,69 @@ function FilterPdl() {
     }
   }, []);
 
+  // Fetch regions and countries on component mount
+  React.useEffect(() => {
+    fetch('https://psgc.gitlab.io/api/regions/')
+      .then(res => res.json())
+      .then(data => setRegions(data || []))
+      .catch(err => console.error('Error fetching regions:', err));
+
+    // Use complete hardcoded list of all countries (195+)
+    const allCountries = [
+      'Afghanistan', 'Albania', 'Algeria', 'Andorra', 'Angola', 'Antigua and Barbuda',
+      'Argentina', 'Armenia', 'Australia', 'Austria', 'Azerbaijan', 'Bahamas', 'Bahrain',
+      'Bangladesh', 'Barbados', 'Belarus', 'Belgium', 'Belize', 'Benin', 'Bhutan',
+      'Bolivia', 'Bosnia and Herzegovina', 'Botswana', 'Brazil', 'Brunei Darussalam',
+      'Bulgaria', 'Burkina Faso', 'Burundi', 'Cabo Verde', 'Cambodia', 'Cameroon',
+      'Canada', 'Central African Republic', 'Chad', 'Chile', 'China', 'Colombia',
+      'Comoros', 'Congo', 'Costa Rica', 'Croatia', 'Cuba', 'Cyprus', 'Czech Republic',
+      'Denmark', 'Djibouti', 'Dominica', 'Dominican Republic', 'Ecuador', 'Egypt',
+      'El Salvador', 'Equatorial Guinea', 'Eritrea', 'Estonia', 'Eswatini', 'Ethiopia',
+      'Fiji', 'Finland', 'France', 'Gabon', 'Gambia', 'Georgia', 'Germany', 'Ghana',
+      'Greece', 'Grenada', 'Guatemala', 'Guinea', 'Guinea-Bissau', 'Guyana', 'Haiti',
+      'Honduras', 'Hungary', 'Iceland', 'India', 'Indonesia', 'Iran', 'Iraq', 'Ireland',
+      'Israel', 'Italy', 'Jamaica', 'Japan', 'Jordan', 'Kazakhstan', 'Kenya', 'Kiribati',
+      'Korea, North', 'Korea, South', 'Kosovo', 'Kuwait', 'Kyrgyzstan', 'Laos', 'Latvia',
+      'Lebanon', 'Lesotho', 'Liberia', 'Libya', 'Liechtenstein', 'Lithuania', 'Luxembourg',
+      'Madagascar', 'Malawi', 'Malaysia', 'Maldives', 'Mali', 'Malta', 'Marshall Islands',
+      'Mauritania', 'Mauritius', 'Mexico', 'Micronesia', 'Moldova', 'Monaco', 'Mongolia',
+      'Montenegro', 'Morocco', 'Mozambique', 'Myanmar', 'Namibia', 'Nauru', 'Nepal',
+      'Netherlands', 'New Zealand', 'Nicaragua', 'Niger', 'Nigeria', 'North Macedonia',
+      'Norway', 'Oman', 'Pakistan', 'Palau', 'Palestine', 'Panama', 'Papua New Guinea',
+      'Paraguay', 'Peru', 'Philippines', 'Poland', 'Portugal', 'Qatar', 'Romania',
+      'Russia', 'Rwanda', 'Saint Kitts and Nevis', 'Saint Lucia',
+      'Saint Vincent and the Grenadines', 'Samoa', 'San Marino', 'Sao Tome and Principe',
+      'Saudi Arabia', 'Senegal', 'Serbia', 'Seychelles', 'Sierra Leone', 'Singapore',
+      'Slovakia', 'Slovenia', 'Solomon Islands', 'Somalia', 'South Africa', 'South Sudan',
+      'Spain', 'Sri Lanka', 'Sudan', 'Suriname', 'Sweden', 'Switzerland', 'Syria',
+      'Taiwan', 'Tajikistan', 'Tanzania', 'Thailand', 'Timor-Leste', 'Togo', 'Tonga',
+      'Trinidad and Tobago', 'Tunisia', 'Turkey', 'Turkmenistan', 'Tuvalu', 'Uganda',
+      'Ukraine', 'United Arab Emirates', 'United Kingdom', 'United States of America',
+      'Uruguay', 'Uzbekistan', 'Vanuatu', 'Vatican City', 'Venezuela', 'Vietnam',
+      'Yemen', 'Zambia', 'Zimbabwe'
+    ];
+    
+    console.log('Countries loaded:', allCountries.length, 'countries');
+    setCountries(allCountries);
+  }, []);
+
+  // Close country dropdown when clicking outside
+  React.useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (showCountryDropdown && countryDropdownRef.current && !countryDropdownRef.current.contains(event.target)) {
+        setShowCountryDropdown(false);
+      }
+    };
+
+    if (showCountryDropdown) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showCountryDropdown]);
+
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
   };
@@ -176,6 +490,36 @@ function FilterPdl() {
   const formatDate = (date) => {
     const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
     return date.toLocaleDateString('en-US', options);
+  };
+
+  // Helper function for date validation
+  const getDaysInMonth = (month, year) => {
+    if (!month || !year) return 31;
+    const monthNum = parseInt(month);
+    if (monthNum === 2) {
+      const yearNum = parseInt(year);
+      const isLeapYear = (yearNum % 4 === 0 && yearNum % 100 !== 0) || (yearNum % 400 === 0);
+      return isLeapYear ? 29 : 28;
+    }
+    if ([4, 6, 9, 11].includes(monthNum)) return 30;
+    return 31;
+  };
+
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+
+  const openStartDateModal = () => {
+    setIsStartDateModal(true);
+    setIsDateModalOpen(true);
+    setModalError('');
+  };
+
+  const openEndDateModal = () => {
+    setIsStartDateModal(false);
+    setIsDateModalOpen(true);
+    setModalError('');
   };
 
   // Close dropdown when clicking outside
@@ -198,16 +542,98 @@ function FilterPdl() {
   const handleSearch = async (e) => {
     e.preventDefault();
     
-    if (!searchData.value) {
-      alert('Please enter a search value');
-      return;
+    // Validate based on filter type
+    if (filterType === 'bmi' || filterType === 'age') {
+      const { min, max } = searchData;
+      if (!min && !max) {
+        setErrorMessage(`Enter ${filterType === 'bmi' ? 'BMI' : 'age'} min or max to search.`);
+        setShowErrorModal(true);
+        return;
+      }
+      if (min && max && parseFloat(min) > parseFloat(max)) {
+        setErrorMessage(`Min ${filterType === 'bmi' ? 'BMI' : 'age'} must be less than or equal to Max ${filterType === 'bmi' ? 'BMI' : 'age'}.`);
+        setShowErrorModal(true);
+        return;
+      }
+    } else if (filterType === 'dateOfCommitment') {
+      const { dateFrom, dateTo } = searchData;
+      if (!dateFrom && !dateTo) {
+        setErrorMessage('Enter start or end date to search.');
+        setShowErrorModal(true);
+        return;
+      }
+      if (dateFrom && dateTo && new Date(dateFrom) > new Date(dateTo)) {
+        setErrorMessage('Start date must be before or equal to end date.');
+        setShowErrorModal(true);
+        return;
+      }
+    } else if (filterType === 'address') {
+      const { country, region, province, municipality } = searchData;
+      if (!country && !region && !province && !municipality) {
+        setErrorMessage('Please select at least one address field to search.');
+        setShowErrorModal(true);
+        return;
+      }
+    } else {
+      if (!searchData.value) {
+        setErrorMessage('Please enter a search value');
+        setShowErrorModal(true);
+        return;
+      }
     }
     
     setIsLoading(true);
     
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/search-by-health?healthCondition=${encodeURIComponent(searchData.value)}`, {
+      let url;
+      if (filterType === 'bmi') {
+        const params = new URLSearchParams();
+        if (searchData.min) params.append('min', searchData.min);
+        if (searchData.max) params.append('max', searchData.max);
+        url = `${API_BASE_URL}/api/hr-info/search-by-bmi?${params.toString()}`;
+      } else if (filterType === 'age') {
+        const params = new URLSearchParams();
+        if (searchData.min) params.append('min', searchData.min);
+        if (searchData.max) params.append('max', searchData.max);
+        url = `${API_BASE_URL}/api/hr-info/search-by-age?${params.toString()}`;
+      } else if (filterType === 'bloodPressure') {
+        url = `${API_BASE_URL}/api/hr-info/search-by-blood-pressure?category=${encodeURIComponent(searchData.value)}`;
+      } else if (filterType === 'drugHistory') {
+        url = `${API_BASE_URL}/api/hr-info/search-by-drug-history?hasHistory=${encodeURIComponent(searchData.value)}`;
+      } else if (filterType === 'smokingHistory') {
+        url = `${API_BASE_URL}/api/hr-info/search-by-smoking-history?hasHistory=${encodeURIComponent(searchData.value)}`;
+      } else if (filterType === 'alcoholHistory') {
+        url = `${API_BASE_URL}/api/hr-info/search-by-alcohol-history?hasHistory=${encodeURIComponent(searchData.value)}`;
+      } else if (filterType === 'sex') {
+        url = `${API_BASE_URL}/api/hr-info/search-by-sex?sex=${encodeURIComponent(searchData.value)}`;
+      } else if (filterType === 'civilStatus') {
+        url = `${API_BASE_URL}/api/hr-info/search-by-civil-status?civilStatus=${encodeURIComponent(searchData.value)}`;
+      } else if (filterType === 'education') {
+        url = `${API_BASE_URL}/api/hr-info/search-by-education?education=${encodeURIComponent(searchData.value)}`;
+      } else if (filterType === 'dateOfCommitment') {
+        const params = new URLSearchParams();
+        if (searchData.dateFrom) params.append('dateFrom', searchData.dateFrom);
+        if (searchData.dateTo) params.append('dateTo', searchData.dateTo);
+        url = `${API_BASE_URL}/api/hr-info/search-by-date-of-commitment?${params.toString()}`;
+      } else if (filterType === 'bloodType') {
+        url = `${API_BASE_URL}/api/hr-info/search-by-blood-type?bloodType=${encodeURIComponent(searchData.value)}`;
+      } else if (filterType === 'bodyMark') {
+        url = `${API_BASE_URL}/api/hr-info/search-by-body-mark?markType=${encodeURIComponent(searchData.value)}`;
+      } else if (filterType === 'case') {
+        url = `${API_BASE_URL}/api/hr-info/search-by-case?case=${encodeURIComponent(searchData.value)}`;
+      } else if (filterType === 'address') {
+        const params = new URLSearchParams();
+        if (searchData.country) params.append('country', searchData.country);
+        if (searchData.region) params.append('region', searchData.region);
+        if (searchData.province) params.append('province', searchData.province);
+        if (searchData.municipality) params.append('municipality', searchData.municipality);
+        url = `${API_BASE_URL}/api/hr-info/search-by-address?${params.toString()}`;
+      } else {
+        url = `${API_BASE_URL}/api/hr-info/search-by-health?healthCondition=${encodeURIComponent(searchData.value)}`;
+      }
+
+      const response = await fetch(url, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -223,7 +649,8 @@ function FilterPdl() {
       setSearchResults(data);
     } catch (error) {
       console.error('Search error:', error);
-      alert('Failed to search records. Please try again.');
+      setErrorMessage('Failed to search records. Please try again.');
+      setShowErrorModal(true);
     } finally {
       setIsLoading(false);
     }
@@ -332,11 +759,11 @@ function FilterPdl() {
                     {filterType === 'bodyMark' && 'Body Mark Type'}
                   </label>
                   
-                  {filterType === 'healthCondition' && (
+                  {filterType === 'healthCondition' && !isHealthConditionOther && (
                     <select
                       name="value"
                       value={searchData.value}
-                      onChange={handleInputChange}
+                      onChange={handleHealthConditionChange}
                       className={styles.searchInput}
                     >
                       <option value="">Select Health Condition</option>
@@ -362,6 +789,60 @@ function FilterPdl() {
                     </select>
                   )}
 
+                  {filterType === 'healthCondition' && isHealthConditionOther && (
+                    <div style={{ position: 'relative', width: '100%' }}>
+                      <input
+                        type="text"
+                        name="value"
+                        value={searchData.value}
+                        onChange={handleInputChange}
+                        className={styles.searchInput}
+                        placeholder="Type health condition manually"
+                        autoComplete="off"
+                        autoFocus
+                        style={{ paddingRight: '2.5rem', width: '100%' }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsHealthConditionOther(false);
+                          setSearchData((prev) => ({ ...prev, value: '' }));
+                        }}
+                        style={{
+                          position: 'absolute',
+                          right: '0.5rem',
+                          top: '50%',
+                          transform: 'translateY(-50%)',
+                          width: '1.5rem',
+                          height: '1.5rem',
+                          padding: '0',
+                          background: 'rgba(239, 68, 68, 0.2)',
+                          border: '1px solid rgba(239, 68, 68, 0.4)',
+                          borderRadius: '0.25rem',
+                          color: '#ef4444',
+                          cursor: 'pointer',
+                          fontSize: '1rem',
+                          fontWeight: '700',
+                          transition: 'all 0.3s ease',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          lineHeight: '1'
+                        }}
+                        onMouseEnter={(e) => {
+                          e.target.style.background = 'rgba(239, 68, 68, 0.3)';
+                          e.target.style.borderColor = 'rgba(239, 68, 68, 0.6)';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.target.style.background = 'rgba(239, 68, 68, 0.2)';
+                          e.target.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+                        }}
+                      >
+                        ×
+                      </button>
+                    </div>
+                  )}
+
                   {(filterType === 'bmi' || filterType === 'age') && (
                     <div className={styles.rangeInputs}>
                       <input
@@ -370,6 +851,8 @@ function FilterPdl() {
                         placeholder="Min"
                         className={styles.searchInput}
                         style={{ flex: 1 }}
+                        value={searchData.min}
+                        onChange={handleInputChange}
                       />
                       <span style={{ color: '#94a3b8', fontSize: '0.875rem' }}>to</span>
                       <input
@@ -378,6 +861,8 @@ function FilterPdl() {
                         placeholder="Max"
                         className={styles.searchInput}
                         style={{ flex: 1 }}
+                        value={searchData.max}
+                        onChange={handleInputChange}
                       />
                     </div>
                   )}
@@ -420,6 +905,8 @@ function FilterPdl() {
                       <option value="Married">Married</option>
                       <option value="Widowed">Widowed</option>
                       <option value="Separated">Separated</option>
+                      <option value="Divorced">Divorced</option>
+                      <option value="Live-in">Live-in</option>
                     </select>
                   )}
 
@@ -431,10 +918,18 @@ function FilterPdl() {
                       className={styles.searchInput}
                     >
                       <option value="">Select Educational Attainment</option>
-                      <option value="Elementary">Elementary</option>
-                      <option value="High School">High School</option>
-                      <option value="College">College</option>
-                      <option value="Vocational">Vocational</option>
+                      <option value="No Formal Education">No Formal Education</option>
+                      <option value="Elementary Undergraduate">Elementary Undergraduate</option>
+                      <option value="Elementary Graduate">Elementary Graduate</option>
+                      <option value="High School Undergraduate">High School Undergraduate</option>
+                      <option value="High School Graduate">High School Graduate</option>
+                      <option value="Senior High School Undergraduate">Senior High School Undergraduate</option>
+                      <option value="Senior High School Graduate">Senior High School Graduate</option>
+                      <option value="Vocational/Technical Course">Vocational/Technical Course</option>
+                      <option value="College Undergraduate">College Undergraduate</option>
+                      <option value="College Graduate">College Graduate</option>
+                      <option value="Post Graduate (Masters)">Post Graduate (Masters)</option>
+                      <option value="Post Graduate (Doctorate)">Post Graduate (Doctorate)</option>
                     </select>
                   )}
 
@@ -465,39 +960,242 @@ function FilterPdl() {
                       className={styles.searchInput}
                     >
                       <option value="">Select Body Mark Type</option>
-                      <option value="Tattoo">Tattoo</option>
-                      <option value="Scar">Scar</option>
-                      <option value="Birthmark">Birthmark</option>
-                      <option value="Other">Other</option>
+                      <option value="tattoo">Tattoo</option>
+                      <option value="piercing">Piercing</option>
+                      <option value="scar">Scar</option>
+                      <option value="burn">Burn</option>
+                      <option value="bruise">Bruise</option>
                     </select>
                   )}
 
-                  {(filterType === 'address' || filterType === 'case' || filterType === 'bloodPressure') && (
-                    <input
-                      type="text"
+                  {filterType === 'address' && (
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', width: '100%' }}>
+                      <div ref={countryDropdownRef}>
+                        <label className={styles.inputLabel}>Country</label>
+                        <input
+                          type="text"
+                          value={countrySearch}
+                          onChange={handleCountrySearchChange}
+                          onFocus={() => setShowCountryDropdown(true)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Escape') {
+                              setShowCountryDropdown(false);
+                            }
+                          }}
+                          className={styles.searchInput}
+                          placeholder="Search country..."
+                          autoComplete="off"
+                        />
+                        {showCountryDropdown && ReactDOM.createPortal(
+                          <div
+                            style={{
+                              position: 'fixed',
+                              top: countryDropdownRef.current?.getBoundingClientRect().bottom + 2,
+                              left: countryDropdownRef.current?.getBoundingClientRect().left,
+                              width: countryDropdownRef.current?.getBoundingClientRect().width,
+                              maxHeight: '200px',
+                              overflowY: 'auto',
+                              background: '#1e293b',
+                              border: '2px solid rgba(59, 130, 246, 0.3)',
+                              borderRadius: '12px',
+                              zIndex: 10000,
+                              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)'
+                            }}
+                          >
+                            {getFilteredCountries().length > 0 ? (
+                              getFilteredCountries().map((country, index) => (
+                                <div
+                                  key={index}
+                                  onMouseDown={(e) => {
+                                    e.preventDefault();
+                                    handleCountrySelect(country);
+                                  }}
+                                  style={{
+                                    padding: '0.75rem 1rem',
+                                    cursor: 'pointer',
+                                    color: '#e2e8f0',
+                                    background: searchData.country === country ? 'rgba(59, 130, 246, 0.3)' : 'transparent',
+                                    transition: 'all 0.2s ease'
+                                  }}
+                                  onMouseEnter={(e) => e.target.style.background = 'rgba(59, 130, 246, 0.2)'}
+                                  onMouseLeave={(e) => e.target.style.background = searchData.country === country ? 'rgba(59, 130, 246, 0.3)' : 'transparent'}
+                                >
+                                  {country}
+                                </div>
+                              ))
+                            ) : (
+                              <div style={{
+                                padding: '0.75rem 1rem',
+                                color: '#94a3b8',
+                                textAlign: 'center'
+                              }}>
+                                No countries found
+                              </div>
+                            )}
+                          </div>,
+                          document.body
+                        )}
+                      </div>
+                      <div>
+                        <label className={styles.inputLabel}>Region</label>
+                        <select
+                          value={searchData.region}
+                          onChange={handleRegionChange}
+                          className={styles.searchInput}
+                          disabled={searchData.country !== 'Philippines'}
+                          title={searchData.country !== 'Philippines' ? 'Only available for Philippines' : ''}
+                        >
+                          <option value="">Select Region</option>
+                          {searchData.country === 'Philippines' && regions.map((region, index) => (
+                            <option key={index} value={region.name}>
+                              {region.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className={styles.inputLabel}>Province</label>
+                        <select
+                          value={searchData.province}
+                          onChange={handleProvinceChange}
+                          className={styles.searchInput}
+                          disabled={!selectedRegionCode || searchData.country !== 'Philippines'}
+                          title={searchData.country !== 'Philippines' ? 'Only available for Philippines' : ''}
+                        >
+                          <option value="">Select Province</option>
+                          {searchData.country === 'Philippines' && provinces.map((province, index) => (
+                            <option key={index} value={province.name}>
+                              {province.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className={styles.inputLabel}>Municipality/City</label>
+                        <select
+                          value={searchData.municipality}
+                          onChange={handleMunicipalityChange}
+                          className={styles.searchInput}
+                          disabled={!selectedProvinceCode || searchData.country !== 'Philippines'}
+                          title={searchData.country !== 'Philippines' ? 'Only available for Philippines' : ''}
+                        >
+                          <option value="">Select Municipality/City</option>
+                          {searchData.country === 'Philippines' && municipalities.map((municipality, index) => (
+                            <option key={index} value={municipality.name}>
+                              {municipality.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+                  )}
+
+                  {filterType === 'case' && !isCaseOther && (
+                    <select
+                      name="value"
+                      value={searchData.value}
+                      onChange={handleCaseChange}
+                      className={styles.searchInput}
+                    >
+                      <option value="">Select Case</option>
+                      {philippineCriminalCases.map((caseItem, index) => (
+                        <option key={index} value={caseItem}>
+                          {caseItem}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+
+                  {filterType === 'case' && isCaseOther && (
+                    <div style={{ position: 'relative', width: '100%' }}>
+                      <input
+                        type="text"
+                        name="value"
+                        value={searchData.value}
+                        onChange={handleInputChange}
+                        className={styles.searchInput}
+                        placeholder="Type case/offense manually"
+                        autoComplete="off"
+                        autoFocus
+                        style={{ paddingRight: '2.5rem', width: '100%' }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsCaseOther(false);
+                          setSearchData((prev) => ({ ...prev, value: '' }));
+                        }}
+                        style={{
+                          position: 'absolute',
+                          right: '0.5rem',
+                          top: '50%',
+                          transform: 'translateY(-50%)',
+                          width: '1.5rem',
+                          height: '1.5rem',
+                          padding: '0',
+                          background: 'rgba(239, 68, 68, 0.2)',
+                          border: '1px solid rgba(239, 68, 68, 0.4)',
+                          borderRadius: '0.25rem',
+                          color: '#ef4444',
+                          cursor: 'pointer',
+                          fontSize: '1rem',
+                          fontWeight: '700',
+                          transition: 'all 0.3s ease',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          lineHeight: '1'
+                        }}
+                        onMouseEnter={(e) => {
+                          e.target.style.background = 'rgba(239, 68, 68, 0.3)';
+                          e.target.style.borderColor = 'rgba(239, 68, 68, 0.6)';
+                        }}
+                        onMouseLeave={(e) => {
+                          e.target.style.background = 'rgba(239, 68, 68, 0.2)';
+                          e.target.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+                        }}
+                      >
+                        ×
+                      </button>
+                    </div>
+                  )}
+
+                  {filterType === 'bloodPressure' && (
+                    <select
                       name="value"
                       value={searchData.value}
                       onChange={handleInputChange}
                       className={styles.searchInput}
-                      placeholder={`Enter ${filterType === 'address' ? 'address' : filterType === 'case' ? 'case' : 'blood pressure (e.g., 120/80)'}`}
-                      autoComplete="off"
-                    />
+                    >
+                      <option value="">Select Blood Pressure Category</option>
+                      <option value="Normal">Normal Blood Pressure</option>
+                      <option value="Low">Low Blood Pressure</option>
+                      <option value="High">High Blood Pressure</option>
+                    </select>
                   )}
 
                   {filterType === 'dateOfCommitment' && (
                     <div className={styles.rangeInputs}>
                       <input
-                        type="date"
+                        type="text"
                         name="dateFrom"
                         className={styles.searchInput}
-                        style={{ flex: 1 }}
+                        style={{ flex: 1, cursor: 'pointer' }}
+                        value={searchData.dateFrom}
+                        onClick={openStartDateModal}
+                        placeholder="Start Date (YYYY-MM-DD)"
+                        readOnly
                       />
                       <span style={{ color: '#94a3b8', fontSize: '0.875rem' }}>to</span>
                       <input
-                        type="date"
+                        type="text"
                         name="dateTo"
                         className={styles.searchInput}
-                        style={{ flex: 1 }}
+                        style={{ flex: 1, cursor: 'pointer' }}
+                        value={searchData.dateTo}
+                        onClick={openEndDateModal}
+                        placeholder="End Date (YYYY-MM-DD)"
+                        readOnly
                       />
                     </div>
                   )}
@@ -516,29 +1214,32 @@ function FilterPdl() {
                 </svg>
                 Advanced Filters
               </button>
-              <button type="submit" className={styles.searchButton} disabled={isLoading}>
-                {isLoading ? (
-                  <>
-                    <div className={styles.searchSpinner}></div>
-                    Searching...
-                  </>
-                ) : (
-                  <>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                    Search Records
-                  </>
-                )}
-              </button>
               
-              <button 
-                type="button" 
-                className={styles.clearButton}
-                onClick={() => setSearchData({ value: '' })}
-              >
-                Clear
-              </button>
+              <div style={{ display: 'flex', gap: '1rem', marginLeft: 'auto' }}>
+                <button type="submit" className={styles.searchButton} disabled={isLoading}>
+                  {isLoading ? (
+                    <>
+                      <div className={styles.searchSpinner}></div>
+                      Searching...
+                    </>
+                  ) : (
+                    <>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                      Search Records
+                    </>
+                  )}
+                </button>
+                
+                <button 
+                  type="button" 
+                  className={styles.clearButton}
+                  onClick={() => setSearchData({ value: '', min: '', max: '', dateFrom: '', dateTo: '' })}
+                >
+                  Clear
+                </button>
+              </div>
             </div>
           </form>
         </div>
@@ -710,6 +1411,344 @@ function FilterPdl() {
                 <button className={`${styles.filterTypeButton} ${filterType === 'bloodType' ? styles.active : ''}`} onClick={() => handleFilterTypeSelect('bloodType')}>Blood Type</button>
                 <button className={`${styles.filterTypeButton} ${filterType === 'bodyMark' ? styles.active : ''}`} onClick={() => handleFilterTypeSelect('bodyMark')}>Body Mark Type</button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Error Modal */}
+      {showErrorModal && (
+        <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+          <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.errorIcon}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 8V12M12 16H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <h3>Validation Error</h3>
+            <p>{errorMessage}</p>
+            <button className={styles.errorBtn} onClick={() => setShowErrorModal(false)}>
+              OK
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Date Picker Modal for Date Range */}
+      {isDateModalOpen && (
+        <div className={styles.datePickerOverlay} onClick={() => {
+          setIsDateModalOpen(false);
+          setModalError('');
+        }}>
+          <div className={styles.datePickerModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.datePickerHeader}>
+              <h3>📅 {isStartDateModal ? 'Select Start Date' : 'Select End Date'}</h3>
+              <button 
+                className={styles.datePickerCloseBtn}
+                onClick={() => {
+                  setIsDateModalOpen(false);
+                  setModalError('');
+                }}
+              >
+                ×
+              </button>
+            </div>
+            
+            <div className={styles.datePickerContent}>
+              <div className={styles.dateSelectionGrid}>
+                <div className={styles.dateSelectGroup}>
+                  <label className={styles.dateLabel}>Month</label>
+                  <select 
+                    className={styles.dateSelect}
+                    value={isStartDateModal ? startModalMonth : endModalMonth}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setModalError('');
+                      if (isStartDateModal) {
+                        setStartModalMonth(value);
+                        if (value && startModalDay && startModalYear) {
+                          const m = value.padStart(2, '0');
+                          const d = startModalDay.toString().padStart(2, '0');
+                          setStartModalTextDate(`${m}/${d}/${startModalYear}`);
+                        }
+                        if (startModalDay && startModalYear && value) {
+                          const maxDays = getDaysInMonth(value, startModalYear);
+                          if (parseInt(startModalDay) > maxDays) {
+                            setStartModalDay(String(maxDays));
+                            const m = value.padStart(2, '0');
+                            setStartModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${startModalYear}`);
+                          }
+                        }
+                      } else {
+                        setEndModalMonth(value);
+                        if (value && endModalDay && endModalYear) {
+                          const m = value.padStart(2, '0');
+                          const d = endModalDay.toString().padStart(2, '0');
+                          setEndModalTextDate(`${m}/${d}/${endModalYear}`);
+                        }
+                        if (endModalDay && endModalYear && value) {
+                          const maxDays = getDaysInMonth(value, endModalYear);
+                          if (parseInt(endModalDay) > maxDays) {
+                            setEndModalDay(String(maxDays));
+                            const m = value.padStart(2, '0');
+                            setEndModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${endModalYear}`);
+                          }
+                        }
+                      }
+                    }}
+                  >
+                    <option value="">Month</option>
+                    {monthNames.map((name, idx) => (
+                      <option key={idx + 1} value={idx + 1}>{name}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className={styles.dateSelectGroup}>
+                  <label className={styles.dateLabel}>Day</label>
+                  <select 
+                    className={styles.dateSelect}
+                    value={isStartDateModal ? startModalDay : endModalDay}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setModalError('');
+                      if (isStartDateModal) {
+                        setStartModalDay(value);
+                        if (startModalMonth && value && startModalYear) {
+                          const m = startModalMonth.toString().padStart(2, '0');
+                          const d = value.padStart(2, '0');
+                          setStartModalTextDate(`${m}/${d}/${startModalYear}`);
+                        }
+                      } else {
+                        setEndModalDay(value);
+                        if (endModalMonth && value && endModalYear) {
+                          const m = endModalMonth.toString().padStart(2, '0');
+                          const d = value.padStart(2, '0');
+                          setEndModalTextDate(`${m}/${d}/${endModalYear}`);
+                        }
+                      }
+                    }}
+                    disabled={!(isStartDateModal ? startModalMonth : endModalMonth)}
+                  >
+                    <option value="">Day</option>
+                    {Array.from({ 
+                      length: getDaysInMonth(
+                        isStartDateModal ? startModalMonth : endModalMonth, 
+                        isStartDateModal ? startModalYear : endModalYear
+                      ) 
+                    }, (_, i) => i + 1).map(day => (
+                      <option key={day} value={day}>{day}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className={styles.dateSelectGroup}>
+                  <label className={styles.dateLabel}>Year</label>
+                  <select 
+                    className={styles.dateSelect}
+                    value={isStartDateModal ? startModalYear : endModalYear}
+                    onChange={(e) => {
+                      const value = e.target.value;
+                      setModalError('');
+                      if (isStartDateModal) {
+                        setStartModalYear(value);
+                        if (startModalMonth && startModalDay && value) {
+                          const m = startModalMonth.toString().padStart(2, '0');
+                          const d = startModalDay.toString().padStart(2, '0');
+                          setStartModalTextDate(`${m}/${d}/${value}`);
+                        }
+                        if (startModalMonth && startModalDay) {
+                          const maxDays = getDaysInMonth(startModalMonth, value);
+                          if (parseInt(startModalDay) > maxDays) {
+                            setStartModalDay(String(maxDays));
+                            const m = startModalMonth.toString().padStart(2, '0');
+                            setStartModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${value}`);
+                          }
+                        }
+                      } else {
+                        setEndModalYear(value);
+                        if (endModalMonth && endModalDay && value) {
+                          const m = endModalMonth.toString().padStart(2, '0');
+                          const d = endModalDay.toString().padStart(2, '0');
+                          setEndModalTextDate(`${m}/${d}/${value}`);
+                        }
+                        if (endModalMonth && endModalDay) {
+                          const maxDays = getDaysInMonth(endModalMonth, value);
+                          if (parseInt(endModalDay) > maxDays) {
+                            setEndModalDay(String(maxDays));
+                            const m = endModalMonth.toString().padStart(2, '0');
+                            setEndModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${value}`);
+                          }
+                        }
+                      }
+                    }}
+                  >
+                    <option value="">Year</option>
+                    {Array.from({ length: 2025 - 1900 + 1 }, (_, i) => 2025 - i).map(year => (
+                      <option key={year} value={year}>{year}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className={styles.modalRow}>
+                <div className={styles.modalField} style={{ flex: 1 }}>
+                  <label>Type Date (mm/dd/yyyy)</label>
+                  <input
+                    type="text"
+                    className={styles.modalInput}
+                    placeholder="mm/dd/yyyy"
+                    value={isStartDateModal ? startModalTextDate : endModalTextDate}
+                    onChange={(e) => {
+                      let val = e.target.value;
+                      const prevVal = isStartDateModal ? startModalTextDate : endModalTextDate;
+                      
+                      if (val.length < prevVal.length) {
+                        if (isStartDateModal) setStartModalTextDate(val);
+                        else setEndModalTextDate(val);
+                        setModalError('');
+                        return;
+                      }
+                      val = val.replace(/\D/g, '');
+                      if (val.length >= 2) {
+                        val = val.slice(0, 2) + '/' + val.slice(2);
+                      }
+                      if (val.length >= 5) {
+                        val = val.slice(0, 5) + '/' + val.slice(5);
+                      }
+                      if (val.length > 10) {
+                        val = val.slice(0, 10);
+                      }
+                      
+                      if (isStartDateModal) setStartModalTextDate(val);
+                      else setEndModalTextDate(val);
+                      setModalError('');
+                      
+                      const parts = val.split('/');
+                      if (parts[0] && parts[0].length === 2) {
+                        const m = parseInt(parts[0]);
+                        if (m >= 1 && m <= 12) {
+                          if (isStartDateModal) setStartModalMonth(String(m));
+                          else setEndModalMonth(String(m));
+                        }
+                      }
+                      if (parts[1] && parts[1].length === 2) {
+                        const d = parseInt(parts[1]);
+                        const maxDays = getDaysInMonth(parts[0], parts[2]);
+                        if (d >= 1 && d <= maxDays) {
+                          if (isStartDateModal) setStartModalDay(String(d));
+                          else setEndModalDay(String(d));
+                        }
+                      }
+                      if (parts[2] && parts[2].length === 4) {
+                        const y = parseInt(parts[2]);
+                        if (y <= 2025) {
+                          if (isStartDateModal) setStartModalYear(String(y));
+                          else setEndModalYear(String(y));
+                        }
+                      }
+                    }}
+                    maxLength={10}
+                  />
+                </div>
+              </div>
+
+              {modalError && (
+                <div className={styles.modalError}>
+                  ⚠️ {modalError}
+                </div>
+              )}
+
+              <div className={styles.modalHelper}>
+                ℹ️ Select from dropdowns or type the date directly
+              </div>
+            </div>
+
+            <div className={styles.datePickerActions}>
+              <button 
+                className={styles.datePickerClearBtn}
+                onClick={() => {
+                  setIsDateModalOpen(false);
+                  if (isStartDateModal) {
+                    setStartModalMonth('');
+                    setStartModalDay('');
+                    setStartModalYear('');
+                    setStartModalTextDate('');
+                  } else {
+                    setEndModalMonth('');
+                    setEndModalDay('');
+                    setEndModalYear('');
+                    setEndModalTextDate('');
+                  }
+                  setModalError('');
+                }}
+              >
+                Cancel
+              </button>
+              <button 
+                className={styles.datePickerConfirmBtn}
+                disabled={isStartDateModal ? 
+                  (!startModalMonth || !startModalDay || !startModalYear) : 
+                  (!endModalMonth || !endModalDay || !endModalYear)
+                }
+                onClick={() => {
+                  if (isStartDateModal) {
+                    if (!startModalMonth || !startModalDay || !startModalYear) {
+                      setModalError('Please select month, day, and year');
+                      return;
+                    }
+                    const m = parseInt(startModalMonth);
+                    const d = parseInt(startModalDay);
+                    const y = parseInt(startModalYear);
+                    if (m < 1 || m > 12) {
+                      setModalError('Invalid month');
+                      return;
+                    }
+                    const maxDays = getDaysInMonth(startModalMonth, startModalYear);
+                    if (d < 1 || d > maxDays) {
+                      setModalError(`Invalid day for selected month (max ${maxDays})`);
+                      return;
+                    }
+                    if (y > 2025) {
+                      setModalError('Year cannot be greater than 2025');
+                      return;
+                    }
+                    const formattedMonth = startModalMonth.toString().padStart(2, '0');
+                    const formattedDay = startModalDay.toString().padStart(2, '0');
+                    const isoDate = `${startModalYear}-${formattedMonth}-${formattedDay}`;
+                    setSearchData(prev => ({ ...prev, dateFrom: isoDate }));
+                  } else {
+                    if (!endModalMonth || !endModalDay || !endModalYear) {
+                      setModalError('Please select month, day, and year');
+                      return;
+                    }
+                    const m = parseInt(endModalMonth);
+                    const d = parseInt(endModalDay);
+                    const y = parseInt(endModalYear);
+                    if (m < 1 || m > 12) {
+                      setModalError('Invalid month');
+                      return;
+                    }
+                    const maxDays = getDaysInMonth(endModalMonth, endModalYear);
+                    if (d < 1 || d > maxDays) {
+                      setModalError(`Invalid day for selected month (max ${maxDays})`);
+                      return;
+                    }
+                    if (y > 2025) {
+                      setModalError('Year cannot be greater than 2025');
+                      return;
+                    }
+                    const formattedMonth = endModalMonth.toString().padStart(2, '0');
+                    const formattedDay = endModalDay.toString().padStart(2, '0');
+                    const isoDate = `${endModalYear}-${formattedMonth}-${formattedDay}`;
+                    setSearchData(prev => ({ ...prev, dateTo: isoDate }));
+                  }
+                  setIsDateModalOpen(false);
+                  setModalError('');
+                }}
+              >
+                Apply
+              </button>
             </div>
           </div>
         </div>

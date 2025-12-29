@@ -7,6 +7,21 @@ function JoHomepage() {
   const [currentTime, setCurrentTime] = React.useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
 
+  // Check authentication on mount
+  React.useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (!storedUser) {
+      navigate('/login-jailofficers', { replace: true });
+      return;
+    }
+    try {
+      JSON.parse(storedUser);
+    } catch (error) {
+      console.error('Error parsing user data:', error);
+      navigate('/login-jailofficers', { replace: true });
+    }
+  }, [navigate]);
+
   React.useEffect(() => {
     const timer = setInterval(() => {
       setCurrentTime(new Date());
@@ -19,8 +34,14 @@ function JoHomepage() {
   };
 
   const handleLogout = () => {
+    // Clear all stored authentication data
     localStorage.removeItem('user');
-    navigate('/login-jailofficers');
+    localStorage.clear();
+    sessionStorage.clear();
+    // Use replace to prevent back button navigation
+    navigate('/login-jailofficers', { replace: true });
+    // Force page reload to clear any cached state
+    window.location.href = '/login-jailofficers';
   };
 
   // Close dropdown when clicking outside

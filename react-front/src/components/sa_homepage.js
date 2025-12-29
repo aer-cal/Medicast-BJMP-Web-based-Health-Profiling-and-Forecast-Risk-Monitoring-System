@@ -28,6 +28,21 @@ function SaHomepage() {
   const [cellSuccessMessage, setCellSuccessMessage] = React.useState('');
   const [cellErrorMessage, setCellErrorMessage] = React.useState('');
 
+  // Check authentication on mount
+  React.useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (!storedUser) {
+      navigate('/login-admin', { replace: true });
+      return;
+    }
+    try {
+      JSON.parse(storedUser);
+    } catch (error) {
+      console.error('Error parsing user data:', error);
+      navigate('/login-admin', { replace: true });
+    }
+  }, [navigate]);
+
   React.useEffect(() => {
     const timer = setInterval(() => {
       setCurrentTime(new Date());
@@ -40,8 +55,14 @@ function SaHomepage() {
   };
 
   const handleLogout = () => {
+    // Clear all stored authentication data
     localStorage.removeItem('user');
-    navigate('/login-admin');
+    localStorage.clear();
+    sessionStorage.clear();
+    // Use replace to prevent back button navigation
+    navigate('/login-admin', { replace: true });
+    // Force page reload to clear any cached state
+    window.location.href = '/login-admin';
   };
 
   // Persist view changes

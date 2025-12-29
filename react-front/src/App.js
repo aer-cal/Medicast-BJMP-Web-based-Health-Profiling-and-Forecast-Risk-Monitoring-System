@@ -48,17 +48,22 @@ function FrontPage() {
   });
   const [loading, setLoading] = React.useState(true);
 
-  // Load user data from localStorage
+  // Check authentication and load user data
   React.useEffect(() => {
     const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      try {
-        setUserData(JSON.parse(storedUser));
-      } catch (error) {
-        console.error('Error parsing user data:', error);
-      }
+    if (!storedUser) {
+      // No user data, redirect to login
+      navigate('/login', { replace: true });
+      return;
     }
-  }, []);
+    try {
+      const parsedUser = JSON.parse(storedUser);
+      setUserData(parsedUser);
+    } catch (error) {
+      console.error('Error parsing user data:', error);
+      navigate('/login', { replace: true });
+    }
+  }, [navigate]);
 
   React.useEffect(() => {
     const timer = setInterval(() => {
@@ -162,9 +167,14 @@ function FrontPage() {
   };
 
   const handleLogout = () => {
-    // Clear any stored authentication data here if needed
-    // localStorage.removeItem('authToken'); // Example
-    navigate('/login');
+    // Clear all stored authentication data
+    localStorage.removeItem('user');
+    localStorage.clear();
+    sessionStorage.clear();
+    // Use replace to prevent back button navigation
+    navigate('/login', { replace: true });
+    // Force page reload to clear any cached state
+    window.location.href = '/login';
   };
 
   const formatDate = (date) => {
