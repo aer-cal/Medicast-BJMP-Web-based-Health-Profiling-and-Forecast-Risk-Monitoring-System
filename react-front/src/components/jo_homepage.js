@@ -1,11 +1,19 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from '../css-isolated/jo_homepage.module.css';
+import API_BASE_URL from '../config';
 
 function JoHomepage() {
   const navigate = useNavigate();
   const [currentTime, setCurrentTime] = React.useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
+  const [userData, setUserData] = React.useState(null);
+  const [isDarkMode, setIsDarkMode] = React.useState(() => {
+    const saved = localStorage.getItem('theme');
+    return saved === 'dark' || saved === null; // Default to dark mode
+  });
+  const [showThemeModal, setShowThemeModal] = React.useState(false);
+  const [pendingTheme, setPendingTheme] = React.useState(null);
 
   // Check authentication on mount
   React.useEffect(() => {
@@ -15,7 +23,8 @@ function JoHomepage() {
       return;
     }
     try {
-      JSON.parse(storedUser);
+      const parsedUser = JSON.parse(storedUser);
+      setUserData(parsedUser);
     } catch (error) {
       console.error('Error parsing user data:', error);
       navigate('/login-jailofficers', { replace: true });
@@ -31,6 +40,47 @@ function JoHomepage() {
 
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const toggleDarkMode = (newMode) => {
+    setPendingTheme(newMode);
+    setShowThemeModal(true);
+  };
+
+  const confirmThemeChange = async () => {
+    try {
+      // Update local state and storage
+      setIsDarkMode(pendingTheme);
+      localStorage.setItem('theme', pendingTheme ? 'dark' : 'light');
+
+      // Update database
+      if (userData && userData.id) {
+        const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            user_id: userData.id,
+            is_darkmode: pendingTheme ? 1 : 0
+          })
+        });
+
+        if (!response.ok) {
+          console.error('Failed to update theme in database');
+        }
+      }
+    } catch (error) {
+      console.error('Error updating theme:', error);
+    } finally {
+      setShowThemeModal(false);
+      setPendingTheme(null);
+    }
+  };
+
+  const cancelThemeChange = () => {
+    setShowThemeModal(false);
+    setPendingTheme(null);
   };
 
   const handleLogout = () => {
@@ -59,7 +109,7 @@ function JoHomepage() {
   }, [isDropdownOpen]);
 
   return (
-    <div className={styles.systemApp}>
+    <div className={`${styles.systemApp} ${isDarkMode ? styles.darkMode : styles.lightMode}`}>
       {/* System Header */}
       <header className={styles.systemHeader}>
         <div className={styles.headerLeft}>
@@ -92,6 +142,16 @@ function JoHomepage() {
                   </div>
                 </div>
                 <div className={styles.dropdownDivider}></div>
+                <button className={styles.dropdownItem} onClick={() => toggleDarkMode(!isDarkMode)}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    {isDarkMode ? (
+                      <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    ) : (
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    )}
+                  </svg>
+                  {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                </button>
                 <button className={styles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -155,206 +215,90 @@ function JoHomepage() {
 
         {/* Main Content Area */}
         <main className={styles.mainContent}>
-          <div className={styles.contentHeader}>
-            <div className={styles.headerContent}>
-              <div className={styles.headerText}>
-                <h1 className={styles.pageTitle}>Jail Officer Dashboard</h1>
-                <p className={styles.pageSubtitle}>Jail Management Operations & Monitoring</p>
-              </div>
-              <div className={styles.headerControls}>
-                <select className={styles.dateFilter}>
-                  <option>Last 7 days</option>
-                  <option>Last 30 days</option>
-                  <option>Last 90 days</option>
-                  <option>Last year</option>
-                </select>
-                <button className={styles.exportBtn}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 2.58579 20.4142C2.21071 20.0391 2 19.5304 2 19V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <polyline points="7,10 12,15 17,10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <div className={styles.welcomeSection}>
+            <h1 className={styles.welcomeTitle}>Welcome to Jail Officer Dashboard</h1>
+            <p className={styles.welcomeSubtitle}>Select an option below to get started</p>
+            
+            <div className={styles.quickAccessGrid}>
+              <button 
+                className={styles.quickAccessCard}
+                onClick={() => navigate('/jo-search-pdl')}
+              >
+                <div className={styles.cardIcon}>
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx="11.5" cy="14.5" r="2.5" stroke="currentColor" strokeWidth="1.5"/>
+                    <path d="M13.3 16.3L15 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
                   </svg>
-                  Export
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {/* Analytics Dashboard Grid - WITHOUT KPI CARDS */}
-          <div className={styles.analyticsGrid}>
-            {/* Age Demographics */}
-            <div className={`${styles.analyticsCard} ${styles.mediumChart}`}>
-              <div className={styles.cardHeader}>
-                <h3>Age Distribution</h3>
-                <p className={styles.chartSubtitle}>Inmate age demographics</p>
-              </div>
-              <div className={`${styles.chartContainer} ${styles.medium}`}>
-                <div className={styles.demographicsChart}>
-                  <div className={styles.ageDistribution}>
-                    <div className={styles.ageBars}>
-                      <div className={styles.ageBar}>
-                        <div className={styles.barInfo}>
-                          <span className={styles.ageLabel}>18-25</span>
-                          <span className={styles.ageValue}>185</span>
-                        </div>
-                        <div className={styles.barContainer}>
-                          <div className={`${styles.barFill} ${styles.age1825}`} style={{width: '74%'}}></div>
-                        </div>
-                        <span className={styles.barPercentage}>25.6%</span>
-                      </div>
-                      <div className={styles.ageBar}>
-                        <div className={styles.barInfo}>
-                          <span className={styles.ageLabel}>26-35</span>
-                          <span className={styles.ageValue}>230</span>
-                        </div>
-                        <div className={styles.barContainer}>
-                          <div className={`${styles.barFill} ${styles.age2635}`} style={{width: '92%'}}></div>
-                        </div>
-                        <span className={styles.barPercentage}>31.9%</span>
-                      </div>
-                      <div className={styles.ageBar}>
-                        <div className={styles.barInfo}>
-                          <span className={styles.ageLabel}>36-45</span>
-                          <span className={styles.ageValue}>158</span>
-                        </div>
-                        <div className={styles.barContainer}>
-                          <div className={`${styles.barFill} ${styles.age3645}`} style={{width: '63%'}}></div>
-                        </div>
-                        <span className={styles.barPercentage}>21.9%</span>
-                      </div>
-                      <div className={styles.ageBar}>
-                        <div className={styles.barInfo}>
-                          <span className={styles.ageLabel}>46+</span>
-                          <span className={styles.ageValue}>149</span>
-                        </div>
-                        <div className={styles.barContainer}>
-                          <div className={`${styles.barFill} ${styles.age46Plus}`} style={{width: '60%'}}></div>
-                        </div>
-                        <span className={styles.barPercentage}>20.6%</span>
-                      </div>
-                    </div>
-                  </div>
                 </div>
-              </div>
-            </div>
-
-            {/* Gender Demographics */}
-            <div className={`${styles.analyticsCard} ${styles.mediumChart}`}>
-              <div className={styles.cardHeader}>
-                <h3>Gender Distribution</h3>
-                <p className={styles.chartSubtitle}>Male vs Female breakdown</p>
-              </div>
-              <div className={`${styles.chartContainer} ${styles.medium}`}>
-                <div className={styles.demographicsChart}>
-                  <div className={styles.genderDistribution}>
-                    <div className={styles.genderVisual}>
-                      <div className={styles.genderArc}>
-                        <div 
-                          className={`${styles.arcSegment} ${styles.male}`} 
-                          style={{'--percentage': 78}}
-                        >
-                          <div className={styles.arcLabel}>
-                            <span className={styles.genderCount}>563</span>
-                            <span className={styles.genderType}>Male</span>
-                            <span className={styles.genderPercent}>78%</span>
-                          </div>
-                        </div>
-                        <div 
-                          className={`${styles.arcSegment} ${styles.female}`} 
-                          style={{'--percentage': 22}}
-                        >
-                          <div className={styles.arcLabel}>
-                            <span className={styles.genderCount}>159</span>
-                            <span className={styles.genderType}>Female</span>
-                            <span className={styles.genderPercent}>22%</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className={styles.genderStats}>
-                      <div className={styles.statItem}>
-                        <span className={styles.statLabel}>Total Male</span>
-                        <span className={`${styles.statValue} ${styles.male}`}>563</span>
-                      </div>
-                      <div className={styles.statItem}>
-                        <span className={styles.statLabel}>Total Female</span>
-                        <span className={`${styles.statValue} ${styles.female}`}>159</span>
-                      </div>
-                      <div className={styles.statItem}>
-                        <span className={styles.statLabel}>Total Inmates</span>
-                        <span className={`${styles.statValue} ${styles.total}`}>722</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* System Activity Timeline */}
-            <div className={`${styles.analyticsCard} ${styles.activityTimeline}`}>
-              <div className={styles.cardHeader}>
-                <h3>System Activity</h3>
-                <p className={styles.chartSubtitle}>Real-time operations monitoring</p>
-                <button className={styles.autoRefresh}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M23 4V10H17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M20.49 15C19.9828 16.8412 18.8504 18.4205 17.3214 19.4721C15.7923 20.5237 13.9730 20.9762 12.1654 20.7513C10.3578 20.5264 8.6902 19.6394 7.46249 18.2417C6.23477 16.8441 5.53693 15.0296 5.49075 13.1411C5.44457 11.2525 6.05282 9.40588 7.21431 7.94374C8.3758 6.48159 10.0026 5.49492 11.7913 5.15195C13.5801 4.80898 15.4221 5.12842 17.0166 6.05711C18.6112 6.98581 19.8505 8.46225 20.49 10.2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <h2 className={styles.cardTitle}>Search PDL</h2>
+                <p className={styles.cardDescription}>Search and view Person Deprived of Liberty records</p>
+                <div className={styles.cardArrow}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                  Auto-refresh
-                </button>
-              </div>
-              <div className={styles.timelineContainer}>
-                <div className={styles.timelineItems}>
-                  <div className={`${styles.timelineItem} ${styles.priorityHigh}`}>
-                    <div className={styles.timelineMarker}></div>
-                    <div className={styles.timelineContent}>
-                      <div className={styles.activityHeader}>
-                        <span className={styles.activityType}>New Booking</span>
-                        <span className={styles.activityTime}>5 min ago</span>
-                      </div>
-                      <div className={styles.activityDescription}>John Doe - Case #2024-0156</div>
-                      <div className={styles.activityDetails}>Charge: Theft • Location: Block A</div>
-                    </div>
-                  </div>
-                  <div className={`${styles.timelineItem} ${styles.priorityMedium}`}>
-                    <div className={styles.timelineMarker}></div>
-                    <div className={styles.timelineContent}>
-                      <div className={styles.activityHeader}>
-                        <span className={styles.activityType}>Health Update</span>
-                        <span className={styles.activityTime}>12 min ago</span>
-                      </div>
-                      <div className={styles.activityDescription}>Medical examination completed</div>
-                      <div className={styles.activityDetails}>Patient: Jane Smith • Status: Cleared</div>
-                    </div>
-                  </div>
-                  <div className={`${styles.timelineItem} ${styles.priorityLow}`}>
-                    <div className={styles.timelineMarker}></div>
-                    <div className={styles.timelineContent}>
-                      <div className={styles.activityHeader}>
-                        <span className={styles.activityType}>Release</span>
-                        <span className={styles.activityTime}>25 min ago</span>
-                      </div>
-                      <div className={styles.activityDescription}>Inmate released</div>
-                      <div className={styles.activityDetails}>Case #2024-0142 • Duration: 30 days</div>
-                    </div>
-                  </div>
-                  <div className={`${styles.timelineItem} ${styles.priorityLow}`}>
-                    <div className={styles.timelineMarker}></div>
-                    <div className={styles.timelineContent}>
-                      <div className={styles.activityHeader}>
-                        <span className={styles.activityType}>System Access</span>
-                        <span className={styles.activityTime}>1 hour ago</span>
-                      </div>
-                      <div className={styles.activityDescription}>Officer Martinez logged in</div>
-                      <div className={styles.activityDetails}>Session: Active • Location: Station 3</div>
-                    </div>
-                  </div>
                 </div>
-              </div>
+              </button>
+
+              <button 
+                className={styles.quickAccessCard}
+                onClick={() => navigate('/jo-pdl-cell')}
+              >
+                <div className={styles.cardIcon}>
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M9 3V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M3 9H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M3 15H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <h2 className={styles.cardTitle}>PDL Cell</h2>
+                <p className={styles.cardDescription}>Manage and view cell assignments and occupancy</p>
+                <div className={styles.cardArrow}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+              </button>
             </div>
           </div>
         </main>
       </div>
+
+      {/* Theme Change Confirmation Modal */}
+      {showThemeModal && (
+        <div className={styles.modalOverlay} onClick={cancelThemeChange}>
+          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+              <div className={styles.modalIcon}>
+                {pendingTheme ? (
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="#f59e0b"/>
+                  </svg>
+                ) : (
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                )}
+              </div>
+              <h3>Change Theme</h3>
+            </div>
+            <div className={styles.modalContent}>
+              <p>Are you sure you want to switch to <strong>{pendingTheme ? 'Dark' : 'Light'} Mode</strong>?</p>
+              <p className={styles.modalSubtext}>This will update your theme preference and save it to your account.</p>
+            </div>
+            <div className={styles.modalActions}>
+              <button className={styles.modalBtnCancel} onClick={cancelThemeChange}>
+                Cancel
+              </button>
+              <button className={styles.modalBtnConfirm} onClick={confirmThemeChange}>
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

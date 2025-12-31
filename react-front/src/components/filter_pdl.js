@@ -126,6 +126,7 @@ function FilterPdl() {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [userData, setUserData] = useState(null);
+  const [remarksFilter, setRemarksFilter] = useState('not_archived');
   const [sortColumn, setSortColumn] = useState(null);
   const [sortDirection, setSortDirection] = useState('asc');
   const [showFilterModal, setShowFilterModal] = useState(false);
@@ -190,11 +191,26 @@ function FilterPdl() {
     return age >= 0 ? age : 'N/A';
   };
 
+  // Filtering logic
+  const filteredResults = React.useMemo(() => {
+    switch (remarksFilter) {
+      case 'all':
+        return searchResults;
+      case 'Release':
+      case 'Transfer':
+      case 'Death':
+        return searchResults.filter(r => (r.final_remarks || '').toLowerCase() === remarksFilter.toLowerCase());
+      case 'not_archived':
+      default:
+        return searchResults.filter(r => !r.final_remarks);
+    }
+  }, [searchResults, remarksFilter]);
+
   // Sorting logic
   const sortedResults = React.useMemo(() => {
-    if (!sortColumn) return searchResults;
+    if (!sortColumn) return filteredResults;
 
-    const sorted = [...searchResults].sort((a, b) => {
+    const sorted = [...filteredResults].sort((a, b) => {
       let aValue, bValue;
 
       switch (sortColumn) {
@@ -242,7 +258,7 @@ function FilterPdl() {
     });
 
     return sorted;
-  }, [searchResults, sortColumn, sortDirection]);
+  }, [filteredResults, sortColumn, sortDirection]);
 
   // Handle column header click for sorting
   const handleSort = (column) => {
@@ -1278,7 +1294,21 @@ function FilterPdl() {
               </div>
               <div className={styles.resultsHeaderText}>
                 <h3>Search Results</h3>
-                <p>Showing {sortedResults.length} record(s)</p>
+                <p>Showing {sortedResults.length} of {searchResults.length} record(s)</p>
+              </div>
+              <div style={{ marginLeft: 'auto', minWidth: '220px' }}>
+                <select
+                  className={styles.searchInput}
+                  value={remarksFilter}
+                  onChange={(e) => setRemarksFilter(e.target.value)}
+                  style={{ marginTop: 0 }}
+                >
+                  <option value="not_archived">Not Archived (No Remarks)</option>
+                  <option value="all">All (Archived + Not)</option>
+                  <option value="Release">Release</option>
+                  <option value="Transfer">Transfer</option>
+                  <option value="Death">Death</option>
+                </select>
               </div>
             </div>
             <div className={styles.resultsTableContainer}>

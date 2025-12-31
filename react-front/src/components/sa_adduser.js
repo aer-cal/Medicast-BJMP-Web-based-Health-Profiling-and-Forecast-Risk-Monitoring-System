@@ -8,14 +8,10 @@ function SaAdduser({ onSuccess, onError }) {
     middleName: '',
     lastName: '',
     role: '',
-    email: '',
-    password: '',
-    confirmPassword: ''
+    email: ''
   });
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -58,20 +54,6 @@ function SaAdduser({ onSuccess, onError }) {
       newErrors.email = 'Please enter a valid email address';
     }
 
-    // Password validation
-    if (!formData.password) {
-      newErrors.password = 'Password is required';
-    } else if (formData.password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters';
-    }
-
-    // Confirm password validation
-    if (!formData.confirmPassword) {
-      newErrors.confirmPassword = 'Please confirm your password';
-    } else if (formData.password !== formData.confirmPassword) {
-      newErrors.confirmPassword = 'Passwords do not match';
-    }
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -91,9 +73,7 @@ function SaAdduser({ onSuccess, onError }) {
       middle_name: formData.middleName,
       last_name: formData.lastName,
       user_type: formData.role,
-      email: formData.email,
-      password: formData.password,
-      password_confirmation: formData.confirmPassword
+      email: formData.email
     };
 
     console.log('Sending user data to API:', payload);
@@ -117,9 +97,7 @@ function SaAdduser({ onSuccess, onError }) {
           middleName: '',
           lastName: '',
           role: '',
-          email: '',
-          password: '',
-          confirmPassword: ''
+          email: ''
         });
         
         // Call success callback
@@ -134,8 +112,6 @@ function SaAdduser({ onSuccess, onError }) {
           if (data.errors.last_name) newErrors.lastName = data.errors.last_name[0];
           if (data.errors.role) newErrors.role = data.errors.role[0];
           if (data.errors.email) newErrors.email = data.errors.email[0];
-          if (data.errors.password) newErrors.password = data.errors.password[0];
-          if (data.errors.password_confirmation) newErrors.confirmPassword = data.errors.password_confirmation[0];
           setErrors(newErrors);
         } else {
           if (onError) {
@@ -159,9 +135,7 @@ function SaAdduser({ onSuccess, onError }) {
       middleName: '',
       lastName: '',
       role: '',
-      email: '',
-      password: '',
-      confirmPassword: ''
+      email: ''
     });
     setErrors({});
   };
@@ -308,88 +282,16 @@ function SaAdduser({ onSuccess, onError }) {
                 {errors.email && (
                   <span className={styles.errorMessage}>{errors.email}</span>
                 )}
+                <span className={styles.helperText}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="currentColor"/>
+                  </svg>
+                  A randomly generated password will be sent to this email address
+                </span>
               </div>
 
               <div className={styles.formField}>
                 {/* Empty field for alignment */}
-              </div>
-            </div>
-
-            <div className={styles.formRow}>
-              <div className={styles.formField}>
-                <label htmlFor="password" className={styles.formLabel}>
-                  Password <span className={styles.required}>*</span>
-                </label>
-                <div className={styles.passwordInputContainer}>
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    id="password"
-                    name="password"
-                    value={formData.password}
-                    onChange={handleInputChange}
-                    className={`${styles.formInput} ${errors.password ? styles.error : ''}`}
-                    placeholder="Enter password (min. 6 characters)"
-                  />
-                  <button
-                    type="button"
-                    className={styles.passwordToggle}
-                    onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
-                  >
-                    {showPassword ? (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.88 9.88L14.12 14.12M9.88 9.88C10.1546 9.58525 10.4859 9.34884 10.8538 9.18488C11.2218 9.02091 11.6191 8.93274 12.0219 8.92563C12.4247 8.91853 12.8248 8.99262 13.1984 9.14351C13.5719 9.29439 13.9113 9.51897 14.1962 9.80385C14.4811 10.0887 14.7056 10.4281 14.8565 10.8016C15.0074 11.1752 15.0815 11.5753 15.0744 11.9781C15.0673 12.3809 14.9791 12.7782 14.8151 13.1462C14.6512 13.5141 14.4148 13.8454 14.12 14.12M9.88 9.88L3 3M14.12 14.12L21 21" stroke="currentColor" strokeWidth="1.5"/>
-                        <path d="M9.9 4.24C10.5883 4.0789 11.2931 3.99836 12 4C19 4 23 12 23 12C22.393 13.1356 21.6691 14.2048 20.84 15.19L17.94 17.94C16.2306 19.243 14.1491 19.9649 12 20C5 20 1 12 1 12C2.24389 9.68192 4.23086 7.65663 6.69 6.31L9.9 4.24Z" stroke="currentColor" strokeWidth="1.5"/>
-                      </svg>
-                    ) : (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" strokeWidth="1.5"/>
-                        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5"/>
-                      </svg>
-                    )}
-                  </button>
-                </div>
-                {errors.password && (
-                  <span className={styles.errorMessage}>{errors.password}</span>
-                )}
-              </div>
-
-              <div className={styles.formField}>
-                <label htmlFor="confirmPassword" className={styles.formLabel}>
-                  Confirm Password <span className={styles.required}>*</span>
-                </label>
-                <div className={styles.passwordInputContainer}>
-                  <input
-                    type={showConfirmPassword ? "text" : "password"}
-                    id="confirmPassword"
-                    name="confirmPassword"
-                    value={formData.confirmPassword}
-                    onChange={handleInputChange}
-                    className={`${styles.formInput} ${errors.confirmPassword ? styles.error : ''}`}
-                    placeholder="Confirm your password"
-                  />
-                  <button
-                    type="button"
-                    className={styles.passwordToggle}
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    aria-label={showConfirmPassword ? "Hide password" : "Show password"}
-                  >
-                    {showConfirmPassword ? (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.88 9.88L14.12 14.12M9.88 9.88C10.1546 9.58525 10.4859 9.34884 10.8538 9.18488C11.2218 9.02091 11.6191 8.93274 12.0219 8.92563C12.4247 8.91853 12.8248 8.99262 13.1984 9.14351C13.5719 9.29439 13.9113 9.51897 14.1962 9.80385C14.4811 10.0887 14.7056 10.4281 14.8565 10.8016C15.0074 11.1752 15.0815 11.5753 15.0744 11.9781C15.0673 12.3809 14.9791 12.7782 14.8151 13.1462C14.6512 13.5141 14.4148 13.8454 14.12 14.12M9.88 9.88L3 3M14.12 14.12L21 21" stroke="currentColor" strokeWidth="1.5"/>
-                        <path d="M9.9 4.24C10.5883 4.0789 11.2931 3.99836 12 4C19 4 23 12 23 12C22.393 13.1356 21.6691 14.2048 20.84 15.19L17.94 17.94C16.2306 19.243 14.1491 19.9649 12 20C5 20 1 12 1 12C2.24389 9.68192 4.23086 7.65663 6.69 6.31L9.9 4.24Z" stroke="currentColor" strokeWidth="1.5"/>
-                      </svg>
-                    ) : (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" strokeWidth="1.5"/>
-                        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.5"/>
-                      </svg>
-                    )}
-                  </button>
-                </div>
-                {errors.confirmPassword && (
-                  <span className={styles.errorMessage}>{errors.confirmPassword}</span>
-                )}
               </div>
             </div>
 

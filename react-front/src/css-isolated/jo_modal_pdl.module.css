@@ -724,3 +724,155 @@ body.modal-open {
   background: #78716c;
   transform: translateY(-2px);
 }
+
+/* ===========================
+   LIGHT MODE STYLES
+   =========================== */
+
+/* Light mode for modal overlay and content */
+:global(.lightMode) .jbrModalOverlay {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+:global(.lightMode) .jbrModalContent {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+:global(.lightMode) .jbrModalHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-bottom-color: #e2e8f0;
+}
+
+:global(.lightMode) .jbrModalBody {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+:global(.lightMode) .jbrModalBody::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+
+:global(.lightMode) .jbrModalBody::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+}
+
+:global(.lightMode) .jbrModalBody::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+:global(.lightMode) .jbrFormTitle {
+  color: #3b82f6;
+}
+
+:global(.lightMode) .jbrSection {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+:global(.lightMode) .jbrSection:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  border-color: #cbd5e1;
+}
+
+:global(.lightMode) .jbrSectionTitle {
+  color: #1e293b;
+  border-bottom-color: #e2e8f0;
+}
+
+:global(.lightMode) .jbrSectionTitle svg path {
+  stroke: #3b82f6;
+}
+
+:global(.lightMode) .jbrInteractiveIcon {
+  color: #3b82f6;
+}
+
+:global(.lightMode) .jbrInteractiveIcon svg path {
+  stroke: #3b82f6;
+}
+
+:global(.lightMode) .jbrPhotoSection {
+  background: transparent;
+}
+
+:global(.lightMode) .jbrPhotoContainer {
+  background: transparent;
+}
+
+:global(.lightMode) .jbrPhotoFrame {
+  background: #f8fafc;
+  border-color: #3b82f6;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+:global(.lightMode) .jbrPhotoFrame:hover {
+  border-color: #60a5fa;
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.2);
+}
+
+:global(.lightMode) .jbrPdlPhoto {
+  background: #ffffff;
+}
+
+:global(.lightMode) .jbrPhotoPlaceholder {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+:global(.lightMode) .jbrPhotoLabel {
+  color: #64748b;
+}
+
+:global(.lightMode) .jbrGrid2Col,
+:global(.lightMode) .jbrGrid3Col {
+  gap: 1.5rem;
+}
+
+:global(.lightMode) .jbrFieldGroup label {
+  color: #475569;
+}
+
+:global(.lightMode) .jbrFieldValue {
+  color: #1e293b;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+:global(.lightMode) .jbrGradientText {
+  color: white;
+}
+
+:global(.lightMode) .jbrLoadingContainer {
+  color: #475569;
+}
+
+:global(.lightMode) .jbrLoadingSpinner {
+  border-color: rgba(59, 130, 246, 0.2);
+  border-top-color: #3b82f6;
+}
+
+:global(.lightMode) .jbrPageNavFooter {
+  background: #f8fafc;
+  border-top-color: #e2e8f0;
+}
+
+:global(.lightMode) .jbrNextBtn {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-color: #3b82f6;
+}
+
+:global(.lightMode) .jbrNextBtn:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+}
+
+:global(.lightMode) .jbrBackBtn {
+  background: #64748b;
+  border-color: #64748b;
+}
+
+:global(.lightMode) .jbrBackBtn:hover {
+  background: #475569;
+}

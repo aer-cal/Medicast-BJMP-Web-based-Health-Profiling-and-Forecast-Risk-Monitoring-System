@@ -20,6 +20,12 @@ function PdlHealthRecordSearch() {
   const [remarksFilter, setRemarksFilter] = useState('not_archived');
   const [sortColumn, setSortColumn] = useState(null);
   const [sortDirection, setSortDirection] = useState('asc'); // 'asc' or 'desc'
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const savedTheme = localStorage.getItem('theme');
+    return savedTheme === 'dark';
+  });
+  const [showThemeModal, setShowThemeModal] = useState(false);
+  const [pendingTheme, setPendingTheme] = useState(null);
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -179,6 +185,41 @@ function PdlHealthRecordSearch() {
 
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const toggleDarkMode = (newMode) => {
+    setPendingTheme(newMode);
+    setShowThemeModal(true);
+  };
+
+  const confirmThemeChange = async () => {
+    try {
+      setIsDarkMode(pendingTheme);
+      localStorage.setItem('theme', pendingTheme ? 'dark' : 'light');
+
+      if (userData && userData.id) {
+        await fetch(`${API_BASE_URL}/api/update-theme`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            user_id: userData.id,
+            is_darkmode: pendingTheme ? 1 : 0
+          })
+        });
+      }
+    } catch (error) {
+      console.error('Error updating theme:', error);
+    } finally {
+      setShowThemeModal(false);
+      setPendingTheme(null);
+    }
+  };
+
+  const cancelThemeChange = () => {
+    setShowThemeModal(false);
+    setPendingTheme(null);
   };
 
   const handleLogout = () => {
@@ -521,7 +562,7 @@ function PdlHealthRecordSearch() {
   };
 
   return (
-    <div className={pdlSearchStyles.systemApp}>
+    <div className={`${pdlSearchStyles.systemApp} ${isDarkMode ? pdlSearchStyles.darkMode : pdlSearchStyles.lightMode}`}>
       {/* System Header */}
       <header className={pdlSearchStyles.systemHeader}>
         <div className={pdlSearchStyles.headerLeft}>
@@ -560,6 +601,19 @@ function PdlHealthRecordSearch() {
                     </div>
                   </div>
                 </div>
+                <div className={pdlSearchStyles.dropdownDivider}></div>
+                <button className={pdlSearchStyles.dropdownItem} onClick={() => toggleDarkMode(!isDarkMode)}>
+                  {isDarkMode ? (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  ) : (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+                    </svg>
+                  )}
+                  {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                </button>
                 <div className={pdlSearchStyles.dropdownDivider}></div>
                 <button className={pdlSearchStyles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -916,7 +970,7 @@ function PdlHealthRecordSearch() {
 
       {/* View Modal */}
       {showViewModal && (
-        <div className={modalStyles.jbrModalOverlay} onClick={closeModal}>
+        <div className={`${modalStyles.jbrModalOverlay} ${!isDarkMode ? 'lightMode' : ''}`} onClick={closeModal}>
           <div className={modalStyles.jbrModalContent} onClick={(e) => e.stopPropagation()}>
             <div className={modalStyles.jbrModalHeader}>
               <div className={modalStyles.jbrHeaderLeft}>
@@ -1088,6 +1142,40 @@ function PdlHealthRecordSearch() {
                       </div>
                 </>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Theme Change Confirmation Modal */}
+      {showThemeModal && (
+        <div className={pdlSearchStyles.modalOverlay} onClick={cancelThemeChange}>
+          <div className={pdlSearchStyles.modal} onClick={(e) => e.stopPropagation()}>
+            <div className={pdlSearchStyles.modalHeader}>
+              <div className={pdlSearchStyles.modalIcon}>
+                {pendingTheme ? (
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="#f59e0b"/>
+                  </svg>
+                ) : (
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                )}
+              </div>
+              <h3>Change Theme</h3>
+            </div>
+            <div className={pdlSearchStyles.modalContent}>
+              <p>Are you sure you want to switch to <strong>{pendingTheme ? 'Dark' : 'Light'} Mode</strong>?</p>
+              <p className={pdlSearchStyles.modalSubtext}>This will update your theme preference and save it to your account.</p>
+            </div>
+            <div className={pdlSearchStyles.modalActions}>
+              <button className={pdlSearchStyles.modalBtnCancel} onClick={cancelThemeChange}>
+                Cancel
+              </button>
+              <button className={pdlSearchStyles.modalBtnConfirm} onClick={confirmThemeChange}>
+                Confirm
+              </button>
             </div>
           </div>
         </div>

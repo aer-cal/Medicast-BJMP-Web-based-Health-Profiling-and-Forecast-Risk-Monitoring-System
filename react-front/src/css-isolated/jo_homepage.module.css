@@ -501,381 +501,133 @@
   z-index: 1;
 }
 
-/* Analytics Grid - WITHOUT KPI CARDS */
-.analyticsGrid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 1.5rem;
-  grid-auto-rows: minmax(380px, auto);
+/* Welcome Section */
+.welcomeSection {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
 }
 
-.analyticsCard {
-  background: rgba(30, 41, 59, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  padding: 1.5rem;
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
+.welcomeTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  position: relative;
+  z-index: 3;
+}
+
+.welcomeSubtitle {
+  font-size: 1rem;
+  color: #94a3b8;
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 3;
+}
+
+/* Quick Access Grid */
+.quickAccessGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  position: relative;
+  z-index: 3;
+}
+
+.quickAccessCard {
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  min-height: 380px;
-  max-height: 420px;
-}
-
-.analyticsCard:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: 
-    0 12px 40px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  transform: translateY(-4px);
-  background: rgba(30, 41, 59, 0.2);
-}
-
-.analyticsCard.mediumChart { grid-column: span 4; }
-.analyticsCard.activityTimeline { grid-column: span 4; }
-
-.cardHeader {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.quickAccessCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(8, 145, 178, 0.05));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.quickAccessCard:hover::before {
+  opacity: 1;
+}
+
+.quickAccessCard:hover {
+  transform: translateY(-8px);
+  border-color: rgba(6, 182, 212, 0.5);
+  box-shadow: 0 12px 24px rgba(6, 182, 212, 0.3);
+}
+
+.cardIcon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #0096ff, #0070ff);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  color: white;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.quickAccessCard:hover .cardIcon {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 8px 16px rgba(6, 182, 212, 0.4);
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.cardDescription {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  line-height: 1.5;
   margin-bottom: 1.5rem;
   position: relative;
   z-index: 1;
 }
 
-.cardHeader h3 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin: 0 0 0.25rem 0;
-}
-
-.chartSubtitle {
-  font-size: 0.875rem;
-  color: #94a3b8;
-  margin: 0;
-}
-
-.chartContainer {
-  height: 280px;
-  position: relative;
-  overflow: hidden;
-}
-
-.chartContainer.medium {
-  height: 260px;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Demographics Chart */
-.demographicsChart {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  height: 100%;
-  min-height: 260px;
-  max-height: 280px;
-  overflow: hidden;
-}
-
-.ageDistribution {
-  flex: 1;
-  min-height: 120px;
-  max-height: 140px;
-}
-
-.ageBars {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.ageBar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.barInfo {
-  display: flex;
-  flex-direction: column;
-  min-width: 60px;
-}
-
-.ageLabel {
-  font-size: 0.75rem;
-  color: #94a3b8;
-  font-weight: 500;
-}
-
-.ageValue {
-  font-size: 1rem;
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.barContainer {
-  flex: 1;
-  height: 18px;
-  background: rgba(75, 85, 99, 0.3);
-  border-radius: 9px;
-  overflow: hidden;
-  position: relative;
-}
-
-.barFill {
-  height: 100%;
-  border-radius: 12px;
-  transition: width 0.8s ease;
-}
-
-.barFill.age1825 { background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
-.barFill.age2635 { background: linear-gradient(90deg, #10b981, #059669); }
-.barFill.age3645 { background: linear-gradient(90deg, #f59e0b, #d97706); }
-.barFill.age46Plus { background: linear-gradient(90deg, #ef4444, #dc2626); }
-
-.barPercentage {
-  min-width: 50px;
-  text-align: right;
-  font-size: 0.75rem;
-  color: #94a3b8;
-  font-weight: 600;
-}
-
-.genderDistribution {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 100px;
-  max-height: none;
-}
-
-.genderVisual {
-  display: flex;
-  justify-content: center;
-  margin-top: 0.25rem;
-  margin-bottom: 1rem;
-}
-
-.genderArc {
-  position: relative;
-  width: 90px;
-  height: 90px;
-}
-
-.arcSegment {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-}
-
-.arcSegment.male {
-  background: conic-gradient(#3b82f6 0% 78%, transparent 78% 100%);
-}
-
-.arcSegment.female {
-  background: conic-gradient(transparent 0% 78%, #ef4444 78% 100%);
-}
-
-.arcLabel {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  color: #ffffff;
-  font-size: 0.625rem;
-  font-weight: 600;
-}
-
-.genderCount {
-  display: block;
-  font-size: 1rem;
-  margin-bottom: 0.125rem;
-}
-
-.genderType {
-  display: block;
-  color: #94a3b8;
-  margin-bottom: 0.125rem;
-  font-size: 0.75rem;
-}
-
-.genderPercent {
-  display: block;
-  font-size: 0.75rem;
-}
-
-.genderStats {
-  margin-top: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.genderStats .statItem {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.375rem 0;
-  border-bottom: 1px solid rgba(59, 130, 246, 0.1);
-}
-
-.genderStats .statItem:last-child {
-  border-bottom: none;
-  margin-top: 0.25rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(59, 130, 246, 0.2);
-}
-
-.genderStats .statLabel {
-  font-size: 0.75rem;
-  color: #94a3b8;
-  font-weight: 500;
-}
-
-.genderStats .statValue {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.genderStats .statValue.male {
-  color: #3b82f6;
-}
-
-.genderStats .statValue.female {
-  color: #ef4444;
-}
-
-.genderStats .statValue.total {
-  color: #10b981;
-  font-size: 1rem;
-}
-
-/* Activity Timeline */
-.autoRefresh {
-  background: rgba(16, 185, 129, 0.2);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  border-radius: 8px;
-  padding: 0.5rem 1rem;
-  color: #10b981;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
+.cardArrow {
+  color: #06b6d4;
+  margin-top: auto;
   transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.autoRefresh:hover {
-  background: rgba(16, 185, 129, 0.3);
-}
-
-.timelineContainer {
-  max-height: 400px;
-  overflow-y: auto;
-}
-
-.timelineItems {
   position: relative;
+  z-index: 1;
 }
 
-.timelineItems::before {
-  content: '';
-  position: absolute;
-  left: 20px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, #3b82f6, #06b6d4, #10b981);
-}
-
-.timelineItem {
-  position: relative;
-  padding-left: 60px;
-  margin-bottom: 2rem;
-}
-
-.timelineMarker {
-  position: absolute;
-  left: 12px;
-  top: 8px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 3px solid rgba(30, 41, 59, 1);
-  z-index: 2;
-}
-
-.timelineItem.priorityHigh .timelineMarker {
-  background: #ef4444;
-  box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
-}
-
-.timelineItem.priorityMedium .timelineMarker {
-  background: #f59e0b;
-  box-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
-}
-
-.timelineItem.priorityLow .timelineMarker {
-  background: #10b981;
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
-}
-
-.timelineContent {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(75, 85, 99, 0.3);
-  border-radius: 12px;
-  padding: 1rem;
-  transition: all 0.3s ease;
-}
-
-.timelineItem:hover .timelineContent {
-  background: rgba(6, 182, 212, 0.1);
-  border-color: rgba(6, 182, 212, 0.3);
-}
-
-.activityHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.5rem;
-}
-
-.activityType {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.activityTime {
-  font-size: 0.75rem;
-  color: #6b7280;
-}
-
-.activityDescription {
-  font-size: 0.875rem;
-  color: #e2e8f0;
-  margin-bottom: 0.25rem;
-}
-
-.activityDetails {
-  font-size: 0.75rem;
-  color: #94a3b8;
+.quickAccessCard:hover .cardArrow {
+  transform: translateX(5px);
 }
 
 /* Responsive Design for Analytics Dashboard */
 @media (max-width: 1200px) {
-  .analyticsCard.mediumChart { grid-column: span 6; }
-  .analyticsCard.activityTimeline { grid-column: span 6; }
   
   .headerContent {
     flex-direction: column;
@@ -887,4 +639,368 @@
     width: 100%;
     justify-content: flex-end;
   }
+  
+  .quickAccessGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .welcomeSection {
+    padding: 2rem 1rem;
+  }
+  
+  .welcomeTitle {
+    font-size: 1.5rem;
+  }
+  
+  .quickAccessCard {
+    padding: 1.5rem;
+  }
+}
+
+/* Light Mode Styles */
+.systemApp.lightMode {
+  background: #ffffff;
+}
+
+.systemApp.lightMode::before {
+  background: 
+    radial-gradient(ellipse 800px 600px at 10% 20%, rgba(135, 206, 250, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 800px at 90% 80%, rgba(155, 215, 251, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 1000px 400px at 50% 10%, rgba(193, 233, 252, 0.2) 0%, transparent 70%);
+}
+
+.systemApp.lightMode::after {
+  background: 
+    radial-gradient(ellipse 1200px 300px at 30% 0%, rgba(135, 206, 250, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 800px 200px at 70% 100%, rgba(155, 215, 251, 0.12) 0%, transparent 70%);
+}
+
+.systemApp.lightMode .systemHeader {
+  background: #ffffff;
+  border-bottom: 1px solid #87CEFA;
+}
+
+.systemApp.lightMode .systemHeader::before {
+  background: linear-gradient(90deg, transparent, rgba(135, 206, 250, 0.1), transparent);
+}
+
+.systemApp.lightMode .systemTitle h1 {
+  color: #0c4a6e;
+}
+
+.systemApp.lightMode .systemTitle p {
+  color: #0369a1;
+}
+
+.systemApp.lightMode .systemTime {
+  color: #0c4a6e;
+}
+
+.systemApp.lightMode .systemUser {
+  color: #0369a1;
+}
+
+.systemApp.lightMode .profileIcon {
+  background: rgba(135, 206, 250, 0.2);
+  color: #0369a1;
+  border: 2px solid rgba(135, 206, 250, 0.3);
+}
+
+.systemApp.lightMode .profileIcon:hover {
+  background: rgba(135, 206, 250, 0.3);
+  border-color: #87CEFA;
+}
+
+.systemApp.lightMode .profileDropdown {
+  background: #ffffff;
+  border: 1px solid #C1E9FC;
+  box-shadow: 0 10px 40px rgba(135, 206, 250, 0.3);
+}
+
+.systemApp.lightMode .dropdownHeader {
+  border-bottom: 1px solid #D9F2FE;
+}
+
+.systemApp.lightMode .userName {
+  color: #0c4a6e;
+}
+
+.systemApp.lightMode .userRole {
+  color: #0369a1;
+}
+
+.systemApp.lightMode .dropdownDivider {
+  background: rgba(135, 206, 250, 0.2);
+}
+
+.systemApp.lightMode .dropdownItem {
+  color: #0c4a6e;
+}
+
+.systemApp.lightMode .dropdownItem:hover {
+  background: #EDFBFF;
+  color: #0369a1;
+}
+
+.systemApp.lightMode .dropdownItem svg {
+  color: #0369a1;
+}
+
+.systemApp.lightMode .dropdownItem:hover svg {
+  color: #87CEFA;
+}
+
+.systemApp.lightMode .sidebar {
+  background: #ffffff;
+  border-right: 1px solid #87CEFA;
+}
+
+.systemApp.lightMode .sidebarTitle {
+  color: #0369a1;
+}
+
+.systemApp.lightMode .sidebarLink {
+  color: #075985;
+}
+
+.systemApp.lightMode .sidebarLink:hover:not(.active) {
+  background: rgba(135, 206, 250, 0.15);
+  color: #0369a1;
+}
+
+.systemApp.lightMode .sidebarLink.active {
+  background: rgba(135, 206, 250, 0.25);
+  color: #0369a1;
+  box-shadow: 0 4px 20px rgba(135, 206, 250, 0.4);
+}
+
+.systemApp.lightMode .sidebarLink.active::before {
+  background: #87CEFA;
+}
+
+.systemApp.lightMode .sidebarIcon {
+  color: #3b82f6;
+  filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.6));
+}
+
+.systemApp.lightMode .mainContent {
+  background: #EDFBFF;
+}
+
+.systemApp.lightMode .contentHeader {
+  background: #ffffff;
+  border-left: 4px solid #87CEFA;
+  border: 1px solid #C1E9FC;
+}
+
+.systemApp.lightMode .pageTitle {
+  color: #0c4a6e;
+}
+
+.systemApp.lightMode .pageSubtitle {
+  color: #0369a1;
+}
+
+.systemApp.lightMode .welcomeTitle {
+  color: #0c4a6e;
+}
+
+.systemApp.lightMode .welcomeSubtitle {
+  color: #0369a1;
+}
+
+.systemApp.lightMode .quickAccessCard {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(135, 206, 250, 0.3);
+}
+
+.systemApp.lightMode .quickAccessCard::before {
+  background: linear-gradient(135deg, rgba(135, 206, 250, 0.1), rgba(155, 215, 251, 0.05));
+}
+
+.systemApp.lightMode .quickAccessCard:hover {
+  border-color: rgba(135, 206, 250, 0.5);
+  box-shadow: 0 12px 24px rgba(135, 206, 250, 0.3);
+}
+
+.systemApp.lightMode .cardIcon {
+  background: linear-gradient(135deg, #87CEFA, #0284c7);
+}
+
+.systemApp.lightMode .quickAccessCard:hover .cardIcon {
+  box-shadow: 0 8px 16px rgba(135, 206, 250, 0.4);
+}
+
+.systemApp.lightMode .cardTitle {
+  color: #0c4a6e;
+}
+
+.systemApp.lightMode .cardDescription {
+  color: #0369a1;
+}
+
+.systemApp.lightMode .cardArrow {
+  color: #87CEFA;
+}
+
+/* Theme Change Confirmation Modal */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal {
+  background: rgba(30, 41, 59, 0.98);
+  border-radius: 1.5rem;
+  padding: 0;
+  max-width: 450px;
+  width: 90%;
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(59, 130, 246, 0.1);
+  animation: scaleIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modalHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.modalIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modalIcon svg {
+  display: block;
+}
+
+.modalHeader h3 {
+  color: white;
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.modalContent {
+  padding: 2rem;
+}
+
+.modalContent p {
+  color: #cbd5e1;
+  font-size: 1rem;
+  margin: 0 0 1rem 0;
+  line-height: 1.6;
+}
+
+.modalContent strong {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.modalSubtext {
+  color: #94a3b8 !important;
+  font-size: 0.875rem !important;
+  margin: 0 !important;
+}
+
+.modalActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding: 1.5rem 2rem;
+  background: rgba(15, 23, 42, 0.6);
+  border-top: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.modalBtnCancel,
+.modalBtnConfirm {
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.modalBtnCancel {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: white;
+}
+
+.modalBtnCancel:hover {
+  background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.modalBtnConfirm {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+}
+
+.modalBtnConfirm:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+/* Light mode modal styles */
+.systemApp.lightMode .modal {
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+}
+
+.systemApp.lightMode .modalContent p {
+  color: #374151;
+}
+
+.systemApp.lightMode .modalSubtext {
+  color: #6b7280 !important;
+}
+
+.systemApp.lightMode .modalActions {
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
 }

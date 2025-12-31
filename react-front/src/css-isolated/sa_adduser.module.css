@@ -198,6 +198,22 @@
   gap: 0.25rem;
 }
 
+/* Helper Text */
+.helperText {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-style: italic;
+}
+
+.helperText svg {
+  flex-shrink: 0;
+  color: #60a5fa;
+}
+
 /* Error Alert */
 .errorAlert {
   background: rgba(239, 68, 68, 0.1);

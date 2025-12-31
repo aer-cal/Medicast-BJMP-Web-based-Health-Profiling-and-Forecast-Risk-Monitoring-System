@@ -15,7 +15,9 @@ use App\Models\Otp;
 use App\Models\OtpForgotPass;
 use App\Mail\OtpMail;
 use App\Mail\OtpPasswordResetMail;
+use App\Mail\PasswordMail;
 use Exception;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -28,15 +30,13 @@ class AuthController extends Controller
             // Log incoming request
             Log::info('Registration attempt:', $request->all());
 
-            // Validate the request
+            // Validate the request - remove password fields
             $validator = Validator::make($request->all(), [
                 'first_name' => 'required|string|max:255',
                 'middle_name' => 'nullable|string|max:255',
                 'last_name' => 'required|string|max:255',
                 'user_type' => 'required|string|max:100',
                 'email' => 'required|string|email|max:255|unique:account,email',
-                'password' => 'required|string|min:6',
-                'password_confirmation' => 'required|string|same:password'
             ]);
 
             if ($validator->fails()) {
@@ -56,6 +56,9 @@ class AuthController extends Controller
                 ], 409);
             }
 
+            // Generate random 8-character password
+            $randomPassword = $this->generateRandomPassword(8);
+
             // Get table column names to debug
             $columns = DB::select("SHOW COLUMNS FROM account");
             Log::info('Account table columns:', ['columns' => $columns]);
@@ -68,7 +71,7 @@ class AuthController extends Controller
                 'last_name' => $request->last_name,
                 'user_type' => $request->user_type,
                 'email' => $request->email,
-                'password' => Hash::make($request->password),
+                'password' => Hash::make($randomPassword),
                 'created_at' => $currentTimestamp,
                 'updated_at' => $currentTimestamp,
             ];
@@ -88,10 +91,16 @@ class AuthController extends Controller
             // Fetch the created account using raw query to avoid model issues
             $account = DB::table('account')->where('id', $userId)->first();
 
+            // Send password via email
+            $userName = trim($account->first_name . ' ' . ($account->middle_name ?? '') . ' ' . $account->last_name);
+            Mail::to($account->email)->send(new PasswordMail($randomPassword, $userName));
+
+            Log::info('Password email sent to:', ['email' => $account->email]);
+
             // Return success response
             return response()->json([
                 'success' => true,
-                'message' => 'User registered successfully',
+                'message' => 'User registered successfully. Password has been sent to the email address.',
                 'data' => [
                     'id' => $account->id,
                     'first_name' => $account->first_name,
@@ -99,7 +108,7 @@ class AuthController extends Controller
                     'last_name' => $account->last_name,
                     'email' => $account->email,
                     'user_type' => $account->user_type,
-                    'full_name' => trim($account->first_name . ' ' . ($account->middle_name ?? '') . ' ' . $account->last_name),
+                    'full_name' => $userName,
                     'created_at' => $account->created_at ?? now()
                 ]
             ], 201);
@@ -122,6 +131,22 @@ class AuthController extends Controller
                 ]
             ], 500);
         }
+    }
+
+    /**
+     * Generate a random password with specified length
+     */
+    private function generateRandomPassword($length = 8)
+    {
+        $characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        $password = '';
+        $max = strlen($characters) - 1;
+        
+        for ($i = 0; $i < $length; $i++) {
+            $password .= $characters[random_int(0, $max)];
+        }
+        
+        return $password;
     }
 
     /**
