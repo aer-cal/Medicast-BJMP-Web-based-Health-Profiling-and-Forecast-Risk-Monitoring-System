@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ReactDOM from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import { FaUserMd } from 'react-icons/fa';
@@ -22,6 +23,12 @@ function PdlHealthRecordSearch() {
   const [remarksFilter, setRemarksFilter] = useState('not_archived');
   const [sortColumn, setSortColumn] = useState(null);
   const [sortDirection, setSortDirection] = useState('asc'); // 'asc' or 'desc'
+  const [isDarkMode, setIsDarkMode] = React.useState(() => {
+    const savedTheme = localStorage.getItem('theme');
+    return savedTheme === 'dark' || savedTheme === null;
+  });
+  const [showThemeModal, setShowThemeModal] = React.useState(false);
+  const [pendingTheme, setPendingTheme] = React.useState(null);
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -187,6 +194,49 @@ function PdlHealthRecordSearch() {
     localStorage.clear();
     sessionStorage.clear();
     navigate('/login');
+  };
+
+  const toggleDarkMode = () => {
+    const newTheme = isDarkMode ? 'light' : 'dark';
+    setPendingTheme(newTheme);
+    setShowThemeModal(true);
+  };
+
+  const confirmThemeChange = async () => {
+    const newDarkMode = pendingTheme === 'dark';
+    setIsDarkMode(newDarkMode);
+    localStorage.setItem('theme', pendingTheme);
+    
+    try {
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        const user = JSON.parse(storedUser);
+        const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            user_id: user.user_id,
+            is_darkmode: newDarkMode ? 1 : 0
+          })
+        });
+
+        if (!response.ok) {
+          console.error('Failed to update theme in database');
+        }
+      }
+    } catch (error) {
+      console.error('Error updating theme:', error);
+    }
+
+    setShowThemeModal(false);
+    setPendingTheme(null);
+  };
+
+  const cancelThemeChange = () => {
+    setShowThemeModal(false);
+    setPendingTheme(null);
   };
 
   const formatDate = (date) => {
@@ -1080,7 +1130,7 @@ function PdlHealthRecordSearch() {
   };
 
   return (
-    <div className={pdlSearchStyles.systemApp}>
+    <div className={`${pdlSearchStyles.systemApp} ${isDarkMode ? '' : pdlSearchStyles.lightMode}`}>
       {/* System Header */}
       <header className={pdlSearchStyles.systemHeader}>
         <div className={pdlSearchStyles.headerLeft}>
@@ -1119,6 +1169,17 @@ function PdlHealthRecordSearch() {
                     </div>
                   </div>
                 </div>
+                <div className={pdlSearchStyles.dropdownDivider}></div>
+                <button className={pdlSearchStyles.dropdownItem} onClick={toggleDarkMode}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    {isDarkMode ? (
+                      <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    ) : (
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    )}
+                  </svg>
+                  {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                </button>
                 <div className={pdlSearchStyles.dropdownDivider}></div>
                 <button className={pdlSearchStyles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1475,7 +1536,7 @@ function PdlHealthRecordSearch() {
 
       {/* View Modal */}
       {showViewModal && (
-        <div className={modalStyles.jbrModalOverlay} onClick={closeModal}>
+        <div className={`${modalStyles.jbrModalOverlay} ${isDarkMode ? '' : modalStyles.lightMode}`} onClick={closeModal}>
           <div className={modalStyles.jbrModalContent} onClick={(e) => e.stopPropagation()}>
             <div className={modalStyles.jbrModalHeader}>
               <div className={modalStyles.jbrHeaderLeft}>
@@ -1879,35 +1940,35 @@ function PdlHealthRecordSearch() {
                           </div>
                         </div>
                         
-                        <h5 style={{marginTop: '2rem', marginBottom: '1rem', color: '#cbd5e1', fontSize: '1rem', fontWeight: '600'}}>Drug Use Details</h5>
+                        <h5 className={modalStyles.jbrSubsectionTitle}>Drug Use Details</h5>
                         <div className={modalStyles.jbrTable}>
-                          <table style={{width: '100%', borderCollapse: 'collapse'}}>
+                          <table>
                             <thead>
                               <tr>
-                                <th style={{padding: '1rem', background: 'rgba(51, 65, 85, 0.8)', color: '#cbd5e1', fontWeight: '600', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.3)'}}>Type</th>
-                                <th style={{padding: '1rem', background: 'rgba(51, 65, 85, 0.8)', color: '#cbd5e1', fontWeight: '600', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.3)'}}>Drug</th>
-                                <th style={{padding: '1rem', background: 'rgba(51, 65, 85, 0.8)', color: '#cbd5e1', fontWeight: '600', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.3)'}}>Frequency</th>
-                                <th style={{padding: '1rem', background: 'rgba(51, 65, 85, 0.8)', color: '#cbd5e1', fontWeight: '600', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.3)'}}>Last Intake</th>
+                                <th className={modalStyles.jbrTableHeader}>Type</th>
+                                <th className={modalStyles.jbrTableHeader}>Drug</th>
+                                <th className={modalStyles.jbrTableHeader}>Frequency</th>
+                                <th className={modalStyles.jbrTableHeader}>Last Intake</th>
                               </tr>
                             </thead>
                             <tbody>
-                              <tr>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>Primary</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.primary_use || 'N/A'}</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.pri_frequency || 'N/A'}</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.pri_last_intake || 'N/A'}</td>
+                              <tr className={modalStyles.jbrTableRow}>
+                                <td className={modalStyles.jbrTableCell}>Primary</td>
+                                <td className={modalStyles.jbrTableCell}>{selectedRecord.hr_a_drugs_history?.primary_use || 'N/A'}</td>
+                                <td className={modalStyles.jbrTableCell}>{selectedRecord.hr_a_drugs_history?.pri_frequency || 'N/A'}</td>
+                                <td className={modalStyles.jbrTableCell}>{selectedRecord.hr_a_drugs_history?.pri_last_intake || 'N/A'}</td>
                               </tr>
-                              <tr>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>Secondary</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.secondary_use || 'N/A'}</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.sec_frequency || 'N/A'}</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center', borderBottom: '1px solid rgba(71, 85, 105, 0.2)'}}>{selectedRecord.hr_a_drugs_history?.sec_last_intake || 'N/A'}</td>
+                              <tr className={modalStyles.jbrTableRow}>
+                                <td className={modalStyles.jbrTableCell}>Secondary</td>
+                                <td className={modalStyles.jbrTableCell}>{selectedRecord.hr_a_drugs_history?.secondary_use || 'N/A'}</td>
+                                <td className={modalStyles.jbrTableCell}>{selectedRecord.hr_a_drugs_history?.sec_frequency || 'N/A'}</td>
+                                <td className={modalStyles.jbrTableCell}>{selectedRecord.hr_a_drugs_history?.sec_last_intake || 'N/A'}</td>
                               </tr>
-                              <tr>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>Other</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.hr_a_drugs_history?.other_use || 'N/A'}</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.hr_a_drugs_history?.oth_frequency || 'N/A'}</td>
-                                <td style={{padding: '1rem', color: '#e2e8f0', textAlign: 'center'}}>{selectedRecord.hr_a_drugs_history?.oth_last_intake || 'N/A'}</td>
+                              <tr className={modalStyles.jbrTableRow}>
+                                <td className={modalStyles.jbrTableCell}>Other</td>
+                                <td className={modalStyles.jbrTableCell}>{selectedRecord.hr_a_drugs_history?.other_use || 'N/A'}</td>
+                                <td className={modalStyles.jbrTableCell}>{selectedRecord.hr_a_drugs_history?.oth_frequency || 'N/A'}</td>
+                                <td className={modalStyles.jbrTableCell}>{selectedRecord.hr_a_drugs_history?.oth_last_intake || 'N/A'}</td>
                               </tr>
                             </tbody>
                           </table>
@@ -1974,7 +2035,7 @@ function PdlHealthRecordSearch() {
                           </div>
                         </div>
 
-                        <h5 style={{marginTop: '2rem', marginBottom: '1rem', color: '#cbd5e1', fontSize: '1rem', fontWeight: '600'}}>Physical Examination Findings</h5>
+                        <h5 className={modalStyles.jbrSubsectionTitle}>Physical Examination Findings</h5>
                         <div className={modalStyles.jbrGrid}>
                           <div className={modalStyles.jbrFieldGroup}>
                             <label>General Appearance</label>
@@ -2514,6 +2575,43 @@ function PdlHealthRecordSearch() {
       )}
 
       </div>
+
+      {/* Theme Confirmation Modal */}
+      {showThemeModal && ReactDOM.createPortal(
+        <div className={pdlSearchStyles.modalOverlay}>
+          <div className={pdlSearchStyles.themeModal}>
+            <div className={pdlSearchStyles.themeModalHeader}>
+              <div className={pdlSearchStyles.themeModalIcon}>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  {pendingTheme === 'light' ? (
+                    <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  ) : (
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  )}
+                </svg>
+              </div>
+              <h3>Change Theme</h3>
+            </div>
+            <div className={pdlSearchStyles.themeModalContent}>
+              <p className={pdlSearchStyles.themeModalText}>
+                Are you sure you want to switch to {pendingTheme === 'dark' ? 'Dark' : 'Light'} Mode?
+              </p>
+              <div className={pdlSearchStyles.themeModalActions}>
+                <button className={pdlSearchStyles.cancelButton} onClick={cancelThemeChange}>
+                  Cancel
+                </button>
+                <button className={pdlSearchStyles.confirmButton} onClick={confirmThemeChange}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Confirm
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   );
 }

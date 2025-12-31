@@ -1197,7 +1197,7 @@
   font-weight: 500;
   cursor: pointer;
   appearance: none;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 1.25rem;
@@ -2211,4 +2211,644 @@
   .cardContent {
     padding: 1rem;
   }
+}
+
+/* Light Mode Styles */
+.systemApp.lightMode {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #dbeafe 100%);
+}
+
+.systemApp.lightMode::before {
+  background: radial-gradient(circle at 30% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
+}
+
+/* Header */
+.systemApp.lightMode .systemHeader {
+  background: #ffffff;
+  border-bottom: 1px solid #87CEFA;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.systemApp.lightMode .systemTitle h1 {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .systemTitle p {
+  color: #64748b;
+}
+
+.systemApp.lightMode .systemTime {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .systemUser {
+  color: #64748b;
+}
+
+.systemApp.lightMode .profileIcon {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .profileIcon:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #3b82f6;
+}
+
+.systemApp.lightMode .profileDropdown {
+  background: #ffffff;
+  border: 1px solid #87CEFA;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.systemApp.lightMode .dropdownHeader {
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.systemApp.lightMode .userName {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .userRole {
+  color: #64748b;
+}
+
+.systemApp.lightMode .dropdownDivider {
+  background: #e2e8f0;
+}
+
+.systemApp.lightMode .dropdownItem {
+  color: #334155;
+}
+
+.systemApp.lightMode .dropdownItem:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+/* Page Header */
+.systemApp.lightMode .jbrSearchPage {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #dbeafe 100%);
+}
+
+.systemApp.lightMode .jbrSearchPage::before {
+  background: radial-gradient(circle at 30% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
+}
+
+.systemApp.lightMode .jbrBackBtn {
+  background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+}
+
+.systemApp.lightMode .jbrBackBtn:hover {
+  background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%);
+  box-shadow: 0 15px 40px rgba(59, 130, 246, 0.35);
+}
+
+.systemApp.lightMode .jbrTitle {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Search Card */
+.systemApp.lightMode .searchCard {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #87CEFA;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), 0 8px 25px rgba(59, 130, 246, 0.08);
+}
+
+.systemApp.lightMode .searchCard:hover {
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15), 0 15px 35px rgba(59, 130, 246, 0.12);
+}
+
+.systemApp.lightMode .inputIcon {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .inputGroup:hover .inputIcon {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.systemApp.lightMode .inputLabel {
+  color: #475569;
+}
+
+.systemApp.lightMode .searchInput {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  color: #1e293b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.systemApp.lightMode .searchInput:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15), 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: #ffffff;
+}
+
+.systemApp.lightMode .searchInput:hover:not(:focus) {
+  border-color: rgba(148, 163, 184, 0.6);
+  box-shadow: 0 3px 12px rgba(59, 130, 246, 0.08);
+}
+
+.systemApp.lightMode .searchInput::placeholder {
+  color: #94a3b8;
+}
+
+.systemApp.lightMode .searchActions {
+  border-top: 1px solid #e2e8f0;
+}
+
+.systemApp.lightMode .clearButton {
+  background: rgba(148, 163, 184, 0.2);
+  color: #475569;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.systemApp.lightMode .clearButton:hover {
+  background: rgba(148, 163, 184, 0.3);
+  border-color: #94a3b8;
+}
+
+/* Results Section */
+.systemApp.lightMode .resultsHeader {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #87CEFA;
+}
+
+.systemApp.lightMode .resultsHeaderIcon {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .resultsHeaderText h3 {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .resultsHeaderText p {
+  color: #64748b;
+}
+
+.systemApp.lightMode .resultsTableContainer {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #87CEFA;
+}
+
+.systemApp.lightMode .tableHeader {
+  background: rgba(248, 250, 252, 0.9);
+  color: #475569;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.systemApp.lightMode .tableHeader:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.systemApp.lightMode .tableRow {
+  background: rgba(255, 255, 255, 0.4);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.systemApp.lightMode .tableRow:hover {
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.systemApp.lightMode .tableCell {
+  color: #334155;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.systemApp.lightMode .cellText {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .patientAvatar {
+  background: rgba(59, 130, 246, 0.1);
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .tableRow:hover .patientAvatar {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.systemApp.lightMode .cellBadgeAssigned {
+  background: rgba(34, 197, 94, 0.1);
+  color: #16a34a;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.systemApp.lightMode .cellBadgeUnassigned {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.systemApp.lightMode .viewButton {
+  background: rgba(96, 165, 250, 0.1);
+  color: #3b82f6;
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+.systemApp.lightMode .viewButton:hover {
+  background: rgba(96, 165, 250, 0.2);
+  border-color: rgba(96, 165, 250, 0.5);
+}
+
+.systemApp.lightMode .deleteButton {
+  background: rgba(248, 113, 113, 0.1);
+  color: #dc2626;
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+.systemApp.lightMode .deleteButton:hover {
+  background: rgba(248, 113, 113, 0.2);
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+/* Empty/Loading States */
+.systemApp.lightMode .loadingState,
+.systemApp.lightMode .emptyState {
+  color: #64748b;
+}
+
+.systemApp.lightMode .loadingSpinner {
+  border-color: rgba(59, 130, 246, 0.2);
+  border-top-color: #3b82f6;
+}
+
+.systemApp.lightMode .emptyState h4 {
+  color: #475569;
+}
+
+.systemApp.lightMode .emptyState p {
+  color: #64748b;
+}
+
+/* Modals */
+.systemApp.lightMode .modalContent,
+.systemApp.lightMode .deleteModal,
+.systemApp.lightMode .modal {
+  background: #ffffff;
+  border: 1px solid #87CEFA;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.systemApp.lightMode .modalBody,
+.systemApp.lightMode .deleteModalBody {
+  color: #475569;
+}
+
+.systemApp.lightMode .detailItem {
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid #e2e8f0;
+}
+
+.systemApp.lightMode .detailItem label {
+  color: #475569;
+}
+
+.systemApp.lightMode .detailItem span {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .recordInfo {
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid #e2e8f0;
+}
+
+.systemApp.lightMode .modalField label {
+  color: #475569;
+}
+
+.systemApp.lightMode .modalField select,
+.systemApp.lightMode .modalField input {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  color: #1e293b;
+}
+
+.systemApp.lightMode .modalField select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.25rem;
+}
+
+.systemApp.lightMode .modalField select:focus,
+.systemApp.lightMode .modalField input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15), 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: #ffffff;
+}
+
+.systemApp.lightMode .modalField select option {
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.systemApp.lightMode .modalFooter,
+.systemApp.lightMode .deleteModalActions {
+  border-top: 1px solid #e2e8f0;
+  background: rgba(248, 250, 252, 0.5);
+}
+
+.systemApp.lightMode .jbrBtnCancel,
+.systemApp.lightMode .modalBtnGhost {
+  background: rgba(148, 163, 184, 0.2);
+  color: #475569;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.systemApp.lightMode .jbrBtnCancel:hover:not(:disabled),
+.systemApp.lightMode .modalBtnGhost:hover {
+  background: rgba(148, 163, 184, 0.3);
+  border-color: #94a3b8;
+}
+
+/* View Modal */
+.systemApp.lightMode .viewModalContent {
+  background: #ffffff;
+  border: 1px solid #87CEFA;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+}
+
+.systemApp.lightMode .viewModalBody {
+  background: #f8fafc;
+}
+
+.systemApp.lightMode .infoCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.systemApp.lightMode .infoCard:hover {
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.08);
+}
+
+.systemApp.lightMode .cardHeader {
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.systemApp.lightMode .cardHeader h3 {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .cardHeader svg {
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .cardContent {
+  background: #ffffff;
+}
+
+.systemApp.lightMode .medicationCount {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.systemApp.lightMode .infoRow {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.systemApp.lightMode .infoLabel {
+  color: #64748b;
+}
+
+.systemApp.lightMode .infoValue {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .viewModalCellAssigned {
+  background: rgba(34, 197, 94, 0.1);
+  color: #16a34a;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.systemApp.lightMode .viewModalCellUnassigned {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.systemApp.lightMode .medicalLabel {
+  color: #64748b;
+}
+
+.systemApp.lightMode .medicalLabel svg {
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .medicalValue {
+  color: #1e293b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.systemApp.lightMode .medicationCard {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.systemApp.lightMode .medicationCard:hover {
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.08);
+}
+
+.systemApp.lightMode .medicationNumber {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.systemApp.lightMode .medicationName {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .medicationDetailLabel {
+  color: #64748b;
+}
+
+.systemApp.lightMode .medicationDetailValue {
+  color: #334155;
+}
+
+.systemApp.lightMode .medicationDetailItem svg {
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .noMedications {
+  color: #64748b;
+}
+
+.systemApp.lightMode .noMedications p {
+  color: #94a3b8;
+}
+
+.systemApp.lightMode .noMedications svg {
+  color: #cbd5e1;
+}
+
+.systemApp.lightMode .providerInfo {
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid #e2e8f0;
+}
+
+.systemApp.lightMode .providerAvatar {
+  background: rgba(59, 130, 246, 0.1);
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .providerName {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .providerRole {
+  color: #64748b;
+}
+
+/* Theme Modal Styles */
+.themeModal {
+  background: rgba(30, 41, 59, 0.98);
+  border-radius: 1.5rem;
+  padding: 0;
+  max-width: 450px;
+  width: 90%;
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(59, 130, 246, 0.1);
+  animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+
+.themeModalHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.themeModalIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.themeModalIcon svg {
+  display: block;
+}
+
+.themeModalHeader h3 {
+  color: white;
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.themeModalContent {
+  padding: 2rem;
+}
+
+.themeModalContent p {
+  color: #cbd5e1;
+  font-size: 1rem;
+  margin: 0 0 1rem 0;
+  line-height: 1.6;
+}
+
+.themeModalContent strong {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.themeModalSubtext {
+  color: #94a3b8 !important;
+  font-size: 0.875rem !important;
+  margin: 0 !important;
+}
+
+.themeModalActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding: 1.5rem 2rem;
+  background: rgba(15, 23, 42, 0.6);
+  border-top: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.themeModalBtnCancel,
+.themeModalBtnConfirm {
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.themeModalBtnCancel {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: white;
+}
+
+.themeModalBtnCancel:hover {
+  background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.themeModalBtnConfirm {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+}
+
+.themeModalBtnConfirm:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+/* Theme Modal Light Mode */
+.systemApp.lightMode .themeModal {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+.systemApp.lightMode .themeModalContent p {
+  color: #475569;
+}
+
+.systemApp.lightMode .themeModalContent strong {
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .themeModalSubtext {
+  color: #64748b !important;
+}
+
+.systemApp.lightMode .themeModalActions {
+  background: #f8fafc;
+  border-top-color: #e2e8f0;
 }

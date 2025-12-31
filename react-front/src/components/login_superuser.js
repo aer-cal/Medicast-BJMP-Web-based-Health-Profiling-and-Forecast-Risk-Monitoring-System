@@ -32,14 +32,14 @@ function LoginSuperuser() {
   const [generalError, setGeneralError] = useState('');
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(() => {
-    const saved = localStorage.getItem('loginTheme');
+    const saved = localStorage.getItem('theme');
     return saved === 'dark' || saved === null;
   });
 
   const toggleTheme = () => {
     const newMode = !isDarkMode;
     setIsDarkMode(newMode);
-    localStorage.setItem('loginTheme', newMode ? 'dark' : 'light');
+    localStorage.setItem('theme', newMode ? 'dark' : 'light');
   };
 
 

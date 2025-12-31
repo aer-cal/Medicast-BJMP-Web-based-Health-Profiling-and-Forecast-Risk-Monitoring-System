@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ReactDOM from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import { FaCalendarAlt } from 'react-icons/fa';
@@ -21,6 +22,12 @@ function PdlConsultationSearch() {
   const [calendarMonth, setCalendarMonth] = useState(new Date().getMonth());
   const [calendarYear, setCalendarYear] = useState(new Date().getFullYear());
   const [selectedDate, setSelectedDate] = useState(null);
+  const [isDarkMode, setIsDarkMode] = React.useState(() => {
+    const savedTheme = localStorage.getItem('theme');
+    return savedTheme === 'dark' || savedTheme === null;
+  });
+  const [showThemeModal, setShowThemeModal] = React.useState(false);
+  const [pendingTheme, setPendingTheme] = React.useState(null);
   
   // Date Modal State
   const [isDateModalOpen, setIsDateModalOpen] = useState(false);
@@ -493,8 +500,51 @@ function PdlConsultationSearch() {
     'July', 'August', 'September', 'October', 'November', 'December'
   ];
 
+  const toggleDarkMode = (newMode) => {
+    setPendingTheme(newMode);
+    setShowThemeModal(true);
+  };
+
+  const confirmThemeChange = async () => {
+    try {
+      setIsDarkMode(pendingTheme);
+      localStorage.setItem('theme', pendingTheme ? 'dark' : 'light');
+
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        try {
+          const userData = JSON.parse(storedUser);
+          if (userData && userData.id) {
+            await fetch(`${process.env.REACT_APP_API_BASE_URL || 'https://api.bjmpmedicast.com'}/api/update-theme`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                user_id: userData.id,
+                is_darkmode: pendingTheme ? 1 : 0
+              })
+            });
+          }
+        } catch (error) {
+          console.error('Error parsing user data:', error);
+        }
+      }
+    } catch (error) {
+      console.error('Error updating theme:', error);
+    } finally {
+      setShowThemeModal(false);
+      setPendingTheme(null);
+    }
+  };
+
+  const cancelThemeChange = () => {
+    setShowThemeModal(false);
+    setPendingTheme(null);
+  };
+
   return (
-    <div className={styles.systemApp}>
+    <div className={`${styles.systemApp} ${isDarkMode ? '' : styles.lightMode}`}>
       {/* System Header */}
       <header className={styles.systemHeader}>
         <div className={styles.headerLeft}>
@@ -549,6 +599,17 @@ function PdlConsultationSearch() {
                 </div>
                 
                 <div className={styles.dropdownDivider}></div>
+                
+                <button className={styles.dropdownItem} onClick={() => toggleDarkMode(!isDarkMode)}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    {isDarkMode ? (
+                      <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    ) : (
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    )}
+                  </svg>
+                  {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                </button>
                 
                 <button 
                   className={styles.dropdownItem}
@@ -1471,6 +1532,41 @@ function PdlConsultationSearch() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Theme Confirmation Modal */}
+      {showThemeModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay} onClick={cancelThemeChange}>
+          <div className={styles.themeModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.themeModalHeader}>
+              <div className={styles.themeModalIcon}>
+                {pendingTheme ? (
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="#f59e0b"/>
+                  </svg>
+                ) : (
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                )}
+              </div>
+              <h3>Change Theme</h3>
+            </div>
+            <div className={styles.themeModalContent}>
+              <p>Are you sure you want to switch to <strong>{pendingTheme ? 'Dark' : 'Light'} Mode</strong>?</p>
+              <p className={styles.themeModalSubtext}>This will update your theme preference and save it to your account.</p>
+            </div>
+            <div className={styles.themeModalActions}>
+              <button className={styles.themeModalBtnCancel} onClick={cancelThemeChange}>
+                Cancel
+              </button>
+              <button className={styles.themeModalBtnConfirm} onClick={confirmThemeChange}>
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
       )}
     </div>
   );

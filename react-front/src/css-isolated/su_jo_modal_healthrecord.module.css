@@ -724,3 +724,196 @@ body.modal-open {
   background: #78716c;
   transform: translateY(-2px);
 }
+
+/* Light Mode Styles */
+.lightMode .jbrModalOverlay {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.lightMode .jbrModalContent {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.lightMode .jbrModalBody {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.lightMode .jbrModalBody::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+
+.lightMode .jbrModalBody::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+}
+
+.lightMode .jbrModalBody::-webkit-scrollbar-thumb:hover {
+  background: #60a5fa;
+}
+
+.lightMode .jbrFormTitle {
+  color: #3b82f6;
+}
+
+.lightMode .jbrFormTitle svg {
+  color: #3b82f6;
+}
+
+.lightMode .jbrSection {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.lightMode .jbrSection:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+}
+
+.lightMode .jbrSectionTitle {
+  color: #3b82f6;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.lightMode .jbrSectionTitle svg {
+  color: #3b82f6;
+}
+
+.lightMode .jbrFieldGroup label {
+  color: #64748b;
+}
+
+.lightMode .jbrFieldGroup label svg {
+  color: #3b82f6;
+}
+
+.lightMode .jbrFieldValue {
+  color: #1e293b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.lightMode .jbrFieldValue:hover {
+  background: #ffffff;
+  border-color: #3b82f6;
+}
+
+.lightMode .jbrPageNavigation {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.lightMode .jbrPageBtn {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+}
+
+.lightMode .jbrPageBtn:hover {
+  background: #f8fafc;
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.lightMode .jbrPageBtn.active {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-color: #3b82f6;
+  color: #ffffff;
+}
+
+.lightMode .jbrPhotoFrame {
+  background: #ffffff;
+  border: 2px solid #3b82f6;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.lightMode .jbrPhotoFrame:hover {
+  border-color: #60a5fa;
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.2);
+}
+
+.lightMode .jbrPhotoPlaceholder {
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.lightMode .jbrPhotoPlaceholder svg {
+  color: #3b82f6;
+}
+
+.lightMode .jbrPhotoLabel {
+  color: #3b82f6;
+}
+
+.lightMode .jbrLoadingContainer {
+  color: #64748b;
+}
+
+.lightMode .jbrPageNavFooter {
+  border-top: 1px solid #e2e8f0;
+}
+
+.lightMode .jbrBackBtn {
+  background: #94a3b8;
+  border: 1px solid #94a3b8;
+}
+
+.lightMode .jbrBackBtn:hover {
+  background: #64748b;
+}
+
+/* Table Styles */
+.jbrTable {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.jbrTable table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.jbrTableHeader {
+  padding: 1rem;
+  background: rgba(51, 65, 85, 0.8);
+  color: #cbd5e1;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.jbrTableCell {
+  padding: 1rem;
+  color: #e2e8f0;
+  text-align: center;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.2);
+}
+
+.jbrTableRow:last-child .jbrTableCell {
+  border-bottom: none;
+}
+
+.jbrSubsectionTitle {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #cbd5e1;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Light Mode Table Styles */
+.lightMode .jbrTableHeader {
+  background: #f8fafc;
+  color: #475569;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.lightMode .jbrTableCell {
+  color: #1e293b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.lightMode .jbrSubsectionTitle {
+  color: #3b82f6;
+}
