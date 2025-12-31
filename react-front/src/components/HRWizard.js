@@ -118,6 +118,10 @@ function HRWizard() {
   // Success modal state
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
+  
+  // Error modal state
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const [successTitle, setSuccessTitle] = useState('');
 
   // Clear form confirmation modal state
@@ -480,7 +484,29 @@ function HRWizard() {
   // Save form state to localStorage whenever it changes (except in edit or copy mode)
   useEffect(() => {
     if (!isEditMode && !isCopyMode) {
-      localStorage.setItem('hr-form-state', JSON.stringify(formState));
+      try {
+        localStorage.setItem('hr-form-state', JSON.stringify(formState));
+      } catch (error) {
+        console.error('Error saving form state to localStorage:', error);
+        if (error.name === 'QuotaExceededError' || error.message.includes('quota')) {
+          // Remove photo data to reduce size and show error
+          const stateWithoutPhoto = { ...formState };
+          if (stateWithoutPhoto.basic) {
+            delete stateWithoutPhoto.basic.photoUrl;
+            delete stateWithoutPhoto.basic.photo_of_pdl;
+            delete stateWithoutPhoto.basic.photoFile;
+          }
+          try {
+            // Try saving without photo
+            localStorage.setItem('hr-form-state', JSON.stringify(stateWithoutPhoto));
+          } catch (retryError) {
+            console.error('Still failed after removing photo:', retryError);
+          }
+          
+          setErrorMessage('Storage quota exceeded. The uploaded image is too large for browser storage. Your other form data has been saved, but you may need to upload a smaller image (recommended: under 500KB) or clear browser storage.');
+          setShowErrorModal(true);
+        }
+      }
     }
   }, [formState, isEditMode, isCopyMode]);
 
@@ -2222,6 +2248,25 @@ function HRWizard() {
                 Clear Form
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Error Modal */}
+      {showErrorModal && (
+        <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+          <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.errorIcon}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="#ef4444" strokeWidth="2"/>
+                <path d="M12 8v4m0 4h.01" stroke="#ef4444" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
+            </div>
+            <h3>Storage Error</h3>
+            <p>{errorMessage}</p>
+            <button className={styles.errorBtn} onClick={() => setShowErrorModal(false)}>
+              Close
+            </button>
           </div>
         </div>
       )}

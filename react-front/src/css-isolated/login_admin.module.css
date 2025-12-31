@@ -110,6 +110,8 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   min-height: 100vh;
   padding: 20px;
 }
@@ -118,8 +120,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px 0;
-  margin-bottom: 20px;
+  padding: 0;
+  margin-bottom: 30px;
 }
 
 .logoSection {
@@ -152,10 +154,10 @@
 .loginFormContainer {
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  flex: 1;
+  align-items: center;
+  flex: 0;
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 0;
   width: 100%;
   gap: 40px;
 }
@@ -938,5 +940,290 @@
     width: 42px;
     height: 50px;
     font-size: 20px;
+  }
+}
+
+/* Theme Toggle Button */
+.themeToggle {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.themeToggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 30px rgba(59, 130, 246, 0.6);
+  background: rgba(59, 130, 246, 1);
+}
+
+.themeToggle svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Light Mode Styles */
+.loginContainer.lightMode {
+  background: #ffffff;
+}
+
+.loginContainer.lightMode .loginBackground::before {
+  background: linear-gradient(135deg, rgba(237, 251, 255, 0.3) 0%, rgba(217, 242, 254, 0.2) 25%, rgba(193, 233, 252, 0.15) 50%, rgba(217, 242, 254, 0.2) 75%, rgba(237, 251, 255, 0.3) 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+.loginContainer.lightMode .floatingElement {
+  background: rgba(135, 206, 250, 0.15);
+}
+
+.loginContainer.lightMode .loginTitle h1 {
+  color: #0c4a6e;
+  text-shadow: 0 2px 4px rgba(135, 206, 250, 0.3);
+}
+
+.loginContainer.lightMode .loginTitle p {
+  color: #0369a1;
+}
+
+.loginContainer.lightMode .loginCard {
+  background: #ffffff;
+  border: 1px solid rgba(135, 206, 250, 0.3);
+  box-shadow: 
+    0 20px 25px -5px rgba(135, 206, 250, 0.2),
+    0 10px 10px -5px rgba(135, 206, 250, 0.1),
+    0 0 0 1px rgba(135, 206, 250, 0.15);
+}
+
+.loginContainer.lightMode .loginCard::before {
+  background: linear-gradient(90deg, transparent, rgba(135, 206, 250, 0.2), transparent);
+}
+
+.loginContainer.lightMode .loginHeaderText h2 {
+  color: #0c4a6e;
+  background: linear-gradient(135deg, #0369a1, #0284c7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.loginContainer.lightMode .loginHeaderText p {
+  color: #0369a1;
+}
+
+.loginContainer.lightMode .generalError {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #dc2626;
+}
+
+.loginContainer.lightMode .formGroup label {
+  color: #0c4a6e;
+}
+
+.loginContainer.lightMode .formGroup input {
+  background: #ffffff;
+  border: 2px solid #C1E9FC;
+  color: #0c4a6e;
+}
+
+.loginContainer.lightMode .formGroup input::placeholder {
+  color: #0284c7;
+}
+
+.loginContainer.lightMode .formGroup input:focus {
+  border-color: #87CEFA;
+  box-shadow: 0 0 0 3px rgba(135, 206, 250, 0.2);
+}
+
+.loginContainer.lightMode .formGroup input.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.loginContainer.lightMode .passwordToggle {
+  color: #0369a1;
+}
+
+.loginContainer.lightMode .passwordToggle:hover {
+  color: #0284c7;
+  background: rgba(135, 206, 250, 0.15);
+}
+
+.loginContainer.lightMode .passwordToggle:focus {
+  color: #0284c7;
+  background: rgba(135, 206, 250, 0.2);
+}
+
+.loginContainer.lightMode .rememberMe {
+  color: #0369a1;
+}
+
+.loginContainer.lightMode .checkmark {
+  border: 2px solid #C1E9FC;
+  background: #ffffff;
+}
+
+.loginContainer.lightMode .rememberMe input[type="checkbox"]:checked + .checkmark {
+  background: #87CEFA;
+  border-color: #87CEFA;
+}
+
+.loginContainer.lightMode .forgotPassword {
+  color: #0284c7;
+}
+
+.loginContainer.lightMode .forgotPassword:hover {
+  color: #0369a1;
+}
+
+.loginContainer.lightMode .loginBtn {
+  background: linear-gradient(135deg, #87CEFA, #0284c7);
+  box-shadow: 0 4px 14px 0 rgba(135, 206, 250, 0.4);
+}
+
+.loginContainer.lightMode .loginBtn:hover {
+  background: linear-gradient(135deg, #9BD7FB, #0369a1);
+  box-shadow: 0 8px 25px 0 rgba(135, 206, 250, 0.5);
+}
+
+.loginContainer.lightMode .loginBtn:disabled {
+  background: linear-gradient(135deg, #C1E9FC, #B0E0FC);
+}
+
+.loginContainer.lightMode .loginBtn:disabled:hover {
+  background: linear-gradient(135deg, #C1E9FC, #B0E0FC);
+}
+
+.loginContainer.lightMode .loginFooter p {
+  color: #0369a1;
+}
+
+.loginContainer.lightMode .otpModal {
+  background: #ffffff !important;
+  border: 1px solid rgba(135, 206, 250, 0.3);
+  box-shadow: 
+    0 20px 25px -5px rgba(135, 206, 250, 0.2),
+    0 10px 10px -5px rgba(135, 206, 250, 0.1),
+    0 0 0 1px rgba(135, 206, 250, 0.15);
+}
+
+.loginContainer.lightMode .otpModalHeader {
+  border-bottom: 1px solid #D9F2FE;
+}
+
+.loginContainer.lightMode .otpModalHeader h2 {
+  color: #0c4a6e;
+}
+
+.loginContainer.lightMode .closeModalBtn {
+  color: #0369a1;
+}
+
+.loginContainer.lightMode .closeModalBtn:hover {
+  background: #D9F2FE;
+  color: #0c4a6e;
+}
+
+.loginContainer.lightMode .otpInstruction {
+  color: #0369a1;
+}
+
+.loginContainer.lightMode .otpInstruction strong {
+  color: #0c4a6e;
+}
+
+.loginContainer.lightMode .otpInput {
+  border: 2px solid #C1E9FC;
+  background: #ffffff !important;
+  color: #0c4a6e;
+}
+
+.loginContainer.lightMode .otpInput:focus {
+  border-color: #87CEFA;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(135, 206, 250, 0.2);
+}
+
+.loginContainer.lightMode .otpError {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.loginContainer.lightMode .otpTimer {
+  color: #0369a1;
+}
+
+.loginContainer.lightMode .otpTimer .expired {
+  color: #0284c7;
+}
+
+.loginContainer.lightMode .verifyBtn {
+  background: #87CEFA !important;
+  box-shadow: 0 4px 14px 0 rgba(135, 206, 250, 0.4);
+}
+
+.loginContainer.lightMode .verifyBtn:hover:not(:disabled) {
+  background: #0284c7 !important;
+  box-shadow: 0 8px 25px 0 rgba(135, 206, 250, 0.5);
+}
+
+.loginContainer.lightMode .resendSection {
+  color: #0369a1;
+}
+
+.loginContainer.lightMode .resendBtn {
+  color: #0284c7;
+}
+
+.loginContainer.lightMode .resendBtn:hover:not(:disabled) {
+  background: #D9F2FE;
+  color: #0c4a6e;
+}
+
+.loginContainer.lightMode .themeToggle {
+  background: rgba(135, 206, 250, 0.9);
+  box-shadow: 0 4px 20px rgba(135, 206, 250, 0.5);
+}
+
+.loginContainer.lightMode .themeToggle:hover {
+  background: rgba(135, 206, 250, 1);
+  box-shadow: 0 6px 30px rgba(135, 206, 250, 0.7);
+}
+
+@media (max-width: 768px) {
+  .themeToggle {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .themeToggle {
+    bottom: 15px;
+    right: 15px;
+    width: 46px;
+    height: 46px;
+  }
+  
+  .themeToggle svg {
+    width: 20px;
+    height: 20px;
   }
 }

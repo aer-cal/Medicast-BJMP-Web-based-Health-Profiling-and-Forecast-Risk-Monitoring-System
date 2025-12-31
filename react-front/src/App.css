@@ -3262,3 +3262,408 @@ body::before {
   font-size: 14px;
   font-weight: 500;
 }
+
+/* ============================================
+   LIGHT MODE STYLES
+   ============================================ */
+
+.system-app.light-mode {
+  background: #EDFBFF;
+}
+
+.system-app.light-mode::before {
+  background: 
+    radial-gradient(ellipse 800px 600px at 30% 30%, rgba(135, 206, 250, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse 600px 800px at 70% 70%, rgba(155, 215, 251, 0.25) 0%, transparent 50%);
+}
+
+.system-app.light-mode .system-header {
+  background: #ffffff;
+  border-bottom: 1px solid #87CEFA;
+}
+
+.system-app.light-mode .system-header::before {
+  background: linear-gradient(90deg, rgba(135, 206, 250, 0.2), rgba(155, 215, 251, 0.2));
+}
+
+.system-app.light-mode .system-title h1 {
+  color: #0c4a6e;
+}
+
+.system-app.light-mode .system-title p {
+  color: #0369a1;
+}
+
+.system-app.light-mode .system-time {
+  color: #0c4a6e;
+}
+
+.system-app.light-mode .system-user {
+  color: #0369a1;
+}
+
+.system-app.light-mode .profile-icon {
+  background: #D9F2FE;
+  color: #0369a1;
+  border: 2px solid #B0E0FC;
+}
+
+.system-app.light-mode .profile-icon:hover {
+  background: #C1E9FC;
+  border-color: #9BD7FB;
+}
+
+.system-app.light-mode .profile-dropdown {
+  background: #ffffff;
+  border: 1px solid #C1E9FC;
+  box-shadow: 0 10px 40px rgba(135, 206, 250, 0.3);
+}
+
+.system-app.light-mode .dropdown-header {
+  border-bottom: 1px solid #D9F2FE;
+}
+
+.system-app.light-mode .user-role {
+  color: #0369a1;
+}
+
+.system-app.light-mode .user-name {
+  color: #0c4a6e;
+}
+
+.system-app.light-mode .dropdown-divider {
+  background: #D9F2FE;
+}
+
+.system-app.light-mode .dropdown-item {
+  color: #0c4a6e;
+}
+
+.system-app.light-mode .dropdown-item:hover {
+  background: #EDFBFF;
+  color: #0369a1;
+}
+
+.system-app.light-mode .sidebar {
+  background: #ffffff;
+  border-right: 1px solid #87CEFA;
+}
+
+.system-app.light-mode .sidebar-title {
+  color: #0369a1;
+}
+
+.system-app.light-mode .sidebar-link {
+  color: #075985;
+}
+
+.system-app.light-mode .sidebar-link:hover:not(.active) {
+  background: #EDFBFF;
+  color: #0369a1;
+}
+
+.system-app.light-mode .sidebar-link.active {
+  background: linear-gradient(135deg, #D9F2FE 0%, #C1E9FC 100%);
+  color: #0369a1;
+  border-left: 3px solid #87CEFA;
+}
+
+.system-app.light-mode .main-content {
+  background: #EDFBFF;
+}
+
+.system-app.light-mode .content-header {
+  background: #ffffff;
+  border-bottom: 2px solid #C1E9FC;
+}
+
+.system-app.light-mode .content-header::before {
+  background: linear-gradient(90deg, rgba(135, 206, 250, 0.3), rgba(155, 215, 251, 0.3));
+}
+
+.system-app.light-mode .page-title {
+  color: #0c4a6e;
+}
+
+.system-app.light-mode .page-subtitle {
+  color: #0369a1;
+}
+
+.system-app.light-mode .kpi-card {
+  background: #ffffff;
+  border: 1px solid #C1E9FC;
+}
+
+.system-app.light-mode .kpi-card:hover {
+  box-shadow: 0 8px 30px rgba(135, 206, 250, 0.4);
+}
+
+.system-app.light-mode .kpi-value {
+  color: #0c4a6e;
+}
+
+.system-app.light-mode .kpi-label {
+  color: #0369a1;
+}
+
+.system-app.light-mode .kpi-sublabel {
+  color: #0284c7;
+}
+
+.system-app.light-mode .kpi-card.primary { 
+  border-left: 4px solid #3b82f6; 
+}
+
+.system-app.light-mode .kpi-card.secondary { 
+  border-left: 4px solid #10b981; 
+}
+
+.system-app.light-mode .kpi-card.tertiary { 
+  border-left: 4px solid #8b5cf6; 
+}
+
+.system-app.light-mode .kpi-card.quaternary { 
+  border-left: 4px solid #f59e0b; 
+}
+
+.system-app.light-mode .kpi-card.quinary { 
+  border-left: 4px solid #ef4444; 
+}
+
+.system-app.light-mode .kpi-card.senary { 
+  border-left: 4px solid #06b6d4; 
+}
+
+.system-app.light-mode .kpi-card.unassigned { 
+  border-left: 4px solid #ec4899; 
+}
+
+.system-app.light-mode .analytics-card {
+  background: #ffffff;
+  border: 1px solid #C1E9FC;
+}
+
+.system-app.light-mode .analytics-card:hover {
+  box-shadow: 0 8px 30px rgba(135, 206, 250, 0.4);
+}
+
+.system-app.light-mode .card-header h3 {
+  color: #0c4a6e;
+}
+
+.system-app.light-mode .chart-subtitle {
+  color: #0369a1;
+}
+
+.system-app.light-mode .age-label {
+  color: #075985;
+}
+
+.system-app.light-mode .age-value {
+  color: #0c4a6e;
+}
+
+.system-app.light-mode .bar-container {
+  background: #EDFBFF;
+}
+
+.system-app.light-mode .gender-type {
+  color: #075985;
+}
+
+.system-app.light-mode .gender-count {
+  color: #0c4a6e;
+}
+
+.system-app.light-mode .gender-percent {
+  color: #0369a1;
+}
+
+.system-app.light-mode .stat-label {
+  color: #0369a1;
+}
+
+.system-app.light-mode .stat-value {
+  color: #0c4a6e;
+}
+
+.system-app.light-mode .timeline-content {
+  background: #EDFBFF;
+  border: 1px solid #C1E9FC;
+}
+
+.system-app.light-mode .timeline-item:hover .timeline-content {
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(135, 206, 250, 0.3);
+}
+
+.system-app.light-mode .activity-type {
+  color: #0c4a6e;
+}
+
+.system-app.light-mode .activity-description {
+  color: #0369a1;
+}
+
+.system-app.light-mode .activity-time {
+  color: #0284c7;
+}
+
+/* Light mode scrollbar */
+.system-app.light-mode ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #B0E0FC, #87CEFA);
+}
+
+.system-app.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #9BD7FB, #87CEFA);
+}
+
+.system-app.light-mode * {
+  scrollbar-color: #B0E0FC #EDFBFF;
+}
+
+/* Theme Change Confirmation Modal */
+.theme-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.theme-modal-content {
+  background: rgba(30, 41, 59, 0.98);
+  border-radius: 1.5rem;
+  padding: 0;
+  max-width: 450px;
+  width: 90%;
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(59, 130, 246, 0.1);
+  animation: scaleIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+
+.theme-modal-header {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.theme-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+}
+
+.theme-modal-header h3 {
+  color: white;
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.theme-modal-body {
+  padding: 2rem;
+}
+
+.theme-modal-body p {
+  color: #cbd5e1;
+  font-size: 1rem;
+  margin: 0 0 1rem 0;
+  line-height: 1.6;
+}
+
+.theme-modal-body strong {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.theme-modal-note {
+  color: #94a3b8;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.theme-modal-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding: 1.5rem 2rem;
+  background: rgba(15, 23, 42, 0.6);
+  border-top: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.theme-modal-btn {
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.theme-modal-btn.cancel {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: white;
+}
+
+.theme-modal-btn.cancel:hover {
+  background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.theme-modal-btn.confirm {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+}
+
+.theme-modal-btn.confirm:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Light mode theme modal */
+.system-app.light-mode .theme-modal-content {
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+}
+
+.system-app.light-mode .theme-modal-body p {
+  color: #374151;
+}
+
+.system-app.light-mode .theme-modal-note {
+  color: #6b7280;
+}
+
+.system-app.light-mode .theme-modal-actions {
+  background: #f9fafb;
+  border-top: 1px solid #e5e7eb;
+}

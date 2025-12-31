@@ -48,6 +48,17 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false, active
 
   const handleVitalsChange = (e) => {
     const { name, value } = e.target;
+    
+    // Validate blood pressure format (number/number)
+    if (name === 'bp') {
+      // Allow empty value or valid format: digits/digits
+      // Pattern allows: 120/80, 110/70, etc.
+      const bpPattern = /^\d*\/?\d*$/;
+      if (value !== '' && !bpPattern.test(value)) {
+        return; // Reject invalid input
+      }
+    }
+    
     const updated = { ...vitals, [name]: value };
     onChange && onChange({ ...values, vitals: updated });
   };
@@ -141,6 +152,8 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false, active
                       onChange={handleVitalsChange} 
                       className={styles.formInput} 
                       placeholder="120/80"
+                      pattern="\d+/\d+"
+                      title="Please enter blood pressure in format: number/number (e.g., 120/80)"
                     />
                   </div>
                   <div className={styles.formGroup}>

@@ -241,6 +241,17 @@ function SuHomepage() {
                   Activity Logs
                 </button>
               </li>
+              <li className={styles.sidebarItem}>
+                <button type="button" className={styles.sidebarLink} onClick={() => navigate('/su-pdl-cell')}>
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M9 3V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M3 9H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M3 15H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  PDL Cell
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -249,31 +260,6 @@ function SuHomepage() {
 
         {/* Main Content Area */}
         <main className={styles.mainContent}>
-          <div className={styles.contentHeader}>
-            <div className={styles.headerContent}>
-              <div className={styles.headerText}>
-                <h1 className={styles.pageTitle}>Analytics Dashboard</h1>
-                <p className={styles.pageSubtitle}>Comprehensive Jail Management Analytics & Insights</p>
-              </div>
-              <div className={styles.headerControls}>
-                <select className={styles.dateFilter}>
-                  <option>Last 7 days</option>
-                  <option>Last 30 days</option>
-                  <option>Last 90 days</option>
-                  <option>Last year</option>
-                </select>
-                <button className={styles.exportBtn}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 2.58579 20.4142C2.21071 20.0391 2 19.5304 2 19V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <polyline points="7,10 12,15 17,10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Export
-                </button>
-              </div>
-            </div>
-          </div>
-
           {/* Key Performance Indicators */}
           <div className={styles.kpiGrid}>
             <div 
@@ -286,11 +272,6 @@ function SuHomepage() {
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 2V22M17 7H7M17 17H7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
                   </svg>
-                </div>
-                <div className={styles.kpiTrend}>
-                  <span className={`${styles.trendValue} ${styles[analyticsData.kpis?.healthRecords?.trendDirection || 'neutral']}`}>
-                    {analyticsData.kpis?.healthRecords?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.healthRecords?.trend || 0}%
-                  </span>
                 </div>
               </div>
               <div className={styles.kpiContent}>
@@ -328,11 +309,6 @@ function SuHomepage() {
                     <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
-                <div className={styles.kpiTrend}>
-                  <span className={`${styles.trendValue} ${styles[analyticsData.kpis?.dailyConsultations?.trendDirection || 'neutral']}`}>
-                    {analyticsData.kpis?.dailyConsultations?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.dailyConsultations?.trend || 0}%
-                  </span>
-                </div>
               </div>
               <div className={styles.kpiContent}>
                 <div className={styles.kpiValue}>
@@ -369,11 +345,6 @@ function SuHomepage() {
                     <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <polyline points="9,22 9,12 15,12 15,22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                </div>
-                <div className={styles.kpiTrend}>
-                  <span className={`${styles.trendValue} ${styles[analyticsData.kpis?.generalDormitory?.trendDirection || 'neutral']}`}>
-                    {analyticsData.kpis?.generalDormitory?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.generalDormitory?.trend || 0}%
-                  </span>
                 </div>
               </div>
               <div className={styles.kpiContent}>
@@ -413,11 +384,6 @@ function SuHomepage() {
                     <path d="M12 8V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
-                <div className={styles.kpiTrend}>
-                  <span className={`${styles.trendValue} ${styles[analyticsData.kpis?.isolation?.trendDirection || 'neutral']}`}>
-                    {analyticsData.kpis?.isolation?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.isolation?.trend || 0}%
-                  </span>
-                </div>
               </div>
               <div className={styles.kpiContent}>
                 <div className={styles.kpiValue}>
@@ -454,11 +420,6 @@ function SuHomepage() {
                     <path d="M12 2V22M17 7H7M17 17H7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/>
                     <path d="M20 9V15C20 15.5304 19.7893 16.0391 19.4142 16.4142C19.0391 16.7893 18.5304 17 18 17H6C5.46957 17 4.96086 16.7893 4.58579 16.4142C4.21071 16.0391 4 15.5304 4 15V9C4 8.46957 4.21071 7.96086 4.58579 7.58579C4.96086 7.21071 5.46957 7 6 7H18C18.5304 7 19.0391 7.21071 19.4142 7.58579C19.7893 7.96086 20 8.46957 20 9Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                </div>
-                <div className={styles.kpiTrend}>
-                  <span className={`${styles.trendValue} ${styles[analyticsData.kpis?.hospital?.trendDirection || 'neutral']}`}>
-                    {analyticsData.kpis?.hospital?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.hospital?.trend || 0}%
-                  </span>
                 </div>
               </div>
               <div className={styles.kpiContent}>
@@ -498,11 +459,6 @@ function SuHomepage() {
                     <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89318 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
-                </div>
-                <div className={styles.kpiTrend}>
-                  <span className={`${styles.trendValue} ${styles[analyticsData.kpis?.unassignedPdls?.trendDirection || 'negative']}`}>
-                    {analyticsData.kpis?.unassignedPdls?.trend >= 0 ? '+' : ''}{analyticsData.kpis?.unassignedPdls?.trend || '-100'}%
-                  </span>
                 </div>
               </div>
               <div className={styles.kpiContent}>
@@ -550,8 +506,8 @@ function SuHomepage() {
                           </div>
                           <div className={styles.barContainer}>
                             <div 
-                              className={`${styles.barFill} ${styles[`age${ageGroup.label.replace('+', 'Plus')}`]}`} 
-                              style={{width: `${ageGroup.width}%`}}
+                              className={`${styles.barFill} ${styles[`age${ageGroup.label.replace(/-/g, '').replace('+', 'Plus')}`]}`} 
+                              style={{width: `${ageGroup.percentage}%`}}
                             ></div>
                           </div>
                           <span className={styles.barPercentage}>{ageGroup.percentage}%</span>

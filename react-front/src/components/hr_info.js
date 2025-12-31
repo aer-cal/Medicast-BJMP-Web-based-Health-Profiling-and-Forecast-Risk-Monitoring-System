@@ -440,6 +440,10 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
   const [stream, setStream] = React.useState(null);
   const videoRef = React.useRef(null);
   const canvasRef = React.useRef(null);
+  
+  // Error modal states
+  const [showErrorModal, setShowErrorModal] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState('');
 
   // Active section state (1 = Personal Info, 2 = Commitment Info, 3 = Case & Contact Info)
   // Use external state if provided (from HRWizard), otherwise use internal state
@@ -482,39 +486,120 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
     }
   }, [values.photoUrl, values.photo_of_pdl, values.photoFile]);
 
-  const handlePhotoChange = (e) => {
+  // Helper function to compress and resize image
+  const compressImage = (file, maxSizeKB = 400) => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = (event) => {
+        const img = new Image();
+        img.src = event.target.result;
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          
+          // Calculate new dimensions (max 800px on longest side)
+          const maxDimension = 800;
+          if (width > height && width > maxDimension) {
+            height = (height / width) * maxDimension;
+            width = maxDimension;
+          } else if (height > maxDimension) {
+            width = (width / height) * maxDimension;
+            height = maxDimension;
+          }
+          
+          canvas.width = width;
+          canvas.height = height;
+          
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          
+          // Try different quality levels to get under maxSizeKB
+          let quality = 0.8;
+          let dataUrl = canvas.toDataURL('image/jpeg', quality);
+          
+          // Keep reducing quality until we're under the size limit
+          while (dataUrl.length > maxSizeKB * 1024 * 1.37 && quality > 0.1) {
+            quality -= 0.1;
+            dataUrl = canvas.toDataURL('image/jpeg', quality);
+          }
+          
+          resolve(dataUrl);
+        };
+        img.onerror = reject;
+      };
+      reader.onerror = reject;
+    });
+  };
+
+  const handlePhotoChange = async (e) => {
     const file = e.target.files && e.target.files[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setPhotoPreview(reader.result);
+      // Check if it's an image file
+      if (!file.type.startsWith('image/')) {
+        setErrorMessage('Please select a valid image file (JPG, PNG, etc.).');
+        setShowErrorModal(true);
+        e.target.value = ''; // Clear the input
+        return;
+      }
+
+      try {
+        // Compress the image
+        const compressedDataUrl = await compressImage(file, 400);
+        
+        setPhotoPreview(compressedDataUrl);
         onChange && onChange({
           ...values,
-          photoUrl: reader.result,
-          photo_of_pdl: reader.result,
+          photoUrl: compressedDataUrl,
+          photo_of_pdl: compressedDataUrl,
           photoFile: file
         });
-      };
-      reader.readAsDataURL(file);
+      } catch (error) {
+        console.error('Error processing photo:', error);
+        if (error.name === 'QuotaExceededError' || error.message.includes('quota')) {
+          setErrorMessage('Storage quota exceeded. Please try clearing your browser storage or use a smaller image.');
+        } else {
+          setErrorMessage('Failed to process the image. Please try a different image.');
+        }
+        setShowErrorModal(true);
+        e.target.value = ''; // Clear the input
+      }
     }
   };
 
   // Drag and drop support
-  const handleDrop = (e) => {
+  const handleDrop = async (e) => {
     e.preventDefault();
     const file = e.dataTransfer.files && e.dataTransfer.files[0];
     if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setPhotoPreview(reader.result);
+      // Check if it's an image file
+      if (!file.type.startsWith('image/')) {
+        setErrorMessage('Please select a valid image file (JPG, PNG, etc.).');
+        setShowErrorModal(true);
+        return;
+      }
+
+      try {
+        // Compress the image
+        const compressedDataUrl = await compressImage(file, 400);
+        
+        setPhotoPreview(compressedDataUrl);
         onChange && onChange({
           ...values,
-          photoUrl: reader.result,
-          photo_of_pdl: reader.result,
+          photoUrl: compressedDataUrl,
+          photo_of_pdl: compressedDataUrl,
           photoFile: file
         });
-      };
-      reader.readAsDataURL(file);
+      } catch (error) {
+        console.error('Error processing photo:', error);
+        if (error.name === 'QuotaExceededError' || error.message.includes('quota')) {
+          setErrorMessage('Storage quota exceeded. Please try clearing your browser storage or use a smaller image.');
+        } else {
+          setErrorMessage('Failed to process the image. Please try a different image.');
+        }
+        setShowErrorModal(true);
+      }
     }
   };
 
@@ -562,20 +647,37 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
       const context = canvas.getContext('2d');
       context.drawImage(video, 0, 0, canvas.width, canvas.height);
       
-      canvas.toBlob((blob) => {
-        const file = new File([blob], 'camera-photo.jpg', { type: 'image/jpeg' });
-        const dataUrl = canvas.toDataURL('image/jpeg');
-        
-        setPhotoPreview(dataUrl);
-        onChange && onChange({
-          ...values,
-          photoUrl: dataUrl,
-          photo_of_pdl: dataUrl,
-          photoFile: file
-        });
-        
+      try {
+        canvas.toBlob((blob) => {
+          const file = new File([blob], 'camera-photo.jpg', { type: 'image/jpeg' });
+          const dataUrl = canvas.toDataURL('image/jpeg');
+          
+          try {
+            setPhotoPreview(dataUrl);
+            onChange && onChange({
+              ...values,
+              photoUrl: dataUrl,
+              photo_of_pdl: dataUrl,
+              photoFile: file
+            });
+            stopCamera();
+          } catch (error) {
+            console.error('Error saving captured photo:', error);
+            if (error.name === 'QuotaExceededError' || error.message.includes('quota')) {
+              setErrorMessage('Storage quota exceeded. Please try reducing the image quality or clear browser storage.');
+            } else {
+              setErrorMessage('Failed to save captured photo. Please try again.');
+            }
+            setShowErrorModal(true);
+            stopCamera();
+          }
+        }, 'image/jpeg', 0.95);
+      } catch (error) {
+        console.error('Error capturing photo:', error);
+        setErrorMessage('Failed to capture photo. Please try again.');
+        setShowErrorModal(true);
         stopCamera();
-      }, 'image/jpeg', 0.95);
+      }
     }
   };
 
@@ -1135,6 +1237,26 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                   ✖ Cancel
                 </button>
               </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+        {/* Error Modal */}
+        {showErrorModal && ReactDOM.createPortal(
+          <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+            <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
+              <div className={styles.errorIcon}>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="10" stroke="#ef4444" strokeWidth="2"/>
+                  <path d="M12 8v4m0 4h.01" stroke="#ef4444" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+              </div>
+              <h3>Upload Error</h3>
+              <p>{errorMessage}</p>
+              <button className={styles.errorBtn} onClick={() => setShowErrorModal(false)}>
+                Close
+              </button>
             </div>
           </div>,
           document.body

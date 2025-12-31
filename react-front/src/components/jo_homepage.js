@@ -138,6 +138,17 @@ function JoHomepage() {
                   Search PDL
                 </button>
               </li>
+              <li className={styles.sidebarItem}>
+                <button type="button" className={styles.sidebarLink} onClick={() => navigate('/jo-pdl-cell')}>
+                  <svg className={styles.sidebarIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M9 3V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M3 9H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M3 15H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  PDL Cell
+                </button>
+              </li>
             </ul>
           </div>
         </aside>

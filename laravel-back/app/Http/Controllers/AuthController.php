@@ -2096,4 +2096,53 @@ class AuthController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * Update user theme preference
+     */
+    public function updateTheme(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'user_id' => 'required|integer|exists:account,id',
+                'is_darkmode' => 'required|boolean'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 400);
+            }
+
+            $account = Account::find($request->user_id);
+            
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'User not found'
+                ], 404);
+            }
+
+            $account->is_darkmode = $request->is_darkmode;
+            $account->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Theme preference updated successfully',
+                'data' => [
+                    'is_darkmode' => $account->is_darkmode
+                ]
+            ], 200);
+
+        } catch (Exception $e) {
+            Log::error('Theme update error:', ['error' => $e->getMessage()]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update theme preference',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
 }
