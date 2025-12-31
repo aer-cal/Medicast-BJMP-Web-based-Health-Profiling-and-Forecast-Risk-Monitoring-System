@@ -95,7 +95,7 @@ function SaHomepage() {
           <div className={styles.systemLogo}>
             <img src="/BJMPRO-CAR.png" alt="BJMP Logo" className={styles.systemLogoImg} />
             <div className={styles.systemTitle}>
-              <h1>BJMP Management System</h1>
+              <h1>MediCast: BJMP Health Monitoring System</h1>
               <p>Bureau of Jail Management and Penology - System Admin</p>
             </div>
           </div>

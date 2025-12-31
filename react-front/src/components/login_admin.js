@@ -481,8 +481,8 @@ function LoginAdmin() {
           <div className={styles.logoSection}>
             <img src="/BJMPRO-CAR.png" alt="BJMP Logo" className={styles.loginLogo} />
             <div className={styles.loginTitle}>
-              <h1>BJMP Management System</h1>
-              <p>Bureau of Jail Management and Penology - Admin Portal</p>
+              <h1>MediCast: BJMP Health Monitoring System</h1>
+              
             </div>
           </div>
         </div>
