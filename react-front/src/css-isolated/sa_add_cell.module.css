@@ -351,3 +351,156 @@ textarea.formInput {
     font-size: 0.8rem;
   }
 }
+
+/* ===========================
+   LIGHT MODE STYLES
+   =========================== */
+
+/* Content Wrapper */
+.contentWrapper.lightMode {
+  background: transparent;
+}
+
+/* Form Section */
+.contentWrapper.lightMode .formSection {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #87CEFA;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.contentWrapper.lightMode .formSection:hover {
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+/* Section Header */
+.contentWrapper.lightMode .sectionHeader {
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.contentWrapper.lightMode .sectionIcon {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.contentWrapper.lightMode .sectionHeader:hover .sectionIcon {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.contentWrapper.lightMode .sectionTitle {
+  color: #1e293b;
+}
+
+.contentWrapper.lightMode .sectionAccent {
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+}
+
+/* Form Labels */
+.contentWrapper.lightMode .formLabel {
+  color: #1e293b;
+}
+
+.contentWrapper.lightMode .formLabelHint {
+  color: #64748b;
+}
+
+.contentWrapper.lightMode .required {
+  color: #ef4444;
+}
+
+/* Form Inputs */
+.contentWrapper.lightMode .formInput {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  color: #1e293b;
+}
+
+.contentWrapper.lightMode .formInput:hover {
+  border-color: rgba(59, 130, 246, 0.4);
+  background: #ffffff;
+}
+
+.contentWrapper.lightMode .formInput:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: #ffffff;
+}
+
+.contentWrapper.lightMode .formInput::placeholder {
+  color: #94a3b8;
+}
+
+.contentWrapper.lightMode .formInput.error {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+/* Select Options */
+.contentWrapper.lightMode .formInput option {
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.contentWrapper.lightMode .formInput option:hover {
+  background: #f8fafc;
+}
+
+/* Error Messages */
+.contentWrapper.lightMode .errorMessage {
+  color: #dc2626;
+}
+
+.contentWrapper.lightMode .errorMessage svg {
+  color: #ef4444;
+}
+
+/* Error Alert */
+.contentWrapper.lightMode .errorAlert {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #dc2626;
+}
+
+.contentWrapper.lightMode .errorAlert svg {
+  color: #ef4444;
+}
+
+/* Button Container */
+.contentWrapper.lightMode .submitButtonContainer {
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* Reset Button */
+.contentWrapper.lightMode .resetButton {
+  background: rgba(226, 232, 240, 0.8);
+  color: #475569;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+.contentWrapper.lightMode .resetButton:hover:not(:disabled) {
+  background: rgba(203, 213, 225, 1);
+  box-shadow: 0 4px 12px rgba(100, 116, 139, 0.3);
+}
+
+.contentWrapper.lightMode .resetButton svg {
+  color: #64748b;
+}
+
+/* Submit Button */
+.contentWrapper.lightMode .submitButton {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+}
+
+.contentWrapper.lightMode .submitButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+
+.contentWrapper.lightMode .submitButton.loading {
+  opacity: 0.8;
+}
+
+.contentWrapper.lightMode .loadingSpinner {
+  color: white;
+}

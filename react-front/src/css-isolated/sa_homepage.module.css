@@ -679,3 +679,322 @@
     font-size: 1.25rem;
   }
 }
+
+/* ===========================
+   LIGHT MODE STYLES
+   =========================== */
+
+.systemApp.lightMode {
+  background: #f8fafc;
+}
+
+/* System Header Light Mode */
+.systemApp.lightMode .systemHeader {
+  background: #ffffff;
+  border-bottom: 1px solid #87CEFA;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.systemApp.lightMode .systemTitle h1 {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .systemTitle p {
+  color: #64748b;
+}
+
+.systemApp.lightMode .systemTime {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .systemUser {
+  color: #64748b;
+}
+
+.systemApp.lightMode .profileIcon {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .profileIcon:hover {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.systemApp.lightMode .profileDropdown {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.systemApp.lightMode .dropdownHeader {
+  border-bottom-color: #e2e8f0;
+}
+
+.systemApp.lightMode .userName {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .userRole {
+  color: #64748b;
+}
+
+.systemApp.lightMode .dropdownDivider {
+  background: #e2e8f0;
+}
+
+.systemApp.lightMode .dropdownItem {
+  color: #475569;
+}
+
+.systemApp.lightMode .dropdownItem:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.systemApp.lightMode .dropdownItem svg {
+  color: #64748b;
+}
+
+.systemApp.lightMode .dropdownItem:hover svg {
+  color: #3b82f6;
+}
+
+/* Dashboard Container Light Mode */
+.systemApp.lightMode .dashboardContainer {
+  background: transparent;
+}
+
+/* Sidebar Light Mode */
+.systemApp.lightMode .sidebar {
+  background: #ffffff;
+  border-right: 1px solid #87CEFA;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.systemApp.lightMode .sidebarSection {
+  border-bottom-color: #e2e8f0;
+}
+
+.systemApp.lightMode .sidebarTitle {
+  color: #64748b;
+}
+
+.systemApp.lightMode .sidebarLink {
+  color: transparent;
+}
+
+.systemApp.lightMode .sidebar:hover .sidebarLink {
+  color: #475569;
+}
+
+.systemApp.lightMode .sidebar:hover .sidebarLink.active {
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .sidebarLink:hover:not(.active) {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .sidebarLink.active {
+  background: rgba(59, 130, 246, 0.15);
+  color: transparent;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);
+}
+
+.systemApp.lightMode .sidebar:hover .sidebarLink.active {
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .sidebarLink.active::before {
+  background: #3b82f6;
+}
+
+.systemApp.lightMode .sidebarIcon {
+  color: #3b82f6;
+  filter: drop-shadow(0 0 4px rgba(59, 130, 246, 0.6));
+}
+
+/* Main Content Light Mode */
+.systemApp.lightMode .mainContent {
+  background: transparent;
+}
+
+.systemApp.lightMode .contentHeader {
+  background: #ffffff;
+  border-left-color: #3b82f6;
+  border-color: #87CEFA;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.systemApp.lightMode .pageTitle {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .pageSubtitle {
+  color: #64748b;
+}
+
+.systemApp.lightMode .overviewContent,
+.systemApp.lightMode .analyticsContent {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Theme Modal Styles */
+.themeModal {
+  background: rgba(30, 41, 59, 0.98);
+  border-radius: 1.5rem;
+  padding: 0;
+  max-width: 450px;
+  width: 90%;
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(59, 130, 246, 0.1);
+  animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+
+.themeModalHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.themeModalIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.themeModalIcon svg {
+  display: block;
+}
+
+.themeModalHeader h3 {
+  color: white;
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.themeModalContent {
+  padding: 2rem;
+}
+
+.themeModalContent p {
+  color: #cbd5e1;
+  font-size: 1rem;
+  margin: 0 0 1rem 0;
+  line-height: 1.6;
+}
+
+.themeModalContent strong {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.themeModalSubtext {
+  color: #94a3b8 !important;
+  font-size: 0.875rem !important;
+  margin: 0 !important;
+}
+
+.themeModalActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding: 1.5rem 2rem;
+  background: rgba(15, 23, 42, 0.6);
+  border-top: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.themeModalBtnCancel,
+.themeModalBtnConfirm {
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.themeModalBtnCancel {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: white;
+}
+
+.themeModalBtnCancel:hover {
+  background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.themeModalBtnConfirm {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+}
+
+.themeModalBtnConfirm:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+/* Theme Modal Light Mode */
+.systemApp.lightMode .themeModal {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+.systemApp.lightMode .themeModalContent p {
+  color: #475569;
+}
+
+.systemApp.lightMode .themeModalContent strong {
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .themeModalSubtext {
+  color: #64748b !important;
+}
+
+.systemApp.lightMode .themeModalActions {
+  background: #f8fafc;
+  border-top-color: #e2e8f0;
+}
+
+/* Success and Error Modals Light Mode */
+:global(.lightMode) .successModal,
+:global(.lightMode) .errorModal {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+:global(.lightMode) .successModal {
+  border: 2px solid rgba(34, 197, 94, 0.3);
+}
+
+:global(.lightMode) .errorModal {
+  border: 2px solid rgba(239, 68, 68, 0.3);
+}
+
+:global(.lightMode) .successModal h3,
+:global(.lightMode) .errorModal h3 {
+  color: inherit;
+}
+
+:global(.lightMode) .successModal p,
+:global(.lightMode) .errorModal p {
+  color: #334155;
+}

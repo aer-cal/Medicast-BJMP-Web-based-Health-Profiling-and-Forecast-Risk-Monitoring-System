@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/sa_adduser.module.css';
 
-function SaAdduser({ onSuccess, onError }) {
+function SaAdduser({ isDarkMode, onSuccess, onError }) {
   const [formData, setFormData] = useState({
     firstName: '',
     middleName: '',
@@ -141,7 +141,7 @@ function SaAdduser({ onSuccess, onError }) {
   };
 
   return (
-    <div className={styles.contentWrapper}>
+    <div className={`${styles.contentWrapper} ${isDarkMode ? styles.darkMode : styles.lightMode}`}>
       {/* Main Form Section */}
       <div className={styles.formSection}>
           

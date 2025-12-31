@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/sa_add_cell.module.css';
 
-function SaAddCell({ onSuccess, onError }) {
+function SaAddCell({ isDarkMode, onSuccess, onError }) {
   const [formData, setFormData] = useState({
     typeOfCell: '',
     cellNo: '',
@@ -129,7 +129,7 @@ function SaAddCell({ onSuccess, onError }) {
   };
 
   return (
-    <div className={styles.contentWrapper}>
+    <div className={`${styles.contentWrapper} ${isDarkMode ? styles.darkMode : styles.lightMode}`}>
       <div className={styles.formSection}>
         <div className={styles.sectionHeader}>
           <div className={styles.sectionIcon}>

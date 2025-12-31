@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/sa_edituser.module.css';
 
-function SaResetUserPassword() {
+function SaResetUserPassword({ isDarkMode }) {
   const [users, setUsers] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isDeleting, setIsDeleting] = useState({});
@@ -257,7 +257,7 @@ function SaResetUserPassword() {
   );
 
   return (
-    <div className={styles.contentWrapper}>
+    <div className={`${styles.contentWrapper} ${isDarkMode ? styles.darkMode : styles.lightMode}`}>
       {/* Main Form Section */}
       <div className={styles.formSection}>
         
@@ -522,7 +522,7 @@ function SaResetUserPassword() {
 
       {/* Confirmation Modal */}
       {showConfirmModal && ReactDOM.createPortal(
-        <div className={styles.modalOverlay} onClick={cancelDelete}>
+        <div className={`${styles.modalOverlay} ${!isDarkMode ? 'lightMode' : ''}`} onClick={cancelDelete}>
           <div className={styles.confirmModal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.confirmIcon}>
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -547,7 +547,7 @@ function SaResetUserPassword() {
 
       {/* Success Modal */}
       {showSuccessModal && ReactDOM.createPortal(
-        <div className={styles.modalOverlay} onClick={() => setShowSuccessModal(false)}>
+        <div className={`${styles.modalOverlay} ${!isDarkMode ? 'lightMode' : ''}`} onClick={() => setShowSuccessModal(false)}>
           <div className={styles.successModal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.successIcon}>
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -567,7 +567,7 @@ function SaResetUserPassword() {
 
       {/* Error Modal */}
       {showErrorModal && ReactDOM.createPortal(
-        <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+        <div className={`${styles.modalOverlay} ${!isDarkMode ? 'lightMode' : ''}`} onClick={() => setShowErrorModal(false)}>
           <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.errorIcon}>
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

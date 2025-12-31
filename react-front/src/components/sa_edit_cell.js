@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/sa_edit_cell.module.css';
 
-function SaEditCell() {
+function SaEditCell({ isDarkMode }) {
   const [cells, setCells] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [editingCell, setEditingCell] = useState(null);
@@ -211,7 +211,7 @@ function SaEditCell() {
   );
 
   return (
-    <div className={styles.contentWrapper}>
+    <div className={`${styles.contentWrapper} ${isDarkMode ? styles.darkMode : styles.lightMode}`}>
       {/* Main Form Section */}
       <div className={styles.formSection}>
         
@@ -475,7 +475,7 @@ function SaEditCell() {
 
       {/* Confirmation Modal */}
       {showConfirmModal && ReactDOM.createPortal(
-        <div className={styles.modalOverlay}>
+        <div className={`${styles.modalOverlay} ${!isDarkMode ? 'lightMode' : ''}`}>
           <div className={styles.confirmModal}>
             <div className={styles.confirmIcon}>
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
@@ -498,7 +498,7 @@ function SaEditCell() {
 
       {/* Success Modal */}
       {showSuccessModal && ReactDOM.createPortal(
-        <div className={styles.modalOverlay} onClick={() => setShowSuccessModal(false)}>
+        <div className={`${styles.modalOverlay} ${!isDarkMode ? 'lightMode' : ''}`} onClick={() => setShowSuccessModal(false)}>
           <div className={styles.successModal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.successIcon}>
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
@@ -518,7 +518,7 @@ function SaEditCell() {
 
       {/* Error Modal */}
       {showErrorModal && ReactDOM.createPortal(
-        <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+        <div className={`${styles.modalOverlay} ${!isDarkMode ? 'lightMode' : ''}`} onClick={() => setShowErrorModal(false)}>
           <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.errorIcon}>
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none">

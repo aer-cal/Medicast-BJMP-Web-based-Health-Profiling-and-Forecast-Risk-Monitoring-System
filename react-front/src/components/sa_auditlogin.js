@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/sa_auditlogin.module.css';
 
-function SaAuditLogin() {
+function SaAuditLogin({ isDarkMode }) {
   const [auditLogs, setAuditLogs] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -221,10 +221,10 @@ function SaAuditLogin() {
   };
 
   return (
-    <div className={styles.auditContainer}>
+    <div className={`${styles.auditContainer} ${isDarkMode ? styles.darkMode : styles.lightMode}`}>
       {/* Date Modal */}
       {isDateModalOpen && (
-        <div className={styles.modalOverlay} onClick={() => setIsDateModalOpen(false)}>
+        <div className={`${styles.modalOverlay} ${!isDarkMode ? 'lightMode' : ''}`} onClick={() => setIsDateModalOpen(false)}>
           <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.modalHeader}>
               <h3>Select Date</h3>
@@ -458,6 +458,7 @@ function SaAuditLogin() {
           </div>
         </div>
       )}
+
       {/* Filters Section */}
       <div className={styles.filtersCard}>
         <div className={styles.filterRow}>

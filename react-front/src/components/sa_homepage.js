@@ -19,6 +19,12 @@ function SaHomepage() {
       return 'auditlogs';
     }
   }); // Persisted current view with fallback
+  const [isDarkMode, setIsDarkMode] = React.useState(() => {
+    const savedTheme = localStorage.getItem('theme');
+    return savedTheme === 'dark';
+  });
+  const [showThemeModal, setShowThemeModal] = React.useState(false);
+  const [pendingTheme, setPendingTheme] = React.useState(null);
   const [showSuccessModal, setShowSuccessModal] = React.useState(false);
   const [showErrorModal, setShowErrorModal] = React.useState(false);
   const [successMessage, setSuccessMessage] = React.useState('');
@@ -52,6 +58,49 @@ function SaHomepage() {
 
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const toggleDarkMode = (newMode) => {
+    setPendingTheme(newMode);
+    setShowThemeModal(true);
+  };
+
+  const confirmThemeChange = async () => {
+    try {
+      setIsDarkMode(pendingTheme);
+      localStorage.setItem('theme', pendingTheme ? 'dark' : 'light');
+
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        try {
+          const userData = JSON.parse(storedUser);
+          if (userData && userData.id) {
+            await fetch(`${process.env.REACT_APP_API_BASE_URL || 'https://api.bjmpmedicast.com'}/api/update-theme`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                user_id: userData.id,
+                is_darkmode: pendingTheme ? 1 : 0
+              })
+            });
+          }
+        } catch (error) {
+          console.error('Error parsing user data:', error);
+        }
+      }
+    } catch (error) {
+      console.error('Error updating theme:', error);
+    } finally {
+      setShowThemeModal(false);
+      setPendingTheme(null);
+    }
+  };
+
+  const cancelThemeChange = () => {
+    setShowThemeModal(false);
+    setPendingTheme(null);
   };
 
   const handleLogout = () => {
@@ -88,7 +137,7 @@ function SaHomepage() {
   }, [isDropdownOpen]);
 
   return (
-    <div className={styles.systemApp}>
+    <div className={`${styles.systemApp} ${isDarkMode ? styles.darkMode : styles.lightMode}`}>
       {/* System Header */}
       <header className={styles.systemHeader}>
         <div className={styles.headerLeft}>
@@ -144,6 +193,18 @@ function SaHomepage() {
                     <path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24" stroke="currentColor" strokeWidth="2"/>
                   </svg>
                   System Settings
+                </button>
+                <button className={styles.dropdownItem} onClick={() => toggleDarkMode(!isDarkMode)}>
+                  {isDarkMode ? (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  ) : (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+                    </svg>
+                  )}
+                  {isDarkMode ? 'Light Mode' : 'Dark Mode'}
                 </button>
                 <button className={styles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -287,6 +348,7 @@ function SaHomepage() {
             
             {currentView === 'adduser' && (
               <SaAdduser 
+                isDarkMode={isDarkMode}
                 onSuccess={(message) => {
                   setSuccessMessage(message);
                   setShowSuccessModal(true);
@@ -299,11 +361,12 @@ function SaHomepage() {
             )}
             
             {currentView === 'resetpassword' && (
-              <SaResetUserPassword />
+              <SaResetUserPassword isDarkMode={isDarkMode} />
             )}
             
             {currentView === 'addcell' && (
               <SaAddCell 
+                isDarkMode={isDarkMode}
                 onSuccess={(message) => {
                   setCellSuccessMessage(message);
                   setShowCellSuccessModal(true);
@@ -316,7 +379,7 @@ function SaHomepage() {
             )}
             
             {currentView === 'editcell' && (
-              <SaEditCell />
+              <SaEditCell isDarkMode={isDarkMode} />
             )}
             
             {currentView === 'analytics' && (
@@ -328,7 +391,7 @@ function SaHomepage() {
             )}
             
             {currentView === 'auditlogs' && (
-              <SaAuditLogin />
+              <SaAuditLogin isDarkMode={isDarkMode} />
             )}
           </div>
         </main>
@@ -336,7 +399,7 @@ function SaHomepage() {
 
       {/* Success Modal */}
       {showSuccessModal && ReactDOM.createPortal(
-        <div className={styles.modalOverlay} onClick={() => setShowSuccessModal(false)}>
+        <div className={`${styles.modalOverlay} ${!isDarkMode ? 'lightMode' : ''}`} onClick={() => setShowSuccessModal(false)}>
           <div className={styles.successModal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.successIcon}>
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -356,7 +419,7 @@ function SaHomepage() {
 
       {/* Error Modal */}
       {showErrorModal && ReactDOM.createPortal(
-        <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+        <div className={`${styles.modalOverlay} ${!isDarkMode ? 'lightMode' : ''}`} onClick={() => setShowErrorModal(false)}>
           <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.errorIcon}>
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -376,7 +439,7 @@ function SaHomepage() {
 
       {/* Cell Success Modal */}
       {showCellSuccessModal && ReactDOM.createPortal(
-        <div className={styles.modalOverlay} onClick={() => setShowCellSuccessModal(false)}>
+        <div className={`${styles.modalOverlay} ${!isDarkMode ? 'lightMode' : ''}`} onClick={() => setShowCellSuccessModal(false)}>
           <div className={styles.successModal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.successIcon}>
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
@@ -396,7 +459,7 @@ function SaHomepage() {
 
       {/* Cell Error Modal */}
       {showCellErrorModal && ReactDOM.createPortal(
-        <div className={styles.modalOverlay} onClick={() => setShowCellErrorModal(false)}>
+        <div className={`${styles.modalOverlay} ${!isDarkMode ? 'lightMode' : ''}`} onClick={() => setShowCellErrorModal(false)}>
           <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.errorIcon}>
               <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
@@ -410,6 +473,41 @@ function SaHomepage() {
             <button className={styles.errorBtn} onClick={() => setShowCellErrorModal(false)}>
               Close
             </button>
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {/* Theme Change Confirmation Modal */}
+      {showThemeModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay} onClick={cancelThemeChange}>
+          <div className={styles.themeModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.themeModalHeader}>
+              <div className={styles.themeModalIcon}>
+                {pendingTheme ? (
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="#f59e0b"/>
+                  </svg>
+                ) : (
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                )}
+              </div>
+              <h3>Change Theme</h3>
+            </div>
+            <div className={styles.themeModalContent}>
+              <p>Are you sure you want to switch to <strong>{pendingTheme ? 'Dark' : 'Light'} Mode</strong>?</p>
+              <p className={styles.themeModalSubtext}>This will update your theme preference and save it to your account.</p>
+            </div>
+            <div className={styles.themeModalActions}>
+              <button className={styles.themeModalBtnCancel} onClick={cancelThemeChange}>
+                Cancel
+              </button>
+              <button className={styles.themeModalBtnConfirm} onClick={confirmThemeChange}>
+                Confirm
+              </button>
+            </div>
           </div>
         </div>,
         document.body

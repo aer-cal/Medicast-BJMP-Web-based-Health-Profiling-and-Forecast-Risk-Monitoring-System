@@ -683,3 +683,242 @@
   margin-top: 2px;
   color: #60a5fa;
 }
+
+/* Light Mode Styles */
+
+/* Container */
+.auditContainer.lightMode {
+  background: transparent;
+}
+
+/* Filters Card */
+.auditContainer.lightMode .filtersCard {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #87CEFA;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.auditContainer.lightMode .filterLabel {
+  color: #475569;
+}
+
+.auditContainer.lightMode .filterLabel svg {
+  color: #3b82f6;
+}
+
+.auditContainer.lightMode .filterSelect,
+.auditContainer.lightMode .searchInput,
+.auditContainer.lightMode .dateInput {
+  background: #ffffff;
+  border: 2px solid rgba(226, 232, 240, 0.8);
+  color: #1e293b;
+}
+
+.auditContainer.lightMode .filterSelect:focus,
+.auditContainer.lightMode .searchInput:focus,
+.auditContainer.lightMode .dateInput:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.auditContainer.lightMode .filterSelect option {
+  background: #ffffff;
+  color: #1e293b;
+}
+
+.auditContainer.lightMode .searchInput::placeholder {
+  color: #94a3b8;
+}
+
+.auditContainer.lightMode .dateInput {
+  color-scheme: light;
+}
+
+/* Stats Cards */
+.auditContainer.lightMode .statCard {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #87CEFA;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.auditContainer.lightMode .statCard:hover {
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.auditContainer.lightMode .statValue {
+  color: #1e293b;
+}
+
+.auditContainer.lightMode .statLabel {
+  color: #64748b;
+}
+
+/* Table Card */
+.auditContainer.lightMode .tableCard {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #87CEFA;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.auditContainer.lightMode .tableHeader {
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.auditContainer.lightMode .tableHeader h3 {
+  color: #1e293b;
+}
+
+.auditContainer.lightMode .recordCount {
+  color: #64748b;
+}
+
+/* Table */
+.auditContainer.lightMode .auditTable thead {
+  background: rgba(248, 250, 252, 0.8);
+}
+
+.auditContainer.lightMode .auditTable th {
+  color: #475569;
+  border-bottom: 2px solid rgba(226, 232, 240, 0.8);
+}
+
+.auditContainer.lightMode .auditTable tbody tr {
+  border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+.auditContainer.lightMode .auditTable tbody tr:hover {
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.auditContainer.lightMode .auditTable td {
+  color: #334155;
+}
+
+.auditContainer.lightMode .timestampCell {
+  color: #64748b;
+}
+
+.auditContainer.lightMode .emailCell {
+  color: #64748b;
+}
+
+.auditContainer.lightMode .deviceCell {
+  color: #64748b;
+}
+
+/* Loading & Empty States */
+.auditContainer.lightMode .loadingState,
+.auditContainer.lightMode .emptyState {
+  background: transparent;
+}
+
+.auditContainer.lightMode .spinner {
+  border-color: rgba(59, 130, 246, 0.2);
+  border-top-color: #3b82f6;
+}
+
+.auditContainer.lightMode .loadingState p,
+.auditContainer.lightMode .emptyState p {
+  color: #64748b;
+}
+
+.auditContainer.lightMode .emptyState svg {
+  color: #cbd5e1;
+}
+
+.auditContainer.lightMode .emptyState h4 {
+  color: #334155;
+}
+
+/* Pagination */
+.auditContainer.lightMode .pagination {
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.auditContainer.lightMode .pageInfo {
+  color: #64748b;
+}
+
+.auditContainer.lightMode .pageInfo strong {
+  color: #1e293b;
+}
+
+/* Modals */
+:global(.lightMode) .modalOverlay {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+:global(.lightMode) .modal {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+:global(.lightMode) .modalHeader {
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  background: rgba(248, 250, 252, 0.6);
+}
+
+:global(.lightMode) .modalHeader h3 {
+  color: #1e293b;
+}
+
+:global(.lightMode) .modalField label {
+  color: #475569;
+}
+
+:global(.lightMode) .modalField select,
+:global(.lightMode) .modalField input[type="text"] {
+  background: #ffffff;
+  border: 2px solid rgba(226, 232, 240, 0.8);
+  color: #1e293b;
+}
+
+:global(.lightMode) .modalField select:hover,
+:global(.lightMode) .modalField input[type="text"]:hover {
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+:global(.lightMode) .modalField select:focus,
+:global(.lightMode) .modalField input[type="text"]:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  background: #ffffff;
+}
+
+:global(.lightMode) .modalField select option {
+  background: #ffffff;
+  color: #1e293b;
+}
+
+:global(.lightMode) .modalFooter {
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+:global(.lightMode) .modalBtnGhost {
+  color: #475569;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+:global(.lightMode) .modalBtnGhost:hover {
+  background: rgba(226, 232, 240, 0.3);
+  border-color: rgba(148, 163, 184, 0.5);
+  color: #1e293b;
+}
+
+:global(.lightMode) .modalError {
+  color: #dc2626;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-left: 4px solid #ef4444;
+}
+
+:global(.lightMode) .modalHelper {
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+:global(.lightMode) .modalHelper svg {
+  color: #3b82f6;
+}
