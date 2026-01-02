@@ -2210,3 +2210,817 @@
     padding: 1rem;
   }
 }
+
+/* ============================================
+   LIGHT MODE STYLES
+   ============================================ */
+
+.systemApp.lightMode {
+  background: #f8fafc;
+}
+
+.systemApp.lightMode .systemHeader {
+  background: white;
+  color: #1e293b;
+  border-bottom: 1px solid #87CEFA;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.systemApp.lightMode .systemTitle h1 {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .systemTitle p {
+  color: #64748b;
+}
+
+.systemApp.lightMode .systemTime {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .systemUser {
+  color: #64748b;
+}
+
+.systemApp.lightMode .profileIcon {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .profileIcon:hover {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.systemApp.lightMode .profileDropdown {
+  background: white;
+  border-color: #e2e8f0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.systemApp.lightMode .dropdownHeader {
+  border-bottom-color: #e2e8f0;
+}
+
+.systemApp.lightMode .userName {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .userRole {
+  color: #64748b;
+}
+
+.systemApp.lightMode .dropdownDivider {
+  background: #e2e8f0;
+}
+
+.systemApp.lightMode .dropdownItem {
+  color: #475569;
+}
+
+.systemApp.lightMode .dropdownItem:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.systemApp.lightMode .jbrSearchPage {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%);
+}
+
+.systemApp.lightMode .jbrSearchPage::before {
+  background: radial-gradient(circle at 30% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(59, 130, 246, 0.03) 0%, transparent 50%);
+}
+
+.systemApp.lightMode .jbrTitle {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.systemApp.lightMode .jbrBackBtn {
+  background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%);
+  border-color: rgba(59, 130, 246, 0.2);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.systemApp.lightMode .jbrBackBtn:hover {
+  background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
+}
+
+.systemApp.lightMode .searchCard {
+  background: white;
+  border-color: #87CEFA;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(59, 130, 246, 0.05);
+}
+
+.systemApp.lightMode .searchCard:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), 0 6px 16px rgba(59, 130, 246, 0.08);
+}
+
+.systemApp.lightMode .searchHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+.systemApp.lightMode .searchInput {
+  background: #f8fafc;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+.systemApp.lightMode .searchInput:focus {
+  background: white;
+  border-color: #3b82f6;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15), 0 0 0 3px rgba(59, 130, 246, 0.05);
+}
+
+.systemApp.lightMode .searchInput:hover:not(:focus) {
+  border-color: #94a3b8;
+}
+
+.systemApp.lightMode .searchInput::placeholder {
+  color: #94a3b8;
+}
+
+.systemApp.lightMode .inputLabel {
+  color: #475569;
+}
+
+.systemApp.lightMode .inputIcon {
+  background: rgba(59, 130, 246, 0.05);
+  border-color: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .inputGroup:hover .inputIcon {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.systemApp.lightMode .searchButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.systemApp.lightMode .searchButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.25);
+}
+
+.systemApp.lightMode .clearButton {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+.systemApp.lightMode .clearButton:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+.systemApp.lightMode .searchActions {
+  border-top-color: #e2e8f0;
+}
+
+.systemApp.lightMode .resultsSection {
+  background: transparent !important;
+}
+
+.systemApp.lightMode .resultsContainer {
+  background: transparent !important;
+}
+
+.systemApp.lightMode .resultsHeader {
+  background: white !important;
+  border-color: #87CEFA !important;
+}
+
+.systemApp.lightMode .resultsHeaderIcon {
+  background: rgba(59, 130, 246, 0.05) !important;
+  border-color: rgba(59, 130, 246, 0.15) !important;
+  color: #3b82f6 !important;
+}
+
+.systemApp.lightMode .resultsHeaderText h3 {
+  color: #1e293b !important;
+}
+
+.systemApp.lightMode .resultsHeaderText p {
+  color: #64748b !important;
+}
+
+.systemApp.lightMode .resultsTableContainer {
+  background: white !important;
+  border-color: #87CEFA !important;
+}
+
+.systemApp.lightMode .resultsTable {
+  background: white !important;
+}
+
+.systemApp.lightMode .resultsTable thead {
+  background: #f8fafc !important;
+}
+
+.systemApp.lightMode .resultsTable tbody {
+  background: white !important;
+}
+
+.systemApp.lightMode .resultsTable tbody tr {
+  background: white !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.systemApp.lightMode .resultsTable tbody tr:hover {
+  background: rgba(59, 130, 246, 0.05) !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1) !important;
+  transform: none !important;
+}
+
+.systemApp.lightMode .resultsTable th {
+  color: #1e293b !important;
+  background: #f1f5f9 !important;
+  border-bottom-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.systemApp.lightMode .resultsTable td {
+  color: #1e293b !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.systemApp.lightMode .tableHeader {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border-bottom-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.systemApp.lightMode .tableHeader:hover {
+  background: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.systemApp.lightMode .tableRow {
+  background: white !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.systemApp.lightMode .tableRow:hover {
+  background: rgba(59, 130, 246, 0.05) !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1) !important;
+  transform: none !important;
+}
+
+.systemApp.lightMode .tableCell {
+  color: #1e293b !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.systemApp.lightMode .cellText {
+  color: #1e293b !important;
+}
+
+.systemApp.lightMode .patientAvatar {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .tableRow:hover .patientAvatar {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.systemApp.lightMode .cellBadgeAssigned {
+  background: rgba(34, 197, 94, 0.1);
+  color: #16a34a;
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+.systemApp.lightMode .cellBadgeUnassigned {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.systemApp.lightMode .viewButton {
+  background: rgba(59, 130, 246, 0.05);
+  color: #3b82f6;
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.systemApp.lightMode .viewButton:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.systemApp.lightMode .updateButton {
+  background: rgba(34, 197, 94, 0.05);
+  color: #16a34a;
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+.systemApp.lightMode .updateButton:hover {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.systemApp.lightMode .deleteButton {
+  background: rgba(239, 68, 68, 0.05);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.systemApp.lightMode .deleteButton:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.systemApp.lightMode .loadingState,
+.systemApp.lightMode .emptyState {
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.systemApp.lightMode .emptyState h4 {
+  color: #475569;
+}
+
+.systemApp.lightMode .emptyState p {
+  color: #64748b;
+}
+
+.systemApp.lightMode .emptyStateIcon {
+  color: #cbd5e1;
+}
+
+.systemApp.lightMode .statusCompleted {
+  background: rgba(5, 150, 105, 0.1);
+  color: #059669;
+  border-color: rgba(5, 150, 105, 0.2);
+}
+
+.systemApp.lightMode .statusPending {
+  background: rgba(217, 119, 6, 0.1);
+  color: #d97706;
+  border-color: rgba(217, 119, 6, 0.2);
+}
+
+.systemApp.lightMode .statusCancelled {
+  background: rgba(220, 38, 38, 0.1);
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.2);
+}
+
+/* Modal Light Mode Styles */
+.systemApp.lightMode .modalOverlay {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.systemApp.lightMode .modalContent,
+.systemApp.lightMode .modal,
+.systemApp.lightMode .deleteModal,
+.systemApp.lightMode .datePickerModal,
+.systemApp.lightMode .calendarModal,
+.systemApp.lightMode .viewModalContent {
+  background: white;
+  border-color: #e2e8f0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.systemApp.lightMode .modalHeader,
+.systemApp.lightMode .deleteModalHeader,
+.systemApp.lightMode .datePickerHeader,
+.systemApp.lightMode .calendarHeader,
+.systemApp.lightMode .viewModalHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+.systemApp.lightMode .modalBody,
+.systemApp.lightMode .deleteModalBody,
+.systemApp.lightMode .datePickerContent,
+.systemApp.lightMode .viewModalBody {
+  background: white;
+  color: #1e293b;
+}
+
+.systemApp.lightMode .detailItem {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.systemApp.lightMode .detailItem label {
+  color: #475569;
+}
+
+.systemApp.lightMode .detailItem span {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .recordInfo {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+
+.systemApp.lightMode .successMessage {
+  color: #16a34a;
+}
+
+.systemApp.lightMode .successIcon {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+.systemApp.lightMode .errorMessage {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.systemApp.lightMode .modalFooter,
+.systemApp.lightMode .deleteModalActions,
+.systemApp.lightMode .datePickerActions,
+.systemApp.lightMode .calendarActions {
+  background: #f8fafc;
+  border-top-color: #e2e8f0;
+}
+
+.systemApp.lightMode .jbrBtnCancel,
+.systemApp.lightMode .modalBtnGhost,
+.systemApp.lightMode .datePickerClearBtn,
+.systemApp.lightMode .calendarCancelBtn {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.systemApp.lightMode .jbrBtnCancel:hover,
+.systemApp.lightMode .modalBtnGhost:hover,
+.systemApp.lightMode .datePickerClearBtn:hover,
+.systemApp.lightMode .calendarCancelBtn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+.systemApp.lightMode .jbrBtnConfirmDelete {
+  background: linear-gradient(90deg, #DC2626 0%, #B91C1C 100%);
+}
+
+.systemApp.lightMode .jbrBtnConfirmDelete:hover:not(:disabled) {
+  background: linear-gradient(90deg, #B91C1C 0%, #991B1B 100%);
+}
+
+.systemApp.lightMode .modalBtn,
+.systemApp.lightMode .datePickerConfirmBtn,
+.systemApp.lightMode .calendarApplyBtn {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.systemApp.lightMode .modalBtn:hover,
+.systemApp.lightMode .datePickerConfirmBtn:hover:not(:disabled),
+.systemApp.lightMode .calendarApplyBtn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.25);
+}
+
+.systemApp.lightMode .modalField select,
+.systemApp.lightMode .modalField input,
+.systemApp.lightMode .dateSelect {
+  background: #f8fafc;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+.systemApp.lightMode .modalField select:focus,
+.systemApp.lightMode .modalField input:focus,
+.systemApp.lightMode .dateSelect:focus {
+  background: white;
+  border-color: #3b82f6;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15), 0 0 0 3px rgba(59, 130, 246, 0.05);
+}
+
+.systemApp.lightMode .modalField select option,
+.systemApp.lightMode .dateSelect option {
+  background: white;
+  color: #1e293b;
+}
+
+.systemApp.lightMode .modalField label,
+.systemApp.lightMode .dateLabel {
+  color: #475569;
+}
+
+.systemApp.lightMode .modalError {
+  background: rgba(239, 68, 68, 0.05);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.systemApp.lightMode .modalHelper {
+  background: rgba(59, 130, 246, 0.05);
+  color: #3b82f6;
+  border-color: rgba(59, 130, 246, 0.15);
+}
+
+.systemApp.lightMode .previewLabel {
+  color: #64748b;
+}
+
+.systemApp.lightMode .previewDate {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .datePickerInput:hover {
+  border-color: #94a3b8;
+  background: white;
+}
+
+.systemApp.lightMode .calendarTitle {
+  color: white;
+}
+
+.systemApp.lightMode .calendarNavBtn {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.systemApp.lightMode .calendarNavBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.systemApp.lightMode .selectedDateDisplay {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.systemApp.lightMode .todayBtn {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+.systemApp.lightMode .todayBtn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.systemApp.lightMode .dayHeader {
+  color: #64748b;
+}
+
+.systemApp.lightMode .dayCell {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.systemApp.lightMode .dayCell:hover:not(:disabled):not(.otherMonth) {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.systemApp.lightMode .dayCell.otherMonth {
+  color: #cbd5e1;
+}
+
+.systemApp.lightMode .dayCell.today {
+  color: #3b82f6;
+  font-weight: 700;
+}
+
+.systemApp.lightMode .dayCell.selected {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+}
+
+/* View Modal Light Mode */
+.systemApp.lightMode .viewModalHeader::before {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(29, 78, 216, 0.05) 100%);
+}
+
+.systemApp.lightMode .patientHeaderInfo {
+  color: white;
+}
+
+.systemApp.lightMode .patientIconLarge {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.systemApp.lightMode .patientHeaderText h2 {
+  color: white;
+}
+
+.systemApp.lightMode .metadataItem {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.systemApp.lightMode .viewModalCloseBtn {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.systemApp.lightMode .viewModalCloseBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.systemApp.lightMode .infoCard {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.systemApp.lightMode .infoCard:hover {
+  border-color: #87CEFA;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.1);
+}
+
+.systemApp.lightMode .cardHeader {
+  border-bottom-color: #e2e8f0;
+  color: #1e293b;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+}
+
+.systemApp.lightMode .cardHeader svg {
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .cardHeader h3 {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .cardContent {
+  background: white;
+}
+
+.systemApp.lightMode .medicationCount {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border-color: rgba(59, 130, 246, 0.2);
+  border: 1px solid;
+}
+
+.systemApp.lightMode .infoRow {
+  border-bottom-color: #e2e8f0;
+}
+
+.systemApp.lightMode .infoLabel {
+  color: #64748b;
+}
+
+.systemApp.lightMode .infoValue {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .viewModalCellAssigned {
+  background: rgba(34, 197, 94, 0.1);
+  color: #16a34a;
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+.systemApp.lightMode .viewModalCellUnassigned {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.systemApp.lightMode .medicalLabel {
+  color: #64748b;
+}
+
+.systemApp.lightMode .medicalLabel svg {
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .medicalValue {
+  color: #1e293b;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.systemApp.lightMode .medicationCard {
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.systemApp.lightMode .medicationCard:hover {
+  border-color: #87CEFA;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.1);
+}
+
+.systemApp.lightMode .medicationNumber {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.systemApp.lightMode .medicationName {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .medicationDetailLabel {
+  color: #64748b;
+}
+
+.systemApp.lightMode .medicationDetailValue {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .noMedications {
+  color: #64748b;
+}
+
+.systemApp.lightMode .noMedications svg {
+  color: #cbd5e1;
+}
+
+.systemApp.lightMode .noMedications p {
+  color: #64748b;
+}
+
+.systemApp.lightMode .providerInfo {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.systemApp.lightMode .providerAvatar {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .providerName {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .providerRole {
+  color: #64748b;
+}
+
+/* Alternative selectors using data-theme attribute for better specificity */
+.systemApp[data-theme="light"] .resultsTableContainer {
+  background: white !important;
+  border-color: #87CEFA !important;
+}
+
+.systemApp[data-theme="light"] .resultsTable {
+  background: white !important;
+}
+
+.systemApp[data-theme="light"] .resultsTable thead {
+  background: #f8fafc !important;
+}
+
+.systemApp[data-theme="light"] .resultsTable tbody {
+  background: white !important;
+}
+
+.systemApp[data-theme="light"] .resultsTable tbody tr {
+  background: white !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.systemApp[data-theme="light"] .resultsTable tbody tr:hover {
+  background: rgba(59, 130, 246, 0.05) !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1) !important;
+  transform: none !important;
+}
+
+.systemApp[data-theme="light"] .resultsTable th {
+  color: #1e293b !important;
+  background: #f1f5f9 !important;
+  border-bottom-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.systemApp[data-theme="light"] .resultsTable td {
+  color: #1e293b !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.systemApp[data-theme="light"] .tableHeader {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border-bottom-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.systemApp[data-theme="light"] .tableRow {
+  background: white !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.systemApp[data-theme="light"] .tableRow:hover {
+  background: rgba(59, 130, 246, 0.05) !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1) !important;
+  transform: none !important;
+}
+
+.systemApp[data-theme="light"] .tableCell {
+  color: #1e293b !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.systemApp[data-theme="light"] .cellText {
+  color: #1e293b !important;
+}

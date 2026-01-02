@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import styles from '../css-isolated/consult_medication.module.css';
 import API_BASE_URL from '../config';
 
-function ConsultMedication({ hideSystemHeader = false, formData: externalFormData, setFormData: setExternalFormData }) {
+function ConsultMedication({ hideSystemHeader = false, formData: externalFormData, setFormData: setExternalFormData, isDarkMode = true }) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [formData, setFormData] = useState(externalFormData || {
     medications: [{ id: null, medicationName: '', dosage: '', quantity: '' }],
@@ -145,7 +145,7 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
   // Render embedded version when hideSystemHeader is true
   if (hideSystemHeader) {
     return (
-      <div className={styles.embeddedContainer}>
+      <div className={`${styles.embeddedContainer} ${!isDarkMode ? styles.lightMode : ''}`}>
         {/* Form Section - Direct content without separate header */}
         <div className={`${styles.formSection} ${styles.consultationFormSection}`}>
           <div className={styles.sectionHeader}>
@@ -304,7 +304,7 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
 
   // Regular standalone version
   return (
-    <div className={styles.consultMedicationContainer}>
+    <div className={`${styles.consultMedicationContainer} ${!isDarkMode ? styles.lightMode : ''}`}>
       {/* System Header */}
       <header className={styles.systemHeader}>
         <div className={styles.headerLeft}>

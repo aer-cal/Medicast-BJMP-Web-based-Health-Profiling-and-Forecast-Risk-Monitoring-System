@@ -1177,3 +1177,386 @@
     font-size: 0.75rem;
   }
 }
+
+/* ==================== LIGHT MODE STYLES ==================== */
+
+/* Follow-up Container */
+.followupContainer.lightMode {
+  background: transparent !important;
+}
+
+/* Form Container */
+.followupContainer.lightMode .formContainer {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Form Section */
+.followupContainer.lightMode .formSection {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+}
+
+.followupContainer.lightMode .formSection:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Section Header */
+.followupContainer.lightMode .sectionHeader {
+  border-bottom: 2px solid #87CEFA !important;
+}
+
+.followupContainer.lightMode .sectionIcon {
+  background: rgba(59, 130, 246, 0.1) !important;
+}
+
+.followupContainer.lightMode .sectionIcon svg {
+  color: #3b82f6 !important;
+}
+
+.followupContainer.lightMode .sectionTitle {
+  color: #1e293b !important;
+}
+
+/* Loading Container */
+.followupContainer.lightMode .loadingContainer p {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .loadingSpinner {
+  border-color: rgba(59, 130, 246, 0.2) !important;
+  border-top-color: #3b82f6 !important;
+}
+
+/* Calendar Header */
+.followupContainer.lightMode .calendarHeader {
+  background: rgba(248, 250, 252, 0.6) !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.followupContainer.lightMode .calendarTitle {
+  color: #1e293b !important;
+}
+
+.followupContainer.lightMode .calendarWeek {
+  color: #64748b !important;
+}
+
+/* Navigation Buttons */
+.followupContainer.lightMode .btnToday {
+  background: rgba(241, 245, 249, 0.8) !important;
+  border-color: rgba(226, 232, 240, 0.8) !important;
+  color: #475569 !important;
+}
+
+.followupContainer.lightMode .btnToday:hover {
+  background: white !important;
+  border-color: #3b82f6 !important;
+  color: #3b82f6 !important;
+}
+
+.followupContainer.lightMode .btnNav {
+  background: rgba(241, 245, 249, 0.8) !important;
+  border-color: rgba(226, 232, 240, 0.8) !important;
+  color: #475569 !important;
+}
+
+.followupContainer.lightMode .btnNav:hover {
+  background: white !important;
+  border-color: #3b82f6 !important;
+  color: #3b82f6 !important;
+}
+
+.followupContainer.lightMode .viewSelector {
+  background: rgba(241, 245, 249, 0.8) !important;
+  border-color: rgba(226, 232, 240, 0.8) !important;
+}
+
+.followupContainer.lightMode .viewSelector:hover {
+  background: white !important;
+  border-color: #3b82f6 !important;
+}
+
+.followupContainer.lightMode .btnView {
+  color: #475569 !important;
+}
+
+/* Calendar Grid */
+.followupContainer.lightMode .calendarGrid {
+  background: white !important;
+}
+
+.followupContainer.lightMode .dayHeaders {
+  background: rgba(248, 250, 252, 0.8) !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.followupContainer.lightMode .dayHeader {
+  color: #64748b !important;
+  border-right-color: #e2e8f0 !important;
+}
+
+.followupContainer.lightMode .daysGrid {
+  background: white !important;
+}
+
+.followupContainer.lightMode .dayCell {
+  background: white !important;
+  border-right-color: #e2e8f0 !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.followupContainer.lightMode .dayCell:hover {
+  background: rgba(59, 130, 246, 0.05) !important;
+  border-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.followupContainer.lightMode .dayNumber {
+  color: #1e293b !important;
+}
+
+.followupContainer.lightMode .dayCell.otherMonth {
+  background: rgba(248, 250, 252, 0.5) !important;
+  border-color: #f1f5f9 !important;
+}
+
+.followupContainer.lightMode .dayCell.otherMonth .dayNumber {
+  color: #cbd5e1 !important;
+}
+
+.followupContainer.lightMode .dayCell.today {
+  background: rgba(59, 130, 246, 0.08) !important;
+}
+
+.followupContainer.lightMode .dayCell.today .dayNumber {
+  background: #3b82f6 !important;
+  color: white !important;
+}
+
+.followupContainer.lightMode .dayCell.selected {
+  background: rgba(59, 130, 246, 0.12) !important;
+  border-color: #87CEFA !important;
+}
+
+.followupContainer.lightMode .dayCell.selected .dayNumber {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  color: white !important;
+}
+
+.followupContainer.lightMode .dayCell.selected:hover {
+  background: rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Consult Badge */
+.followupContainer.lightMode .consultBadge {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Selected Date Info */
+.followupContainer.lightMode .selectedDateInfo {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(59, 130, 246, 0.05)) !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+}
+
+.followupContainer.lightMode .noSelectionMessage {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .noSelectionMessage svg {
+  color: #cbd5e1 !important;
+}
+
+.followupContainer.lightMode .noSelectionMessage p {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .noSelectionMessage span {
+  color: #94a3b8 !important;
+}
+
+.followupContainer.lightMode .selectedDateHeader {
+  color: #1e293b !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.followupContainer.lightMode .selectedDateHeader svg {
+  color: #10b981 !important;
+}
+
+.followupContainer.lightMode .selectedDateHeader span {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .selectedDateDisplay strong {
+  color: #1e293b !important;
+}
+
+.followupContainer.lightMode .noDateSelected {
+  color: #64748b !important;
+}
+
+/* Schedule Button */
+.followupContainer.lightMode .btnScheduleFollowup:disabled {
+  background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%) !important;
+}
+
+/* Consultations List */
+.followupContainer.lightMode .consultationsHeader {
+  color: #1e293b !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.followupContainer.lightMode .consultationsHeader svg {
+  color: #3b82f6 !important;
+}
+
+.followupContainer.lightMode .consultationsScroll::-webkit-scrollbar-track {
+  background: rgba(226, 232, 240, 0.4) !important;
+}
+
+.followupContainer.lightMode .consultationsScroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5) !important;
+}
+
+.followupContainer.lightMode .consultationsScroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7) !important;
+}
+
+.followupContainer.lightMode .noConsultations {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .noConsultations svg {
+  color: #cbd5e1 !important;
+}
+
+.followupContainer.lightMode .noConsultations p {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .noConsultations span {
+  color: #94a3b8 !important;
+}
+
+.followupContainer.lightMode .consultationItem {
+  background: rgba(248, 250, 252, 0.8) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.followupContainer.lightMode .consultationItem:hover {
+  background: white !important;
+  border-color: #87CEFA !important;
+}
+
+.followupContainer.lightMode .consultationIcon {
+  background: rgba(59, 130, 246, 0.1) !important;
+  border-color: rgba(59, 130, 246, 0.2) !important;
+  color: #3b82f6 !important;
+}
+
+.followupContainer.lightMode .consultationPatient {
+  color: #1e293b !important;
+}
+
+.followupContainer.lightMode .consultationTime {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .consultationAlias {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .consultationCell {
+  color: #475569 !important;
+  background: rgba(226, 232, 240, 0.5) !important;
+}
+
+/* Modal Styles */
+.followupContainer.lightMode .confirmModalContent {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15) !important;
+}
+
+.followupContainer.lightMode .modalHeader {
+  background: rgba(248, 250, 252, 0.8) !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.followupContainer.lightMode .modalHeader h3 {
+  color: #1e293b !important;
+}
+
+.followupContainer.lightMode .closeButton {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .closeButton:hover {
+  color: #1e293b !important;
+}
+
+.followupContainer.lightMode .modalBody {
+  background: white !important;
+}
+
+.followupContainer.lightMode .confirmMessage {
+  color: #1e293b !important;
+}
+
+.followupContainer.lightMode .pdlDetailsCard {
+  background: rgba(248, 250, 252, 0.6) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.followupContainer.lightMode .pdlPhoto {
+  border-color: #87CEFA !important;
+}
+
+.followupContainer.lightMode .pdlPhotoPlaceholder {
+  background: rgba(241, 245, 249, 0.6) !important;
+  border-color: rgba(226, 232, 240, 0.8) !important;
+  color: #94a3b8 !important;
+}
+
+.followupContainer.lightMode .pdlPhotoPlaceholder svg {
+  color: #cbd5e1 !important;
+}
+
+.followupContainer.lightMode .pdlDetailItem label {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .pdlDetailItem span {
+  color: #1e293b !important;
+}
+
+.followupContainer.lightMode .cancelConfirmButton {
+  background: rgba(241, 245, 249, 0.8) !important;
+  border-color: rgba(226, 232, 240, 0.8) !important;
+  color: #475569 !important;
+}
+
+.followupContainer.lightMode .cancelConfirmButton:hover {
+  background: rgba(226, 232, 240, 0.8) !important;
+}
+
+/* Selection Success Modal */
+.followupContainer.lightMode .selectionSuccessModalContent {
+  background: white !important;
+  border: 2px solid #10b981 !important;
+}
+
+.followupContainer.lightMode .selectionSuccessModalHeader {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)) !important;
+  border-bottom-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+.followupContainer.lightMode .selectionSuccessMessage {
+  color: #1e293b !important;
+}
+
+.followupContainer.lightMode .selectionSuccessDetails {
+  color: #64748b !important;
+}

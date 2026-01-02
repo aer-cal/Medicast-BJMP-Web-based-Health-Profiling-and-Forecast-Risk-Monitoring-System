@@ -26,6 +26,14 @@ function ConsultSearch() {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
   const [selectedPDL, setSelectedPDL] = useState(null);
+  
+  // Theme State
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const savedTheme = localStorage.getItem('theme');
+    return savedTheme !== 'light';
+  });
+  const [showThemeModal, setShowThemeModal] = useState(false);
+  const [pendingTheme, setPendingTheme] = useState(null);
 
   console.log('ConsultSearch component rendered, selectedPDL:', selectedPDL);
 
@@ -66,6 +74,43 @@ function ConsultSearch() {
 
   const handleLogout = () => {
     navigate('/login');
+  };
+  
+  const toggleDarkMode = () => {
+    setPendingTheme(!isDarkMode);
+    setShowThemeModal(true);
+  };
+
+  const confirmThemeChange = async () => {
+    const newTheme = !isDarkMode;
+    setIsDarkMode(newTheme);
+    localStorage.setItem('theme', newTheme ? 'dark' : 'light');
+    
+    try {
+      const user = JSON.parse(localStorage.getItem('user'));
+      if (user && user.user_id) {
+        await fetch(`${API_BASE_URL}/api/update-theme`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            user_id: user.user_id,
+            is_darkmode: newTheme
+          }),
+        });
+      }
+    } catch (error) {
+      console.error('Error updating theme:', error);
+    }
+    
+    setShowThemeModal(false);
+    setPendingTheme(null);
+  };
+
+  const cancelThemeChange = () => {
+    setShowThemeModal(false);
+    setPendingTheme(null);
   };
 
   const formatDate = (date) => {
@@ -329,7 +374,7 @@ function ConsultSearch() {
   };
 
   return (
-    <div className={styles.systemApp}>
+    <div className={`${styles.systemApp} ${isDarkMode ? '' : styles.lightMode}`}>
       {/* System Header */}
       <header className={styles.systemHeader}>
         <div className={styles.headerLeft}>
@@ -372,6 +417,19 @@ function ConsultSearch() {
                   </div>
                 </div>
                 <div className={styles.dropdownDivider}></div>
+                <button 
+                  className={styles.dropdownItem}
+                  onClick={toggleDarkMode}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    {isDarkMode ? (
+                      <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    ) : (
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    )}
+                  </svg>
+                  {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                </button>
                 <button className={styles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -849,6 +907,68 @@ function ConsultSearch() {
                   </div>
                 </>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+      
+      {/* Theme Change Confirmation Modal */}
+      {showThemeModal && (
+        <div className={styles.modalOverlay} onClick={cancelThemeChange}>
+          <div className={styles.confirmModalContent} onClick={(e) => e.stopPropagation()} style={{
+            maxWidth: '400px',
+            border: '1px solid #3b82f6'
+          }}>
+            <div className={styles.modalHeader} style={{
+              background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
+              borderBottom: '1px solid rgba(59, 130, 246, 0.3)'
+            }}>
+              <h3>🎨 Change Theme</h3>
+              <button 
+                className={styles.closeButton}
+                onClick={cancelThemeChange}
+              >
+                ×
+              </button>
+            </div>
+            
+            <div className={styles.modalBody} style={{ textAlign: 'center', padding: '2rem' }}>
+              <div style={{
+                fontSize: '3rem',
+                marginBottom: '1rem'
+              }}>
+                {pendingTheme ? '🌙' : '☀️'}
+              </div>
+              <p style={{ 
+                fontSize: '1.1rem',
+                marginBottom: '0.5rem',
+                color: isDarkMode ? '#e2e8f0' : '#1e293b',
+                fontWeight: 600
+              }}>
+                Switch to {pendingTheme ? 'Dark' : 'Light'} Mode?
+              </p>
+              <p style={{ 
+                fontSize: '0.875rem',
+                color: isDarkMode ? '#94a3b8' : '#64748b',
+                marginBottom: '1.5rem'
+              }}>
+                Your preference will be saved
+              </p>
+            </div>
+            
+            <div className={styles.confirmActions}>
+              <button 
+                className={styles.cancelConfirmButton}
+                onClick={cancelThemeChange}
+              >
+                Cancel
+              </button>
+              <button 
+                className={styles.confirmSelectButton}
+                onClick={confirmThemeChange}
+              >
+                Confirm
+              </button>
             </div>
           </div>
         </div>

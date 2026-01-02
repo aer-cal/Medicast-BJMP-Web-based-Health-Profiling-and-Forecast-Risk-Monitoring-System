@@ -3377,3 +3377,733 @@
     width: 100%;
   }
 }
+
+/* ==========================================
+   LIGHT MODE STYLES
+   ========================================== */
+
+.consultWizardContainer.lightMode {
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+}
+
+.consultWizardContainer.lightMode .systemHeader {
+  background: white;
+  border-bottom: 1px solid #87CEFA;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.consultWizardContainer.lightMode .systemTitle h1 {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .systemTitle p {
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .systemTime {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .systemUser {
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .profileIcon {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.consultWizardContainer.lightMode .profileIcon:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.consultWizardContainer.lightMode .dashboard-btn {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #1e293b;
+  text-shadow: none;
+}
+
+.consultWizardContainer.lightMode .dashboard-btn:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(16, 185, 129, 0.2));
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.consultWizardContainer.lightMode .profileDropdown {
+  background: white;
+  border-color: #e2e8f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.consultWizardContainer.lightMode .dropdownHeader {
+  border-bottom-color: #e2e8f0;
+}
+
+.consultWizardContainer.lightMode .userName {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .userRole {
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .dropdownDivider {
+  background: #e2e8f0;
+}
+
+.consultWizardContainer.lightMode .dropdownItem {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .dropdownItem:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.consultWizardContainer.lightMode .dropdownItem svg {
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .dropdownItem:hover svg {
+  color: #3b82f6;
+}
+
+.consultWizardContainer.lightMode .consultContentWrapper {
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+}
+
+.consultWizardContainer.lightMode .sidebar {
+  background: rgba(255, 255, 255, 0.95);
+  border-right: 1px solid #87CEFA;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+}
+
+.consultWizardContainer.lightMode .sidebarTitle {
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .sidebarLink {
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .sidebarLink:hover:not(.active) {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.consultWizardContainer.lightMode .sidebarLink.active {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.consultWizardContainer.lightMode .sidebarIcon {
+  color: #3b82f6;
+}
+
+.consultWizardContainer.lightMode .contentHeader {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #e2e8f0;
+  border-left-color: #87CEFA;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.consultWizardContainer.lightMode .pageTitle {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .pageSubtitle {
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .selectedPdlCard {
+  background: white;
+  border-color: #87CEFA;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+}
+
+.consultWizardContainer.lightMode .selectedPdlHeaderTitle h3 {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .selectedPdlLabel {
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .selectedPdlValue {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .clearPdlButton {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.consultWizardContainer.lightMode .formSection {
+  background: white !important;
+  border-color: #87CEFA !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.consultWizardContainer.lightMode .formLabel {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .formInput {
+  background: white;
+  border-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .formInput:focus {
+  border-color: #87CEFA;
+  box-shadow: 0 0 0 3px rgba(135, 206, 250, 0.1);
+}
+
+.consultWizardContainer.lightMode .formInput::placeholder {
+  color: #94a3b8;
+}
+
+.consultWizardContainer.lightMode .searchButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.consultWizardContainer.lightMode .searchButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.consultWizardContainer.lightMode .clearButton {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.consultWizardContainer.lightMode .clearButton:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.consultWizardContainer.lightMode .resultsTableCard {
+  background: white !important;
+  border-color: #87CEFA !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.consultWizardContainer.lightMode .tableCardHeader {
+  background: white !important;
+  border-bottom-color: #e2e8f0 !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.consultWizardContainer.lightMode .tableCardHeader h3 {
+  color: #1e293b !important;
+}
+
+.consultWizardContainer.lightMode .tableWrapper {
+  background: white !important;
+  border-color: #e2e8f0 !important;
+}
+
+.consultWizardContainer.lightMode .recordCount {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.consultWizardContainer.lightMode .resultsTable {
+  background: white !important;
+}
+
+.consultWizardContainer.lightMode .resultsTable thead {
+  background: #f1f5f9 !important;
+}
+
+.consultWizardContainer.lightMode .resultsTable tbody {
+  background: white !important;
+}
+
+.consultWizardContainer.lightMode .resultsTable th {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  border-bottom-color: #e2e8f0 !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.consultWizardContainer.lightMode .resultsTable tbody tr {
+  background: white !important;
+  border-bottom-color: #f1f5f9 !important;
+}
+
+.consultWizardContainer.lightMode .resultsTable tbody tr:hover {
+  background: rgba(59, 130, 246, 0.05) !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1) !important;
+  transform: none !important;
+}
+
+.consultWizardContainer.lightMode .resultsTable td {
+  color: #1e293b !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.consultWizardContainer.lightMode .tableHeader {
+  background: #f8fafc !important;
+  color: #1e293b !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.consultWizardContainer.lightMode .tableRow {
+  background: white !important;
+  border-bottom-color: #f1f5f9 !important;
+}
+
+.consultWizardContainer.lightMode .tableRow:hover {
+  background: rgba(59, 130, 246, 0.05) !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1) !important;
+  transform: none !important;
+}
+
+.consultWizardContainer.lightMode .tableCell {
+  color: #1e293b !important;
+}
+
+.consultWizardContainer.lightMode .cellText {
+  color: #1e293b !important;
+}
+
+/* Keep cellBadge and selectButton colors the same in light mode */
+
+.consultWizardContainer.lightMode .nextButton,
+.consultWizardContainer.lightMode .submitButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.consultWizardContainer.lightMode .nextButton:hover:not(:disabled),
+.consultWizardContainer.lightMode .submitButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.consultWizardContainer.lightMode .backButton {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .backButton:hover:not(:disabled) {
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.consultWizardContainer.lightMode .clearFormButton {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.consultWizardContainer.lightMode .clearFormButton:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.consultWizardContainer.lightMode .progressBarContainer {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #87CEFA;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.consultWizardContainer.lightMode .progressBar {
+  background: #f1f5f9;
+  border: 1px solid #87CEFA;
+}
+
+.consultWizardContainer.lightMode .progressFill {
+  background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%);
+}
+
+.consultWizardContainer.lightMode .stepCircle {
+  background: rgba(148, 163, 184, 0.2);
+  border-color: rgba(148, 163, 184, 0.4);
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .stepCompleted {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #10b981;
+}
+
+.consultWizardContainer.lightMode .stepCurrent {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: #3b82f6;
+}
+
+.consultWizardContainer.lightMode .stepLabel {
+  color: #1e293b !important;
+  font-weight: 600;
+}
+
+.consultWizardContainer.lightMode .stepActive {
+  color: #1e293b !important;
+  font-weight: 700;
+}
+
+.consultWizardContainer.lightMode .paginationButton {
+  background: white;
+  border-color: #e2e8f0;
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .paginationButton:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: #87CEFA;
+  color: #3b82f6;
+}
+
+.consultWizardContainer.lightMode .paginationNumber {
+  background: white;
+  border-color: #e2e8f0;
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .paginationNumber:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: #87CEFA;
+  color: #3b82f6;
+}
+
+.consultWizardContainer.lightMode .paginationNumber.active {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border-color: #3b82f6;
+  color: white;
+}
+
+/* Modal Light Mode Styles */
+.consultWizardContainer.lightMode .modalOverlay {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.consultWizardContainer.lightMode .confirmModalContent,
+.consultWizardContainer.lightMode .successModalContent,
+.consultWizardContainer.lightMode .clearFormModalContent,
+.consultWizardContainer.lightMode .validationModalContent,
+.consultWizardContainer.lightMode .searchValidationModalContent,
+.consultWizardContainer.lightMode .selectionSuccessModalContent {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2) !important;
+}
+
+.consultWizardContainer.lightMode .modalHeader {
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.consultWizardContainer.lightMode .modalHeader h3,
+.consultWizardContainer.lightMode .successModalHeader h3,
+.consultWizardContainer.lightMode .clearFormModalHeader h3,
+.consultWizardContainer.lightMode .validationModalHeader h3,
+.consultWizardContainer.lightMode .searchValidationModalHeader h3,
+.consultWizardContainer.lightMode .selectionSuccessModalHeader h3 {
+  color: #1e293b !important;
+}
+
+.consultWizardContainer.lightMode .closeButton {
+  color: #64748b !important;
+}
+
+.consultWizardContainer.lightMode .closeButton:hover {
+  background: rgba(100, 116, 139, 0.1) !important;
+  color: #1e293b !important;
+}
+
+.consultWizardContainer.lightMode .modalBody p,
+.consultWizardContainer.lightMode .confirmMessage p {
+  color: #1e293b !important;
+}
+
+.consultWizardContainer.lightMode .pdlDetailsCard {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+.consultWizardContainer.lightMode .pdlDetailItem label {
+  color: #64748b !important;
+}
+
+.consultWizardContainer.lightMode .pdlDetailItem span {
+  color: #1e293b !important;
+  background: white !important;
+  border-color: #e2e8f0 !important;
+}
+
+.consultWizardContainer.lightMode .pdlPhoto {
+  border-color: #87CEFA !important;
+}
+
+.consultWizardContainer.lightMode .pdlPhotoPlaceholder {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #94a3b8 !important;
+}
+
+.consultWizardContainer.lightMode .cancelConfirmButton {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .cancelConfirmButton:hover {
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.consultWizardContainer.lightMode .confirmSelectButton,
+.consultWizardContainer.lightMode .btnSuccessOk,
+.consultWizardContainer.lightMode .btnGoToSection,
+.consultWizardContainer.lightMode .btnCloseSelectionSuccess {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.consultWizardContainer.lightMode .confirmSelectButton:hover,
+.consultWizardContainer.lightMode .btnSuccessOk:hover,
+.consultWizardContainer.lightMode .btnGoToSection:hover,
+.consultWizardContainer.lightMode .btnCloseSelectionSuccess:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.consultWizardContainer.lightMode .successMessage,
+.consultWizardContainer.lightMode .clearFormMessage,
+.consultWizardContainer.lightMode .validationMessage,
+.consultWizardContainer.lightMode .searchValidationMessage,
+.consultWizardContainer.lightMode .selectionSuccessMessage {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .clearFormWarning {
+  background: rgba(239, 68, 68, 0.05);
+  border-color: rgba(239, 68, 68, 0.2);
+  color: #991b1b;
+}
+
+.consultWizardContainer.lightMode .btnCancelClear,
+.consultWizardContainer.lightMode .btnCloseValidation,
+.consultWizardContainer.lightMode .btnCloseSearchValidation {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .btnCancelClear:hover,
+.consultWizardContainer.lightMode .btnCloseValidation:hover,
+.consultWizardContainer.lightMode .btnCloseSearchValidation:hover {
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.consultWizardContainer.lightMode .btnConfirmClear {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.consultWizardContainer.lightMode .btnConfirmClear:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.consultWizardContainer.lightMode .missingFieldsContainer,
+.consultWizardContainer.lightMode .searchFieldsContainer {
+  background: rgba(239, 68, 68, 0.05);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.consultWizardContainer.lightMode .fieldName,
+.consultWizardContainer.lightMode .searchFieldName {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .validationSectionInfo {
+  background: rgba(59, 130, 246, 0.05);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: #1e40af;
+}
+
+.consultWizardContainer.lightMode .sectionName {
+  color: #3b82f6;
+}
+
+.consultWizardContainer.lightMode .selectionSuccessDetails {
+  background: rgba(16, 185, 129, 0.05);
+  border-color: rgba(16, 185, 129, 0.2);
+  color: #065f46;
+}
+
+/* Follow-up Modal Light Mode */
+.consultWizardContainer.lightMode .followUpModalContent {
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.consultWizardContainer.lightMode .followUpModalHeader h3 {
+  color: white;
+}
+
+.consultWizardContainer.lightMode .followUpMessage {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .followUpDescription {
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .btnNoFollowUp {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .btnNoFollowUp:hover {
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.consultWizardContainer.lightMode .btnYesFollowUp {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.consultWizardContainer.lightMode .btnYesFollowUp:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+/* Follow-up Date Picker Modal Light Mode */
+.consultWizardContainer.lightMode .followUpDateModalContent {
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.consultWizardContainer.lightMode .followUpDateHeader h3 {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .followUpDateHeader p {
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .followUpCalendarHeader {
+  background: #f8fafc;
+  border-bottom-color: #e2e8f0;
+}
+
+.consultWizardContainer.lightMode .followUpCalendarHeader h4 {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .followUpBtnNav {
+  background: white;
+  border-color: #e2e8f0;
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .followUpBtnNav:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.consultWizardContainer.lightMode .followUpDayHeader {
+  color: #64748b;
+  background: #f8fafc;
+}
+
+.consultWizardContainer.lightMode .followUpDayCell {
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.consultWizardContainer.lightMode .followUpDayCell:hover {
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.consultWizardContainer.lightMode .followUpDayNumber {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .followUpDayCell.otherMonth .followUpDayNumber {
+  color: #cbd5e1;
+}
+
+.consultWizardContainer.lightMode .followUpDayCell.today .followUpDayNumber {
+  background: rgba(16, 185, 129, 0.2);
+  color: #059669;
+}
+
+.consultWizardContainer.lightMode .followUpDayCell.selected {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.consultWizardContainer.lightMode .followUpDayCell.selected .followUpDayNumber {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+}
+
+.consultWizardContainer.lightMode .followUpSelectedInfo {
+  background: #f8fafc;
+  border-left-color: #e2e8f0;
+}
+
+.consultWizardContainer.lightMode .followUpSelectedLabel {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .btnClearAllDates {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.consultWizardContainer.lightMode .btnClearAllDates:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.consultWizardContainer.lightMode .followUpNoSelection {
+  color: #94a3b8;
+}
+
+.consultWizardContainer.lightMode .followUpNoSelection svg {
+  color: #cbd5e1;
+}
+
+.consultWizardContainer.lightMode .followUpSelectedDateItem {
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.consultWizardContainer.lightMode .followUpSelectedDateItem:hover {
+  background: rgba(59, 130, 246, 0.05);
+  border-color: #87CEFA;
+}
+
+.consultWizardContainer.lightMode .followUpDateItemDay {
+  color: #1e293b;
+}
+
+.consultWizardContainer.lightMode .followUpDateItemFull {
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .btnRemoveDate {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.consultWizardContainer.lightMode .btnRemoveDate:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.consultWizardContainer.lightMode .btnFollowUpDateCancel {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #64748b;
+}
+
+.consultWizardContainer.lightMode .btnFollowUpDateCancel:hover {
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.consultWizardContainer.lightMode .btnFollowUpDateConfirm {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.consultWizardContainer.lightMode .btnFollowUpDateConfirm:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}

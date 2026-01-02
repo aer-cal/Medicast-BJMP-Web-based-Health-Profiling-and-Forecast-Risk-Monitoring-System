@@ -1261,3 +1261,182 @@
     border-radius: 10px;
   }
 }
+
+/* ==================== EMBEDDED CONTAINER LIGHT MODE ==================== */
+
+/* Embedded Container - Used when embedded in wizard */
+.embeddedContainer.lightMode {
+  background: transparent !important;
+}
+
+/* Form Section Light Mode for Embedded */
+.embeddedContainer.lightMode .formSection {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+}
+
+.embeddedContainer.lightMode .formSection:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+}
+
+.embeddedContainer.lightMode .consultationFormSection {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+}
+
+/* Section Header */
+.embeddedContainer.lightMode .sectionHeader {
+  border-bottom: 2px solid #87CEFA !important;
+}
+
+.embeddedContainer.lightMode .sectionIcon {
+  background: rgba(59, 130, 246, 0.1) !important;
+}
+
+.embeddedContainer.lightMode .sectionIcon svg {
+  color: #3b82f6 !important;
+}
+
+.embeddedContainer.lightMode .sectionTitle {
+  color: #1e293b !important;
+}
+
+/* Subsection Title */
+.embeddedContainer.lightMode .subsectionTitle {
+  color: #1e293b !important;
+  border-left-color: #3b82f6 !important;
+}
+
+.embeddedContainer.lightMode .subsectionTitle svg {
+  color: #3b82f6 !important;
+}
+
+/* Additional Info Section */
+.embeddedContainer.lightMode .additionalInfoSection {
+  background: rgba(248, 250, 252, 0.6) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.embeddedContainer.lightMode .additionalInfoSection:hover {
+  background: white !important;
+  border-color: #87CEFA !important;
+}
+
+/* Medication Cards */
+.embeddedContainer.lightMode .medicationCard {
+  background: rgba(248, 250, 252, 0.6) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.embeddedContainer.lightMode .medicationCard:hover {
+  background: white !important;
+  border-color: #87CEFA !important;
+}
+
+.embeddedContainer.lightMode .cardHeader {
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.embeddedContainer.lightMode .cardTitle {
+  color: #1e293b !important;
+}
+
+.embeddedContainer.lightMode .cardTitle::before {
+  color: #3b82f6 !important;
+}
+
+.embeddedContainer.lightMode .removeButton {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.2) !important;
+  color: #dc2626 !important;
+}
+
+.embeddedContainer.lightMode .removeButton:hover {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: #ef4444 !important;
+}
+
+/* Form Elements */
+.embeddedContainer.lightMode .formLabel {
+  color: #475569 !important;
+}
+
+.embeddedContainer.lightMode .formInput,
+.embeddedContainer.lightMode .formTextarea,
+.embeddedContainer.lightMode .formSelect {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.embeddedContainer.lightMode .formInput:hover,
+.embeddedContainer.lightMode .formTextarea:hover,
+.embeddedContainer.lightMode .formSelect:hover {
+  border-color: #cbd5e1 !important;
+}
+
+.embeddedContainer.lightMode .formInput:focus,
+.embeddedContainer.lightMode .formTextarea:focus,
+.embeddedContainer.lightMode .formSelect:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+  background: white !important;
+}
+
+.embeddedContainer.lightMode .formInput::placeholder,
+.embeddedContainer.lightMode .formTextarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.embeddedContainer.lightMode .formInput:focus::placeholder,
+.embeddedContainer.lightMode .formTextarea:focus::placeholder {
+  color: #cbd5e1 !important;
+}
+
+/* Add Medication Button */
+.embeddedContainer.lightMode .addMedicationButton {
+  background: rgba(59, 130, 246, 0.1) !important;
+  border-color: rgba(59, 130, 246, 0.2) !important;
+  color: #3b82f6 !important;
+}
+
+.embeddedContainer.lightMode .addMedicationButton:hover {
+  background: rgba(59, 130, 246, 0.15) !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Form Actions */
+.embeddedContainer.lightMode .formActions {
+  border-top-color: #e2e8f0 !important;
+}
+
+.embeddedContainer.lightMode .clearButton {
+  background: linear-gradient(135deg, #94a3b8, #64748b) !important;
+  box-shadow: 0 4px 12px rgba(100, 116, 139, 0.2) !important;
+}
+
+.embeddedContainer.lightMode .clearButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #64748b, #475569) !important;
+  box-shadow: 0 6px 16px rgba(100, 116, 139, 0.3) !important;
+}
+
+.embeddedContainer.lightMode .submitButton {
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2) !important;
+}
+
+.embeddedContainer.lightMode .submitButton:hover:not(:disabled) {
+  box-shadow: 0 6px 16px rgba(6, 182, 212, 0.3) !important;
+}
+
+/* Success Message */
+.embeddedContainer.lightMode .successMessage {
+  background: rgba(16, 185, 129, 0.05) !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+  color: #059669 !important;
+}
+
+.embeddedContainer.lightMode .successMessage p {
+  color: #059669 !important;
+}

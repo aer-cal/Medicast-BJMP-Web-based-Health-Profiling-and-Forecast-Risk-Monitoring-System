@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/consult_symptoms.module.css';
 
-function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData, setFormData: setExternalFormData }) {
+function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData, setFormData: setExternalFormData, isDarkMode = true }) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [formData, setFormData] = useState(externalFormData || {
     date: '',
@@ -139,7 +139,7 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
     if (!isDateModalOpen) return null;
 
     return ReactDOM.createPortal(
-      <div className={styles.modalOverlay} onClick={() => {
+      <div className={`${styles.modalOverlay} ${!isDarkMode ? styles.lightMode : ''}`} onClick={() => {
         setIsDateModalOpen(false);
         setModalError('');
       }}>
@@ -375,7 +375,7 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
   // Render embedded version when hideSystemHeader is true
   if (hideSystemHeader) {
     return (
-      <div className={styles.embeddedContainer}>
+      <div className={`${styles.embeddedContainer} ${!isDarkMode ? styles.lightMode : ''}`}>
         {/* Form Section - Direct content without separate header */}
         <div className={`${styles.formSection} ${styles.consultationFormSection}`}>
           <div className={styles.sectionHeader}>
@@ -455,7 +455,7 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
 
   // Regular standalone version
   return (
-    <div className={styles.consultSymptomsContainer}>
+    <div className={`${styles.consultSymptomsContainer} ${!isDarkMode ? styles.lightMode : ''}`}>
       {/* System Header */}
       <header className={styles.systemHeader}>
         <div className={styles.headerLeft}>

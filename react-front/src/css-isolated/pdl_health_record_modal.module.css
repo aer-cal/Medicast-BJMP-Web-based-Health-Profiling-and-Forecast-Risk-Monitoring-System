@@ -756,3 +756,240 @@ body.modal-open {
   background: #78716c;
   transform: translateY(-2px);
 }
+
+/* ============================================
+   LIGHT MODE STYLES
+   ============================================ */
+
+.jbrModalOverlay.lightMode {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.jbrModalContent.lightMode {
+  background: white;
+  border-color: #e2e8f0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.lightMode .jbrModalHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-bottom-color: #e2e8f0;
+}
+
+.lightMode .jbrHeaderText h4,
+.lightMode .jbrHeaderText h5,
+.lightMode .phrHeaderText h4,
+.lightMode .phrHeaderText h5 {
+  color: white;
+}
+
+.lightMode .jbrPdfBtn {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.lightMode .jbrPdfBtn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.lightMode .jbrCopyBtn {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #10b981;
+}
+
+.lightMode .jbrCopyBtn:hover {
+  background: rgba(16, 185, 129, 0.3);
+  border-color: rgba(16, 185, 129, 0.6);
+  color: #34d399;
+}
+
+.lightMode .jbrCloseBtn {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.lightMode .jbrCloseBtn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.lightMode .jbrModalBody {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.lightMode .jbrModalBody::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.lightMode .jbrModalBody::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+}
+
+.lightMode .jbrModalBody::-webkit-scrollbar-thumb:hover {
+  background: #60a5fa;
+}
+
+.lightMode .jbrFormTitle {
+  color: #3b82f6;
+}
+
+.lightMode .jbrFormTitle svg {
+  color: #3b82f6;
+}
+
+.lightMode .jbrSection {
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.lightMode .jbrSection:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+}
+
+.lightMode .jbrSectionTitle {
+  color: #3b82f6;
+  border-bottom-color: #e2e8f0;
+}
+
+.lightMode .jbrSectionTitle svg {
+  color: #3b82f6;
+}
+
+.lightMode .jbrFieldGroup label {
+  color: #64748b;
+}
+
+.lightMode .jbrFieldGroup label svg {
+  color: #3b82f6;
+}
+
+.lightMode .jbrFieldValue {
+  color: #1e293b;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.lightMode .jbrFieldValue:hover {
+  background: white;
+  border-color: #3b82f6;
+}
+
+.lightMode .jbrInteractiveIcon {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.lightMode .jbrInteractiveIcon:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #60a5fa;
+}
+
+.lightMode .jbrGradientText {
+  color: #3b82f6;
+}
+
+.lightMode .jbrPageNavigation {
+  border-bottom-color: #e2e8f0;
+}
+
+.lightMode .jbrPageBtn {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.lightMode .jbrPageBtn:hover {
+  background: #f1f5f9;
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+.lightMode .jbrPageBtn.active {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-color: #3b82f6;
+  color: white;
+}
+
+.lightMode .phrPageBtn {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.lightMode .phrPageBtn:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: #3b82f6;
+}
+
+.lightMode .phrPageBtn.active,
+.lightMode .active {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-color: #3b82f6;
+  color: white;
+}
+
+.lightMode .jbrLoadingContainer {
+  color: #475569;
+}
+
+.lightMode .jbrLoadingSpinner {
+  border-color: rgba(59, 130, 246, 0.2);
+  border-top-color: #3b82f6;
+}
+
+.lightMode .jbrPhotoFrame {
+  background: white;
+  border-color: #3b82f6;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
+}
+
+.lightMode .jbrPhotoFrame:hover {
+  border-color: #60a5fa;
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.2);
+}
+
+.lightMode .jbrPdlPhoto {
+  background: #f8fafc;
+}
+
+.lightMode .jbrPhotoPlaceholder {
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.lightMode .jbrPhotoPlaceholder svg {
+  color: #3b82f6;
+}
+
+.lightMode .jbrPhotoLabel {
+  color: #3b82f6;
+}
+
+.lightMode .jbrPageNavFooter {
+  border-top-color: #e2e8f0;
+}
+
+.lightMode .jbrNextBtn {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border-color: #3b82f6;
+}
+
+.lightMode .jbrNextBtn:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+}
+
+.lightMode .jbrBackBtn {
+  background: #94a3b8;
+  border-color: #94a3b8;
+}
+
+.lightMode .jbrBackBtn:hover {
+  background: #64748b;
+}

@@ -1195,3 +1195,443 @@
     justify-content: center;
   }
 }
+
+/* ==========================================
+   LIGHT MODE STYLES
+   ========================================== */
+
+.systemApp.lightMode {
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+}
+
+.systemApp.lightMode .systemHeader {
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.systemApp.lightMode .systemTitle h1 {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .systemTitle p {
+  color: #64748b;
+}
+
+.systemApp.lightMode .systemTime {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .systemUser {
+  color: #64748b;
+}
+
+.systemApp.lightMode .profileIcon {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .profileIcon:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.systemApp.lightMode .dashboardBtn {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #1e293b;
+  text-shadow: none;
+}
+
+.systemApp.lightMode .dashboardBtn:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(16, 185, 129, 0.2));
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.systemApp.lightMode .profileDropdown {
+  background: white;
+  border-color: #e2e8f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.systemApp.lightMode .dropdownHeader {
+  border-bottom-color: #e2e8f0;
+}
+
+.systemApp.lightMode .userName {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .userRole {
+  color: #64748b;
+}
+
+.systemApp.lightMode .dropdownDivider {
+  background: #e2e8f0;
+}
+
+.systemApp.lightMode .dropdownItem {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .dropdownItem:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .mainContent {
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+}
+
+.systemApp.lightMode .headerCard {
+  background: white;
+  border-color: #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.systemApp.lightMode .mainTitle {
+  color: #3D52A0;
+}
+
+.systemApp.lightMode .subTitle {
+  color: #7091E6;
+}
+
+.systemApp.lightMode .selectedPdlCard {
+  background: white;
+  border-color: #87CEFA;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+}
+
+.systemApp.lightMode .selectedPdlHeaderTitle h3 {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .selectedPdlLabel {
+  color: #64748b;
+}
+
+.systemApp.lightMode .selectedPdlValue {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .clearPdlButton {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.systemApp.lightMode .clearPdlButton:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.systemApp.lightMode .selectedPdlPhoto {
+  border-color: #87CEFA;
+}
+
+.systemApp.lightMode .photoPlaceholder {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+.systemApp.lightMode .formSection {
+  background: white;
+  border: 2px solid #87CEFA;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.systemApp.lightMode .sectionHeader {
+  border-bottom-color: #e2e8f0;
+}
+
+.systemApp.lightMode .sectionIcon {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.systemApp.lightMode .sectionIcon svg {
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .sectionTitle {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .formLabel {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .formInput {
+  background: white;
+  border-color: #e2e8f0;
+  color: #1e293b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.systemApp.lightMode .formInput:hover {
+  border-color: #87CEFA;
+  background: white;
+}
+
+.systemApp.lightMode .formInput:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  background: white;
+}
+
+.systemApp.lightMode .formInput::placeholder {
+  color: #94a3b8;
+}
+
+.systemApp.lightMode .formActions {
+  border-top-color: #e2e8f0;
+}
+
+.systemApp.lightMode .clearButton {
+  background: rgba(100, 116, 139, 0.1);
+  color: #64748b;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+}
+
+.systemApp.lightMode .clearButton:hover:not(:disabled) {
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.systemApp.lightMode .searchButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.systemApp.lightMode .searchButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.systemApp.lightMode .resultsTableCard {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.systemApp.lightMode .tableCardHeader {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(147, 197, 253, 0.05)) !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.systemApp.lightMode .tableCardHeader h3 {
+  color: #1e293b !important;
+}
+
+.systemApp.lightMode .recordCount {
+  color: #64748b;
+}
+
+.systemApp.lightMode .resultsTable {
+  background: white !important;
+}
+
+.systemApp.lightMode .resultsTable thead {
+  background: #f8fafc !important;
+}
+
+.systemApp.lightMode .resultsTable th {
+  color: #1e293b !important;
+  background: #f1f5f9 !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.systemApp.lightMode .resultsTable tbody {
+  background: white !important;
+}
+
+.systemApp.lightMode .resultsTable tbody tr {
+  background: white !important;
+  border-bottom-color: #f1f5f9 !important;
+}
+
+.systemApp.lightMode .resultsTable tbody tr:hover {
+  background: rgba(59, 130, 246, 0.05) !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1) !important;
+  transform: none !important;
+}
+
+.systemApp.lightMode .resultsTable td {
+  color: #1e293b !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.systemApp.lightMode .cellBadge {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #dc2626;
+}
+
+.systemApp.lightMode .selectButton {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: #16a34a;
+}
+
+.systemApp.lightMode .selectButton:hover:not(:disabled) {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+.systemApp.lightMode .paginationContainer {
+  background: rgba(248, 250, 252, 0.5);
+  border-top-color: #e2e8f0;
+}
+
+.systemApp.lightMode .paginationButton {
+  background: white;
+  border-color: #e2e8f0;
+  color: #64748b;
+}
+
+.systemApp.lightMode .paginationButton:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: #87CEFA;
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .paginationNumber {
+  background: white;
+  border-color: #e2e8f0;
+  color: #64748b;
+}
+
+.systemApp.lightMode .paginationNumber:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: #87CEFA;
+  color: #3b82f6;
+}
+
+.systemApp.lightMode .paginationNumber.active {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border-color: #3b82f6;
+  color: white;
+}
+
+.systemApp.lightMode .paginationEllipsis {
+  color: #94a3b8;
+}
+
+/* Modal Light Mode Styles */
+.systemApp.lightMode .modalOverlay {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.systemApp.lightMode .modalContent,
+.systemApp.lightMode .confirmModalContent {
+  background: white;
+  border-color: #e2e8f0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.systemApp.lightMode .modalHeader {
+  border-bottom-color: #e2e8f0;
+}
+
+.systemApp.lightMode .modalHeader h3 {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .closeButton {
+  color: #64748b;
+}
+
+.systemApp.lightMode .closeButton:hover {
+  background: rgba(100, 116, 139, 0.1);
+  color: #1e293b;
+}
+
+.systemApp.lightMode .confirmMessage p {
+  color: #1e293b;
+}
+
+.systemApp.lightMode .pdlDetailsCard {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.systemApp.lightMode .pdlPhoto {
+  border-color: #87CEFA;
+}
+
+.systemApp.lightMode .pdlPhotoPlaceholder {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+}
+
+.systemApp.lightMode .pdlDetailItem label {
+  color: #64748b;
+}
+
+.systemApp.lightMode .pdlDetailItem span {
+  color: #1e293b;
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.systemApp.lightMode .cancelConfirmButton {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #64748b;
+}
+
+.systemApp.lightMode .cancelConfirmButton:hover {
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.systemApp.lightMode .confirmSelectButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.systemApp.lightMode .confirmSelectButton:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.systemApp.lightMode .recordInfo {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+}
+
+.systemApp.lightMode .errorMessage {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #dc2626;
+}
+
+.systemApp.lightMode .successMessage p {
+  color: #16a34a;
+}
+
+.systemApp.lightMode .cancelButton {
+  background: rgba(100, 116, 139, 0.1);
+  color: #64748b;
+  border: 1px solid rgba(100, 116, 139, 0.3);
+}
+
+.systemApp.lightMode .cancelButton:hover:not(:disabled) {
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.systemApp.lightMode .confirmDeleteButton {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.systemApp.lightMode .confirmDeleteButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.systemApp.lightMode .detailGroup {
+  border-bottom-color: #e2e8f0;
+}
+
+.systemApp.lightMode .detailGroup label {
+  color: #64748b;
+}
+
+.systemApp.lightMode .detailGroup span {
+  color: #1e293b;
+}

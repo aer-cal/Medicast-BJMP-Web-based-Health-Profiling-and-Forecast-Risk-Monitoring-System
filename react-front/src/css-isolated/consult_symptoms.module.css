@@ -1223,3 +1223,538 @@
   align-items: center;
   gap: 0.5rem;
 }
+
+/* ==================== LIGHT MODE STYLES ==================== */
+
+/* Main Container Light Mode */
+.consultSymptomsContainer.lightMode {
+  background: #f8fafc !important;
+}
+
+/* System Header Light Mode */
+.consultSymptomsContainer.lightMode .systemHeader {
+  background: white !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+.consultSymptomsContainer.lightMode .systemTitle h1 {
+  color: #1e293b !important;
+}
+
+.consultSymptomsContainer.lightMode .systemTitle p {
+  color: #64748b !important;
+}
+
+.consultSymptomsContainer.lightMode .date {
+  color: #1e293b !important;
+}
+
+.consultSymptomsContainer.lightMode .time {
+  color: #64748b !important;
+}
+
+.consultSymptomsContainer.lightMode .profileInfo {
+  color: #1e293b !important;
+}
+
+.consultSymptomsContainer.lightMode .profileInfo:hover {
+  background: rgba(226, 232, 240, 0.5) !important;
+}
+
+.consultSymptomsContainer.lightMode .profileAvatar {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #3b82f6 !important;
+}
+
+.consultSymptomsContainer.lightMode .userName {
+  color: #1e293b !important;
+}
+
+.consultSymptomsContainer.lightMode .userRole {
+  color: #64748b !important;
+}
+
+.consultSymptomsContainer.lightMode .dropdownArrow {
+  color: #64748b !important;
+}
+
+.consultSymptomsContainer.lightMode .dropdownMenu {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.consultSymptomsContainer.lightMode .dropdownItem {
+  color: #1e293b !important;
+}
+
+.consultSymptomsContainer.lightMode .dropdownItem:hover {
+  background: rgba(59, 130, 246, 0.05) !important;
+  color: #3b82f6 !important;
+}
+
+.consultSymptomsContainer.lightMode .dropdownDivider {
+  background: #e2e8f0 !important;
+}
+
+/* Main Content Light Mode */
+.consultSymptomsContainer.lightMode .mainContent {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%) !important;
+}
+
+/* Content Header Light Mode */
+.consultSymptomsContainer.lightMode .contentHeader {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.consultSymptomsContainer.lightMode .pageTitle {
+  color: #1e293b !important;
+}
+
+.consultSymptomsContainer.lightMode .pageSubtitle {
+  color: #64748b !important;
+}
+
+/* Form Container Light Mode */
+.consultSymptomsContainer.lightMode .formContainer {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Form Section Light Mode */
+.consultSymptomsContainer.lightMode .formSection {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+}
+
+.consultSymptomsContainer.lightMode .formSection:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Section Header Light Mode */
+.consultSymptomsContainer.lightMode .sectionHeader {
+  border-bottom: 2px solid #87CEFA !important;
+}
+
+.consultSymptomsContainer.lightMode .sectionIcon {
+  background: rgba(59, 130, 246, 0.1) !important;
+}
+
+.consultSymptomsContainer.lightMode .sectionIcon svg {
+  color: #3b82f6 !important;
+}
+
+.consultSymptomsContainer.lightMode .sectionTitle {
+  color: #1e293b !important;
+}
+
+/* Form Elements Light Mode */
+.consultSymptomsContainer.lightMode .formLabel {
+  color: #475569 !important;
+}
+
+.consultSymptomsContainer.lightMode .formInput,
+.consultSymptomsContainer.lightMode .formTextarea,
+.consultSymptomsContainer.lightMode .formSelect {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.consultSymptomsContainer.lightMode .formInput:focus,
+.consultSymptomsContainer.lightMode .formTextarea:focus,
+.consultSymptomsContainer.lightMode .formSelect:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+  background: white !important;
+}
+
+.consultSymptomsContainer.lightMode .formInput::placeholder,
+.consultSymptomsContainer.lightMode .formTextarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.consultSymptomsContainer.lightMode .formInput[readonly] {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+}
+
+.consultSymptomsContainer.lightMode .formInput[readonly]:focus {
+  border-color: #3b82f6 !important;
+  background: #f8fafc !important;
+}
+
+/* Form Buttons Light Mode */
+.consultSymptomsContainer.lightMode .formActions {
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+.consultSymptomsContainer.lightMode .clearButton {
+  background: linear-gradient(135deg, #94a3b8, #64748b) !important;
+  box-shadow: 0 4px 12px rgba(100, 116, 139, 0.2) !important;
+}
+
+.consultSymptomsContainer.lightMode .clearButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #64748b, #475569) !important;
+  box-shadow: 0 6px 16px rgba(100, 116, 139, 0.3) !important;
+}
+
+.consultSymptomsContainer.lightMode .submitButton {
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2) !important;
+}
+
+.consultSymptomsContainer.lightMode .submitButton:hover:not(:disabled) {
+  box-shadow: 0 6px 16px rgba(6, 182, 212, 0.3) !important;
+}
+
+/* Success Message Light Mode */
+.consultSymptomsContainer.lightMode .successMessage {
+  background: rgba(16, 185, 129, 0.05) !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+  color: #059669 !important;
+}
+
+.consultSymptomsContainer.lightMode .successMessage p {
+  color: #059669 !important;
+}
+
+/* Modal Light Mode */
+.consultSymptomsContainer.lightMode .modal {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15) !important;
+}
+
+.consultSymptomsContainer.lightMode .modalHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+}
+
+.consultSymptomsContainer.lightMode .modalHeader h3 {
+  color: white !important;
+}
+
+.consultSymptomsContainer.lightMode .modalCloseBtn {
+  color: white !important;
+}
+
+.consultSymptomsContainer.lightMode .modalCloseBtn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.consultSymptomsContainer.lightMode .modalBody {
+  background: white !important;
+}
+
+.consultSymptomsContainer.lightMode .modalField label {
+  color: #475569 !important;
+}
+
+.consultSymptomsContainer.lightMode .modalField select,
+.consultSymptomsContainer.lightMode .modalField input {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.consultSymptomsContainer.lightMode .modalField select:focus,
+.consultSymptomsContainer.lightMode .modalField input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.consultSymptomsContainer.lightMode .modalField select option {
+  background: white !important;
+  color: #1e293b !important;
+}
+
+.consultSymptomsContainer.lightMode .modalFooter {
+  background: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+.consultSymptomsContainer.lightMode .modalError {
+  background: rgba(239, 68, 68, 0.05) !important;
+  border: 1px solid rgba(239, 68, 68, 0.2) !important;
+  color: #dc2626 !important;
+}
+
+.consultSymptomsContainer.lightMode .modalHelper {
+  background: rgba(59, 130, 246, 0.05) !important;
+  color: #3b82f6 !important;
+  border: 1px solid rgba(59, 130, 246, 0.1) !important;
+}
+
+/* ==================== EMBEDDED CONTAINER LIGHT MODE ==================== */
+
+/* Embedded Container - Used when embedded in wizard */
+.embeddedContainer.lightMode {
+  background: transparent !important;
+}
+
+/* Form Section Light Mode for Embedded */
+.embeddedContainer.lightMode .formSection {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+}
+
+.embeddedContainer.lightMode .formSection:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+}
+
+.embeddedContainer.lightMode .consultationFormSection {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+}
+
+/* Section Header */
+.embeddedContainer.lightMode .sectionHeader {
+  border-bottom: 2px solid #87CEFA !important;
+}
+
+.embeddedContainer.lightMode .sectionIcon {
+  background: rgba(59, 130, 246, 0.1) !important;
+}
+
+.embeddedContainer.lightMode .sectionIcon svg {
+  color: #3b82f6 !important;
+}
+
+.embeddedContainer.lightMode .sectionTitle {
+  color: #1e293b !important;
+}
+
+/* Form Elements */
+.embeddedContainer.lightMode .formLabel {
+  color: #475569 !important;
+}
+
+.embeddedContainer.lightMode .formInput,
+.embeddedContainer.lightMode .formTextarea,
+.embeddedContainer.lightMode .formSelect {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.embeddedContainer.lightMode .formInput:focus,
+.embeddedContainer.lightMode .formTextarea:focus,
+.embeddedContainer.lightMode .formSelect:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+  background: white !important;
+}
+
+.embeddedContainer.lightMode .formInput::placeholder,
+.embeddedContainer.lightMode .formTextarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.embeddedContainer.lightMode .formInput[readonly] {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+}
+
+.embeddedContainer.lightMode .formInput[readonly]:focus {
+  border-color: #3b82f6 !important;
+  background: #f8fafc !important;
+}
+
+/* Form Actions */
+.embeddedContainer.lightMode .formActions {
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+.embeddedContainer.lightMode .clearButton {
+  background: linear-gradient(135deg, #94a3b8, #64748b) !important;
+  box-shadow: 0 4px 12px rgba(100, 116, 139, 0.2) !important;
+}
+
+.embeddedContainer.lightMode .clearButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #64748b, #475569) !important;
+  box-shadow: 0 6px 16px rgba(100, 116, 139, 0.3) !important;
+}
+
+.embeddedContainer.lightMode .submitButton {
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2) !important;
+}
+
+.embeddedContainer.lightMode .submitButton:hover:not(:disabled) {
+  box-shadow: 0 6px 16px rgba(6, 182, 212, 0.3) !important;
+}
+
+/* Success Message */
+.embeddedContainer.lightMode .successMessage {
+  background: rgba(16, 185, 129, 0.05) !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+  color: #059669 !important;
+}
+
+.embeddedContainer.lightMode .successMessage p {
+  color: #059669 !important;
+}
+
+/* Modal Light Mode for Embedded */
+.embeddedContainer.lightMode .modal {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15) !important;
+}
+
+.embeddedContainer.lightMode .modalHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+}
+
+.embeddedContainer.lightMode .modalHeader h3 {
+  color: white !important;
+}
+
+.embeddedContainer.lightMode .modalCloseBtn {
+  color: white !important;
+}
+
+.embeddedContainer.lightMode .modalCloseBtn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.embeddedContainer.lightMode .modalBody {
+  background: white !important;
+}
+
+.embeddedContainer.lightMode .modalField label {
+  color: #475569 !important;
+}
+
+.embeddedContainer.lightMode .modalField select,
+.embeddedContainer.lightMode .modalField input {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.embeddedContainer.lightMode .modalField select:focus,
+.embeddedContainer.lightMode .modalField input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.embeddedContainer.lightMode .modalField select option {
+  background: white !important;
+  color: #1e293b !important;
+}
+
+.embeddedContainer.lightMode .modalFooter {
+  background: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+.embeddedContainer.lightMode .modalError {
+  background: rgba(239, 68, 68, 0.05) !important;
+  border: 1px solid rgba(239, 68, 68, 0.2) !important;
+  color: #dc2626 !important;
+}
+
+.embeddedContainer.lightMode .modalHelper {
+  background: rgba(59, 130, 246, 0.05) !important;
+  color: #3b82f6 !important;
+  border: 1px solid rgba(59, 130, 246, 0.1) !important;
+}
+
+/* ==================== MODAL OVERLAY LIGHT MODE (Portal) ==================== */
+
+/* Modal Overlay - applies when portal is rendered with lightMode class */
+.modalOverlay.lightMode .modal {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15) !important;
+}
+
+.modalOverlay.lightMode .modalHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+}
+
+.modalOverlay.lightMode .modalHeader h3 {
+  color: white !important;
+}
+
+.modalOverlay.lightMode .modalCloseBtn {
+  color: white !important;
+}
+
+.modalOverlay.lightMode .modalCloseBtn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.modalOverlay.lightMode .modalBody {
+  background: white !important;
+}
+
+.modalOverlay.lightMode .modalField label {
+  color: #475569 !important;
+}
+
+.modalOverlay.lightMode .modalField select,
+.modalOverlay.lightMode .modalField input {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.modalOverlay.lightMode .modalField select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.75rem center !important;
+  background-size: 1.25rem !important;
+}
+
+.modalOverlay.lightMode .modalField select:focus,
+.modalOverlay.lightMode .modalField input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.modalOverlay.lightMode .modalField select option {
+  background: white !important;
+  color: #1e293b !important;
+}
+
+.modalOverlay.lightMode .modalFooter {
+  background: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+}
+
+.modalOverlay.lightMode .modalError {
+  background: rgba(239, 68, 68, 0.05) !important;
+  border: 1px solid rgba(239, 68, 68, 0.2) !important;
+  color: #dc2626 !important;
+}
+
+.modalOverlay.lightMode .modalHelper {
+  background: rgba(59, 130, 246, 0.05) !important;
+  color: #3b82f6 !important;
+  border: 1px solid rgba(59, 130, 246, 0.1) !important;
+}
+
+.modalOverlay.lightMode .modalBtn {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+}
+
+.modalOverlay.lightMode .modalBtn:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+}
+
+.modalOverlay.lightMode .modalBtnGhost {
+  background: rgba(100, 116, 139, 0.1) !important;
+  border-color: rgba(100, 116, 139, 0.3) !important;
+  color: #64748b !important;
+}
+
+.modalOverlay.lightMode .modalBtnGhost:hover {
+  background: rgba(100, 116, 139, 0.2) !important;
+}
