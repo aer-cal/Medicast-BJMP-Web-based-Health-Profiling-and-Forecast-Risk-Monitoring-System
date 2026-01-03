@@ -1739,4 +1739,629 @@
   .probabilityValue {
     font-size: 12px;
   }
+}
+
+/* ========================================
+   LIGHT MODE STYLES
+   ======================================== */
+
+/* Container */
+.hr-wizard-container.light-mode .tbConclusionContainer {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* Header Card */
+.hr-wizard-container.light-mode .headerCard {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .mainTitle {
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .subTitle {
+  color: #64748b !important;
+}
+
+/* Tab Navigation */
+.hr-wizard-container.light-mode .tabNavigation {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  border-right: 2px solid #87CEFA !important;
+  box-shadow: 4px 0 20px rgba(59, 130, 246, 0.1) !important;
+}
+
+.hr-wizard-container.light-mode .tabButton.active {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+  color: #1e40af !important;
+  border-left: 4px solid #3b82f6 !important;
+}
+
+.hr-wizard-container.light-mode .tabButton.inactive {
+  color: #64748b !important;
+}
+
+.hr-wizard-container.light-mode .tabButton.inactive:hover {
+  background-color: rgba(59, 130, 246, 0.05) !important;
+  color: #1e293b !important;
+}
+
+/* Form Container */
+.hr-wizard-container.light-mode .tbConclusionFormContainer {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Form Section */
+.hr-wizard-container.light-mode .formSection {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.08) !important;
+}
+
+.hr-wizard-container.light-mode .formSection:hover {
+  box-shadow: 0 12px 35px rgba(59, 130, 246, 0.12) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Section Header */
+.hr-wizard-container.light-mode .sectionHeader {
+  border-bottom: 2px solid rgba(59, 130, 246, 0.2) !important;
+}
+
+.hr-wizard-container.light-mode .sectionIcon {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #3b82f6 !important;
+}
+
+.hr-wizard-container.light-mode .sectionHeader:hover .sectionIcon {
+  background: rgba(59, 130, 246, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .sectionTitle {
+  color: #1e40af !important;
+}
+
+/* Form Labels */
+.hr-wizard-container.light-mode .formLabel {
+  color: #475569 !important;
+}
+
+.hr-wizard-container.light-mode .formLabel::before {
+  background: linear-gradient(180deg, #3b82f6, #2563eb) !important;
+}
+
+/* Form Inputs */
+.hr-wizard-container.light-mode .formInput,
+.hr-wizard-container.light-mode .tbImpressionInput,
+.hr-wizard-container.light-mode .markDescriptionInput {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05) !important;
+}
+
+.hr-wizard-container.light-mode .formInput:hover,
+.hr-wizard-container.light-mode .tbImpressionInput:hover,
+.hr-wizard-container.light-mode .markDescriptionInput:hover {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1) !important;
+}
+
+.hr-wizard-container.light-mode .formInput:focus,
+.hr-wizard-container.light-mode .tbImpressionInput:focus,
+.hr-wizard-container.light-mode .markDescriptionInput:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 4px 12px rgba(59, 130, 246, 0.15) !important;
+  background: white !important;
+}
+
+.hr-wizard-container.light-mode .formInput::placeholder,
+.hr-wizard-container.light-mode .tbImpressionInput::placeholder,
+.hr-wizard-container.light-mode .markDescriptionInput::placeholder {
+  color: #94a3b8 !important;
+}
+
+.hr-wizard-container.light-mode .formInput:disabled {
+  background: #f8fafc !important;
+  color: #94a3b8 !important;
+  border-color: #e2e8f0 !important;
+  cursor: not-allowed !important;
+}
+
+/* Radio Groups */
+.hr-wizard-container.light-mode .radioOption {
+  color: #475569 !important;
+}
+
+.hr-wizard-container.light-mode .radioInput {
+  accent-color: #3b82f6 !important;
+}
+
+.hr-wizard-container.light-mode .radioOption.aiRecommended {
+  background: rgba(59, 130, 246, 0.08) !important;
+  border-color: #3b82f6 !important;
+}
+
+/* Checkbox Groups */
+.hr-wizard-container.light-mode .checkboxOption {
+  color: #475569 !important;
+}
+
+.hr-wizard-container.light-mode .checkboxInput {
+  accent-color: #3b82f6 !important;
+}
+
+/* TB Figure/Body Images */
+.hr-wizard-container.light-mode .tbConclusionFigure {
+  background: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .tbFigureImg {
+  border: 2px solid #cbd5e1 !important;
+  background: white !important;
+}
+
+.hr-wizard-container.light-mode .tbFigureImg:hover {
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .tbImageLabel {
+  color: #475569 !important;
+}
+
+.hr-wizard-container.light-mode .tbFigureFindings {
+  background: #f8fafc !important;
+  border-top: 2px solid #e2e8f0 !important;
+}
+
+/* Image Overlay */
+.hr-wizard-container.light-mode .imageOverlay {
+  background: rgba(59, 130, 246, 0.85) !important;
+}
+
+.hr-wizard-container.light-mode .overlayText {
+  color: white !important;
+}
+
+/* Body Marks */
+.hr-wizard-container.light-mode .bodyMark {
+  border: 3px solid white !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.hr-wizard-container.light-mode .markIndicator {
+  border: 3px solid white !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Submit Button */
+.hr-wizard-container.light-mode .submit-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.25) !important;
+  color: white !important;
+}
+
+.hr-wizard-container.light-mode .submit-button:hover {
+  box-shadow: 0 12px 35px rgba(59, 130, 246, 0.35) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Back Button */
+.hr-wizard-container.light-mode .backButton {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+  color: #475569 !important;
+  border: 2px solid #cbd5e1 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1) !important;
+}
+
+.hr-wizard-container.light-mode .backButton:hover {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%) !important;
+  border-color: #94a3b8 !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15) !important;
+}
+
+/* ========================================
+   MODAL - LIGHT MODE
+   ======================================== */
+
+.hr-wizard-container.light-mode .modalOverlay {
+  background-color: rgba(15, 23, 42, 0.75) !important;
+}
+
+.hr-wizard-container.light-mode .modalContent {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3) !important;
+}
+
+.hr-wizard-container.light-mode .modalHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  border-bottom: 2px solid #1e40af !important;
+  color: white !important;
+}
+
+.hr-wizard-container.light-mode .modalTitle {
+  color: white !important;
+}
+
+.hr-wizard-container.light-mode .closeButton {
+  color: white !important;
+}
+
+.hr-wizard-container.light-mode .closeButton:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.hr-wizard-container.light-mode .modalBody {
+  background: #f8fafc !important;
+}
+
+/* Marking Tools */
+.hr-wizard-container.light-mode .markingTools {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .markTypeSelect {
+  background: white !important;
+  border: 2px solid #cbd5e1 !important;
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .markTypeSelect:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.hr-wizard-container.light-mode .instruction {
+  color: #64748b !important;
+}
+
+/* Body Image Container */
+.hr-wizard-container.light-mode .bodyImageContainer {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .editableBodyImage {
+  background: white !important;
+  border: 2px solid #cbd5e1 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1) !important;
+}
+
+.hr-wizard-container.light-mode .editableBodyImage:hover {
+  filter: brightness(0.98) !important;
+}
+
+/* Marks List */
+.hr-wizard-container.light-mode .marksList {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .marksListTitle {
+  color: #1e293b !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .markItem {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .markItem:hover {
+  background: #f1f5f9 !important;
+}
+
+.hr-wizard-container.light-mode .markType {
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .markPosition {
+  color: #64748b !important;
+  background: #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .removeMarkButton {
+  background: #fee2e2 !important;
+  color: #dc2626 !important;
+  border: 1px solid #fecaca !important;
+}
+
+.hr-wizard-container.light-mode .removeMarkButton:hover {
+  background: #fecaca !important;
+  border-color: #dc2626 !important;
+}
+
+/* Modal Footer */
+.hr-wizard-container.light-mode .modalFooter {
+  background: white !important;
+  border-top: 2px solid #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .doneButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25) !important;
+}
+
+.hr-wizard-container.light-mode .doneButton:hover {
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ========================================
+   AI RECOMMENDATION - LIGHT MODE
+   ======================================== */
+
+.hr-wizard-container.light-mode .aiLoadingContainer {
+  background: rgba(59, 130, 246, 0.08) !important;
+  color: #1e40af !important;
+  border: 2px solid #93c5fd !important;
+}
+
+.hr-wizard-container.light-mode .aiLoadingSpinner {
+  border: 3px solid #bfdbfe !important;
+  border-top-color: #3b82f6 !important;
+}
+
+.hr-wizard-container.light-mode .aiRecommendationPanel {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(96, 165, 250, 0.08) 100%) !important;
+  border: 2px solid #93c5fd !important;
+}
+
+.hr-wizard-container.light-mode .aiHeader {
+  border-bottom: 2px solid #bfdbfe !important;
+}
+
+.hr-wizard-container.light-mode .aiHeader h4 {
+  color: #1e40af !important;
+}
+
+.hr-wizard-container.light-mode .confidenceBadge {
+  background: rgba(59, 130, 246, 0.15) !important;
+  color: #1e40af !important;
+}
+
+.hr-wizard-container.light-mode .confidenceHigh {
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: #065f46 !important;
+}
+
+.hr-wizard-container.light-mode .confidenceMedium {
+  background: rgba(251, 191, 36, 0.15) !important;
+  color: #92400e !important;
+}
+
+.hr-wizard-container.light-mode .confidenceLow {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #991b1b !important;
+}
+
+.hr-wizard-container.light-mode .aiMainRecommendation {
+  color: #1e293b !important;
+  background: white !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.hr-wizard-container.light-mode .aiMainRecommendation strong {
+  color: #1e40af !important;
+}
+
+.hr-wizard-container.light-mode .aiDetailsSection summary {
+  color: #475569 !important;
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .aiDetailsSection summary:hover {
+  background: #f8fafc !important;
+  border-color: #3b82f6 !important;
+}
+
+.hr-wizard-container.light-mode .aiReasoningList {
+  background: white !important;
+}
+
+.hr-wizard-container.light-mode .aiReasonItem {
+  color: #475569 !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+.hr-wizard-container.light-mode .aiProbabilities {
+  background: white !important;
+}
+
+.hr-wizard-container.light-mode .aiProbabilities h5 {
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .probabilityLabel {
+  color: #475569 !important;
+}
+
+.hr-wizard-container.light-mode .probabilityTrack {
+  background: #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .probabilityFill {
+  background: linear-gradient(90deg, #3b82f6, #2563eb) !important;
+}
+
+.hr-wizard-container.light-mode .probabilityValue {
+  color: #1e40af !important;
+}
+
+.hr-wizard-container.light-mode .recommendedBadge {
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: #065f46 !important;
+  border: 1px solid #6ee7b7 !important;
+}
+
+/* ========================================
+   STANDALONE MODAL LIGHT MODE 
+   (for portaled modals outside container)
+   ======================================== */
+
+.modalOverlay.light-mode {
+  background-color: rgba(15, 23, 42, 0.75) !important;
+}
+
+.modalContent.light-mode {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3) !important;
+}
+
+.modalContent.light-mode .modalHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  border-bottom: 2px solid #1e40af !important;
+  color: white !important;
+}
+
+.modalContent.light-mode .modalTitle {
+  color: white !important;
+}
+
+.modalContent.light-mode .closeButton {
+  color: white !important;
+}
+
+.modalContent.light-mode .closeButton:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.modalContent.light-mode .modalBody {
+  background: #f8fafc !important;
+}
+
+/* Marking Tools */
+.modalContent.light-mode .markingTools {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+}
+
+.modalContent.light-mode .markTypeSelect {
+  background: white !important;
+  border: 2px solid #cbd5e1 !important;
+  color: #1e293b !important;
+}
+
+.modalContent.light-mode .markTypeSelect:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.modalContent.light-mode .instruction {
+  color: #64748b !important;
+}
+
+.modalContent.light-mode .formLabel {
+  color: #475569 !important;
+}
+
+/* Body Image Container */
+.modalContent.light-mode .bodyImageContainer {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+}
+
+.modalContent.light-mode .editableBodyImage {
+  background: white !important;
+  border: 2px solid #cbd5e1 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1) !important;
+}
+
+.modalContent.light-mode .editableBodyImage:hover {
+  filter: brightness(0.98) !important;
+}
+
+/* Marks List */
+.modalContent.light-mode .marksList {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+}
+
+.modalContent.light-mode .marksListTitle {
+  color: #1e293b !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.modalContent.light-mode .marksListContent {
+  background: transparent !important;
+}
+
+.modalContent.light-mode .markItem {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.modalContent.light-mode .markItem:hover {
+  background: #f1f5f9 !important;
+}
+
+.modalContent.light-mode .markInfo {
+  color: #1e293b !important;
+}
+
+.modalContent.light-mode .markType {
+  color: #1e293b !important;
+}
+
+.modalContent.light-mode .markPosition {
+  color: #64748b !important;
+  background: #e2e8f0 !important;
+}
+
+.modalContent.light-mode .markDescriptionInput {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05) !important;
+}
+
+.modalContent.light-mode .markDescriptionInput:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 4px 12px rgba(59, 130, 246, 0.15) !important;
+}
+
+.modalContent.light-mode .markDescriptionInput::placeholder {
+  color: #94a3b8 !important;
+}
+
+.modalContent.light-mode .removeMarkButton {
+  background: #fee2e2 !important;
+  color: #dc2626 !important;
+  border: 1px solid #fecaca !important;
+}
+
+.modalContent.light-mode .removeMarkButton:hover {
+  background: #fecaca !important;
+  border-color: #dc2626 !important;
+}
+
+.modalContent.light-mode .removeMarkButton:active {
+  background: #fca5a5 !important;
+}
+
+/* Modal Footer */
+.modalContent.light-mode .modalFooter {
+  background: white !important;
+  border-top: 2px solid #e2e8f0 !important;
+}
+
+.modalContent.light-mode .doneButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25) !important;
+  color: white !important;
+}
+
+.modalContent.light-mode .doneButton:hover {
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35) !important;
+  transform: translateY(-1px) !important;
 } 

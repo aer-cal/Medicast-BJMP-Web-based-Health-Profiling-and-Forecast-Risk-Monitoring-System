@@ -191,9 +191,18 @@ function PdlHealthRecordSearch() {
   };
 
   const handleLogout = () => {
+    // Preserve theme before clearing storage
+    const currentTheme = localStorage.getItem('theme');
+    
     localStorage.clear();
     sessionStorage.clear();
-    navigate('/login');
+    
+    // Restore theme
+    if (currentTheme) {
+      localStorage.setItem('theme', currentTheme);
+    }
+    
+    navigate('/login_superuser', { replace: true });
   };
 
   const toggleDarkMode = () => {
@@ -203,11 +212,16 @@ function PdlHealthRecordSearch() {
   };
 
   const confirmThemeChange = async () => {
+    // Close modal immediately
+    setShowThemeModal(false);
+    
+    // Update local state and storage
     const newDarkMode = pendingTheme === 'dark';
     setIsDarkMode(newDarkMode);
     localStorage.setItem('theme', pendingTheme);
     
     try {
+      // Update database in background
       const storedUser = localStorage.getItem('user');
       if (storedUser) {
         const user = JSON.parse(storedUser);
@@ -228,10 +242,9 @@ function PdlHealthRecordSearch() {
       }
     } catch (error) {
       console.error('Error updating theme:', error);
+    } finally {
+      setPendingTheme(null);
     }
-
-    setShowThemeModal(false);
-    setPendingTheme(null);
   };
 
   const cancelThemeChange = () => {
@@ -2576,37 +2589,26 @@ function PdlHealthRecordSearch() {
 
       </div>
 
-      {/* Theme Confirmation Modal */}
+      {/* Theme Change Confirmation Modal */}
       {showThemeModal && ReactDOM.createPortal(
-        <div className={pdlSearchStyles.modalOverlay}>
-          <div className={pdlSearchStyles.themeModal}>
-            <div className={pdlSearchStyles.themeModalHeader}>
-              <div className={pdlSearchStyles.themeModalIcon}>
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  {pendingTheme === 'light' ? (
-                    <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  ) : (
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  )}
+        <div className={pdlSearchStyles.modalOverlay} onClick={cancelThemeChange}>
+          <div className={pdlSearchStyles.themeModal} onClick={(e) => e.stopPropagation()} style={{ borderColor: '#f59e0b' }}>
+            <div className={pdlSearchStyles.themeIcon} style={{ background: 'rgba(245, 158, 11, 0.1)', borderColor: 'rgba(245, 158, 11, 0.3)', color: '#f59e0b' }}>
+              {pendingTheme === 'dark' ? (
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="currentColor"/>
                 </svg>
-              </div>
-              <h3>Change Theme</h3>
+              ) : (
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              )}
             </div>
-            <div className={pdlSearchStyles.themeModalContent}>
-              <p className={pdlSearchStyles.themeModalText}>
-                Are you sure you want to switch to {pendingTheme === 'dark' ? 'Dark' : 'Light'} Mode?
-              </p>
-              <div className={pdlSearchStyles.themeModalActions}>
-                <button className={pdlSearchStyles.cancelButton} onClick={cancelThemeChange}>
-                  Cancel
-                </button>
-                <button className={pdlSearchStyles.confirmButton} onClick={confirmThemeChange}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Confirm
-                </button>
-              </div>
+            <h3 style={{ color: '#f59e0b' }}>Change Theme</h3>
+            <p>Are you sure you want to switch to <strong>{pendingTheme === 'dark' ? 'Dark' : 'Light'} Mode</strong>?</p>
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+              <button className={pdlSearchStyles.cancelBtn} onClick={cancelThemeChange}>Cancel</button>
+              <button className={pdlSearchStyles.themeBtn} onClick={confirmThemeChange} style={{ background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' }}>Confirm</button>
             </div>
           </div>
         </div>,

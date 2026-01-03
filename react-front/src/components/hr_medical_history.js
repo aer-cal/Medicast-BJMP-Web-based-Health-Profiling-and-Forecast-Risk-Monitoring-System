@@ -117,7 +117,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
   };
 
   return (
-    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
+    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : styles['light-mode']}`}>
       <div className={styles.assessmentContainer}>
         <div className={styles.contentWrapper}>
           <form onSubmit={handleSubmit}>

@@ -2770,6 +2770,88 @@
   backdrop-filter: blur(4px);
 }
 
+/* Theme Modal Styles */
+.themeModal {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  text-align: center;
+  animation: slideUp 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.themeIcon {
+  width: 64px;
+  height: 64px;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef4444;
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  animation: scaleIn 0.3s ease;
+}
+
+.themeModal h3 {
+  margin: 0;
+  color: #f59e0b;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.themeModal p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.themeBtn {
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  min-width: 120px;
+}
+
+.themeBtn:hover {
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+}
+
+.cancelBtn {
+  padding: 0.75rem 1.5rem;
+  background: rgba(71, 85, 105, 0.8);
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  border-radius: 12px;
+  color: #cbd5e1;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancelBtn:hover {
+  background: rgba(100, 116, 139, 0.8);
+  border-color: #64748b;
+  transform: translateY(-1px);
+}
+
 .confirmModalContent {
   background: rgba(30, 41, 59, 0.98);
   border: 1px solid rgba(71, 85, 105, 0.4);
@@ -3721,6 +3803,20 @@
   background: rgba(148, 163, 184, 0.2);
   border-color: rgba(148, 163, 184, 0.4);
   color: #64748b;
+}
+
+/* Light Mode Theme Modal */
+.consultWizardContainer.lightMode .themeModal {
+  background: white;
+  border-color: #f59e0b;
+}
+
+.consultWizardContainer.lightMode .themeModal h3 {
+  color: #f59e0b;
+}
+
+.consultWizardContainer.lightMode .themeModal p {
+  color: #475569;
 }
 
 .consultWizardContainer.lightMode .stepCompleted {

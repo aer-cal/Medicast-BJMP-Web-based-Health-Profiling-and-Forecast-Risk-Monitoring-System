@@ -199,6 +199,27 @@ function Login() {
         // Store user data
         if (data.data) {
           localStorage.setItem('user', JSON.stringify(data.data));
+          
+          // Transfer login theme to main theme
+          const loginTheme = localStorage.getItem('loginTheme');
+          const currentTheme = loginTheme || 'dark';
+          localStorage.setItem('theme', currentTheme);
+          
+          // Update theme in database
+          try {
+            await fetch(`${API_BASE_URL}/api/update-theme`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                user_id: data.data.id,
+                is_darkmode: currentTheme === 'dark' ? 1 : 0
+              })
+            });
+          } catch (error) {
+            console.error('Failed to update theme in database:', error);
+          }
         }
         
         // Redirect to home page

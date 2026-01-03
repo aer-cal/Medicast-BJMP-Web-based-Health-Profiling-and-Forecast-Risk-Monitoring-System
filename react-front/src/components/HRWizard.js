@@ -62,6 +62,46 @@ function HRWizard() {
     navigate('/login');
   };
 
+  const toggleDarkMode = () => {
+    setPendingTheme(!isDarkMode);
+    setShowThemeModal(true);
+  };
+
+  const confirmThemeChange = async () => {
+    setShowThemeModal(false);
+    
+    try {
+      setIsDarkMode(pendingTheme);
+      localStorage.setItem('theme', pendingTheme ? 'dark' : 'light');
+      
+      if (userData && userData.id) {
+        const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            user_id: userData.id,
+            is_darkmode: pendingTheme ? 1 : 0
+          }),
+        });
+        
+        if (!response.ok) {
+          console.error('Failed to update theme in database');
+        }
+      }
+    } catch (error) {
+      console.error('Error updating theme:', error);
+    } finally {
+      setPendingTheme(null);
+    }
+  };
+
+  const cancelThemeChange = () => {
+    setShowThemeModal(false);
+    setPendingTheme(null);
+  };
+
   const formatDate = (date) => {
     const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
     return date.toLocaleDateString('en-US', options);
@@ -523,6 +563,14 @@ function HRWizard() {
 
   // Auto-save notification state
   const [showAutoSaveIndicator, setShowAutoSaveIndicator] = useState(false);
+
+  // Theme State
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    const savedTheme = localStorage.getItem('theme');
+    return savedTheme !== 'light';
+  });
+  const [showThemeModal, setShowThemeModal] = useState(false);
+  const [pendingTheme, setPendingTheme] = useState(null);
 
   // Show auto-save indicator when form data changes
   useEffect(() => {
@@ -1779,7 +1827,7 @@ function HRWizard() {
   };
 
   return (
-    <div className={`${styles.hrWizardContainer} ${styles.darkMode}`}>
+    <div className={`${styles.hrWizardContainer} ${isDarkMode ? styles.darkMode : styles.lightMode}`}>
       {/* System Header - Same as JBR Wizard */}
       <header className={styles.systemHeader}>
         <div className={styles.headerLeft}>
@@ -1825,6 +1873,19 @@ function HRWizard() {
                   </div>
                 </div>
                 <div className={styles.dropdownDivider}></div>
+                <button 
+                  className={styles.dropdownItem}
+                  onClick={toggleDarkMode}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    {isDarkMode ? (
+                      <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    ) : (
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    )}
+                  </svg>
+                  {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                </button>
                 <button className={styles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -2052,7 +2113,7 @@ function HRWizard() {
             <CurrentForm
               values={formState[currentKey] || {}}
               onChange={handleFormChange}
-              isDarkMode={true}
+              isDarkMode={isDarkMode}
               sex={formState.basic?.sex}
               formState={formState}
               openDatePicker={openDatePicker}
@@ -2398,6 +2459,31 @@ function HRWizard() {
               >
                 Apply
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Theme Change Confirmation Modal */}
+      {showThemeModal && (
+        <div className={styles.modalOverlay} onClick={cancelThemeChange}>
+          <div className={styles.themeModal} onClick={(e) => e.stopPropagation()} style={{ borderColor: '#f59e0b' }}>
+            <div className={styles.themeIcon} style={{ background: 'rgba(245, 158, 11, 0.1)', borderColor: 'rgba(245, 158, 11, 0.3)', color: '#f59e0b' }}>
+              {pendingTheme ? (
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="currentColor"/>
+                </svg>
+              ) : (
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              )}
+            </div>
+            <h3 style={{ color: '#f59e0b' }}>Change Theme</h3>
+            <p>Are you sure you want to switch to <strong>{pendingTheme ? 'Dark' : 'Light'} Mode</strong>?</p>
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+              <button className={styles.cancelBtn} onClick={cancelThemeChange}>Cancel</button>
+              <button className={styles.themeBtn} onClick={confirmThemeChange} style={{ background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' }}>Confirm</button>
             </div>
           </div>
         </div>

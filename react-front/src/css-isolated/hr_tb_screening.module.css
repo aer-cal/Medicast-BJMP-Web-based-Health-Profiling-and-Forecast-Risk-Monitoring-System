@@ -801,4 +801,302 @@
   .hr-wizard-container.dark-mode .backButton:hover {
     background-color: rgba(99, 179, 237, 0.9);
     box-shadow: 0 12px 35px rgba(66, 153, 225, 0.3);
-  } 
+  }
+
+/* ========================================
+   LIGHT MODE STYLES
+   ======================================== */
+
+/* Container */
+.hr-wizard-container.light-mode .tbContainer {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* Header Card */
+.hr-wizard-container.light-mode .headerCard {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .mainTitle {
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .subTitle {
+  color: #64748b !important;
+}
+
+/* Navigation Buttons */
+.hr-wizard-container.light-mode .toggleButton {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(96, 165, 250, 0.15) 100%) !important;
+  border: 2px solid #3b82f6 !important;
+  color: #1e40af !important;
+}
+
+.hr-wizard-container.light-mode .toggleButton:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(96, 165, 250, 0.25) 100%) !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25) !important;
+}
+
+.hr-wizard-container.light-mode .backButton {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%) !important;
+  color: #475569 !important;
+  border: 2px solid #cbd5e1 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1) !important;
+}
+
+.hr-wizard-container.light-mode .backButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%) !important;
+  border-color: #94a3b8 !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .backButton:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Tab Navigation */
+.hr-wizard-container.light-mode .tab-navigation {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+  border-right: 2px solid #87CEFA !important;
+  box-shadow: 4px 0 20px rgba(59, 130, 246, 0.1) !important;
+}
+
+.hr-wizard-container.light-mode .tab-button.active {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+  color: #1e40af !important;
+  border-left: 4px solid #3b82f6 !important;
+}
+
+.hr-wizard-container.light-mode .tab-button.inactive {
+  color: #64748b !important;
+}
+
+.hr-wizard-container.light-mode .tab-button.inactive:hover {
+  background-color: rgba(59, 130, 246, 0.05) !important;
+  color: #1e293b !important;
+}
+
+/* Form Container */
+.hr-wizard-container.light-mode .tb-formContainer {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Form Section */
+.hr-wizard-container.light-mode .formSection {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.08) !important;
+}
+
+.hr-wizard-container.light-mode .formSection:hover {
+  box-shadow: 0 12px 35px rgba(59, 130, 246, 0.12) !important;
+}
+
+/* Section Header */
+.hr-wizard-container.light-mode .sectionHeader {
+  border-bottom: 2px solid rgba(59, 130, 246, 0.2) !important;
+}
+
+.hr-wizard-container.light-mode .sectionIcon {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #3b82f6 !important;
+}
+
+.hr-wizard-container.light-mode .sectionHeader:hover .sectionIcon {
+  background: rgba(59, 130, 246, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .sectionTitle {
+  color: #1e40af !important;
+}
+
+/* Form Labels */
+.hr-wizard-container.light-mode .formLabel {
+  color: #475569 !important;
+}
+
+.hr-wizard-container.light-mode .formLabel::before {
+  background: linear-gradient(180deg, #3b82f6, #2563eb) !important;
+}
+
+/* Form Inputs */
+.hr-wizard-container.light-mode .formInput,
+.hr-wizard-container.light-mode .tbInput {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05) !important;
+}
+
+.hr-wizard-container.light-mode .formInput:hover,
+.hr-wizard-container.light-mode .tbInput:hover {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1) !important;
+}
+
+.hr-wizard-container.light-mode .formInput:focus,
+.hr-wizard-container.light-mode .tbInput:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 4px 12px rgba(59, 130, 246, 0.15) !important;
+  background: white !important;
+}
+
+.hr-wizard-container.light-mode .formInput::placeholder,
+.hr-wizard-container.light-mode .tbInput::placeholder {
+  color: #94a3b8 !important;
+}
+
+.hr-wizard-container.light-mode .formInput:disabled,
+.hr-wizard-container.light-mode .tbInput:disabled {
+  background: #f8fafc !important;
+  color: #94a3b8 !important;
+  border-color: #e2e8f0 !important;
+  cursor: not-allowed !important;
+}
+
+/* Radio Groups */
+.hr-wizard-container.light-mode .radioOption {
+  color: #475569 !important;
+}
+
+.hr-wizard-container.light-mode .radioInput {
+  accent-color: #3b82f6 !important;
+}
+
+/* TB Checklist */
+.hr-wizard-container.light-mode .tbChecklist {
+  background: #f8fafc !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+}
+
+.hr-wizard-container.light-mode .tbHeaderRow {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+  color: #1e40af !important;
+  border-bottom: 2px solid #cbd5e1 !important;
+}
+
+.hr-wizard-container.light-mode .tbRow {
+  background: white !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .tbRow:hover {
+  background: #f8fafc !important;
+}
+
+.hr-wizard-container.light-mode .tbLabel {
+  color: #475569 !important;
+}
+
+.hr-wizard-container.light-mode .tbNote {
+  color: #64748b !important;
+}
+
+.hr-wizard-container.light-mode .tbRadio input[type="radio"] {
+  accent-color: #3b82f6 !important;
+}
+
+.hr-wizard-container.light-mode .tbRadio input[type="radio"]:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+}
+
+/* TB Info Box */
+.hr-wizard-container.light-mode .tbInfoBox {
+  background: #f8fafc !important;
+  border: 2px solid #cbd5e1 !important;
+  color: #475569 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+}
+
+.hr-wizard-container.light-mode .tbInfoBox strong {
+  color: #1e40af !important;
+}
+
+.hr-wizard-container.light-mode .tbInfoBox ul {
+  color: #475569 !important;
+}
+
+/* TB Remarks & Final Result */
+.hr-wizard-container.light-mode .tbRemarks,
+.hr-wizard-container.light-mode .tbFinalResult {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+}
+
+.hr-wizard-container.light-mode .tbRemarks label,
+.hr-wizard-container.light-mode .tbFinalResult label {
+  color: #475569 !important;
+}
+
+.hr-wizard-container.light-mode .tbCheckboxRow input[type="radio"] {
+  accent-color: #3b82f6 !important;
+}
+
+/* Form Section (generic) */
+.hr-wizard-container.light-mode .form-section {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+}
+
+/* Radio Group (generic) */
+.hr-wizard-container.light-mode .radio-group input[type="radio"] {
+  accent-color: #3b82f6 !important;
+}
+
+.hr-wizard-container.light-mode .radio-group input[type="radio"]:checked {
+  accent-color: #2563eb !important;
+}
+
+.hr-wizard-container.light-mode .radio-group label {
+  color: #475569 !important;
+}
+
+/* Checkbox Group (generic) */
+.hr-wizard-container.light-mode .checkbox-group input[type="checkbox"] {
+  accent-color: #3b82f6 !important;
+}
+
+.hr-wizard-container.light-mode .checkbox-group input[type="checkbox"]:checked {
+  accent-color: #2563eb !important;
+}
+
+.hr-wizard-container.light-mode .checkbox-group label {
+  color: #475569 !important;
+}
+
+/* Text Input (generic) */
+.hr-wizard-container.light-mode .text-input {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .text-input:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Submit Button */
+.hr-wizard-container.light-mode .submit-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.25) !important;
+  color: white !important;
+}
+
+.hr-wizard-container.light-mode .submit-button:hover {
+  box-shadow: 0 12px 35px rgba(59, 130, 246, 0.35) !important;
+  transform: translateY(-2px) !important;
+} 

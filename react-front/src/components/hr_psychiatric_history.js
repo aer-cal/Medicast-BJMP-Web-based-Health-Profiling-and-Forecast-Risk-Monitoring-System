@@ -99,6 +99,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex
   const isObGyneDisabled = !sex || sex !== 'F';
 
   return (
+    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : styles['light-mode']}`}>
         <form onSubmit={handleSubmit} autoComplete="off" className={styles.contentWrapper}>
           {/* Section 1: Past Psychiatric History */}
           {activeSection === 1 && (
@@ -432,6 +433,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex
             )}
 
         </form>
+    </div>
   );
 }
 

@@ -95,7 +95,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false, activeSection
   };
 
   return (
-    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
+    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : styles['light-mode']}`}>
       <form onSubmit={handleSubmit} autoComplete="off">
         {/* Section 1: Alcohol History */}
         {activeSection === 1 && (

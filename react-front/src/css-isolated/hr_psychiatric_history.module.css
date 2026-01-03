@@ -1184,4 +1184,766 @@
   .hr-wizard-container.dark-mode .datePickerField:hover {
     border-color: rgba(96, 165, 250, 0.7) !important;
     background-color: rgba(15, 23, 42, 0.9) !important;
+  }
+
+  /* ============================================
+     LIGHT MODE STYLES
+     ============================================ */
+
+  /* Light Mode Container */
+  .hr-wizard-container.light-mode {
+    background: transparent !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricContainer {
+    background: transparent !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricContainer::before {
+    background: transparent !important;
+  }
+
+  /* Light Mode Compact Section */
+  .hr-wizard-container.light-mode .compactSection {
+    background: white !important;
+    border: 2px solid #87CEFA !important;
+    box-shadow: 0 4px 12px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .compactSection:hover {
+    box-shadow: 0 6px 16px rgba(135, 206, 250, 0.25) !important;
+  }
+
+  /* Light Mode Section Title */
+  .hr-wizard-container.light-mode .sectionTitleCompact {
+    color: #3b82f6 !important;
+    border-bottom-color: rgba(59, 130, 246, 0.3) !important;
+    text-shadow: none !important;
+  }
+
+  .hr-wizard-container.light-mode .sectionIcon {
+    background: rgba(59, 130, 246, 0.1) !important;
+    color: #3b82f6 !important;
+    border-color: rgba(59, 130, 246, 0.3) !important;
+  }
+
+  .hr-wizard-container.light-mode .sectionTitleCompact:hover .sectionIcon {
+    background: rgba(59, 130, 246, 0.2) !important;
+    border-color: rgba(59, 130, 246, 0.5) !important;
+  }
+
+  /* Light Mode Navigation Buttons */
+  .hr-wizard-container.light-mode .backButton {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+    border: 2px solid #cbd5e1 !important;
+    color: #1e293b !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .hr-wizard-container.light-mode .backButton:hover:not(:disabled) {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%) !important;
+    border-color: #94a3b8 !important;
+    color: #0f172a !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .toggleButton {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    border: 2px solid #3b82f6 !important;
+    color: white !important;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3) !important;
+  }
+
+  .hr-wizard-container.light-mode .toggleButton:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    border-color: #2563eb !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4) !important;
+  }
+
+  /* Light Mode Content Wrapper */
+  .hr-wizard-container.light-mode .contentWrapper {
+    background: transparent !important;
+  }
+
+  /* Light Mode Form Section */
+  .hr-wizard-container.light-mode .formSection {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .formSection:hover {
+    background: #f8fafc !important;
+    border-color: #87CEFA !important;
+    box-shadow: 0 4px 12px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  /* Light Mode Section Header */
+  .hr-wizard-container.light-mode .sectionHeader {
+    border-bottom-color: rgba(59, 130, 246, 0.2) !important;
+  }
+
+  .hr-wizard-container.light-mode .sectionTitle {
+    color: #3b82f6 !important;
+    text-shadow: none !important;
+  }
+
+  /* Light Mode Form Labels */
+  .hr-wizard-container.light-mode .formLabel {
+    color: #1e293b !important;
+    text-shadow: none !important;
+  }
+
+  .hr-wizard-container.light-mode .formLabel::before {
+    background: linear-gradient(180deg, #3b82f6, #2563eb) !important;
+  }
+
+  /* Light Mode Form Inputs and Textareas */
+  .hr-wizard-container.light-mode .formInput,
+  .hr-wizard-container.light-mode .formTextarea {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .formInput:hover,
+  .hr-wizard-container.light-mode .formTextarea:hover {
+    border-color: #87CEFA !important;
+    box-shadow: 0 2px 6px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .formInput:focus,
+  .hr-wizard-container.light-mode .formTextarea:focus {
+    border-color: #3b82f6 !important;
+    background: white !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 4px 12px rgba(59, 130, 246, 0.2) !important;
+  }
+
+  .hr-wizard-container.light-mode .formInput::placeholder,
+  .hr-wizard-container.light-mode .formTextarea::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  /* Light Mode Radio Buttons */
+  .hr-wizard-container.light-mode .radioInput {
+    accent-color: #3b82f6 !important;
+  }
+
+  .hr-wizard-container.light-mode .radioOption span {
+    color: #1e293b !important;
+  }
+
+  /* Light Mode Date Picker */
+  .hr-wizard-container.light-mode .datePickerField {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .datePickerField:hover {
+    border-color: #87CEFA !important;
+    background: white !important;
+    box-shadow: 0 2px 6px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .datePickerValue {
+    color: #1e293b !important;
+  }
+
+  .hr-wizard-container.light-mode .datePickerPlaceholder {
+    color: #94a3b8 !important;
+  }
+
+  .hr-wizard-container.light-mode .dateSelect {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #1e293b !important;
+  }
+
+  .hr-wizard-container.light-mode .dateSelect:hover {
+    border-color: #87CEFA !important;
+  }
+
+  .hr-wizard-container.light-mode .dateSelect:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+  }
+
+  /* Light Mode Psychiatric Fields */
+  .hr-wizard-container.light-mode .psychiatricInput,
+  .hr-wizard-container.light-mode .psychiatricTextarea {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricInput:hover,
+  .hr-wizard-container.light-mode .psychiatricTextarea:hover {
+    border-color: #87CEFA !important;
+    box-shadow: 0 2px 6px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricInput:focus,
+  .hr-wizard-container.light-mode .psychiatricTextarea:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 4px 12px rgba(59, 130, 246, 0.2) !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricFieldLabel,
+  .hr-wizard-container.light-mode .psychiatricTitle {
+    color: #1e293b !important;
+  }
+
+  /* Light Mode Disabled Section */
+  .hr-wizard-container.light-mode .disabledSection {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    opacity: 0.6 !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection:hover {
+    background: #f8fafc !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection .sectionIcon {
+    background: rgba(59, 130, 246, 0.05) !important;
+    color: #94a3b8 !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection .sectionTitle {
+    color: #94a3b8 !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection .formLabel {
+    color: #94a3b8 !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection .formInput,
+  .hr-wizard-container.light-mode .disabledSection .formTextarea {
+    background: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+    color: #94a3b8 !important;
+  }
+
+  /* Light Mode Submit Button */
+  .hr-wizard-container.light-mode .submit-button {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+  }
+
+  .hr-wizard-container.light-mode .submit-button:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4) !important;
+  }
+
+  /* ============================================
+     LIGHT MODE STYLES
+     ============================================ */
+
+  /* Light Mode Container */
+  .hr-wizard-container.light-mode {
+    background: transparent !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricContainer {
+    background: transparent !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricContainer::before {
+    background: transparent !important;
+  }
+
+  /* Light Mode Compact Section */
+  .hr-wizard-container.light-mode .compactSection {
+    background: white !important;
+    border: 2px solid #87CEFA !important;
+    box-shadow: 0 4px 12px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .compactSection:hover {
+    box-shadow: 0 6px 16px rgba(135, 206, 250, 0.25) !important;
+  }
+
+  /* Light Mode Section Title */
+  .hr-wizard-container.light-mode .sectionTitleCompact {
+    color: #3b82f6 !important;
+    border-bottom-color: rgba(59, 130, 246, 0.3) !important;
+    text-shadow: none !important;
+  }
+
+  .hr-wizard-container.light-mode .sectionIcon {
+    background: rgba(59, 130, 246, 0.1) !important;
+    color: #3b82f6 !important;
+    border-color: rgba(59, 130, 246, 0.3) !important;
+  }
+
+  .hr-wizard-container.light-mode .sectionTitleCompact:hover .sectionIcon {
+    background: rgba(59, 130, 246, 0.2) !important;
+    border-color: rgba(59, 130, 246, 0.5) !important;
+  }
+
+  /* Light Mode Navigation Buttons */
+  .hr-wizard-container.light-mode .backButton {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+    border: 2px solid #cbd5e1 !important;
+    color: #1e293b !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .hr-wizard-container.light-mode .backButton:hover:not(:disabled) {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%) !important;
+    border-color: #94a3b8 !important;
+    color: #0f172a !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .toggleButton {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    border: 2px solid #3b82f6 !important;
+    color: white !important;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3) !important;
+  }
+
+  .hr-wizard-container.light-mode .toggleButton:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    border-color: #2563eb !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4) !important;
+  }
+
+  /* Light Mode Content Wrapper */
+  .hr-wizard-container.light-mode .contentWrapper {
+    background: transparent !important;
+  }
+
+  /* Light Mode Form Section */
+  .hr-wizard-container.light-mode .formSection {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .formSection:hover {
+    background: #f8fafc !important;
+    border-color: #87CEFA !important;
+    box-shadow: 0 4px 12px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  /* Light Mode Section Header */
+  .hr-wizard-container.light-mode .sectionHeader {
+    border-bottom-color: rgba(59, 130, 246, 0.2) !important;
+  }
+
+  .hr-wizard-container.light-mode .sectionTitle {
+    color: #3b82f6 !important;
+    text-shadow: none !important;
+  }
+
+  /* Light Mode Form Labels */
+  .hr-wizard-container.light-mode .formLabel {
+    color: #1e293b !important;
+    text-shadow: none !important;
+  }
+
+  .hr-wizard-container.light-mode .formLabel::before {
+    background: linear-gradient(180deg, #3b82f6, #2563eb) !important;
+  }
+
+  /* Light Mode Form Inputs and Textareas */
+  .hr-wizard-container.light-mode .formInput,
+  .hr-wizard-container.light-mode .formTextarea {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .formInput:hover,
+  .hr-wizard-container.light-mode .formTextarea:hover {
+    border-color: #87CEFA !important;
+    box-shadow: 0 2px 6px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .formInput:focus,
+  .hr-wizard-container.light-mode .formTextarea:focus {
+    border-color: #3b82f6 !important;
+    background: white !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 4px 12px rgba(59, 130, 246, 0.2) !important;
+  }
+
+  .hr-wizard-container.light-mode .formInput::placeholder,
+  .hr-wizard-container.light-mode .formTextarea::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  /* Light Mode Radio Buttons */
+  .hr-wizard-container.light-mode .radioInput {
+    accent-color: #3b82f6 !important;
+  }
+
+  .hr-wizard-container.light-mode .radioOption span {
+    color: #1e293b !important;
+  }
+
+  /* Light Mode Date Picker */
+  .hr-wizard-container.light-mode .datePickerField {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .datePickerField:hover {
+    border-color: #87CEFA !important;
+    background: white !important;
+    box-shadow: 0 2px 6px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .datePickerValue {
+    color: #1e293b !important;
+  }
+
+  .hr-wizard-container.light-mode .datePickerPlaceholder {
+    color: #94a3b8 !important;
+  }
+
+  .hr-wizard-container.light-mode .dateSelect {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #1e293b !important;
+  }
+
+  .hr-wizard-container.light-mode .dateSelect:hover {
+    border-color: #87CEFA !important;
+  }
+
+  .hr-wizard-container.light-mode .dateSelect:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+  }
+
+  /* Light Mode Psychiatric Fields */
+  .hr-wizard-container.light-mode .psychiatricInput,
+  .hr-wizard-container.light-mode .psychiatricTextarea {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricInput:hover,
+  .hr-wizard-container.light-mode .psychiatricTextarea:hover {
+    border-color: #87CEFA !important;
+    box-shadow: 0 2px 6px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricInput:focus,
+  .hr-wizard-container.light-mode .psychiatricTextarea:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 4px 12px rgba(59, 130, 246, 0.2) !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricFieldLabel,
+  .hr-wizard-container.light-mode .psychiatricTitle {
+    color: #1e293b !important;
+  }
+
+  /* Light Mode Disabled Section */
+  .hr-wizard-container.light-mode .disabledSection {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    opacity: 0.6 !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection:hover {
+    background: #f8fafc !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection .sectionIcon {
+    background: rgba(59, 130, 246, 0.05) !important;
+    color: #94a3b8 !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection .sectionTitle {
+    color: #94a3b8 !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection .formLabel {
+    color: #94a3b8 !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection .formInput,
+  .hr-wizard-container.light-mode .disabledSection .formTextarea {
+    background: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+    color: #94a3b8 !important;
+  }
+
+  /* Light Mode Submit Button */
+  .hr-wizard-container.light-mode .submit-button {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+  }
+
+  .hr-wizard-container.light-mode .submit-button:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4) !important;
+  }
+
+  /* ============================================
+     LIGHT MODE STYLES
+     ============================================ */
+
+  /* Light Mode Container */
+  .hr-wizard-container.light-mode {
+    background: transparent !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricContainer {
+    background: transparent !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricContainer::before {
+    background: transparent !important;
+  }
+
+  /* Light Mode Compact Section */
+  .hr-wizard-container.light-mode .compactSection {
+    background: white !important;
+    border: 2px solid #87CEFA !important;
+    box-shadow: 0 4px 12px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .compactSection:hover {
+    box-shadow: 0 6px 16px rgba(135, 206, 250, 0.25) !important;
+  }
+
+  /* Light Mode Section Title */
+  .hr-wizard-container.light-mode .sectionTitleCompact {
+    color: #3b82f6 !important;
+    border-bottom-color: rgba(59, 130, 246, 0.3) !important;
+    text-shadow: none !important;
+  }
+
+  .hr-wizard-container.light-mode .sectionIcon {
+    background: rgba(59, 130, 246, 0.1) !important;
+    color: #3b82f6 !important;
+    border-color: rgba(59, 130, 246, 0.3) !important;
+  }
+
+  .hr-wizard-container.light-mode .sectionTitleCompact:hover .sectionIcon {
+    background: rgba(59, 130, 246, 0.2) !important;
+    border-color: rgba(59, 130, 246, 0.5) !important;
+  }
+
+  /* Light Mode Navigation Buttons */
+  .hr-wizard-container.light-mode .backButton {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+    border: 2px solid #cbd5e1 !important;
+    color: #1e293b !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .hr-wizard-container.light-mode .backButton:hover:not(:disabled) {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%) !important;
+    border-color: #94a3b8 !important;
+    color: #0f172a !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .toggleButton {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    border: 2px solid #3b82f6 !important;
+    color: white !important;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3) !important;
+  }
+
+  .hr-wizard-container.light-mode .toggleButton:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    border-color: #2563eb !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4) !important;
+  }
+
+  /* Light Mode Content Wrapper */
+  .hr-wizard-container.light-mode .contentWrapper {
+    background: transparent !important;
+  }
+
+  /* Light Mode Form Section */
+  .hr-wizard-container.light-mode .formSection {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .formSection:hover {
+    background: #f8fafc !important;
+    border-color: #87CEFA !important;
+    box-shadow: 0 4px 12px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  /* Light Mode Section Header */
+  .hr-wizard-container.light-mode .sectionHeader {
+    border-bottom-color: rgba(59, 130, 246, 0.2) !important;
+  }
+
+  .hr-wizard-container.light-mode .sectionTitle {
+    color: #3b82f6 !important;
+    text-shadow: none !important;
+  }
+
+  /* Light Mode Form Labels */
+  .hr-wizard-container.light-mode .formLabel {
+    color: #1e293b !important;
+    text-shadow: none !important;
+  }
+
+  .hr-wizard-container.light-mode .formLabel::before {
+    background: linear-gradient(180deg, #3b82f6, #2563eb) !important;
+  }
+
+  /* Light Mode Form Inputs and Textareas */
+  .hr-wizard-container.light-mode .formInput,
+  .hr-wizard-container.light-mode .formTextarea {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .formInput:hover,
+  .hr-wizard-container.light-mode .formTextarea:hover {
+    border-color: #87CEFA !important;
+    box-shadow: 0 2px 6px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .formInput:focus,
+  .hr-wizard-container.light-mode .formTextarea:focus {
+    border-color: #3b82f6 !important;
+    background: white !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 4px 12px rgba(59, 130, 246, 0.2) !important;
+  }
+
+  .hr-wizard-container.light-mode .formInput::placeholder,
+  .hr-wizard-container.light-mode .formTextarea::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  /* Light Mode Radio Buttons */
+  .hr-wizard-container.light-mode .radioInput {
+    accent-color: #3b82f6 !important;
+  }
+
+  .hr-wizard-container.light-mode .radioOption span {
+    color: #1e293b !important;
+  }
+
+  /* Light Mode Date Picker */
+  .hr-wizard-container.light-mode .datePickerField {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .datePickerField:hover {
+    border-color: #87CEFA !important;
+    background: white !important;
+    box-shadow: 0 2px 6px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .datePickerValue {
+    color: #1e293b !important;
+  }
+
+  .hr-wizard-container.light-mode .datePickerPlaceholder {
+    color: #94a3b8 !important;
+  }
+
+  .hr-wizard-container.light-mode .dateSelect {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #1e293b !important;
+  }
+
+  .hr-wizard-container.light-mode .dateSelect:hover {
+    border-color: #87CEFA !important;
+  }
+
+  .hr-wizard-container.light-mode .dateSelect:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+  }
+
+  /* Light Mode Psychiatric Fields */
+  .hr-wizard-container.light-mode .psychiatricInput,
+  .hr-wizard-container.light-mode .psychiatricTextarea {
+    background: white !important;
+    border: 2px solid #e2e8f0 !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricInput:hover,
+  .hr-wizard-container.light-mode .psychiatricTextarea:hover {
+    border-color: #87CEFA !important;
+    box-shadow: 0 2px 6px rgba(135, 206, 250, 0.15) !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricInput:focus,
+  .hr-wizard-container.light-mode .psychiatricTextarea:focus {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 4px 12px rgba(59, 130, 246, 0.2) !important;
+  }
+
+  .hr-wizard-container.light-mode .psychiatricFieldLabel,
+  .hr-wizard-container.light-mode .psychiatricTitle {
+    color: #1e293b !important;
+  }
+
+  /* Light Mode Disabled Section */
+  .hr-wizard-container.light-mode .disabledSection {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    opacity: 0.6 !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection:hover {
+    background: #f8fafc !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection .sectionIcon {
+    background: rgba(59, 130, 246, 0.05) !important;
+    color: #94a3b8 !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection .sectionTitle {
+    color: #94a3b8 !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection .formLabel {
+    color: #94a3b8 !important;
+  }
+
+  .hr-wizard-container.light-mode .disabledSection .formInput,
+  .hr-wizard-container.light-mode .disabledSection .formTextarea {
+    background: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+    color: #94a3b8 !important;
+  }
+
+  /* Light Mode Submit Button */
+  .hr-wizard-container.light-mode .submit-button {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+  }
+
+  .hr-wizard-container.light-mode .submit-button:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4) !important;
   } 

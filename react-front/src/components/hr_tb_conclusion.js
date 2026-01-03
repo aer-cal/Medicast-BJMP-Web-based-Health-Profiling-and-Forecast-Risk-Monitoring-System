@@ -171,7 +171,7 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
   };
 
   return (
-    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
+    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : styles['light-mode']}`}>
       <div className={styles.tbConclusionContainer}>
         <div className={styles.contentWrapper}>
           <form onSubmit={handleSubmit} autoComplete="off">
@@ -477,8 +477,8 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
 
           {/* Body Marking Modal - Rendered at document body level */}
           {isModalOpen && activeBodyType && ReactDOM.createPortal(
-            <div className={styles.modalOverlay} onClick={closeBodyModal}>
-              <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+            <div className={`${styles.modalOverlay} ${isDarkMode ? styles['dark-mode'] : styles['light-mode']}`} onClick={closeBodyModal}>
+              <div className={`${styles.modalContent} ${isDarkMode ? styles['dark-mode'] : styles['light-mode']}`} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.modalHeader}>
                   <h3 className={styles.modalTitle}>
                     Edit {activeBodyType === 'front' ? 'Front' : 'Back'} Body Markings

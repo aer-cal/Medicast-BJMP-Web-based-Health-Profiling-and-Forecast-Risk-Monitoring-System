@@ -515,10 +515,15 @@ function FilterPdl() {
   };
 
   const confirmThemeChange = async () => {
+    // Close modal immediately
+    setShowThemeModal(false);
+    
+    // Update local state and storage
+    setIsDarkMode(pendingTheme);
+    localStorage.setItem('theme', pendingTheme ? 'dark' : 'light');
+    
     try {
-      setIsDarkMode(pendingTheme);
-      localStorage.setItem('theme', pendingTheme ? 'dark' : 'light');
-
+      // Update database in background
       if (userData && userData.id) {
         const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
           method: 'POST',
@@ -538,7 +543,6 @@ function FilterPdl() {
     } catch (error) {
       console.error('Error updating theme:', error);
     } finally {
-      setShowThemeModal(false);
       setPendingTheme(null);
     }
   };

@@ -93,7 +93,7 @@ function TBScreening({ values = {}, onChange, isDarkMode = false, formState, act
   }, [formState?.physical?.vitals?.bmi]); // Only run when BMI changes
 
   return (
-    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
+    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : styles['light-mode']}`}>
       <form onSubmit={handleSubmit} autoComplete="off" className={styles.contentWrapper}>
           {/* Section 1: TB Screening Checklist */}
           {activeSection === 1 && (

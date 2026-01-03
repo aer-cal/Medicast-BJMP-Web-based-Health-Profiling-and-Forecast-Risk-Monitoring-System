@@ -2615,3 +2615,565 @@
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
 }
+
+/* Country Dropdown */
+.countryDropdown {
+  position: fixed;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  max-height: 250px;
+  overflow-y: auto;
+  z-index: 10000;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 4px 0;
+}
+
+.countryDropdown::-webkit-scrollbar {
+  width: 8px;
+}
+
+.countryDropdown::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 4px;
+}
+
+.countryDropdown::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #60a5fa, #3b82f6);
+  border-radius: 4px;
+}
+
+.countryItem {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 400;
+  transition: background-color 0.2s ease;
+  user-select: none;
+}
+
+.countryItem:hover {
+  background-color: #334155;
+}
+
+.countryItemSelected {
+  background-color: #0066ff;
+  color: #ffffff;
+}
+
+.countryItemSelected:hover {
+  background-color: #0052cc;
+}
+
+.noCountriesMessage {
+  padding: 12px;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ==========================================
+   LIGHT MODE STYLES
+   ========================================== */
+
+.hr-wizard-container.light-mode {
+  background: transparent;
+}
+
+.hr-wizard-container.light-mode::before {
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.95) 0%, rgba(241, 245, 249, 0.98) 100%);
+}
+
+/* Header Section */
+.hr-wizard-container.light-mode .headerSection {
+  background: transparent;
+  border-color: #87CEFA;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(20px);
+}
+
+.hr-wizard-container.light-mode .finalRemarksTitle {
+  color: #3b82f6;
+  text-shadow: none;
+}
+
+.hr-wizard-container.light-mode .finalRemarksTitle::after {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+.hr-wizard-container.light-mode .bulletIcon {
+  color: #3b82f6;
+  filter: none;
+}
+
+.hr-wizard-container.light-mode .remarkOption {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: #e2e8f0;
+}
+
+.hr-wizard-container.light-mode .remarkOption:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: #87CEFA;
+}
+
+.hr-wizard-container.light-mode .remarkLabel {
+  color: #1e293b;
+}
+
+.hr-wizard-container.light-mode .confidentialNotice {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Two Column Layout */
+.hr-wizard-container.light-mode .twoColumnLayout::before {
+  background: linear-gradient(180deg, 
+    transparent,
+    rgba(135, 206, 250, 0.3) 20%,
+    rgba(135, 206, 250, 0.3) 80%,
+    transparent
+  );
+}
+
+.hr-wizard-container.light-mode .leftColumn {
+  color: #1e293b;
+  scrollbar-color: rgba(59, 130, 246, 0.6) transparent;
+}
+
+.hr-wizard-container.light-mode .leftColumn::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.5);
+}
+
+.hr-wizard-container.light-mode .leftColumn::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #60a5fa, #3b82f6);
+  border: 1px solid rgba(226, 232, 240, 0.3);
+}
+
+.hr-wizard-container.light-mode .leftColumn::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+}
+
+/* Sections */
+.hr-wizard-container.light-mode .compactSection {
+  background: white;
+  border-color: #87CEFA;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.hr-wizard-container.light-mode .compactSection:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #60a5fa;
+}
+
+.hr-wizard-container.light-mode .sectionTitleCompact {
+  color: #3b82f6;
+  border-bottom-color: rgba(135, 206, 250, 0.5);
+  text-shadow: none;
+}
+
+/* Buttons */
+.hr-wizard-container.light-mode .backButton {
+  background: linear-gradient(135deg, rgba(100, 116, 139, 0.1) 0%, rgba(100, 116, 139, 0.15) 100%);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #64748b;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.hr-wizard-container.light-mode .backButton:hover {
+  background: linear-gradient(135deg, rgba(100, 116, 139, 0.15) 0%, rgba(100, 116, 139, 0.2) 100%);
+  border-color: rgba(100, 116, 139, 0.4);
+  box-shadow: 0 4px 8px rgba(100, 116, 139, 0.15);
+}
+
+.hr-wizard-container.light-mode .toggleButton {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.15) 100%);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #3b82f6;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.hr-wizard-container.light-mode .toggleButton:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0.2) 100%);
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.15);
+}
+
+.hr-wizard-container.light-mode .personIcon,
+.hr-wizard-container.light-mode .calendarIcon,
+.hr-wizard-container.light-mode .contactIcon {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.hr-wizard-container.light-mode .sectionTitleCompact:hover .personIcon,
+.hr-wizard-container.light-mode .sectionTitleCompact:hover .calendarIcon,
+.hr-wizard-container.light-mode .sectionTitleCompact:hover .contactIcon {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+/* Form Elements */
+.hr-wizard-container.light-mode .compactLabel {
+  color: #1e293b;
+  text-shadow: none;
+}
+
+.hr-wizard-container.light-mode .compactLabel::before {
+  background: linear-gradient(180deg, #3b82f6, #60a5fa);
+}
+
+.hr-wizard-container.light-mode .compactInput {
+  background: white;
+  border-color: #e2e8f0;
+  color: #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.hr-wizard-container.light-mode .compactInput:focus {
+  border-color: #87CEFA;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(135, 206, 250, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.hr-wizard-container.light-mode .compactInput:hover {
+  border-color: #87CEFA;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.hr-wizard-container.light-mode .compactInput::placeholder {
+  color: #94a3b8;
+}
+
+/* Date Picker Field */
+.hr-wizard-container.light-mode .datePickerField {
+  background: white;
+  border-color: #e2e8f0;
+  color: #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.hr-wizard-container.light-mode .datePickerField:hover {
+  border-color: #87CEFA;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  background: white;
+}
+
+.hr-wizard-container.light-mode .datePickerValue {
+  color: #1e293b;
+}
+
+.hr-wizard-container.light-mode .datePickerPlaceholder {
+  color: #94a3b8;
+}
+
+.hr-wizard-container.light-mode .compactDateSelect {
+  background: white;
+  border-color: #e2e8f0;
+  color: #1e293b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.hr-wizard-container.light-mode .compactDateSelect:focus {
+  border-color: #87CEFA;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(135, 206, 250, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.hr-wizard-container.light-mode .compactDateSelect:hover {
+  border-color: #87CEFA;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Photo Section */
+.hr-wizard-container.light-mode .photoTitle {
+  color: #3b82f6;
+  text-shadow: none;
+}
+
+.hr-wizard-container.light-mode .photoUploadArea,
+.hr-wizard-container.light-mode .photoUploadAreaSmall {
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.8) 100%);
+  border-color: rgba(135, 206, 250, 0.5);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.hr-wizard-container.light-mode .photoUploadArea::before,
+.hr-wizard-container.light-mode .photoUploadAreaSmall::before {
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+}
+
+.hr-wizard-container.light-mode .photoUploadArea:hover,
+.hr-wizard-container.light-mode .photoUploadAreaSmall:hover {
+  border-color: #87CEFA;
+  background: radial-gradient(circle at center, white 0%, rgba(248, 250, 252, 0.95) 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.hr-wizard-container.light-mode .photoIcon {
+  color: #3b82f6;
+}
+
+.hr-wizard-container.light-mode .photoText {
+  color: #1e293b;
+}
+
+.hr-wizard-container.light-mode .photoSubtext {
+  color: #64748b;
+}
+
+.hr-wizard-container.light-mode .photoUploadBtn {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #3b82f6;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.hr-wizard-container.light-mode .photoUploadBtn:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(16, 185, 129, 0.15));
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.15);
+}
+
+.hr-wizard-container.light-mode .photoCameraBtn {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #10b981;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.hr-wizard-container.light-mode .photoCameraBtn:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.15));
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 0 4px 8px rgba(16, 185, 129, 0.15);
+}
+
+/* Camera Modal */
+.cameraModalContent.lightMode {
+  background: white !important;
+  border-color: #87CEFA !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .cameraModalContent {
+  background: white;
+  border-color: #87CEFA;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.hr-wizard-container.light-mode .cameraModalHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border-bottom-color: rgba(59, 130, 246, 0.3);
+}
+
+.hr-wizard-container.light-mode .cameraModalTitle {
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.hr-wizard-container.light-mode .cameraModalClose {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hr-wizard-container.light-mode .cameraModalClose:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.hr-wizard-container.light-mode .cameraCaptureBtn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.hr-wizard-container.light-mode .cameraCaptureBtn:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.hr-wizard-container.light-mode .cameraCancelBtn {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #64748b;
+}
+
+.hr-wizard-container.light-mode .cameraCancelBtn:hover {
+  background: rgba(100, 116, 139, 0.2);
+  border-color: rgba(100, 116, 139, 0.4);
+}
+
+/* Date Picker Modal */
+.hr-wizard-container.light-mode .datePickerModal {
+  background: white;
+  border-color: #87CEFA;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.hr-wizard-container.light-mode .datePickerHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border-bottom-color: rgba(59, 130, 246, 0.3);
+}
+
+.hr-wizard-container.light-mode .datePickerHeader h3 {
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.hr-wizard-container.light-mode .datePickerCloseBtn {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hr-wizard-container.light-mode .datePickerCloseBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.hr-wizard-container.light-mode .dateLabel {
+  color: #1e293b;
+}
+
+.hr-wizard-container.light-mode .dateSelect {
+  background: white;
+  border-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.hr-wizard-container.light-mode .dateSelect:focus {
+  border-color: #87CEFA;
+  box-shadow: 0 0 0 3px rgba(135, 206, 250, 0.1);
+}
+
+.hr-wizard-container.light-mode .dateSelect option {
+  background: white;
+  color: #1e293b;
+}
+
+.hr-wizard-container.light-mode .previewLabel {
+  color: #64748b;
+}
+
+.hr-wizard-container.light-mode .previewDate {
+  background: white;
+  border-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.hr-wizard-container.light-mode .previewDate:focus {
+  border-color: #87CEFA;
+  box-shadow: 0 0 0 3px rgba(135, 206, 250, 0.1);
+}
+
+.hr-wizard-container.light-mode .datePickerClearBtn {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #64748b;
+}
+
+.hr-wizard-container.light-mode .datePickerClearBtn:hover {
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.hr-wizard-container.light-mode .datePickerConfirmBtn {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.hr-wizard-container.light-mode .datePickerConfirmBtn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.hr-wizard-container.light-mode .modalError {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.hr-wizard-container.light-mode .modalHelper {
+  color: #64748b;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* Error Modal */
+.hr-wizard-container.light-mode .errorModal {
+  background: white;
+  border-color: rgba(239, 68, 68, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.hr-wizard-container.light-mode .errorIcon {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.hr-wizard-container.light-mode .errorModal h3 {
+  color: #ef4444;
+}
+
+.hr-wizard-container.light-mode .errorModal p {
+  color: #1e293b;
+}
+
+.hr-wizard-container.light-mode .errorBtn {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.hr-wizard-container.light-mode .errorBtn:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* Action Buttons */
+.hr-wizard-container.light-mode .clearButton {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.hr-wizard-container.light-mode .clearButton:hover {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.15));
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.hr-wizard-container.light-mode .nextButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.hr-wizard-container.light-mode .nextButton:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+/* Country Dropdown Light Mode */
+.countryDropdown.lightMode {
+  background-color: white !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+.countryDropdown.lightMode::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.5);
+}
+
+.countryDropdown.lightMode::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #60a5fa, #3b82f6);
+  border: 1px solid rgba(226, 232, 240, 0.3);
+}
+
+.countryDropdown.lightMode .countryItem {
+  color: #1e293b !important;
+}
+
+.countryDropdown.lightMode .countryItem:hover {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+}
+
+.countryDropdown.lightMode .countryItemSelected {
+  background-color: #3b82f6 !important;
+  color: white !important;
+}
+
+.countryDropdown.lightMode .countryItemSelected:hover {
+  background-color: #2563eb !important;
+}
+
+.countryDropdown.lightMode .noCountriesMessage {
+  color: #64748b !important;
+}

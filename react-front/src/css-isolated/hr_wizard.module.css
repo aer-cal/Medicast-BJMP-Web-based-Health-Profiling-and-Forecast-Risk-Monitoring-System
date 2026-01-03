@@ -1503,7 +1503,7 @@
 
 .hrWizardContainer.darkMode .formContainer {
   background-color: rgba(30, 41, 59, 0.95) !important;
-  border: 1px solid rgba(71, 85, 105, 0.3);
+  border: none !important;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
   padding: 2rem;
   margin: 0.1rem ;
@@ -3009,13 +3009,12 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.75);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 2100;
-  backdrop-filter: blur(5px);
-  animation: fadeIn 0.3s ease-out;
+  z-index: 4000;
+  backdrop-filter: blur(4px);
 }
 
 .errorModal {
@@ -3086,4 +3085,787 @@
   background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* Theme Modal Styles */
+.themeModal {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  text-align: center;
+  animation: slideUp 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.themeIcon {
+  width: 64px;
+  height: 64px;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef4444;
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  animation: scaleIn 0.3s ease;
+}
+
+.themeModal h3 {
+  margin: 0;
+  color: #f59e0b !important;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.themeModal p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.themeBtn {
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  min-width: 120px;
+}
+
+.themeBtn:hover {
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+}
+
+.cancelBtn {
+  padding: 0.75rem 1.5rem;
+  background: rgba(71, 85, 105, 0.8);
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  border-radius: 12px;
+  color: #cbd5e1;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancelBtn:hover {
+  background: rgba(100, 116, 139, 0.8);
+  border-color: #64748b;
+  transform: translateY(-1px);
+}
+
+/* Override dark mode h3 color for theme modal specifically */
+.hrWizardContainer.darkMode .themeModal h3 {
+  color: #f59e0b !important;
+}
+
+/* Theme Change Modal Styles */
+.confirmModalContent {
+  background: rgba(30, 41, 59, 0.98);
+  border: 1px solid rgba(71, 85, 105, 0.4);
+  border-radius: 0.75rem;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  animation: slideInScale 0.3s ease-out;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.modalHeader h3 {
+  color: #e2e8f0;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.closeButton {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  transition: all 0.2s;
+  font-size: 1.5rem;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeButton:hover {
+  background: rgba(71, 85, 105, 0.3);
+  color: #e2e8f0;
+}
+
+.modalBody {
+  padding: 1.5rem;
+}
+
+.confirmActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  padding: 0 1.5rem 1.5rem 1.5rem;
+}
+
+.cancelConfirmButton {
+  padding: 0.75rem 1.5rem;
+  background: rgba(71, 85, 105, 0.8);
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  border-radius: 0.5rem;
+  color: #cbd5e1;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.cancelConfirmButton:hover {
+  background: rgba(100, 116, 139, 0.8);
+  border-color: #64748b;
+  transform: translateY(-1px);
+}
+
+.confirmSelectButton {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  border: none;
+  border-radius: 0.5rem;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.confirmSelectButton:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+}
+
+
+/* ==========================================
+   LIGHT MODE STYLES
+   ========================================== */
+
+.hrWizardContainer.lightMode {
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+}
+
+/* System Header - Top Bar */
+.hrWizardContainer.lightMode .systemHeader {
+  background: white;
+  border-bottom: 1px solid #87CEFA;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.hrWizardContainer.lightMode .systemTitle h1 {
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .systemTitle p {
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .systemTime {
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .systemUser {
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .profileIcon {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.hrWizardContainer.lightMode .profileIcon:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.hrWizardContainer.lightMode .dashboard-btn {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #1e293b;
+  text-shadow: none;
+}
+
+.hrWizardContainer.lightMode .dashboard-btn:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(16, 185, 129, 0.2));
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+/* Light Mode Theme Modal */
+.hrWizardContainer.lightMode .themeModal {
+  background: white;
+  border-color: #f59e0b;
+}
+
+.hrWizardContainer.lightMode .themeModal h3 {
+  color: #f59e0b;
+}
+
+.hrWizardContainer.lightMode .themeModal p {
+  color: #475569;
+}
+
+/* Profile Dropdown */
+.hrWizardContainer.lightMode .profileDropdown {
+  background: white;
+  border-color: #e2e8f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.hrWizardContainer.lightMode .dropdownHeader {
+  border-bottom-color: #e2e8f0;
+}
+
+.hrWizardContainer.lightMode .userName {
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .userRole {
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .dropdownDivider {
+  background: #e2e8f0;
+}
+
+.hrWizardContainer.lightMode .dropdownItem {
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .dropdownItem:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.hrWizardContainer.lightMode .dropdownItem svg {
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .dropdownItem:hover svg {
+  color: #3b82f6;
+}
+
+/* Content Wrapper & Sidebar */
+.hrWizardContainer.lightMode .hrContentWrapper {
+  background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+}
+
+.hrWizardContainer.lightMode .sidebar {
+  background: rgba(255, 255, 255, 0.95);
+  border-right: 1px solid #87CEFA;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);
+}
+
+.hrWizardContainer.lightMode .sidebarTitle {
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .sidebarLink {
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .sidebarLink:hover:not(.active) {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.hrWizardContainer.lightMode .sidebarLink.active {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.hrWizardContainer.lightMode .sidebarIcon {
+  color: #3b82f6;
+}
+
+/* Content Header */
+.hrWizardContainer.lightMode .contentHeader {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #e2e8f0;
+  border-left-color: #87CEFA;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.hrWizardContainer.lightMode .pageTitle {
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .pageSubtitle {
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .headerCard {
+  background: white !important;
+  border-color: #87CEFA !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.hrWizardContainer.lightMode .main-title {
+  color: #1e293b !important;
+}
+
+.hrWizardContainer.lightMode .sub-title {
+  color: #64748b !important;
+}
+
+/* Form Container */
+.hrWizardContainer.lightMode .formContainer {
+  background: white !important;
+  border-color: #87CEFA !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Buttons */
+.hrWizardContainer.lightMode .nextButton,
+.hrWizardContainer.lightMode .submitButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.hrWizardContainer.lightMode .nextButton:hover:not(:disabled),
+.hrWizardContainer.lightMode .submitButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.hrWizardContainer.lightMode .backButton {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .backButton:hover:not(:disabled) {
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.hrWizardContainer.lightMode .clearFormButton {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.hrWizardContainer.lightMode .clearFormButton:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* Progress Bar */
+.hrWizardContainer.lightMode .progressBarContainer {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid #87CEFA !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.hrWizardContainer.lightMode .progressBarContainer::before {
+  background: linear-gradient(90deg, 
+    transparent,
+    rgba(59, 130, 246, 0.3),
+    transparent
+  );
+}
+
+.hrWizardContainer.lightMode .progressBar {
+  background: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.hrWizardContainer.lightMode .progressFill {
+  background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%) !important;
+}
+
+.hrWizardContainer.lightMode .progressText {
+  color: #1e293b !important;
+}
+
+.hrWizardContainer.lightMode .progressPercentage {
+  color: #3b82f6 !important;
+  background: rgba(59, 130, 246, 0.1) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+.hrWizardContainer.lightMode .stepCircle {
+  background: rgba(148, 163, 184, 0.2) !important;
+  border-color: rgba(148, 163, 184, 0.4) !important;
+  color: #64748b !important;
+}
+
+.hrWizardContainer.lightMode .stepCompleted {
+  background: rgba(16, 185, 129, 0.2) !important;
+  border-color: rgba(16, 185, 129, 0.4) !important;
+  color: #10b981 !important;
+}
+
+.hrWizardContainer.lightMode .stepCurrent {
+  background: rgba(59, 130, 246, 0.2) !important;
+  border-color: rgba(59, 130, 246, 0.4) !important;
+  color: #3b82f6 !important;
+}
+
+.hrWizardContainer.lightMode .stepLabel {
+  color: #1e293b !important;
+  font-weight: 600;
+}
+
+.hrWizardContainer.lightMode .stepActive {
+  color: #1e293b !important;
+  font-weight: 700;
+}
+
+.hrWizardContainer.lightMode .progressText {
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .progressPercentage {
+  color: #3b82f6;
+}
+
+/* Modals */
+.hrWizardContainer.lightMode .modalOverlay {
+  background: rgba(248, 250, 252, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+.hrWizardContainer.lightMode .validationModalContent,
+.hrWizardContainer.lightMode .loadingContainer,
+.hrWizardContainer.lightMode .successModalContent,
+.hrWizardContainer.lightMode .clearFormModalContent {
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.hrWizardContainer.lightMode .validationModalHeader,
+.hrWizardContainer.lightMode .successModalHeader,
+.hrWizardContainer.lightMode .clearFormModalHeader {
+  border-bottom-color: #e2e8f0;
+}
+
+.hrWizardContainer.lightMode .validationModalHeader h3,
+.hrWizardContainer.lightMode .successModalHeader h3,
+.hrWizardContainer.lightMode .clearFormModalHeader h3 {
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .validationMessage,
+.hrWizardContainer.lightMode .fieldName,
+.hrWizardContainer.lightMode .successMessage,
+.hrWizardContainer.lightMode .clearFormMessage {
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .missingFieldsContainer {
+  background: rgba(239, 68, 68, 0.05);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.hrWizardContainer.lightMode .missingFieldItem {
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .validationSectionInfo {
+  background: rgba(59, 130, 246, 0.1);
+  border-left-color: #3b82f6;
+}
+
+.hrWizardContainer.lightMode .sectionLabel {
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .sectionName {
+  color: #3b82f6;
+}
+
+.hrWizardContainer.lightMode .btnGoToSection {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.hrWizardContainer.lightMode .btnGoToSection:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.hrWizardContainer.lightMode .btnCloseValidation,
+.hrWizardContainer.lightMode .cancelConfirmButton {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .btnCloseValidation:hover,
+.hrWizardContainer.lightMode .cancelConfirmButton:hover {
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.hrWizardContainer.lightMode .btnConfirmClear {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.hrWizardContainer.lightMode .btnConfirmClear:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.hrWizardContainer.lightMode .btnCancelClear {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .btnCancelClear:hover {
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.hrWizardContainer.lightMode .loadingOverlay {
+  background: rgba(248, 250, 252, 0.97);
+}
+
+.hrWizardContainer.lightMode .loadingText h3 {
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .loadingText p {
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .progressBar {
+  background: #f1f5f9;
+}
+
+.hrWizardContainer.lightMode .progressFill {
+  background: linear-gradient(90deg, #3b82f6 0%, #10b981 100%);
+}
+
+/* Auto-save Indicator */
+.hrWizardContainer.lightMode .autoSaveIndicator {
+  background: white;
+  border-color: #87CEFA;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hrWizardContainer.lightMode .autoSaveText {
+  color: #1e293b;
+}
+
+/* Form Elements in Light Mode - These need to be passed down to child components */
+.hrWizardContainer.lightMode .form-label {
+  color: #1e293b !important;
+}
+
+.hrWizardContainer.lightMode .form-input,
+.hrWizardContainer.lightMode input,
+.hrWizardContainer.lightMode textarea,
+.hrWizardContainer.lightMode select {
+  background: white !important;
+  border-color: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.hrWizardContainer.lightMode .form-input:focus,
+.hrWizardContainer.lightMode input:focus,
+.hrWizardContainer.lightMode textarea:focus,
+.hrWizardContainer.lightMode select:focus {
+  border-color: #87CEFA !important;
+  box-shadow: 0 0 0 3px rgba(135, 206, 250, 0.1) !important;
+}
+
+.hrWizardContainer.lightMode .form-input::placeholder,
+.hrWizardContainer.lightMode input::placeholder,
+.hrWizardContainer.lightMode textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Tab Buttons */
+.hrWizardContainer.lightMode .tab-button {
+  background: white;
+  border-color: #e2e8f0;
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .tab-button:hover:not(.active) {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.hrWizardContainer.lightMode .tab-button.active {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(16, 185, 129, 0.15));
+  border-color: #87CEFA;
+  color: #3b82f6;
+}
+
+/* Section Titles */
+.hrWizardContainer.lightMode .section-title {
+  color: #1e293b !important;
+}
+
+.hrWizardContainer.lightMode .section-accent {
+  color: #3b82f6 !important;
+}
+
+/* Tables */
+.hrWizardContainer.lightMode table {
+  background: white !important;
+  border-color: #e2e8f0 !important;
+}
+
+.hrWizardContainer.lightMode th {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  border-color: #e2e8f0 !important;
+}
+
+.hrWizardContainer.lightMode td {
+  background: white !important;
+  color: #1e293b !important;
+  border-color: #e2e8f0 !important;
+}
+
+.hrWizardContainer.lightMode tbody tr:nth-child(even) td {
+  background: #f8fafc !important;
+}
+
+/* Radio Buttons */
+.hrWizardContainer.lightMode input[type="radio"] {
+  background: white;
+  border-color: #e2e8f0;
+}
+
+.hrWizardContainer.lightMode input[type="radio"]:checked {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+/* Labels */
+.hrWizardContainer.lightMode label {
+  color: #1e293b !important;
+}
+
+/* Date Picker Modal */
+.hrWizardContainer.lightMode .datePickerModal {
+  background: white;
+  border-color: #87CEFA;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.hrWizardContainer.lightMode .datePickerHeader h3 {
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .datePickerBody {
+  background: white;
+}
+
+.hrWizardContainer.lightMode .dateLabel {
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .dateSelect,
+.hrWizardContainer.lightMode .dateTextInput {
+  background: white;
+  border-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .dateSelect:focus,
+.hrWizardContainer.lightMode .dateTextInput:focus {
+  border-color: #87CEFA;
+  box-shadow: 0 0 0 3px rgba(135, 206, 250, 0.1);
+}
+
+.hrWizardContainer.lightMode .dateErrorMessage {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.hrWizardContainer.lightMode .datePickerClearBtn {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: rgba(100, 116, 139, 0.3);
+  color: #64748b;
+}
+
+.hrWizardContainer.lightMode .datePickerClearBtn:hover {
+  background: rgba(100, 116, 139, 0.2);
+}
+
+.hrWizardContainer.lightMode .datePickerConfirmBtn {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.hrWizardContainer.lightMode .datePickerConfirmBtn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+/* Theme Modal Specific Styles */
+.hrWizardContainer.lightMode .confirmModalContent {
+  background: white !important;
+  border-color: #87CEFA !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1) !important;
+}
+
+.hrWizardContainer.lightMode .modalHeader {
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.hrWizardContainer.lightMode .modalHeader h3 {
+  color: #1e293b !important;
+}
+
+.hrWizardContainer.lightMode .modalBody {
+  background: white !important;
+}
+
+.hrWizardContainer.lightMode .modalBody p {
+  color: #1e293b !important;
+}
+
+.hrWizardContainer.lightMode .closeButton {
+  color: #64748b;
+  background: rgba(100, 116, 139, 0.1);
+}
+
+.hrWizardContainer.lightMode .closeButton:hover {
+  background: rgba(100, 116, 139, 0.2);
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .confirmSelectButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.hrWizardContainer.lightMode .confirmSelectButton:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.hrWizardContainer.lightMode .confirmActions button {
+  color: white;
 }

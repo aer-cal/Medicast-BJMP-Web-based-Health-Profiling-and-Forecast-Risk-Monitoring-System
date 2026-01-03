@@ -691,7 +691,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
   }, [stream]);
 
   return (
-    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : ''}`}>
+    <div className={`${styles['hr-wizard-container']} ${isDarkMode ? styles['dark-mode'] : styles['light-mode']}`}>
       {/* Two Column Layout */}
       <div className={styles.twoColumnLayout}>
           {/* Left Column - Form Fields */}
@@ -865,63 +865,32 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                         style={{ width: '100%' }}
                       />
                       {showCountryDropdown && ReactDOM.createPortal(
-                        <div style={{
-                          position: 'fixed',
-                          top: countryDropdownRef.current ? 
-                            (countryDropdownRef.current.getBoundingClientRect().bottom + 2) : 0,
-                          left: countryDropdownRef.current ? 
-                            countryDropdownRef.current.getBoundingClientRect().left : 0,
-                          width: countryDropdownRef.current ? 
-                            countryDropdownRef.current.getBoundingClientRect().width : 'auto',
-                          backgroundColor: '#1e293b',
-                          border: '1px solid #334155',
-                          borderRadius: '4px',
-                          maxHeight: '250px',
-                          overflowY: 'auto',
-                          zIndex: 10000,
-                          boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
-                          padding: '4px 0'
-                        }}>
+                        <div 
+                          className={`${styles.countryDropdown} ${!isDarkMode ? styles.lightMode : ''}`}
+                          style={{
+                            top: countryDropdownRef.current ? 
+                              (countryDropdownRef.current.getBoundingClientRect().bottom + 2) : 0,
+                            left: countryDropdownRef.current ? 
+                              countryDropdownRef.current.getBoundingClientRect().left : 0,
+                            width: countryDropdownRef.current ? 
+                              countryDropdownRef.current.getBoundingClientRect().width : 'auto'
+                          }}>
                           {getFilteredCountries().length > 0 ? (
                             getFilteredCountries().map((country, index) => (
                               <div
                                 key={`country-${country}-${index}`}
+                                className={`${styles.countryItem} ${countrySearch === country ? styles.countryItemSelected : ''}`}
                                 onMouseDown={(e) => {
                                   e.preventDefault();
                                   e.stopPropagation();
                                   handleCountrySelect(country);
-                                }}
-                                style={{
-                                  padding: '6px 12px',
-                                  cursor: 'pointer',
-                                  color: countrySearch === country ? '#ffffff' : '#e2e8f0',
-                                  fontSize: '14px',
-                                  fontWeight: '400',
-                                  backgroundColor: countrySearch === country ? '#0066ff' : 'transparent',
-                                  transition: 'none',
-                                  userSelect: 'none'
-                                }}
-                                onMouseEnter={(e) => {
-                                  if (countrySearch !== country) {
-                                    e.currentTarget.style.backgroundColor = '#334155';
-                                  }
-                                }}
-                                onMouseLeave={(e) => {
-                                  if (countrySearch !== country) {
-                                    e.currentTarget.style.backgroundColor = 'transparent';
-                                  }
                                 }}
                               >
                                 {country}
                               </div>
                             ))
                           ) : (
-                            <div style={{
-                              padding: '12px',
-                              color: '#94a3b8',
-                              textAlign: 'center',
-                              fontSize: '14px'
-                            }}>
+                            <div className={styles.noCountriesMessage}>
                               No countries found
                             </div>
                           )}
@@ -1198,7 +1167,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
         {/* Camera Modal - Rendered using React Portal to bypass container constraints */}
         {showCamera && ReactDOM.createPortal(
           <div className={styles.cameraModal}>
-            <div className={styles.cameraModalContent}>
+            <div className={`${styles.cameraModalContent} ${!isDarkMode ? styles.lightMode : ''}`}>
               <div className={styles.cameraModalHeader}>
                 <h3 className={styles.cameraModalTitle}>Capture Photo</h3>
                 <button 

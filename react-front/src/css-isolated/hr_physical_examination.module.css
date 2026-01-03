@@ -850,4 +850,253 @@ input[type=number] {
 }
 
 /* Remove custom radio button appearance - use browser default */
+
+/* ============================================
+   LIGHT MODE STYLES
+   ============================================ */
+
+/* Light Mode Container */
+.hr-wizard-container.light-mode {
+  background: transparent !important;
+}
+
+.hr-wizard-container.light-mode .physicalContainer {
+  background: transparent !important;
+}
+
+.hr-wizard-container.light-mode .physicalContainer::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.4) !important;
+}
+
+.hr-wizard-container.light-mode .physicalContainer::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.6) !important;
+}
+
+/* Light Mode Compact Section */
+.hr-wizard-container.light-mode .compactSection {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 4px 12px rgba(135, 206, 250, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .compactSection:hover {
+  box-shadow: 0 6px 16px rgba(135, 206, 250, 0.25) !important;
+}
+
+/* Light Mode Navigation Buttons */
+.hr-wizard-container.light-mode .backButton {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+  border: 2px solid #cbd5e1 !important;
+  color: #1e293b !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.hr-wizard-container.light-mode .backButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%) !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .toggleButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  border: 2px solid #3b82f6 !important;
+  color: white !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3) !important;
+}
+
+.hr-wizard-container.light-mode .toggleButton:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Light Mode Content Wrapper */
+.hr-wizard-container.light-mode .contentWrapper {
+  background: transparent !important;
+}
+
+/* Light Mode Form Container */
+.hr-wizard-container.light-mode .physicalFormContainer {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 8px 24px rgba(135, 206, 250, 0.2) !important;
+}
+
+/* Light Mode Form Section */
+.hr-wizard-container.light-mode .formSection {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.hr-wizard-container.light-mode .formSection:hover {
+  background: #f8fafc !important;
+  border-color: #87CEFA !important;
+  box-shadow: 0 4px 12px rgba(135, 206, 250, 0.15) !important;
+}
+
+/* Light Mode Section Header */
+.hr-wizard-container.light-mode .sectionHeader {
+  border-bottom-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.hr-wizard-container.light-mode .sectionIcon {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #3b82f6 !important;
+}
+
+.hr-wizard-container.light-mode .sectionTitle {
+  color: #3b82f6 !important;
+}
+
+/* Light Mode Form Labels */
+.hr-wizard-container.light-mode .formLabel {
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .formLabel::before {
+  background: linear-gradient(180deg, #3b82f6, #2563eb) !important;
+}
+
+/* Light Mode Form Inputs and Textareas */
+.hr-wizard-container.light-mode .formInput,
+.hr-wizard-container.light-mode .formTextarea {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.hr-wizard-container.light-mode .formInput:hover,
+.hr-wizard-container.light-mode .formTextarea:hover {
+  border-color: #87CEFA !important;
+  box-shadow: 0 2px 6px rgba(135, 206, 250, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .formInput:focus,
+.hr-wizard-container.light-mode .formTextarea:focus {
+  border-color: #3b82f6 !important;
+  background: white !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 4px 12px rgba(59, 130, 246, 0.2) !important;
+}
+
+.hr-wizard-container.light-mode .formInput::placeholder,
+.hr-wizard-container.light-mode .formTextarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Light Mode Vitals Input */
+.hr-wizard-container.light-mode .vitalsInput {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.hr-wizard-container.light-mode .vitalsInput:hover {
+  border-color: #87CEFA !important;
+  box-shadow: 0 2px 6px rgba(135, 206, 250, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .vitalsInput:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 4px 12px rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Light Mode Physical Checklist */
+.hr-wizard-container.light-mode .physicalChecklist {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.hr-wizard-container.light-mode .checklistHeader {
+  background: #f8fafc !important;
+  color: #1e293b !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .checklistRow {
+  background: white !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .checklistTitle {
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .checklistNote {
+  color: #64748b !important;
+}
+
+.hr-wizard-container.light-mode .checklistOtherInput {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.hr-wizard-container.light-mode .checklistOtherInput:hover {
+  border-color: #87CEFA !important;
+}
+
+.hr-wizard-container.light-mode .checklistOtherInput:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Light Mode Detailed Findings */
+.hr-wizard-container.light-mode .detailedFindingsSection label {
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .detailedFindingsTextarea {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.hr-wizard-container.light-mode .detailedFindingsTextarea:hover {
+  border-color: #87CEFA !important;
+  box-shadow: 0 2px 6px rgba(135, 206, 250, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .detailedFindingsTextarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 4px 12px rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Light Mode Radio Buttons */
+.hr-wizard-container.light-mode .radioInput {
+  accent-color: #3b82f6 !important;
+}
+
+/* Light Mode Submit Button */
+.hr-wizard-container.light-mode .submitButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+}
+
+.hr-wizard-container.light-mode .submitButtonContainer {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Light Mode Header Card */
+.hr-wizard-container.light-mode .headerCard {
+  background-color: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 4px 16px rgba(135, 206, 250, 0.2) !important;
+}
+
+.hr-wizard-container.light-mode .mainTitle {
+  color: #1e293b !important;
+  text-shadow: none !important;
+}
+
+.hr-wizard-container.light-mode .subTitle {
+  color: #3b82f6 !important;
+}
  

@@ -217,30 +217,36 @@ function PdlHealthRecordSearch() {
   };
 
   const confirmThemeChange = async () => {
-    const newTheme = !isDarkMode;
-    setIsDarkMode(newTheme);
-    localStorage.setItem('theme', newTheme ? 'dark' : 'light');
+    // Close modal immediately
+    setShowThemeModal(false);
     
     try {
-      const user = JSON.parse(localStorage.getItem('user'));
-      if (user && user.user_id) {
-        await fetch(`${API_BASE_URL}/api/update-theme`, {
+      // Update local state and storage
+      setIsDarkMode(pendingTheme);
+      localStorage.setItem('theme', pendingTheme ? 'dark' : 'light');
+
+      // Update database in background
+      if (userData && userData.id) {
+        const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            user_id: user.user_id,
-            is_darkmode: newTheme
+            user_id: userData.id,
+            is_darkmode: pendingTheme ? 1 : 0
           })
         });
+        
+        if (!response.ok) {
+          console.error('Failed to update theme in database');
+        }
       }
     } catch (error) {
       console.error('Failed to update theme:', error);
+    } finally {
+      setPendingTheme(null);
     }
-    
-    setShowThemeModal(false);
-    setPendingTheme(null);
   };
 
   const cancelThemeChange = () => {
@@ -3279,56 +3285,23 @@ function PdlHealthRecordSearch() {
       {/* Theme Change Confirmation Modal */}
       {showThemeModal && (
         <div className={pdlSearchStyles['modal-overlay']} onClick={cancelThemeChange}>
-          <div className={pdlSearchStyles['modal-content']} onClick={(e) => e.stopPropagation()} style={{
-            maxWidth: '400px',
-            border: '1px solid #3b82f6'
-          }}>
-            <div className={pdlSearchStyles['modal-header']} style={{
-              background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)'
-            }}>
-              <h3>🎨 Change Theme</h3>
+          <div className={pdlSearchStyles.errorModal} onClick={(e) => e.stopPropagation()} style={{ borderColor: '#f59e0b' }}>
+            <div className={pdlSearchStyles.errorIcon} style={{ background: 'rgba(245, 158, 11, 0.1)', borderColor: 'rgba(245, 158, 11, 0.3)', color: '#f59e0b' }}>
+              {pendingTheme ? (
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="currentColor"/>
+                </svg>
+              ) : (
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 3V4M12 20V21M4 12H3M6.31412 6.31412L5.5 5.5M17.6859 6.31412L18.5 5.5M6.31412 17.69L5.5 18.5M17.6859 17.69L18.5 18.5M21 12H20M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              )}
             </div>
-            
-            <div className={pdlSearchStyles['modal-body']} style={{ textAlign: 'center', padding: '2rem' }}>
-              <div style={{
-                fontSize: '3rem',
-                marginBottom: '1rem'
-              }}>
-                {pendingTheme ? '🌙' : '☀️'}
-              </div>
-              <p style={{ 
-                fontSize: '1.1rem',
-                marginBottom: '0.5rem',
-                color: isDarkMode ? '#e2e8f0' : '#1e293b',
-                fontWeight: 600
-              }}>
-                Switch to {pendingTheme ? 'Dark' : 'Light'} Mode?
-              </p>
-              <p style={{ 
-                fontSize: '0.875rem',
-                color: isDarkMode ? '#94a3b8' : '#64748b',
-                marginBottom: '1.5rem'
-              }}>
-                Your preference will be saved
-              </p>
-            </div>
-            
-            <div className={pdlSearchStyles['modal-actions']}>
-              <button 
-                className={pdlSearchStyles['btn-cancel']}
-                onClick={cancelThemeChange}
-              >
-                Cancel
-              </button>
-              <button 
-                className={pdlSearchStyles['btn-delete']}
-                onClick={confirmThemeChange}
-                style={{
-                  background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)'
-                }}
-              >
-                Confirm
-              </button>
+            <h3 style={{ color: '#f59e0b' }}>Change Theme</h3>
+            <p>Are you sure you want to switch to <strong>{pendingTheme ? 'Dark' : 'Light'} Mode</strong>?</p>
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+              <button className={pdlSearchStyles.cancelBtn} onClick={cancelThemeChange}>Cancel</button>
+              <button className={pdlSearchStyles.errorBtn} onClick={confirmThemeChange} style={{ background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' }}>Confirm</button>
             </div>
           </div>
         </div>

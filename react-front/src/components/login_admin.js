@@ -33,14 +33,14 @@ function LoginAdmin() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(() => {
-    const saved = localStorage.getItem('theme');
+    const saved = localStorage.getItem('loginTheme');
     return saved === 'dark' || saved === null;
   });
 
   const toggleTheme = () => {
     const newMode = !isDarkMode;
     setIsDarkMode(newMode);
-    localStorage.setItem('theme', newMode ? 'dark' : 'light');
+    localStorage.setItem('loginTheme', newMode ? 'dark' : 'light');
   };
 
 
@@ -202,6 +202,27 @@ function LoginAdmin() {
           role: 'admin'
         };
         localStorage.setItem('user', JSON.stringify(userData));
+        
+        // Transfer login theme to main theme
+        const loginTheme = localStorage.getItem('loginTheme');
+        const currentTheme = loginTheme || 'dark';
+        localStorage.setItem('theme', currentTheme);
+        
+        // Update theme in database
+        try {
+          await fetch(`${API_BASE_URL}/api/update-theme`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              user_id: data.data.id,
+              is_darkmode: currentTheme === 'dark' ? 1 : 0
+            })
+          });
+        } catch (error) {
+          console.error('Failed to update theme in database:', error);
+        }
         
         // Redirect to system admin homepage
         navigate('/sa-homepage');

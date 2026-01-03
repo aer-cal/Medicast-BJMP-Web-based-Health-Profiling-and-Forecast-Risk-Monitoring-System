@@ -1278,3 +1278,293 @@ div.hr-wizard-container.dark-mode .drugsFormContainer {
   border: 1px solid rgba(71, 85, 105, 0.3) !important;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2) !important;
 }
+
+/* ============================================
+   LIGHT MODE STYLES
+   ============================================ */
+
+/* Light Mode Container */
+.hr-wizard-container.light-mode {
+  background: transparent !important;
+}
+
+.hr-wizard-container.light-mode .drugsContainer {
+  background: transparent !important;
+}
+
+/* Light Mode Compact Section */
+.hr-wizard-container.light-mode .compactSection {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 4px 12px rgba(135, 206, 250, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .compactSection:hover {
+  box-shadow: 0 6px 16px rgba(135, 206, 250, 0.25) !important;
+}
+
+/* Light Mode Navigation Buttons */
+.hr-wizard-container.light-mode .backButton {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+  border: 2px solid #cbd5e1 !important;
+  color: #1e293b !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.hr-wizard-container.light-mode .backButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%) !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .toggleButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  border: 2px solid #3b82f6 !important;
+  color: white !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3) !important;
+}
+
+.hr-wizard-container.light-mode .toggleButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Light Mode Content Wrapper */
+.hr-wizard-container.light-mode .contentWrapper {
+  background: transparent !important;
+}
+
+.hr-wizard-container.light-mode .contentWrapper::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.4) !important;
+}
+
+.hr-wizard-container.light-mode .contentWrapper::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.6) !important;
+}
+
+/* Light Mode Form Container */
+.hr-wizard-container.light-mode .drugsFormContainer {
+  background: white !important;
+  border: 2px solid #87CEFA !important;
+  box-shadow: 0 8px 24px rgba(135, 206, 250, 0.2) !important;
+}
+
+/* Light Mode Form Section */
+.hr-wizard-container.light-mode .formSection {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+.hr-wizard-container.light-mode .formSection:hover {
+  background: #f8fafc !important;
+  border-color: #87CEFA !important;
+  box-shadow: 0 4px 12px rgba(135, 206, 250, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .formSection::before {
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.02), transparent) !important;
+}
+
+/* Light Mode Section Header */
+.hr-wizard-container.light-mode .sectionHeader {
+  border-bottom-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.hr-wizard-container.light-mode .sectionIcon {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: #3b82f6 !important;
+}
+
+.hr-wizard-container.light-mode .sectionTitle {
+  color: #3b82f6 !important;
+}
+
+/* Light Mode Form Labels */
+.hr-wizard-container.light-mode .formLabel {
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .formLabel::before {
+  background: linear-gradient(180deg, #3b82f6, #2563eb) !important;
+}
+
+/* Light Mode Form Inputs */
+.hr-wizard-container.light-mode .formInput {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.hr-wizard-container.light-mode .formInput:hover {
+  border-color: #87CEFA !important;
+  box-shadow: 0 2px 6px rgba(135, 206, 250, 0.15) !important;
+}
+
+.hr-wizard-container.light-mode .formInput:focus {
+  border-color: #3b82f6 !important;
+  background: white !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1), 0 4px 12px rgba(59, 130, 246, 0.2) !important;
+}
+
+.hr-wizard-container.light-mode .formInput:disabled {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #94a3b8 !important;
+}
+
+.hr-wizard-container.light-mode .formInput::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Light Mode Radio Buttons */
+.hr-wizard-container.light-mode .radioInput {
+  accent-color: #3b82f6 !important;
+}
+
+.hr-wizard-container.light-mode .radioOption {
+  background: rgba(59, 130, 246, 0.05) !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .radioOption span {
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .radioOption:has(input:disabled) {
+  background: #f1f5f9 !important;
+  opacity: 0.6 !important;
+}
+
+.hr-wizard-container.light-mode .radioOption:has(input:disabled) span {
+  color: #94a3b8 !important;
+}
+
+/* Light Mode Smoking Radio Container */
+.hr-wizard-container.light-mode .smokingRadioContainer {
+  background: rgba(59, 130, 246, 0.05) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .smokingRadioContainer > .formLabel {
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .smokingRadioContainer .radioOption {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* Light Mode Containers */
+.hr-wizard-container.light-mode .alcoholLeftContainer,
+.hr-wizard-container.light-mode .drugsLeftContainer {
+  background: rgba(59, 130, 246, 0.05) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .alcoholRightContainer,
+.hr-wizard-container.light-mode .drugsRightContainer {
+  background: rgba(59, 130, 246, 0.02) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .drugDetailsFullWidth {
+  background: rgba(59, 130, 246, 0.02) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .smokingDetailsContainer {
+  background: rgba(59, 130, 246, 0.02) !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+/* Light Mode Volume Hint */
+.hr-wizard-container.light-mode .volumeHint {
+  color: #64748b !important;
+  background: rgba(59, 130, 246, 0.05) !important;
+  border-left-color: rgba(59, 130, 246, 0.4) !important;
+}
+
+/* Light Mode Drug Details Table */
+.hr-wizard-container.light-mode .drugDetailsTable {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .drugTableHeader {
+  background: #f8fafc !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .drugTableHeaderCell {
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .drugTableRowBorder {
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.hr-wizard-container.light-mode .drugTableLabelCell {
+  background: #f8fafc !important;
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .drugTableInputCell {
+  background: white !important;
+}
+
+.hr-wizard-container.light-mode .drugsTableInput {
+  background: white !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .drugsTableInput:hover {
+  border-color: #87CEFA !important;
+}
+
+.hr-wizard-container.light-mode .drugsTableInput:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.hr-wizard-container.light-mode .drugsTableInput::placeholder {
+  color: #94a3b8 !important;
+}
+
+.hr-wizard-container.light-mode .drugsTableInput:disabled {
+  background: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #94a3b8 !important;
+}
+
+/* Light Mode Drugs Fields */
+.hr-wizard-container.light-mode .drugsInput {
+  background: white !important;
+  border: 2px solid #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+.hr-wizard-container.light-mode .drugsInput:hover {
+  border-color: #87CEFA !important;
+}
+
+.hr-wizard-container.light-mode .drugsInput:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Light Mode Submit Button */
+.hr-wizard-container.light-mode .submit-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3) !important;
+}
+
+.hr-wizard-container.light-mode .submit-button:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4) !important;
+}
