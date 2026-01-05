@@ -2742,7 +2742,7 @@ function PdlHealthRecordSearch() {
                     </>
                   )}
 
-                  {/* Page 4 Content - Front Form Image */}
+                  {/* Page 4 Content - Front Form */}
                   {currentPage === 4 && (
                     <>
                       <div style={{ 
@@ -2756,90 +2756,110 @@ function PdlHealthRecordSearch() {
                         border: '1px solid #ddd'
                       }}>
                         
-                        {/* Header Section - Top */}
+                        {/* Header Section */}
                         <div style={{ 
                           display: 'flex',
                           alignItems: 'flex-start',
-                          marginBottom: '10px',
+                          justifyContent: 'space-between',
+                          marginBottom: '20px',
                           gap: '15px'
                         }}>
                           
-                          {/* Logo */}
-                          <div style={{ 
-                            width: '90px',
-                            height: '90px',
-                            border: '2px solid #000',
-                            borderRadius: '50%',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            overflow: 'hidden',
-                            background: '#fff',
-                            flexShrink: 0
-                          }}>
-                            <img 
-                              src="/BJMPRO-CAR.png" 
-                              alt="BJMP Logo" 
-                              style={{ width: '85px', height: '85px', objectFit: 'contain' }}
-                              onError={(e) => {
-                                e.target.style.display = 'none';
-                                e.target.parentElement.innerHTML = '<div style="font-size: 9px; text-align: center; font-weight: bold; line-height: 1.2;">BJMP<br/>LOGO</div>';
-                              }}
-                            />
-                          </div>
-                          
-                          {/* Center Header Text */}
-                          <div style={{ flex: 1, paddingTop: '8px' }}>
-                            <div style={{ fontSize: '11px', fontWeight: 'normal', marginBottom: '1px', letterSpacing: '0.2px' }}>
-                              REPUBLIC OF THE PHILIPPINES
+                          {/* Logo and Header Text */}
+                          <div style={{ display: 'flex', gap: '15px', alignItems: 'center', flex: 1 }}>
+                            {/* Logo */}
+                            <div style={{ 
+                              width: '100px',
+                              height: '100px',
+                              border: '2px solid #000',
+                              borderRadius: '50%',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              overflow: 'hidden',
+                              background: '#fff',
+                              flexShrink: 0
+                            }}>
+                              <img 
+                                src="/BJMPRO-CAR.png" 
+                                alt="BJMP Logo" 
+                                style={{ width: '95px', height: '95px', objectFit: 'contain' }}
+                                onError={(e) => {
+                                  e.target.style.display = 'none';
+                                  e.target.parentElement.innerHTML = '<div style="font-size: 10px; text-align: center; font-weight: bold; line-height: 1.2;">BJMP<br/>LOGO</div>';
+                                }}
+                              />
                             </div>
-                            <div style={{ fontSize: '11px', fontWeight: 'normal', marginBottom: '1px', letterSpacing: '0.2px' }}>
-                              DEPARTMENT OF INTERIOR AND LOCAL GOVERNMENT
-                            </div>
-                            <div style={{ fontSize: '13px', fontWeight: 'bold', marginBottom: '0', letterSpacing: '0.3px' }}>
-                              BUREAU OF JAIL MANAGEMENT AND PENOLOGY
+                            
+                            {/* Header Text */}
+                            <div style={{ paddingTop: '15px' }}>
+                              <div style={{ fontSize: '12px', fontWeight: 'normal', marginBottom: '2px', letterSpacing: '0.5px' }}>
+                                REPUBLIC OF THE PHILIPPINES
+                              </div>
+                              <div style={{ fontSize: '12px', fontWeight: 'normal', marginBottom: '2px', letterSpacing: '0.5px' }}>
+                                DEPARTMENT OF INTERIOR AND LOCAL GOVERNMENT
+                              </div>
+                              <div style={{ fontSize: '14px', fontWeight: 'bold', marginBottom: '0', letterSpacing: '0.5px' }}>
+                                BUREAU OF JAIL MANAGEMENT AND PENOLOGY
+                              </div>
                             </div>
                           </div>
                           
                           {/* Right Side - Form No and Final Remarks */}
-                          <div style={{ textAlign: 'right', paddingTop: '8px', minWidth: '280px' }}>
-                            <div style={{ fontSize: '14px', fontWeight: 'normal', marginBottom: '20px' }}>
+                          <div style={{ textAlign: 'right', paddingTop: '10px', minWidth: '300px', flexShrink: 0 }}>
+                            <div style={{ fontSize: '14px', fontWeight: 'normal', marginBottom: '25px' }}>
                               Form No. <span style={{ borderBottom: '1px solid #000', display: 'inline-block', width: '100px', marginLeft: '5px' }}></span>
                             </div>
-                            <div style={{ fontSize: '12px', marginBottom: '6px' }}>
-                              Final Remarks:
-                            </div>
-                            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', fontSize: '11px' }}>
-                              <label style={{ display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}>
-                                <input type="checkbox" disabled style={{ width: '13px', height: '13px', cursor: 'pointer' }} />
+                            <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', alignItems: 'center', fontSize: '12px' }}>
+                              <span style={{ marginRight: '5px' }}>Final Remarks:</span>
+                              <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                <input 
+                                  type="checkbox" 
+                                  checked={selectedRecord?.final_remarks === 'Release'} 
+                                  disabled 
+                                  readOnly
+                                  style={{ width: '15px', height: '15px', cursor: 'default' }} 
+                                />
                                 <span>Release</span>
                               </label>
-                              <label style={{ display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}>
-                                <input type="checkbox" disabled style={{ width: '13px', height: '13px', cursor: 'pointer' }} />
+                              <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                <input 
+                                  type="checkbox" 
+                                  checked={selectedRecord?.final_remarks === 'Transfer'} 
+                                  disabled 
+                                  readOnly
+                                  style={{ width: '15px', height: '15px', cursor: 'default' }} 
+                                />
                                 <span>Transfer</span>
                               </label>
-                              <label style={{ display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}>
-                                <input type="checkbox" disabled style={{ width: '13px', height: '13px', cursor: 'pointer' }} />
+                              <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                <input 
+                                  type="checkbox" 
+                                  checked={selectedRecord?.final_remarks === 'Death'} 
+                                  disabled 
+                                  readOnly
+                                  style={{ width: '15px', height: '15px', cursor: 'default' }} 
+                                />
                                 <span>Death</span>
                               </label>
                             </div>
                           </div>
                         </div>
 
-                        {/* Black Header Bar - PDL HEALTH RECORD */}
+                        {/* Black Header Bar */}
                         <div style={{ 
                           background: '#000', 
                           color: '#fff', 
-                          padding: '5px 10px',
+                          padding: '6px 12px',
                           marginBottom: '0',
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center'
                         }}>
-                          <div style={{ fontSize: '13px', fontWeight: 'bold', letterSpacing: '0.5px' }}>
+                          <div style={{ fontSize: '14px', fontWeight: 'bold', letterSpacing: '0.5px' }}>
                             PDL HEALTH RECORD
                           </div>
-                          <div style={{ fontSize: '10px', fontStyle: 'italic', letterSpacing: '0.2px' }}>
+                          <div style={{ fontSize: '11px', fontStyle: 'italic', letterSpacing: '0.3px' }}>
                             CONFIDENTIAL - Authorized Health Personnel only.
                           </div>
                         </div>
@@ -2856,52 +2876,53 @@ function PdlHealthRecordSearch() {
                             <tr>
                               <td colSpan="7" style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px'
+                                padding: '8px 10px',
+                                position: 'relative'
                               }}>
-                                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-                                  <strong style={{ fontSize: '11px', minWidth: '45px' }}>Name:</strong>
-                                  <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 0.8fr', gap: '15px' }}>
-                                    <div>
-                                      <div style={{ fontSize: '8px', color: '#666', marginBottom: '2px' }}>Surname</div>
-                                      <div style={{ minHeight: '18px', fontSize: '11px', paddingBottom: '2px' }}>
+                                <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+                                  <strong style={{ minWidth: '45px' }}>Name:</strong>
+                                  <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 0.7fr', gap: '15px' }}>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '20px', marginBottom: '3px' }}>
                                         {selectedRecord?.last_name || ''}
                                       </div>
+                                      <div style={{ fontSize: '9px', color: '#666' }}>Surname</div>
                                     </div>
-                                    <div>
-                                      <div style={{ fontSize: '8px', color: '#666', marginBottom: '2px' }}>First Name</div>
-                                      <div style={{ minHeight: '18px', fontSize: '11px', paddingBottom: '2px' }}>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '20px', marginBottom: '3px' }}>
                                         {selectedRecord?.first_name || ''}
                                       </div>
+                                      <div style={{ fontSize: '9px', color: '#666' }}>First Name</div>
                                     </div>
-                                    <div>
-                                      <div style={{ fontSize: '8px', color: '#666', marginBottom: '2px' }}>Middle Name</div>
-                                      <div style={{ minHeight: '18px', fontSize: '11px', paddingBottom: '2px' }}>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '20px', marginBottom: '3px' }}>
                                         {selectedRecord?.middle_name || ''}
                                       </div>
+                                      <div style={{ fontSize: '9px', color: '#666' }}>Middle Name</div>
                                     </div>
-                                    <div>
-                                      <div style={{ fontSize: '8px', color: '#666', marginBottom: '2px' }}>A.K.A.</div>
-                                      <div style={{ minHeight: '18px', fontSize: '11px', paddingBottom: '2px' }}>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '20px', marginBottom: '3px' }}>
                                         {selectedRecord?.alias_nickname || ''}
                                       </div>
+                                      <div style={{ fontSize: '9px', color: '#666' }}>A.K.A.</div>
                                     </div>
                                   </div>
                                 </div>
                               </td>
-                              <td rowSpan="4" style={{ 
+                              <td rowSpan="5" style={{ 
                                 border: '1px solid #000', 
-                                padding: '8px',
+                                padding: '10px',
                                 verticalAlign: 'middle',
                                 textAlign: 'center',
-                                width: '140px',
+                                width: '170px',
                                 background: '#f9f9f9'
                               }}>
-                                <div style={{ fontSize: '9px', fontStyle: 'italic', color: '#666', marginBottom: '6px' }}>
+                                <div style={{ fontSize: '9px', fontStyle: 'italic', color: '#666', marginBottom: '8px' }}>
                                   (photo of PDL)
                                 </div>
                                 <div style={{ 
-                                  width: '110px', 
-                                  height: '130px', 
+                                  width: '140px', 
+                                  height: '140px', 
                                   border: '1px solid #ccc',
                                   margin: '0 auto',
                                   display: 'flex',
@@ -2929,87 +2950,83 @@ function PdlHealthRecordSearch() {
                             <tr>
                               <td style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px',
+                                padding: '8px 10px',
                                 width: '15%'
                               }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                   <strong>Sex:</strong>
-                                  <label style={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
-                                    <input type="checkbox" checked={selectedRecord?.sex === 'M'} disabled style={{ width: '12px', height: '12px', margin: '0' }} />
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                    <input type="checkbox" checked={selectedRecord?.sex === 'M'} disabled readOnly style={{ width: '14px', height: '14px', margin: '0' }} />
                                     <span>M</span>
                                   </label>
-                                  <label style={{ display: 'flex', alignItems: 'center', gap: '2px', marginLeft: '6px' }}>
-                                    <input type="checkbox" checked={selectedRecord?.sex === 'F'} disabled style={{ width: '12px', height: '12px', margin: '0' }} />
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '3px', marginLeft: '5px' }}>
+                                    <input type="checkbox" checked={selectedRecord?.sex === 'F'} disabled readOnly style={{ width: '14px', height: '14px', margin: '0' }} />
                                     <span>F</span>
                                   </label>
                                 </div>
                               </td>
                               <td style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px',
+                                padding: '8px 10px',
                                 width: '10%'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
-                                  <strong>Age:</strong>
-                                  <div style={{ minHeight: '18px', textAlign: 'center', marginTop: '2px' }}>
-                                    {selectedRecord ? calculateAge(selectedRecord.date_of_birth) : ''}
+                                <div>
+                                  <div style={{ marginBottom: '3px' }}>
+                                    <strong>Age:</strong> {selectedRecord ? calculateAge(selectedRecord.date_of_birth) : ''}
                                   </div>
                                 </div>
                               </td>
                               <td style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px',
-                                width: '22%'
+                                padding: '8px 10px',
+                                width: '25%'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
-                                  <strong>Civil status:</strong>
-                                  <div style={{ fontSize: '8px', color: '#666', marginBottom: '1px' }}>(single/married/widow/others, specify)</div>
-                                  <div style={{ minHeight: '18px', paddingBottom: '2px' }}>
-                                    {selectedRecord?.civil_status || ''}
+                                <div>
+                                  <div style={{ marginBottom: '3px' }}>
+                                    <strong>Civil status:</strong> {selectedRecord?.civil_status || ''}
                                   </div>
+                                  <div style={{ fontSize: '9px', color: '#666' }}>(single/married/widow/others, specify)</div>
                                 </div>
                               </td>
                               <td colSpan="4" style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px'
+                                padding: '8px 10px'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
-                                  <strong>Educational attainment:</strong>
-                                  <div style={{ fontSize: '8px', color: '#666', marginBottom: '1px' }}>(grade/year/degree)</div>
-                                  <div style={{ minHeight: '18px', paddingBottom: '2px' }}>
-                                    {selectedRecord?.educ_attainment || ''}
+                                <div>
+                                  <div style={{ marginBottom: '3px' }}>
+                                    <strong>Educational attainment:</strong> {selectedRecord?.educ_attainment || ''}
                                   </div>
+                                  <div style={{ fontSize: '9px', color: '#666' }}>(grade/year/degree)</div>
                                 </div>
                               </td>
                             </tr>
 
-                            {/* Date of Birth, Place of Birth, Photo Row */}
+                            {/* Date of Birth, Place of Birth Row */}
                             <tr>
                               <td colSpan="2" style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px',
-                                verticalAlign: 'top',
-                                width: '25%'
+                                padding: '8px 10px',
+                                verticalAlign: 'middle'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
-                                  <strong>Date of birth:</strong>
-                                  <div style={{ display: 'flex', gap: '6px', marginTop: '4px', alignItems: 'center' }}>
-                                    <div style={{ flex: 1, textAlign: 'center' }}>
-                                      <div style={{ minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                                  <strong style={{ fontSize: '10px', whiteSpace: 'nowrap' }}>Date of birth:</strong>
+                                  <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', minWidth: '25px', fontSize: '10px', marginBottom: '2px' }}>
                                         {selectedRecord?.date_of_birth ? String(new Date(selectedRecord.date_of_birth).getMonth() + 1).padStart(2, '0') : ''}
                                       </div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>MM</div>
                                     </div>
-                                    <div style={{ fontSize: '14px', fontWeight: 'normal', paddingBottom: '14px' }}>/</div>
-                                    <div style={{ flex: 1, textAlign: 'center' }}>
-                                      <div style={{ minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                    <span style={{ fontSize: '10px', paddingBottom: '12px' }}>/</span>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', minWidth: '25px', fontSize: '10px', marginBottom: '2px' }}>
                                         {selectedRecord?.date_of_birth ? String(new Date(selectedRecord.date_of_birth).getDate()).padStart(2, '0') : ''}
                                       </div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>DD</div>
                                     </div>
-                                    <div style={{ fontSize: '14px', fontWeight: 'normal', paddingBottom: '14px' }}>/</div>
-                                    <div style={{ flex: 1, textAlign: 'center' }}>
-                                      <div style={{ minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                    <span style={{ fontSize: '10px', paddingBottom: '12px' }}>/</span>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', minWidth: '35px', fontSize: '10px', marginBottom: '2px' }}>
                                         {selectedRecord?.date_of_birth ? new Date(selectedRecord.date_of_birth).getFullYear() : ''}
                                       </div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>YY</div>
@@ -3017,28 +3034,28 @@ function PdlHealthRecordSearch() {
                                   </div>
                                 </div>
                               </td>
-                              <td colSpan="4" style={{ 
+                              <td colSpan="5" style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px',
-                                verticalAlign: 'top'
+                                padding: '8px 10px',
+                                verticalAlign: 'middle'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
-                                  <strong>Place of birth:</strong>
-                                  <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
-                                    <div style={{ flex: 1, textAlign: 'center' }}>
-                                      <div style={{ minHeight: '18px', marginBottom: '2px' }}></div>
+                                <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                                  <strong style={{ whiteSpace: 'nowrap', fontSize: '11px' }}>Place of birth:</strong>
+                                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '8px', flex: 1 }}>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}></div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>Municipality/City</div>
                                     </div>
-                                    <div style={{ flex: 1, textAlign: 'center' }}>
-                                      <div style={{ minHeight: '18px', marginBottom: '2px' }}></div>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}></div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>Province</div>
                                     </div>
-                                    <div style={{ flex: 1, textAlign: 'center' }}>
-                                      <div style={{ minHeight: '18px', marginBottom: '2px' }}></div>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}></div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>Region</div>
                                     </div>
-                                    <div style={{ flex: 1, textAlign: 'center' }}>
-                                      <div style={{ minHeight: '18px', marginBottom: '2px' }}></div>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}></div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>Country</div>
                                     </div>
                                   </div>
@@ -3050,28 +3067,28 @@ function PdlHealthRecordSearch() {
                             <tr>
                               <td colSpan="2" style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px',
-                                verticalAlign: 'top'
+                                padding: '8px 10px',
+                                verticalAlign: 'middle'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
-                                  <strong>Date of commitment:</strong>
-                                  <div style={{ display: 'flex', gap: '6px', marginTop: '4px', alignItems: 'center' }}>
-                                    <div style={{ flex: 1, textAlign: 'center' }}>
-                                      <div style={{ minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                                  <strong style={{ fontSize: '10px', whiteSpace: 'nowrap' }}>Date of commitment:</strong>
+                                  <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', minWidth: '25px', fontSize: '10px', marginBottom: '2px' }}>
                                         {selectedRecord?.date_of_commitment ? String(new Date(selectedRecord.date_of_commitment).getMonth() + 1).padStart(2, '0') : ''}
                                       </div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>MM</div>
                                     </div>
-                                    <div style={{ fontSize: '14px', fontWeight: 'normal', paddingBottom: '14px' }}>/</div>
-                                    <div style={{ flex: 1, textAlign: 'center' }}>
-                                      <div style={{ minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                    <span style={{ fontSize: '10px', paddingBottom: '12px' }}>/</span>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', minWidth: '25px', fontSize: '10px', marginBottom: '2px' }}>
                                         {selectedRecord?.date_of_commitment ? String(new Date(selectedRecord.date_of_commitment).getDate()).padStart(2, '0') : ''}
                                       </div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>DD</div>
                                     </div>
-                                    <div style={{ fontSize: '14px', fontWeight: 'normal', paddingBottom: '14px' }}>/</div>
-                                    <div style={{ flex: 1, textAlign: 'center' }}>
-                                      <div style={{ minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                    <span style={{ fontSize: '10px', paddingBottom: '12px' }}>/</span>
+                                    <div style={{ textAlign: 'center' }}>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', minWidth: '35px', fontSize: '10px', marginBottom: '2px' }}>
                                         {selectedRecord?.date_of_commitment ? new Date(selectedRecord.date_of_commitment).getFullYear() : ''}
                                       </div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>YY</div>
@@ -3079,118 +3096,744 @@ function PdlHealthRecordSearch() {
                                   </div>
                                 </div>
                               </td>
-                              <td colSpan="4" style={{ 
+                              <td colSpan="5" style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px'
+                                padding: '8px 10px'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
-                                  <strong>Name of jail:</strong>
-                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
-                                    {selectedRecord?.name_of_jail || ''}
-                                  </div>
+                                <div>
+                                  <strong>Name of jail:</strong> {selectedRecord?.name_of_jail || ''}
                                 </div>
                               </td>
                             </tr>
 
                             {/* Origin Lock-up, PhilHealth No Row */}
                             <tr>
-                              <td colSpan="3" style={{ 
+                              <td colSpan="2" style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px'
+                                padding: '8px 10px'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
-                                  <strong>Origin lock-up:</strong>
-                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
-                                    {selectedRecord?.origin_lock_up || ''}
-                                  </div>
+                                <div>
+                                  <strong>Origin lock-up:</strong> {selectedRecord?.origin_lock_up || ''}
                                 </div>
                               </td>
-                              <td colSpan="3" style={{ 
+                              <td colSpan="6" style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px'
+                                padding: '8px 10px'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
-                                  <strong>PhilHealth No:</strong>
-                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
-                                    {selectedRecord?.philhealth_no || ''}
-                                  </div>
+                                <div>
+                                  <strong>PhilHealth No:</strong> {selectedRecord?.philhealth_no || ''}
                                 </div>
                               </td>
                             </tr>
 
                             {/* Case, Case No Row */}
                             <tr>
-                              <td colSpan="3" style={{ 
+                              <td colSpan="4" style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px'
+                                padding: '8px 10px'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
+                                <div>
                                   <strong>Case:</strong>
-                                  <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}></div>
                                 </div>
                               </td>
-                              <td colSpan="3" style={{ 
+                              <td colSpan="4" style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px'
+                                padding: '8px 10px'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
+                                <div>
                                   <strong>Case No:</strong>
-                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
-                                    {selectedRecord?.case_no || ''}
-                                  </div>
                                 </div>
                               </td>
                             </tr>
 
-                            {/* Name of Contact Person, Relationship Row */}
+                            {/* Name of contact person, Relationship Row */}
                             <tr>
                               <td colSpan="4" style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px'
+                                padding: '8px 10px'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
+                                <div>
                                   <strong>Name of contact person:</strong>
-                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
-                                    {selectedRecord?.name_of_contact_person || ''}
-                                  </div>
                                 </div>
                               </td>
-                              <td colSpan="3" style={{ 
+                              <td colSpan="4" style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px'
+                                padding: '8px 10px'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
+                                <div>
                                   <strong>Relationship:</strong>
-                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
-                                    {selectedRecord?.relationship || ''}
-                                  </div>
                                 </div>
                               </td>
                             </tr>
 
-                            {/* Address of Contact Person, Phone/Email Row */}
+                            {/* Address of contact person, Phone/Email Row */}
                             <tr>
                               <td colSpan="4" style={{ 
                                 border: '1px solid #000', 
-                                padding: '6px 10px'
+                                padding: '8px 10px'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
+                                <div>
                                   <strong>Address of contact person:</strong>
-                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
-                                    {selectedRecord?.add_of_contact_person || ''}
-                                  </div>
                                 </div>
                               </td>
-                              <td colSpan="3" style={{ 
+                              <td colSpan="4" style={{ 
                                 border: '1px solid #000', 
+                                padding: '8px 10px'
+                              }}>
+                                <div>
+                                  <strong>Phone / Email:</strong>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Section Header: A. INITIAL HEALTH ASSESSMENT */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                border: '1px solid #000', 
+                                padding: '10px 12px',
+                                background: '#fff',
+                                borderTop: '3px solid #000'
+                              }}>
+                                <div style={{ fontSize: '13px', fontWeight: 'bold' }}>
+                                  A. INITIAL HEALTH ASSESSMENT
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Present Health Condition & PAST MEDICAL HISTORY Row */}
+                            <tr>
+                              <td colSpan="7" style={{ 
+                                border: '1px solid #000', 
+                                padding: '8px 10px',
+                                verticalAlign: 'top'
+                              }}>
+                                <div style={{ marginBottom: '10px' }}>
+                                  <strong>Present Health Condition:</strong> _______________________________________________
+                                </div>
+                                <div>
+                                  <strong>PAST MEDICAL HISTORY</strong> <span style={{ fontSize: '10px', fontStyle: 'italic' }}>(Please enumerate/document as applicable):</span>
+                                </div>
+                              </td>
+                              <td style={{ 
+                                border: '1px solid #000', 
+                                padding: '8px 10px',
+                                verticalAlign: 'top'
+                              }}>
+                                <div>
+                                  <strong>Blood type:</strong>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Pediatric History Row */}
+                            <tr>
+                              <td colSpan="7" style={{ 
+                                border: '1px solid #000', 
+                                padding: '8px 10px',
+                                verticalAlign: 'top',
+                                minHeight: '45px'
+                              }}>
+                                <div>
+                                  Pediatric History / Significant Childhood Illnesses
+                                </div>
+                              </td>
+                              <td rowSpan="2" style={{ 
+                                border: '1px solid #000', 
+                                padding: '8px 10px',
+                                verticalAlign: 'top'
+                              }}>
+                                <div>
+                                  <strong>Allergies:</strong>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Major Adult Illnesses Row */}
+                            <tr>
+                              <td colSpan="7" style={{ 
+                                border: '1px solid #000', 
+                                padding: '8px 10px',
+                                verticalAlign: 'top',
+                                minHeight: '45px'
+                              }}>
+                                <div>
+                                  Major Adult Illnesses
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Major Surgeries Row */}
+                            <tr>
+                              <td colSpan="7" style={{ 
+                                border: '1px solid #000', 
+                                padding: '8px 10px',
+                                verticalAlign: 'top',
+                                minHeight: '45px'
+                              }}>
+                                <div>
+                                  Major Surgeries / Previous Hospitalization
+                                </div>
+                              </td>
+                              <td rowSpan="6" style={{ 
+                                border: '1px solid #000', 
+                                padding: '8px 10px',
+                                verticalAlign: 'top'
+                              }}>
+                                <div style={{ marginBottom: '8px' }}>
+                                  <strong>Family History</strong> <span style={{ fontSize: '10px', fontStyle: 'italic' }}>(up to 1st degree):</span>
+                                </div>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span style={{ fontSize: '11px' }}>Hypertension</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span style={{ fontSize: '11px' }}>Stroke</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span style={{ fontSize: '11px' }}>Heart attack</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span style={{ fontSize: '11px' }}>Diabetes</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span style={{ fontSize: '11px' }}>Asthma</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span style={{ fontSize: '11px' }}>Kidney disease</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span style={{ fontSize: '11px' }}>Cancer</span>
+                                  </label>
+                                </div>
+                                <div style={{ marginTop: '8px', fontSize: '11px' }}>
+                                  <strong>Others:</strong> ________________
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Serious Physical Injuries Row */}
+                            <tr>
+                              <td colSpan="7" style={{ 
+                                border: '1px solid #000', 
+                                padding: '8px 10px',
+                                verticalAlign: 'top',
+                                minHeight: '45px'
+                              }}>
+                                <div>
+                                  Serious Physical Injuries
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Limitations in Range of Motion Row */}
+                            <tr>
+                              <td colSpan="7" style={{ 
+                                border: '1px solid #000', 
+                                padding: '8px 10px',
+                                verticalAlign: 'top',
+                                minHeight: '45px'
+                              }}>
+                                <div>
+                                  Limitations in Range of Motion & Activities
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Medications History Row */}
+                            <tr>
+                              <td colSpan="7" style={{ 
+                                border: '1px solid #000', 
+                                padding: '8px 10px',
+                                verticalAlign: 'top',
+                                minHeight: '45px'
+                              }}>
+                                <div>
+                                  Medications History
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* History of Transfusions Row */}
+                            <tr>
+                              <td colSpan="7" style={{ 
+                                border: '1px solid #000', 
+                                padding: '8px 10px',
+                                verticalAlign: 'top',
+                                minHeight: '45px'
+                              }}>
+                                <div>
+                                  History of Transfusions / BT reactions
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Mental & Emotional Problems Row */}
+                            <tr>
+                              <td colSpan="7" style={{ 
+                                border: '1px solid #000', 
+                                padding: '8px 10px',
+                                verticalAlign: 'top',
+                                minHeight: '45px'
+                              }}>
+                                <div>
+                                  Mental & Emotional Problems
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Past psychiatric history Row */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                borderLeft: '1px solid #000',
+                                borderRight: '1px solid #000',
+                                padding: '4px 10px'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                                  <strong>Past psychiatric history:</strong>
+                                  <span>Consultation with Psychiatrist</span>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>Yes</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>No</span>
+                                  </label>
+                                  <span style={{ marginLeft: '20px' }}>If yes, when? _______________</span>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Confinement in psychiatric facility Row */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                borderLeft: '1px solid #000',
+                                borderRight: '1px solid #000',
+                                padding: '4px 10px'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                                  <strong>Confinement in a psychiatric facility:</strong>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>Yes</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>No</span>
+                                  </label>
+                                  <span style={{ marginLeft: '20px' }}>If yes, when? ___________</span>
+                                  <span style={{ marginLeft: '10px' }}>Where? _______________</span>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Diagnosis & Medication Row */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                borderLeft: '1px solid #000',
+                                borderRight: '1px solid #000',
+                                padding: '4px 10px'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                                  <strong>Diagnosis:</strong>
+                                  <span>_______________________________________________</span>
+                                  <strong style={{ marginLeft: '30px' }}>Medication taken:</strong>
+                                  <span>_______________________________________________</span>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* ARV treatment Row */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                borderLeft: '1px solid #000',
+                                borderRight: '1px solid #000',
+                                padding: '4px 10px'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                                  <strong>ARV treatment:</strong>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>Yes</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>No</span>
+                                  </label>
+                                  <span style={{ marginLeft: '20px' }}>If yes, from (MM/DD/YY)</span>
+                                  <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+                                    <span style={{ borderBottom: '1px solid #000', minWidth: '30px', textAlign: 'center' }}>____</span>
+                                    <span>/</span>
+                                    <span style={{ borderBottom: '1px solid #000', minWidth: '30px', textAlign: 'center' }}>____</span>
+                                    <span>/</span>
+                                    <span style={{ borderBottom: '1px solid #000', minWidth: '30px', textAlign: 'center' }}>____</span>
+                                  </div>
+                                  <strong style={{ marginLeft: '15px' }}>Place:</strong>
+                                  <span>_______________________________________________</span>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* OB/GYNE history Row */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                borderLeft: '1px solid #000',
+                                borderRight: '1px solid #000',
+                                padding: '4px 10px'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                                  <strong>OB/GYNE history:</strong>
+                                  <span>LMP (MM/DD/YY)</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '150px', textAlign: 'center' }}>_______________</span>
+                                  <span style={{ marginLeft: '10px' }}>G</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '60px', textAlign: 'center' }}>______</span>
+                                  <span style={{ marginLeft: '5px' }}>P</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '60px', textAlign: 'center' }}>______</span>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Vaccines Row */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                borderLeft: '1px solid #000',
+                                borderRight: '1px solid #000',
+                                padding: '4px 10px'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                  <strong>Vaccines:</strong>
+                                  <span style={{ fontSize: '10px', fontStyle: 'italic' }}>(if known)</span>
+                                  <span>_________________________________________________________________</span>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* ALCOHOL HISTORY Header */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                border: '1px solid #000',
+                                borderBottom: 'none',
                                 padding: '6px 10px'
                               }}>
-                                <div style={{ fontSize: '11px' }}>
-                                  <strong>Phone / Email:</strong>
-                                  <div style={{ minHeight: '18px', marginTop: '4px', paddingBottom: '2px' }}>
-                                    {selectedRecord?.phone_email || ''}
-                                  </div>
+                                <div style={{ textDecoration: 'underline' }}>
+                                  <strong>ALCOHOL HISTORY</strong>
                                 </div>
+                              </td>
+                            </tr>
+
+                            {/* Alcohol drinker Row */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                borderLeft: '1px solid #000',
+                                borderRight: '1px solid #000',
+                                padding: '4px 10px'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                                  <strong>Alcohol drinker:</strong>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>Yes</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>No</span>
+                                  </label>
+                                  <span style={{ marginLeft: '20px' }}>Age at onset:</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '60px', textAlign: 'center' }}>______</span>
+                                  <span style={{ marginLeft: '20px' }}>Frequency of use per week:</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '60px', textAlign: 'center' }}>______</span>
+                                  <span style={{ marginLeft: '20px' }}>Type of drinks containing alcohol:</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '100px', textAlign: 'center' }}>________</span>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Approximate volume Row */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                borderLeft: '1px solid #000',
+                                borderRight: '1px solid #000',
+                                borderBottom: '1px solid #000',
+                                padding: '4px 10px'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                  <strong>Approximate volume of alcohol consumed:</strong>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '150px', textAlign: 'center' }}>_______________</span>
+                                  <span style={{ fontSize: '10px', fontStyle: 'italic' }}>(bottle, glass, shots, etc.)</span>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* SMOKING Header */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                border: '1px solid #000',
+                                borderBottom: 'none',
+                                padding: '6px 10px',
+                                marginTop: '5px'
+                              }}>
+                                <div style={{ textDecoration: 'underline' }}>
+                                  <strong>SMOKING (Tobacco/Cigarette/Vape)</strong>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Smoking checkboxes Row */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                borderLeft: '1px solid #000',
+                                borderRight: '1px solid #000',
+                                padding: '4px 10px'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>Never smoked</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>Current smoker</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>Passive smoker</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>Stopped &gt; a year</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>Stopped &lt; a year</span>
+                                  </label>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Smoking details Row */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                borderLeft: '1px solid #000',
+                                borderRight: '1px solid #000',
+                                borderBottom: '1px solid #000',
+                                padding: '4px 10px'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                                  <strong>Age at onset:</strong>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '80px', textAlign: 'center' }}>________</span>
+                                  <span style={{ marginLeft: '30px' }}>Number of cigarette sticks consumed in a day:</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '100px', textAlign: 'center' }}>__________</span>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* DRUGS Header */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                border: '1px solid #000',
+                                borderBottom: 'none',
+                                padding: '6px 10px',
+                                marginTop: '5px'
+                              }}>
+                                <div style={{ textDecoration: 'underline' }}>
+                                  <strong>DRUGS</strong>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Drugs Row 1 */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                borderLeft: '1px solid #000',
+                                borderRight: '1px solid #000',
+                                padding: '4px 10px'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                                  <strong>Use of illicit drugs:</strong>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>Yes</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>No</span>
+                                  </label>
+                                  <span style={{ marginLeft: '20px' }}>Age of onset:</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '80px', textAlign: 'center' }}>________</span>
+                                  <span style={{ marginLeft: '30px' }}>Injecting drugs for non-medical use:</span>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>Yes</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>No</span>
+                                  </label>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Drugs Row 2 */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                borderLeft: '1px solid #000',
+                                borderRight: '1px solid #000',
+                                padding: '4px 10px'
+                              }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                                  <strong>Uses more than one drug at a time:</strong>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>Yes</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <span>No</span>
+                                  </label>
+                                </div>
+                              </td>
+                            </tr>
+
+                            {/* Drugs Table */}
+                            <tr>
+                              <td colSpan="8" style={{ 
+                                borderLeft: '1px solid #000',
+                                borderRight: '1px solid #000',
+                                padding: '0'
+                              }}>
+                                <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                                  <tbody>
+                                    {/* Primary use */}
+                                    <tr>
+                                      <td style={{ 
+                                        borderTop: '1px solid #000',
+                                        borderRight: '1px solid #000',
+                                        borderBottom: '1px solid #000',
+                                        padding: '6px 10px',
+                                        width: '12%'
+                                      }}>
+                                        <strong>Primary use</strong>
+                                      </td>
+                                      <td style={{ 
+                                        borderTop: '1px solid #000',
+                                        borderRight: '1px solid #000',
+                                        borderBottom: '1px solid #000',
+                                        padding: '6px 10px',
+                                        width: '25%'
+                                      }}></td>
+                                      <td style={{ 
+                                        borderTop: '1px solid #000',
+                                        borderRight: '1px solid #000',
+                                        borderBottom: '1px solid #000',
+                                        padding: '6px 10px',
+                                        width: '12%'
+                                      }}>
+                                        <strong>Frequency</strong>
+                                      </td>
+                                      <td style={{ 
+                                        borderTop: '1px solid #000',
+                                        borderRight: '1px solid #000',
+                                        borderBottom: '1px solid #000',
+                                        padding: '6px 10px',
+                                        width: '14%'
+                                      }}></td>
+                                      <td style={{ 
+                                        borderTop: '1px solid #000',
+                                        borderRight: '1px solid #000',
+                                        borderBottom: '1px solid #000',
+                                        padding: '6px 10px',
+                                        width: '12%'
+                                      }}>
+                                        <strong>Last intake</strong>
+                                      </td>
+                                      <td style={{ 
+                                        borderTop: '1px solid #000',
+                                        borderBottom: '1px solid #000',
+                                        padding: '6px 10px',
+                                        width: '25%'
+                                      }}></td>
+                                    </tr>
+
+                                    {/* Secondary use */}
+                                    <tr>
+                                      <td style={{ 
+                                        borderRight: '1px solid #000',
+                                        borderBottom: '1px solid #000',
+                                        padding: '6px 10px'
+                                      }}>
+                                        <strong>Secondary use</strong>
+                                      </td>
+                                      <td style={{ 
+                                        borderRight: '1px solid #000',
+                                        borderBottom: '1px solid #000',
+                                        padding: '6px 10px'
+                                      }}></td>
+                                      <td style={{ 
+                                        borderRight: '1px solid #000',
+                                        borderBottom: '1px solid #000',
+                                        padding: '6px 10px'
+                                      }}>
+                                        <strong>Frequency</strong>
+                                      </td>
+                                      <td style={{ 
+                                        borderRight: '1px solid #000',
+                                        borderBottom: '1px solid #000',
+                                        padding: '6px 10px'
+                                      }}></td>
+                                      <td style={{ 
+                                        borderRight: '1px solid #000',
+                                        borderBottom: '1px solid #000',
+                                        padding: '6px 10px'
+                                      }}>
+                                        <strong>Last intake</strong>
+                                      </td>
+                                      <td style={{ 
+                                        borderBottom: '1px solid #000',
+                                        padding: '6px 10px'
+                                      }}></td>
+                                    </tr>
+
+                                    {/* Other */}
+                                    <tr>
+                                      <td style={{ 
+                                        borderRight: '1px solid #000',
+                                        padding: '6px 10px'
+                                      }}>
+                                        <strong>Other</strong>
+                                      </td>
+                                      <td style={{ 
+                                        borderRight: '1px solid #000',
+                                        padding: '6px 10px'
+                                      }}></td>
+                                      <td style={{ 
+                                        borderRight: '1px solid #000',
+                                        padding: '6px 10px'
+                                      }}>
+                                        <strong>Frequency</strong>
+                                      </td>
+                                      <td style={{ 
+                                        borderRight: '1px solid #000',
+                                        padding: '6px 10px'
+                                      }}></td>
+                                      <td style={{ 
+                                        borderRight: '1px solid #000',
+                                        padding: '6px 10px'
+                                      }}>
+                                        <strong>Last intake</strong>
+                                      </td>
+                                      <td style={{ 
+                                        padding: '6px 10px'
+                                      }}></td>
+                                    </tr>
+                                  </tbody>
+                                </table>
                               </td>
                             </tr>
                           </tbody>
