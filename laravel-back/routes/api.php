@@ -45,6 +45,7 @@ Route::post('auth/verify-otp-jo', [AuthController::class, 'verifyOtpJO']);
 Route::post('auth/forgot-password-jo', [AuthController::class, 'forgotPasswordJO']);
 Route::post('auth/verify-reset-otp-jo', [AuthController::class, 'verifyResetOtpJO']);
 Route::post('auth/reset-password-jo', [AuthController::class, 'resetPasswordJO']);
+Route::post('change-password', [AuthController::class, 'changePassword']);
 
 // User management routes
 Route::get('users', [AuthController::class, 'getAllUsers']);
@@ -79,6 +80,7 @@ Route::get('hr-info/bp-category', [HrInfoController::class, 'getBPCategory']);
 Route::get('hr-info/{id}/tb-conclusion', [HrInfoController::class, 'getTbConclusion']);
 Route::put('hr-info/{id}/assign-cell', [HrInfoController::class, 'assignCell']);
 Route::put('hr-info/{id}/update-remarks', [HrInfoController::class, 'updateRemarks']);
+Route::put('hr-info/{id}/clear-remarks', [HrInfoController::class, 'clearRemarks']);
 Route::apiResource('hr-info', HrInfoController::class);
 Route::apiResource('hr-a-medical-history', HrAMedicalHistoryController::class);
 Route::apiResource('hr-a-psychiatric-history', HrAPsychiatricHistoryController::class);

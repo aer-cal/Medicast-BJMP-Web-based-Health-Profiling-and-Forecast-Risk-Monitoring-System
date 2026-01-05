@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/final_remarks.module.css';
+import ChangePasswordModal from './change_pass';
+import passwordStyles from '../css-isolated/change_pass.module.css';
 
 function FinalRemarks() {
   const navigate = useNavigate();
@@ -14,9 +16,11 @@ function FinalRemarks() {
   const [selectedRecord, setSelectedRecord] = useState(null);
   const [selectedRemarks, setSelectedRemarks] = useState('');
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
   const [showErrorModal, setShowErrorModal] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [showClearConfirmModal, setShowClearConfirmModal] = useState(false);
   const [remarksFilter, setRemarksFilter] = useState('not_archived');
   const [sortColumn, setSortColumn] = useState(null);
   const [sortDirection, setSortDirection] = useState('asc'); // 'asc' or 'desc'
@@ -26,6 +30,7 @@ function FinalRemarks() {
   });
   const [showThemeModal, setShowThemeModal] = useState(false);
   const [pendingTheme, setPendingTheme] = useState(null);
+  const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -59,6 +64,15 @@ function FinalRemarks() {
     }
     
     return age >= 0 ? age : 'N/A';
+  };
+
+  // Helper function to capitalize names
+  const capitalizeName = (name) => {
+    if (!name) return 'N/A';
+    return name
+      .split(' ')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(' ');
   };
 
   // Helper function for date validation
@@ -390,6 +404,7 @@ function FinalRemarks() {
       setSelectedRecord(null);
       setSelectedRemarks('');
       setShowConfirmModal(false);
+      setSuccessMessage('The final remarks have been updated for this PDL.');
       setShowSuccessModal(true);
       
       // Refresh search results
@@ -411,6 +426,42 @@ function FinalRemarks() {
     setModalYear('');
     setModalTextDate('');
     setModalError('');
+  };
+
+  const handleShowClearConfirm = () => {
+    setShowClearConfirmModal(true);
+  };
+
+  const handleClearRemarks = async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/${selectedRecord.id}/clear-remarks`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to clear final remarks');
+      }
+
+      // Close modals and show success message
+      setShowRemarksModal(false);
+      setSelectedRecord(null);
+      setSelectedRemarks('');
+      setShowClearConfirmModal(false);
+      setSuccessMessage('Final remarks cleared successfully and PDL unarchived.');
+      setShowSuccessModal(true);
+      
+      // Refresh search results
+      handleSearch(new Event('submit'));
+    } catch (error) {
+      console.error('Error clearing final remarks:', error);
+      setErrorMessage(error.message || 'Failed to clear final remarks. Please try again.');
+      setShowErrorModal(true);
+    }
   };
 
   return (
@@ -463,6 +514,16 @@ function FinalRemarks() {
                     )}
                   </svg>
                   {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                </button>
+                <button className={styles.dropdownItem} onClick={() => {
+                  setShowChangePasswordModal(true);
+                  setIsDropdownOpen(false);
+                }}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Change Password
                 </button>
                 <button className={styles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -717,16 +778,16 @@ function FinalRemarks() {
                           </span>
                         </td>
                         <td className={styles.tableCell}>
-                          <span className={styles.cellText}>{record.last_name || 'N/A'}</span>
+                          <span className={styles.cellText}>{capitalizeName(record.last_name)}</span>
                         </td>
                         <td className={styles.tableCell}>
-                          <span className={styles.cellText}>{record.first_name || 'N/A'}</span>
+                          <span className={styles.cellText}>{capitalizeName(record.first_name)}</span>
                         </td>
                         <td className={styles.tableCell}>
-                          <span className={styles.cellText}>{record.middle_name || 'N/A'}</span>
+                          <span className={styles.cellText}>{capitalizeName(record.middle_name)}</span>
                         </td>
                         <td className={styles.tableCell}>
-                          <span className={styles.cellText}>{record.alias_nickname || 'N/A'}</span>
+                          <span className={styles.cellText}>{capitalizeName(record.alias_nickname)}</span>
                         </td>
                         <td className={styles.tableCell}>
                           <span className={styles.cellText}>{calculateAge(record.date_of_birth)}</span>
@@ -931,12 +992,26 @@ function FinalRemarks() {
             </div>
 
             <div className={styles.modalFooter}>
-              <button className={styles.cancelBtn} onClick={handleCloseModal}>
-                Cancel
-              </button>
-              <button className={styles.assignBtn} onClick={handleShowConfirm} disabled={!selectedRemarks}>
-                Update Remarks
-              </button>
+              {selectedRecord?.final_remarks && (
+                <button 
+                  className={styles.cancelBtn} 
+                  onClick={handleShowClearConfirm}
+                  style={{ 
+                    background: 'linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)',
+                    color: 'white'
+                  }}
+                >
+                  Clear Remarks
+                </button>
+              )}
+              <div style={{ display: 'flex', gap: '0.5rem', marginLeft: 'auto' }}>
+                <button className={styles.cancelBtn} onClick={handleCloseModal}>
+                  Cancel
+                </button>
+                <button className={styles.assignBtn} onClick={handleShowConfirm} disabled={!selectedRemarks}>
+                  Update Remarks
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -963,6 +1038,33 @@ function FinalRemarks() {
         </div>
       )}
 
+      {/* Clear Remarks Confirmation Modal */}
+      {showClearConfirmModal && (
+        <div className={styles.modalOverlay} onClick={() => setShowClearConfirmModal(false)}>
+          <div className={styles.confirmModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.confirmIcon} style={{ background: 'rgba(220, 38, 38, 0.1)', borderColor: 'rgba(220, 38, 38, 0.3)', color: '#dc2626' }}>
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 9V13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M12 17H12.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <h3>Clear Final Remarks?</h3>
+            <p>Current remark: <strong>{selectedRecord?.final_remarks}</strong><br/><br/>This will remove the final remarks and unarchive the PDL Health Record. Are you sure?</p>
+            <div className={styles.confirmActions}>
+              <button className={styles.cancelBtn} onClick={() => setShowClearConfirmModal(false)}>Cancel</button>
+              <button 
+                className={styles.confirmBtn} 
+                onClick={handleClearRemarks}
+                style={{ background: 'linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)' }}
+              >
+                Clear Remarks
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Success Modal */}
       {showSuccessModal && (
         <div className={styles.modalOverlay} onClick={() => setShowSuccessModal(false)}>
@@ -973,8 +1075,8 @@ function FinalRemarks() {
                 <path d="M22 4L12 14.01L9 11.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
-            <h3>Remarks Updated Successfully!</h3>
-            <p>The final remarks have been updated for this PDL.</p>
+            <h3>Success!</h3>
+            <p>{successMessage}</p>
             <button className={styles.successBtn} onClick={() => setShowSuccessModal(false)}>
               OK
             </button>
@@ -984,7 +1086,7 @@ function FinalRemarks() {
 
       {/* Error Modal */}
       {showErrorModal && (
-        <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+        <div className={`${styles.modalOverlay} ${showChangePasswordModal ? passwordStyles.errorModalOverlay : ''}`} onClick={() => setShowErrorModal(false)}>
           <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.errorIcon}>
               <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1255,6 +1357,21 @@ function FinalRemarks() {
           </div>
         </div>
       )}
+
+      {/* Change Password Modal */}
+      <ChangePasswordModal 
+        isOpen={showChangePasswordModal}
+        onClose={() => setShowChangePasswordModal(false)}
+        userData={userData}
+        onSuccess={(message) => {
+          setSuccessMessage(message || 'Password changed successfully');
+          setShowSuccessModal(true);
+        }}
+        onError={(message) => {
+          setErrorMessage(message);
+          setShowErrorModal(true);
+        }}
+      />
 
       {/* Theme Change Confirmation Modal */}
       {showThemeModal && (

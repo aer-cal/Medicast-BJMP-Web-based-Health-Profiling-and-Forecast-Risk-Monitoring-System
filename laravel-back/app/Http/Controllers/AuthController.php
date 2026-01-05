@@ -2170,4 +2170,63 @@ class AuthController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * Change user password
+     */
+    public function changePassword(Request $request)
+    {
+        try {
+            // Validate the request
+            $validator = Validator::make($request->all(), [
+                'user_id' => 'required|integer',
+                'current_password' => 'required|string',
+                'new_password' => 'required|string|min:6',
+                'confirm_password' => 'required|string|same:new_password'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors()
+                ], 422);
+            }
+
+            // Find the user account
+            $account = Account::find($request->user_id);
+
+            if (!$account) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'User account not found'
+                ], 404);
+            }
+
+            // Verify current password
+            if (!Hash::check($request->current_password, $account->password)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Current password is incorrect'
+                ], 401);
+            }
+
+            // Update the password (mutator will handle hashing)
+            $account->password = $request->new_password;
+            $account->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Password changed successfully'
+            ], 200);
+
+        } catch (Exception $e) {
+            Log::error('Change password error:', ['error' => $e->getMessage()]);
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to change password',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
 }

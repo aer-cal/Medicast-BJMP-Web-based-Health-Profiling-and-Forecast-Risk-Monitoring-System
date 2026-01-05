@@ -132,6 +132,15 @@ function PdlConsultationSearch() {
     return age;
   }, []);
 
+  // Helper function to capitalize names
+  const capitalizeName = React.useCallback((name) => {
+    if (!name) return 'N/A';
+    return name
+      .split(' ')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(' ');
+  }, []);
+
   // Sorting logic
   const sortedResults = React.useMemo(() => {
     if (!sortColumn) return searchResults;
@@ -344,7 +353,8 @@ function PdlConsultationSearch() {
         // Transform the data to match our component structure
         const transformedResults = data.consultations.map(consultation => {
           console.log('Consultation data:', consultation); // Debug each consultation
-          console.log('Account data:', consultation.account); // Debug account relationship
+          console.log('accountCreator data:', consultation.accountCreator); // Debug accountCreator
+          console.log('accountUpdater data:', consultation.accountUpdater); // Debug accountUpdater
           
           return {
             id: consultation.id,
@@ -363,8 +373,10 @@ function PdlConsultationSearch() {
             diagnosis: consultation.diagnosis || 'N/A',
             diagnostics: consultation.diagnostics || 'N/A',
             referral: consultation.referral || 'N/A',
-            account: consultation.account,
-            nod_md: consultation.nod_md
+            accountCreator: consultation.accountCreator,
+            accountUpdater: consultation.accountUpdater,
+            nod_md_create: consultation.nod_md_create,
+            nod_md_update: consultation.nod_md_update
           };
         });
         
@@ -457,11 +469,15 @@ function PdlConsultationSearch() {
         created_at: record.created_at,
         updated_at: record.updated_at,
         cell_dorm: record.consultationType !== 'General' ? record.consultationType : record.cell_dorm,
-        nod_md: record.doctor !== 'N/A' ? record.doctor : record.nod_md
+        nod_md: record.doctor !== 'N/A' ? record.doctor : record.nod_md,
+        accountCreator: record.accountCreator,
+        accountUpdater: record.accountUpdater
       };
       
       console.log('Complete record with medications:', completeRecord); // Debug log
-      console.log('Account in complete record:', completeRecord.account); // Debug account
+      console.log('accountCreator in record:', record.accountCreator); // Debug accountCreator
+      console.log('accountUpdater in record:', record.accountUpdater); // Debug accountUpdater
+      console.log('accountCreator in complete record:', completeRecord.accountCreator); // Debug accountCreator
       console.log('Medications in complete record:', completeRecord.medications);
       console.log('Medications length in complete record:', completeRecord.medications ? completeRecord.medications.length : 'undefined');
       setSelectedRecord(completeRecord);
@@ -1602,16 +1618,16 @@ function PdlConsultationSearch() {
                           </span>
                         </td>
                         <td className={styles.tableCell}>
-                          <span className={styles.cellText}>{record.lastName || 'N/A'}</span>
+                          <span className={styles.cellText}>{capitalizeName(record.lastName)}</span>
                         </td>
                         <td className={styles.tableCell}>
-                          <span className={styles.cellText}>{record.firstName || 'N/A'}</span>
+                          <span className={styles.cellText}>{capitalizeName(record.firstName)}</span>
                         </td>
                         <td className={styles.tableCell}>
-                          <span className={styles.cellText}>{record.middleName || 'N/A'}</span>
+                          <span className={styles.cellText}>{capitalizeName(record.middleName)}</span>
                         </td>
                         <td className={styles.tableCell}>
-                          <span className={styles.cellText}>{record.akaNickname || 'N/A'}</span>
+                          <span className={styles.cellText}>{capitalizeName(record.akaNickname)}</span>
                         </td>
                         <td className={styles.tableCell}>
                           <span className={styles.cellText}>{calculateAge(record.date_of_birth)}</span>
@@ -1687,7 +1703,7 @@ function PdlConsultationSearch() {
                   </svg>
                 </div>
                 <div className={styles.patientHeaderText}>
-                  <h2>{selectedRecord.patientName}</h2>
+                  <h2>{capitalizeName(selectedRecord.patientName)}</h2>
                   <div className={styles.patientMetadata}>
                     <span className={styles.metadataItem}>
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1737,11 +1753,11 @@ function PdlConsultationSearch() {
                   <div className={styles.cardContent}>
                     <div className={styles.infoRow}>
                       <div className={styles.infoLabel}>Full Name</div>
-                      <div className={styles.infoValue}>{selectedRecord.patientName}</div>
+                      <div className={styles.infoValue}>{capitalizeName(selectedRecord.patientName)}</div>
                     </div>
                     <div className={styles.infoRow}>
                       <div className={styles.infoLabel}>AKA/Nickname</div>
-                      <div className={styles.infoValue}>{selectedRecord.akaNickname || 'N/A'}</div>
+                      <div className={styles.infoValue}>{capitalizeName(selectedRecord.akaNickname)}</div>
                     </div>
                     <div className={styles.infoRow}>
                       <div className={styles.infoLabel}>Cell/Dorm Assignment</div>
@@ -1881,14 +1897,30 @@ function PdlConsultationSearch() {
                       </div>
                       <div className={styles.providerDetails}>
                         <div className={styles.providerName}>
-                          {selectedRecord.account ? 
-                            `Dr. ${selectedRecord.account.first_name} ${selectedRecord.account.last_name}` : 
-                            selectedRecord.nod_md || 'Not assigned'
+                          {selectedRecord.accountCreator ? 
+                            `${selectedRecord.accountCreator.first_name.charAt(0).toUpperCase() + selectedRecord.accountCreator.first_name.slice(1).toLowerCase()} ${selectedRecord.accountCreator.last_name.charAt(0).toUpperCase() + selectedRecord.accountCreator.last_name.slice(1).toLowerCase()}` : 
+                            'Not assigned'
                           }
                         </div>
-                        <div className={styles.providerRole}>Attending Physician (NOD/MD)</div>
+                        <div className={styles.providerRole}>Created By (NOD/MD)</div>
                       </div>
                     </div>
+                    {selectedRecord.accountUpdater && (
+                      <div className={styles.providerInfo} style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid rgba(148, 163, 184, 0.1)' }}>
+                        <div className={styles.providerAvatar}>
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                            <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          </svg>
+                        </div>
+                        <div className={styles.providerDetails}>
+                          <div className={styles.providerName}>
+                            {selectedRecord.accountUpdater.first_name.charAt(0).toUpperCase() + selectedRecord.accountUpdater.first_name.slice(1).toLowerCase()} {selectedRecord.accountUpdater.last_name.charAt(0).toUpperCase() + selectedRecord.accountUpdater.last_name.slice(1).toLowerCase()}
+                          </div>
+                          <div className={styles.providerRole}>Last Updated By (NOD/MD)</div>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

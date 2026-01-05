@@ -131,6 +131,15 @@ function PdlConsultationSearch() {
     return age;
   }, []);
 
+  // Helper function to capitalize names
+  const capitalizeName = React.useCallback((name) => {
+    if (!name) return 'N/A';
+    return name
+      .split(' ')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(' ');
+  }, []);
+
   // Sorting logic
   const sortedResults = React.useMemo(() => {
     if (!sortColumn) return searchResults;
@@ -1522,16 +1531,16 @@ function PdlConsultationSearch() {
                           </span>
                         </td>
                         <td className={styles.tableCell}>
-                          <span className={styles.cellText}>{record.lastName || 'N/A'}</span>
+                          <span className={styles.cellText}>{capitalizeName(record.lastName)}</span>
                         </td>
                         <td className={styles.tableCell}>
-                          <span className={styles.cellText}>{record.firstName || 'N/A'}</span>
+                          <span className={styles.cellText}>{capitalizeName(record.firstName)}</span>
                         </td>
                         <td className={styles.tableCell}>
-                          <span className={styles.cellText}>{record.middleName || 'N/A'}</span>
+                          <span className={styles.cellText}>{capitalizeName(record.middleName)}</span>
                         </td>
                         <td className={styles.tableCell}>
-                          <span className={styles.cellText}>{record.akaNickname || 'N/A'}</span>
+                          <span className={styles.cellText}>{capitalizeName(record.akaNickname)}</span>
                         </td>
                         <td className={styles.tableCell}>
                           <span className={styles.cellText}>{calculateAge(record.date_of_birth)}</span>

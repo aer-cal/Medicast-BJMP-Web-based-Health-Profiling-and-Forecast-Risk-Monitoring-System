@@ -846,5 +846,32 @@ class HrInfoController extends Controller
         }
     }
 
+    public function clearRemarks($id)
+    {
+        try {
+            // Find the hr_info record
+            $hrInfo = HrInfo::findOrFail($id);
+
+            // Clear the final remarks and date
+            $hrInfo->final_remarks = null;
+            $hrInfo->final_remarks_date = null;
+            
+            $hrInfo->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Final remarks cleared successfully and PDL unarchived',
+                'data' => $hrInfo
+            ], 200);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to clear final remarks',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
     // Add similar CRUD for each related model as needed
 }
