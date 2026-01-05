@@ -36,6 +36,18 @@ function PdlConsultationSearch() {
   const [modalYear, setModalYear] = useState('');
   const [modalTextDate, setModalTextDate] = useState('');
   const [modalError, setModalError] = useState('');
+  
+  // Date Range State
+  const [dateRangeMode, setDateRangeMode] = useState('single'); // 'single' or 'range'
+  const [isStartDateModal, setIsStartDateModal] = useState(true);
+  const [startModalMonth, setStartModalMonth] = useState('');
+  const [startModalDay, setStartModalDay] = useState('');
+  const [startModalYear, setStartModalYear] = useState('');
+  const [startModalTextDate, setStartModalTextDate] = useState('');
+  const [endModalMonth, setEndModalMonth] = useState('');
+  const [endModalDay, setEndModalDay] = useState('');
+  const [endModalYear, setEndModalYear] = useState('');
+  const [endModalTextDate, setEndModalTextDate] = useState('');
   const [sortColumn, setSortColumn] = useState(null);
   const [sortDirection, setSortDirection] = useState('asc'); // 'asc' or 'desc'
   
@@ -44,7 +56,9 @@ function PdlConsultationSearch() {
     firstName: '',
     middleName: '',
     akaNickname: '',
-    consultationDate: ''
+    consultationDate: '',
+    startDate: '',
+    endDate: ''
   });
 
   const handleInputChange = (e) => {
@@ -207,7 +221,7 @@ function PdlConsultationSearch() {
       localStorage.setItem('theme', currentTheme);
     }
     
-    navigate('/login_superuser', { replace: true });
+    navigate('/login-superuser', { replace: true });
   };
 
   // Close dropdown when clicking outside
@@ -247,8 +261,15 @@ function PdlConsultationSearch() {
       if (searchData.akaNickname.trim()) {
         searchParams.append('alias_nickname', searchData.akaNickname.trim());
       }
-      if (searchData.consultationDate) {
+      if (dateRangeMode === 'single' && searchData.consultationDate) {
         searchParams.append('consultation_date', searchData.consultationDate);
+      } else if (dateRangeMode === 'range') {
+        if (searchData.startDate) {
+          searchParams.append('start_date', searchData.startDate);
+        }
+        if (searchData.endDate) {
+          searchParams.append('end_date', searchData.endDate);
+        }
       }
 
       // Make API call to search consultations
@@ -416,13 +437,28 @@ function PdlConsultationSearch() {
       firstName: '',
       middleName: '',
       akaNickname: '',
-      consultationDate: ''
+      consultationDate: '',
+      startDate: '',
+      endDate: ''
     });
     setSelectedMonth('');
     setSelectedDay('');
     setSelectedYear('');
     setSearchResults([]);
     setShowDatePicker(false);
+    setModalMonth('');
+    setModalDay('');
+    setModalYear('');
+    setModalTextDate('');
+    setStartModalMonth('');
+    setStartModalDay('');
+    setStartModalYear('');
+    setStartModalTextDate('');
+    setEndModalMonth('');
+    setEndModalDay('');
+    setEndModalYear('');
+    setEndModalTextDate('');
+    setDateRangeMode('single');
   };
 
   const formatTime = (date) => {
@@ -645,7 +681,7 @@ function PdlConsultationSearch() {
         </div>
       </header>
 
-      {/* Date Modal */}
+      {/* Date Modal for Single Date and Date Range */}
       {isDateModalOpen && (
         <div className={styles.modalOverlay} onClick={() => {
           setIsDateModalOpen(false);
@@ -653,7 +689,7 @@ function PdlConsultationSearch() {
         }}>
           <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.modalHeader}>
-              <h3>📅 Select Consultation Date</h3>
+              <h3>📅 {dateRangeMode === 'range' ? (isStartDateModal ? 'Select Start Date' : 'Select End Date') : 'Select Consultation Date'}</h3>
               <button 
                 className={styles.modalCloseBtn}
                 onClick={() => {
@@ -670,21 +706,57 @@ function PdlConsultationSearch() {
                 <div className={styles.modalField}>
                   <label>Month</label>
                   <select 
-                    value={modalMonth}
+                    value={dateRangeMode === 'range' ? (isStartDateModal ? startModalMonth : endModalMonth) : modalMonth}
                     onChange={(e) => {
-                      setModalMonth(e.target.value);
+                      const value = e.target.value;
                       setModalError('');
-                      if (e.target.value && modalDay && modalYear) {
-                        const m = e.target.value.padStart(2, '0');
-                        const d = modalDay.padStart(2, '0');
-                        setModalTextDate(`${m}/${d}/${modalYear}`);
-                      }
-                      if (modalDay && modalYear) {
-                        const maxDays = getDaysInMonth(e.target.value, modalYear);
-                        if (parseInt(modalDay) > maxDays) {
-                          setModalDay(String(maxDays));
-                          const m = e.target.value.padStart(2, '0');
-                          setModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${modalYear}`);
+                      
+                      if (dateRangeMode === 'range') {
+                        if (isStartDateModal) {
+                          setStartModalMonth(value);
+                          if (value && startModalDay && startModalYear) {
+                            const m = value.padStart(2, '0');
+                            const d = startModalDay.padStart(2, '0');
+                            setStartModalTextDate(`${m}/${d}/${startModalYear}`);
+                          }
+                          if (startModalDay && startModalYear) {
+                            const maxDays = getDaysInMonth(value, startModalYear);
+                            if (parseInt(startModalDay) > maxDays) {
+                              setStartModalDay(String(maxDays));
+                              const m = value.padStart(2, '0');
+                              setStartModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${startModalYear}`);
+                            }
+                          }
+                        } else {
+                          setEndModalMonth(value);
+                          if (value && endModalDay && endModalYear) {
+                            const m = value.padStart(2, '0');
+                            const d = endModalDay.padStart(2, '0');
+                            setEndModalTextDate(`${m}/${d}/${endModalYear}`);
+                          }
+                          if (endModalDay && endModalYear) {
+                            const maxDays = getDaysInMonth(value, endModalYear);
+                            if (parseInt(endModalDay) > maxDays) {
+                              setEndModalDay(String(maxDays));
+                              const m = value.padStart(2, '0');
+                              setEndModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${endModalYear}`);
+                            }
+                          }
+                        }
+                      } else {
+                        setModalMonth(value);
+                        if (value && modalDay && modalYear) {
+                          const m = value.padStart(2, '0');
+                          const d = modalDay.padStart(2, '0');
+                          setModalTextDate(`${m}/${d}/${modalYear}`);
+                        }
+                        if (modalDay && modalYear) {
+                          const maxDays = getDaysInMonth(value, modalYear);
+                          if (parseInt(modalDay) > maxDays) {
+                            setModalDay(String(maxDays));
+                            const m = value.padStart(2, '0');
+                            setModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${modalYear}`);
+                          }
                         }
                       }
                     }}
@@ -708,19 +780,42 @@ function PdlConsultationSearch() {
                 <div className={styles.modalField}>
                   <label>Day</label>
                   <select 
-                    value={modalDay}
+                    value={dateRangeMode === 'range' ? (isStartDateModal ? startModalDay : endModalDay) : modalDay}
                     onChange={(e) => {
-                      setModalDay(e.target.value);
+                      const value = e.target.value;
                       setModalError('');
-                      if (modalMonth && e.target.value && modalYear) {
-                        const m = modalMonth.padStart(2, '0');
-                        const d = e.target.value.padStart(2, '0');
-                        setModalTextDate(`${m}/${d}/${modalYear}`);
+                      
+                      if (dateRangeMode === 'range') {
+                        if (isStartDateModal) {
+                          setStartModalDay(value);
+                          if (startModalMonth && value && startModalYear) {
+                            const m = startModalMonth.padStart(2, '0');
+                            const d = value.padStart(2, '0');
+                            setStartModalTextDate(`${m}/${d}/${startModalYear}`);
+                          }
+                        } else {
+                          setEndModalDay(value);
+                          if (endModalMonth && value && endModalYear) {
+                            const m = endModalMonth.padStart(2, '0');
+                            const d = value.padStart(2, '0');
+                            setEndModalTextDate(`${m}/${d}/${endModalYear}`);
+                          }
+                        }
+                      } else {
+                        setModalDay(value);
+                        if (modalMonth && value && modalYear) {
+                          const m = modalMonth.padStart(2, '0');
+                          const d = value.padStart(2, '0');
+                          setModalTextDate(`${m}/${d}/${modalYear}`);
+                        }
                       }
                     }}
                   >
                     <option value="">Day</option>
-                    {Array.from({ length: getDaysInMonth(modalMonth, modalYear) }, (_, i) => i + 1).map(day => (
+                    {Array.from({ length: getDaysInMonth(
+                      dateRangeMode === 'range' ? (isStartDateModal ? startModalMonth : endModalMonth) : modalMonth,
+                      dateRangeMode === 'range' ? (isStartDateModal ? startModalYear : endModalYear) : modalYear
+                    ) }, (_, i) => i + 1).map(day => (
                       <option key={day} value={day}>{day}</option>
                     ))}
                   </select>
@@ -729,27 +824,63 @@ function PdlConsultationSearch() {
                 <div className={styles.modalField}>
                   <label>Year</label>
                   <select 
-                    value={modalYear}
+                    value={dateRangeMode === 'range' ? (isStartDateModal ? startModalYear : endModalYear) : modalYear}
                     onChange={(e) => {
-                      setModalYear(e.target.value);
+                      const value = e.target.value;
                       setModalError('');
-                      if (modalMonth && modalDay && e.target.value) {
-                        const m = modalMonth.padStart(2, '0');
-                        const d = modalDay.padStart(2, '0');
-                        setModalTextDate(`${m}/${d}/${e.target.value}`);
-                      }
-                      if (modalMonth && modalDay) {
-                        const maxDays = getDaysInMonth(modalMonth, e.target.value);
-                        if (parseInt(modalDay) > maxDays) {
-                          setModalDay(String(maxDays));
+                      
+                      if (dateRangeMode === 'range') {
+                        if (isStartDateModal) {
+                          setStartModalYear(value);
+                          if (startModalMonth && startModalDay && value) {
+                            const m = startModalMonth.padStart(2, '0');
+                            const d = startModalDay.padStart(2, '0');
+                            setStartModalTextDate(`${m}/${d}/${value}`);
+                          }
+                          if (startModalMonth && startModalDay) {
+                            const maxDays = getDaysInMonth(startModalMonth, value);
+                            if (parseInt(startModalDay) > maxDays) {
+                              setStartModalDay(String(maxDays));
+                              const m = startModalMonth.padStart(2, '0');
+                              setStartModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${value}`);
+                            }
+                          }
+                        } else {
+                          setEndModalYear(value);
+                          if (endModalMonth && endModalDay && value) {
+                            const m = endModalMonth.padStart(2, '0');
+                            const d = endModalDay.padStart(2, '0');
+                            setEndModalTextDate(`${m}/${d}/${value}`);
+                          }
+                          if (endModalMonth && endModalDay) {
+                            const maxDays = getDaysInMonth(endModalMonth, value);
+                            if (parseInt(endModalDay) > maxDays) {
+                              setEndModalDay(String(maxDays));
+                              const m = endModalMonth.padStart(2, '0');
+                              setEndModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${value}`);
+                            }
+                          }
+                        }
+                      } else {
+                        setModalYear(value);
+                        if (modalMonth && modalDay && value) {
                           const m = modalMonth.padStart(2, '0');
-                          setModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${e.target.value}`);
+                          const d = modalDay.padStart(2, '0');
+                          setModalTextDate(`${m}/${d}/${value}`);
+                        }
+                        if (modalMonth && modalDay) {
+                          const maxDays = getDaysInMonth(modalMonth, value);
+                          if (parseInt(modalDay) > maxDays) {
+                            setModalDay(String(maxDays));
+                            const m = modalMonth.padStart(2, '0');
+                            setModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${value}`);
+                          }
                         }
                       }
                     }}
                   >
                     <option value="">Year</option>
-                    {Array.from({ length: 2025 - 1900 + 1 }, (_, i) => 2025 - i).map(year => (
+                    {Array.from({ length: new Date().getFullYear() - 1900 + 1 }, (_, i) => new Date().getFullYear() - i).map(year => (
                       <option key={year} value={year}>{year}</option>
                     ))}
                   </select>
@@ -762,11 +893,18 @@ function PdlConsultationSearch() {
                   <input
                     type="text"
                     placeholder="mm/dd/yyyy"
-                    value={modalTextDate}
+                    value={dateRangeMode === 'range' ? (isStartDateModal ? startModalTextDate : endModalTextDate) : modalTextDate}
                     onChange={(e) => {
                       let val = e.target.value;
-                      if (val.length < modalTextDate.length) {
-                        setModalTextDate(val);
+                      const prevVal = dateRangeMode === 'range' ? (isStartDateModal ? startModalTextDate : endModalTextDate) : modalTextDate;
+                      
+                      if (val.length < prevVal.length) {
+                        if (dateRangeMode === 'range') {
+                          if (isStartDateModal) setStartModalTextDate(val);
+                          else setEndModalTextDate(val);
+                        } else {
+                          setModalTextDate(val);
+                        }
                         setModalError('');
                         return;
                       }
@@ -780,26 +918,48 @@ function PdlConsultationSearch() {
                       if (val.length > 10) {
                         val = val.slice(0, 10);
                       }
-                      setModalTextDate(val);
+                      
+                      if (dateRangeMode === 'range') {
+                        if (isStartDateModal) setStartModalTextDate(val);
+                        else setEndModalTextDate(val);
+                      } else {
+                        setModalTextDate(val);
+                      }
                       setModalError('');
+                      
                       const parts = val.split('/');
                       if (parts[0] && parts[0].length === 2) {
                         const m = parseInt(parts[0]);
                         if (m >= 1 && m <= 12) {
-                          setModalMonth(String(m));
+                          if (dateRangeMode === 'range') {
+                            if (isStartDateModal) setStartModalMonth(String(m));
+                            else setEndModalMonth(String(m));
+                          } else {
+                            setModalMonth(String(m));
+                          }
                         }
                       }
                       if (parts[1] && parts[1].length === 2) {
                         const d = parseInt(parts[1]);
                         const maxDays = getDaysInMonth(parts[0], parts[2]);
                         if (d >= 1 && d <= maxDays) {
-                          setModalDay(String(d));
+                          if (dateRangeMode === 'range') {
+                            if (isStartDateModal) setStartModalDay(String(d));
+                            else setEndModalDay(String(d));
+                          } else {
+                            setModalDay(String(d));
+                          }
                         }
                       }
                       if (parts[2] && parts[2].length === 4) {
                         const y = parseInt(parts[2]);
-                        if (y <= 2025) {
-                          setModalYear(String(y));
+                        if (y <= new Date().getFullYear()) {
+                          if (dateRangeMode === 'range') {
+                            if (isStartDateModal) setStartModalYear(String(y));
+                            else setEndModalYear(String(y));
+                          } else {
+                            setModalYear(String(y));
+                          }
                         }
                       }
                     }}
@@ -824,10 +984,24 @@ function PdlConsultationSearch() {
                 className={styles.modalBtnGhost}
                 onClick={() => {
                   setIsDateModalOpen(false);
-                  setModalMonth('');
-                  setModalDay('');
-                  setModalYear('');
-                  setModalTextDate('');
+                  if (dateRangeMode === 'single') {
+                    setModalMonth('');
+                    setModalDay('');
+                    setModalYear('');
+                    setModalTextDate('');
+                  } else {
+                    if (isStartDateModal) {
+                      setStartModalMonth('');
+                      setStartModalDay('');
+                      setStartModalYear('');
+                      setStartModalTextDate('');
+                    } else {
+                      setEndModalMonth('');
+                      setEndModalDay('');
+                      setEndModalYear('');
+                      setEndModalTextDate('');
+                    }
+                  }
                   setModalError('');
                 }}
               >
@@ -836,32 +1010,117 @@ function PdlConsultationSearch() {
               <button 
                 className={styles.modalBtn}
                 onClick={() => {
-                  if (!modalMonth || !modalDay || !modalYear) {
-                    setModalError('Please select month, day, and year');
-                    return;
+                  if (dateRangeMode === 'single') {
+                    // Single date validation
+                    if (!modalMonth || !modalDay || !modalYear) {
+                      setModalError('Please select month, day, and year');
+                      return;
+                    }
+                    const m = parseInt(modalMonth);
+                    const d = parseInt(modalDay);
+                    const y = parseInt(modalYear);
+                    if (m < 1 || m > 12) {
+                      setModalError('Invalid month');
+                      return;
+                    }
+                    const maxDays = getDaysInMonth(modalMonth, modalYear);
+                    if (d < 1 || d > maxDays) {
+                      setModalError(`Invalid day for selected month (max ${maxDays})`);
+                      return;
+                    }
+                    const currentYear = new Date().getFullYear();
+                    if (y > currentYear) {
+                      setModalError(`Year cannot be greater than ${currentYear}`);
+                      return;
+                    }
+                    const formattedMonth = modalMonth.padStart(2, '0');
+                    const formattedDay = modalDay.padStart(2, '0');
+                    const isoDate = `${modalYear}-${formattedMonth}-${formattedDay}`;
+                    setSearchData(prev => ({ ...prev, consultationDate: isoDate }));
+                    setIsDateModalOpen(false);
+                    setModalError('');
+                  } else {
+                    // Date range validation
+                    if (isStartDateModal) {
+                      if (!startModalMonth || !startModalDay || !startModalYear) {
+                        setModalError('Please select month, day, and year');
+                        return;
+                      }
+                      const m = parseInt(startModalMonth);
+                      const d = parseInt(startModalDay);
+                      const y = parseInt(startModalYear);
+                      if (m < 1 || m > 12) {
+                        setModalError('Invalid month');
+                        return;
+                      }
+                      const maxDays = getDaysInMonth(startModalMonth, startModalYear);
+                      if (d < 1 || d > maxDays) {
+                        setModalError(`Invalid day for selected month (max ${maxDays})`);
+                        return;
+                      }
+                      const currentYear = new Date().getFullYear();
+                      if (y > currentYear) {
+                        setModalError(`Year cannot be greater than ${currentYear}`);
+                        return;
+                      }
+                      const formattedMonth = startModalMonth.padStart(2, '0');
+                      const formattedDay = startModalDay.padStart(2, '0');
+                      const isoDate = `${startModalYear}-${formattedMonth}-${formattedDay}`;
+                      
+                      // Validate start date is before end date if end date exists
+                      if (searchData.endDate) {
+                        const startDate = new Date(isoDate);
+                        const endDate = new Date(searchData.endDate);
+                        if (startDate > endDate) {
+                          setModalError('Start date cannot be after end date');
+                          return;
+                        }
+                      }
+                      
+                      setSearchData(prev => ({ ...prev, startDate: isoDate }));
+                      setIsDateModalOpen(false);
+                      setModalError('');
+                    } else {
+                      if (!endModalMonth || !endModalDay || !endModalYear) {
+                        setModalError('Please select month, day, and year');
+                        return;
+                      }
+                      const m = parseInt(endModalMonth);
+                      const d = parseInt(endModalDay);
+                      const y = parseInt(endModalYear);
+                      if (m < 1 || m > 12) {
+                        setModalError('Invalid month');
+                        return;
+                      }
+                      const maxDays = getDaysInMonth(endModalMonth, endModalYear);
+                      if (d < 1 || d > maxDays) {
+                        setModalError(`Invalid day for selected month (max ${maxDays})`);
+                        return;
+                      }
+                      const currentYear = new Date().getFullYear();
+                      if (y > currentYear) {
+                        setModalError(`Year cannot be greater than ${currentYear}`);
+                        return;
+                      }
+                      const formattedMonth = endModalMonth.padStart(2, '0');
+                      const formattedDay = endModalDay.padStart(2, '0');
+                      const isoDate = `${endModalYear}-${formattedMonth}-${formattedDay}`;
+                      
+                      // Validate end date is after start date if start date exists
+                      if (searchData.startDate) {
+                        const startDate = new Date(searchData.startDate);
+                        const endDate = new Date(isoDate);
+                        if (endDate < startDate) {
+                          setModalError('End date cannot be before start date');
+                          return;
+                        }
+                      }
+                      
+                      setSearchData(prev => ({ ...prev, endDate: isoDate }));
+                      setIsDateModalOpen(false);
+                      setModalError('');
+                    }
                   }
-                  const m = parseInt(modalMonth);
-                  const d = parseInt(modalDay);
-                  const y = parseInt(modalYear);
-                  if (m < 1 || m > 12) {
-                    setModalError('Invalid month');
-                    return;
-                  }
-                  const maxDays = getDaysInMonth(modalMonth, modalYear);
-                  if (d < 1 || d > maxDays) {
-                    setModalError(`Invalid day for selected month (max ${maxDays})`);
-                    return;
-                  }
-                  if (y > 2025) {
-                    setModalError('Year cannot be greater than 2025');
-                    return;
-                  }
-                  const formattedMonth = modalMonth.padStart(2, '0');
-                  const formattedDay = modalDay.padStart(2, '0');
-                  const isoDate = `${modalYear}-${formattedMonth}-${formattedDay}`;
-                  setSearchData(prev => ({ ...prev, consultationDate: isoDate }));
-                  setIsDateModalOpen(false);
-                  setModalError('');
                 }}
               >
                 Apply
@@ -982,43 +1241,179 @@ function PdlConsultationSearch() {
                   />
                 </div>
               </div>
+            </div>
 
+            {/* Second Row - Date Filter Fields */}
+            <div className={styles.searchFormGrid} style={{ marginTop: '1.5rem' }}>
+              {/* Date Range Mode Selector */}
               <div className={styles.inputGroup}>
                 <div className={styles.inputIcon}>
                   <FaCalendarAlt />
                 </div>
                 <div className={styles.inputWrapper}>
-                  <label className={styles.inputLabel}>Consultation Date</label>
-                  <input
-                    type="text"
-                    name="consultationDate"
-                    value={searchData.consultationDate ? formatDateForDisplay(searchData.consultationDate) : ''}
-                    placeholder="mm/dd/yyyy"
-                    readOnly
-                    onClick={() => {
-                      setIsDateModalOpen(true);
-                      if (searchData.consultationDate) {
-                        const date = new Date(searchData.consultationDate);
-                        const m = String(date.getMonth() + 1);
-                        const d = String(date.getDate());
-                        const y = String(date.getFullYear());
-                        setModalMonth(m);
-                        setModalDay(d);
-                        setModalYear(y);
-                        setModalTextDate(`${m.padStart(2, '0')}/${d.padStart(2, '0')}/${y}`);
-                      } else {
-                        setModalMonth('');
-                        setModalDay('');
-                        setModalYear('');
-                        setModalTextDate('');
-                      }
-                      setModalError('');
+                  <label className={styles.inputLabel}>Date Filter Mode</label>
+                  <select
+                    value={dateRangeMode}
+                    onChange={(e) => {
+                      setDateRangeMode(e.target.value);
+                      // Clear all date fields when switching modes
+                      setSearchData(prev => ({
+                        ...prev,
+                        consultationDate: '',
+                        startDate: '',
+                        endDate: ''
+                      }));
+                      setModalMonth('');
+                      setModalDay('');
+                      setModalYear('');
+                      setModalTextDate('');
+                      setStartModalMonth('');
+                      setStartModalDay('');
+                      setStartModalYear('');
+                      setStartModalTextDate('');
+                      setEndModalMonth('');
+                      setEndModalDay('');
+                      setEndModalYear('');
+                      setEndModalTextDate('');
                     }}
-                    className={`${styles.searchInput} ${styles.datePickerInput}`}
-                    style={{ cursor: 'pointer' }}
-                  />
+                    className={styles.searchInput}
+                  >
+                    <option value="single">Single Date</option>
+                    <option value="range">Date Range</option>
+                  </select>
                 </div>
               </div>
+
+              {/* Single Date Input */}
+              {dateRangeMode === 'single' && (
+                <div className={styles.inputGroup}>
+                  <div className={styles.inputIcon}>
+                    <FaCalendarAlt />
+                  </div>
+                  <div className={styles.inputWrapper}>
+                    <label className={styles.inputLabel}>Consultation Date</label>
+                    <input
+                      type="text"
+                      name="consultationDate"
+                      value={searchData.consultationDate ? formatDateForDisplay(searchData.consultationDate) : ''}
+                      placeholder="mm/dd/yyyy"
+                      readOnly
+                      onClick={() => {
+                        setIsDateModalOpen(true);
+                        if (searchData.consultationDate) {
+                          const date = new Date(searchData.consultationDate);
+                          const m = String(date.getMonth() + 1);
+                          const d = String(date.getDate());
+                          const y = String(date.getFullYear());
+                          setModalMonth(m);
+                          setModalDay(d);
+                          setModalYear(y);
+                          setModalTextDate(`${m.padStart(2, '0')}/${d.padStart(2, '0')}/${y}`);
+                        } else {
+                          setModalMonth('');
+                          setModalDay('');
+                          setModalYear('');
+                          setModalTextDate('');
+                        }
+                        setModalError('');
+                      }}
+                      className={`${styles.searchInput} ${styles.datePickerInput}`}
+                      style={{ cursor: 'pointer' }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Date Range Inputs */}
+              {dateRangeMode === 'range' && (
+                <>
+                  <div className={styles.inputGroup}>
+                    <div className={styles.inputIcon}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2"/>
+                        <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+                        <line x1="9" y1="2" x2="9" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                        <line x1="15" y1="2" x2="15" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                      </svg>
+                    </div>
+                    <div className={styles.inputWrapper}>
+                      <label className={styles.inputLabel}>Start Date</label>
+                      <input
+                        type="text"
+                        name="startDate"
+                        value={searchData.startDate ? formatDateForDisplay(searchData.startDate) : ''}
+                        placeholder="mm/dd/yyyy"
+                        readOnly
+                        onClick={() => {
+                          setIsStartDateModal(true);
+                          setIsDateModalOpen(true);
+                          if (searchData.startDate) {
+                            const date = new Date(searchData.startDate);
+                            const m = String(date.getMonth() + 1);
+                            const d = String(date.getDate());
+                            const y = String(date.getFullYear());
+                            setStartModalMonth(m);
+                            setStartModalDay(d);
+                            setStartModalYear(y);
+                            setStartModalTextDate(`${m.padStart(2, '0')}/${d.padStart(2, '0')}/${y}`);
+                          } else {
+                            setStartModalMonth('');
+                            setStartModalDay('');
+                            setStartModalYear('');
+                            setStartModalTextDate('');
+                          }
+                          setModalError('');
+                        }}
+                        className={`${styles.searchInput} ${styles.datePickerInput}`}
+                        style={{ cursor: 'pointer' }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className={styles.inputGroup}>
+                    <div className={styles.inputIcon}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2"/>
+                        <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+                        <line x1="9" y1="2" x2="9" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                        <line x1="15" y1="2" x2="15" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                      </svg>
+                    </div>
+                    <div className={styles.inputWrapper}>
+                      <label className={styles.inputLabel}>End Date</label>
+                      <input
+                        type="text"
+                        name="endDate"
+                        value={searchData.endDate ? formatDateForDisplay(searchData.endDate) : ''}
+                        placeholder="mm/dd/yyyy"
+                        readOnly
+                        onClick={() => {
+                          setIsStartDateModal(false);
+                          setIsDateModalOpen(true);
+                          if (searchData.endDate) {
+                            const date = new Date(searchData.endDate);
+                            const m = String(date.getMonth() + 1);
+                            const d = String(date.getDate());
+                            const y = String(date.getFullYear());
+                            setEndModalMonth(m);
+                            setEndModalDay(d);
+                            setEndModalYear(y);
+                            setEndModalTextDate(`${m.padStart(2, '0')}/${d.padStart(2, '0')}/${y}`);
+                          } else {
+                            setEndModalMonth('');
+                            setEndModalDay('');
+                            setEndModalYear('');
+                            setEndModalTextDate('');
+                          }
+                          setModalError('');
+                        }}
+                        className={`${styles.searchInput} ${styles.datePickerInput}`}
+                        style={{ cursor: 'pointer' }}
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
 
             <div className={styles.searchActions}>

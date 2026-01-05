@@ -752,13 +752,21 @@
   margin-top: 0.25rem;
 }
 
+/* Consultation Actions - Button Group */
+.consultationActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  align-items: center;
+}
+
 /* Select PDL Button */
 .btnSelectPDL {
   flex-shrink: 0;
-  padding: 0.5rem 1rem;
-  background: linear-gradient(135deg, #10b981, #059669);
-  color: white;
-  border: none;
+  padding: 0.5rem;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
   border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 600;
@@ -766,14 +774,15 @@
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
-  gap: 0.375rem;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+  justify-content: center;
+  width: 36px;
+  height: 36px;
 }
 
 .btnSelectPDL:hover {
-  background: linear-gradient(135deg, #059669, #047857);
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.5);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
 }
 
 .btnSelectPDL:active {
@@ -782,11 +791,80 @@
 
 .btnSelectPDL:disabled {
   background: rgba(100, 116, 139, 0.3);
+  border-color: rgba(100, 116, 139, 0.3);
   cursor: not-allowed;
   opacity: 0.5;
 }
 
 .btnSelectPDL svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Delete Consultation Button */
+.btnDeleteConsultation {
+  flex-shrink: 0;
+  padding: 0.5rem;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.btnDeleteConsultation:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+  transform: translateY(-1px);
+}
+
+.btnDeleteConsultation:active {
+  transform: translateY(0);
+}
+
+.btnDeleteConsultation svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Edit Consultation Button */
+.btnEditConsultation {
+  flex-shrink: 0;
+  padding: 0.5rem;
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.btnEditConsultation:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.5);
+  transform: translateY(-1px);
+}
+
+.btnEditConsultation:active {
+  transform: translateY(0);
+}
+
+.btnEditConsultation svg {
   width: 14px;
   height: 14px;
 }
@@ -1072,6 +1150,348 @@
   background: linear-gradient(135deg, #059669, #047857);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* Edit Consultation Modal */
+.editModalContent {
+  background: rgba(30, 41, 59, 0.98);
+  border-radius: 16px;
+  width: 90%;
+  max-width: 550px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  animation: slideInUp 0.3s ease-out;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.editModalHeader {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.editIcon {
+  font-size: 1.5rem;
+}
+
+.editModalHeader h3 {
+  color: #3b82f6;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  flex: 1;
+}
+
+.editMessage {
+  margin-bottom: 1rem;
+}
+
+.editMessage p {
+  color: #cbd5e1;
+  font-size: 0.9375rem;
+  margin: 0;
+}
+
+.editPDLInfo {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.editPDLInfo strong {
+  color: #e2e8f0;
+  font-size: 1rem;
+}
+
+.editPDLAlias {
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+
+.datePickerSection {
+  margin-bottom: 1.5rem;
+}
+
+.datePickerLabel {
+  display: block;
+  color: #94a3b8;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dateSelectionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.dateSelectGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dateSelectGroup label {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.dateSelect {
+  padding: 0.625rem;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dateSelect:hover {
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.dateSelect:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.dateSelect:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.selectedDatePreview {
+  padding: 0.75rem 1rem;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 8px;
+  color: #60a5fa;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.editDateError {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 1rem;
+}
+
+.editDateError svg {
+  color: #ef4444;
+  flex-shrink: 0;
+}
+
+.editDateError span {
+  flex: 1;
+}
+
+.editActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.cancelEditButton,
+.confirmEditButton {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancelEditButton {
+  background: rgba(71, 85, 105, 0.3);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #e2e8f0;
+}
+
+.cancelEditButton:hover {
+  background: rgba(71, 85, 105, 0.5);
+  border-color: rgba(148, 163, 184, 0.5);
+}
+
+.confirmEditButton {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border: none;
+  color: white;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.confirmEditButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.confirmEditButton:disabled {
+  background: rgba(100, 116, 139, 0.3);
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+/* Delete Confirmation Modal */
+.deleteModalContent {
+  background: rgba(30, 41, 59, 0.98);
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  animation: slideInUp 0.3s ease-out;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.deleteModalHeader {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+}
+
+.deleteWarningIcon {
+  font-size: 1.5rem;
+}
+
+.deleteModalHeader h3 {
+  color: #ef4444;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  flex: 1;
+}
+
+.deleteMessage {
+  margin-bottom: 1.5rem;
+}
+
+.deleteMessage p {
+  color: #e2e8f0;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.deleteDetailsCard {
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.deleteDetailItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.deleteDetailItem:last-child {
+  margin-bottom: 0;
+}
+
+.deleteDetailItem label {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.deleteDetailItem span {
+  color: #e2e8f0;
+  font-size: 0.9375rem;
+}
+
+.deleteWarningMessage {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.deleteWarningMessage svg {
+  color: #ef4444;
+  flex-shrink: 0;
+}
+
+.deleteWarningMessage span {
+  color: #fca5a5;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.deleteActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.cancelDeleteButton,
+.confirmDeleteButton {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cancelDeleteButton {
+  background: rgba(71, 85, 105, 0.3);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #e2e8f0;
+}
+
+.cancelDeleteButton:hover {
+  background: rgba(71, 85, 105, 0.5);
+  border-color: rgba(148, 163, 184, 0.5);
+}
+
+.confirmDeleteButton {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border: none;
+  color: white;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+.confirmDeleteButton:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
 }
 
 /* Responsive Design */
@@ -1559,4 +1979,180 @@
 
 .followupContainer.lightMode .selectionSuccessDetails {
   color: #64748b !important;
+}
+
+/* Delete Button Light Mode */
+.followupContainer.lightMode .btnSelectPDL {
+  background: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+  color: #10b981 !important;
+}
+
+.followupContainer.lightMode .btnSelectPDL:hover:not(:disabled) {
+  background: rgba(16, 185, 129, 0.2) !important;
+  border-color: rgba(16, 185, 129, 0.5) !important;
+}
+
+.followupContainer.lightMode .btnSelectPDL:disabled {
+  background: rgba(203, 213, 225, 0.3) !important;
+  border-color: rgba(203, 213, 225, 0.3) !important;
+  color: #94a3b8 !important;
+}
+
+.followupContainer.lightMode .btnDeleteConsultation {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+  color: #ef4444 !important;
+}
+
+.followupContainer.lightMode .btnDeleteConsultation:hover {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: rgba(239, 68, 68, 0.5) !important;
+}
+
+/* Edit Button Light Mode */
+.followupContainer.lightMode .btnEditConsultation {
+  background: rgba(59, 130, 246, 0.1) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  color: #3b82f6 !important;
+}
+
+.followupContainer.lightMode .btnEditConsultation:hover {
+  background: rgba(59, 130, 246, 0.2) !important;
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+/* Edit Modal Light Mode */
+.followupContainer.lightMode .editModalContent {
+  background: white !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+.followupContainer.lightMode .editModalHeader {
+  background: rgba(59, 130, 246, 0.05) !important;
+  border-bottom-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.followupContainer.lightMode .editModalHeader h3 {
+  color: #2563eb !important;
+}
+
+.followupContainer.lightMode .editMessage p {
+  color: #475569 !important;
+}
+
+.followupContainer.lightMode .editPDLInfo {
+  background: rgba(241, 245, 249, 0.8) !important;
+  border-color: rgba(226, 232, 240, 0.8) !important;
+}
+
+.followupContainer.lightMode .editPDLInfo strong {
+  color: #1e293b !important;
+}
+
+.followupContainer.lightMode .editPDLAlias {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .datePickerLabel {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .dateSelectGroup label {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .dateSelect {
+  background: white !important;
+  border-color: rgba(203, 213, 225, 0.8) !important;
+  color: #1e293b !important;
+}
+
+.followupContainer.lightMode .dateSelect:hover {
+  border-color: rgba(59, 130, 246, 0.5) !important;
+}
+
+.followupContainer.lightMode .dateSelect:focus {
+  border-color: #3b82f6 !important;
+}
+
+.followupContainer.lightMode .selectedDatePreview {
+  background: rgba(59, 130, 246, 0.1) !important;
+  border-color: rgba(59, 130, 246, 0.3) !important;
+  color: #2563eb !important;
+}
+
+.followupContainer.lightMode .editDateError {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+  color: #dc2626 !important;
+}
+
+.followupContainer.lightMode .editDateError svg {
+  color: #ef4444 !important;
+}
+
+.followupContainer.lightMode .cancelEditButton {
+  background: rgba(241, 245, 249, 0.8) !important;
+  border-color: rgba(226, 232, 240, 0.8) !important;
+  color: #475569 !important;
+}
+
+.followupContainer.lightMode .cancelEditButton:hover {
+  background: rgba(226, 232, 240, 0.8) !important;
+}
+
+/* Delete Modal Light Mode */
+.followupContainer.lightMode .deleteModalContent {
+  background: white !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+.followupContainer.lightMode .deleteModalHeader {
+  background: rgba(239, 68, 68, 0.05) !important;
+  border-bottom-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+.followupContainer.lightMode .deleteModalHeader h3 {
+  color: #dc2626 !important;
+}
+
+.followupContainer.lightMode .deleteMessage p {
+  color: #1e293b !important;
+}
+
+.followupContainer.lightMode .deleteDetailsCard {
+  background: rgba(241, 245, 249, 0.8) !important;
+  border-color: rgba(226, 232, 240, 0.8) !important;
+}
+
+.followupContainer.lightMode .deleteDetailItem label {
+  color: #64748b !important;
+}
+
+.followupContainer.lightMode .deleteDetailItem span {
+  color: #1e293b !important;
+}
+
+.followupContainer.lightMode .deleteWarningMessage {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+.followupContainer.lightMode .deleteWarningMessage svg {
+  color: #ef4444 !important;
+}
+
+.followupContainer.lightMode .deleteWarningMessage span {
+  color: #dc2626 !important;
+}
+
+.followupContainer.lightMode .cancelDeleteButton {
+  background: rgba(241, 245, 249, 0.8) !important;
+  border-color: rgba(226, 232, 240, 0.8) !important;
+  color: #475569 !important;
+}
+
+.followupContainer.lightMode .cancelDeleteButton:hover {
+  background: rgba(226, 232, 240, 0.8) !important;
 }

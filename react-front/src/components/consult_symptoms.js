@@ -134,6 +134,23 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
     setIsDateModalOpen(true);
   };
 
+  const handleTodayClick = () => {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    const formattedDate = `${year}-${month}-${day}`;
+    
+    const newData = {
+      ...formData,
+      date: formattedDate
+    };
+    setFormData(newData);
+    if (setExternalFormData) {
+      setExternalFormData(newData);
+    }
+  };
+
   // Render date picker modal using Portal
   const renderDatePickerModal = () => {
     if (!isDateModalOpen) return null;
@@ -241,7 +258,7 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                   }}
                 >
                   <option value="">Year</option>
-                  {Array.from({ length: 2025 - 1900 + 1 }, (_, i) => 2025 - i).map(year => (
+                  {Array.from({ length: new Date().getFullYear() - 1900 + 1 }, (_, i) => new Date().getFullYear() - i).map(year => (
                     <option key={year} value={year}>{year}</option>
                   ))}
                 </select>
@@ -290,7 +307,8 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                     }
                     if (parts[2] && parts[2].length === 4) {
                       const y = parseInt(parts[2]);
-                      if (y <= 2025) {
+                      const currentYear = new Date().getFullYear();
+                      if (y <= currentYear) {
                         setModalYear(String(y));
                       }
                     }
@@ -344,8 +362,9 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
                   setModalError(`Invalid day for selected month (max ${maxDays})`);
                   return;
                 }
-                if (y > 2025) {
-                  setModalError('Year cannot be greater than 2025');
+                const currentYear = new Date().getFullYear();
+                if (y > currentYear) {
+                  setModalError(`Year cannot be greater than ${currentYear}`);
                   return;
                 }
                 const formattedMonth = modalMonth.padStart(2, '0');
@@ -393,16 +412,25 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
             <div className={styles.formGridSingle}>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Date *</label>
-                <input 
-                  type="text"
-                  name="date" 
-                  value={formData.date ? formatDateForDisplay(formData.date) : ''} 
-                  onClick={openDatePicker}
-                  readOnly
-                  className={`${styles.formInput} ${styles.datePickerInput}`}
-                  placeholder="Select date..."
-                  required
-                />
+                <div className={styles.dateInputWrapper}>
+                  <input 
+                    type="text"
+                    name="date" 
+                    value={formData.date ? formatDateForDisplay(formData.date) : ''} 
+                    onClick={openDatePicker}
+                    readOnly
+                    className={`${styles.formInput} ${styles.datePickerInput}`}
+                    placeholder="Select date..."
+                    required
+                  />
+                  <button 
+                    type="button"
+                    onClick={handleTodayClick}
+                    className={styles.todayButton}
+                  >
+                    📅 Today
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -548,16 +576,25 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
               <div className={styles.formGridSingle}>
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel}>Date *</label>
-                  <input 
-                    type="text"
-                    name="date" 
-                    value={formData.date ? formatDateForDisplay(formData.date) : ''} 
-                    onClick={openDatePicker}
-                    readOnly
-                    className={`${styles.formInput} ${styles.datePickerInput}`}
-                    placeholder="Select date..."
-                    required
-                  />
+                  <div className={styles.dateInputWrapper}>
+                    <input 
+                      type="text"
+                      name="date" 
+                      value={formData.date ? formatDateForDisplay(formData.date) : ''} 
+                      onClick={openDatePicker}
+                      readOnly
+                      className={`${styles.formInput} ${styles.datePickerInput}`}
+                      placeholder="Select date..."
+                      required
+                    />
+                    <button 
+                      type="button"
+                      onClick={handleTodayClick}
+                      className={styles.todayButton}
+                    >
+                      📅 Today
+                    </button>
+                  </div>
                 </div>
               </div>
 

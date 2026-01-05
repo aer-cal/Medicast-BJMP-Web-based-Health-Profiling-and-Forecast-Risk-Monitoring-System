@@ -802,6 +802,7 @@ class HrInfoController extends Controller
             // Validate the request
             $validated = $request->validate([
                 'final_remarks' => 'required|string|in:Release,Transfer,Death',
+                'final_remarks_date' => 'nullable|date',
                 'archive_previous' => 'nullable|string',
                 'unassign_cell' => 'nullable|boolean'
             ]);
@@ -811,6 +812,11 @@ class HrInfoController extends Controller
 
             // Update the final remarks
             $hrInfo->final_remarks = $validated['final_remarks'];
+            
+            // Update the final remarks date if provided
+            if (isset($validated['final_remarks_date'])) {
+                $hrInfo->final_remarks_date = $validated['final_remarks_date'];
+            }
             
             // Set cell_id to null when unassigning cell (archiving)
             if (isset($validated['unassign_cell']) && $validated['unassign_cell'] === true) {

@@ -14,6 +14,15 @@ function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = t
   const [selectedPDLForConfirm, setSelectedPDLForConfirm] = useState(null);
   const [showSelectionSuccessModal, setShowSelectionSuccessModal] = useState(false);
   const [selectionSuccessData, setSelectionSuccessData] = useState({ name: '', message: '' });
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [consultationToDelete, setConsultationToDelete] = useState(null);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [consultationToEdit, setConsultationToEdit] = useState(null);
+  const [editDate, setEditDate] = useState('');
+  const [editMonth, setEditMonth] = useState('');
+  const [editDay, setEditDay] = useState('');
+  const [editYear, setEditYear] = useState('');
+  const [editDateError, setEditDateError] = useState('');
 
   // Fetch follow-up consultations
   useEffect(() => {
@@ -220,6 +229,165 @@ function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = t
     navigate('/health-consultation', { state: { autoShowSymptoms: true } });
   };
 
+  // Handle delete consultation
+  const handleDeleteConsultation = (consultation) => {
+    setConsultationToDelete(consultation);
+    setShowDeleteModal(true);
+  };
+
+  // Confirm deletion
+  const confirmDelete = async () => {
+    if (!consultationToDelete) return;
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/followup-consult/${consultationToDelete.id}`, {
+        method: 'DELETE'
+      });
+
+      if (response.ok) {
+        // Refresh the consultations list
+        await fetchFollowUpConsultations();
+        // Clear selected date consultations
+        setSelectedDateConsultations([]);
+        // Clear selected date to reset the view
+        setSelectedDate(null);
+        setShowDeleteModal(false);
+        setConsultationToDelete(null);
+      } else {
+        console.error('Failed to delete consultation');
+        alert('Failed to delete consultation. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error deleting consultation:', error);
+      alert('Error deleting consultation. Please try again.');
+    }
+  };
+
+  // Cancel deletion
+  const cancelDelete = () => {
+    setShowDeleteModal(false);
+    setConsultationToDelete(null);
+  };
+
+  // Handle edit consultation
+  const handleEditConsultation = (consultation) => {
+    setConsultationToEdit(consultation);
+    setEditDateError(''); // Clear any previous errors
+    // Parse the existing date
+    const existingDate = new Date(consultation.date);
+    const month = String(existingDate.getMonth() + 1).padStart(2, '0');
+    const day = String(existingDate.getDate()).padStart(2, '0');
+    const year = existingDate.getFullYear();
+    
+    setEditMonth(month);
+    setEditDay(day);
+    setEditYear(String(year));
+    setEditDate(`${year}-${month}-${day}`);
+    setShowEditModal(true);
+  };
+
+  // Get days in month for date picker
+  const getDaysInMonth = (month, year) => {
+    if (!month || !year) return 31;
+    return new Date(year, month, 0).getDate();
+  };
+
+  // Handle date dropdown changes
+  const handleEditMonthChange = (e) => {
+    const month = e.target.value;
+    setEditMonth(month);
+    setEditDateError(''); // Clear error when user changes date
+    if (month && editDay && editYear) {
+      const daysInMonth = getDaysInMonth(month, editYear);
+      if (parseInt(editDay) > daysInMonth) {
+        setEditDay(String(daysInMonth).padStart(2, '0'));
+      }
+      setEditDate(`${editYear}-${month}-${editDay}`);
+    }
+  };
+
+  const handleEditDayChange = (e) => {
+    const day = e.target.value;
+    setEditDay(day);
+    setEditDateError(''); // Clear error when user changes date
+    if (editMonth && day && editYear) {
+      setEditDate(`${editYear}-${editMonth}-${day}`);
+    }
+  };
+
+  const handleEditYearChange = (e) => {
+    const year = e.target.value;
+    setEditYear(year);
+    setEditDateError(''); // Clear error when user changes date
+    if (editMonth && editDay && year) {
+      setEditDate(`${year}-${editMonth}-${editDay}`);
+    }
+  };
+
+  // Confirm edit
+  const confirmEdit = async () => {
+    if (!consultationToEdit || !editDate) return;
+
+    // Validate that the date is not in the past
+    const newDate = new Date(editDate);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0); // Reset time to start of day for accurate comparison
+    newDate.setHours(0, 0, 0, 0);
+
+    if (newDate < today) {
+      setEditDateError('Follow-up date cannot be in the past. Please select a current or future date.');
+      return;
+    }
+
+    // Clear any previous errors
+    setEditDateError('');
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/followup-consult/${consultationToEdit.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          date: editDate
+        })
+      });
+
+      if (response.ok) {
+        // Refresh the consultations list
+        await fetchFollowUpConsultations();
+        // Clear selected date consultations
+        setSelectedDateConsultations([]);
+        // Clear selected date to reset the view
+        setSelectedDate(null);
+        setShowEditModal(false);
+        setConsultationToEdit(null);
+        setEditDate('');
+        setEditMonth('');
+        setEditDay('');
+        setEditYear('');
+        setEditDateError('');
+      } else {
+        console.error('Failed to update consultation');
+        setEditDateError('Failed to update consultation. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error updating consultation:', error);
+      setEditDateError('Error updating consultation. Please try again.');
+    }
+  };
+
+  // Cancel edit
+  const cancelEdit = () => {
+    setShowEditModal(false);
+    setConsultationToEdit(null);
+    setEditDate('');
+    setEditMonth('');
+    setEditDay('');
+    setEditYear('');
+    setEditDateError('');
+  };
+
   return (
     <div className={`${styles.followupContainer} ${!isDarkMode ? styles.lightMode : ''}`}>
       <div className={styles.formSection}>
@@ -372,16 +540,37 @@ function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = t
                                 </div>
                               )}
                             </div>
-                            <button 
-                              className={styles.btnSelectPDL}
-                              onClick={() => handleSelectPDL(consultation)}
-                              disabled={!consultation.hr_info}
-                            >
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                              </svg>
-                              Select
-                            </button>
+                            <div className={styles.consultationActions}>
+                              <button 
+                                className={styles.btnSelectPDL}
+                                onClick={() => handleSelectPDL(consultation)}
+                                disabled={!consultation.hr_info}
+                                title="Select PDL for consultation"
+                              >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                </svg>
+                              </button>
+                              <button 
+                                className={styles.btnEditConsultation}
+                                onClick={() => handleEditConsultation(consultation)}
+                                title="Edit follow-up date"
+                              >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                  <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                </svg>
+                              </button>
+                              <button 
+                                className={styles.btnDeleteConsultation}
+                                onClick={() => handleDeleteConsultation(consultation)}
+                                title="Delete consultation"
+                              >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                </svg>
+                              </button>
+                            </div>
                           </div>
                         ))
                       )}
@@ -527,6 +716,195 @@ function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = t
               >
                 Continue to Consultation
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Edit Consultation Modal */}
+      {showEditModal && consultationToEdit && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.editModalContent}>
+            <div className={styles.editModalHeader}>
+              <div className={styles.editIcon}>📅</div>
+              <h3>Edit Follow-up Date</h3>
+              <button onClick={cancelEdit} className={styles.closeButton}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            
+            <div className={styles.modalBody}>
+              <div className={styles.editMessage}>
+                <p>Update the follow-up consultation date for:</p>
+              </div>
+              
+              <div className={styles.editPDLInfo}>
+                <strong>
+                  {consultationToEdit.hr_info ? 
+                    `${consultationToEdit.hr_info.last_name}, ${consultationToEdit.hr_info.first_name}` :
+                    `PDL ID: ${consultationToEdit.hr_info_id}`
+                  }
+                </strong>
+                {consultationToEdit.hr_info?.alias_nickname && (
+                  <span className={styles.editPDLAlias}>AKA: {consultationToEdit.hr_info.alias_nickname}</span>
+                )}
+              </div>
+
+              <div className={styles.datePickerSection}>
+                <label className={styles.datePickerLabel}>New Follow-up Date:</label>
+                <div className={styles.dateSelectionGrid}>
+                  <div className={styles.dateSelectGroup}>
+                    <label>Month</label>
+                    <select
+                      className={styles.dateSelect}
+                      value={editMonth}
+                      onChange={handleEditMonthChange}
+                    >
+                      <option value="">Month</option>
+                      <option value="01">January</option>
+                      <option value="02">February</option>
+                      <option value="03">March</option>
+                      <option value="04">April</option>
+                      <option value="05">May</option>
+                      <option value="06">June</option>
+                      <option value="07">July</option>
+                      <option value="08">August</option>
+                      <option value="09">September</option>
+                      <option value="10">October</option>
+                      <option value="11">November</option>
+                      <option value="12">December</option>
+                    </select>
+                  </div>
+                  <div className={styles.dateSelectGroup}>
+                    <label>Day</label>
+                    <select
+                      className={styles.dateSelect}
+                      value={editDay}
+                      onChange={handleEditDayChange}
+                      disabled={!editMonth}
+                    >
+                      <option value="">Day</option>
+                      {Array.from({ length: getDaysInMonth(editMonth, editYear) }, (_, i) => (
+                        <option key={i + 1} value={String(i + 1).padStart(2, '0')}>{i + 1}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className={styles.dateSelectGroup}>
+                    <label>Year</label>
+                    <select
+                      className={styles.dateSelect}
+                      value={editYear}
+                      onChange={handleEditYearChange}
+                    >
+                      <option value="">Year</option>
+                      {Array.from({ length: 10 }, (_, i) => {
+                        const year = new Date().getFullYear() + i;
+                        return <option key={year} value={year}>{year}</option>;
+                      })}
+                    </select>
+                  </div>
+                </div>
+                {editDate && (
+                  <div className={styles.selectedDatePreview}>
+                    Selected: {new Date(editDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                  </div>
+                )}
+                {editDateError && (
+                  <div className={styles.editDateError}>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12 9v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    <span>{editDateError}</span>
+                  </div>
+                )}
+              </div>
+              
+              <div className={styles.editActions}>
+                <button 
+                  onClick={cancelEdit} 
+                  className={styles.cancelEditButton}
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={confirmEdit} 
+                  className={styles.confirmEditButton}
+                  disabled={!editMonth || !editDay || !editYear}
+                >
+                  Update Date
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {showDeleteModal && consultationToDelete && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.deleteModalContent}>
+            <div className={styles.deleteModalHeader}>
+              <div className={styles.deleteWarningIcon}>⚠️</div>
+              <h3>Delete Consultation</h3>
+              <button onClick={cancelDelete} className={styles.closeButton}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            
+            <div className={styles.modalBody}>
+              <div className={styles.deleteMessage}>
+                <p>Are you sure you want to delete this follow-up consultation?</p>
+              </div>
+              
+              <div className={styles.deleteDetailsCard}>
+                <div className={styles.deleteDetailItem}>
+                  <label>PDL Name:</label>
+                  <span>
+                    {consultationToDelete.hr_info ? 
+                      `${consultationToDelete.hr_info.last_name}, ${consultationToDelete.hr_info.first_name}` :
+                      `PDL ID: ${consultationToDelete.hr_info_id}`
+                    }
+                  </span>
+                </div>
+                {consultationToDelete.hr_info?.alias_nickname && (
+                  <div className={styles.deleteDetailItem}>
+                    <label>AKA:</label>
+                    <span>{consultationToDelete.hr_info.alias_nickname}</span>
+                  </div>
+                )}
+                <div className={styles.deleteDetailItem}>
+                  <label>Follow-up Date:</label>
+                  <span>{new Date(consultationToDelete.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                </div>
+              </div>
+              
+              <div className={styles.deleteWarningMessage}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 9v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                <span>This action cannot be undone.</span>
+              </div>
+              
+              <div className={styles.deleteActions}>
+                <button 
+                  onClick={cancelDelete} 
+                  className={styles.cancelDeleteButton}
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={confirmDelete} 
+                  className={styles.confirmDeleteButton}
+                >
+                  Delete Consultation
+                </button>
+              </div>
             </div>
           </div>
         </div>

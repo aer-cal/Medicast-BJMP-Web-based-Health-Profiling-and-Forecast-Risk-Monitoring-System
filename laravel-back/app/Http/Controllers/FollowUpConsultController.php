@@ -85,7 +85,7 @@ class FollowUpConsultController extends Controller
 
         $validator = Validator::make($request->all(), [
             'hr_info_id' => 'sometimes|required|integer|exists:hr_info,id',
-            'date' => 'sometimes|required|date|after:today',
+            'date' => 'sometimes|required|date|after_or_equal:today',
             'nod_md' => 'nullable|integer'
         ]);
 

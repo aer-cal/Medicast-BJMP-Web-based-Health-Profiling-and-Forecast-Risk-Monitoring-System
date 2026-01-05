@@ -960,7 +960,7 @@ function PdlConsultationSearch() {
                     }}
                   >
                     <option value="">Year</option>
-                    {Array.from({ length: 2025 - 1900 + 1 }, (_, i) => 2025 - i).map(year => (
+                    {Array.from({ length: new Date().getFullYear() - 1900 + 1 }, (_, i) => new Date().getFullYear() - i).map(year => (
                       <option key={year} value={year}>{year}</option>
                     ))}
                   </select>
@@ -1033,7 +1033,7 @@ function PdlConsultationSearch() {
                       }
                       if (parts[2] && parts[2].length === 4) {
                         const y = parseInt(parts[2]);
-                        if (y <= 2025) {
+                        if (y <= new Date().getFullYear()) {
                           if (dateRangeMode === 'range') {
                             if (isStartDateModal) setStartModalYear(String(y));
                             else setEndModalYear(String(y));
@@ -1108,8 +1108,9 @@ function PdlConsultationSearch() {
                       setModalError(`Invalid day for selected month (max ${maxDays})`);
                       return;
                     }
-                    if (y > 2025) {
-                      setModalError('Year cannot be greater than 2025');
+                    const currentYear = new Date().getFullYear();
+                    if (y > currentYear) {
+                      setModalError(`Year cannot be greater than ${currentYear}`);
                       return;
                     }
                     const formattedMonth = modalMonth.padStart(2, '0');
@@ -1137,8 +1138,9 @@ function PdlConsultationSearch() {
                         setModalError(`Invalid day for selected month (max ${maxDays})`);
                         return;
                       }
-                      if (y > 2025) {
-                        setModalError('Year cannot be greater than 2025');
+                      const currentYear = new Date().getFullYear();
+                      if (y > currentYear) {
+                        setModalError(`Year cannot be greater than ${currentYear}`);
                         return;
                       }
                       const formattedMonth = startModalMonth.padStart(2, '0');
@@ -1175,8 +1177,9 @@ function PdlConsultationSearch() {
                         setModalError(`Invalid day for selected month (max ${maxDays})`);
                         return;
                       }
-                      if (y > 2025) {
-                        setModalError('Year cannot be greater than 2025');
+                      const currentYear = new Date().getFullYear();
+                      if (y > currentYear) {
+                        setModalError(`Year cannot be greater than ${currentYear}`);
                         return;
                       }
                       const formattedMonth = endModalMonth.padStart(2, '0');

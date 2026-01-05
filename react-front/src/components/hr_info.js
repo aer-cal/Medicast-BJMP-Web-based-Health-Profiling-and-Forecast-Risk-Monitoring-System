@@ -452,11 +452,17 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
 
   // Set default values for Name of Jail and Origin Lock-up if empty
   React.useEffect(() => {
-    if (!values.nameOfJail || !values.originLockup) {
+    const updates = {};
+    if (values.nameOfJail === undefined || values.nameOfJail === '') {
+      updates.nameOfJail = 'Santa Cruz District Jail';
+    }
+    if (values.originLockup === undefined || values.originLockup === '') {
+      updates.originLockup = 'Santa Cruz MPS';
+    }
+    if (Object.keys(updates).length > 0) {
       onChange && onChange({
         ...values,
-        nameOfJail: values.nameOfJail || 'Santa Cruz District Jail',
-        originLockup: values.originLockup || 'Santa Cruz MPS'
+        ...updates
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1011,11 +1017,11 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                     </div>
                     <div className={styles.inputGroup}>
                       <label className={styles.compactLabel}>Name of Jail</label>
-                      <input type="text" name="nameOfJail" value={values.nameOfJail || 'Santa Cruz District Jail'} onChange={handleChange} className={styles.compactInput} />
+                      <input type="text" name="nameOfJail" value={values.nameOfJail ?? ''} onChange={handleChange} className={styles.compactInput} />
                     </div>
                     <div className={styles.inputGroup}>
                       <label className={styles.compactLabel}>Origin Lock-up</label>
-                      <input type="text" name="originLockup" value={values.originLockup || 'Santa Cruz MPS'} onChange={handleChange} className={styles.compactInput} />
+                      <input type="text" name="originLockup" value={values.originLockup ?? ''} onChange={handleChange} className={styles.compactInput} />
                     </div>
                     <div className={styles.inputGroup}>
                       <label className={styles.compactLabel}>PhilHealth No.</label>

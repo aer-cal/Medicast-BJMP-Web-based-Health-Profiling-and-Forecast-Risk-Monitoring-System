@@ -126,7 +126,12 @@ function HRWizard() {
   });
 
   // Track active section within hr_info (PDL Information has 2 internal sections)
-  const [activeSection, setActiveSection] = useState(1);
+  // Load from localStorage to persist section on refresh
+  const [activeSection, setActiveSection] = useState(() => {
+    if (isEditMode || isCopyMode) return 1; // Always start from section 1 in edit or copy mode
+    const savedSection = localStorage.getItem('hr-active-section');
+    return savedSection ? parseInt(savedSection, 10) : 1;
+  });
 
   // Load form state from localStorage or default empty state
   const [formState, setFormState] = useState(() => {
@@ -185,17 +190,72 @@ function HRWizard() {
       if (savedFormState) {
         try {
           const parsedData = JSON.parse(savedFormState);
-          // Check if there's any meaningful data in any section
-          const hasData = Object.values(parsedData).some(section => {
-            if (Array.isArray(section)) return section.length > 0;
-            if (typeof section === 'object' && section !== null) {
-              return Object.values(section).some(value => {
-                if (Array.isArray(value)) return value.length > 0;
-                return value && value.toString().trim() !== '';
+          
+          // Log to debug
+          console.log('Checking saved form data:', parsedData);
+          
+          // Default values to ignore when checking for meaningful data
+          const defaultValues = {
+            'name_of_jail': 'BJMP CAR Regional Office (Baguio City)',
+            'origin_lock_up': 'BJMP CAR Regional Office (Baguio City)',
+            'nameOfJail': 'Santa Cruz District Jail',
+            'originLockup': 'Santa Cruz MPS'
+          };
+          
+          // Fields to ignore (auto-populated by AI or system)
+          const fieldsToIgnore = ['recommendation'];
+          
+          // Helper function to check if a value has meaningful data
+          const hasMeaningfulData = (value, key = '') => {
+            // Skip fields in ignore list
+            if (fieldsToIgnore.includes(key)) {
+              return false;
+            }
+            
+            // Skip default values
+            if (defaultValues[key] && value === defaultValues[key]) {
+              return false;
+            }
+            
+            // Check arrays - must have at least one non-empty element
+            if (Array.isArray(value)) {
+              return value.some(item => {
+                if (typeof item === 'string') return item.trim() !== '';
+                if (typeof item === 'number') return item !== 0;
+                if (typeof item === 'boolean') return false; // Ignore boolean values in arrays
+                if (typeof item === 'object' && item !== null) {
+                  return Object.entries(item).some(([k, v]) => hasMeaningfulData(v, k));
+                }
+                return false;
               });
+            }
+            
+            // Check objects (recursively)
+            if (typeof value === 'object' && value !== null) {
+              return Object.entries(value).some(([k, v]) => hasMeaningfulData(v, k));
+            }
+            
+            // Check primitive values
+            if (typeof value === 'string') return value.trim() !== '';
+            if (typeof value === 'number') return value !== 0;
+            if (typeof value === 'boolean') return false; // Checkboxes/radios default to false, not meaningful
+            
+            return false;
+          };
+          
+          // Check if there's any meaningful data in any section
+          const hasData = Object.entries(parsedData).some(([sectionKey, section]) => {
+            if (typeof section === 'object' && section !== null) {
+              const result = hasMeaningfulData(section);
+              if (result) {
+                console.log(`Found meaningful data in section: ${sectionKey}`, section);
+              }
+              return result;
             }
             return false;
           });
+          
+          console.log('Has meaningful data:', hasData);
           
           if (hasData) {
             // Show notification that data was restored
@@ -555,11 +615,16 @@ function HRWizard() {
     if (!isEditMode && !isCopyMode) {
       localStorage.setItem('hr-current-step', step.toString());
     }
-    // Reset activeSection to 1 when navigating to step 0
-    if (step === 0) {
-      setActiveSection(1);
-    }
+    // Note: We don't reset activeSection here to allow proper back button navigation
+    // The activeSection is managed by handleBack and handleNext functions
   }, [step, isEditMode, isCopyMode]);
+
+  // Save active section to localStorage whenever it changes (except in edit or copy mode)
+  useEffect(() => {
+    if (!isEditMode && !isCopyMode) {
+      localStorage.setItem('hr-active-section', activeSection.toString());
+    }
+  }, [activeSection, isEditMode, isCopyMode]);
 
   // Auto-save notification state
   const [showAutoSaveIndicator, setShowAutoSaveIndicator] = useState(false);
@@ -622,14 +687,11 @@ function HRWizard() {
       const newStep = step - 1;
       setStep(newStep);
       // Set to last section based on the step
-      if (newStep === 3) {
-        // Substance Use History has 3 sections
-        setActiveSection(3);
-      } else if (newStep === 0 || newStep === 1 || newStep === 2 || newStep === 4 || newStep === 5) {
-        // PDL Info, Medical History, Psychiatric History, Physical Exam, TB Screening have 2 sections
-        setActiveSection(2);
+      // Only step 0 (PDL Information) has 2 sections
+      if (newStep === 0) {
+        setActiveSection(2); // PDL Information has section 1 (Personal Info) and section 2 (Commitment & Contact Info)
       } else {
-        setActiveSection(1);
+        setActiveSection(1); // All other steps start at section 1
       }
     }
   };
@@ -826,27 +888,33 @@ function HRWizard() {
     
     switch (sectionKey) {
       case 'basic':
-        // Required fields for PDL Information
+        // Required fields for PDL Information (excluding optional fields: middleName, aka, philHealthNo, contactPerson, relationship, contactAddress, contactPhone, photoUrl)
+        // Region, Province, Municipality are conditionally required (only if country is Philippines)
         const basicFields = [
-          'surname', 'firstName', 'middleName', 'aka', 'sex', 'civilStatus', 
-          'educationalAttainment', 'dateOfBirth', 'municipality', 'province', 
-          'region', 'country', 'dateOfCommitment', 'nameOfJail', 'originLockup', 
-          'philHealthNo', 'case', 'caseNo', 'contactPerson', 'relationship', 
-          'contactAddress', 'contactPhone', 'photoUrl'
+          'surname', 'firstName', 'sex', 'civilStatus', 
+          'educationalAttainment', 'dateOfBirth', 'country', 
+          'dateOfCommitment', 'nameOfJail', 'originLockup', 
+          'case', 'caseNo'
         ];
+        
+        // Add location fields only if country is Philippines
+        if (data.country === 'Philippines') {
+          basicFields.push('municipality', 'province', 'region');
+        }
+        
         totalFields = basicFields.length;
         completedFields = basicFields.filter(field => data[field]?.toString().trim()).length;
         break;
         
       case 'assessment':
         // Medical History - focus on key required fields
-        const assessmentFields = ['presentHealthCondition', 'bloodType'];
+        const assessmentFields = ['presentHealthCondition'];
         totalFields = assessmentFields.length;
         completedFields = assessmentFields.filter(field => data[field]?.toString().trim()).length;
         
         // Add bonus for optional fields filled
         const optionalFields = [
-          'pediatricHistory', 'majorAdultIllnesses', 'majorSurgeries', 'seriousInjuries',
+          'bloodType', 'pediatricHistory', 'majorAdultIllnesses', 'majorSurgeries', 'seriousInjuries',
           'limitations', 'medicationsHistory', 'transfusionHistory', 
           'mentalEmotionalProblems', 'allergies', 'otherFamilyHistory'
         ];
@@ -859,57 +927,29 @@ function HRWizard() {
         return Math.min(100, (requiredPercent + optionalPercent) * 100);
         
       case 'psychiatric':
-        // Count required Yes/No fields and their dependent fields
-        let psychiatricTotal = 3; // Base required fields
-        let psychiatricCompleted = 0;
+        // Only 4 base Yes/No fields are required, all dependent fields are optional
+        const psychiatricFields = ['consultationWithPsychiatrist', 'confinementInPsychiatricFacility', 'arvTreatment'];
         
-        if (data.consultationWithPsychiatrist?.trim()) {
-          psychiatricCompleted++;
-          if (data.consultationWithPsychiatrist === 'Yes') {
-            psychiatricTotal += 2; // consultationWhen, consultationWhere
-            if (data.consultationWhen?.trim()) psychiatricCompleted++;
-            if (data.consultationWhere?.trim()) psychiatricCompleted++;
-          }
-        }
-        
-        if (data.confinementInPsychiatricFacility?.trim()) {
-          psychiatricCompleted++;
-          if (data.confinementInPsychiatricFacility === 'Yes') {
-            psychiatricTotal += 3; // confinementWhen, diagnosis, medicationTaken
-            if (data.confinementWhen?.trim()) psychiatricCompleted++;
-            if (data.diagnosis?.trim()) psychiatricCompleted++;
-            if (data.medicationTaken?.trim()) psychiatricCompleted++;
-          }
-        }
-        
-        if (data.arvTreatment?.trim()) {
-          psychiatricCompleted++;
-          if (data.arvTreatment === 'Yes') {
-            psychiatricTotal += 2; // arvTreatmentFrom, arvTreatmentPlace
-            if (data.arvTreatmentFrom?.trim()) psychiatricCompleted++;
-            if (data.arvTreatmentPlace?.trim()) psychiatricCompleted++;
-          }
-        }
-        
-        // Handle OB-GYN section (conditional based on sex)
+        // Add OB/GYNE applicable only for female PDLs
         const currentSex = formState.basic?.sex;
         if (currentSex === 'F') {
-          psychiatricTotal += 1; // obGyneApplicable
-          if (data.obGyneApplicable?.trim()) {
-            psychiatricCompleted++;
-            if (data.obGyneApplicable === 'Yes') {
-              psychiatricTotal += 3; // lmp, gravida, parity, vaccines
-              if (data.lmp?.trim()) psychiatricCompleted++;
-              if (data.gravida?.trim()) psychiatricCompleted++;
-              if (data.parity?.trim()) psychiatricCompleted++;
-              if (data.vaccines?.trim()) psychiatricCompleted++;
-            }
-          }
+          psychiatricFields.push('obGyneApplicable');
         }
         
-        totalFields = psychiatricTotal;
-        completedFields = psychiatricCompleted;
-        break;
+        totalFields = psychiatricFields.length;
+        completedFields = psychiatricFields.filter(field => data[field]?.toString().trim()).length;
+        
+        // Add bonus for optional fields filled
+        const psychiatricOptionalFields = [
+          'consultationWhen', 'consultationWhere', 'confinementWhen', 'diagnosis', 'medicationTaken',
+          'arvTreatmentFrom', 'arvTreatmentPlace', 'lmp', 'gravida', 'parity', 'vaccines'
+        ];
+        const psychiatricOptionalCompleted = psychiatricOptionalFields.filter(field => data[field]?.toString().trim()).length;
+        
+        // Weight: required fields 70%, optional fields 30%
+        const psychiatricRequiredPercent = (completedFields / totalFields) * 0.7;
+        const psychiatricOptionalPercent = (psychiatricOptionalCompleted / psychiatricOptionalFields.length) * 0.3;
+        return Math.min(100, (psychiatricRequiredPercent + psychiatricOptionalPercent) * 100);
         
       case 'drugs':
         // Count required Yes/No fields and their dependent fields
@@ -958,7 +998,7 @@ function HRWizard() {
         break;
         
       case 'physical':
-        // Vitals (7 fields) + Findings (9 required + 1 optional) + Detailed findings (1)
+        // Vitals (7 fields) + Findings (9 required). "Other significant findings" and "Detailed Findings" are optional
         const vitalsFields = ['temperature', 'bp', 'hr', 'rr', 'height', 'weight', 'bmi'];
         const vitalsCompleted = vitalsFields.filter(field => 
           data.vitals?.[field]?.toString().trim()
@@ -970,11 +1010,18 @@ function HRWizard() {
             finding.value !== null && finding.value !== undefined
           ).length : 0;
         
-        const detailedFindingsCompleted = data.detailedFindings?.trim() ? 1 : 0;
+        totalFields = vitalsFields.length + 9; // 7 vitals + 9 findings
+        completedFields = vitalsCompleted + findingsCompleted;
         
-        totalFields = vitalsFields.length + 9 + 1; // 7 vitals + 9 findings + 1 detailed
-        completedFields = vitalsCompleted + findingsCompleted + detailedFindingsCompleted;
-        break;
+        // Add bonus for optional fields filled
+        const physicalOptionalFields = [];
+        if (data.detailedFindings?.trim()) physicalOptionalFields.push(1);
+        if (data.findings?.[9]?.value) physicalOptionalFields.push(1);
+        
+        // Weight: required fields 85%, optional fields 15%
+        const physicalRequiredPercent = (completedFields / totalFields) * 0.85;
+        const physicalOptionalPercent = (physicalOptionalFields.length / 2) * 0.15;
+        return Math.min(100, (physicalRequiredPercent + physicalOptionalPercent) * 100);
         
       case 'tb':
         // Checklist items (9 required)
@@ -1072,69 +1119,52 @@ function HRWizard() {
     
     switch (sectionKey) {
       case 'basic':
-        // PDL Information - ALL fields required
+        // PDL Information - ALL fields required except: middleName, aka, philHealthNo, contactPerson, relationship, contactAddress, contactPhone, photoUrl
         if (!data.surname?.trim()) missing.push({ field: 'Surname' });
         if (!data.firstName?.trim()) missing.push({ field: 'First Name' });
-        if (!data.middleName?.trim()) missing.push({ field: 'Middle Name' });
-        if (!data.aka?.trim()) missing.push({ field: 'AKA' });
+        // middleName is optional
+        // aka is optional
         if (!data.sex?.trim()) missing.push({ field: 'Sex' });
         if (!data.civilStatus?.trim()) missing.push({ field: 'Civil Status' });
         if (!data.educationalAttainment?.trim()) missing.push({ field: 'Educational Attainment' });
         if (!data.dateOfBirth) missing.push({ field: 'Date of Birth' });
-        if (!data.municipality?.trim()) missing.push({ field: 'Municipality/City' });
-        if (!data.province?.trim()) missing.push({ field: 'Province' });
-        if (!data.region?.trim()) missing.push({ field: 'Region' });
+        
+        // Region, Province, and Municipality are only required if country is Philippines
+        if (data.country?.trim() === 'Philippines') {
+          if (!data.municipality?.trim()) missing.push({ field: 'Municipality/City' });
+          if (!data.province?.trim()) missing.push({ field: 'Province' });
+          if (!data.region?.trim()) missing.push({ field: 'Region' });
+        }
+        
         if (!data.country?.trim()) missing.push({ field: 'Country' });
         if (!data.dateOfCommitment) missing.push({ field: 'Date of Commitment' });
         if (!data.nameOfJail?.trim()) missing.push({ field: 'Name of Jail' });
         if (!data.originLockup?.trim()) missing.push({ field: 'Origin Lock-up' });
-        if (!data.philHealthNo?.trim()) missing.push({ field: 'PhilHealth No.' });
+        // philHealthNo is optional
         if (!data.case?.trim()) missing.push({ field: 'Case' });
         if (!data.caseNo?.trim()) missing.push({ field: 'Case No.' });
-        if (!data.contactPerson?.trim()) missing.push({ field: 'Name of Contact Person' });
-        if (!data.relationship?.trim()) missing.push({ field: 'Relationship' });
-        if (!data.contactAddress?.trim()) missing.push({ field: 'Address of Contact Person' });
-        if (!data.contactPhone?.trim()) missing.push({ field: 'Phone / Email' });
-        if (!data.photoUrl?.trim()) missing.push({ field: 'Photo of PDL' });
+        // contactPerson is optional
+        // relationship is optional
+        // contactAddress is optional
+        // contactPhone is optional
+        // photoUrl is optional
         break;
         
       case 'assessment':
-        // Medical History - Only Present Health Condition and Blood Type are required
+        // Medical History - Only Present Health Condition is required
         if (!data.presentHealthCondition?.trim()) missing.push({ field: 'Present Health Condition' });
-        if (!data.bloodType?.trim()) missing.push({ field: 'Blood Type' });
         break;
         
       case 'psychiatric':
-        // Psychiatric History - Only Yes/No selections are required, related fields only if Yes is selected
+        // Psychiatric History - Only 4 base Yes/No fields are required, all dependent fields are optional
         if (!data.consultationWithPsychiatrist?.trim()) missing.push({ field: 'Consultation with Psychiatrist' });
-        if (data.consultationWithPsychiatrist === 'Yes') {
-          if (!data.consultationWhen?.trim()) missing.push({ field: 'Consultation When' });
-          if (!data.consultationWhere?.trim()) missing.push({ field: 'Consultation Where' });
-        }
-        
         if (!data.confinementInPsychiatricFacility?.trim()) missing.push({ field: 'Confinement in Psychiatric Facility' });
-        if (data.confinementInPsychiatricFacility === 'Yes') {
-          if (!data.confinementWhen?.trim()) missing.push({ field: 'Confinement When' });
-          if (!data.diagnosis?.trim()) missing.push({ field: 'Diagnosis' });
-          if (!data.medicationTaken?.trim()) missing.push({ field: 'Medication Taken' });
-        }
-        
         if (!data.arvTreatment?.trim()) missing.push({ field: 'ARV Treatment' });
-        if (data.arvTreatment === 'Yes') {
-          if (!data.arvTreatmentFrom?.trim()) missing.push({ field: 'ARV Treatment From' });
-          if (!data.arvTreatmentPlace?.trim()) missing.push({ field: 'ARV Treatment Place' });
-        }
         
-        // OB/GYNE fields are only required for female PDLs
+        // OB/GYNE applicable is only required for female PDLs
         const pdlSex = formState.basic?.sex;
         if (pdlSex === 'F') {
           if (!data.obGyneApplicable?.trim()) missing.push({ field: 'OB/GYNE Applicable' });
-          if (data.obGyneApplicable === 'Yes') {
-            if (!data.lmp?.trim()) missing.push({ field: 'LMP (Last Menstrual Period)' });
-            if (!data.gravida?.trim()) missing.push({ field: 'Gravida' });
-            if (!data.parity?.trim()) missing.push({ field: 'Parity' });
-            if (!data.vaccines?.trim()) missing.push({ field: 'Vaccines' });
-          }
         }
         break;
         
@@ -1169,7 +1199,7 @@ function HRWizard() {
         break;
         
       case 'physical':
-        // Physical Examination - ALL fields required except "Other significant findings"
+        // Physical Examination - Vitals and first 9 findings required, "Other significant findings" and "Detailed Findings" are optional
         if (!data.vitals?.temperature) missing.push({ field: 'Temperature' });
         if (!data.vitals?.bp?.trim()) missing.push({ field: 'Blood Pressure' });
         if (!data.vitals?.hr) missing.push({ field: 'Heart Rate' });
@@ -1188,7 +1218,7 @@ function HRWizard() {
             }
           });
         }
-        if (!data.detailedFindings?.trim()) missing.push({ field: 'Detailed Findings' });
+        // Detailed Findings is now optional
         break;
         
       case 'tb':
@@ -1300,7 +1330,7 @@ function HRWizard() {
   const mapHrInfoFields = (data) => {
     // Extract file path from photo URL if it contains the full URL
     const extractPhotoPath = (photoUrl) => {
-      if (!photoUrl) return null;
+      if (!photoUrl) return '';
       
       // If it's already a relative path (starts with pdl_photos/), return as is
       if (photoUrl.startsWith('pdl_photos/')) {
@@ -1329,8 +1359,8 @@ function HRWizard() {
     return {
       last_name: data.surname,
       first_name: data.firstName,
-      middle_name: data.middleName,
-      alias_nickname: data.aka,
+      middle_name: data.middleName || '',
+      alias_nickname: data.aka || '',
       photo_of_pdl: extractPhotoPath(data.photoUrl),
       sex: data.sex,
       civil_status: data.civilStatus,
@@ -1344,14 +1374,14 @@ function HRWizard() {
       date_of_commitment: data.dateOfCommitment,
       name_of_jail: data.nameOfJail,
       origin_lock_up: data.originLockup,
-      philhealth_no: data.philHealthNo,
+      philhealth_no: data.philHealthNo || '',
       case_: data.case,
       case_no: data.caseNo,
-      name_of_contact_person: data.contactPerson,
-      relationship: data.relationship,
-      add_of_contact_person: data.contactAddress,
-      phone_email: data.contactPhone,
-      final_remarks: data.finalRemarks,
+      name_of_contact_person: data.contactPerson || '',
+      relationship: data.relationship || '',
+      add_of_contact_person: data.contactAddress || '',
+      phone_email: data.contactPhone || '',
+      final_remarks: data.finalRemarks || '',
     };
   };
 
@@ -1784,8 +1814,12 @@ function HRWizard() {
   // Confirm clear form data
   const confirmClearFormData = () => {
     // Reset form state with proper structure to ensure all fields are cleared
+    // but keep default values for Name of Jail and Origin Lock-up
     const emptyState = {
-      basic: {},
+      basic: {
+        nameOfJail: 'Santa Cruz District Jail',
+        originLockup: 'Santa Cruz MPS'
+      },
       assessment: {},
       psychiatric: {},
       drugs: {},

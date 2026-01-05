@@ -202,7 +202,7 @@ function PdlHealthRecordSearch() {
       localStorage.setItem('theme', currentTheme);
     }
     
-    navigate('/login_superuser', { replace: true });
+    navigate('/login-superuser', { replace: true });
   };
 
   const toggleDarkMode = () => {

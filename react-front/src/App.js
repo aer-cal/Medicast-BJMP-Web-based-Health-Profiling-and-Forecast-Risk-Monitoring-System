@@ -441,7 +441,7 @@ function FrontPage() {
             {loading ? (
               // Skeleton loaders for KPI cards
               <>
-                {[1, 2, 3, 4, 5].map((index) => (
+                {[1, 2, 3, 4, 5, 6].map((index) => (
                   <div key={index} className="skeleton-kpi-card">
                     <div className="skeleton-kpi-header">
                       <div className="skeleton-icon"></div>

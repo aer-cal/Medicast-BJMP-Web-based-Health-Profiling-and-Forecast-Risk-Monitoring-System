@@ -2412,21 +2412,6 @@
   display: none;
 }
 
-.progressBarContainer .progressFill::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(90deg, 
-    transparent, 
-    rgba(255, 255, 255, 0.2), 
-    transparent
-  );
-  animation: progressShimmer 2s ease-in-out infinite;
-}
-
 @keyframes pulse {
   0%, 100% { 
     transform: translateY(-50%) scale(1);
@@ -2436,11 +2421,6 @@
     transform: translateY(-50%) scale(1.3);
     opacity: 0.7;
   }
-}
-
-@keyframes progressShimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
 }
 
 .progressSteps {
@@ -3793,6 +3773,11 @@
 .hrWizardContainer.lightMode .dateTextInput {
   background: white;
   border-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.hrWizardContainer.lightMode .dateSelect option {
+  background: white;
   color: #1e293b;
 }
 

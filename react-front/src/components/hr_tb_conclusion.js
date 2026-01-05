@@ -48,10 +48,8 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
           const result = await aiEngine.predict(formState);
           setAiRecommendation(result);
           
-          // Auto-set recommendation if not manually selected yet
-          if (!recommendation || recommendation === '') {
-            handleRecommendation(result.recommendation);
-          }
+          // AI will show recommendation but not auto-select it
+          // User must manually select the radio button
         } catch (error) {
           console.error('AI prediction error:', error);
         } finally {

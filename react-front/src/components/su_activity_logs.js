@@ -1004,7 +1004,6 @@ function SuActivityLogs() {
                         <th>Nurse Name</th>
                         <th>PDL Name</th>
                         <th>Time Ago</th>
-                        <th>View</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1038,15 +1037,6 @@ function SuActivityLogs() {
                             </td>
                             <td className={styles.pdlName}>{pdlName}</td>
                             <td className={styles.timeAgo}>{formatTimestamp(log.timestamp)}</td>
-                            <td className={styles.viewCell}>
-                              <button className={styles.viewBtn} title="View Details">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" strokeWidth="2"/>
-                                  <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
-                                </svg>
-                                <span>View</span>
-                              </button>
-                            </td>
                           </tr>
                         );
                       })}

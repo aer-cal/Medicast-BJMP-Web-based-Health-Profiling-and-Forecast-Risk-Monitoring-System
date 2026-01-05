@@ -32,6 +32,15 @@ function FinalRemarks() {
     middleName: '',
     akaNickname: ''
   });
+  
+  // Date picker modal states
+  const [isDateModalOpen, setIsDateModalOpen] = useState(false);
+  const [modalMonth, setModalMonth] = useState('');
+  const [modalDay, setModalDay] = useState('');
+  const [modalYear, setModalYear] = useState('');
+  const [modalTextDate, setModalTextDate] = useState('');
+  const [modalError, setModalError] = useState('');
+  const [remarksDate, setRemarksDate] = useState('');
 
   // Helper function to calculate age from date of birth
   const calculateAge = (dateOfBirth) => {
@@ -50,6 +59,19 @@ function FinalRemarks() {
     }
     
     return age >= 0 ? age : 'N/A';
+  };
+
+  // Helper function for date validation
+  const getDaysInMonth = (month, year) => {
+    if (!month || !year) return 31;
+    const monthNum = parseInt(month);
+    if (monthNum === 2) {
+      const yearNum = parseInt(year);
+      const isLeapYear = (yearNum % 4 === 0 && yearNum % 100 !== 0) || (yearNum % 400 === 0);
+      return isLeapYear ? 29 : 28;
+    }
+    if ([4, 6, 9, 11].includes(monthNum)) return 30;
+    return 31;
   };
 
   // Filtering & Pagination
@@ -302,6 +324,28 @@ function FinalRemarks() {
       ? record.final_remarks.charAt(0).toUpperCase() + record.final_remarks.slice(1).toLowerCase()
       : '';
     setSelectedRemarks(currentRemarks);
+    // Use existing final_remarks_date if available, otherwise use today's date
+    if (record.final_remarks_date) {
+      // Format the existing date to YYYY-MM-DD
+      const existingDate = new Date(record.final_remarks_date);
+      const year = existingDate.getFullYear();
+      const month = String(existingDate.getMonth() + 1).padStart(2, '0');
+      const day = String(existingDate.getDate()).padStart(2, '0');
+      setRemarksDate(`${year}-${month}-${day}`);
+    } else {
+      // Set default date to today
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = String(today.getMonth() + 1).padStart(2, '0');
+      const day = String(today.getDate()).padStart(2, '0');
+      setRemarksDate(`${year}-${month}-${day}`);
+    }
+    // Reset date picker modal states
+    setModalMonth('');
+    setModalDay('');
+    setModalYear('');
+    setModalTextDate('');
+    setModalError('');
     setShowRemarksModal(true);
   };
 
@@ -329,6 +373,7 @@ function FinalRemarks() {
         },
         body: JSON.stringify({
           final_remarks: selectedRemarks,
+          final_remarks_date: remarksDate,
           archive_previous: selectedRecord.final_remarks || null,
           unassign_cell: true
         }),
@@ -360,6 +405,12 @@ function FinalRemarks() {
     setShowRemarksModal(false);
     setSelectedRecord(null);
     setSelectedRemarks('');
+    setRemarksDate('');
+    setModalMonth('');
+    setModalDay('');
+    setModalYear('');
+    setModalTextDate('');
+    setModalError('');
   };
 
   return (
@@ -862,7 +913,15 @@ function FinalRemarks() {
                         </div>
                         <div className={styles.detailItem}>
                           <span className={styles.detailLabel}>Date:</span>
-                          <span className={styles.detailValue}>{new Date().toLocaleDateString()}</span>
+                          <input
+                            type="text"
+                            value={remarksDate ? new Date(remarksDate).toLocaleDateString() : ''}
+                            onClick={() => setIsDateModalOpen(true)}
+                            readOnly
+                            className={styles.cellSelect}
+                            placeholder="Select date..."
+                            style={{ cursor: 'pointer', width: '100%' }}
+                          />
                         </div>
                       </div>
                     </div>
@@ -939,6 +998,260 @@ function FinalRemarks() {
             <button className={styles.errorBtn} onClick={() => setShowErrorModal(false)}>
               Close
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* Date Picker Modal */}
+      {isDateModalOpen && (
+        <div className={styles.modalOverlay} onClick={() => {
+          setIsDateModalOpen(false);
+          setModalError('');
+        }}>
+          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '500px' }}>
+            <div className={styles.modalHeader}>
+              <h3>📅 Select Date</h3>
+              <button 
+                className={styles.modalCloseBtn}
+                onClick={() => {
+                  setIsDateModalOpen(false);
+                  setModalError('');
+                }}
+              >
+                ×
+              </button>
+            </div>
+            
+            <div className={styles.modalBody}>
+              <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem' }}>
+                <div style={{ flex: 1 }}>
+                  <label style={{ display: 'block', marginBottom: '0.5rem', color: '#94a3b8', fontSize: '0.875rem', fontWeight: '600' }}>MONTH</label>
+                  <select 
+                    className={styles.cellSelect}
+                    value={modalMonth}
+                    onChange={(e) => {
+                      setModalMonth(e.target.value);
+                      setModalError('');
+                      if (e.target.value && modalDay && modalYear) {
+                        const m = e.target.value.padStart(2, '0');
+                        const d = modalDay.padStart(2, '0');
+                        setModalTextDate(`${m}/${d}/${modalYear}`);
+                      }
+                      if (modalDay && modalYear) {
+                        const maxDays = getDaysInMonth(e.target.value, modalYear);
+                        if (parseInt(modalDay) > maxDays) {
+                          setModalDay(String(maxDays));
+                          const m = e.target.value.padStart(2, '0');
+                          setModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${modalYear}`);
+                        }
+                      }
+                    }}
+                  >
+                    <option value="">Month</option>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                  </select>
+                </div>
+
+                <div style={{ flex: 1 }}>
+                  <label style={{ display: 'block', marginBottom: '0.5rem', color: '#94a3b8', fontSize: '0.875rem', fontWeight: '600' }}>DAY</label>
+                  <select 
+                    className={styles.cellSelect}
+                    value={modalDay}
+                    onChange={(e) => {
+                      setModalDay(e.target.value);
+                      setModalError('');
+                      if (modalMonth && e.target.value && modalYear) {
+                        const m = modalMonth.padStart(2, '0');
+                        const d = e.target.value.padStart(2, '0');
+                        setModalTextDate(`${m}/${d}/${modalYear}`);
+                      }
+                    }}
+                    disabled={!modalMonth}
+                  >
+                    <option value="">Day</option>
+                    {Array.from({ length: getDaysInMonth(modalMonth, modalYear) }, (_, i) => i + 1).map(day => (
+                      <option key={day} value={day}>{day}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div style={{ flex: 1 }}>
+                  <label style={{ display: 'block', marginBottom: '0.5rem', color: '#94a3b8', fontSize: '0.875rem', fontWeight: '600' }}>YEAR</label>
+                  <select 
+                    className={styles.cellSelect}
+                    value={modalYear}
+                    onChange={(e) => {
+                      setModalYear(e.target.value);
+                      setModalError('');
+                      if (modalMonth && modalDay && e.target.value) {
+                        const m = modalMonth.padStart(2, '0');
+                        const d = modalDay.padStart(2, '0');
+                        setModalTextDate(`${m}/${d}/${e.target.value}`);
+                      }
+                      if (modalMonth && modalDay) {
+                        const maxDays = getDaysInMonth(modalMonth, e.target.value);
+                        if (parseInt(modalDay) > maxDays) {
+                          setModalDay(String(maxDays));
+                          const m = modalMonth.padStart(2, '0');
+                          setModalTextDate(`${m}/${String(maxDays).padStart(2, '0')}/${e.target.value}`);
+                        }
+                      }
+                    }}
+                  >
+                    <option value="">Year</option>
+                    {Array.from({ length: new Date().getFullYear() - 1900 + 1 }, (_, i) => new Date().getFullYear() - i).map(year => (
+                      <option key={year} value={year}>{year}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div style={{ marginBottom: '1rem' }}>
+                <label style={{ display: 'block', marginBottom: '0.5rem', color: '#94a3b8', fontSize: '0.875rem', fontWeight: '600' }}>TYPE DATE (MM/DD/YYYY)</label>
+                <input
+                  type="text"
+                  className={styles.cellSelect}
+                  placeholder="mm/dd/yyyy"
+                  value={modalTextDate}
+                  onChange={(e) => {
+                    let val = e.target.value;
+                    if (val.length < modalTextDate.length) {
+                      setModalTextDate(val);
+                      setModalError('');
+                      return;
+                    }
+                    val = val.replace(/\D/g, '');
+                    if (val.length >= 2) {
+                      val = val.slice(0, 2) + '/' + val.slice(2);
+                    }
+                    if (val.length >= 5) {
+                      val = val.slice(0, 5) + '/' + val.slice(5);
+                    }
+                    if (val.length > 10) {
+                      val = val.slice(0, 10);
+                    }
+                    setModalTextDate(val);
+                    setModalError('');
+                    const parts = val.split('/');
+                    if (parts[0] && parts[0].length === 2) {
+                      const m = parseInt(parts[0]);
+                      if (m >= 1 && m <= 12) {
+                        setModalMonth(String(m));
+                      }
+                    }
+                    if (parts[1] && parts[1].length === 2) {
+                      const d = parseInt(parts[1]);
+                      const maxDays = getDaysInMonth(parts[0], parts[2]);
+                      if (d >= 1 && d <= maxDays) {
+                        setModalDay(String(d));
+                      }
+                    }
+                    if (parts[2] && parts[2].length === 4) {
+                      const y = parseInt(parts[2]);
+                      const currentYear = new Date().getFullYear();
+                      if (y <= currentYear) {
+                        setModalYear(String(y));
+                      }
+                    }
+                  }}
+                  maxLength={10}
+                />
+              </div>
+
+              {modalError && (
+                <div style={{ 
+                  padding: '0.75rem 1rem',
+                  background: 'rgba(239, 68, 68, 0.1)',
+                  border: '1px solid rgba(239, 68, 68, 0.3)',
+                  borderRadius: '8px',
+                  color: '#ef4444',
+                  fontSize: '0.875rem',
+                  marginBottom: '1rem'
+                }}>
+                  ⚠️ {modalError}
+                </div>
+              )}
+
+              <div style={{ 
+                padding: '0.75rem 1rem',
+                background: 'rgba(59, 130, 246, 0.1)',
+                border: '1px solid rgba(59, 130, 246, 0.3)',
+                borderRadius: '8px',
+                color: '#60a5fa',
+                fontSize: '0.875rem'
+              }}>
+                ℹ️ Select from dropdowns or type the date directly
+              </div>
+            </div>
+
+            <div className={styles.modalFooter}>
+              <button 
+                className={styles.cancelBtn}
+                onClick={() => {
+                  setIsDateModalOpen(false);
+                  setModalMonth('');
+                  setModalDay('');
+                  setModalYear('');
+                  setModalTextDate('');
+                  setModalError('');
+                }}
+              >
+                Cancel
+              </button>
+              <button 
+                className={styles.assignBtn}
+                onClick={() => {
+                  if (!modalMonth || !modalDay || !modalYear) {
+                    setModalError('Please select month, day, and year');
+                    return;
+                  }
+                  const m = parseInt(modalMonth);
+                  const d = parseInt(modalDay);
+                  const y = parseInt(modalYear);
+                  if (m < 1 || m > 12) {
+                    setModalError('Invalid month');
+                    return;
+                  }
+                  const maxDays = getDaysInMonth(modalMonth, modalYear);
+                  if (d < 1 || d > maxDays) {
+                    setModalError(`Invalid day for selected month (max ${maxDays})`);
+                    return;
+                  }
+                  const currentYear = new Date().getFullYear();
+                  if (y > currentYear) {
+                    setModalError(`Year cannot be greater than ${currentYear}`);
+                    return;
+                  }
+                  // Check if the selected date is in the future
+                  const selectedDate = new Date(y, m - 1, d);
+                  const today = new Date();
+                  today.setHours(0, 0, 0, 0);
+                  if (selectedDate > today) {
+                    setModalError('Cannot select a future date');
+                    return;
+                  }
+                  const formattedMonth = modalMonth.padStart(2, '0');
+                  const formattedDay = modalDay.padStart(2, '0');
+                  const isoDate = `${modalYear}-${formattedMonth}-${formattedDay}`;
+                  setRemarksDate(isoDate);
+                  setIsDateModalOpen(false);
+                  setModalError('');
+                }}
+              >
+                Apply
+              </button>
+            </div>
           </div>
         </div>
       )}
