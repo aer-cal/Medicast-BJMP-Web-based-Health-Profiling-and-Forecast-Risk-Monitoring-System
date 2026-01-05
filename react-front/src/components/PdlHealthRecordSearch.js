@@ -3883,31 +3883,266 @@ function PdlHealthRecordSearch() {
                           Health Record Form - Back
                         </h3>
 
-                        {/* Back Form Image Display */}
-                        <div style={{ 
-                          display: 'flex',
-                          justifyContent: 'center',
-                          alignItems: 'center',
-                          padding: '2rem',
-                          backgroundColor: 'rgba(51, 65, 85, 0.3)',
-                          borderRadius: '12px',
-                          minHeight: '500px'
-                        }}>
-                          <img 
-                            src="/back.jpg" 
-                            alt="Health Record Form - Back" 
-                            style={{ 
-                              width: '100%',
-                              height: 'auto',
-                              objectFit: 'contain',
-                              borderRadius: '8px',
-                              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
-                            }}
-                            onError={(e) => {
-                              e.target.style.display = 'none';
-                              e.target.parentElement.innerHTML = '<div style="color: #ef4444; text-align: center; font-size: 1rem;"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; margin-bottom: 1rem;"><path d="M12 9V11M12 15H12.01M5.07183 19H18.9282C20.4678 19 21.4301 17.3333 20.6603 16L13.7321 4C12.9623 2.66667 11.0377 2.66667 10.2679 4L3.33975 16C2.56995 17.3333 3.53223 19 5.07183 19Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg><br/>Back form image not found<br/><small style="color: #94a3b8;">Please ensure back.jpg exists in the public folder</small></div>';
-                            }}
-                          />
+                        {/* Back Form Content */}
+                        <div style={{ padding: '20px', backgroundColor: '#fff', color: '#000' }}>
+                          {/* Form No. */}
+                          <div style={{ textAlign: 'right', marginBottom: '10px' }}>
+                            <strong style={{ fontSize: '14px' }}>Form No. _________</strong>
+                          </div>
+
+                          {/* B. PHYSICAL EXAMINATION ON ARRIVAL */}
+                          <table style={{ 
+                            width: '100%', 
+                            borderCollapse: 'collapse',
+                            border: '1px solid #000',
+                            fontSize: '11px',
+                            marginTop: '10px'
+                          }}>
+                            <tbody>
+                              {/* Header Row */}
+                              <tr>
+                                <td colSpan="8" style={{ 
+                                  border: '1px solid #000',
+                                  padding: '8px 10px',
+                                  backgroundColor: '#fff'
+                                }}>
+                                  <strong style={{ fontSize: '13px' }}>B. PHYSICAL EXAMINATION ON ARRIVAL</strong>
+                                </td>
+                              </tr>
+
+                              {/* Vital Signs Row */}
+                              <tr>
+                                <td colSpan="8" style={{ 
+                                  border: '1px solid #000',
+                                  padding: '10px'
+                                }}>
+                                  <div style={{ display: 'flex', gap: '15px', alignItems: 'center', flexWrap: 'wrap' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                      <strong>T:</strong>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '50px', display: 'inline-block' }}></span>
+                                      <span>°C</span>
+                                    </div>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                      <strong>BP:</strong>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '70px', display: 'inline-block' }}></span>
+                                      <span>mm/Hg</span>
+                                    </div>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                      <strong>HR:</strong>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '60px', display: 'inline-block' }}></span>
+                                      <span>bpm</span>
+                                    </div>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                      <strong>RR:</strong>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '50px', display: 'inline-block' }}></span>
+                                      <span>cpm</span>
+                                    </div>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                      <strong>Height:</strong>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '50px', display: 'inline-block' }}></span>
+                                      <span>m</span>
+                                    </div>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                      <strong>Weight:</strong>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '50px', display: 'inline-block' }}></span>
+                                      <span>kg</span>
+                                    </div>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                      <strong>BMI:</strong>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '60px', display: 'inline-block' }}></span>
+                                      <span>kg/m²</span>
+                                    </div>
+                                  </div>
+                                </td>
+                              </tr>
+
+                              {/* Main Content Row with 2 columns */}
+                              <tr>
+                                {/* Left Column - Examination Items */}
+                                <td colSpan="4" style={{ 
+                                  border: '1px solid #000',
+                                  padding: '10px',
+                                  verticalAlign: 'top'
+                                }}>
+                                  {/* Yes/No Header */}
+                                  <div style={{ display: 'flex', marginBottom: '10px' }}>
+                                    <div style={{ flex: 1 }}></div>
+                                    <div style={{ display: 'flex', gap: '25px', minWidth: '80px', justifyContent: 'center' }}>
+                                      <div style={{ textAlign: 'center', fontSize: '11px' }}>
+                                        <strong>Yes</strong>
+                                      </div>
+                                      <div style={{ textAlign: 'center', fontSize: '11px' }}>
+                                        <strong>No</strong>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  {/* Examination items list */}
+                                  <div>
+                                    {/* Item 1 */}
+                                    <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                      <div style={{ flex: 1 }}>
+                                        <strong>1. General appearance</strong> <em style={{ fontSize: '10px' }}>(upright with coordinated movement, no signs of distress)</em>
+                                      </div>
+                                      <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                      </div>
+                                    </div>
+
+                                    {/* Item 2 */}
+                                    <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                      <div style={{ flex: 1 }}>
+                                        <strong>2. Head, eyes, ears, nose and throat</strong> <em style={{ fontSize: '10px' }}>(Normocephalic, pink palpebral conjunctiva, white and clear sclera, PERLA, no nasal/aural discharges, no tonsillo-pharyngeal congestion)</em>
+                                      </div>
+                                      <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                      </div>
+                                    </div>
+
+                                    {/* Item 3 */}
+                                    <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                      <div style={{ flex: 1 }}>
+                                        <strong>3. Neck</strong> <em style={{ fontSize: '10px' }}>(no lymph nodes palpable)</em>
+                                      </div>
+                                      <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                      </div>
+                                    </div>
+
+                                    {/* Item 4 */}
+                                    <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                      <div style={{ flex: 1 }}>
+                                        <strong>4. Chest/lungs</strong> <em style={{ fontSize: '10px' }}>(symmetrical chest and lung expansion, clear both sounds)</em>
+                                      </div>
+                                      <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                      </div>
+                                    </div>
+
+                                    {/* Item 5 */}
+                                    <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                      <div style={{ flex: 1 }}>
+                                        <strong>5. Heart</strong> <em style={{ fontSize: '10px' }}>(regular rhythm, no abnormal heart sounds)</em>
+                                      </div>
+                                      <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                      </div>
+                                    </div>
+
+                                    {/* Item 6 */}
+                                    <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                      <div style={{ flex: 1 }}>
+                                        <strong>6. Abdomen</strong> <em style={{ fontSize: '10px' }}>(flat, soft, no masses, normal bowel sounds)</em>
+                                      </div>
+                                      <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                      </div>
+                                    </div>
+
+                                    {/* Item 7 */}
+                                    <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                      <div style={{ flex: 1 }}>
+                                        <strong>7. Genito-urinary</strong> <em style={{ fontSize: '10px' }}>(no lesions, no urethral discharges, no palpable hernia)</em>
+                                      </div>
+                                      <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                      </div>
+                                    </div>
+
+                                    {/* Item 8 */}
+                                    <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                      <div style={{ flex: 1 }}>
+                                        <strong>8. Musculo-skeletal</strong> <em style={{ fontSize: '10px' }}>(no gross deformities, no limitation of movement)</em>
+                                      </div>
+                                      <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                      </div>
+                                    </div>
+
+                                    {/* Item 9 */}
+                                    <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                      <div style={{ flex: 1 }}>
+                                        <strong>9. Extremities</strong> <em style={{ fontSize: '10px' }}>(no swelling/deformity, no weakness, good capillary refill, strong pulses, normal flexes)</em>
+                                      </div>
+                                      <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                        <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                        </label>
+                                      </div>
+                                    </div>
+
+                                    {/* Item 10 */}
+                                    <div style={{ display: 'flex', marginBottom: '0' }}>
+                                      <div style={{ flex: 1 }}>
+                                        <strong>10. Other significant findings</strong> <em style={{ fontSize: '10px' }}>(specify)</em>
+                                        <span style={{ borderBottom: '1px solid #000', display: 'inline-block', minWidth: '200px' }}></span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </td>
+
+                                {/* Right Column - Detailed findings */}
+                                <td colSpan="4" style={{ 
+                                  border: '1px solid #000',
+                                  padding: '10px',
+                                  verticalAlign: 'top',
+                                  minHeight: '300px'
+                                }}>
+                                  <div style={{ 
+                                    border: '1px solid #000',
+                                    padding: '10px',
+                                    minHeight: '350px',
+                                    position: 'relative'
+                                  }}>
+                                    <strong style={{ display: 'block', marginBottom: '10px' }}>Detailed findings</strong>
+                                  </div>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
                         </div>
                       </div>
 
