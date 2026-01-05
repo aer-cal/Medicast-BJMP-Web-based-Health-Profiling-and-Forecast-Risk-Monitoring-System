@@ -1777,12 +1777,17 @@ function HRWizard() {
         // 8. Submit/Update Body Markings
         if (formState.tb_conclusion.bodyMarks) {
           try {
+            console.log('Saving body markings:', formState.tb_conclusion.bodyMarks);
+            console.log('HR Info ID:', hr_info_id);
             await bodyMarkingService.saveBulk(hr_info_id, formState.tb_conclusion.bodyMarks);
             console.log('Body markings saved successfully');
           } catch (error) {
             console.error('Error saving body markings:', error);
+            console.error('Error details:', error.message);
             // Don't fail the entire submission if body markings fail
           }
+        } else {
+          console.log('No body markings to save');
         }
       }
 

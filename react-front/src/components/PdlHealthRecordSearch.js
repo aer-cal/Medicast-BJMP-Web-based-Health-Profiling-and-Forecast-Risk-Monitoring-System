@@ -4515,136 +4515,280 @@ function PdlHealthRecordSearch() {
                                   verticalAlign: 'top',
                                   width: '50%'
                                 }}>
-                                  {/* Body Diagrams */}
-                                  {/* Debug: Show body markings count */}
-                                  {console.log('Rendering back form - Body markings:', bodyMarkings)}
-                                  <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginBottom: '15px' }}>
-                                    {/* Front Body with Markings */}
-                                    <div style={{ 
-                                      width: '150px', 
-                                      height: '300px', 
-                                      border: '1px solid #000',
-                                      position: 'relative',
-                                      overflow: 'hidden'
-                                    }}>
-                                      <img 
-                                        src="/front_body.png" 
-                                        alt="Front View" 
-                                        style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                                      />
-                                      {/* Body Markings Overlay - Front */}
-                                      {bodyMarkings.front.map((mark, index) => {
-                                        // Count how many marks of the same type appear before this one
-                                        const markTypeCount = bodyMarkings.front
-                                          .slice(0, index)
-                                          .filter(m => m.mark_type === mark.mark_type).length + 1;
-                                        
-                                        // Use same colors as TB Conclusion
-                                        const getMarkColor = (type) => {
-                                          const colors = {
-                                            tattoo: '#FF0000',
-                                            piercing: '#0000FF',
-                                            scar: '#800080',
-                                            burn: '#FFA500',
-                                            bruise: '#4B0082',
-                                            wound: '#8B0000'
-                                          };
-                                          return colors[type] || '#FF0000';
-                                        };
-                                        
-                                        return (
-                                          <div
-                                            key={index}
-                                            style={{
-                                              position: 'absolute',
-                                              left: `${mark.position_x}%`,
-                                              top: `${mark.position_y}%`,
-                                              width: '12px',
-                                              height: '12px',
-                                              borderRadius: '50%',
-                                              backgroundColor: getMarkColor(mark.mark_type),
-                                              border: '1px solid white',
-                                              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.3)',
-                                              display: 'flex',
-                                              alignItems: 'center',
-                                              justifyContent: 'center',
-                                              fontSize: '7px',
-                                              fontWeight: 'bold',
-                                              color: 'white',
-                                              cursor: 'default',
-                                              transform: 'translate(-50%, -50%)',
-                                              zIndex: 2
+                                  {/* Body Diagrams with Markings */}
+                                  <div style={{ display: 'flex', gap: '15px', marginBottom: '15px' }}>
+                                    {/* Front Body Column */}
+                                    <div style={{ flex: 1 }}>
+                                      <div style={{ 
+                                        textAlign: 'center',
+                                        fontSize: '11px',
+                                        fontWeight: 'bold',
+                                        marginBottom: '5px'
+                                      }}>Front</div>
+                                      <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+                                        <div style={{ 
+                                          border: '1px solid #000',
+                                          position: 'relative',
+                                          backgroundColor: '#fff',
+                                          display: 'inline-block',
+                                          lineHeight: 0,
+                                          flexShrink: 0
+                                        }}>
+                                          <img 
+                                            src="/front_body.png" 
+                                            alt="Front View" 
+                                            style={{ 
+                                              width: '120px',
+                                              height: 'auto',
+                                              display: 'block'
                                             }}
-                                            title={`${mark.mark_type.charAt(0).toUpperCase() + mark.mark_type.slice(1)}: ${mark.description || 'N/A'}`}
-                                          >
-                                            {markTypeCount > 1 && markTypeCount}
-                                          </div>
-                                        );
-                                      })}
+                                          />
+                                          {/* Body Markings Overlay - Front */}
+                                          {bodyMarkings.front.map((mark, index) => {
+                                            const markTypeCount = bodyMarkings.front
+                                              .slice(0, index)
+                                              .filter(m => m.mark_type === mark.mark_type).length + 1;
+                                            
+                                            const getMarkColor = (type) => {
+                                              const colors = {
+                                                tattoo: '#FF0000',
+                                                piercing: '#0000FF',
+                                                scar: '#800080',
+                                                burn: '#FFA500',
+                                                bruise: '#4B0082',
+                                                wound: '#8B0000'
+                                              };
+                                              return colors[type] || '#FF0000';
+                                            };
+                                            
+                                            return (
+                                              <div
+                                                key={index}
+                                                style={{
+                                                  position: 'absolute',
+                                                  left: `${mark.position_x}%`,
+                                                  top: `${mark.position_y}%`,
+                                                  width: '14px',
+                                                  height: '14px',
+                                                  borderRadius: '50%',
+                                                  backgroundColor: getMarkColor(mark.mark_type),
+                                                  border: '2px solid white',
+                                                  boxShadow: '0 1px 3px rgba(0, 0, 0, 0.5)',
+                                                  display: 'flex',
+                                                  alignItems: 'center',
+                                                  justifyContent: 'center',
+                                                  fontSize: '8px',
+                                                  fontWeight: 'bold',
+                                                  color: 'white',
+                                                  transform: 'translate(-50%, -50%)',
+                                                  zIndex: 2
+                                                }}
+                                                title={`${mark.mark_type.charAt(0).toUpperCase() + mark.mark_type.slice(1)} ${markTypeCount}: ${mark.description || 'N/A'}`}
+                                              >
+                                                {markTypeCount}
+                                              </div>
+                                            );
+                                          })}
+                                        </div>
+                                        {/* Front Marks List */}
+                                        <div style={{ flex: 1, fontSize: '9px', minWidth: 0 }}>
+                                          {bodyMarkings.front.length === 0 ? (
+                                            <div style={{ textAlign: 'center', color: '#666', fontStyle: 'italic' }}>
+                                              No markings
+                                            </div>
+                                          ) : (
+                                            bodyMarkings.front.map((mark, index) => {
+                                              const markTypeCount = bodyMarkings.front
+                                                .slice(0, index)
+                                                .filter(m => m.mark_type === mark.mark_type).length + 1;
+                                              
+                                              const getMarkColor = (type) => {
+                                                const colors = {
+                                                  tattoo: '#FF0000',
+                                                  piercing: '#0000FF',
+                                                  scar: '#800080',
+                                                  burn: '#FFA500',
+                                                  bruise: '#4B0082',
+                                                  wound: '#8B0000'
+                                                };
+                                                return colors[type] || '#FF0000';
+                                              };
+                                              
+                                              return (
+                                                <div 
+                                                  key={index}
+                                                  style={{
+                                                    padding: '4px',
+                                                    marginBottom: '3px',
+                                                    backgroundColor: '#f5f5f5',
+                                                    borderRadius: '3px',
+                                                    border: '1px solid #ddd',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    gap: '5px'
+                                                  }}
+                                                >
+                                                  <span style={{
+                                                    display: 'inline-block',
+                                                    width: '8px',
+                                                    height: '8px',
+                                                    borderRadius: '50%',
+                                                    backgroundColor: getMarkColor(mark.mark_type),
+                                                    flexShrink: 0
+                                                  }}></span>
+                                                  <div style={{ flex: 1, overflow: 'hidden' }}>
+                                                    <div style={{ fontWeight: 'bold' }}>
+                                                      {mark.mark_type.charAt(0).toUpperCase() + mark.mark_type.slice(1)} {markTypeCount}
+                                                    </div>
+                                                    {mark.description && (
+                                                      <div style={{ color: '#555', fontSize: '8px', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                                                        {mark.description}
+                                                      </div>
+                                                    )}
+                                                  </div>
+                                                </div>
+                                              );
+                                            })
+                                          )}
+                                        </div>
+                                      </div>
                                     </div>
                                     
-                                    {/* Back Body with Markings */}
-                                    <div style={{ 
-                                      width: '150px', 
-                                      height: '300px', 
-                                      border: '1px solid #000',
-                                      position: 'relative',
-                                      overflow: 'hidden'
-                                    }}>
-                                      <img 
-                                        src="/back_body.png" 
-                                        alt="Back View" 
-                                        style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                                      />
-                                      {/* Body Markings Overlay - Back */}
-                                      {bodyMarkings.back.map((mark, index) => {
-                                        // Count how many marks of the same type appear before this one
-                                        const markTypeCount = bodyMarkings.back
-                                          .slice(0, index)
-                                          .filter(m => m.mark_type === mark.mark_type).length + 1;
-                                        
-                                        // Use same colors as TB Conclusion
-                                        const getMarkColor = (type) => {
-                                          const colors = {
-                                            tattoo: '#FF0000',
-                                            piercing: '#0000FF',
-                                            scar: '#800080',
-                                            burn: '#FFA500',
-                                            bruise: '#4B0082',
-                                            wound: '#8B0000'
-                                          };
-                                          return colors[type] || '#FF0000';
-                                        };
-                                        
-                                        return (
-                                          <div
-                                            key={index}
-                                            style={{
-                                              position: 'absolute',
-                                              left: `${mark.position_x}%`,
-                                              top: `${mark.position_y}%`,
-                                              width: '12px',
-                                              height: '12px',
-                                              borderRadius: '50%',
-                                              backgroundColor: getMarkColor(mark.mark_type),
-                                              border: '1px solid white',
-                                              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.3)',
-                                              display: 'flex',
-                                              alignItems: 'center',
-                                              justifyContent: 'center',
-                                              fontSize: '7px',
-                                              fontWeight: 'bold',
-                                              color: 'white',
-                                              cursor: 'default',
-                                              transform: 'translate(-50%, -50%)',
-                                              zIndex: 2
+                                    {/* Back Body Column */}
+                                    <div style={{ flex: 1 }}>
+                                      <div style={{ 
+                                        textAlign: 'center',
+                                        fontSize: '11px',
+                                        fontWeight: 'bold',
+                                        marginBottom: '5px'
+                                      }}>Back</div>
+                                      <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+                                        <div style={{ 
+                                          border: '1px solid #000',
+                                          position: 'relative',
+                                          backgroundColor: '#fff',
+                                          display: 'inline-block',
+                                          lineHeight: 0,
+                                          flexShrink: 0
+                                        }}>
+                                          <img 
+                                            src="/back_body.png" 
+                                            alt="Back View" 
+                                            style={{ 
+                                              width: '120px',
+                                              height: 'auto',
+                                              display: 'block'
                                             }}
-                                            title={`${mark.mark_type.charAt(0).toUpperCase() + mark.mark_type.slice(1)}: ${mark.description || 'N/A'}`}
-                                          >
-                                            {markTypeCount > 1 && markTypeCount}
-                                          </div>
-                                        );
-                                      })}
+                                          />
+                                          {/* Body Markings Overlay - Back */}
+                                          {bodyMarkings.back.map((mark, index) => {
+                                            const markTypeCount = bodyMarkings.back
+                                              .slice(0, index)
+                                              .filter(m => m.mark_type === mark.mark_type).length + 1;
+                                            
+                                            const getMarkColor = (type) => {
+                                              const colors = {
+                                                tattoo: '#FF0000',
+                                                piercing: '#0000FF',
+                                                scar: '#800080',
+                                                burn: '#FFA500',
+                                                bruise: '#4B0082',
+                                                wound: '#8B0000'
+                                              };
+                                              return colors[type] || '#FF0000';
+                                            };
+                                            
+                                            return (
+                                              <div
+                                                key={index}
+                                                style={{
+                                                  position: 'absolute',
+                                                  left: `${mark.position_x}%`,
+                                                  top: `${mark.position_y}%`,
+                                                  width: '14px',
+                                                  height: '14px',
+                                                  borderRadius: '50%',
+                                                  backgroundColor: getMarkColor(mark.mark_type),
+                                                  border: '2px solid white',
+                                                  boxShadow: '0 1px 3px rgba(0, 0, 0, 0.5)',
+                                                  display: 'flex',
+                                                  alignItems: 'center',
+                                                  justifyContent: 'center',
+                                                  fontSize: '8px',
+                                                  fontWeight: 'bold',
+                                                  color: 'white',
+                                                  transform: 'translate(-50%, -50%)',
+                                                  zIndex: 2
+                                                }}
+                                                title={`${mark.mark_type.charAt(0).toUpperCase() + mark.mark_type.slice(1)} ${markTypeCount}: ${mark.description || 'N/A'}`}
+                                              >
+                                                {markTypeCount}
+                                              </div>
+                                            );
+                                          })}
+                                        </div>
+                                        {/* Back Marks List */}
+                                        <div style={{ flex: 1, fontSize: '9px', minWidth: 0 }}>
+                                          {bodyMarkings.back.length === 0 ? (
+                                            <div style={{ textAlign: 'center', color: '#666', fontStyle: 'italic' }}>
+                                              No markings
+                                            </div>
+                                          ) : (
+                                            bodyMarkings.back.map((mark, index) => {
+                                              const markTypeCount = bodyMarkings.back
+                                                .slice(0, index)
+                                                .filter(m => m.mark_type === mark.mark_type).length + 1;
+                                              
+                                              const getMarkColor = (type) => {
+                                                const colors = {
+                                                  tattoo: '#FF0000',
+                                                  piercing: '#0000FF',
+                                                  scar: '#800080',
+                                                  burn: '#FFA500',
+                                                  bruise: '#4B0082',
+                                                  wound: '#8B0000'
+                                                };
+                                                return colors[type] || '#FF0000';
+                                              };
+                                              
+                                              return (
+                                                <div 
+                                                  key={index}
+                                                  style={{
+                                                    padding: '4px',
+                                                    marginBottom: '3px',
+                                                    backgroundColor: '#f5f5f5',
+                                                    borderRadius: '3px',
+                                                    border: '1px solid #ddd',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    gap: '5px'
+                                                  }}
+                                                >
+                                                  <span style={{
+                                                    display: 'inline-block',
+                                                    width: '8px',
+                                                    height: '8px',
+                                                    borderRadius: '50%',
+                                                    backgroundColor: getMarkColor(mark.mark_type),
+                                                    flexShrink: 0
+                                                  }}></span>
+                                                  <div style={{ flex: 1, overflow: 'hidden' }}>
+                                                    <div style={{ fontWeight: 'bold' }}>
+                                                      {mark.mark_type.charAt(0).toUpperCase() + mark.mark_type.slice(1)} {markTypeCount}
+                                                    </div>
+                                                    {mark.description && (
+                                                      <div style={{ color: '#555', fontSize: '8px', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
+                                                        {mark.description}
+                                                      </div>
+                                                    )}
+                                                  </div>
+                                                </div>
+                                              );
+                                            })
+                                          )}
+                                        </div>
+                                      </div>
                                     </div>
                                   </div>
 
