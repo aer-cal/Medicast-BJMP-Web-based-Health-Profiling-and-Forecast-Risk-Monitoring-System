@@ -57,7 +57,7 @@ class HrInfoController extends Controller
         return response()->json($hrInfos);
     }
     public function show($id) {
-        $hrInfo = HrInfo::with('cell')->findOrFail($id);
+        $hrInfo = HrInfo::with(['cell', 'nurseCreated', 'nurseUpdated'])->findOrFail($id);
         
         // Fetch related data
         $medicalHistory = HrAMedicalHistory::where('hr_info_id', $id)->first();

@@ -23,6 +23,17 @@ function PdlHealthRecordSearch() {
   const [sortColumn, setSortColumn] = useState(null);
   const [sortDirection, setSortDirection] = useState('asc'); // 'asc' or 'desc'
   
+  // Helper function to format date from YYYY-MM-DD to MM/DD/YYYY
+  const formatDate = (dateString) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return dateString; // Return original if invalid
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${month}/${day}/${year}`;
+  };
+  
   // Theme State
   const [isDarkMode, setIsDarkMode] = useState(() => {
     const savedTheme = localStorage.getItem('theme');
@@ -263,7 +274,7 @@ function PdlHealthRecordSearch() {
     setPendingTheme(null);
   };
 
-  const formatDate = (date) => {
+  const formatDateTime = (date) => {
     const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
     return date.toLocaleDateString('en-US', options);
   };
@@ -317,6 +328,7 @@ function PdlHealthRecordSearch() {
       // Fetch body markings
       try {
         const markings = await bodyMarkingService.getByHrInfoId(record.id);
+        console.log('Body markings fetched:', markings);
         setBodyMarkings(markings);
       } catch (markingError) {
         console.error('Error fetching body markings:', markingError);
@@ -1246,7 +1258,7 @@ function PdlHealthRecordSearch() {
         <div className={pdlSearchStyles.headerRight}>
           <div className={pdlSearchStyles.systemInfo}>
             <div className={pdlSearchStyles.systemTime}>{currentTime.toLocaleTimeString()}</div>
-            <div className={pdlSearchStyles.systemUser}>{formatDate(currentTime)}</div>
+            <div className={pdlSearchStyles.systemUser}>{formatDateTime(currentTime)}</div>
           </div>
           <div className={pdlSearchStyles.profileSection}>
             <div className={pdlSearchStyles.profileIcon} onClick={toggleDropdown}>
@@ -2745,7 +2757,36 @@ function PdlHealthRecordSearch() {
                   {/* Page 4 Content - Front Form */}
                   {currentPage === 4 && (
                     <>
-                      <div style={{ 
+                      <style>
+                        {`
+                          #front-form-container input[type="checkbox"] {
+                            width: 16px;
+                            height: 16px;
+                            cursor: default;
+                            appearance: none;
+                            -webkit-appearance: none;
+                            border: 2px solid #000;
+                            border-radius: 2px;
+                            position: relative;
+                            background-color: #fff;
+                          }
+                          #front-form-container input[type="checkbox"]:checked {
+                            background-color: #000;
+                            border-color: #000;
+                          }
+                          #front-form-container input[type="checkbox"]:checked::after {
+                            content: '✓';
+                            position: absolute;
+                            color: #fff;
+                            font-size: 14px;
+                            font-weight: bold;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%);
+                          }
+                        `}
+                      </style>
+                      <div id="front-form-container" style={{ 
                         maxWidth: '1100px', 
                         margin: '0 auto 1.5rem auto', 
                         background: '#ffffff', 
@@ -3043,19 +3084,27 @@ function PdlHealthRecordSearch() {
                                   <strong style={{ whiteSpace: 'nowrap', fontSize: '11px' }}>Place of birth:</strong>
                                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '8px', flex: 1 }}>
                                     <div style={{ textAlign: 'center' }}>
-                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}></div>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                        {selectedRecord?.pob_municipality || ''}
+                                      </div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>Municipality/City</div>
                                     </div>
                                     <div style={{ textAlign: 'center' }}>
-                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}></div>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                        {selectedRecord?.pob_province || ''}
+                                      </div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>Province</div>
                                     </div>
                                     <div style={{ textAlign: 'center' }}>
-                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}></div>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                        {selectedRecord?.pob_region || ''}
+                                      </div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>Region</div>
                                     </div>
                                     <div style={{ textAlign: 'center' }}>
-                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}></div>
+                                      <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>
+                                        {selectedRecord?.pob_country || ''}
+                                      </div>
                                       <div style={{ fontSize: '8px', color: '#666' }}>Country</div>
                                     </div>
                                   </div>
@@ -3133,7 +3182,7 @@ function PdlHealthRecordSearch() {
                                 padding: '8px 10px'
                               }}>
                                 <div>
-                                  <strong>Case:</strong>
+                                  <strong>Case:</strong> {selectedRecord?.case_ || ''}
                                 </div>
                               </td>
                               <td colSpan="4" style={{ 
@@ -3141,7 +3190,7 @@ function PdlHealthRecordSearch() {
                                 padding: '8px 10px'
                               }}>
                                 <div>
-                                  <strong>Case No:</strong>
+                                  <strong>Case No:</strong> {selectedRecord?.case_no || ''}
                                 </div>
                               </td>
                             </tr>
@@ -3153,7 +3202,7 @@ function PdlHealthRecordSearch() {
                                 padding: '8px 10px'
                               }}>
                                 <div>
-                                  <strong>Name of contact person:</strong>
+                                  <strong>Name of contact person:</strong> {selectedRecord?.name_of_contact_person || ''}
                                 </div>
                               </td>
                               <td colSpan="4" style={{ 
@@ -3161,7 +3210,7 @@ function PdlHealthRecordSearch() {
                                 padding: '8px 10px'
                               }}>
                                 <div>
-                                  <strong>Relationship:</strong>
+                                  <strong>Relationship:</strong> {selectedRecord?.relationship || ''}
                                 </div>
                               </td>
                             </tr>
@@ -3173,7 +3222,7 @@ function PdlHealthRecordSearch() {
                                 padding: '8px 10px'
                               }}>
                                 <div>
-                                  <strong>Address of contact person:</strong>
+                                  <strong>Address of contact person:</strong> {selectedRecord?.add_of_contact_person || ''}
                                 </div>
                               </td>
                               <td colSpan="4" style={{ 
@@ -3181,7 +3230,7 @@ function PdlHealthRecordSearch() {
                                 padding: '8px 10px'
                               }}>
                                 <div>
-                                  <strong>Phone / Email:</strong>
+                                  <strong>Phone / Email:</strong> {selectedRecord?.phone_email || ''}
                                 </div>
                               </td>
                             </tr>
@@ -3208,7 +3257,7 @@ function PdlHealthRecordSearch() {
                                 verticalAlign: 'top'
                               }}>
                                 <div style={{ marginBottom: '10px' }}>
-                                  <strong>Present Health Condition:</strong> _______________________________________________
+                                  <strong>Present Health Condition:</strong> {selectedRecord?.hr_a_medical_history?.present_health_condition || ''}
                                 </div>
                                 <div>
                                   <strong>PAST MEDICAL HISTORY</strong> <span style={{ fontSize: '10px', fontStyle: 'italic' }}>(Please enumerate/document as applicable):</span>
@@ -3220,7 +3269,7 @@ function PdlHealthRecordSearch() {
                                 verticalAlign: 'top'
                               }}>
                                 <div>
-                                  <strong>Blood type:</strong>
+                                  <strong>Blood type:</strong> {selectedRecord?.hr_a_medical_history?.blood_type || ''}
                                 </div>
                               </td>
                             </tr>
@@ -3234,7 +3283,7 @@ function PdlHealthRecordSearch() {
                                 minHeight: '45px'
                               }}>
                                 <div>
-                                  Pediatric History / Significant Childhood Illnesses
+                                  Pediatric History / Significant Childhood Illnesses: {selectedRecord?.hr_a_medical_history?.pediatric_history || ''}
                                 </div>
                               </td>
                               <td rowSpan="2" style={{ 
@@ -3243,7 +3292,7 @@ function PdlHealthRecordSearch() {
                                 verticalAlign: 'top'
                               }}>
                                 <div>
-                                  <strong>Allergies:</strong>
+                                  <strong>Allergies:</strong> {selectedRecord?.hr_a_medical_history?.allergies || ''}
                                 </div>
                               </td>
                             </tr>
@@ -3257,7 +3306,7 @@ function PdlHealthRecordSearch() {
                                 minHeight: '45px'
                               }}>
                                 <div>
-                                  Major Adult Illnesses
+                                  Major Adult Illnesses: {selectedRecord?.hr_a_medical_history?.major_adult_illnesses || ''}
                                 </div>
                               </td>
                             </tr>
@@ -3271,7 +3320,7 @@ function PdlHealthRecordSearch() {
                                 minHeight: '45px'
                               }}>
                                 <div>
-                                  Major Surgeries / Previous Hospitalization
+                                  Major Surgeries / Previous Hospitalization: {selectedRecord?.hr_a_medical_history?.major_surgeries || ''}
                                 </div>
                               </td>
                               <td rowSpan="6" style={{ 
@@ -3284,36 +3333,36 @@ function PdlHealthRecordSearch() {
                                 </div>
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_medical_history?.fm_hypertension === 1} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span style={{ fontSize: '11px' }}>Hypertension</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_medical_history?.fm_stroke === 1} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span style={{ fontSize: '11px' }}>Stroke</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_medical_history?.fm_heartAttack === 1} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span style={{ fontSize: '11px' }}>Heart attack</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_medical_history?.fm_diabetes === 1} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span style={{ fontSize: '11px' }}>Diabetes</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_medical_history?.fm_asthma === 1} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span style={{ fontSize: '11px' }}>Asthma</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_medical_history?.fm_kidneyDisease === 1} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span style={{ fontSize: '11px' }}>Kidney disease</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_medical_history?.fm_cancer === 1} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span style={{ fontSize: '11px' }}>Cancer</span>
                                   </label>
                                 </div>
                                 <div style={{ marginTop: '8px', fontSize: '11px' }}>
-                                  <strong>Others:</strong> ________________
+                                  <strong>Others:</strong> {selectedRecord?.hr_a_medical_history?.fm_others || ''}
                                 </div>
                               </td>
                             </tr>
@@ -3327,7 +3376,7 @@ function PdlHealthRecordSearch() {
                                 minHeight: '45px'
                               }}>
                                 <div>
-                                  Serious Physical Injuries
+                                  Serious Physical Injuries: {selectedRecord?.hr_a_medical_history?.serious_physical_injuries || ''}
                                 </div>
                               </td>
                             </tr>
@@ -3341,7 +3390,7 @@ function PdlHealthRecordSearch() {
                                 minHeight: '45px'
                               }}>
                                 <div>
-                                  Limitations in Range of Motion & Activities
+                                  Limitations in Range of Motion & Activities: {selectedRecord?.hr_a_medical_history?.limit_in_range_of_motion || ''}
                                 </div>
                               </td>
                             </tr>
@@ -3355,7 +3404,7 @@ function PdlHealthRecordSearch() {
                                 minHeight: '45px'
                               }}>
                                 <div>
-                                  Medications History
+                                  Medications History: {selectedRecord?.hr_a_medical_history?.medications_history || ''}
                                 </div>
                               </td>
                             </tr>
@@ -3369,7 +3418,7 @@ function PdlHealthRecordSearch() {
                                 minHeight: '45px'
                               }}>
                                 <div>
-                                  History of Transfusions / BT reactions
+                                  History of Transfusions / BT reactions: {selectedRecord?.hr_a_medical_history?.history_of_transfusions || ''}
                                 </div>
                               </td>
                             </tr>
@@ -3383,7 +3432,7 @@ function PdlHealthRecordSearch() {
                                 minHeight: '45px'
                               }}>
                                 <div>
-                                  Mental & Emotional Problems
+                                  Mental & Emotional Problems: {selectedRecord?.hr_a_medical_history?.mental_emotional_problems || ''}
                                 </div>
                               </td>
                             </tr>
@@ -3399,14 +3448,14 @@ function PdlHealthRecordSearch() {
                                   <strong>Past psychiatric history:</strong>
                                   <span>Consultation with Psychiatrist</span>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_psychiatric_history?.consulted_psychiatrist === 1 || selectedRecord?.hr_a_psychiatric_history?.consulted_psychiatrist === '1' || selectedRecord?.hr_a_psychiatric_history?.consulted_psychiatrist === 'Yes'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>Yes</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_psychiatric_history?.consulted_psychiatrist === 0 || selectedRecord?.hr_a_psychiatric_history?.consulted_psychiatrist === '0' || selectedRecord?.hr_a_psychiatric_history?.consulted_psychiatrist === 'No'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>No</span>
                                   </label>
-                                  <span style={{ marginLeft: '20px' }}>If yes, when? _______________</span>
+                                  <span style={{ marginLeft: '20px' }}>If yes, when? {selectedRecord?.hr_a_psychiatric_history?.consultation_date ? formatDate(selectedRecord.hr_a_psychiatric_history.consultation_date) : '_______________'}</span>
                                 </div>
                               </td>
                             </tr>
@@ -3421,15 +3470,15 @@ function PdlHealthRecordSearch() {
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                                   <strong>Confinement in a psychiatric facility:</strong>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_psychiatric_history?.confined === 1 || selectedRecord?.hr_a_psychiatric_history?.confined === '1' || selectedRecord?.hr_a_psychiatric_history?.confined === 'Yes'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>Yes</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_psychiatric_history?.confined === 0 || selectedRecord?.hr_a_psychiatric_history?.confined === '0' || selectedRecord?.hr_a_psychiatric_history?.confined === 'No'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>No</span>
                                   </label>
-                                  <span style={{ marginLeft: '20px' }}>If yes, when? ___________</span>
-                                  <span style={{ marginLeft: '10px' }}>Where? _______________</span>
+                                  <span style={{ marginLeft: '20px' }}>If yes, when? {selectedRecord?.hr_a_psychiatric_history?.confinement_date ? formatDate(selectedRecord.hr_a_psychiatric_history.confinement_date) : '___________'}</span>
+                                  <span style={{ marginLeft: '10px' }}>Where? {selectedRecord?.hr_a_psychiatric_history?.confinement_place || '_______________'}</span>
                                 </div>
                               </td>
                             </tr>
@@ -3443,9 +3492,9 @@ function PdlHealthRecordSearch() {
                               }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                                   <strong>Diagnosis:</strong>
-                                  <span>_______________________________________________</span>
+                                  <span>{selectedRecord?.hr_a_psychiatric_history?.diagnosis || '_______________________________________________'}</span>
                                   <strong style={{ marginLeft: '30px' }}>Medication taken:</strong>
-                                  <span>_______________________________________________</span>
+                                  <span>{selectedRecord?.hr_a_psychiatric_history?.medication || '_______________________________________________'}</span>
                                 </div>
                               </td>
                             </tr>
@@ -3460,23 +3509,16 @@ function PdlHealthRecordSearch() {
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                                   <strong>ARV treatment:</strong>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_psychiatric_history?.arv_treatment === 1 || selectedRecord?.hr_a_psychiatric_history?.arv_treatment === '1' || selectedRecord?.hr_a_psychiatric_history?.arv_treatment === 'Yes'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>Yes</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_psychiatric_history?.arv_treatment === 0 || selectedRecord?.hr_a_psychiatric_history?.arv_treatment === '0' || selectedRecord?.hr_a_psychiatric_history?.arv_treatment === 'No'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>No</span>
                                   </label>
-                                  <span style={{ marginLeft: '20px' }}>If yes, from (MM/DD/YY)</span>
-                                  <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
-                                    <span style={{ borderBottom: '1px solid #000', minWidth: '30px', textAlign: 'center' }}>____</span>
-                                    <span>/</span>
-                                    <span style={{ borderBottom: '1px solid #000', minWidth: '30px', textAlign: 'center' }}>____</span>
-                                    <span>/</span>
-                                    <span style={{ borderBottom: '1px solid #000', minWidth: '30px', textAlign: 'center' }}>____</span>
-                                  </div>
+                                  <span style={{ marginLeft: '20px' }}>If yes, from (MM/DD/YY) {selectedRecord?.hr_a_psychiatric_history?.arv_start ? formatDate(selectedRecord.hr_a_psychiatric_history.arv_start) : '____/____/____'}</span>
                                   <strong style={{ marginLeft: '15px' }}>Place:</strong>
-                                  <span>_______________________________________________</span>
+                                  <span>{selectedRecord?.hr_a_psychiatric_history?.arv_place || '_______________________________________________'}</span>
                                 </div>
                               </td>
                             </tr>
@@ -3490,12 +3532,20 @@ function PdlHealthRecordSearch() {
                               }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                                   <strong>OB/GYNE history:</strong>
-                                  <span>LMP (MM/DD/YY)</span>
-                                  <span style={{ borderBottom: '1px solid #000', minWidth: '150px', textAlign: 'center' }}>_______________</span>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_psychiatric_history?.obgyne === 1 || selectedRecord?.hr_a_psychiatric_history?.obgyne === '1' || selectedRecord?.hr_a_psychiatric_history?.obgyne === 'Yes'} disabled readOnly style={{ width: '14px', height: '14px' }} />
+                                    <span>Yes</span>
+                                  </label>
+                                  <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_psychiatric_history?.obgyne === 0 || selectedRecord?.hr_a_psychiatric_history?.obgyne === '0' || selectedRecord?.hr_a_psychiatric_history?.obgyne === 'No'} disabled readOnly style={{ width: '14px', height: '14px' }} />
+                                    <span>No</span>
+                                  </label>
+                                  <span style={{ marginLeft: '20px' }}>LMP (MM/DD/YY)</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '150px', textAlign: 'center' }}>{selectedRecord?.hr_a_psychiatric_history?.lmp ? formatDate(selectedRecord.hr_a_psychiatric_history.lmp) : '_______________'}</span>
                                   <span style={{ marginLeft: '10px' }}>G</span>
-                                  <span style={{ borderBottom: '1px solid #000', minWidth: '60px', textAlign: 'center' }}>______</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '60px', textAlign: 'center' }}>{selectedRecord?.hr_a_psychiatric_history?.g_gravida || '______'}</span>
                                   <span style={{ marginLeft: '5px' }}>P</span>
-                                  <span style={{ borderBottom: '1px solid #000', minWidth: '60px', textAlign: 'center' }}>______</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '60px', textAlign: 'center' }}>{selectedRecord?.hr_a_psychiatric_history?.p_para || '______'}</span>
                                 </div>
                               </td>
                             </tr>
@@ -3510,7 +3560,7 @@ function PdlHealthRecordSearch() {
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                                   <strong>Vaccines:</strong>
                                   <span style={{ fontSize: '10px', fontStyle: 'italic' }}>(if known)</span>
-                                  <span>_________________________________________________________________</span>
+                                  <span>{selectedRecord?.hr_a_psychiatric_history?.vaccines || '_________________________________________________________________'}</span>
                                 </div>
                               </td>
                             </tr>
@@ -3538,19 +3588,19 @@ function PdlHealthRecordSearch() {
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                                   <strong>Alcohol drinker:</strong>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_drugs_history?.alcohol_drinker === 1 || selectedRecord?.hr_a_drugs_history?.alcohol_drinker === '1' || selectedRecord?.hr_a_drugs_history?.alcohol_drinker === 'Yes'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>Yes</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_drugs_history?.alcohol_drinker === 0 || selectedRecord?.hr_a_drugs_history?.alcohol_drinker === '0' || selectedRecord?.hr_a_drugs_history?.alcohol_drinker === 'No'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>No</span>
                                   </label>
                                   <span style={{ marginLeft: '20px' }}>Age at onset:</span>
-                                  <span style={{ borderBottom: '1px solid #000', minWidth: '60px', textAlign: 'center' }}>______</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '60px', textAlign: 'center' }}>{selectedRecord?.hr_a_drugs_history?.alcohol_age_at_onset || '______'}</span>
                                   <span style={{ marginLeft: '20px' }}>Frequency of use per week:</span>
-                                  <span style={{ borderBottom: '1px solid #000', minWidth: '60px', textAlign: 'center' }}>______</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '60px', textAlign: 'center' }}>{selectedRecord?.hr_a_drugs_history?.use_per_week || '______'}</span>
                                   <span style={{ marginLeft: '20px' }}>Type of drinks containing alcohol:</span>
-                                  <span style={{ borderBottom: '1px solid #000', minWidth: '100px', textAlign: 'center' }}>________</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '100px', textAlign: 'center' }}>{selectedRecord?.hr_a_drugs_history?.type_of_drinks || '________'}</span>
                                 </div>
                               </td>
                             </tr>
@@ -3565,7 +3615,7 @@ function PdlHealthRecordSearch() {
                               }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                                   <strong>Approximate volume of alcohol consumed:</strong>
-                                  <span style={{ borderBottom: '1px solid #000', minWidth: '150px', textAlign: 'center' }}>_______________</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '150px', textAlign: 'center' }}>{selectedRecord?.hr_a_drugs_history?.volume_of_alcohol || '_______________'}</span>
                                   <span style={{ fontSize: '10px', fontStyle: 'italic' }}>(bottle, glass, shots, etc.)</span>
                                 </div>
                               </td>
@@ -3594,23 +3644,23 @@ function PdlHealthRecordSearch() {
                               }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_drugs_history?.smoking === 'Never smoked'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>Never smoked</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_drugs_history?.smoking === 'Current smoker'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>Current smoker</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_drugs_history?.smoking === 'Passive smoker'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>Passive smoker</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_drugs_history?.smoking === 'Stopped > a year'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>Stopped &gt; a year</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_drugs_history?.smoking === 'Stopped < a year'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>Stopped &lt; a year</span>
                                   </label>
                                 </div>
@@ -3627,9 +3677,9 @@ function PdlHealthRecordSearch() {
                               }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                                   <strong>Age at onset:</strong>
-                                  <span style={{ borderBottom: '1px solid #000', minWidth: '80px', textAlign: 'center' }}>________</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '80px', textAlign: 'center' }}>{selectedRecord?.hr_a_drugs_history?.smoking_age_at_onset || '________'}</span>
                                   <span style={{ marginLeft: '30px' }}>Number of cigarette sticks consumed in a day:</span>
-                                  <span style={{ borderBottom: '1px solid #000', minWidth: '100px', textAlign: 'center' }}>__________</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '100px', textAlign: 'center' }}>{selectedRecord?.hr_a_drugs_history?.cigarette_a_day || '__________'}</span>
                                 </div>
                               </td>
                             </tr>
@@ -3658,22 +3708,22 @@ function PdlHealthRecordSearch() {
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                                   <strong>Use of illicit drugs:</strong>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_drugs_history?.use_drugs === 1 || selectedRecord?.hr_a_drugs_history?.use_drugs === '1' || selectedRecord?.hr_a_drugs_history?.use_drugs === 'Yes'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>Yes</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_drugs_history?.use_drugs === 0 || selectedRecord?.hr_a_drugs_history?.use_drugs === '0' || selectedRecord?.hr_a_drugs_history?.use_drugs === 'No'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>No</span>
                                   </label>
                                   <span style={{ marginLeft: '20px' }}>Age of onset:</span>
-                                  <span style={{ borderBottom: '1px solid #000', minWidth: '80px', textAlign: 'center' }}>________</span>
+                                  <span style={{ borderBottom: '1px solid #000', minWidth: '80px', textAlign: 'center' }}>{selectedRecord?.hr_a_drugs_history?.drugs_age_at_onset || '________'}</span>
                                   <span style={{ marginLeft: '30px' }}>Injecting drugs for non-medical use:</span>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_drugs_history?.injecting_drugs === 1 || selectedRecord?.hr_a_drugs_history?.injecting_drugs === '1' || selectedRecord?.hr_a_drugs_history?.injecting_drugs === 'Yes'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>Yes</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_drugs_history?.injecting_drugs === 0 || selectedRecord?.hr_a_drugs_history?.injecting_drugs === '0' || selectedRecord?.hr_a_drugs_history?.injecting_drugs === 'No'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>No</span>
                                   </label>
                                 </div>
@@ -3690,11 +3740,11 @@ function PdlHealthRecordSearch() {
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                                   <strong>Uses more than one drug at a time:</strong>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_drugs_history?.use_more_than_one_drugs === 1 || selectedRecord?.hr_a_drugs_history?.use_more_than_one_drugs === '1' || selectedRecord?.hr_a_drugs_history?.use_more_than_one_drugs === 'Yes'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>Yes</span>
                                   </label>
                                   <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                    <input type="checkbox" disabled style={{ width: '14px', height: '14px' }} />
+                                    <input type="checkbox" checked={selectedRecord?.hr_a_drugs_history?.use_more_than_one_drugs === 0 || selectedRecord?.hr_a_drugs_history?.use_more_than_one_drugs === '0' || selectedRecord?.hr_a_drugs_history?.use_more_than_one_drugs === 'No'} disabled readOnly style={{ width: '14px', height: '14px' }} />
                                     <span>No</span>
                                   </label>
                                 </div>
@@ -3727,7 +3777,7 @@ function PdlHealthRecordSearch() {
                                         borderBottom: '1px solid #000',
                                         padding: '6px 10px',
                                         width: '25%'
-                                      }}></td>
+                                      }}>{selectedRecord?.hr_a_drugs_history?.primary_use || ''}</td>
                                       <td style={{ 
                                         borderTop: '1px solid #000',
                                         borderRight: '1px solid #000',
@@ -3743,7 +3793,7 @@ function PdlHealthRecordSearch() {
                                         borderBottom: '1px solid #000',
                                         padding: '6px 10px',
                                         width: '14%'
-                                      }}></td>
+                                      }}>{selectedRecord?.hr_a_drugs_history?.pri_frequency || ''}</td>
                                       <td style={{ 
                                         borderTop: '1px solid #000',
                                         borderRight: '1px solid #000',
@@ -3758,7 +3808,7 @@ function PdlHealthRecordSearch() {
                                         borderBottom: '1px solid #000',
                                         padding: '6px 10px',
                                         width: '25%'
-                                      }}></td>
+                                      }}>{selectedRecord?.hr_a_drugs_history?.pri_last_intake || ''}</td>
                                     </tr>
 
                                     {/* Secondary use */}
@@ -3774,7 +3824,7 @@ function PdlHealthRecordSearch() {
                                         borderRight: '1px solid #000',
                                         borderBottom: '1px solid #000',
                                         padding: '6px 10px'
-                                      }}></td>
+                                      }}>{selectedRecord?.hr_a_drugs_history?.secondary_use || ''}</td>
                                       <td style={{ 
                                         borderRight: '1px solid #000',
                                         borderBottom: '1px solid #000',
@@ -3786,7 +3836,7 @@ function PdlHealthRecordSearch() {
                                         borderRight: '1px solid #000',
                                         borderBottom: '1px solid #000',
                                         padding: '6px 10px'
-                                      }}></td>
+                                      }}>{selectedRecord?.hr_a_drugs_history?.sec_frequency || ''}</td>
                                       <td style={{ 
                                         borderRight: '1px solid #000',
                                         borderBottom: '1px solid #000',
@@ -3797,7 +3847,7 @@ function PdlHealthRecordSearch() {
                                       <td style={{ 
                                         borderBottom: '1px solid #000',
                                         padding: '6px 10px'
-                                      }}></td>
+                                      }}>{selectedRecord?.hr_a_drugs_history?.sec_last_intake || ''}</td>
                                     </tr>
 
                                     {/* Other */}
@@ -3811,7 +3861,7 @@ function PdlHealthRecordSearch() {
                                       <td style={{ 
                                         borderRight: '1px solid #000',
                                         padding: '6px 10px'
-                                      }}></td>
+                                      }}>{selectedRecord?.hr_a_drugs_history?.other_use || ''}</td>
                                       <td style={{ 
                                         borderRight: '1px solid #000',
                                         padding: '6px 10px'
@@ -3821,7 +3871,7 @@ function PdlHealthRecordSearch() {
                                       <td style={{ 
                                         borderRight: '1px solid #000',
                                         padding: '6px 10px'
-                                      }}></td>
+                                      }}>{selectedRecord?.hr_a_drugs_history?.oth_frequency || ''}</td>
                                       <td style={{ 
                                         borderRight: '1px solid #000',
                                         padding: '6px 10px'
@@ -3830,7 +3880,7 @@ function PdlHealthRecordSearch() {
                                       </td>
                                       <td style={{ 
                                         padding: '6px 10px'
-                                      }}></td>
+                                      }}>{selectedRecord?.hr_a_drugs_history?.oth_last_intake || ''}</td>
                                     </tr>
                                   </tbody>
                                 </table>
@@ -3872,22 +3922,48 @@ function PdlHealthRecordSearch() {
                   {/* Page 5 Content - Back Form Image */}
                   {currentPage === 5 && (
                     <>
-                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
-                        <h3 className={modalStyles.jbrSectionTitle}>
-                          <span className={modalStyles.jbrInteractiveIcon}>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                              <polyline points="14,2 14,8 20,8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
-                          </span>
-                          Health Record Form - Back
-                        </h3>
-
-                        {/* Back Form Content */}
-                        <div style={{ padding: '20px', backgroundColor: '#fff', color: '#000' }}>
-                          {/* Form No. */}
-                          <div style={{ textAlign: 'right', marginBottom: '10px' }}>
-                            <strong style={{ fontSize: '14px' }}>Form No. _________</strong>
+                      <style>
+                        {`
+                          #back-form-container input[type="checkbox"] {
+                            width: 16px;
+                            height: 16px;
+                            cursor: default;
+                            appearance: none;
+                            -webkit-appearance: none;
+                            border: 2px solid #000;
+                            border-radius: 2px;
+                            position: relative;
+                            background-color: #fff;
+                          }
+                          #back-form-container input[type="checkbox"]:checked {
+                            background-color: #000;
+                            border-color: #000;
+                          }
+                          #back-form-container input[type="checkbox"]:checked::after {
+                            content: '✓';
+                            position: absolute;
+                            color: #fff;
+                            font-size: 14px;
+                            font-weight: bold;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%);
+                          }
+                        `}
+                      </style>
+                      <div id="back-form-container" style={{ 
+                        maxWidth: '1100px', 
+                        margin: '0 auto 1.5rem auto', 
+                        background: '#ffffff', 
+                        padding: '20px', 
+                        fontFamily: 'Arial, sans-serif',
+                        color: '#000000',
+                        boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+                        border: '1px solid #ddd'
+                      }}>
+                        {/* Form No. */}
+                        <div style={{ textAlign: 'right', marginBottom: '10px' }}>
+                          <strong style={{ fontSize: '14px' }}>Form No. _________</strong>
                           </div>
 
                           {/* B. PHYSICAL EXAMINATION ON ARRIVAL */}
@@ -3919,37 +3995,37 @@ function PdlHealthRecordSearch() {
                                   <div style={{ display: 'flex', gap: '15px', alignItems: 'center', flexWrap: 'wrap' }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                                       <strong>T:</strong>
-                                      <span style={{ borderBottom: '1px solid #000', minWidth: '50px', display: 'inline-block' }}></span>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '50px', display: 'inline-block', textAlign: 'center' }}>{selectedRecord?.hr_b_physical_examination?.temp || ''}</span>
                                       <span>°C</span>
                                     </div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                                       <strong>BP:</strong>
-                                      <span style={{ borderBottom: '1px solid #000', minWidth: '70px', display: 'inline-block' }}></span>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '70px', display: 'inline-block', textAlign: 'center' }}>{selectedRecord?.hr_b_physical_examination?.bp || ''}</span>
                                       <span>mm/Hg</span>
                                     </div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                                       <strong>HR:</strong>
-                                      <span style={{ borderBottom: '1px solid #000', minWidth: '60px', display: 'inline-block' }}></span>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '60px', display: 'inline-block', textAlign: 'center' }}>{selectedRecord?.hr_b_physical_examination?.hr || ''}</span>
                                       <span>bpm</span>
                                     </div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                                       <strong>RR:</strong>
-                                      <span style={{ borderBottom: '1px solid #000', minWidth: '50px', display: 'inline-block' }}></span>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '50px', display: 'inline-block', textAlign: 'center' }}>{selectedRecord?.hr_b_physical_examination?.rr || ''}</span>
                                       <span>cpm</span>
                                     </div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                                       <strong>Height:</strong>
-                                      <span style={{ borderBottom: '1px solid #000', minWidth: '50px', display: 'inline-block' }}></span>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '50px', display: 'inline-block', textAlign: 'center' }}>{selectedRecord?.hr_b_physical_examination?.height || ''}</span>
                                       <span>m</span>
                                     </div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                                       <strong>Weight:</strong>
-                                      <span style={{ borderBottom: '1px solid #000', minWidth: '50px', display: 'inline-block' }}></span>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '50px', display: 'inline-block', textAlign: 'center' }}>{selectedRecord?.hr_b_physical_examination?.weight || ''}</span>
                                       <span>kg</span>
                                     </div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                                       <strong>BMI:</strong>
-                                      <span style={{ borderBottom: '1px solid #000', minWidth: '60px', display: 'inline-block' }}></span>
+                                      <span style={{ borderBottom: '1px solid #000', minWidth: '60px', display: 'inline-block', textAlign: 'center' }}>{selectedRecord?.hr_b_physical_examination?.bmi || ''}</span>
                                       <span>kg/m²</span>
                                     </div>
                                   </div>
@@ -3959,19 +4035,20 @@ function PdlHealthRecordSearch() {
                               {/* Main Content Row with 2 columns */}
                               <tr>
                                 {/* Left Column - Examination Items */}
-                                <td colSpan="4" style={{ 
+                                <td colSpan="5" style={{ 
                                   border: '1px solid #000',
                                   padding: '10px',
-                                  verticalAlign: 'top'
+                                  verticalAlign: 'top',
+                                  width: '67%'
                                 }}>
                                   {/* Yes/No Header */}
                                   <div style={{ display: 'flex', marginBottom: '10px' }}>
                                     <div style={{ flex: 1 }}></div>
-                                    <div style={{ display: 'flex', gap: '25px', minWidth: '80px', justifyContent: 'center' }}>
-                                      <div style={{ textAlign: 'center', fontSize: '11px' }}>
+                                    <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                      <div style={{ width: '16px', textAlign: 'center', fontSize: '11px' }}>
                                         <strong>Yes</strong>
                                       </div>
-                                      <div style={{ textAlign: 'center', fontSize: '11px' }}>
+                                      <div style={{ width: '16px', textAlign: 'center', fontSize: '11px' }}>
                                         <strong>No</strong>
                                       </div>
                                     </div>
@@ -3986,10 +4063,10 @@ function PdlHealthRecordSearch() {
                                       </div>
                                       <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.general_appearance === 'Yes' || selectedRecord?.hr_b_physical_examination?.general_appearance === 1 || selectedRecord?.hr_b_physical_examination?.general_appearance === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.general_appearance === 'No' || selectedRecord?.hr_b_physical_examination?.general_appearance === 0 || selectedRecord?.hr_b_physical_examination?.general_appearance === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                       </div>
                                     </div>
@@ -4001,10 +4078,10 @@ function PdlHealthRecordSearch() {
                                       </div>
                                       <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.head === 'Yes' || selectedRecord?.hr_b_physical_examination?.head === 1 || selectedRecord?.hr_b_physical_examination?.head === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.head === 'No' || selectedRecord?.hr_b_physical_examination?.head === 0 || selectedRecord?.hr_b_physical_examination?.head === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                       </div>
                                     </div>
@@ -4016,10 +4093,10 @@ function PdlHealthRecordSearch() {
                                       </div>
                                       <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.neck === 'Yes' || selectedRecord?.hr_b_physical_examination?.neck === 1 || selectedRecord?.hr_b_physical_examination?.neck === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.neck === 'No' || selectedRecord?.hr_b_physical_examination?.neck === 0 || selectedRecord?.hr_b_physical_examination?.neck === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                       </div>
                                     </div>
@@ -4031,10 +4108,10 @@ function PdlHealthRecordSearch() {
                                       </div>
                                       <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.chest === 'Yes' || selectedRecord?.hr_b_physical_examination?.chest === 1 || selectedRecord?.hr_b_physical_examination?.chest === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.chest === 'No' || selectedRecord?.hr_b_physical_examination?.chest === 0 || selectedRecord?.hr_b_physical_examination?.chest === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                       </div>
                                     </div>
@@ -4046,10 +4123,10 @@ function PdlHealthRecordSearch() {
                                       </div>
                                       <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.heart === 'Yes' || selectedRecord?.hr_b_physical_examination?.heart === 1 || selectedRecord?.hr_b_physical_examination?.heart === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.heart === 'No' || selectedRecord?.hr_b_physical_examination?.heart === 0 || selectedRecord?.hr_b_physical_examination?.heart === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                       </div>
                                     </div>
@@ -4061,10 +4138,10 @@ function PdlHealthRecordSearch() {
                                       </div>
                                       <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.abdomen === 'Yes' || selectedRecord?.hr_b_physical_examination?.abdomen === 1 || selectedRecord?.hr_b_physical_examination?.abdomen === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.abdomen === 'No' || selectedRecord?.hr_b_physical_examination?.abdomen === 0 || selectedRecord?.hr_b_physical_examination?.abdomen === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                       </div>
                                     </div>
@@ -4076,10 +4153,10 @@ function PdlHealthRecordSearch() {
                                       </div>
                                       <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.genito_urinary === 'Yes' || selectedRecord?.hr_b_physical_examination?.genito_urinary === 1 || selectedRecord?.hr_b_physical_examination?.genito_urinary === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.genito_urinary === 'No' || selectedRecord?.hr_b_physical_examination?.genito_urinary === 0 || selectedRecord?.hr_b_physical_examination?.genito_urinary === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                       </div>
                                     </div>
@@ -4091,10 +4168,10 @@ function PdlHealthRecordSearch() {
                                       </div>
                                       <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.musculo_skeletal === 'Yes' || selectedRecord?.hr_b_physical_examination?.musculo_skeletal === 1 || selectedRecord?.hr_b_physical_examination?.musculo_skeletal === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.musculo_skeletal === 'No' || selectedRecord?.hr_b_physical_examination?.musculo_skeletal === 0 || selectedRecord?.hr_b_physical_examination?.musculo_skeletal === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                       </div>
                                     </div>
@@ -4106,10 +4183,10 @@ function PdlHealthRecordSearch() {
                                       </div>
                                       <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.extremities === 'Yes' || selectedRecord?.hr_b_physical_examination?.extremities === 1 || selectedRecord?.hr_b_physical_examination?.extremities === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                         <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                                          <input type="checkbox" disabled style={{ width: '16px', height: '16px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_b_physical_examination?.extremities === 'No' || selectedRecord?.hr_b_physical_examination?.extremities === 0 || selectedRecord?.hr_b_physical_examination?.extremities === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
                                         </label>
                                       </div>
                                     </div>
@@ -4118,33 +4195,548 @@ function PdlHealthRecordSearch() {
                                     <div style={{ display: 'flex', marginBottom: '0' }}>
                                       <div style={{ flex: 1 }}>
                                         <strong>10. Other significant findings</strong> <em style={{ fontSize: '10px' }}>(specify)</em>
-                                        <span style={{ borderBottom: '1px solid #000', display: 'inline-block', minWidth: '200px' }}></span>
+                                        <span style={{ borderBottom: '1px solid #000', display: 'inline-block', minWidth: '200px' }}>{selectedRecord?.hr_b_physical_examination?.other_findings || ''}</span>
                                       </div>
                                     </div>
                                   </div>
                                 </td>
 
                                 {/* Right Column - Detailed findings */}
+                                <td colSpan="3" style={{ 
+                                  border: '1px solid #000',
+                                  padding: '10px',
+                                  verticalAlign: 'top',
+                                  width: '33%'
+                                }}>
+                                  <strong style={{ display: 'block', marginBottom: '10px' }}>Detailed findings</strong>
+                                  <div style={{ whiteSpace: 'pre-wrap', wordWrap: 'break-word' }}>
+                                    {selectedRecord?.hr_b_physical_examination?.detailed_findings || ''}
+                                  </div>
+                                </td>
+                              </tr>
+
+                              {/* C. TB ENTRY SCREENING CHECKLIST */}
+                              <tr>
+                                <td colSpan="8" style={{ 
+                                  border: '1px solid #000',
+                                  padding: '10px',
+                                  backgroundColor: '#fff'
+                                }}>
+                                  <strong style={{ fontSize: '14px' }}>C. TB ENTRY SCREENING CHECKLIST</strong>
+                                </td>
+                              </tr>
+
+                              <tr>
+                                {/* Left Column - Checklist Items */}
                                 <td colSpan="4" style={{ 
                                   border: '1px solid #000',
                                   padding: '10px',
                                   verticalAlign: 'top',
-                                  minHeight: '300px'
+                                  width: '50%'
                                 }}>
+                                  {/* Yes/No Header */}
+                                  <div style={{ display: 'flex', marginBottom: '10px' }}>
+                                    <div style={{ flex: 1 }}></div>
+                                    <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                      <div style={{ width: '16px', textAlign: 'center', fontSize: '11px' }}>
+                                        <strong>Yes</strong>
+                                      </div>
+                                      <div style={{ width: '16px', textAlign: 'center', fontSize: '11px' }}>
+                                        <strong>No</strong>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  {/* Item A */}
+                                  <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                    <div style={{ flex: 1 }}>
+                                      <strong>A.</strong> Unexplained cough, any duration
+                                    </div>
+                                    <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.unexplained_cough === 'Yes' || selectedRecord?.hr_c_tb_screening?.unexplained_cough === 1 || selectedRecord?.hr_c_tb_screening?.unexplained_cough === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.unexplained_cough === 'No' || selectedRecord?.hr_c_tb_screening?.unexplained_cough === 0 || selectedRecord?.hr_c_tb_screening?.unexplained_cough === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                    </div>
+                                  </div>
+
+                                  {/* Item B */}
+                                  <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                    <div style={{ flex: 1 }}>
+                                      <strong>B.</strong> BMI &lt; 18.5
+                                    </div>
+                                    <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.bmi_low === 'Yes' || selectedRecord?.hr_c_tb_screening?.bmi_low === 1 || selectedRecord?.hr_c_tb_screening?.bmi_low === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.bmi_low === 'No' || selectedRecord?.hr_c_tb_screening?.bmi_low === 0 || selectedRecord?.hr_c_tb_screening?.bmi_low === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                    </div>
+                                  </div>
+
+                                  {/* Known medical conditions */}
+                                  <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                    <div style={{ flex: 1 }}>
+                                      <div style={{ marginBottom: '4px' }}>Known medical conditions</div>
+                                      <div style={{ fontSize: '10px', fontStyle: 'italic', paddingLeft: '10px' }}>
+                                        (Clinical High-risk Groups: HIV/AIDS, diabetes, end-stage renal disease, cancer, connective tissue diseases, autoimmune diseases, silicosis, gastrectomy, solid organ transplantation, prolonged systemic steroids)
+                                      </div>
+                                    </div>
+                                    <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.known_medical_condition === 'Yes' || selectedRecord?.hr_c_tb_screening?.known_medical_condition === 1 || selectedRecord?.hr_c_tb_screening?.known_medical_condition === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.known_medical_condition === 'No' || selectedRecord?.hr_c_tb_screening?.known_medical_condition === 0 || selectedRecord?.hr_c_tb_screening?.known_medical_condition === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                    </div>
+                                  </div>
+
+                                  {/* Item C */}
+                                  <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                    <div style={{ flex: 1 }}>
+                                      <strong>C.</strong> Blood-streaked sputum
+                                    </div>
+                                    <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.blood_streaked_sputum === 'Yes' || selectedRecord?.hr_c_tb_screening?.blood_streaked_sputum === 1 || selectedRecord?.hr_c_tb_screening?.blood_streaked_sputum === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.blood_streaked_sputum === 'No' || selectedRecord?.hr_c_tb_screening?.blood_streaked_sputum === 0 || selectedRecord?.hr_c_tb_screening?.blood_streaked_sputum === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                    </div>
+                                  </div>
+
+                                  {/* Weight loss or BMI < 18.5 */}
+                                  <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                    <div style={{ flex: 1 }}>
+                                      Weight loss or BMI &lt; 18.5
+                                    </div>
+                                    <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.weight_loss === 'Yes' || selectedRecord?.hr_c_tb_screening?.weight_loss === 1 || selectedRecord?.hr_c_tb_screening?.weight_loss === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.weight_loss === 'No' || selectedRecord?.hr_c_tb_screening?.weight_loss === 0 || selectedRecord?.hr_c_tb_screening?.weight_loss === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                    </div>
+                                  </div>
+
+                                  {/* Persistent fever */}
+                                  <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                    <div style={{ flex: 1 }}>
+                                      Persistent fever
+                                    </div>
+                                    <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.persistent_fever === 'Yes' || selectedRecord?.hr_c_tb_screening?.persistent_fever === 1 || selectedRecord?.hr_c_tb_screening?.persistent_fever === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.persistent_fever === 'No' || selectedRecord?.hr_c_tb_screening?.persistent_fever === 0 || selectedRecord?.hr_c_tb_screening?.persistent_fever === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                    </div>
+                                  </div>
+
+                                  {/* Item D */}
+                                  <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                    <div style={{ flex: 1 }}>
+                                      <strong>D.</strong> Chest x-ray suggestive of TB
+                                    </div>
+                                    <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.xray_suggestion === 'Yes' || selectedRecord?.hr_c_tb_screening?.xray_suggestion === 1 || selectedRecord?.hr_c_tb_screening?.xray_suggestion === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.xray_suggestion === 'No' || selectedRecord?.hr_c_tb_screening?.xray_suggestion === 0 || selectedRecord?.hr_c_tb_screening?.xray_suggestion === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                    </div>
+                                  </div>
+
+                                  {/* Item E */}
+                                  <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                    <div style={{ flex: 1 }}>
+                                      <strong>E.</strong> History of previous TB treatment
+                                    </div>
+                                    <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.tb_treatment_history === 'Yes' || selectedRecord?.hr_c_tb_screening?.tb_treatment_history === 1 || selectedRecord?.hr_c_tb_screening?.tb_treatment_history === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.tb_treatment_history === 'No' || selectedRecord?.hr_c_tb_screening?.tb_treatment_history === 0 || selectedRecord?.hr_c_tb_screening?.tb_treatment_history === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                    </div>
+                                  </div>
+
+                                  {/* If outcome known, specify */}
+                                  <div style={{ marginBottom: '8px', paddingLeft: '10px' }}>
+                                    If outcome known, specify:
+                                    <div style={{ borderBottom: '1px solid #000', display: 'block', minWidth: '100%', marginTop: '5px' }}>{selectedRecord?.hr_c_tb_screening?.tb_tratment_specify || ''}</div>
+                                  </div>
+
+                                  {/* Item F */}
+                                  <div style={{ display: 'flex', marginBottom: '8px' }}>
+                                    <div style={{ flex: 1 }}>
+                                      <strong>F.</strong> Exposure to TB case
+                                    </div>
+                                    <div style={{ display: 'flex', gap: '10px', minWidth: '80px', justifyContent: 'center' }}>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.exposure_to_tb === 'Yes' || selectedRecord?.hr_c_tb_screening?.exposure_to_tb === 1 || selectedRecord?.hr_c_tb_screening?.exposure_to_tb === '1'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                      <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.exposure_to_tb === 'No' || selectedRecord?.hr_c_tb_screening?.exposure_to_tb === 0 || selectedRecord?.hr_c_tb_screening?.exposure_to_tb === '0'} disabled readOnly style={{ width: '16px', height: '16px' }} />
+                                      </label>
+                                    </div>
+                                  </div>
+
+                                  {/* If known, specify */}
+                                  <div style={{ marginBottom: '8px', paddingLeft: '10px' }}>
+                                    If known, specify:
+                                    <div style={{ borderBottom: '1px solid #000', display: 'block', minWidth: '100%', marginTop: '5px' }}>{selectedRecord?.hr_c_tb_screening?.exposure_specify || ''}</div>
+                                  </div>
+
+                                  {/* Complete name and signature */}
+                                  <div style={{ marginTop: '15px' }}>
+                                    Complete name and signature of health staff:
+                                    <div style={{ borderBottom: '1px solid #000', display: 'block', minWidth: '100%', marginTop: '5px' }}>
+                                      {(() => {
+                                        const nurseData = selectedRecord?.nurse_created || selectedRecord?.nurseCreated;
+                                        if (nurseData) {
+                                          const firstName = nurseData.first_name || '';
+                                          const middleName = nurseData.middle_name || '';
+                                          const lastName = nurseData.last_name || '';
+                                          return `${firstName} ${middleName} ${lastName}`.trim();
+                                        }
+                                        return '';
+                                      })()}
+                                    </div>
+                                  </div>
+                                </td>
+
+                                {/* Right Column - Remarks and Final Result */}
+                                <td colSpan="4" style={{ 
+                                  border: '1px solid #000',
+                                  padding: '10px',
+                                  verticalAlign: 'top',
+                                  width: '50%'
+                                }}>
+                                  {/* Remarks Section */}
+                                  <div style={{ marginBottom: '15px' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px' }}>
+                                      <strong style={{ width: '80px', flexShrink: 0 }}>Remarks:</strong>
+                                      <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.remarks?.includes('Presumptive TB')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                      <span>Presumptive TB</span>
+                                    </div>
+                                      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px', marginLeft: '80px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.remarks?.includes('Presumptive DR-TB')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                        <span>Presumptive DR-TB</span>
+                                      </div>
+                                      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px', marginLeft: '80px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.remarks?.includes('Not TB')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                        <span>Not TB</span>
+                                      </div>
+                                      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px', marginLeft: '80px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.remarks?.includes('On-going TB treatment')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                        <span>On-going TB treatment <em style={{ fontSize: '10px' }}>(Ask for NTP Referral Form)</em></span>
+                                      </div>
+                                      <div style={{ display: 'flex', alignItems: 'flex-start', marginBottom: '5px', marginLeft: '80px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.remarks?.includes('Other follow-up')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px', marginTop: '2px' }} />
+                                        <div style={{ flex: 1 }}>
+                                          Other follow-up, specify:
+                                          <div style={{ borderBottom: '1px solid #000', display: 'block', minWidth: '100%', marginTop: '3px' }}>{(selectedRecord?.hr_c_tb_screening?.remarks?.includes('Other follow-up') && selectedRecord?.hr_c_tb_screening?.remarks?.split(':')[1]?.trim()) || ''}</div>
+                                        </div>
+                                      </div>
+                                  </div>
+
+                                  {/* Final Result Section */}
+                                  <div style={{ marginBottom: '15px' }}>
+                                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+                                      <strong style={{ marginRight: '10px' }}>Final Result:</strong>
+                                      <div style={{ display: 'flex', alignItems: 'center' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.final_result?.includes('New Case')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '5px' }} />
+                                        <span>New Case</span>
+                                      </div>
+                                      <div style={{ display: 'flex', alignItems: 'center' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.final_result?.includes('Retreatment')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '5px' }} />
+                                        <span>Retreatment</span>
+                                      </div>
+                                      <div style={{ display: 'flex', alignItems: 'center' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.final_result?.includes('Negative')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '5px' }} />
+                                        <span>Negative</span>
+                                      </div>
+                                    </div>
+                                    <div style={{ marginTop: '8px', display: 'flex', gap: '10px', marginLeft: '105px' }}>
+                                      <div style={{ display: 'flex', alignItems: 'center' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.final_result?.includes('BC')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '5px' }} />
+                                        <span>BC</span>
+                                      </div>
+                                      <div style={{ display: 'flex', alignItems: 'center' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_screening?.final_result?.includes('CD')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '5px' }} />
+                                        <span>CD</span>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  {/* Presumptive TB Info Box */}
                                   <div style={{ 
-                                    border: '1px solid #000',
-                                    padding: '10px',
-                                    minHeight: '350px',
-                                    position: 'relative'
+                                    border: '2px solid #000',
+                                    borderRadius: '15px',
+                                    padding: '15px',
+                                    marginTop: '10px'
                                   }}>
-                                    <strong style={{ display: 'block', marginBottom: '10px' }}>Detailed findings</strong>
+                                    <div style={{ marginBottom: '10px' }}>
+                                      <strong>Presumptive TB if:</strong>
+                                      <div style={{ marginTop: '5px', fontSize: '11px', paddingLeft: '10px' }}>
+                                        <div>Unexplained cough of any duration (A) with/without other signs/symptoms (C) or risk factors (B).</div>
+                                        <div>X-ray suggestive of TB (D)</div>
+                                        <div>If with any other signs/symptoms (C) or risk factors (B), refer to physician.</div>
+                                        <div style={{ paddingLeft: '15px', marginTop: '3px' }}>In absence of physician, you may consider presumptive TB.</div>
+                                      </div>
+                                    </div>
+                                    <div>
+                                      <strong>Presumptive DR-TB if:</strong>
+                                      <div style={{ marginTop: '5px', fontSize: '11px', paddingLeft: '10px' }}>
+                                        <div>Presumptive TB with previous treatment (E)</div>
+                                        <div>Presumptive TB with exposure to known active DR-TB case (F)</div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </td>
+                              </tr>
+
+                              {/* Body Diagrams and Conclusion Section */}
+                              <tr>
+                                {/* Left Column - Body Diagrams */}
+                                <td colSpan="4" style={{ 
+                                  border: '1px solid #000',
+                                  padding: '10px',
+                                  verticalAlign: 'top',
+                                  width: '50%'
+                                }}>
+                                  {/* Body Diagrams */}
+                                  {/* Debug: Show body markings count */}
+                                  {console.log('Rendering back form - Body markings:', bodyMarkings)}
+                                  <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', marginBottom: '15px' }}>
+                                    {/* Front Body with Markings */}
+                                    <div style={{ 
+                                      width: '150px', 
+                                      height: '300px', 
+                                      border: '1px solid #000',
+                                      position: 'relative',
+                                      overflow: 'hidden'
+                                    }}>
+                                      <img 
+                                        src="/front_body.png" 
+                                        alt="Front View" 
+                                        style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                                      />
+                                      {/* Body Markings Overlay - Front */}
+                                      {bodyMarkings.front.map((mark, index) => {
+                                        // Count how many marks of the same type appear before this one
+                                        const markTypeCount = bodyMarkings.front
+                                          .slice(0, index)
+                                          .filter(m => m.mark_type === mark.mark_type).length + 1;
+                                        
+                                        // Use same colors as TB Conclusion
+                                        const getMarkColor = (type) => {
+                                          const colors = {
+                                            tattoo: '#FF0000',
+                                            piercing: '#0000FF',
+                                            scar: '#800080',
+                                            burn: '#FFA500',
+                                            bruise: '#4B0082',
+                                            wound: '#8B0000'
+                                          };
+                                          return colors[type] || '#FF0000';
+                                        };
+                                        
+                                        return (
+                                          <div
+                                            key={index}
+                                            style={{
+                                              position: 'absolute',
+                                              left: `${mark.position_x}%`,
+                                              top: `${mark.position_y}%`,
+                                              width: '12px',
+                                              height: '12px',
+                                              borderRadius: '50%',
+                                              backgroundColor: getMarkColor(mark.mark_type),
+                                              border: '1px solid white',
+                                              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.3)',
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              justifyContent: 'center',
+                                              fontSize: '7px',
+                                              fontWeight: 'bold',
+                                              color: 'white',
+                                              cursor: 'default',
+                                              transform: 'translate(-50%, -50%)',
+                                              zIndex: 2
+                                            }}
+                                            title={`${mark.mark_type.charAt(0).toUpperCase() + mark.mark_type.slice(1)}: ${mark.description || 'N/A'}`}
+                                          >
+                                            {markTypeCount > 1 && markTypeCount}
+                                          </div>
+                                        );
+                                      })}
+                                    </div>
+                                    
+                                    {/* Back Body with Markings */}
+                                    <div style={{ 
+                                      width: '150px', 
+                                      height: '300px', 
+                                      border: '1px solid #000',
+                                      position: 'relative',
+                                      overflow: 'hidden'
+                                    }}>
+                                      <img 
+                                        src="/back_body.png" 
+                                        alt="Back View" 
+                                        style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                                      />
+                                      {/* Body Markings Overlay - Back */}
+                                      {bodyMarkings.back.map((mark, index) => {
+                                        // Count how many marks of the same type appear before this one
+                                        const markTypeCount = bodyMarkings.back
+                                          .slice(0, index)
+                                          .filter(m => m.mark_type === mark.mark_type).length + 1;
+                                        
+                                        // Use same colors as TB Conclusion
+                                        const getMarkColor = (type) => {
+                                          const colors = {
+                                            tattoo: '#FF0000',
+                                            piercing: '#0000FF',
+                                            scar: '#800080',
+                                            burn: '#FFA500',
+                                            bruise: '#4B0082',
+                                            wound: '#8B0000'
+                                          };
+                                          return colors[type] || '#FF0000';
+                                        };
+                                        
+                                        return (
+                                          <div
+                                            key={index}
+                                            style={{
+                                              position: 'absolute',
+                                              left: `${mark.position_x}%`,
+                                              top: `${mark.position_y}%`,
+                                              width: '12px',
+                                              height: '12px',
+                                              borderRadius: '50%',
+                                              backgroundColor: getMarkColor(mark.mark_type),
+                                              border: '1px solid white',
+                                              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.3)',
+                                              display: 'flex',
+                                              alignItems: 'center',
+                                              justifyContent: 'center',
+                                              fontSize: '7px',
+                                              fontWeight: 'bold',
+                                              color: 'white',
+                                              cursor: 'default',
+                                              transform: 'translate(-50%, -50%)',
+                                              zIndex: 2
+                                            }}
+                                            title={`${mark.mark_type.charAt(0).toUpperCase() + mark.mark_type.slice(1)}: ${mark.description || 'N/A'}`}
+                                          >
+                                            {markTypeCount > 1 && markTypeCount}
+                                          </div>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+
+                                  {/* Checkboxes below diagrams */}
+                                  <div style={{ marginBottom: '10px', paddingLeft: '20px' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px' }}>
+                                      <input type="checkbox" checked={selectedRecord?.hr_c_tb_conclusion?.no_physical_injury === 1 || selectedRecord?.hr_c_tb_conclusion?.no_physical_injury === '1' || selectedRecord?.hr_c_tb_conclusion?.no_physical_injury === 'Yes'} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                      <span>No signs of external physical injury</span>
+                                    </div>
+                                    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px' }}>
+                                      <input type="checkbox" checked={selectedRecord?.hr_c_tb_conclusion?.no_skin_markings === 1 || selectedRecord?.hr_c_tb_conclusion?.no_skin_markings === '1' || selectedRecord?.hr_c_tb_conclusion?.no_skin_markings === 'Yes'} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                      <span>No skin markings or unusual piercings</span>
+                                    </div>
+                                  </div>
+
+                                  {/* Signature */}
+                                  <div style={{ marginTop: '15px', paddingLeft: '20px' }}>
+                                    Signature of PDL:
+                                    <div style={{ borderBottom: '1px solid #000', display: 'inline-block', minWidth: '200px', marginLeft: '10px' }}></div>
+                                  </div>
+                                </td>
+
+                                {/* Right Column - Conclusion and Recommendation */}
+                                <td colSpan="4" style={{ 
+                                  border: '1px solid #000',
+                                  padding: '10px',
+                                  verticalAlign: 'top',
+                                  width: '50%'
+                                }}>
+                                  {/* Conclusion Section */}
+                                  <div style={{ marginBottom: '15px' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}>
+                                      <strong style={{ marginRight: '15px' }}>Conclusion:</strong>
+                                      <input type="checkbox" checked={selectedRecord?.hr_c_tb_conclusion?.practically_healthy === 1 || selectedRecord?.hr_c_tb_conclusion?.practically_healthy === '1' || selectedRecord?.hr_c_tb_conclusion?.practically_healthy === 'Yes'} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                      <span>Practically healthy</span>
+                                    </div>
+
+                                    <div style={{ marginBottom: '10px' }}>
+                                      <em>For further examination/evaluation:</em>
+                                    </div>
+
+                                    <div style={{ paddingLeft: '20px' }}>
+                                      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_conclusion?.require_sbirt === 1 || selectedRecord?.hr_c_tb_conclusion?.require_sbirt === '1' || selectedRecord?.hr_c_tb_conclusion?.require_sbirt === 'Yes'} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                        <span>SBIRT</span>
+                                      </div>
+                                      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_conclusion?.require_philpen === 1 || selectedRecord?.hr_c_tb_conclusion?.require_philpen === '1' || selectedRecord?.hr_c_tb_conclusion?.require_philpen === 'Yes'} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                        <span>PhilPEN</span>
+                                      </div>
+                                      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_conclusion?.require_neuro_eval === 1 || selectedRecord?.hr_c_tb_conclusion?.require_neuro_eval === '1' || selectedRecord?.hr_c_tb_conclusion?.require_neuro_eval === 'Yes'} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                        <span>Neuro-Psychiatric Evaluation</span>
+                                      </div>
+                                      <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px' }}>
+                                        <input type="checkbox" checked={selectedRecord?.hr_c_tb_conclusion?.require_ill_treatment_doc === 1 || selectedRecord?.hr_c_tb_conclusion?.require_ill_treatment_doc === '1' || selectedRecord?.hr_c_tb_conclusion?.require_ill_treatment_doc === 'Yes'} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                        <span>Further documentation of Allegation of Ill-Treatment</span>
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  {/* Other impressions */}
+                                  <div style={{ marginBottom: '15px' }}>
+                                    <div style={{ marginBottom: '5px' }}>Other impressions if not practically healthy:</div>
+                                    <div style={{ borderBottom: '1px solid #000', marginBottom: '5px', minHeight: '20px', whiteSpace: 'pre-wrap' }}>{selectedRecord?.hr_c_tb_conclusion?.other_impressions || ''}</div>
+                                  </div>
+
+                                  {/* Recommendation Section */}
+                                  <div>
+                                    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}>
+                                      <strong style={{ marginRight: '15px' }}>Recommendation:</strong>
+                                      <div style={{ display: 'flex', flexDirection: 'column' }}>
+                                        <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px' }}>
+                                          <input type="checkbox" checked={selectedRecord?.hr_c_tb_conclusion?.recommendation?.includes('general dormitory')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                          <span>to be accommodated in general dormitory</span>
+                                        </div>
+                                        <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px' }}>
+                                          <input type="checkbox" checked={selectedRecord?.hr_c_tb_conclusion?.recommendation?.includes('isolated')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                          <span>to be isolated</span>
+                                        </div>
+                                        <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px' }}>
+                                          <input type="checkbox" checked={selectedRecord?.hr_c_tb_conclusion?.recommendation?.includes('hospitalized')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                          <span>to be hospitalized</span>
+                                        </div>
+                                      </div>
+                                    </div>
                                   </div>
                                 </td>
                               </tr>
                             </tbody>
                           </table>
                         </div>
-                      </div>
 
                       {/* Page 5 Navigation - Back Button */}
                       <div className={modalStyles.jbrPageNavFooter}>
