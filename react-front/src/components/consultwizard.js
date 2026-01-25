@@ -323,6 +323,12 @@ function ConsultWizard() {
   const [selectedPDLForConfirm, setSelectedPDLForConfirm] = useState(null);
   const [pdlDetailsLoading, setPdlDetailsLoading] = useState(false);
 
+  // Schedule checkup modal state
+  const [showScheduleModal, setShowScheduleModal] = useState(false);
+  const [selectedPDLForSchedule, setSelectedPDLForSchedule] = useState(null);
+  const [showScheduleSuccessModal, setShowScheduleSuccessModal] = useState(false);
+  const [scheduleSuccessData, setScheduleSuccessData] = useState(null);
+
   // Follow-up consultation modal state
   const [showFollowUpModal, setShowFollowUpModal] = useState(false);
   
@@ -330,6 +336,7 @@ function ConsultWizard() {
   const [showFollowUpDateModal, setShowFollowUpDateModal] = useState(false);
   const [followUpCurrentDate, setFollowUpCurrentDate] = useState(new Date());
   const [followUpSelectedDates, setFollowUpSelectedDates] = useState([]);
+  const [followUpRecords, setFollowUpRecords] = useState([]); // Store records with IDs
   
   // Theme State
   const [isDarkMode, setIsDarkMode] = useState(() => {
@@ -702,6 +709,201 @@ function ConsultWizard() {
     setSelectedPDLDisplay(null);
   };
 
+  const handleScheduleCheckup = async (record) => {
+    setPdlDetailsLoading(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
+      if (response.ok) {
+        const fullData = await response.json();
+        setSelectedPDLForSchedule(fullData);
+        
+        // Fetch existing follow-up consultations and pre-populate selected dates
+        try {
+          const followUpResponse = await fetch(`${API_BASE_URL}/api/followup-consult/patient/${record.id}`);
+          if (followUpResponse.ok) {
+            const followUpData = await followUpResponse.json();
+            // Store full records with IDs
+            setFollowUpRecords(followUpData);
+            // Extract dates for display
+            const dates = followUpData.map(item => new Date(item.date)).filter(date => !isNaN(date));
+            setFollowUpSelectedDates(dates);
+          } else {
+            setFollowUpRecords([]);
+            setFollowUpSelectedDates([]);
+          }
+        } catch (followUpError) {
+          console.error('Error fetching follow-up consultations:', followUpError);
+          setFollowUpRecords([]);
+          setFollowUpSelectedDates([]);
+        }
+        
+        setShowScheduleModal(true);
+      }
+    } catch (error) {
+      console.error('Error fetching PDL details:', error);
+      alert('Failed to load PDL details');
+    } finally {
+      setPdlDetailsLoading(false);
+    }
+  };
+
+  const confirmScheduleCheckup = () => {
+    // Close the PDL confirmation modal and open date picker
+    setShowScheduleModal(false);
+    setShowFollowUpDateModal(true);
+  };
+
+  const finalizeScheduleCheckup = async () => {
+    if (followUpSelectedDates.length === 0) {
+      alert('Please select at least one date for the checkup');
+      return;
+    }
+
+    try {
+      // Get current user from localStorage
+      const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+      const currentUserId = currentUser.id;
+
+      // Filter out dates that already exist in the database
+      const existingDates = followUpRecords.map(record => new Date(record.date).toDateString());
+      const newDates = followUpSelectedDates.filter(date => !existingDates.includes(date.toDateString()));
+
+      // Only submit if there are new dates to add
+      if (newDates.length > 0) {
+        // Prepare follow-up consultation payload with only new dates
+        const followUpPayload = {
+          hr_info_id: selectedPDLForSchedule.id,
+          dates: newDates.map(date => {
+            // Format date as YYYY-MM-DD for the backend
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+          }),
+          nod_md: currentUserId ? parseInt(currentUserId) : null
+        };
+
+        console.log('Submitting new scheduled checkups:', followUpPayload);
+
+        const response = await fetch(`${API_BASE_URL}/api/followup-consult`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(followUpPayload),
+        });
+
+        if (!response.ok) {
+          let errorDetails;
+          try {
+            errorDetails = await response.json();
+          } catch {
+            errorDetails = await response.text();
+          }
+          console.error('Schedule checkup submission error:', errorDetails);
+          throw new Error('Failed to save scheduled checkup');
+        }
+
+        const result = await response.json();
+        console.log('Checkup scheduled successfully:', result);
+      } else {
+        console.log('No new dates to submit');
+      }
+
+      // Store success data and show success modal
+      setScheduleSuccessData({
+        pdlName: `${selectedPDLForSchedule.first_name} ${selectedPDLForSchedule.last_name}`,
+        dates: followUpSelectedDates
+      });
+      
+      // Close date picker modal and reset state
+      setShowFollowUpDateModal(false);
+      setSelectedPDLForSchedule(null);
+      setFollowUpSelectedDates([]);
+      
+      // Show success modal
+      setShowScheduleSuccessModal(true);
+    } catch (error) {
+      console.error('Error scheduling checkup:', error);
+      alert('Failed to schedule checkup. Please try again.');
+    }
+  };
+
+  const cancelScheduleCheckup = () => {
+    setShowScheduleModal(false);
+    setSelectedPDLForSchedule(null);
+  };
+
+  const toggleDateSelection = async (date) => {
+    const dateStr = date.toDateString();
+    const exists = followUpSelectedDates.some(d => d.toDateString() === dateStr);
+    
+    if (exists) {
+      // Check if this date has an existing record in the database
+      const existingRecord = followUpRecords.find(record => {
+        const recordDate = new Date(record.date || record.date_of_followup);
+        return !isNaN(recordDate) && recordDate.toDateString() === dateStr;
+      });
+      
+      if (existingRecord) {
+        // Delete from database
+        try {
+          const response = await fetch(`${API_BASE_URL}/api/followup-consult/${existingRecord.id}`, {
+            method: 'DELETE',
+            headers: {
+              'Content-Type': 'application/json',
+            }
+          });
+          
+          if (response.ok) {
+            console.log('Follow-up consultation deleted successfully');
+            // Remove from records array
+            setFollowUpRecords(prev => prev.filter(r => r.id !== existingRecord.id));
+          } else {
+            console.error('Failed to delete follow-up consultation');
+            alert('Failed to delete the scheduled checkup');
+            return; // Don't remove from UI if deletion failed
+          }
+        } catch (error) {
+          console.error('Error deleting follow-up consultation:', error);
+          alert('Error deleting the scheduled checkup');
+          return; // Don't remove from UI if deletion failed
+        }
+      }
+      
+      // Remove from selected dates
+      setFollowUpSelectedDates(prev => prev.filter(d => d.toDateString() !== dateStr));
+    } else {
+      // Add new date
+      setFollowUpSelectedDates(prev => [...prev, date]);
+    }
+  };
+
+  const clearAllSelectedDates = async () => {
+    // Delete all existing records from database
+    if (followUpRecords.length > 0) {
+      try {
+        const deletePromises = followUpRecords.map(record =>
+          fetch(`${API_BASE_URL}/api/followup-consult/${record.id}`, {
+            method: 'DELETE',
+            headers: {
+              'Content-Type': 'application/json',
+            }
+          })
+        );
+        
+        await Promise.all(deletePromises);
+        console.log('All follow-up consultations deleted successfully');
+        setFollowUpRecords([]);
+      } catch (error) {
+        console.error('Error deleting follow-up consultations:', error);
+        alert('Error deleting some scheduled checkups');
+      }
+    }
+    
+    setFollowUpSelectedDates([]);
+  };
+
   // Navigation handlers for consultation tabs
   const handleBack = () => {
     if (currentView === 'medication') {
@@ -816,10 +1018,45 @@ function ConsultWizard() {
   };
 
   // Handle follow-up modal response
-  const handleFollowUpResponse = (addFollowUp) => {
+  const handleFollowUpResponse = async (addFollowUp) => {
     setShowFollowUpModal(false);
     
     if (addFollowUp) {
+      // Fetch existing follow-up consultations for this patient
+      try {
+        // Get hr_info_id - for edit mode use selectedHrInfoId or initialData, for create mode use selectedHrInfoId
+        let hr_info_id;
+        if (isEditMode) {
+          hr_info_id = selectedHrInfoId || initialData?.hr_info_id || consultationData?.hr_info_id;
+        } else {
+          hr_info_id = selectedHrInfoId;
+          if (!hr_info_id) {
+            const selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}');
+            hr_info_id = selectedPDL.id;
+          }
+        }
+
+        if (hr_info_id) {
+          const response = await fetch(`${API_BASE_URL}/api/followup-consult/patient/${hr_info_id}`);
+          if (response.ok) {
+            const records = await response.json();
+            console.log('Existing follow-up consultations:', records);
+            
+            // Store records with IDs
+            setFollowUpRecords(records);
+            
+            // Pre-populate selected dates from existing records
+            // Use 'date' field and filter out invalid dates
+            const existingDates = records
+              .map(record => new Date(record.date || record.date_of_followup))
+              .filter(date => !isNaN(date));
+            setFollowUpSelectedDates(existingDates);
+          }
+        }
+      } catch (error) {
+        console.error('Error fetching existing follow-up consultations:', error);
+      }
+      
       // Show date picker modal
       setShowFollowUpDateModal(true);
     } else {
@@ -830,34 +1067,25 @@ function ConsultWizard() {
   
   // Handle follow-up date selection
   const handleFollowUpDateConfirm = () => {
-    setShowFollowUpDateModal(false);
-    setShowFollowUpModal(false);
-    // Proceed with submission including the follow-up dates
-    proceedWithSubmission(followUpSelectedDates);
+    // Check if this is for scheduling checkup or follow-up consultation
+    if (selectedPDLForSchedule) {
+      finalizeScheduleCheckup();
+    } else {
+      setShowFollowUpDateModal(false);
+      setShowFollowUpModal(false);
+      // Proceed with submission including the follow-up dates
+      proceedWithSubmission(followUpSelectedDates);
+    }
   };
   
   // Handle follow-up date modal close
   const handleFollowUpDateCancel = () => {
     setShowFollowUpDateModal(false);
     setFollowUpSelectedDates([]);
-  };
-  
-  // Toggle date selection (add or remove from array)
-  const toggleDateSelection = (date) => {
-    const dateStr = date.toDateString();
-    setFollowUpSelectedDates(prev => {
-      const exists = prev.some(d => d.toDateString() === dateStr);
-      if (exists) {
-        return prev.filter(d => d.toDateString() !== dateStr);
-      } else {
-        return [...prev, date];
-      }
-    });
-  };
-  
-  // Clear all selected dates
-  const clearAllSelectedDates = () => {
-    setFollowUpSelectedDates([]);
+    // Clear schedule checkup state if it was for scheduling
+    if (selectedPDLForSchedule) {
+      setSelectedPDLForSchedule(null);
+    }
   };
 
   // Actual submission logic (extracted from handleFinalSubmit)
@@ -1022,41 +1250,62 @@ function ConsultWizard() {
 
       // Handle follow-up consultation dates if provided
       if (followUpDates && followUpDates.length > 0) {
-        const followUpPayload = {
-          hr_info_id: hr_info_id,
-          dates: followUpDates.map(date => {
-            // Format date as YYYY-MM-DD for the backend
-            const year = date.getFullYear();
-            const month = String(date.getMonth() + 1).padStart(2, '0');
-            const day = String(date.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
-          }),
-          nod_md: currentUserId ? parseInt(currentUserId) : null
-        };
+        // Filter out dates that already exist in the database
+        const existingDates = followUpRecords
+          .map(record => {
+            const date = new Date(record.date || record.date_of_followup);
+            return !isNaN(date) ? date.toDateString() : null;
+          })
+          .filter(dateStr => dateStr !== null);
+        
+        const newDates = followUpDates.filter(date => 
+          !existingDates.includes(date.toDateString())
+        );
+        
+        console.log('Total selected dates:', followUpDates.length);
+        console.log('Existing dates in DB:', existingDates.length);
+        console.log('New dates to submit:', newDates.length);
+        
+        // Only submit if there are new dates to add
+        if (newDates.length > 0) {
+          const followUpPayload = {
+            hr_info_id: hr_info_id,
+            dates: newDates.map(date => {
+              // Format date as YYYY-MM-DD for the backend
+              const year = date.getFullYear();
+              const month = String(date.getMonth() + 1).padStart(2, '0');
+              const day = String(date.getDate()).padStart(2, '0');
+              return `${year}-${month}-${day}`;
+            }),
+            nod_md: currentUserId ? parseInt(currentUserId) : null
+          };
 
-        console.log('Submitting follow-up consultations:', followUpPayload);
+          console.log('Submitting follow-up consultations:', followUpPayload);
 
-        const followUpResponse = await fetch(`${API_BASE_URL}/api/followup-consult`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(followUpPayload),
-        });
+          const followUpResponse = await fetch(`${API_BASE_URL}/api/followup-consult`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(followUpPayload),
+          });
 
-        if (!followUpResponse.ok) {
-          let errorDetails;
-          try {
-            errorDetails = await followUpResponse.json();
-          } catch {
-            errorDetails = await followUpResponse.text();
+          if (!followUpResponse.ok) {
+            let errorDetails;
+            try {
+              errorDetails = await followUpResponse.json();
+            } catch {
+              errorDetails = await followUpResponse.text();
+            }
+            console.error('Follow-up consultation submission error:', errorDetails);
+            // Don't throw error here - consultation was saved successfully, just log the follow-up error
+            console.warn('Main consultation saved but follow-up dates failed to save');
+          } else {
+            const followUpResult = await followUpResponse.json();
+            console.log('Follow-up consultations saved successfully:', followUpResult);
           }
-          console.error('Follow-up consultation submission error:', errorDetails);
-          // Don't throw error here - consultation was saved successfully, just log the follow-up error
-          console.warn('Main consultation saved but follow-up dates failed to save');
         } else {
-          const followUpResult = await followUpResponse.json();
-          console.log('Follow-up consultations saved successfully:', followUpResult);
+          console.log('No new dates to submit - all dates already exist in database');
         }
       }
 
@@ -1717,26 +1966,38 @@ function ConsultWizard() {
                               <td>{record.aka || 'N/A'}</td>
                               <td>{calculateAge(record.date_of_birth)}</td>
                               <td>
-                                <button 
-                                  onClick={() => handleSelectRecord(record)} 
-                                  className={styles.selectButton}
-                                  title="Select Record"
-                                  disabled={pdlDetailsLoading}
-                                >
-                                  {pdlDetailsLoading ? (
-                                    <>
-                                      <div className={styles.spinner}></div>
-                                      Loading...
-                                    </>
-                                  ) : (
-                                    <>
-                                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
-                                      </svg>
-                                      Select
-                                    </>
-                                  )}
-                                </button>
+                                <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                                  <button 
+                                    onClick={() => handleSelectRecord(record)} 
+                                    className={styles.selectButton}
+                                    title="Select Record"
+                                    disabled={pdlDetailsLoading}
+                                  >
+                                    {pdlDetailsLoading ? (
+                                      <>
+                                        <div className={styles.spinner}></div>
+                                        Loading...
+                                      </>
+                                    ) : (
+                                      <>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
+                                        </svg>
+                                        Select
+                                      </>
+                                    )}
+                                  </button>
+                                  <button 
+                                    onClick={() => handleScheduleCheckup(record)} 
+                                    className={styles.scheduleButton}
+                                    title="Schedule Checkup"
+                                  >
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                    </svg>
+                                    Schedule
+                                  </button>
+                                </div>
                               </td>
                             </tr>
                           ))}
@@ -1839,6 +2100,44 @@ function ConsultWizard() {
               <button 
                 className={styles.btnSuccessOk}
                 onClick={handleSuccessModalOk}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Schedule Checkup Success Modal */}
+      {showScheduleSuccessModal && scheduleSuccessData && (
+        <div className={styles.successModalOverlay}>
+          <div className={styles.successModalContent}>
+            <div className={styles.successModalHeader}>
+              <div className={styles.successIcon}>✅</div>
+              <h3>Checkup Scheduled Successfully</h3>
+            </div>
+            <div className={styles.successModalBody}>
+              <p className={styles.successMessage}>
+                Checkup has been scheduled for <strong>{scheduleSuccessData.pdlName}</strong>
+              </p>
+              <div style={{ marginTop: '1rem', padding: '1rem', background: 'rgba(59, 130, 246, 0.1)', borderRadius: '8px', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
+                <div style={{ fontWeight: 600, marginBottom: '0.5rem', color: '#60a5fa' }}>Scheduled Dates:</div>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                  {scheduleSuccessData.dates.map((date, index) => (
+                    <li key={index} style={{ padding: '0.25rem 0', color: '#e2e8f0' }}>
+                      📅 {date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div className={styles.successModalActions}>
+              <button 
+                className={styles.btnSuccessOk}
+                onClick={() => {
+                  setShowScheduleSuccessModal(false);
+                  setScheduleSuccessData(null);
+                }}
               >
                 OK
               </button>
@@ -2069,6 +2368,108 @@ function ConsultWizard() {
                   className={styles.confirmSelectButton}
                 >
                   Confirm Selection
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Schedule Checkup Modal */}
+      {showScheduleModal && selectedPDLForSchedule && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.confirmModalContent}>
+            <div className={styles.modalHeader}>
+              <h3>Schedule Checkup</h3>
+              <button 
+                onClick={cancelScheduleCheckup}
+                className={styles.closeButton}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+              </button>
+            </div>
+            
+            <div className={styles.modalBody}>
+              <div className={styles.confirmMessage}>
+                <p>Schedule a checkup for this PDL?</p>
+              </div>
+              
+              <div className={styles.pdlDetailsCard}>
+                {/* PDL Photo Section */}
+                <div className={styles.pdlPhotoSection}>
+                  {selectedPDLForSchedule.photo_of_pdl ? (
+                    <img 
+                      src={`/api/storage/${selectedPDLForSchedule.photo_of_pdl}`} 
+                      alt="PDL"
+                      className={styles.pdlPhoto}
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        e.target.nextSibling.style.display = 'flex';
+                      }}
+                    />
+                  ) : null}
+                  <div className={styles.pdlPhotoPlaceholder} style={{display: selectedPDLForSchedule.photo_of_pdl ? 'none' : 'flex'}}>
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
+                      <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                    </svg>
+                    <span>No Photo</span>
+                  </div>
+                </div>
+
+                {/* PDL Details */}
+                <div className={styles.pdlDetailsGrid}>
+                  <div className={styles.pdlDetailItem}>
+                    <label>Full Name:</label>
+                    <span>
+                      {selectedPDLForSchedule.last_name}, {selectedPDLForSchedule.first_name} 
+                      {selectedPDLForSchedule.middle_name && ` ${selectedPDLForSchedule.middle_name}`}
+                    </span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>AKA / Alias:</label>
+                    <span>{selectedPDLForSchedule.alias_nickname || selectedPDLForSchedule.aka || 'N/A'}</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Sex:</label>
+                    <span>{selectedPDLForSchedule.sex || 'N/A'}</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Age:</label>
+                    <span>{calculateAge(selectedPDLForSchedule.date_of_birth)} years old</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Civil Status:</label>
+                    <span>{selectedPDLForSchedule.civil_status || 'N/A'}</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Current Cell:</label>
+                    <span>
+                      {selectedPDLForSchedule.cell?.cell_no || 'Unassigned'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              
+              <div className={styles.confirmActions}>
+                <button 
+                  onClick={cancelScheduleCheckup} 
+                  className={styles.cancelConfirmButton}
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={confirmScheduleCheckup} 
+                  className={styles.confirmSelectButton}
+                >
+                  Schedule Checkup
                 </button>
               </div>
             </div>

@@ -27,6 +27,18 @@ function ConsultSearch() {
   const itemsPerPage = 10;
   const [selectedPDL, setSelectedPDL] = useState(null);
   
+  // Schedule checkup modal state
+  const [showScheduleModal, setShowScheduleModal] = useState(false);
+  const [selectedPDLForSchedule, setSelectedPDLForSchedule] = useState(null);
+  const [showScheduleSuccessModal, setShowScheduleSuccessModal] = useState(false);
+  const [scheduleSuccessData, setScheduleSuccessData] = useState(null);
+  
+  // Follow-up date picker modal state for scheduling
+  const [showFollowUpDateModal, setShowFollowUpDateModal] = useState(false);
+  const [followUpCurrentDate, setFollowUpCurrentDate] = useState(new Date());
+  const [followUpSelectedDates, setFollowUpSelectedDates] = useState([]);
+  const [followUpRecords, setFollowUpRecords] = useState([]); // Store records with IDs
+  
   // Theme State
   const [isDarkMode, setIsDarkMode] = useState(() => {
     const savedTheme = localStorage.getItem('theme');
@@ -343,6 +355,207 @@ function ConsultSearch() {
   const clearSelectedPDL = () => {
     setSelectedPDL(null);
     localStorage.removeItem('selectedPDL');
+  };
+
+  const handleScheduleCheckup = async (record) => {
+    setPdlDetailsLoading(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
+      if (response.ok) {
+        const fullData = await response.json();
+        setSelectedPDLForSchedule(fullData);
+        
+        // Fetch existing follow-up consultations and pre-populate selected dates
+        try {
+          const followUpResponse = await fetch(`${API_BASE_URL}/api/followup-consult/patient/${record.id}`);
+          if (followUpResponse.ok) {
+            const followUpData = await followUpResponse.json();
+            // Store full records with IDs
+            setFollowUpRecords(followUpData);
+            // Extract dates for display
+            const dates = followUpData.map(item => new Date(item.date)).filter(date => !isNaN(date));
+            setFollowUpSelectedDates(dates);
+          } else {
+            setFollowUpRecords([]);
+            setFollowUpSelectedDates([]);
+          }
+        } catch (followUpError) {
+          console.error('Error fetching follow-up consultations:', followUpError);
+          setFollowUpRecords([]);
+          setFollowUpSelectedDates([]);
+        }
+        
+        setShowScheduleModal(true);
+      }
+    } catch (error) {
+      console.error('Error fetching PDL details:', error);
+      alert('Failed to load PDL details');
+    } finally {
+      setPdlDetailsLoading(false);
+    }
+  };
+
+  const confirmScheduleCheckup = () => {
+    // Close the PDL confirmation modal and open date picker
+    setShowScheduleModal(false);
+    setShowFollowUpDateModal(true);
+  };
+
+  const finalizeScheduleCheckup = async () => {
+    if (followUpSelectedDates.length === 0) {
+      alert('Please select at least one date for the checkup');
+      return;
+    }
+
+    try {
+      // Get current user from localStorage
+      const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+      const currentUserId = currentUser.id;
+
+      // Filter out dates that already exist in the database
+      const existingDates = followUpRecords.map(record => new Date(record.date).toDateString());
+      const newDates = followUpSelectedDates.filter(date => !existingDates.includes(date.toDateString()));
+
+      // Only submit if there are new dates to add
+      if (newDates.length > 0) {
+        // Prepare follow-up consultation payload with only new dates
+        const followUpPayload = {
+          hr_info_id: selectedPDLForSchedule.id,
+          dates: newDates.map(date => {
+            // Format date as YYYY-MM-DD for the backend
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+          }),
+          nod_md: currentUserId ? parseInt(currentUserId) : null
+        };
+
+        console.log('Submitting new scheduled checkups:', followUpPayload);
+
+        const response = await fetch(`${API_BASE_URL}/api/followup-consult`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(followUpPayload),
+        });
+
+        if (!response.ok) {
+          let errorDetails;
+          try {
+            errorDetails = await response.json();
+          } catch {
+            errorDetails = await response.text();
+          }
+          console.error('Schedule checkup submission error:', errorDetails);
+          throw new Error('Failed to save scheduled checkup');
+        }
+
+        const result = await response.json();
+        console.log('Checkup scheduled successfully:', result);
+      } else {
+        console.log('No new dates to submit');
+      }
+
+      // Store success data and show success modal
+      setScheduleSuccessData({
+        pdlName: `${selectedPDLForSchedule.first_name} ${selectedPDLForSchedule.last_name}`,
+        dates: followUpSelectedDates
+      });
+      
+      // Close date picker modal and reset state
+      setShowFollowUpDateModal(false);
+      setSelectedPDLForSchedule(null);
+      setFollowUpSelectedDates([]);
+      
+      // Show success modal
+      setShowScheduleSuccessModal(true);
+    } catch (error) {
+      console.error('Error scheduling checkup:', error);
+      alert('Failed to schedule checkup. Please try again.');
+    }
+  };
+
+  const cancelScheduleCheckup = () => {
+    setShowScheduleModal(false);
+    setSelectedPDLForSchedule(null);
+  };
+
+  const cancelScheduleDatePicker = () => {
+    setShowFollowUpDateModal(false);
+    setFollowUpSelectedDates([]);
+    setSelectedPDLForSchedule(null);
+  };
+
+  const toggleDateSelection = async (date) => {
+    const dateStr = date.toDateString();
+    const exists = followUpSelectedDates.some(d => d.toDateString() === dateStr);
+    
+    if (exists) {
+      // Check if this date has an existing record in the database
+      const existingRecord = followUpRecords.find(record => {
+        const recordDate = new Date(record.date);
+        return recordDate.toDateString() === dateStr;
+      });
+      
+      if (existingRecord) {
+        // Delete from database
+        try {
+          const response = await fetch(`${API_BASE_URL}/api/followup-consult/${existingRecord.id}`, {
+            method: 'DELETE',
+            headers: {
+              'Content-Type': 'application/json',
+            }
+          });
+          
+          if (response.ok) {
+            console.log('Follow-up consultation deleted successfully');
+            // Remove from records array
+            setFollowUpRecords(prev => prev.filter(r => r.id !== existingRecord.id));
+          } else {
+            console.error('Failed to delete follow-up consultation');
+            alert('Failed to delete the scheduled checkup');
+            return; // Don't remove from UI if deletion failed
+          }
+        } catch (error) {
+          console.error('Error deleting follow-up consultation:', error);
+          alert('Error deleting the scheduled checkup');
+          return; // Don't remove from UI if deletion failed
+        }
+      }
+      
+      // Remove from selected dates
+      setFollowUpSelectedDates(prev => prev.filter(d => d.toDateString() !== dateStr));
+    } else {
+      // Add new date
+      setFollowUpSelectedDates(prev => [...prev, date]);
+    }
+  };
+
+  const clearAllSelectedDates = async () => {
+    // Delete all existing records from database
+    if (followUpRecords.length > 0) {
+      try {
+        const deletePromises = followUpRecords.map(record =>
+          fetch(`${API_BASE_URL}/api/followup-consult/${record.id}`, {
+            method: 'DELETE',
+            headers: {
+              'Content-Type': 'application/json',
+            }
+          })
+        );
+        
+        await Promise.all(deletePromises);
+        console.log('All follow-up consultations deleted successfully');
+        setFollowUpRecords([]);
+      } catch (error) {
+        console.error('Error deleting follow-up consultations:', error);
+        alert('Error deleting some scheduled checkups');
+      }
+    }
+    
+    setFollowUpSelectedDates([]);
   };
 
   const confirmDelete = async () => {
@@ -670,26 +883,38 @@ function ConsultSearch() {
                         <td>{record.aka || 'N/A'}</td>
                         <td>{calculateAge(record.date_of_birth)}</td>
                         <td>
-                          <button 
-                            onClick={() => handleSelectRecord(record)} 
-                            className={styles.selectButton}
-                            title="Select Record"
-                            disabled={pdlDetailsLoading}
-                          >
-                            {pdlDetailsLoading ? (
-                              <>
-                                <div className={styles.spinner}></div>
-                                Loading...
-                              </>
-                            ) : (
-                              <>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
-                                </svg>
-                                Select
-                              </>
-                            )}
-                          </button>
+                          <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                            <button 
+                              onClick={() => handleSelectRecord(record)} 
+                              className={styles.selectButton}
+                              title="Select Record"
+                              disabled={pdlDetailsLoading}
+                            >
+                              {pdlDetailsLoading ? (
+                                <>
+                                  <div className={styles.spinner}></div>
+                                  Loading...
+                                </>
+                              ) : (
+                                <>
+                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2"/>
+                                  </svg>
+                                  Select
+                                </>
+                              )}
+                            </button>
+                            <button 
+                              onClick={() => handleScheduleCheckup(record)} 
+                              className={styles.scheduleButton}
+                              title="Schedule Checkup"
+                            >
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              </svg>
+                              Schedule
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     ))}
@@ -856,6 +1081,342 @@ function ConsultSearch() {
         </div>
       )}
 
+      {/* Schedule Checkup Modal */}
+      {showScheduleModal && selectedPDLForSchedule && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.confirmModalContent}>
+            <div className={styles.modalHeader}>
+              <h3>Schedule Checkup</h3>
+              <button 
+                onClick={cancelScheduleCheckup}
+                className={styles.closeButton}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+              </button>
+            </div>
+            
+            <div className={styles.modalBody}>
+              <div className={styles.confirmMessage}>
+                <p>Schedule a checkup for this PDL?</p>
+              </div>
+              
+              <div className={styles.pdlDetailsCard}>
+                {/* PDL Photo Section */}
+                <div className={styles.pdlPhotoSection}>
+                  {selectedPDLForSchedule.photo_of_pdl ? (
+                    <img 
+                      src={`/api/storage/${selectedPDLForSchedule.photo_of_pdl}`} 
+                      alt="PDL"
+                      className={styles.pdlPhoto}
+                      onError={(e) => {
+                        e.target.style.display = 'none';
+                        e.target.nextSibling.style.display = 'flex';
+                      }}
+                    />
+                  ) : null}
+                  <div className={styles.pdlPhotoPlaceholder} style={{display: selectedPDLForSchedule.photo_of_pdl ? 'none' : 'flex'}}>
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
+                      <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
+                    </svg>
+                    <span>No Photo</span>
+                  </div>
+                </div>
+
+                {/* PDL Details */}
+                <div className={styles.pdlDetailsGrid}>
+                  <div className={styles.pdlDetailItem}>
+                    <label>Full Name:</label>
+                    <span>
+                      {selectedPDLForSchedule.last_name}, {selectedPDLForSchedule.first_name} 
+                      {selectedPDLForSchedule.middle_name && ` ${selectedPDLForSchedule.middle_name}`}
+                    </span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>AKA / Alias:</label>
+                    <span>{selectedPDLForSchedule.alias_nickname || selectedPDLForSchedule.aka || 'N/A'}</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Sex:</label>
+                    <span>{selectedPDLForSchedule.sex || 'N/A'}</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Age:</label>
+                    <span>{calculateAge(selectedPDLForSchedule.date_of_birth)} years old</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Civil Status:</label>
+                    <span>{selectedPDLForSchedule.civil_status || 'N/A'}</span>
+                  </div>
+
+                  <div className={styles.pdlDetailItem}>
+                    <label>Current Cell:</label>
+                    <span>
+                      {selectedPDLForSchedule.cell?.cell_no || 'Unassigned'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              
+              <div className={styles.confirmActions}>
+                <button 
+                  onClick={cancelScheduleCheckup} 
+                  className={styles.cancelConfirmButton}
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={confirmScheduleCheckup} 
+                  className={styles.confirmSelectButton}
+                >
+                  Schedule Checkup
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Follow-up Date Picker Modal for Schedule Checkup */}
+      {showFollowUpDateModal && (() => {
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+          'July', 'August', 'September', 'October', 'November', 'December'];
+        
+        const currentMonth = monthNames[followUpCurrentDate.getMonth()];
+        const currentYear = followUpCurrentDate.getFullYear();
+        
+        const firstDayOfMonth = new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth(), 1);
+        const lastDayOfMonth = new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth() + 1, 0);
+        const firstDayWeekday = firstDayOfMonth.getDay();
+        const daysInMonth = lastDayOfMonth.getDate();
+        const prevMonthLastDay = new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth(), 0).getDate();
+        const prevMonthDays = firstDayWeekday;
+        
+        const calendarDays = [];
+        
+        for (let i = prevMonthDays - 1; i >= 0; i--) {
+          calendarDays.push({
+            day: prevMonthLastDay - i,
+            isCurrentMonth: false,
+            date: new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth() - 1, prevMonthLastDay - i)
+          });
+        }
+        
+        for (let i = 1; i <= daysInMonth; i++) {
+          calendarDays.push({
+            day: i,
+            isCurrentMonth: true,
+            date: new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth(), i)
+          });
+        }
+        
+        const totalDisplayDays = 42;
+        const remainingDays = totalDisplayDays - calendarDays.length;
+        for (let i = 1; i <= remainingDays; i++) {
+          calendarDays.push({
+            day: i,
+            isCurrentMonth: false,
+            date: new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth() + 1, i)
+          });
+        }
+        
+        const isToday = (date) => {
+          const today = new Date();
+          return date.getDate() === today.getDate() &&
+            date.getMonth() === today.getMonth() &&
+            date.getFullYear() === today.getFullYear();
+        };
+        
+        const isSelected = (date) => {
+          return followUpSelectedDates.some(selectedDate =>
+            date.getDate() === selectedDate.getDate() &&
+            date.getMonth() === selectedDate.getMonth() &&
+            date.getFullYear() === selectedDate.getFullYear()
+          );
+        };
+        
+        return (
+          <div className={styles.followUpDateModalOverlay} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0, 0, 0, 0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 3000 }}>
+            <div className={styles.followUpDateModalContent} style={{ background: '#1e293b', borderRadius: '16px', padding: '2rem', maxWidth: '900px', width: '90%', maxHeight: '90vh', overflow: 'auto' }}>
+              <button 
+                onClick={cancelScheduleDatePicker}
+                style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '8px', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ef4444', cursor: 'pointer' }}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </button>
+              
+              <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+                <div style={{ width: '48px', height: '48px', background: 'rgba(59, 130, 246, 0.2)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem', color: '#60a5fa' }}>
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+                  </svg>
+                </div>
+                <h3 style={{ fontSize: '1.5rem', color: '#e2e8f0', margin: '0 0 0.5rem 0' }}>Select Follow-up Date</h3>
+                <p style={{ color: '#94a3b8', margin: 0 }}>Choose a date for the follow-up consultation</p>
+              </div>
+              
+              <div style={{ display: 'flex', gap: '2rem' }}>
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                    <h4 style={{ color: '#e2e8f0', margin: 0 }}>{currentMonth} {currentYear}</h4>
+                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                      <button 
+                        onClick={() => setFollowUpCurrentDate(new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth() - 1, 1))}
+                        style={{ background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.3)', borderRadius: '8px', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#60a5fa', cursor: 'pointer' }}
+                      >
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <polyline points="15,18 9,12 15,6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </button>
+                      <button 
+                        onClick={() => setFollowUpCurrentDate(new Date(followUpCurrentDate.getFullYear(), followUpCurrentDate.getMonth() + 1, 1))}
+                        style={{ background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.3)', borderRadius: '8px', width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#60a5fa', cursor: 'pointer' }}
+                      >
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <polyline points="9,18 15,12 9,6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                  
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '0.5rem', marginBottom: '1rem' }}>
+                    {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map(day => (
+                      <div key={day} style={{ textAlign: 'center', fontSize: '0.75rem', color: '#64748b', fontWeight: 600, padding: '0.5rem 0' }}>
+                        {day}
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '0.5rem' }}>
+                    {calendarDays.map((day, index) => {
+                      const isPast = day.date < new Date().setHours(0, 0, 0, 0);
+                      const selected = isSelected(day.date);
+                      const today = isToday(day.date);
+                      
+                      return (
+                        <button
+                          key={index}
+                          onClick={() => !isPast && day.isCurrentMonth && toggleDateSelection(day.date)}
+                          disabled={isPast || !day.isCurrentMonth}
+                          style={{
+                            padding: '0.75rem',
+                            borderRadius: '8px',
+                            border: selected ? '2px solid #60a5fa' : today ? '2px solid #f59e0b' : '1px solid rgba(71, 85, 105, 0.3)',
+                            background: selected ? 'rgba(59, 130, 246, 0.2)' : 'rgba(30, 41, 59, 0.5)',
+                            color: !day.isCurrentMonth ? '#64748b' : isPast ? '#475569' : '#e2e8f0',
+                            cursor: isPast || !day.isCurrentMonth ? 'not-allowed' : 'pointer',
+                            fontSize: '0.875rem',
+                            fontWeight: selected || today ? 600 : 400,
+                            opacity: !day.isCurrentMonth || isPast ? 0.5 : 1
+                          }}
+                        >
+                          {day.day}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+                
+                <div style={{ width: '300px', background: 'rgba(30, 41, 59, 0.5)', borderRadius: '12px', padding: '1.5rem', border: '1px solid rgba(71, 85, 105, 0.3)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', paddingBottom: '1rem', borderBottom: '1px solid rgba(71, 85, 105, 0.3)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#60a5fa', fontSize: '0.875rem', fontWeight: 600 }}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11l3 3L22 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                      Selected ({followUpSelectedDates.length})
+                    </div>
+                    {followUpSelectedDates.length > 0 && (
+                      <button 
+                        onClick={clearAllSelectedDates}
+                        style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '6px', padding: '0.25rem 0.5rem', color: '#ef4444', fontSize: '0.75rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.25rem' }}
+                      >
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                        Clear All
+                      </button>
+                    )}
+                  </div>
+                  
+                  <div style={{ maxHeight: '300px', overflowY: 'auto' }}>
+                    {followUpSelectedDates.length === 0 ? (
+                      <div style={{ textAlign: 'center', padding: '2rem 1rem', color: '#64748b' }}>
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ margin: '0 auto 1rem' }}>
+                          <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2"/>
+                          <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                          <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                          <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2"/>
+                        </svg>
+                        <p style={{ fontSize: '0.875rem', margin: '0 0 0.5rem 0' }}>No dates selected</p>
+                        <span style={{ fontSize: '0.75rem' }}>Click on dates to select</span>
+                      </div>
+                    ) : (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                        {[...followUpSelectedDates].sort((a, b) => a - b).map((date, index) => (
+                          <div key={index} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.2)', borderRadius: '8px' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                              <div style={{ width: '24px', height: '24px', background: 'rgba(59, 130, 246, 0.2)', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#60a5fa' }}>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2"/>
+                                </svg>
+                              </div>
+                              <div>
+                                <div style={{ fontSize: '0.75rem', color: '#60a5fa', fontWeight: 600 }}>
+                                  {date.toLocaleDateString('en-US', { weekday: 'long' })}
+                                </div>
+                                <div style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>
+                                  {date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                                </div>
+                              </div>
+                            </div>
+                            <button 
+                              onClick={() => toggleDateSelection(date)}
+                              style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '6px', width: '24px', height: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ef4444', cursor: 'pointer' }}
+                            >
+                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                              </svg>
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+              
+              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(71, 85, 105, 0.3)' }}>
+                <button 
+                  onClick={cancelScheduleDatePicker}
+                  style={{ padding: '0.75rem 2rem', background: 'linear-gradient(135deg, #64748b, #475569)', border: 'none', borderRadius: '12px', color: 'white', fontWeight: 600, cursor: 'pointer', fontSize: '0.875rem' }}
+                >
+                  Cancel
+                </button>
+                <button 
+                  onClick={finalizeScheduleCheckup}
+                  disabled={followUpSelectedDates.length === 0}
+                  style={{ padding: '0.75rem 2rem', background: followUpSelectedDates.length === 0 ? '#475569' : 'linear-gradient(135deg, #06b6d4, #2563eb)', border: 'none', borderRadius: '12px', color: 'white', fontWeight: 600, cursor: followUpSelectedDates.length === 0 ? 'not-allowed' : 'pointer', fontSize: '0.875rem', opacity: followUpSelectedDates.length === 0 ? 0.5 : 1 }}
+                >
+                  Confirm & Submit ({followUpSelectedDates.length} dates)
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Delete Confirmation Modal */}
       {showDeleteModal && (
         <div className={styles.modalOverlay}>
@@ -912,6 +1473,44 @@ function ConsultSearch() {
         </div>
       )}
       
+      {/* Schedule Checkup Success Modal */}
+      {showScheduleSuccessModal && scheduleSuccessData && (
+        <div className={styles.successModalOverlay} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0, 0, 0, 0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 4000 }}>
+          <div style={{ background: '#1e293b', borderRadius: '16px', padding: '2rem', maxWidth: '500px', width: '90%', border: '1px solid rgba(71, 85, 105, 0.3)' }}>
+            <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
+              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
+              <h3 style={{ fontSize: '1.5rem', color: '#e2e8f0', margin: 0 }}>Checkup Scheduled Successfully</h3>
+            </div>
+            <div style={{ marginBottom: '1.5rem' }}>
+              <p style={{ color: '#cbd5e1', textAlign: 'center', marginBottom: '1rem' }}>
+                Checkup has been scheduled for <strong style={{ color: '#60a5fa' }}>{scheduleSuccessData.pdlName}</strong>
+              </p>
+              <div style={{ marginTop: '1rem', padding: '1rem', background: 'rgba(59, 130, 246, 0.1)', borderRadius: '8px', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
+                <div style={{ fontWeight: 600, marginBottom: '0.5rem', color: '#60a5fa' }}>Scheduled Dates:</div>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                  {scheduleSuccessData.dates.map((date, index) => (
+                    <li key={index} style={{ padding: '0.25rem 0', color: '#e2e8f0' }}>
+                      📅 {date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <div style={{ textAlign: 'center' }}>
+              <button 
+                onClick={() => {
+                  setShowScheduleSuccessModal(false);
+                  setScheduleSuccessData(null);
+                }}
+                style={{ padding: '0.75rem 2rem', background: 'linear-gradient(135deg, #10b981, #059669)', border: 'none', borderRadius: '12px', color: 'white', fontWeight: 600, cursor: 'pointer', fontSize: '1rem' }}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Theme Change Confirmation Modal */}
       {showThemeModal && (
         <div className={styles.modalOverlay} onClick={cancelThemeChange}>

@@ -182,6 +182,7 @@ function HRWizard() {
   const [modalTextDate, setModalTextDate] = useState('');
   const [modalError, setModalError] = useState('');
   const [datePickerCallback, setDatePickerCallback] = useState(null);
+  const [maxDate, setMaxDate] = useState(null); // null means no restriction, or Date object for max date
 
   // Check if we have saved data on component mount (only for new forms)
   useEffect(() => {
@@ -782,7 +783,8 @@ function HRWizard() {
   };
 
   // Open Date Picker - Called by child components
-  const openDatePicker = (currentValue, callback) => {
+  // maxDateParam: optional Date object or 'today' to restrict future dates
+  const openDatePicker = (currentValue, callback, maxDateParam = null) => {
     let parsedMonth = '', parsedDay = '', parsedYear = '';
     
     if (currentValue) {
@@ -792,6 +794,15 @@ function HRWizard() {
         parsedDay = String(date.getDate()).padStart(2, '0');
         parsedYear = String(date.getFullYear());
       }
+    }
+    
+    // Set max date restriction
+    if (maxDateParam === 'today') {
+      setMaxDate(new Date());
+    } else if (maxDateParam instanceof Date) {
+      setMaxDate(maxDateParam);
+    } else {
+      setMaxDate(null);
     }
     
     setModalMonth(parsedMonth);
@@ -853,7 +864,8 @@ function HRWizard() {
     }
     if (parts[2] && parts[2].length === 4) {
       const y = parseInt(parts[2]);
-      if (y <= new Date().getFullYear()) {
+      const maxYear = maxDate ? maxDate.getFullYear() : new Date().getFullYear();
+      if (y <= maxYear) {
         setModalYear(String(y));
       }
     }
@@ -862,6 +874,16 @@ function HRWizard() {
   const handleModalApply = () => {
     if (modalMonth && modalDay && modalYear) {
       const formattedDate = formatDateToISO(modalMonth, modalDay, modalYear);
+      
+      // Check if date exceeds maxDate restriction
+      if (maxDate) {
+        const selectedDate = new Date(formattedDate);
+        if (selectedDate > maxDate) {
+          setModalError('Date cannot be in the future');
+          return;
+        }
+      }
+      
       if (datePickerCallback) {
         datePickerCallback(formattedDate);
       }
@@ -2457,7 +2479,7 @@ function HRWizard() {
                   >
                     <option value="">Year</option>
                     {Array.from({ length: 100 }, (_, i) => {
-                      const year = new Date().getFullYear() - i;
+                      const year = (maxDate ? maxDate.getFullYear() : new Date().getFullYear()) - i;
                       return <option key={year} value={year}>{year}</option>;
                     })}
                   </select>

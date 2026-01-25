@@ -174,6 +174,27 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
     return `${month}/${day}/${year}`;
   };
 
+  // Helper function to calculate age from date of birth
+  const calculateAge = (dateOfBirth) => {
+    if (!dateOfBirth) {
+      console.log('No date of birth provided');
+      return 0;
+    }
+    const birthDate = new Date(dateOfBirth);
+    if (isNaN(birthDate.getTime())) {
+      console.log('Invalid date:', dateOfBirth);
+      return 0;
+    }
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    console.log(`Birth Date: ${birthDate.toDateString()}, Today: ${today.toDateString()}, Age: ${age}`);
+    return age;
+  };
+
   // Handler to update wizard state for all fields
   const handleChange = (e) => {
     const { name, type, value, checked } = e.target;
@@ -444,11 +465,28 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
   // Error modal states
   const [showErrorModal, setShowErrorModal] = React.useState(false);
   const [errorMessage, setErrorMessage] = React.useState('');
+  
+  // Underage confirmation modal states
+  const [showUnderageModal, setShowUnderageModal] = React.useState(false);
+  const [pendingDateOfBirth, setPendingDateOfBirth] = React.useState(null);
+  const [calculatedAge, setCalculatedAge] = React.useState(0);
 
   // Active section state (1 = Personal Info, 2 = Commitment Info, 3 = Case & Contact Info)
   // Use external state if provided (from HRWizard), otherwise use internal state
   const [internalActiveSection] = React.useState(1);
   const activeSection = externalActiveSection !== undefined ? externalActiveSection : internalActiveSection;
+
+  // Debug: Log when dateOfBirth changes
+  React.useEffect(() => {
+    console.log('Date of Birth value changed:', values.dateOfBirth);
+  }, [values.dateOfBirth]);
+
+  // Debug: Log when underage modal state changes
+  React.useEffect(() => {
+    console.log('=== UNDERAGE MODAL STATE CHANGED ===>',showUnderageModal);
+    console.log('Pending DOB:', pendingDateOfBirth);
+    console.log('Calculated Age:', calculatedAge);
+  }, [showUnderageModal, pendingDateOfBirth, calculatedAge]);
 
   // Set default values for Name of Jail and Origin Lock-up if empty
   React.useEffect(() => {
@@ -816,11 +854,37 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                       onClick={() => {
                         if (openDatePicker) {
                           openDatePicker(values.dateOfBirth || '', (selectedDate) => {
-                            onChange && onChange({
-                              ...values,
-                              dateOfBirth: selectedDate
-                            });
-                          });
+                            console.log('=== DATE PICKER CALLBACK TRIGGERED ===');
+                            console.log('Selected Date:', selectedDate);
+                            
+                            // Calculate age from selected date
+                            const age = calculateAge(selectedDate);
+                            console.log('Calculated age:', age);
+                            console.log('Age check: age < 18?', age < 18);
+                            console.log('Age check: age >= 0?', age >= 0);
+                            
+                            // If under 18, show confirmation modal
+                            if (age < 18 && age >= 0) {
+                              console.log('✓ CONDITION MET - Age is under 18!');
+                              console.log('Setting states and showing modal...');
+                              
+                              // Use setTimeout with longer delay to ensure date picker fully closes and unmounts
+                              setTimeout(() => {
+                                console.log('Inside setTimeout - setting modal states');
+                                setPendingDateOfBirth(selectedDate);
+                                setCalculatedAge(age);
+                                setShowUnderageModal(true);
+                                console.log('Modal states set - should show now');
+                              }, 400);
+                            } else {
+                              // If 18 or older, directly update
+                              console.log('✓ Age 18 or older - updating directly');
+                              onChange && onChange({
+                                ...values,
+                                dateOfBirth: selectedDate
+                              });
+                            }
+                          }, 'today'); // Restrict to today or earlier
                         }
                       }}
                     >
@@ -1005,7 +1069,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                                 ...values,
                                 dateOfCommitment: selectedDate
                               });
-                            });
+                            }, 'today'); // Restrict to today or earlier
                           }
                         }}
                       >
@@ -1210,6 +1274,88 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                   onClick={stopCamera}
                 >
                   ✖ Cancel
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+        {/* Underage Confirmation Modal */}
+        {console.log('Rendering component - showUnderageModal:', showUnderageModal)}
+        {showUnderageModal && ReactDOM.createPortal(
+          <div 
+            className={styles.modalOverlay}
+            style={{ zIndex: 99999 }}
+            onClick={(e) => {
+              // Only close if clicking the overlay itself, not the modal content
+              if (e.target === e.currentTarget) {
+                setShowUnderageModal(false);
+                setPendingDateOfBirth(null);
+              }
+            }}
+          >
+            <div 
+              className={styles.errorModal} 
+              onClick={(e) => e.stopPropagation()} 
+              style={{ 
+                borderColor: '#f59e0b', 
+                maxWidth: '450px',
+                boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)'
+              }}
+            >
+              <div className={styles.errorIcon} style={{ background: 'rgba(245, 158, 11, 0.1)', borderColor: 'rgba(245, 158, 11, 0.3)' }}>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="10" stroke="#f59e0b" strokeWidth="2"/>
+                  <path d="M12 8v4m0 4h.01" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+              </div>
+              <h3 style={{ color: '#f59e0b', fontSize: '1.25rem', marginBottom: '1rem' }}>⚠️ Underage Person Detected</h3>
+              <p style={{ fontSize: '1rem', lineHeight: '1.6', marginBottom: '0.5rem' }}>
+                The selected date of birth indicates the person is <strong style={{ color: '#f59e0b', fontSize: '1.1rem' }}>{calculatedAge} years old</strong>, which is under 18 years of age.
+              </p>
+              <p style={{ fontSize: '0.9rem', marginTop: '0.75rem', color: '#9ca3af', fontStyle: 'italic' }}>
+                Are you sure you want to proceed with this date of birth?
+              </p>
+              <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', marginTop: '1.5rem' }}>
+                <button 
+                  className={styles.errorBtn} 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowUnderageModal(false);
+                    setPendingDateOfBirth(null);
+                  }}
+                  style={{ 
+                    background: '#6b7280',
+                    minWidth: '100px',
+                    padding: '0.6rem 1.5rem',
+                    fontSize: '0.95rem',
+                    fontWeight: '600'
+                  }}
+                >
+                  Cancel
+                </button>
+                <button 
+                  className={styles.errorBtn} 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    // Confirm and apply the date
+                    onChange && onChange({
+                      ...values,
+                      dateOfBirth: pendingDateOfBirth
+                    });
+                    setShowUnderageModal(false);
+                    setPendingDateOfBirth(null);
+                  }}
+                  style={{ 
+                    background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+                    minWidth: '100px',
+                    padding: '0.6rem 1.5rem',
+                    fontSize: '0.95rem',
+                    fontWeight: '600'
+                  }}
+                >
+                  Confirm
                 </button>
               </div>
             </div>
