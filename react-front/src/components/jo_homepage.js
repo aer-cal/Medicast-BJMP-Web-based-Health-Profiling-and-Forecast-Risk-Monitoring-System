@@ -14,6 +14,7 @@ function JoHomepage() {
   });
   const [showThemeModal, setShowThemeModal] = React.useState(false);
   const [pendingTheme, setPendingTheme] = React.useState(null);
+  const [showLogoutModal, setShowLogoutModal] = React.useState(false);
 
   // Check authentication on mount
   React.useEffect(() => {
@@ -86,6 +87,10 @@ function JoHomepage() {
   };
 
   const handleLogout = () => {
+    setShowLogoutModal(true);
+  };
+
+  const confirmLogout = () => {
     // Preserve theme before clearing storage
     const currentTheme = localStorage.getItem('theme');
     
@@ -98,8 +103,13 @@ function JoHomepage() {
       localStorage.setItem('theme', currentTheme);
     }
     
+    setShowLogoutModal(false);
     // Use replace to prevent back button navigation
     navigate('/login_jo', { replace: true });
+  };
+
+  const cancelLogout = () => {
+    setShowLogoutModal(false);
   };
 
   // Close dropdown when clicking outside
@@ -297,6 +307,31 @@ function JoHomepage() {
               </button>
               <button className={styles.themeBtn} onClick={confirmThemeChange}>
                 Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Logout Confirmation Modal */}
+      {showLogoutModal && (
+        <div className={styles.modalOverlay} onClick={cancelLogout}>
+          <div className={styles.modal} onClick={(e) => e.stopPropagation()} style={{borderColor: '#ef4444', background: isDarkMode ? '#1e293b' : 'white'}}>
+            <div className={styles.themeIcon} style={{background: 'rgba(239, 68, 68, 0.1)'}}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <polyline points="16,17 21,12 16,7" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <line x1="21" y1="12" x2="9" y2="12" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <h3 style={{color: '#ef4444', textAlign: 'center'}}>Logout</h3>
+            <p style={{textAlign: 'center', color: isDarkMode ? '#cbd5e1' : '#475569'}}>Are you sure you want to logout?</p>
+            <div style={{display: 'flex', gap: '0.75rem', width: '100%'}}>
+              <button className={styles.cancelBtn} onClick={cancelLogout}>
+                Cancel
+              </button>
+              <button className={styles.logoutBtn} onClick={confirmLogout} style={{background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)', color: 'white', border: 'none'}}>
+                Logout
               </button>
             </div>
           </div>

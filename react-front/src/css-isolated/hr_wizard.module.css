@@ -3099,9 +3099,21 @@
 
 .themeModal h3 {
   margin: 0;
-  color: #f59e0b !important;
+  color: #f59e0b;
   font-size: 1.5rem;
   font-weight: 700;
+}
+
+.logoutTitle {
+  margin: 0;
+  color: #ef4444 !important;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Force logout title red in dark-mode where global h3 rules use !important */
+.hrWizardContainer.darkMode .themeModal .logoutTitle {
+  color: #ef4444 !important;
 }
 
 .themeModal p {
@@ -3151,7 +3163,7 @@
 
 /* Override dark mode h3 color for theme modal specifically */
 .hrWizardContainer.darkMode .themeModal h3 {
-  color: #f59e0b !important;
+  color: #f59e0b;
 }
 
 /* Theme Change Modal Styles */

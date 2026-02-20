@@ -236,94 +236,6 @@
   flex-shrink: 0;
 }
 
-/* Clean Sections */
-.jbrSection {
-  margin: 0 2rem 1.5rem 2rem;
-  background: #1e293b;
-  border: 1px solid #334155;
-  border-radius: 12px;
-  padding: 2rem;
-  transition: all 0.2s ease;
-}
-
-.jbrSection:hover {
-  border-color: #3b82f6;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
-}
-
-/* Clean Section Titles */
-.jbrSectionTitle {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: #60a5fa;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid #334155;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.jbrSectionTitle svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  color: #60a5fa;
-  flex-shrink: 0;
-}
-
-/* Clean Grid Layout */
-.jbrGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
-}
-
-/* Clean Field Groups */
-.jbrFieldGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-}
-
-.jbrFieldGroup label {
-  font-size: 0.8rem;
-  color: #94a3b8;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.jbrFieldGroup label svg {
-  width: 0.875rem;
-  height: 0.875rem;
-  color: #60a5fa;
-  flex-shrink: 0;
-}
-
-/* Clean Field Values */
-.jbrFieldValue {
-  font-size: 0.95rem;
-  color: #e2e8f0;
-  padding: 0.75rem 1rem;
-  background: #0f172a;
-  border: 1px solid #334155;
-  border-radius: 8px;
-  min-height: 42px;
-  display: flex;
-  align-items: center;
-  transition: all 0.2s ease;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.jbrFieldValue:hover {
-  background: #1e293b;
-  border-color: #3b82f6;
-}
-
 /* Clean Interactive Elements */
 .jbrInteractiveIcon {
   display: inline-flex;
@@ -349,11 +261,6 @@
 .jbrInteractiveIcon:hover {
   background: rgba(59, 130, 246, 0.2);
   border-color: #60a5fa;
-}
-
-/* Simple hover effects */
-.jbrHoverLift {
-  transition: all 0.3s ease;
 }
 
 /* Clean gradient text */
@@ -469,29 +376,6 @@
     margin: 1rem 0 1.5rem 0;
   }
 
-  .jbrSection {
-    margin: 0 1rem 1rem 1rem;
-    padding: 1rem;
-  }
-
-  .jbrGrid {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
-
-  .jbrSectionTitle {
-    font-size: 1rem;
-  }
-
-  .jbrFieldGroup label {
-    font-size: 0.75rem;
-  }
-
-  .jbrFieldValue {
-    font-size: 0.875rem;
-    padding: 0.625rem 0.75rem;
-  }
-
   .jbrPageNavigation {
     flex-direction: column;
     gap: 0.5rem;
@@ -503,20 +387,6 @@
     font-size: 0.875rem;
   }
 
-  /* Mobile photo adjustments */
-  .jbrPhotoFrame {
-    width: 120px;
-    height: 150px;
-  }
-
-  .jbrPhotoLabel {
-    font-size: 0.75rem;
-  }
-
-  .jbrPhotoSection {
-    margin-bottom: 1.5rem;
-    padding: 0.5rem 0;
-  }
 }/* Body scroll prevention when modal is open */
 html.modal-open,
 body.modal-open {
@@ -535,8 +405,6 @@ body.modal-open {
 /* Enhanced animations for better UX */
 @media (prefers-reduced-motion: reduce) {
   .jbrModalContent,
-  .jbrSection,
-  .jbrFieldValue,
   .jbrInteractiveIcon {
     animation: none;
     transition: none;
@@ -568,130 +436,6 @@ body.modal-open {
     padding: 0.75rem;
     font-size: 0.9rem;
   }
-}
-
-/* PDL Photo Section Styles */
-.jbrPhotoSection {
-  margin-bottom: 2rem;
-  display: flex;
-  justify-content: center;
-  padding: 1rem 0;
-}
-
-.jbrPhotoContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.jbrPhotoFrame {
-  position: relative;
-  width: 150px;
-  height: 180px;
-  background: #1e293b;
-  border: 2px solid #3b82f6;
-  border-radius: 12px;
-  padding: 8px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-  transition: all 0.2s ease;
-  overflow: hidden;
-}
-
-.jbrPhotoFrame:hover {
-  border-color: #60a5fa;
-  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.3);
-  transform: translateY(-2px);
-}
-
-.jbrPdlPhoto {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 8px;
-  background: rgba(15, 23, 42, 0.8);
-  transition: all 0.3s ease;
-}
-
-.jbrPhotoPlaceholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  color: #94a3b8;
-  background: #0f172a;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  text-align: center;
-  padding: 1rem;
-}
-
-.jbrPhotoPlaceholder svg {
-  color: #60a5fa;
-}
-
-.jbrPhotoLabel {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #60a5fa;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  text-align: center;
-}
-
-/* Additional missing classes */
-.phrHeaderLeft {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.phrLogo {
-  font-size: 2.5rem;
-}
-
-.phrHeaderText h4, .phrHeaderText h5 {
-  margin: 0;
-  font-weight: 700;
-}
-
-.phrHeaderText h4 {
-  font-size: 1.25rem;
-}
-
-.phrHeaderText h5 {
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-.phrPageNavigation {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-.phrPageBtn {
-  padding: 0.75rem 1.5rem;
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  background: rgba(15, 23, 42, 0.8);
-  color: #e2e8f0;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.phrPageBtn:hover {
-  background: rgba(59, 130, 246, 0.2);
-  border-color: rgba(59, 130, 246, 0.4);
-}
-
-.phrPageBtn.active {
-  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-  border-color: rgba(59, 130, 246, 0.5);
 }
 
 .active {
@@ -777,9 +521,7 @@ body.modal-open {
 }
 
 .lightMode .jbrHeaderText h4,
-.lightMode .jbrHeaderText h5,
-.lightMode .phrHeaderText h4,
-.lightMode .phrHeaderText h5 {
+.lightMode .jbrHeaderText h5 {
   color: white;
 }
 
@@ -842,44 +584,6 @@ body.modal-open {
   color: #3b82f6;
 }
 
-.lightMode .jbrSection {
-  background: white;
-  border-color: #e2e8f0;
-}
-
-.lightMode .jbrSection:hover {
-  border-color: #3b82f6;
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
-}
-
-.lightMode .jbrSectionTitle {
-  color: #3b82f6;
-  border-bottom-color: #e2e8f0;
-}
-
-.lightMode .jbrSectionTitle svg {
-  color: #3b82f6;
-}
-
-.lightMode .jbrFieldGroup label {
-  color: #64748b;
-}
-
-.lightMode .jbrFieldGroup label svg {
-  color: #3b82f6;
-}
-
-.lightMode .jbrFieldValue {
-  color: #1e293b;
-  background: #f8fafc;
-  border-color: #e2e8f0;
-}
-
-.lightMode .jbrFieldValue:hover {
-  background: white;
-  border-color: #3b82f6;
-}
-
 .lightMode .jbrInteractiveIcon {
   background: rgba(59, 130, 246, 0.1);
   border-color: #3b82f6;
@@ -917,18 +621,6 @@ body.modal-open {
   color: white;
 }
 
-.lightMode .phrPageBtn {
-  border-color: #e2e8f0;
-  background: #f8fafc;
-  color: #475569;
-}
-
-.lightMode .phrPageBtn:hover {
-  background: rgba(59, 130, 246, 0.1);
-  border-color: #3b82f6;
-}
-
-.lightMode .phrPageBtn.active,
 .lightMode .active {
   background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
   border-color: #3b82f6;
@@ -942,34 +634,6 @@ body.modal-open {
 .lightMode .jbrLoadingSpinner {
   border-color: rgba(59, 130, 246, 0.2);
   border-top-color: #3b82f6;
-}
-
-.lightMode .jbrPhotoFrame {
-  background: white;
-  border-color: #3b82f6;
-  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
-}
-
-.lightMode .jbrPhotoFrame:hover {
-  border-color: #60a5fa;
-  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.2);
-}
-
-.lightMode .jbrPdlPhoto {
-  background: #f8fafc;
-}
-
-.lightMode .jbrPhotoPlaceholder {
-  background: #f8fafc;
-  color: #64748b;
-}
-
-.lightMode .jbrPhotoPlaceholder svg {
-  color: #3b82f6;
-}
-
-.lightMode .jbrPhotoLabel {
-  color: #3b82f6;
 }
 
 .lightMode .jbrPageNavFooter {
