@@ -437,791 +437,1165 @@ function PdlHealthRecordSearch() {
         <head>
           <title>${filename}</title>
           <style>
+            @page {
+              size: A4;
+              margin: 8mm;
+            }
             * {
               -webkit-print-color-adjust: exact;
               print-color-adjust: exact;
+              box-sizing: border-box;
+              margin: 0;
+              padding: 0;
             }
             body { 
               font-family: Arial, sans-serif; 
-              margin: 15px; 
-              color: #333; 
-              font-size: 12px;
-              line-height: 1.4;
-            }
-            .header { 
-              text-align: center; 
-              margin-bottom: 25px; 
-              border-bottom: 2px solid #3b82f6; 
-              padding-bottom: 15px; 
-            }
-            .header h1 { 
-              font-size: 18px; 
-              margin: 0 0 5px 0; 
-              color: #1e40af; 
-            }
-            .header h2 { 
-              font-size: 16px; 
-              margin: 0 0 5px 0; 
-              color: #1e40af; 
-            }
-            .header h3 { 
-              font-size: 14px; 
-              margin: 0; 
-              color: #1e40af; 
-            }
-            .section { 
-              margin-bottom: 20px; 
-              page-break-inside: avoid;
-            }
-            .section-title { 
-              font-size: 14px; 
-              font-weight: bold; 
-              color: #3b82f6; 
-              margin-bottom: 10px; 
-              border-bottom: 1px solid #ddd; 
-              padding-bottom: 5px; 
-              background: #f8fafc;
+              margin: 0;
               padding: 8px;
+              color: #000;
+              font-size: 9px;
+              line-height: 1.2;
             }
-            .field-grid { 
-              display: grid; 
-              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-              gap: 10px; 
-              margin-bottom: 15px;
+            input[type="checkbox"] {
+              width: 12px;
+              height: 12px;
+              cursor: default;
+              appearance: none;
+              -webkit-appearance: none;
+              border: 1.5px solid #000;
+              border-radius: 1px;
+              position: relative;
+              background-color: #fff;
+              display: inline-block;
+              vertical-align: middle;
             }
-            .field { 
-              margin-bottom: 8px; 
-              break-inside: avoid;
+            input[type="checkbox"]:checked {
+              background-color: #000;
+              border-color: #000;
             }
-            .field-label { 
-              font-weight: bold; 
-              color: #555; 
-              font-size: 11px; 
-              margin-bottom: 2px; 
-            }
-            .field-value { 
-              color: #333; 
-              padding: 4px 6px; 
-              background: #f8f9fa; 
-              border-radius: 3px; 
-              border: 1px solid #e2e8f0;
-              font-size: 11px;
-            }
-            .full-width {
-              grid-column: 1 / -1;
-            }
-            table { 
-              width: 100%; 
-              border-collapse: collapse; 
-              margin: 10px 0;
+            input[type="checkbox"]:checked::after {
+              content: '✓';
+              position: absolute;
+              color: #fff;
               font-size: 10px;
-            }
-            th, td { 
-              padding: 6px; 
-              text-align: center; 
-              border: 1px solid #ddd; 
-            }
-            th { 
-              background: #f1f5f9; 
-              font-weight: bold; 
-              color: #475569; 
-            }
-            .page-break { 
-              page-break-before: always; 
-            }
-            .subsection-title {
-              font-size: 12px;
               font-weight: bold;
-              color: #64748b;
-              margin: 15px 0 8px 0;
-              border-bottom: 1px solid #e2e8f0;
-              padding-bottom: 3px;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
             }
-            @media print { 
-              body { margin: 10px; }
-              .section { page-break-inside: avoid; }
+            table {
+              width: 100%;
+              border-collapse: collapse;
+              border: 1px solid #000;
+              font-size: 9px;
+            }
+            td {
+              border: 1px solid #000;
+              padding: 4px 6px;
+              vertical-align: top;
+            }
+            @media print {
+              body { margin: 0; padding: 8px; }
+              .page-break { page-break-before: always; }
             }
           </style>
         </head>
         <body>
-          <div class="header">
-            <h1>🏛️ Republic of the Philippines</h1>
-            <h2>BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h2>
-            <h3>PDL HEALTH RECORD</h3>
-            <p style="margin: 10px 0 0 0; font-size: 11px; color: #666;">Generated on: ${new Date().toLocaleDateString('en-US', { 
-              year: 'numeric', 
-              month: 'long', 
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            })}</p>
-          </div>
-          
-          ${selectedRecord.photo_of_pdl ? `
-          <div class="section" style="text-align: center; margin-bottom: 20px;">
-            <div style="display: inline-block; padding: 10px; border: 2px solid #3b82f6; border-radius: 8px; background: #f8fafc;">
-              <img src="${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}" alt="PDL Photo" style="width: 120px; height: 150px; object-fit: cover; border-radius: 4px; display: block;" />
-              <p style="margin: 8px 0 0 0; font-size: 11px; color: #666; font-weight: bold;">PDL Photograph</p>
+          <!-- Header Section -->
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; gap: 8px;">
+            <div style="display: flex; gap: 8px; align-items: center; flex: 1;">
+              <div style="width: 60px; height: 60px; border: 1.5px solid #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; flex-shrink: 0;">
+                <img src="/BJMPRO-CAR.png" alt="BJMP Logo" style="width: 56px; height: 56px; object-fit: contain;" />
+              </div>
+              <div style="padding-top: 4px;">
+                <div style="font-size: 9px; margin-bottom: 1px; letter-spacing: 0.3px;">REPUBLIC OF THE PHILIPPINES</div>
+                <div style="font-size: 9px; margin-bottom: 1px; letter-spacing: 0.3px;">DEPARTMENT OF INTERIOR AND LOCAL GOVERNMENT</div>
+                <div style="font-size: 10px; font-weight: bold; letter-spacing: 0.3px;">BUREAU OF JAIL MANAGEMENT AND PENOLOGY</div>
+              </div>
             </div>
-          </div>
-          ` : ''}
-          
-          <div class="section">
-            <div class="section-title">I. Basic Information</div>
-            <div class="field-grid">
-              <div class="field">
-                <div class="field-label">Last Name</div>
-                <div class="field-value">${selectedRecord.last_name || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">First Name</div>
-                <div class="field-value">${selectedRecord.first_name || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Middle Name</div>
-                <div class="field-value">${selectedRecord.middle_name || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Alias/Nickname</div>
-                <div class="field-value">${selectedRecord.alias_nickname || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Sex</div>
-                <div class="field-value">${selectedRecord.sex || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Age</div>
-                <div class="field-value">${calculateAge(selectedRecord.date_of_birth)}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Civil Status</div>
-                <div class="field-value">${selectedRecord.civil_status || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Educational Attainment</div>
-                <div class="field-value">${selectedRecord.educ_attainment || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Date of Birth</div>
-                <div class="field-value">${selectedRecord.date_of_birth || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Place of Birth</div>
-                <div class="field-value">${selectedRecord.place_of_birth || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Date of Commitment</div>
-                <div class="field-value">${selectedRecord.date_of_commitment || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Name of Jail</div>
-                <div class="field-value">${selectedRecord.name_of_jail || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Origin Lock-up</div>
-                <div class="field-value">${selectedRecord.origin_lock_up || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Philhealth No.</div>
-                <div class="field-value">${selectedRecord.philhealth_no || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Case No.</div>
-                <div class="field-value">${selectedRecord.case_no || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Contact Person</div>
-                <div class="field-value">${selectedRecord.name_of_contact_person || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Relationship</div>
-                <div class="field-value">${selectedRecord.relationship || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Contact Address</div>
-                <div class="field-value">${selectedRecord.add_of_contact_person || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Contact Phone/Email</div>
-                <div class="field-value">${selectedRecord.phone_email || 'N/A'}</div>
+            <div style="text-align: right; padding-top: 2px; min-width: 220px; flex-shrink: 0;">
+              <div style="font-size: 10px; margin-bottom: 12px;">Form No. <span style="border-bottom: 1px solid #000; display: inline-block; width: 70px; margin-left: 3px;"></span></div>
+              <div style="display: flex; gap: 6px; justify-content: flex-end; font-size: 9px;">
+                <span>Final Remarks:</span>
+                <label style="display: flex; align-items: center; gap: 3px;">
+                  <input type="checkbox" ${selectedRecord?.final_remarks === 'Release' ? 'checked' : ''} disabled />
+                  <span>Release</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 3px;">
+                  <input type="checkbox" ${selectedRecord?.final_remarks === 'Transfer' ? 'checked' : ''} disabled />
+                  <span>Transfer</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 3px;">
+                  <input type="checkbox" ${selectedRecord?.final_remarks === 'Death' ? 'checked' : ''} disabled />
+                  <span>Death</span>
+                </label>
               </div>
             </div>
           </div>
 
-          <div class="section">
-            <div class="section-title">II. Initial Health Assessment</div>
-            <div class="field-grid">
-              <div class="field">
-                <div class="field-label">Present Health Condition</div>
-                <div class="field-value">${selectedRecord.hr_a_medical_history?.present_health_condition || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Blood Type</div>
-                <div class="field-value">${selectedRecord.hr_a_medical_history?.blood_type || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Pediatric History</div>
-                <div class="field-value">${selectedRecord.hr_a_medical_history?.pediatric_history || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Major Adult Illnesses</div>
-                <div class="field-value">${selectedRecord.hr_a_medical_history?.major_adult_illnesses || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Major Surgeries</div>
-                <div class="field-value">${selectedRecord.hr_a_medical_history?.major_surgeries || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Serious Physical Injuries</div>
-                <div class="field-value">${selectedRecord.hr_a_medical_history?.serious_physical_injuries || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Limitations in Motion</div>
-                <div class="field-value">${selectedRecord.hr_a_medical_history?.limit_in_range_of_motion || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Medications History</div>
-                <div class="field-value">${selectedRecord.hr_a_medical_history?.medications_history || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">History of Transfusions</div>
-                <div class="field-value">${selectedRecord.hr_a_medical_history?.history_of_transfusions || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Mental/Emotional Problems</div>
-                <div class="field-value">${selectedRecord.hr_a_medical_history?.mental_emotional_problems || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Allergies</div>
-                <div class="field-value">${selectedRecord.hr_a_medical_history?.allergies || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Family History - Others</div>
-                <div class="field-value">${selectedRecord.hr_a_medical_history?.fm_others || 'N/A'}</div>
-              </div>
-            </div>
+          <!-- Black Header Bar -->
+          <div style="background: #000; color: #fff; padding: 4px 8px; margin-bottom: 0; display: flex; justify-content: space-between; align-items: center;">
+            <div style="font-size: 10px; font-weight: bold; letter-spacing: 0.3px;">PDL HEALTH RECORD</div>
+            <div style="font-size: 8px; font-style: italic; letter-spacing: 0.2px;">CONFIDENTIAL - Authorized Health Personnel only.</div>
           </div>
 
-          <div class="section">
-            <div class="section-title">III. Psychiatric History</div>
-            <div class="field-grid">
-              <div class="field">
-                <div class="field-label">Consulted Psychiatrist</div>
-                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.consulted_psychiatrist ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Consultation Date</div>
-                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.consultation_date || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Confined in Facility</div>
-                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.confined ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Confinement Date</div>
-                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.confinement_date || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Confinement Place</div>
-                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.confinement_place || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Diagnosis</div>
-                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.diagnosis || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Medication Taken</div>
-                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.medication || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">ARV Treatment</div>
-                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.arv_treatment ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">ARV Start Date</div>
-                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.arv_start || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">ARV Place</div>
-                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.arv_place || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">OB/GYNE - LMP</div>
-                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.lmp || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">OB/GYNE - G/P</div>
-                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.g_gravida || ''} / ${selectedRecord.hr_a_psychiatric_history?.p_para || ''}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Vaccines</div>
-                <div class="field-value">${selectedRecord.hr_a_psychiatric_history?.vaccines || 'N/A'}</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="section">
-            <div class="section-title">IV. Alcohol, Smoking, and Drugs History</div>
-            <div class="field-grid">
-              <div class="field">
-                <div class="field-label">Alcohol Drinker</div>
-                <div class="field-value">${selectedRecord.hr_a_drugs_history?.alcohol_drinker ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Alcohol Age of Onset</div>
-                <div class="field-value">${selectedRecord.hr_a_drugs_history?.alcohol_age_at_onset || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Frequency (Alcohol)</div>
-                <div class="field-value">${selectedRecord.hr_a_drugs_history?.use_per_week || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Type of Drinks</div>
-                <div class="field-value">${selectedRecord.hr_a_drugs_history?.type_of_drinks || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Volume of Alcohol</div>
-                <div class="field-value">${selectedRecord.hr_a_drugs_history?.volume_of_alcohol || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Smoking Status</div>
-                <div class="field-value">${selectedRecord.hr_a_drugs_history?.smoking || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Smoking Age of Onset</div>
-                <div class="field-value">${selectedRecord.hr_a_drugs_history?.smoking_age_at_onset || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Cigarettes a Day</div>
-                <div class="field-value">${selectedRecord.hr_a_drugs_history?.cigarette_a_day || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Use of Illicit Drugs</div>
-                <div class="field-value">${selectedRecord.hr_a_drugs_history?.use_drugs ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Drugs Age of Onset</div>
-                <div class="field-value">${selectedRecord.hr_a_drugs_history?.drugs_age_at_onset || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Injecting Drugs</div>
-                <div class="field-value">${selectedRecord.hr_a_drugs_history?.injecting_drugs ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Uses More Than One Drug</div>
-                <div class="field-value">${selectedRecord.hr_a_drugs_history?.use_more_than_one_drugs ? 'Yes' : 'No'}</div>
-              </div>
-            </div>
-            
-            <div class="subsection-title">Drug Use Details</div>
-            <table>
-              <thead>
-                <tr>
-                  <th>Type</th>
-                  <th>Drug</th>
-                  <th>Frequency</th>
-                  <th>Last Intake</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Primary</td>
-                  <td>${selectedRecord.hr_a_drugs_history?.primary_use || 'N/A'}</td>
-                  <td>${selectedRecord.hr_a_drugs_history?.pri_frequency || 'N/A'}</td>
-                  <td>${selectedRecord.hr_a_drugs_history?.pri_last_intake || 'N/A'}</td>
-                </tr>
-                <tr>
-                  <td>Secondary</td>
-                  <td>${selectedRecord.hr_a_drugs_history?.secondary_use || 'N/A'}</td>
-                  <td>${selectedRecord.hr_a_drugs_history?.sec_frequency || 'N/A'}</td>
-                  <td>${selectedRecord.hr_a_drugs_history?.sec_last_intake || 'N/A'}</td>
-                </tr>
-                <tr>
-                  <td>Other</td>
-                  <td>${selectedRecord.hr_a_drugs_history?.other_use || 'N/A'}</td>
-                  <td>${selectedRecord.hr_a_drugs_history?.oth_frequency || 'N/A'}</td>
-                  <td>${selectedRecord.hr_a_drugs_history?.oth_last_intake || 'N/A'}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="page-break"></div>
-
-          <div class="section">
-            <div class="section-title">B. Physical Examination on Arrival</div>
-            <div class="subsection-title">Vital Signs & Measurements</div>
-            <div class="field-grid">
-              <div class="field">
-                <div class="field-label">Temperature (°C)</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.temp || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">BP (mmHg)</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.bp || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">HR (bpm)</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.hr || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">RR (cpm)</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.rr || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Height (m)</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.height || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Weight (kg)</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.weight || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">BMI (kg/m²)</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.bmi || 'N/A'}</div>
-              </div>
-            </div>
-
-            <div class="subsection-title">Physical Examination Findings</div>
-            <div class="field-grid">
-              <div class="field">
-                <div class="field-label">General Appearance</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.general_appearance ? 'Abnormal' : 'Normal'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Head, Eyes, Ears, Nose and Throat</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.head ? 'Abnormal' : 'Normal'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Neck</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.neck ? 'Abnormal' : 'Normal'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Chest/Lungs</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.chest ? 'Abnormal' : 'Normal'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Heart</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.heart ? 'Abnormal' : 'Normal'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Abdomen</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.abdomen ? 'Abnormal' : 'Normal'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Genito-urinary</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.genito_urinary ? 'Abnormal' : 'Normal'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Musculo-skeletal</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.musculo_skeletal ? 'Abnormal' : 'Normal'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Extremities</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.extremities ? 'Abnormal' : 'Normal'}</div>
-              </div>
-              <div class="field full-width">
-                <div class="field-label">Other Significant Findings</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.other_findings || 'N/A'}</div>
-              </div>
-              <div class="field full-width">
-                <div class="field-label">Detailed Findings</div>
-                <div class="field-value">${selectedRecord.hr_b_physical_examination?.detailed_findings || 'N/A'}</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="section">
-            <div class="section-title">C. TB Entry Screening Checklist</div>
-            <div class="field-grid">
-              <div class="field">
-                <div class="field-label">Unexplained Cough</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.unexplained_cough ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">BMI < 18.5</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.bmi_low ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Known Medical Condition</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.known_medical_condition ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Blood-streaked Sputum</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.blood_streaked_sputum ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Weight Loss</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.weight_loss ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Persistent Fever</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.persistent_fever ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Chest X-ray Suggestion of TB</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.xray_suggestion ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">History of Previous TB Treatment</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.tb_treatment_history ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">TB Treatment Specify</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.tb_tratment_specify || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Exposure to TB</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.exposure_to_tb ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Exposure Specify</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.exposure_specify || 'N/A'}</div>
-              </div>
-              <div class="field full-width">
-                <div class="field-label">Remarks</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.remarks || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Final Result</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_screening?.final_result || 'N/A'}</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="section">
-            <div class="section-title">Conclusion</div>
-            <div class="field-grid">
-              <div class="field">
-                <div class="field-label">No Physical Injury</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.no_physical_injury ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">No Skin Markings</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.no_skin_markings ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Practically Healthy</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.practically_healthy ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Require SBIRT</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_sbirt ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Require PHILPEN</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_philpen ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Require Neuro Evaluation</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_neuro_eval ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Require Ill Treatment Documentation</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.require_ill_treatment_doc ? 'Yes' : 'No'}</div>
-              </div>
-              <div class="field full-width">
-                <div class="field-label">Other Impressions</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.other_impressions || 'N/A'}</div>
-              </div>
-              <div class="field full-width">
-                <div class="field-label">Recommendation</div>
-                <div class="field-value">${selectedRecord.hr_c_tb_conclusion?.recommendation || 'N/A'}</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Body Markings Section -->
-          <div class="section">
-            <div class="section-title">Body Markings</div>
-            <div style="display: flex; gap: 30px; margin-top: 15px;">
-              <!-- Front Body Markings -->
-              <div style="flex: 1;">
-                <h4 style="text-align: center; color: #1e40af; font-size: 13px; margin-bottom: 10px;">Front</h4>
-                
-                <!-- Front Body Image with Markings -->
-                <div style="position: relative; width: 100%; display: flex; justify-content: center; margin-bottom: 15px;">
-                  <div style="position: relative; display: inline-block;">
-                    <img src="http://localhost:3000/front_body.png" alt="Body front" style="max-width: 200px; height: auto; border-radius: 8px; border: 1px solid #ddd; display: block;" />
-                    ${bodyMarkings.front.map((mark, index) => {
-                      // Count how many marks of the same type appear before this one
-                      const markTypeCount = bodyMarkings.front.slice(0, index).filter(m => m.mark_type === mark.mark_type).length + 1;
-                      
-                      // Use same colors as TB Conclusion
-                      const getMarkColor = (type) => {
-                        const colors = {
-                          tattoo: '#FF0000',
-                          piercing: '#0000FF',
-                          scar: '#800080',
-                          burn: '#FFA500',
-                          bruise: '#4B0082',
-                          wound: '#8B0000'
-                        };
-                        return colors[type] || '#FF0000';
-                      };
-                      
-                      return `
-                      <div style="
-                        position: absolute;
-                        left: ${mark.position_x}%;
-                        top: ${mark.position_y}%;
-                        width: 16px;
-                        height: 16px;
-                        border-radius: 50%;
-                        background-color: ${getMarkColor(mark.mark_type)};
-                        border: 2px solid white;
-                        transform: translate(-50%, -50%);
-                        -webkit-print-color-adjust: exact;
-                        print-color-adjust: exact;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                      ">
-                        <span style="
-                          color: white;
-                          font-weight: bold;
-                          font-size: 10px;
-                          text-align: center;
-                          line-height: 1;
-                        ">${markTypeCount}</span>
-                      </div>`;
-                    }).join('')}
-                  </div>
-                </div>
-                
-                ${bodyMarkings.front.length === 0 ? 
-                  '<p style="text-align: center; color: #666; font-size: 11px;">No markings on front body</p>' : 
-                  bodyMarkings.front.map((mark, index) => {
-                    // Count how many marks of the same type appear before this one
-                    const markTypeCount = bodyMarkings.front.slice(0, index).filter(m => m.mark_type === mark.mark_type).length + 1;
-                    
-                    // Use same colors as TB Conclusion
-                    const getMarkColor = (type) => {
-                      const colors = {
-                        tattoo: '#FF0000',
-                        piercing: '#0000FF',
-                        scar: '#800080',
-                        burn: '#FFA500',
-                        bruise: '#4B0082',
-                        wound: '#8B0000'
-                      };
-                      return colors[type] || '#FF0000';
-                    };
-                    
-                    return `
-                    <div style="padding: 8px; margin-bottom: 8px; background-color: #f1f5f9; border-left: 3px solid ${getMarkColor(mark.mark_type)}; border-radius: 4px;">
-                      <div style="font-weight: bold; color: #1e293b; font-size: 11px; text-transform: capitalize; margin-bottom: 3px;">
-                        ${mark.mark_type} ${markTypeCount}
+          <!-- Form Table -->
+          <table>
+            <tbody>
+              <!-- Name Row -->
+              <tr>
+                <td colspan="7">
+                  <div style="display: flex; gap: 6px; align-items: flex-start;">
+                    <strong style="min-width: 35px; font-size: 8px;">Name:</strong>
+                    <div style="flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr 0.7fr; gap: 8px;">
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 14px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.last_name || ''}</div>
+                        <div style="font-size: 7px; color: #666;">Surname</div>
                       </div>
-                      <div style="color: #475569; font-size: 10px;">
-                        ${mark.description || 'No description'}
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 14px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.first_name || ''}</div>
+                        <div style="font-size: 7px; color: #666;">First Name</div>
                       </div>
-                      <div style="color: #94a3b8; font-size: 9px; margin-top: 3px;">
-                        Position: ${mark.position_x}% x ${mark.position_y}%
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 14px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.middle_name || ''}</div>
+                        <div style="font-size: 7px; color: #666;">Middle Name</div>
                       </div>
-                    </div>`;
-                  }).join('')
-                }
-              </div>
-              
-              <!-- Back Body Markings -->
-              <div style="flex: 1;">
-                <h4 style="text-align: center; color: #1e40af; font-size: 13px; margin-bottom: 10px;">Back</h4>
-                
-                <!-- Back Body Image with Markings -->
-                <div style="position: relative; width: 100%; display: flex; justify-content: center; margin-bottom: 15px;">
-                  <div style="position: relative; display: inline-block;">
-                    <img src="http://localhost:3000/back_body.png" alt="Body back" style="max-width: 200px; height: auto; border-radius: 8px; border: 1px solid #ddd; display: block;" />
-                    ${bodyMarkings.back.map((mark, index) => {
-                      // Count how many marks of the same type appear before this one
-                      const markTypeCount = bodyMarkings.back.slice(0, index).filter(m => m.mark_type === mark.mark_type).length + 1;
-                      
-                      // Use same colors as TB Conclusion
-                      const getMarkColor = (type) => {
-                        const colors = {
-                          tattoo: '#FF0000',
-                          piercing: '#0000FF',
-                          scar: '#800080',
-                          burn: '#FFA500',
-                          bruise: '#4B0082',
-                          wound: '#8B0000'
-                        };
-                        return colors[type] || '#FF0000';
-                      };
-                      
-                      return `
-                      <div style="
-                        position: absolute;
-                        left: ${mark.position_x}%;
-                        top: ${mark.position_y}%;
-                        width: 16px;
-                        height: 16px;
-                        border-radius: 50%;
-                        background-color: ${getMarkColor(mark.mark_type)};
-                        border: 2px solid white;
-                        transform: translate(-50%, -50%);
-                        -webkit-print-color-adjust: exact;
-                        print-color-adjust: exact;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-                        box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-                      ">
-                        <span style="
-                          color: white;
-                          font-weight: bold;
-                          font-size: 10px;
-                          text-align: center;
-                          line-height: 1;
-                        ">${markTypeCount}</span>
-                      </div>`;
-                    }).join('')}
-                  </div>
-                </div>
-                
-                ${bodyMarkings.back.length === 0 ? 
-                  '<p style="text-align: center; color: #666; font-size: 11px;">No markings on back body</p>' : 
-                  bodyMarkings.back.map((mark, index) => {
-                    // Count how many marks of the same type appear before this one
-                    const markTypeCount = bodyMarkings.back.slice(0, index).filter(m => m.mark_type === mark.mark_type).length + 1;
-                    
-                    // Use same colors as TB Conclusion
-                    const getMarkColor = (type) => {
-                      const colors = {
-                        tattoo: '#FF0000',
-                        piercing: '#0000FF',
-                        scar: '#800080',
-                        burn: '#FFA500',
-                        bruise: '#4B0082',
-                        wound: '#8B0000'
-                      };
-                      return colors[type] || '#FF0000';
-                    };
-                    
-                    return `
-                    <div style="padding: 8px; margin-bottom: 8px; background-color: #f1f5f9; border-left: 3px solid ${getMarkColor(mark.mark_type)}; border-radius: 4px;">
-                      <div style="font-weight: bold; color: #1e293b; font-size: 11px; text-transform: capitalize; margin-bottom: 3px;">
-                        ${mark.mark_type} ${markTypeCount}
-                      </div>
-                      <div style="color: #475569; font-size: 10px;">
-                        ${mark.description || 'No description'}
-                      </div>
-                      <div style="color: #94a3b8; font-size: 9px; margin-top: 3px;">
-                        Position: ${mark.position_x}% x ${mark.position_y}%
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 14px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.alias_nickname || ''}</div>
+                        <div style="font-size: 7px; color: #666;">A.K.A.</div>
                       </div>
                     </div>
-                  `;
-                  }).join('')
-                }
-              </div>
-            </div>
-          </div>
+                  </div>
+                </td>
+                <td rowspan="5" style="padding: 4px; vertical-align: middle; text-align: center; width: 100px; background: #f9f9f9;">
+                  <div style="font-size: 7px; font-style: italic; color: #666; margin-bottom: 3px;">(photo of PDL)</div>
+                  <div style="width: 90px; height: 90px; border: 1px solid #ccc; margin: 0 auto; display: flex; align-items: center; justify-content: center; background: #fff; overflow: hidden;">
+                    ${selectedRecord?.photo_of_pdl ? 
+                      `<img src="${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}" alt="PDL" style="width: 100%; height: 100%; object-fit: cover;" />`
+                      : '<div style="font-size: 7px; color: #999; text-align: center; padding: 5px;">No Photo</div>'}
+                  </div>
+                </td>
+              </tr>
 
-          <div style="margin-top: 40px; text-align: center; font-size: 10px; color: #666; border-top: 1px solid #ddd; padding-top: 15px;">
-            <p><strong>PDL Health Record</strong> - Bureau of Jail Management and Penology</p>
-            <p>This document is confidential and contains sensitive medical information.</p>
-          </div>
+              <!-- Sex, Age, Civil Status, Educational Attainment Row -->
+              <tr>
+                <td style="width: 15%;">
+                  <div style="display: flex; align-items: center; gap: 4px; font-size: 8px;">
+                    <strong>Sex:</strong>
+                    <label style="display: flex; align-items: center; gap: 2px;">
+                      <input type="checkbox" ${selectedRecord?.sex === 'M' ? 'checked' : ''} disabled />
+                      <span>M</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 2px; margin-left: 3px;">
+                      <input type="checkbox" ${selectedRecord?.sex === 'F' ? 'checked' : ''} disabled />
+                      <span>F</span>
+                    </label>
+                  </div>
+                </td>
+                <td style="width: 10%;">
+                  <div style="font-size: 8px;"><strong>Age:</strong> ${calculateAge(selectedRecord.date_of_birth)}</div>
+                </td>
+                <td style="width: 25%;">
+                  <div style="font-size: 8px;"><strong>Civil status:</strong> ${selectedRecord?.civil_status || ''}</div>
+                  <div style="font-size: 7px; color: #666;">(single/married/widow/others)</div>
+                </td>
+                <td colspan="4">
+                  <div style="font-size: 8px;"><strong>Educational attainment:</strong> ${selectedRecord?.educ_attainment || ''}</div>
+                  <div style="font-size: 7px; color: #666;">(grade/year/degree)</div>
+                </td>
+              </tr>
+
+              <!-- Date of Birth, Place of Birth Row -->
+              <tr>
+                <td colspan="2" style="vertical-align: middle;">
+                  <div style="display: flex; gap: 4px; align-items: center;">
+                    <strong style="font-size: 8px; white-space: nowrap;">Date of birth:</strong>
+                    <div style="display: flex; gap: 2px; align-items: center;">
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 12px; min-width: 18px; font-size: 8px; margin-bottom: 1px;">
+                          ${selectedRecord?.date_of_birth ? String(new Date(selectedRecord.date_of_birth).getMonth() + 1).padStart(2, '0') : ''}
+                        </div>
+                        <div style="font-size: 6px; color: #666;">MM</div>
+                      </div>
+                      <span style="font-size: 8px; padding-bottom: 8px;">/</span>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 12px; min-width: 18px; font-size: 8px; margin-bottom: 1px;">
+                          ${selectedRecord?.date_of_birth ? String(new Date(selectedRecord.date_of_birth).getDate()).padStart(2, '0') : ''}
+                        </div>
+                        <div style="font-size: 6px; color: #666;">DD</div>
+                      </div>
+                      <span style="font-size: 8px; padding-bottom: 8px;">/</span>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 12px; min-width: 28px; font-size: 8px; margin-bottom: 1px;">
+                          ${selectedRecord?.date_of_birth ? new Date(selectedRecord.date_of_birth).getFullYear() : ''}
+                        </div>
+                        <div style="font-size: 6px; color: #666;">YY</div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td colspan="5" style="vertical-align: middle;">
+                  <div style="display: flex; gap: 6px; align-items: center;">
+                    <strong style="white-space: nowrap; font-size: 8px;">Place of birth:</strong>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 4px; flex: 1;">
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 12px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.pob_municipality || ''}</div>
+                        <div style="font-size: 6px; color: #666;">Municipality/City</div>
+                      </div>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 12px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.pob_province || ''}</div>
+                        <div style="font-size: 6px; color: #666;">Province</div>
+                      </div>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 12px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.pob_region || ''}</div>
+                        <div style="font-size: 8px; color: #666;">Region</div>
+                      </div>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 18px; margin-bottom: 2px; font-size: 10px;">${selectedRecord?.pob_country || ''}</div>
+                        <div style="font-size: 8px; color: #666;">Country</div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Date of Commitment, Name of Jail Row -->
+              <tr>
+                <td colspan="2" style="vertical-align: middle;">
+                  <div style="display: flex; gap: 8px; align-items: center;">
+                    <strong style="font-size: 10px; white-space: nowrap;">Date of commitment:</strong>
+                    <div style="display: flex; gap: 4px; align-items: center;">
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 18px; min-width: 25px; font-size: 10px; margin-bottom: 2px;">
+                          ${selectedRecord?.date_of_commitment ? String(new Date(selectedRecord.date_of_commitment).getMonth() + 1).padStart(2, '0') : ''}
+                        </div>
+                        <div style="font-size: 8px; color: #666;">MM</div>
+                      </div>
+                      <span style="font-size: 10px; padding-bottom: 12px;">/</span>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 18px; min-width: 25px; font-size: 10px; margin-bottom: 2px;">
+                          ${selectedRecord?.date_of_commitment ? String(new Date(selectedRecord.date_of_commitment).getDate()).padStart(2, '0') : ''}
+                        </div>
+                        <div style="font-size: 8px; color: #666;">DD</div>
+                      </div>
+                      <span style="font-size: 10px; padding-bottom: 12px;">/</span>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 18px; min-width: 35px; font-size: 10px; margin-bottom: 2px;">
+                          ${selectedRecord?.date_of_commitment ? new Date(selectedRecord.date_of_commitment).getFullYear() : ''}
+                        </div>
+                        <div style="font-size: 8px; color: #666;">YY</div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td colspan="5">
+                  <div><strong>Name of jail:</strong> ${selectedRecord?.name_of_jail || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Origin Lock-up, PhilHealth No Row -->
+              <tr>
+                <td colspan="2" style="font-size: 8px;">
+                  <div><strong>Origin lock-up:</strong> ${selectedRecord?.origin_lock_up || ''}</div>
+                </td>
+                <td colspan="6" style="font-size: 8px;">
+                  <div><strong>PhilHealth No:</strong> ${selectedRecord?.philhealth_no || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Case, Case No Row -->
+              <tr>
+                <td colspan="4" style="font-size: 8px;">
+                  <div><strong>Case:</strong> ${selectedRecord?.case_ || ''}</div>
+                </td>
+                <td colspan="4" style="font-size: 8px;">
+                  <div><strong>Case No:</strong> ${selectedRecord?.case_no || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Name of contact person, Relationship Row -->
+              <tr>
+                <td colspan="4" style="font-size: 8px;">
+                  <div><strong>Name of contact person:</strong> ${selectedRecord?.name_of_contact_person || ''}</div>
+                </td>
+                <td colspan="4" style="font-size: 8px;">
+                  <div><strong>Relationship:</strong> ${selectedRecord?.relationship || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Address of contact person, Phone/Email Row -->
+              <tr>
+                <td colspan="4" style="font-size: 8px;">
+                  <div><strong>Address of contact person:</strong> ${selectedRecord?.add_of_contact_person || ''}</div>
+                </td>
+                <td colspan="4" style="font-size: 8px;">
+                  <div><strong>Phone / Email:</strong> ${selectedRecord?.phone_email || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Section Header: A. INITIAL HEALTH ASSESSMENT -->
+              <tr>
+                <td colspan="8" style="padding: 6px 8px; background: #fff; border-top: 3px solid #000;">
+                  <div style="font-size: 10px; font-weight: bold;">A. INITIAL HEALTH ASSESSMENT</div>
+                </td>
+              </tr>
+
+              <!-- Present Health Condition & Blood type Row -->
+              <tr>
+                <td colspan="7" style="font-size: 8px;">
+                  <div style="margin-bottom: 6px;"><strong>Present Health Condition:</strong> ${selectedRecord?.hr_a_medical_history?.present_health_condition || ''}</div>
+                  <div><strong>PAST MEDICAL HISTORY</strong> <span style="font-size: 7px; font-style: italic;">(Please enumerate/document as applicable):</span></div>
+                </td>
+                <td style="font-size: 8px;">
+                  <div><strong>Blood type:</strong> ${selectedRecord?.hr_a_medical_history?.blood_type || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Pediatric History Row -->
+              <tr>
+                <td colspan="7" style="min-height: 30px; font-size: 8px;">
+                  <div>Pediatric History / Significant Childhood Illnesses: ${selectedRecord?.hr_a_medical_history?.pediatric_history || ''}</div>
+                </td>
+                <td rowspan="2" style="font-size: 8px;">
+                  <div><strong>Allergies:</strong> ${selectedRecord?.hr_a_medical_history?.allergies || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Major Adult Illnesses Row -->
+              <tr>
+                <td colspan="7" style="min-height: 30px; font-size: 8px;">
+                  <div>Major Adult Illnesses: ${selectedRecord?.hr_a_medical_history?.major_adult_illnesses || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Major Surgeries Row -->
+              <tr>
+                <td colspan="7" style="min-height: 30px; font-size: 8px;">
+                  <div>Major Surgeries / Previous Hospitalization: ${selectedRecord?.hr_a_medical_history?.major_surgeries || ''}</div>
+                </td>
+                <td rowspan="6" style="font-size: 8px;">
+                  <div style="margin-bottom: 4px;"><strong>Family History</strong> <span style="font-size: 7px; font-style: italic;">(up to 1st degree):</span></div>
+                  <div style="display: flex; flex-direction: column; gap: 3px;">
+                    <label style="display: flex; align-items: center; gap: 4px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_medical_history?.fm_hypertension === 1 ? 'checked' : ''} disabled />
+                      <span style="font-size: 8px;">Hypertension</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 4px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_medical_history?.fm_stroke === 1 ? 'checked' : ''} disabled />
+                      <span style="font-size: 8px;">Stroke</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 4px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_medical_history?.fm_heartAttack === 1 ? 'checked' : ''} disabled />
+                      <span style="font-size: 8px;">Heart attack</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 4px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_medical_history?.fm_diabetes === 1 ? 'checked' : ''} disabled />
+                      <span style="font-size: 8px;">Diabetes</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 4px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_medical_history?.fm_asthma === 1 ? 'checked' : ''} disabled />
+                      <span style="font-size: 8px;">Asthma</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 4px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_medical_history?.fm_kidneyDisease === 1 ? 'checked' : ''} disabled />
+                      <span style="font-size: 8px;">Kidney disease</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 4px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_medical_history?.fm_cancer === 1 ? 'checked' : ''} disabled />
+                      <span style="font-size: 8px;">Cancer</span>
+                    </label>
+                  </div>
+                  <div style="margin-top: 4px; font-size: 8px;"><strong>Others:</strong> ${selectedRecord?.hr_a_medical_history?.fm_others || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Serious Physical Injuries Row -->
+              <tr>
+                <td colspan="7" style="min-height: 30px; font-size: 8px;">
+                  <div>Serious Physical Injuries: ${selectedRecord?.hr_a_medical_history?.serious_physical_injuries || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Limitations in Range of Motion Row -->
+              <tr>
+                <td colspan="7" style="min-height: 30px; font-size: 8px;">
+                  <div>Limitations in Range of Motion & Activities: ${selectedRecord?.hr_a_medical_history?.limit_in_range_of_motion || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Medications History Row -->
+              <tr>
+                <td colspan="7" style="min-height: 30px; font-size: 8px;">
+                  <div>Medications History: ${selectedRecord?.hr_a_medical_history?.medications_history || ''}</div>
+                </td>
+              </tr>
+
+              <!-- History of Transfusions Row -->
+              <tr>
+                <td colspan="7" style="min-height: 30px; font-size: 8px;">
+                  <div>History of Transfusions / BT reactions: ${selectedRecord?.hr_a_medical_history?.history_of_transfusions || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Mental & Emotional Problems Row -->
+              <tr>
+                <td colspan="7" style="min-height: 30px; font-size: 8px;">
+                  <div>Mental & Emotional Problems: ${selectedRecord?.hr_a_medical_history?.mental_emotional_problems || ''}</div>
+                </td>
+              </tr>
+
+              <!-- PSYCHIATRIC HISTORY SECTION -->
+              <tr>
+                <td colspan="8" style="padding: 4px 6px; font-size: 8px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <strong>Past psychiatric history:</strong>
+                    <span>Consultation with Psychiatrist</span>
+                    <label style="display: inline-flex; align-items: center; gap: 3px; margin-left: 8px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_psychiatric_history?.consulted_psychiatrist === 1 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <span>Yes</span>
+                    </label>
+                    <label style="display: inline-flex; align-items: center; gap: 3px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_psychiatric_history?.consulted_psychiatrist === 0 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <span>No</span>
+                    </label>
+                    <span style="margin-left: 12px;">If yes, when? ${selectedRecord?.hr_a_psychiatric_history?.consultation_date || '_____________'}</span>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="8" style="padding: 4px 6px; font-size: 8px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <strong>Confinement in a psychiatric facility:</strong>
+                    <label style="display: inline-flex; align-items: center; gap: 3px; margin-left: 8px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_psychiatric_history?.confined === 1 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <span>Yes</span>
+                    </label>
+                    <label style="display: inline-flex; align-items: center; gap: 3px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_psychiatric_history?.confined === 0 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <span>No</span>
+                    </label>
+                    <span style="margin-left: 12px;">If yes, when? ${selectedRecord?.hr_a_psychiatric_history?.confinement_date || '_____________'}</span>
+                    <span style="margin-left: 12px;">Where? ${selectedRecord?.hr_a_psychiatric_history?.confinement_place || '_____________'}</span>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="4" style="padding: 4px 6px; font-size: 8px;">
+                  <strong>Diagnosis:</strong> ${selectedRecord?.hr_a_psychiatric_history?.diagnosis || '_______________________'}
+                </td>
+                <td colspan="4" style="padding: 4px 6px; font-size: 8px;">
+                  <strong>Medication taken:</strong> ${selectedRecord?.hr_a_psychiatric_history?.medication || '_______________________'}
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="8" style="padding: 4px 6px; font-size: 8px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <strong>ARV treatment:</strong>
+                    <label style="display: inline-flex; align-items: center; gap: 3px; margin-left: 8px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_psychiatric_history?.arv_treatment === 1 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <span>Yes</span>
+                    </label>
+                    <label style="display: inline-flex; align-items: center; gap: 3px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_psychiatric_history?.arv_treatment === 0 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <span>No</span>
+                    </label>
+                    <span style="margin-left: 12px;">If yes, from (MM/DD/YY) ${selectedRecord?.hr_a_psychiatric_history?.arv_start || '____/____/____'}</span>
+                    <span style="margin-left: 12px;">Place: ${selectedRecord?.hr_a_psychiatric_history?.arv_place || '_______________________'}</span>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="8" style="padding: 4px 6px; font-size: 8px;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <strong>OB/GYNE history:</strong>
+                      <label style="display: inline-flex; align-items: center; gap: 3px;">
+                        <input type="checkbox" disabled style="width: 12px; height: 12px;" />
+                        <span>Yes</span>
+                      </label>
+                      <label style="display: inline-flex; align-items: center; gap: 3px;">
+                        <input type="checkbox" disabled style="width: 12px; height: 12px;" />
+                        <span>No</span>
+                      </label>
+                    </div>
+                    <span>LMP (MM/DD/YY) ${selectedRecord?.hr_a_psychiatric_history?.lmp || '____________________'}</span>
+                    <span>G ${selectedRecord?.hr_a_psychiatric_history?.g_gravida || '________'}</span>
+                    <span>P ${selectedRecord?.hr_a_psychiatric_history?.p_para || '________'}</span>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="8" style="padding: 4px 6px; font-size: 8px;">
+                  <strong>Vaccines:</strong> <span style="font-style: italic; font-size: 7px;">(if known)</span> ${selectedRecord?.hr_a_psychiatric_history?.vaccines || '_______________________________________________'}
+                </td>
+              </tr>
+
+              <!-- ALCOHOL HISTORY SECTION -->
+              <tr>
+                <td colspan="8" style="padding: 6px 8px; background: #f0f0f0; border-top: 2px solid #000;">
+                  <div style="font-size: 9px; font-weight: bold;">ALCOHOL HISTORY</div>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="8" style="padding: 4px 6px; font-size: 8px; border-bottom: none;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <strong>Alcohol drinker:</strong>
+                      <label style="display: inline-flex; align-items: center; gap: 3px;">
+                        <input type="checkbox" ${selectedRecord?.hr_a_drugs_history?.alcohol_drinker === 1 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                        <span>Yes</span>
+                      </label>
+                      <label style="display: inline-flex; align-items: center; gap: 3px;">
+                        <input type="checkbox" ${selectedRecord?.hr_a_drugs_history?.alcohol_drinker === 0 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                        <span>No</span>
+                      </label>
+                    </div>
+                    <span>Age at onset: ${selectedRecord?.hr_a_drugs_history?.alcohol_age_at_onset || '________'}</span>
+                    <span>Frequency of use per week: ${selectedRecord?.hr_a_drugs_history?.use_per_week || '_______________'}</span>
+                    <span>Type of drinks containing alcohol: ${selectedRecord?.hr_a_drugs_history?.type_of_drinks || '_______________'}</span>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="8" style="padding: 4px 6px; font-size: 8px; border-top: none;">
+                  <strong>Approximate volume of alcohol consumed:</strong> ${selectedRecord?.hr_a_drugs_history?.volume_of_alcohol || '_______________'} <span style="font-size: 7px; font-style: italic;">(bottle, glass, shots, etc.)</span>
+                </td>
+              </tr>
+
+              <!-- SMOKING SECTION -->
+              <tr>
+                <td colspan="8" style="padding: 6px 8px; background: #f0f0f0; border-top: 2px solid #000;">
+                  <div style="font-size: 9px; font-weight: bold;">SMOKING (Tobacco/Cigarette/Vape)</div>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="8" style="padding: 4px 6px; font-size: 8px; border-bottom: none;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <label style="display: inline-flex; align-items: center; gap: 3px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_drugs_history?.smoking === 'Never smoked' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <span>Never smoked</span>
+                    </label>
+                    <label style="display: inline-flex; align-items: center; gap: 3px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_drugs_history?.smoking === 'Current smoker' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <span>Current smoker</span>
+                    </label>
+                    <label style="display: inline-flex; align-items: center; gap: 3px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_drugs_history?.smoking === 'Passive smoker' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <span>Passive smoker</span>
+                    </label>
+                    <label style="display: inline-flex; align-items: center; gap: 3px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_drugs_history?.smoking === 'Stopped > a year' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <span>Stopped > a year</span>
+                    </label>
+                    <label style="display: inline-flex; align-items: center; gap: 3px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_drugs_history?.smoking === 'Stopped < a year' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <span>Stopped < a year</span>
+                    </label>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="8" style="padding: 4px 6px; font-size: 8px; border-top: none;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <span><strong>Age at onset:</strong> ${selectedRecord?.hr_a_drugs_history?.smoking_age_at_onset || '_______________________'}</span>
+                    <span><strong>Number of cigarette sticks consumed in a day:</strong> ${selectedRecord?.hr_a_drugs_history?.cigarette_a_day || '_______________________'}</span>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- DRUGS SECTION -->
+              <tr>
+                <td colspan="8" style="padding: 6px 8px; background: #f0f0f0; border-top: 2px solid #000;">
+                  <div style="font-size: 9px; font-weight: bold;">DRUGS</div>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="8" style="padding: 4px 6px; font-size: 8px;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <strong>Use of illicit drugs:</strong>
+                      <label style="display: inline-flex; align-items: center; gap: 3px;">
+                        <input type="checkbox" ${selectedRecord?.hr_a_drugs_history?.use_drugs === 1 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                        <span>Yes</span>
+                      </label>
+                      <label style="display: inline-flex; align-items: center; gap: 3px;">
+                        <input type="checkbox" ${selectedRecord?.hr_a_drugs_history?.use_drugs === 0 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                        <span>No</span>
+                      </label>
+                    </div>
+                    <span>Age of onset: ${selectedRecord?.hr_a_drugs_history?.drugs_age_at_onset || '______________'}</span>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-left: 12px;">
+                      <strong>Injecting drugs for non-medical use:</strong>
+                      <label style="display: inline-flex; align-items: center; gap: 3px;">
+                        <input type="checkbox" ${selectedRecord?.hr_a_drugs_history?.injecting_drugs === 1 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                        <span>Yes</span>
+                      </label>
+                      <label style="display: inline-flex; align-items: center; gap: 3px;">
+                        <input type="checkbox" ${selectedRecord?.hr_a_drugs_history?.injecting_drugs === 0 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                        <span>No</span>
+                      </label>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td colspan="8" style="padding: 4px 6px; font-size: 8px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <strong>Uses more than one drug at a time:</strong>
+                    <label style="display: inline-flex; align-items: center; gap: 3px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_drugs_history?.use_more_than_one_drugs === 1 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <span>Yes</span>
+                    </label>
+                    <label style="display: inline-flex; align-items: center; gap: 3px;">
+                      <input type="checkbox" ${selectedRecord?.hr_a_drugs_history?.use_more_than_one_drugs === 0 ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <span>No</span>
+                    </label>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Drug Usage Table -->
+              <tr>
+                <td style="padding: 4px 6px; font-size: 8px; font-weight: bold; border: 1px solid #000; text-align: center; width: 12.5%;">Primary use</td>
+                <td colspan="2" style="padding: 4px 6px; font-size: 8px; border: 1px solid #000; width: 25%;">${selectedRecord?.hr_a_drugs_history?.primary_use || ''}</td>
+                <td style="padding: 4px 6px; font-size: 8px; font-weight: bold; border: 1px solid #000; text-align: center; width: 12.5%;">Frequency</td>
+                <td colspan="2" style="padding: 4px 6px; font-size: 8px; border: 1px solid #000; width: 12.5%;">${selectedRecord?.hr_a_drugs_history?.pri_frequency || ''}</td>
+                <td style="padding: 4px 6px; font-size: 8px; font-weight: bold; border: 1px solid #000; text-align: center; width: 12.5%;">Last intake</td>
+                <td colspan="2" style="padding: 4px 6px; font-size: 8px; border: 1px solid #000; width: 25%;">${selectedRecord?.hr_a_drugs_history?.pri_last_intake || ''}</td>
+              </tr>
+
+              <tr>
+                <td style="padding: 4px 6px; font-size: 8px; font-weight: bold; border: 1px solid #000; text-align: center;">Secondary use</td>
+                <td colspan="2" style="padding: 4px 6px; font-size: 8px; border: 1px solid #000;">${selectedRecord?.hr_a_drugs_history?.secondary_use || ''}</td>
+                <td style="padding: 4px 6px; font-size: 8px; font-weight: bold; border: 1px solid #000; text-align: center;">Frequency</td>
+                <td colspan="2" style="padding: 4px 6px; font-size: 8px; border: 1px solid #000;">${selectedRecord?.hr_a_drugs_history?.sec_frequency || ''}</td>
+                <td style="padding: 4px 6px; font-size: 8px; font-weight: bold; border: 1px solid #000; text-align: center;">Last intake</td>
+                <td colspan="2" style="padding: 4px 6px; font-size: 8px; border: 1px solid #000;">${selectedRecord?.hr_a_drugs_history?.sec_last_intake || ''}</td>
+              </tr>
+
+              <tr>
+                <td style="padding: 4px 6px; font-size: 8px; font-weight: bold; border: 1px solid #000; text-align: center;">Other</td>
+                <td colspan="2" style="padding: 4px 6px; font-size: 8px; border: 1px solid #000;">${selectedRecord?.hr_a_drugs_history?.other_use || ''}</td>
+                <td style="padding: 4px 6px; font-size: 8px; font-weight: bold; border: 1px solid #000; text-align: center;">Frequency</td>
+                <td colspan="2" style="padding: 4px 6px; font-size: 8px; border: 1px solid #000;">${selectedRecord?.hr_a_drugs_history?.oth_frequency || ''}</td>
+                <td style="padding: 4px 6px; font-size: 8px; font-weight: bold; border: 1px solid #000; text-align: center;">Last intake</td>
+                <td colspan="2" style="padding: 4px 6px; font-size: 8px; border: 1px solid #000;">${selectedRecord?.hr_a_drugs_history?.oth_last_intake || ''}</td>
+              </tr>
+
+              <!-- B. PHYSICAL EXAMINATION ON ARRIVAL -->
+              <tr style="page-break-before: always;">
+                <td colspan="8" style="padding: 6px; font-size: 10px; font-weight: bold; border: 1px solid #000; background-color: #fff; text-align: left;">
+                  B. PHYSICAL EXAMINATION ON ARRIVAL
+                </td>
+              </tr>
+
+              <!-- Vital Signs -->
+              <tr>
+                <td colspan="8" style="padding: 6px; font-size: 8px; border: 1px solid #000;">
+                  <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <div>T: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.temperature || ''}</span></div>
+                    <div>BP: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.blood_pressure || ''}</span></div>
+                    <div>HR: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.heart_rate || ''}</span></div>
+                    <div>RR: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.respiratory_rate || ''}</span></div>
+                    <div>Height: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.height || ''}</span></div>
+                    <div>Weight: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.weight || ''}</span></div>
+                    <div>BMI: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.bmi || ''}</span></div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Physical Examination Items and Detailed Findings -->
+              <tr>
+                <!-- Left Column - Examination Items -->
+                <td colspan="5" style="padding: 6px; font-size: 8px; border: 1px solid #000; vertical-align: top;">
+                  <!-- Yes/No Header -->
+                  <div style="display: flex; margin-bottom: 6px;">
+                    <div style="flex: 1;"></div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <div style="width: 12px; text-align: center; font-size: 8px; font-weight: bold;">Yes</div>
+                      <div style="width: 12px; text-align: center; font-size: 8px; font-weight: bold;">No</div>
+                    </div>
+                  </div>
+
+                  <!-- Item 1 -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>1. General appearance</strong> <em style="font-size: 7px;">(conscious, coherent, ambulatory, not in cardio-respiratory distress)</em>
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.general_appearance === 'Yes' || selectedRecord?.hr_b_physical_examination?.general_appearance === 1 || selectedRecord?.hr_b_physical_examination?.general_appearance === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.general_appearance === 'No' || selectedRecord?.hr_b_physical_examination?.general_appearance === 0 || selectedRecord?.hr_b_physical_examination?.general_appearance === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Item 2 -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>2. Head, eyes, ears, nose, throat</strong> <em style="font-size: 7px;">(pink palpebral conjunctivae, anicteric sclerae, no nasal or aural discharges, tonsils not enlarged, no palpable neck mass)</em>
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.heent === 'Yes' || selectedRecord?.hr_b_physical_examination?.heent === 1 || selectedRecord?.hr_b_physical_examination?.heent === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.heent === 'No' || selectedRecord?.hr_b_physical_examination?.heent === 0 || selectedRecord?.hr_b_physical_examination?.heent === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Item 3 -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>3. Neck</strong> <em style="font-size: 7px;">(supple, no palpable mass)</em>
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.neck === 'Yes' || selectedRecord?.hr_b_physical_examination?.neck === 1 || selectedRecord?.hr_b_physical_examination?.neck === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.neck === 'No' || selectedRecord?.hr_b_physical_examination?.neck === 0 || selectedRecord?.hr_b_physical_examination?.neck === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Item 4 -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>4. Chest/Lungs</strong> <em style="font-size: 7px;">(symmetrical chest expansion, clear breath sounds)</em>
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.chest_lungs === 'Yes' || selectedRecord?.hr_b_physical_examination?.chest_lungs === 1 || selectedRecord?.hr_b_physical_examination?.chest_lungs === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.chest_lungs === 'No' || selectedRecord?.hr_b_physical_examination?.chest_lungs === 0 || selectedRecord?.hr_b_physical_examination?.chest_lungs === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Item 5 -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>5. Heart</strong> <em style="font-size: 7px;">(adynamic precordium, regular rate, normal heart sounds, no murmur)</em>
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.heart === 'Yes' || selectedRecord?.hr_b_physical_examination?.heart === 1 || selectedRecord?.hr_b_physical_examination?.heart === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.heart === 'No' || selectedRecord?.hr_b_physical_examination?.heart === 0 || selectedRecord?.hr_b_physical_examination?.heart === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Item 6 -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>6. Abdomen</strong> <em style="font-size: 7px;">(flat, soft, no masses, normal bowel sounds)</em>
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.abdomen === 'Yes' || selectedRecord?.hr_b_physical_examination?.abdomen === 1 || selectedRecord?.hr_b_physical_examination?.abdomen === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.abdomen === 'No' || selectedRecord?.hr_b_physical_examination?.abdomen === 0 || selectedRecord?.hr_b_physical_examination?.abdomen === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Item 7 -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>7. Genito-urinary</strong> <em style="font-size: 7px;">(no lesions, no urethral discharges, no palpable hernia)</em>
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.genito_urinary === 'Yes' || selectedRecord?.hr_b_physical_examination?.genito_urinary === 1 || selectedRecord?.hr_b_physical_examination?.genito_urinary === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.genito_urinary === 'No' || selectedRecord?.hr_b_physical_examination?.genito_urinary === 0 || selectedRecord?.hr_b_physical_examination?.genito_urinary === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Item 8 -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>8. Musculo-skeletal</strong> <em style="font-size: 7px;">(no gross deformities, no limitation of movement)</em>
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.musculo_skeletal === 'Yes' || selectedRecord?.hr_b_physical_examination?.musculo_skeletal === 1 || selectedRecord?.hr_b_physical_examination?.musculo_skeletal === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.musculo_skeletal === 'No' || selectedRecord?.hr_b_physical_examination?.musculo_skeletal === 0 || selectedRecord?.hr_b_physical_examination?.musculo_skeletal === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Item 9 -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>9. Extremities</strong> <em style="font-size: 7px;">(no swelling/deformity, no weakness, good capillary refill, strong pulses, normal flexes)</em>
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.extremities === 'Yes' || selectedRecord?.hr_b_physical_examination?.extremities === 1 || selectedRecord?.hr_b_physical_examination?.extremities === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.extremities === 'No' || selectedRecord?.hr_b_physical_examination?.extremities === 0 || selectedRecord?.hr_b_physical_examination?.extremities === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Item 10 -->
+                  <div style="display: flex; margin-bottom: 0;">
+                    <div style="flex: 1;">
+                      <strong>10. Other significant findings</strong> <em style="font-size: 7px;">(specify)</em>
+                      <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 150px;">${selectedRecord?.hr_b_physical_examination?.other_findings || ''}</span>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Right Column - Detailed Findings -->
+                <td colspan="3" style="padding: 6px; font-size: 8px; border: 1px solid #000; vertical-align: top;">
+                  <strong style="display: block; margin-bottom: 6px;">Detailed findings</strong>
+                  <div style="white-space: pre-wrap; word-wrap: break-word; font-size: 8px;">
+                    ${selectedRecord?.hr_b_physical_examination?.detailed_findings || ''}
+                  </div>
+                </td>
+              </tr>
+
+              <!-- C. TB ENTRY SCREENING CHECKLIST -->
+              <tr>
+                <td colspan="8" style="padding: 6px; font-size: 10px; font-weight: bold; border: 1px solid #000; background-color: #fff; text-align: left;">
+                  C. TB ENTRY SCREENING CHECKLIST
+                </td>
+              </tr>
+
+              <tr>
+                <!-- Left Column - Checklist Items -->
+                <td colspan="4" style="padding: 6px; font-size: 8px; border: 1px solid #000; vertical-align: top;">
+                  <!-- Yes/No Header -->
+                  <div style="display: flex; margin-bottom: 6px;">
+                    <div style="flex: 1;"></div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <div style="width: 12px; text-align: center; font-size: 8px; font-weight: bold;">Yes</div>
+                      <div style="width: 12px; text-align: center; font-size: 8px; font-weight: bold;">No</div>
+                    </div>
+                  </div>
+
+                  <!-- Item A -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>A.</strong> Unexplained cough, any duration
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.unexplained_cough === 'Yes' || selectedRecord?.hr_c_tb_screening?.unexplained_cough === 1 || selectedRecord?.hr_c_tb_screening?.unexplained_cough === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.unexplained_cough === 'No' || selectedRecord?.hr_c_tb_screening?.unexplained_cough === 0 || selectedRecord?.hr_c_tb_screening?.unexplained_cough === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Item B -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>B.</strong> BMI &lt; 18.5
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.bmi_low === 'Yes' || selectedRecord?.hr_c_tb_screening?.bmi_low === 1 || selectedRecord?.hr_c_tb_screening?.bmi_low === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.bmi_low === 'No' || selectedRecord?.hr_c_tb_screening?.bmi_low === 0 || selectedRecord?.hr_c_tb_screening?.bmi_low === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Known medical conditions -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <div style="margin-bottom: 2px;">Known medical conditions</div>
+                      <div style="font-size: 7px; font-style: italic; padding-left: 8px;">
+                        (Clinical High-risk Groups: HIV/AIDS, diabetes, end-stage renal disease, cancer, connective tissue diseases, autoimmune diseases, silicosis, gastrectomy, solid organ transplantation, prolonged systemic steroids)
+                      </div>
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.known_medical_condition === 'Yes' || selectedRecord?.hr_c_tb_screening?.known_medical_condition === 1 || selectedRecord?.hr_c_tb_screening?.known_medical_condition === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.known_medical_condition === 'No' || selectedRecord?.hr_c_tb_screening?.known_medical_condition === 0 || selectedRecord?.hr_c_tb_screening?.known_medical_condition === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Item C -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>C.</strong> Blood-streaked sputum
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.blood_streaked_sputum === 'Yes' || selectedRecord?.hr_c_tb_screening?.blood_streaked_sputum === 1 || selectedRecord?.hr_c_tb_screening?.blood_streaked_sputum === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.blood_streaked_sputum === 'No' || selectedRecord?.hr_c_tb_screening?.blood_streaked_sputum === 0 || selectedRecord?.hr_c_tb_screening?.blood_streaked_sputum === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Weight loss -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      Weight loss or BMI &lt; 18.5
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.weight_loss === 'Yes' || selectedRecord?.hr_c_tb_screening?.weight_loss === 1 || selectedRecord?.hr_c_tb_screening?.weight_loss === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.weight_loss === 'No' || selectedRecord?.hr_c_tb_screening?.weight_loss === 0 || selectedRecord?.hr_c_tb_screening?.weight_loss === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Persistent fever -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      Persistent fever
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.persistent_fever === 'Yes' || selectedRecord?.hr_c_tb_screening?.persistent_fever === 1 || selectedRecord?.hr_c_tb_screening?.persistent_fever === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.persistent_fever === 'No' || selectedRecord?.hr_c_tb_screening?.persistent_fever === 0 || selectedRecord?.hr_c_tb_screening?.persistent_fever === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Item D -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>D.</strong> Chest x-ray suggestive of TB
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.xray_suggestion === 'Yes' || selectedRecord?.hr_c_tb_screening?.xray_suggestion === 1 || selectedRecord?.hr_c_tb_screening?.xray_suggestion === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.xray_suggestion === 'No' || selectedRecord?.hr_c_tb_screening?.xray_suggestion === 0 || selectedRecord?.hr_c_tb_screening?.xray_suggestion === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- Item E -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>E.</strong> History of previous TB treatment
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.tb_treatment_history === 'Yes' || selectedRecord?.hr_c_tb_screening?.tb_treatment_history === 1 || selectedRecord?.hr_c_tb_screening?.tb_treatment_history === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.tb_treatment_history === 'No' || selectedRecord?.hr_c_tb_screening?.tb_treatment_history === 0 || selectedRecord?.hr_c_tb_screening?.tb_treatment_history === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- If outcome known, specify -->
+                  <div style="margin-bottom: 5px; padding-left: 8px;">
+                    If outcome known, specify:
+                    <div style="border-bottom: 1px solid #000; display: block; min-width: 100%; margin-top: 3px;">${selectedRecord?.hr_c_tb_screening?.tb_tratment_specify || ''}</div>
+                  </div>
+
+                  <!-- Item F -->
+                  <div style="display: flex; margin-bottom: 5px;">
+                    <div style="flex: 1;">
+                      <strong>F.</strong> Exposure to TB case
+                    </div>
+                    <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.exposure_to_tb === 'Yes' || selectedRecord?.hr_c_tb_screening?.exposure_to_tb === 1 || selectedRecord?.hr_c_tb_screening?.exposure_to_tb === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.exposure_to_tb === 'No' || selectedRecord?.hr_c_tb_screening?.exposure_to_tb === 0 || selectedRecord?.hr_c_tb_screening?.exposure_to_tb === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                    </div>
+                  </div>
+
+                  <!-- If known, specify -->
+                  <div style="margin-bottom: 5px; padding-left: 8px;">
+                    If known, specify:
+                    <div style="border-bottom: 1px solid #000; display: block; min-width: 100%; margin-top: 3px;">${selectedRecord?.hr_c_tb_screening?.exposure_specify || ''}</div>
+                  </div>
+
+                  <!-- Complete name and signature -->
+                  <div style="margin-top: 10px;">
+                    Complete name and signature of health staff:
+                    <div style="border-bottom: 1px solid #000; display: block; min-width: 100%; margin-top: 3px;">
+                      ${(() => {
+                        const nurseData = selectedRecord?.nurse_created || selectedRecord?.nurseCreated;
+                        if (nurseData) {
+                          const firstName = nurseData.first_name || '';
+                          const middleName = nurseData.middle_name || '';
+                          const lastName = nurseData.last_name || '';
+                          return `${firstName} ${middleName} ${lastName}`.trim();
+                        }
+                        return '';
+                      })()}
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Right Column - Remarks and Final Result -->
+                <td colspan="4" style="padding: 6px; font-size: 8px; border: 1px solid #000; vertical-align: top;">
+                  <!-- Remarks Section -->
+                  <div style="margin-bottom: 10px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 3px;">
+                      <strong style="width: 60px; flex-shrink: 0;">Remarks:</strong>
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.remarks?.includes('Presumptive TB') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                      <span>Presumptive TB</span>
+                    </div>
+                    <div style="display: flex; align-items: center; margin-bottom: 3px; margin-left: 60px;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.remarks?.includes('Presumptive DR-TB') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                      <span>Presumptive DR-TB</span>
+                    </div>
+                    <div style="display: flex; align-items: center; margin-bottom: 3px; margin-left: 60px;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.remarks?.includes('Not TB') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                      <span>Not TB</span>
+                    </div>
+                    <div style="display: flex; align-items: center; margin-bottom: 3px; margin-left: 60px;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.remarks?.includes('On-going TB treatment') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                      <span>On-going TB treatment <em style="font-size: 7px;">(Ask for NTP Referral Form)</em></span>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; margin-bottom: 3px; margin-left: 60px;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.remarks?.includes('Other follow-up') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px; margin-top: 1px;" />
+                      <div style="flex: 1;">
+                        Other follow-up, specify:
+                        <div style="border-bottom: 1px solid #000; display: block; min-width: 100%; margin-top: 2px;">${(selectedRecord?.hr_c_tb_screening?.remarks?.includes('Other follow-up') && selectedRecord?.hr_c_tb_screening?.remarks?.split(':')[1]?.trim()) || ''}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Final Result Section -->
+                  <div style="margin-bottom: 10px;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+                      <strong style="margin-right: 8px;">Final Result:</strong>
+                      <div style="display: flex; align-items: center;">
+                        <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.final_result?.includes('New Case') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 3px;" />
+                        <span>New Case</span>
+                      </div>
+                      <div style="display: flex; align-items: center;">
+                        <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.final_result?.includes('Retreatment') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 3px;" />
+                        <span>Retreatment</span>
+                      </div>
+                      <div style="display: flex; align-items: center;">
+                        <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.final_result?.includes('Negative') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 3px;" />
+                        <span>Negative</span>
+                      </div>
+                    </div>
+                    <div style="margin-top: 5px; display: flex; gap: 8px; margin-left: 80px;">
+                      <div style="display: flex; align-items: center;">
+                        <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.final_result?.includes('BC') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 3px;" />
+                        <span>BC</span>
+                      </div>
+                      <div style="display: flex; align-items: center;">
+                        <input type="checkbox" ${selectedRecord?.hr_c_tb_screening?.final_result?.includes('CD') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 3px;" />
+                        <span>CD</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Presumptive TB Info Box -->
+                  <div style="border: 1.5px solid #000; border-radius: 10px; padding: 8px; margin-top: 6px;">
+                    <div style="margin-bottom: 6px;">
+                      <strong>Presumptive TB if:</strong>
+                      <div style="margin-top: 3px; font-size: 7px; padding-left: 6px;">
+                        <div>Unexplained cough of any duration (A) with/without other signs/symptoms (C) or risk factors (B).</div>
+                        <div>X-ray suggestive of TB (D)</div>
+                        <div>If with any other signs/symptoms (C) or risk factors (B), refer to physician.</div>
+                        <div style="padding-left: 10px; margin-top: 2px;">In absence of physician, you may consider presumptive TB.</div>
+                      </div>
+                    </div>
+                    <div>
+                      <strong>Presumptive DR-TB if:</strong>
+                      <div style="margin-top: 3px; font-size: 7px; padding-left: 6px;">
+                        <div>Presumptive TB with previous treatment (E)</div>
+                        <div>Presumptive TB with exposure to known active DR-TB case (F)</div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Body Diagrams and Conclusion Section -->
+              <tr>
+                <!-- Left Column - Body Diagrams -->
+                <td colspan="4" style="padding: 6px; font-size: 8px; border: 1px solid #000; vertical-align: top;">
+                  <!-- Body Diagrams with Markings -->
+                  <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <!-- Front Body Column -->
+                    <div style="flex: 1;">
+                      <div style="text-align: center; font-size: 8px; font-weight: bold; margin-bottom: 3px;">Front</div>
+                      <div style="display: flex; gap: 5px; align-items: flex-start;">
+                        <div style="border: 1px solid #000; position: relative; background: #fff; display: inline-block; line-height: 0; flex-shrink: 0;">
+                          <img src="/front_body.png" alt="Front View" style="width: 90px; height: auto; display: block;" />
+                        </div>
+                        <!-- Front Marks Text -->
+                        <div style="flex: 1; font-size: 7px; min-width: 0;">
+                          <div style="text-align: center; color: #666; font-style: italic;">No markings</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Back Body Column -->
+                    <div style="flex: 1;">
+                      <div style="text-align: center; font-size: 8px; font-weight: bold; margin-bottom: 3px;">Back</div>
+                      <div style="display: flex; gap: 5px; align-items: flex-start;">
+                        <div style="border: 1px solid #000; position: relative; background: #fff; display: inline-block; line-height: 0; flex-shrink: 0;">
+                          <img src="/back_body.png" alt="Back View" style="width: 90px; height: auto; display: block;" />
+                        </div>
+                        <!-- Back Marks Text -->
+                        <div style="flex: 1; font-size: 7px; min-width: 0;">
+                          <div style="text-align: center; color: #666; font-style: italic;">No markings</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Checkboxes below diagrams -->
+                  <div style="margin-bottom: 6px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 3px;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_conclusion?.no_physical_injury === 1 || selectedRecord?.hr_c_tb_conclusion?.no_physical_injury === '1' || selectedRecord?.hr_c_tb_conclusion?.no_physical_injury === 'Yes' ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                      <span>No signs of external physical injury</span>
+                    </div>
+                    <div style="display: flex; align-items: center; margin-bottom: 3px;">
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_conclusion?.no_skin_markings === 1 || selectedRecord?.hr_c_tb_conclusion?.no_skin_markings === '1' || selectedRecord?.hr_c_tb_conclusion?.no_skin_markings === 'Yes' ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                      <span>No skin markings or unusual piercings</span>
+                    </div>
+                  </div>
+
+                  <!-- Signature -->
+                  <div style="margin-top: 8px;">
+                    Signature of PDL:
+                    <div style="border-bottom: 1px solid #000; display: inline-block; min-width: 140px; margin-left: 5px;"></div>
+                  </div>
+                </td>
+
+                <!-- Right Column - Conclusion and Recommendation -->
+                <td colspan="4" style="padding: 6px; font-size: 8px; border: 1px solid #000; vertical-align: top;">
+                  <!-- Conclusion Section -->
+                  <div style="margin-bottom: 10px;">
+                    <div style="display: flex; align-items: center; margin-bottom: 6px;">
+                      <strong style="margin-right: 10px;">Conclusion:</strong>
+                      <input type="checkbox" ${selectedRecord?.hr_c_tb_conclusion?.practically_healthy === 1 || selectedRecord?.hr_c_tb_conclusion?.practically_healthy === '1' || selectedRecord?.hr_c_tb_conclusion?.practically_healthy === 'Yes' ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                      <span>Practically healthy</span>
+                    </div>
+
+                    <div style="margin-bottom: 6px;">
+                      <em>For further examination/evaluation:</em>
+                    </div>
+
+                    <div style="padding-left: 15px;">
+                      <div style="display: flex; align-items: center; margin-bottom: 3px;">
+                        <input type="checkbox" ${selectedRecord?.hr_c_tb_conclusion?.require_sbirt === 1 || selectedRecord?.hr_c_tb_conclusion?.require_sbirt === '1' || selectedRecord?.hr_c_tb_conclusion?.require_sbirt === 'Yes' ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                        <span>SBIRT</span>
+                      </div>
+                      <div style="display: flex; align-items: center; margin-bottom: 3px;">
+                        <input type="checkbox" ${selectedRecord?.hr_c_tb_conclusion?.require_philpen === 1 || selectedRecord?.hr_c_tb_conclusion?.require_philpen === '1' || selectedRecord?.hr_c_tb_conclusion?.require_philpen === 'Yes' ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                        <span>PhilPEN</span>
+                      </div>
+                      <div style="display: flex; align-items: center; margin-bottom: 3px;">
+                        <input type="checkbox" ${selectedRecord?.hr_c_tb_conclusion?.require_neuro_eval === 1 || selectedRecord?.hr_c_tb_conclusion?.require_neuro_eval === '1' || selectedRecord?.hr_c_tb_conclusion?.require_neuro_eval === 'Yes' ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                        <span>Neuro-Psychiatric Evaluation</span>
+                      </div>
+                      <div style="display: flex; align-items: center; margin-bottom: 3px;">
+                        <input type="checkbox" ${selectedRecord?.hr_c_tb_conclusion?.require_ill_treatment_doc === 1 || selectedRecord?.hr_c_tb_conclusion?.require_ill_treatment_doc === '1' || selectedRecord?.hr_c_tb_conclusion?.require_ill_treatment_doc === 'Yes' ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                        <span>Further documentation of Allegation of Ill-Treatment</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Other impressions -->
+                  <div style="margin-bottom: 10px;">
+                    <div style="margin-bottom: 3px;">Other impressions if not practically healthy:</div>
+                    <div style="border-bottom: 1px solid #000; margin-bottom: 3px; min-height: 15px; white-space: pre-wrap;">${selectedRecord?.hr_c_tb_conclusion?.other_impressions || ''}</div>
+                  </div>
+
+                  <!-- Recommendation Section -->
+                  <div>
+                    <div style="display: flex; align-items: center; margin-bottom: 6px;">
+                      <strong style="margin-right: 10px;">Recommendation:</strong>
+                      <div style="display: flex; flex-direction: column;">
+                        <div style="display: flex; align-items: center; margin-bottom: 3px;">
+                          <input type="checkbox" ${selectedRecord?.hr_c_tb_conclusion?.recommendation?.includes('general dormitory') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                          <span>to be accommodated in general dormitory</span>
+                        </div>
+                        <div style="display: flex; align-items: center; margin-bottom: 3px;">
+                          <input type="checkbox" ${selectedRecord?.hr_c_tb_conclusion?.recommendation?.includes('isolated') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                          <span>to be isolated</span>
+                        </div>
+                        <div style="display: flex; align-items: center; margin-bottom: 3px;">
+                          <input type="checkbox" ${selectedRecord?.hr_c_tb_conclusion?.recommendation?.includes('hospitalized') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                          <span>to be hospitalized</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
         </body>
         </html>
       `;
