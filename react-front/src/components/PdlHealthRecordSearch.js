@@ -1104,10 +1104,10 @@ function PdlHealthRecordSearch() {
               <tr>
                 <td colspan="8" style="padding: 6px; font-size: 8px; border: 1px solid #000;">
                   <div style="display: flex; gap: 15px; flex-wrap: wrap;">
-                    <div>T: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.temperature || ''}</span></div>
-                    <div>BP: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.blood_pressure || ''}</span></div>
-                    <div>HR: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.heart_rate || ''}</span></div>
-                    <div>RR: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.respiratory_rate || ''}</span></div>
+                    <div>T: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.temp || ''}</span></div>
+                    <div>BP: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.bp || ''}</span></div>
+                    <div>HR: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.hr || ''}</span></div>
+                    <div>RR: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.rr || ''}</span></div>
                     <div>Height: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.height || ''}</span></div>
                     <div>Weight: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.weight || ''}</span></div>
                     <div>BMI: <span style="border-bottom: 1px solid #000; display: inline-block; min-width: 60px; text-align: center;">${selectedRecord?.hr_b_physical_examination?.bmi || ''}</span></div>
@@ -1145,8 +1145,8 @@ function PdlHealthRecordSearch() {
                       <strong>2. Head, eyes, ears, nose, throat</strong> <em style="font-size: 7px;">(pink palpebral conjunctivae, anicteric sclerae, no nasal or aural discharges, tonsils not enlarged, no palpable neck mass)</em>
                     </div>
                     <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
-                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.heent === 'Yes' || selectedRecord?.hr_b_physical_examination?.heent === 1 || selectedRecord?.hr_b_physical_examination?.heent === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
-                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.heent === 'No' || selectedRecord?.hr_b_physical_examination?.heent === 0 || selectedRecord?.hr_b_physical_examination?.heent === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.head === 'Yes' || selectedRecord?.hr_b_physical_examination?.head === 1 || selectedRecord?.hr_b_physical_examination?.head === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.head === 'No' || selectedRecord?.hr_b_physical_examination?.head === 0 || selectedRecord?.hr_b_physical_examination?.head === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
                     </div>
                   </div>
 
@@ -1167,8 +1167,8 @@ function PdlHealthRecordSearch() {
                       <strong>4. Chest/Lungs</strong> <em style="font-size: 7px;">(symmetrical chest expansion, clear breath sounds)</em>
                     </div>
                     <div style="display: flex; gap: 8px; min-width: 60px; justify-content: center;">
-                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.chest_lungs === 'Yes' || selectedRecord?.hr_b_physical_examination?.chest_lungs === 1 || selectedRecord?.hr_b_physical_examination?.chest_lungs === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
-                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.chest_lungs === 'No' || selectedRecord?.hr_b_physical_examination?.chest_lungs === 0 || selectedRecord?.hr_b_physical_examination?.chest_lungs === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.chest === 'Yes' || selectedRecord?.hr_b_physical_examination?.chest === 1 || selectedRecord?.hr_b_physical_examination?.chest === '1' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
+                      <input type="checkbox" ${selectedRecord?.hr_b_physical_examination?.chest === 'No' || selectedRecord?.hr_b_physical_examination?.chest === 0 || selectedRecord?.hr_b_physical_examination?.chest === '0' ? 'checked' : ''} disabled style="width: 12px; height: 12px;" />
                     </div>
                   </div>
 
@@ -1482,35 +1482,50 @@ function PdlHealthRecordSearch() {
                 <!-- Left Column - Body Diagrams -->
                 <td colspan="4" style="padding: 6px; font-size: 8px; border: 1px solid #000; vertical-align: top;">
                   <!-- Body Diagrams with Markings -->
-                  <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                  ${(() => {
+                    const markColors = { tattoo: '#FF0000', piercing: '#0000FF', scar: '#800080', burn: '#FFA500', bruise: '#4B0082', wound: '#8B0000' };
+                    const getColor = (type) => markColors[type] || '#FF0000';
+
+                    const buildDots = (marks) => marks.map((mark, index) => {
+                      const count = marks.slice(0, index).filter(m => m.mark_type === mark.mark_type).length + 1;
+                      return `<div style="position:absolute;left:${mark.position_x}%;top:${mark.position_y}%;width:12px;height:12px;border-radius:50%;background:${getColor(mark.mark_type)};border:1.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,0.4);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;"><span style="color:#fff;font-weight:bold;font-size:7px;line-height:1;">${count}</span></div>`;
+                    }).join('');
+
+                    const buildList = (marks) => {
+                      if (marks.length === 0) return '<div style="text-align:center;color:#666;font-style:italic;font-size:7px;">No markings</div>';
+                      return marks.map((mark, index) => {
+                        const count = marks.slice(0, index).filter(m => m.mark_type === mark.mark_type).length + 1;
+                        const label = mark.mark_type.charAt(0).toUpperCase() + mark.mark_type.slice(1);
+                        return `<div style="display:flex;align-items:flex-start;gap:4px;margin-bottom:4px;padding:3px 4px;border:1px solid #e2e8f0;border-radius:4px;background:#fff;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${getColor(mark.mark_type)};flex-shrink:0;margin-top:1px;"></span><div><div style="font-weight:bold;font-size:7px;text-transform:capitalize;">${label} ${count}</div><div style="color:#555;font-size:7px;">${mark.description || 'No description'}</div></div></div>`;
+                      }).join('');
+                    };
+
+                    return `
+                  <div style="display:flex;gap:12px;margin-bottom:10px;">
                     <!-- Front Body Column -->
-                    <div style="flex: 1;">
-                      <div style="text-align: center; font-size: 8px; font-weight: bold; margin-bottom: 3px;">Front</div>
-                      <div style="display: flex; gap: 5px; align-items: flex-start;">
-                        <div style="border: 1px solid #000; position: relative; background: #fff; display: inline-block; line-height: 0; flex-shrink: 0;">
-                          <img src="/front_body.png" alt="Front View" style="width: 90px; height: auto; display: block;" />
+                    <div style="flex:1;">
+                      <div style="text-align:center;font-size:8px;font-weight:bold;margin-bottom:4px;">Front</div>
+                      <div style="display:flex;gap:6px;align-items:flex-start;">
+                        <div style="position:relative;border:1.5px solid #ccc;border-radius:6px;background:#fff;display:inline-block;line-height:0;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                          <img src="/front_body.png" alt="Front View" style="width:95px;height:auto;display:block;border-radius:5px;" />
+                          ${buildDots(bodyMarkings.front)}
                         </div>
-                        <!-- Front Marks Text -->
-                        <div style="flex: 1; font-size: 7px; min-width: 0;">
-                          <div style="text-align: center; color: #666; font-style: italic;">No markings</div>
-                        </div>
+                        <div style="flex:1;min-width:0;">${buildList(bodyMarkings.front)}</div>
                       </div>
                     </div>
-                    
                     <!-- Back Body Column -->
-                    <div style="flex: 1;">
-                      <div style="text-align: center; font-size: 8px; font-weight: bold; margin-bottom: 3px;">Back</div>
-                      <div style="display: flex; gap: 5px; align-items: flex-start;">
-                        <div style="border: 1px solid #000; position: relative; background: #fff; display: inline-block; line-height: 0; flex-shrink: 0;">
-                          <img src="/back_body.png" alt="Back View" style="width: 90px; height: auto; display: block;" />
+                    <div style="flex:1;">
+                      <div style="text-align:center;font-size:8px;font-weight:bold;margin-bottom:4px;">Back</div>
+                      <div style="display:flex;gap:6px;align-items:flex-start;">
+                        <div style="position:relative;border:1.5px solid #ccc;border-radius:6px;background:#fff;display:inline-block;line-height:0;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                          <img src="/back_body.png" alt="Back View" style="width:95px;height:auto;display:block;border-radius:5px;" />
+                          ${buildDots(bodyMarkings.back)}
                         </div>
-                        <!-- Back Marks Text -->
-                        <div style="flex: 1; font-size: 7px; min-width: 0;">
-                          <div style="text-align: center; color: #666; font-style: italic;">No markings</div>
-                        </div>
+                        <div style="flex:1;min-width:0;">${buildList(bodyMarkings.back)}</div>
                       </div>
                     </div>
-                  </div>
+                  </div>`;
+                  })()}
 
                   <!-- Checkboxes below diagrams -->
                   <div style="margin-bottom: 6px;">
@@ -1577,7 +1592,7 @@ function PdlHealthRecordSearch() {
                       <strong style="margin-right: 10px;">Recommendation:</strong>
                       <div style="display: flex; flex-direction: column;">
                         <div style="display: flex; align-items: center; margin-bottom: 3px;">
-                          <input type="checkbox" ${selectedRecord?.hr_c_tb_conclusion?.recommendation?.includes('general dormitory') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
+                          <input type="checkbox" ${selectedRecord?.hr_c_tb_conclusion?.recommendation?.includes('dorm') ? 'checked' : ''} disabled style="width: 12px; height: 12px; margin-right: 5px;" />
                           <span>to be accommodated in general dormitory</span>
                         </div>
                         <div style="display: flex; align-items: center; margin-bottom: 3px;">
@@ -4901,12 +4916,14 @@ function PdlHealthRecordSearch() {
                                       }}>Front</div>
                                       <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
                                         <div style={{ 
-                                          border: '1px solid #000',
+                                          border: '1.5px solid #ccc',
+                                          borderRadius: '8px',
                                           position: 'relative',
                                           backgroundColor: '#fff',
                                           display: 'inline-block',
                                           lineHeight: 0,
-                                          flexShrink: 0
+                                          flexShrink: 0,
+                                          boxShadow: '0 2px 6px rgba(0,0,0,0.1)'
                                         }}>
                                           <img 
                                             src="/front_body.png" 
@@ -4914,7 +4931,8 @@ function PdlHealthRecordSearch() {
                                             style={{ 
                                               width: '120px',
                                               height: 'auto',
-                                              display: 'block'
+                                              display: 'block',
+                                              borderRadius: '7px'
                                             }}
                                           />
                                           {/* Body Markings Overlay - Front */}
@@ -5038,12 +5056,14 @@ function PdlHealthRecordSearch() {
                                       }}>Back</div>
                                       <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
                                         <div style={{ 
-                                          border: '1px solid #000',
+                                          border: '1.5px solid #ccc',
+                                          borderRadius: '8px',
                                           position: 'relative',
                                           backgroundColor: '#fff',
                                           display: 'inline-block',
                                           lineHeight: 0,
-                                          flexShrink: 0
+                                          flexShrink: 0,
+                                          boxShadow: '0 2px 6px rgba(0,0,0,0.1)'
                                         }}>
                                           <img 
                                             src="/back_body.png" 
@@ -5051,7 +5071,8 @@ function PdlHealthRecordSearch() {
                                             style={{ 
                                               width: '120px',
                                               height: 'auto',
-                                              display: 'block'
+                                              display: 'block',
+                                              borderRadius: '7px'
                                             }}
                                           />
                                           {/* Body Markings Overlay - Back */}
@@ -5236,7 +5257,7 @@ function PdlHealthRecordSearch() {
                                       <strong style={{ marginRight: '15px' }}>Recommendation:</strong>
                                       <div style={{ display: 'flex', flexDirection: 'column' }}>
                                         <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px' }}>
-                                          <input type="checkbox" checked={selectedRecord?.hr_c_tb_conclusion?.recommendation?.includes('general dormitory')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
+                                          <input type="checkbox" checked={selectedRecord?.hr_c_tb_conclusion?.recommendation?.includes('dorm')} disabled readOnly style={{ width: '16px', height: '16px', marginRight: '8px' }} />
                                           <span>to be accommodated in general dormitory</span>
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', marginBottom: '5px' }}>
