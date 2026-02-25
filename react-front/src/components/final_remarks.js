@@ -5,6 +5,7 @@ import API_BASE_URL from '../config';
 import styles from '../css-isolated/final_remarks.module.css';
 import ChangePasswordModal from './change_pass';
 import passwordStyles from '../css-isolated/change_pass.module.css';
+import NotificationBell from './notification';
 
 function FinalRemarks() {
   const navigate = useNavigate();
@@ -497,6 +498,7 @@ function FinalRemarks() {
             <div className={styles.systemTime}>{currentTime.toLocaleTimeString()}</div>
             <div className={styles.systemUser}>{formatDate(currentTime)}</div>
           </div>
+          <NotificationBell />
           <div className={styles.profileSection}>
             <div className={styles.profileIcon} onClick={toggleDropdown}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

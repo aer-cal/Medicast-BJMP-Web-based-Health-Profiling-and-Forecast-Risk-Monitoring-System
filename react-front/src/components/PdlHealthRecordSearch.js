@@ -7,6 +7,7 @@ import pdlSearchStyles from '../css-isolated/pdl_health_record_search.module.css
 import modalStyles from '../css-isolated/pdl_health_record_modal.module.css';
 import bodyMarkingService from '../services/bodyMarkingService';
 import API_BASE_URL from '../config';
+import NotificationBell from './notification';
 
 function PdlHealthRecordSearch() {
   const navigate = useNavigate();
@@ -1661,6 +1662,7 @@ function PdlHealthRecordSearch() {
             <div className={pdlSearchStyles.systemTime}>{currentTime.toLocaleTimeString()}</div>
             <div className={pdlSearchStyles.systemUser}>{formatDateTime(currentTime)}</div>
           </div>
+          <NotificationBell />
           <div className={pdlSearchStyles.profileSection}>
             <div className={pdlSearchStyles.profileIcon} onClick={toggleDropdown}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

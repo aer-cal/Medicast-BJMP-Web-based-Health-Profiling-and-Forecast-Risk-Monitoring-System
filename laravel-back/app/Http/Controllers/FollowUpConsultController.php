@@ -137,14 +137,21 @@ class FollowUpConsultController extends Controller
     }
 
     /**
-     * Get upcoming follow-up consultations.
+     * Get upcoming and overdue follow-up consultations.
      */
     public function getUpcoming()
     {
+        $today = now()->toDateString();
+
         $followUps = FollowUpConsult::with(['hrInfo.cell'])
-            ->where('date', '>=', now()->toDateString())
-            ->orderBy('date', 'asc')
-            ->get();
+            ->orderByRaw("CASE WHEN date < ? THEN 0 ELSE 1 END", [$today])
+            ->orderByRaw("CASE WHEN date < ? THEN date END DESC", [$today])
+            ->orderByRaw("CASE WHEN date >= ? THEN date END ASC", [$today])
+            ->get()
+            ->map(function ($item) use ($today) {
+                $item->is_overdue = $item->date && $item->date->toDateString() < $today;
+                return $item;
+            });
 
         return response()->json($followUps);
     }

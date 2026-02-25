@@ -9,6 +9,7 @@ import PhysicalExamination from './hr_physical_examination';
 import TBScreening from './hr_tb_screening';
 import TBConclusion from './hr_tb_conclusion';
 import bodyMarkingService from '../services/bodyMarkingService';
+import NotificationBell from './notification';
 import styles from '../css-isolated/hr_wizard.module.css';
 
 const formSteps = [
@@ -1921,6 +1922,7 @@ function HRWizard() {
             <div className={styles.systemTime}>{currentTime.toLocaleTimeString()}</div>
             <div className={styles.systemUser}>{formatDate(currentTime)}</div>
           </div>
+          <NotificationBell />
           <div className={styles.profileSection}>
             <div className={styles.profileIcon} onClick={toggleDropdown}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

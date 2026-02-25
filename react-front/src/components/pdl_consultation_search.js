@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { FaCalendarAlt } from 'react-icons/fa';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/pdl_consultation_search.module.css';
+import NotificationBell from './notification';
 
 function PdlConsultationSearch() {
   const navigate = useNavigate();
@@ -721,7 +722,7 @@ function PdlConsultationSearch() {
               {formatDate(currentTime)}
             </div>
           </div>
-          
+          <NotificationBell />
           <div className={styles.profileSection}>
             <div 
               className={styles.profileIcon}

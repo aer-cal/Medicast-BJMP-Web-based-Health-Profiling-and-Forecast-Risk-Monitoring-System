@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/consult_followup.module.css';
 
-function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = true }) {
+function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = true, initialDate = null }) {
   const navigate = useNavigate();
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(null);
@@ -28,6 +28,25 @@ function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = t
   useEffect(() => {
     fetchFollowUpConsultations();
   }, []);
+
+  // When an initialDate is provided (e.g. navigated from notification), auto-select
+  // that date once consultations have been loaded.
+  useEffect(() => {
+    if (!initialDate || followUpConsultations.length === 0) return;
+    const target = new Date(initialDate);
+    target.setHours(0, 0, 0, 0);
+    // Navigate calendar to the correct month
+    setCurrentDate(new Date(target.getFullYear(), target.getMonth(), 1));
+    // Highlight the date
+    setSelectedDate(target);
+    // Populate the Scheduled Consultations panel
+    const dateStr = target.toISOString().split('T')[0];
+    const consultations = followUpConsultations.filter(consult => {
+      const consultDate = new Date(consult.date).toISOString().split('T')[0];
+      return consultDate === dateStr;
+    });
+    setSelectedDateConsultations(consultations);
+  }, [initialDate, followUpConsultations]);
 
   const fetchFollowUpConsultations = async () => {
     try {

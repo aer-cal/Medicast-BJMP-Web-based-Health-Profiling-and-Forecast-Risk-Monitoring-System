@@ -25,6 +25,7 @@ import analyticsService from './services/analyticsService';
 import SuJoHealthRecordSearch from './components/su_jo_search_healthrecord';
 import JoSearchPdl from './components/jo_search_pdl';
 import FilterPdl from './components/filter_pdl'; // Filter PDL by Health Condition
+import NotificationBell from './components/notification'; // Notification Bell
 
 function FrontPage() {
   const navigate = useNavigate();
@@ -303,6 +304,7 @@ function FrontPage() {
             <div className="system-time">{currentTime.toLocaleTimeString()}</div>
             <div className="system-user">{formatDate(currentTime)}</div>
           </div>
+          <NotificationBell />
           <div className="profile-section">
             <div className="profile-icon" onClick={toggleDropdown}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

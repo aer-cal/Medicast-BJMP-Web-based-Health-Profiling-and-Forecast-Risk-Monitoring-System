@@ -1,0 +1,546 @@
+/* Notification Bell - Scoped CSS Module */
+
+.notifWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Bell Button */
+.bellBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  outline: none;
+}
+
+.bellBtn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.bellIcon {
+  transition: color 0.2s ease;
+}
+
+.bellIconActive {
+  color: #f59e0b;
+  filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.6));
+  animation: bellRing 0.6s ease-in-out;
+}
+
+.bellIconOverdue {
+  color: #ef4444;
+  filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.7));
+  animation: bellRing 0.6s ease-in-out;
+}
+
+.bellIconToday {
+  color: #22c55e;
+  filter: drop-shadow(0 0 5px rgba(34, 197, 94, 0.7));
+  animation: bellRing 0.6s ease-in-out;
+}
+
+@keyframes bellRing {
+  0%   { transform: rotate(0deg); }
+  20%  { transform: rotate(-12deg); }
+  40%  { transform: rotate(12deg); }
+  60%  { transform: rotate(-8deg); }
+  80%  { transform: rotate(6deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Unread Badge */
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.3);
+  animation: badgePop 0.25s ease;
+}
+
+@keyframes badgePop {
+  0%   { transform: scale(0); }
+  80%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.badgeOverdue {
+  background: #ef4444;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.3), 0 0 6px rgba(239, 68, 68, 0.6);
+}
+
+.badgeToday {
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.3), 0 0 6px rgba(34, 197, 94, 0.6);
+}
+
+/* Dropdown Panel */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 320px;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  z-index: 9999;
+  overflow: hidden;
+  animation: dropIn 0.2s ease;
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Dropdown Header */
+.dropdownHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dropdownTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.02em;
+}
+
+.dropdownTitle svg {
+  color: #f59e0b;
+}
+
+.markAllBtn {
+  font-size: 11px;
+  font-weight: 500;
+  color: #60a5fa;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 5px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.markAllBtn:hover {
+  background: rgba(96, 165, 250, 0.12);
+  color: #93c5fd;
+}
+
+/* Tab Bar */
+.tabBar {
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.38);
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.tab:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Active tab colours per type */
+.tabActive.tabOverdueKey  { color: #f87171; border-bottom-color: #ef4444; }
+.tabActive.tabTodayKey    { color: #4ade80; border-bottom-color: #22c55e; }
+.tabActive.tabUpcomingKey { color: #93c5fd; border-bottom-color: #60a5fa; }
+
+/* Tab count badges */
+.tabBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tabBadgeOverdue  { background: rgba(239, 68,  68, 0.2);  color: #f87171; }
+.tabBadgeToday    { background: rgba(34,  197, 94, 0.2);  color: #4ade80; }
+.tabBadgeUpcoming { background: rgba(96,  165, 250, 0.2); color: #93c5fd; }
+
+
+.dropdownBody {
+  max-height: 340px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.dropdownBody::-webkit-scrollbar {
+  width: 4px;
+}
+
+.dropdownBody::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dropdownBody::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+/* Empty State */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 32px 16px;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 13px;
+}
+
+.emptyState svg {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* Loading Spinner */
+.loadingSpinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #60a5fa;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Notification List */
+.notifList {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+
+/* Notification Item */
+.notifItem {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 16px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  border-left: 3px solid transparent;
+}
+
+.notifItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.notifItem.unread {
+  background: rgba(96, 165, 250, 0.05);
+  border-left-color: #3b82f6;
+}
+
+.notifItem.urgent {
+  border-left-color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.06) !important;
+}
+
+.notifItem.today {
+  border-left-color: #22c55e !important;
+  background: rgba(34, 197, 94, 0.06) !important;
+}
+
+.notifItem.overdue {
+  border-left-color: #dc2626 !important;
+  background: rgba(185, 28, 28, 0.08) !important;
+}
+
+.notifItem + .notifItem {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Icon */
+.notifIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.notifItem.urgent .notifIcon {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.notifItem.today .notifIcon {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+
+.notifItem.overdue .notifIcon {
+  background: rgba(185, 28, 28, 0.2);
+  color: #fca5a5;
+}
+
+/* Content */
+.notifContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.notifName {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notifMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cellTag {
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(139, 92, 246, 0.2);
+  color: #a78bfa;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 4px;
+  padding: 1px 6px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.notifDate {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Urgency Tags */
+.urgencyTag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 1px 7px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.tagUrgent {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.tagSoon {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.tagNormal {
+  background: rgba(96, 165, 250, 0.15);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+.tagOverdue {
+  background: rgba(185, 28, 28, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(185, 28, 28, 0.4);
+  animation: overdueFlash 1.8s ease-in-out infinite;
+}
+
+.tagToday {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+@keyframes overdueFlash {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+/* Unread Dot */
+.unreadDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3b82f6;
+  flex-shrink: 0;
+  margin-top: 6px;
+  box-shadow: 0 0 6px rgba(59, 130, 246, 0.6);
+}
+
+/* Dropdown Footer */
+.dropdownFooter {
+  padding: 10px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.3);
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Light Mode Overrides */
+:global(.light-mode) .bellBtn {
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(30, 41, 59, 0.7);
+}
+
+:global(.light-mode) .bellBtn:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: rgba(30, 41, 59, 1);
+}
+
+:global(.light-mode) .dropdown {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+:global(.light-mode) .dropdownHeader {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.07);
+}
+
+:global(.light-mode) .dropdownTitle {
+  color: rgba(15, 23, 42, 0.9);
+}
+
+:global(.light-mode) .notifItem {
+  border-color: transparent;
+}
+
+:global(.light-mode) .notifItem:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+:global(.light-mode) .notifItem.unread {
+  background: rgba(59, 130, 246, 0.05);
+}
+
+:global(.light-mode) .notifItem.overdue {
+  background: rgba(185, 28, 28, 0.05) !important;
+  border-left-color: #dc2626 !important;
+}
+
+:global(.light-mode) .notifItem.today {
+  background: rgba(34, 197, 94, 0.06) !important;
+  border-left-color: #16a34a !important;
+}
+
+:global(.light-mode) .notifItem + .notifItem {
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+:global(.light-mode) .notifIcon {
+  background: rgba(0, 0, 0, 0.05);
+  color: rgba(30, 41, 59, 0.5);
+}
+
+:global(.light-mode) .notifName {
+  color: rgba(15, 23, 42, 0.9);
+}
+
+:global(.light-mode) .notifDate {
+  color: rgba(15, 23, 42, 0.45);
+}
+
+:global(.light-mode) .emptyState {
+  color: rgba(15, 23, 42, 0.35);
+}
+
+:global(.light-mode) .dropdownFooter {
+  border-color: rgba(0, 0, 0, 0.06);
+  color: rgba(15, 23, 42, 0.3);
+  background: rgba(0, 0, 0, 0.01);
+}
+
+:global(.light-mode) .tabBar {
+  background: rgba(0, 0, 0, 0.01);
+  border-color: rgba(0, 0, 0, 0.07);
+}
+
+:global(.light-mode) .tab {
+  color: rgba(15, 23, 42, 0.35);
+}
+
+:global(.light-mode) .tab:hover {
+  background: rgba(0, 0, 0, 0.03);
+  color: rgba(15, 23, 42, 0.6);
+}
