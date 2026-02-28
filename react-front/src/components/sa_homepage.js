@@ -8,6 +8,7 @@ import SaResetUserPassword from './sa_edituser'; // Updated import path
 import SaAddCell from './sa_add_cell';
 import SaEditCell from './sa_edit_cell';
 import SaAuditLogin from './sa_auditlogin';
+import ChangePasswordModal from './change_pass';
 
 function SaHomepage() {
   const navigate = useNavigate();
@@ -27,6 +28,7 @@ function SaHomepage() {
   const [showThemeModal, setShowThemeModal] = React.useState(false);
   const [pendingTheme, setPendingTheme] = React.useState(null);
   const [showLogoutModal, setShowLogoutModal] = React.useState(false);
+  const [showChangePasswordModal, setShowChangePasswordModal] = React.useState(false);
   const [showSuccessModal, setShowSuccessModal] = React.useState(false);
   const [showErrorModal, setShowErrorModal] = React.useState(false);
   const [successMessage, setSuccessMessage] = React.useState('');
@@ -224,6 +226,13 @@ function SaHomepage() {
                     </svg>
                   )}
                   {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                </button>
+                <button className={styles.dropdownItem} onClick={() => setShowChangePasswordModal(true)}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Change Password
                 </button>
                 <button className={styles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -496,6 +505,21 @@ function SaHomepage() {
         </div>,
         document.body
       )}
+
+      {/* Change Password Modal */}
+      <ChangePasswordModal
+        isOpen={showChangePasswordModal}
+        onClose={() => setShowChangePasswordModal(false)}
+        userData={JSON.parse(localStorage.getItem('user'))}
+        onSuccess={(msg) => {
+          setSuccessMessage(msg);
+          setShowSuccessModal(true);
+        }}
+        onError={(msg) => {
+          setErrorModalMessage(msg);
+          setShowErrorModal(true);
+        }}
+      />
 
       {/* Theme Change Confirmation Modal */}
       {showThemeModal && ReactDOM.createPortal(

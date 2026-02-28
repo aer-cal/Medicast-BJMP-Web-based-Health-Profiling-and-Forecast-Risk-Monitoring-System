@@ -4,6 +4,7 @@ import { FaCalendarAlt } from 'react-icons/fa';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/pdl_consultation_search.module.css';
 import NotificationBell from './notification';
+import ChangePasswordModal from './change_pass';
 
 function PdlConsultationSearch() {
   const navigate = useNavigate();
@@ -39,6 +40,11 @@ function PdlConsultationSearch() {
   const [showThemeModal, setShowThemeModal] = useState(false);
   const [pendingTheme, setPendingTheme] = useState(null);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   
   // Date Range State
   const [dateRangeMode, setDateRangeMode] = useState('single'); // 'single' or 'range'
@@ -764,6 +770,14 @@ function PdlConsultationSearch() {
                     )}
                   </svg>
                   {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                </button>
+                
+                <button className={styles.dropdownItem} onClick={() => { setShowChangePasswordModal(true); setIsDropdownOpen(false); }}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Change Password
                 </button>
                 
                 <button 
@@ -2074,6 +2088,59 @@ function PdlConsultationSearch() {
         </div>
       )}
       
+      {/* Change Password Modal */}
+      <ChangePasswordModal
+        isOpen={showChangePasswordModal}
+        onClose={() => setShowChangePasswordModal(false)}
+        userData={userData}
+        onSuccess={(message) => {
+          setSuccessMessage(message || 'Password changed successfully');
+          setShowSuccessModal(true);
+        }}
+        onError={(message) => {
+          setErrorMessage(message);
+          setShowErrorModal(true);
+        }}
+      />
+
+      {/* Success Modal */}
+      {showSuccessModal && (
+        <div className={styles.modalOverlay} onClick={() => setShowSuccessModal(false)}>
+          <div className={styles.errorModal} onClick={(e) => e.stopPropagation()} style={{ borderColor: '#22c55e' }}>
+            <div className={styles.errorIcon} style={{ background: 'rgba(34, 197, 94, 0.1)', borderColor: 'rgba(34, 197, 94, 0.3)', color: '#22c55e' }}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.7088 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M22 4L12 14.01L9 11.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <h3 style={{ color: '#22c55e' }}>Success</h3>
+            <p>{successMessage}</p>
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+              <button className={styles.errorBtn} onClick={() => setShowSuccessModal(false)} style={{ background: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)' }}>OK</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Error Modal */}
+      {showErrorModal && (
+        <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+          <div className={styles.errorModal} onClick={(e) => e.stopPropagation()} style={{ borderColor: '#ef4444' }}>
+            <div className={styles.errorIcon} style={{ background: 'rgba(239, 68, 68, 0.1)', borderColor: 'rgba(239, 68, 68, 0.3)', color: '#ef4444' }}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="#ef4444" strokeWidth="2"/>
+                <path d="M12 8v4m0 4h.01" stroke="#ef4444" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
+            </div>
+            <h3 style={{ color: '#ef4444' }}>Error</h3>
+            <p>{errorMessage}</p>
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+              <button className={styles.errorBtn} onClick={() => setShowErrorModal(false)} style={{ background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)' }}>Close</button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Theme Change Confirmation Modal */}
       {showThemeModal && (
         <div className={styles.modalOverlay} onClick={cancelThemeChange}>

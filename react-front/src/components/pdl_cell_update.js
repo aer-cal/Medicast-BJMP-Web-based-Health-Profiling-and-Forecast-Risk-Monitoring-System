@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/pdl_cell_update.module.css';
 import NotificationBell from './notification';
+import ChangePasswordModal from './change_pass';
 
 function PdlCellUpdate() {
   const navigate = useNavigate();
@@ -27,6 +28,8 @@ function PdlCellUpdate() {
   const [showThemeModal, setShowThemeModal] = useState(false);
   const [pendingTheme, setPendingTheme] = useState(null);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -444,6 +447,7 @@ function PdlCellUpdate() {
       setShowCellModal(false);
       setSelectedRecord(null);
       setSelectedCell('');
+      setSuccessMessage('');
       setShowSuccessModal(true);
       
       // Refresh both search results and cells list
@@ -515,6 +519,16 @@ function PdlCellUpdate() {
                     )}
                   </svg>
                   {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                </button>
+                <button className={styles.dropdownItem} onClick={() => {
+                  setShowChangePasswordModal(true);
+                  setIsDropdownOpen(false);
+                }}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Change Password
                 </button>
                 <button className={styles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1018,6 +1032,21 @@ function PdlCellUpdate() {
         </div>
       )}
 
+      {/* Change Password Modal */}
+      <ChangePasswordModal
+        isOpen={showChangePasswordModal}
+        onClose={() => setShowChangePasswordModal(false)}
+        userData={userData}
+        onSuccess={(message) => {
+          setSuccessMessage(message || 'Password changed successfully');
+          setShowSuccessModal(true);
+        }}
+        onError={(message) => {
+          setErrorMessage(message);
+          setShowErrorModal(true);
+        }}
+      />
+
       {/* Success Modal */}
       {showSuccessModal && (
         <div className={styles.modalOverlay} onClick={() => setShowSuccessModal(false)}>
@@ -1028,9 +1057,9 @@ function PdlCellUpdate() {
                 <path d="M22 4L12 14.01L9 11.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
-            <h3>Cell Assigned Successfully!</h3>
-            <p>The PDL has been assigned to the selected cell.</p>
-            <button className={styles.successBtn} onClick={() => setShowSuccessModal(false)}>
+            <h3>{successMessage ? 'Success' : 'Cell Assigned Successfully!'}</h3>
+            <p>{successMessage || 'The PDL has been assigned to the selected cell.'}</p>
+            <button className={styles.successBtn} onClick={() => { setShowSuccessModal(false); setSuccessMessage(''); }}>
               OK
             </button>
           </div>

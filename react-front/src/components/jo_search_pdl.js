@@ -5,6 +5,7 @@ import API_BASE_URL from '../config';
 // Use CSS modules for isolated styling
 import pdlSearchStyles from '../css-isolated/jo_search_pdl.module.css';
 import modalStyles from '../css-isolated/jo_modal_pdl.module.css';
+import ChangePasswordModal from './change_pass';
 
 function PdlHealthRecordSearch() {
   const navigate = useNavigate();
@@ -27,6 +28,11 @@ function PdlHealthRecordSearch() {
   const [showThemeModal, setShowThemeModal] = useState(false);
   const [pendingTheme, setPendingTheme] = useState(null);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -349,221 +355,303 @@ function PdlHealthRecordSearch() {
         <head>
           <title>${filename}</title>
           <style>
+            @page {
+              size: A4;
+              margin: 8mm;
+            }
             * {
               -webkit-print-color-adjust: exact;
               print-color-adjust: exact;
+              box-sizing: border-box;
+              margin: 0;
+              padding: 0;
             }
             body { 
               font-family: Arial, sans-serif; 
-              margin: 15px; 
-              color: #333; 
-              font-size: 12px;
-              line-height: 1.4;
-            }
-            .header { 
-              text-align: center; 
-              margin-bottom: 25px; 
-              border-bottom: 2px solid #3b82f6; 
-              padding-bottom: 15px; 
-            }
-            .header h1 { 
-              font-size: 18px; 
-              margin: 0 0 5px 0; 
-              color: #1e40af; 
-            }
-            .header h2 { 
-              font-size: 16px; 
-              margin: 0 0 5px 0; 
-              color: #1e40af; 
-            }
-            .header h3 { 
-              font-size: 14px; 
-              margin: 0; 
-              color: #1e40af; 
-            }
-            .section { 
-              margin-bottom: 20px; 
-              page-break-inside: avoid;
-            }
-            .section-title { 
-              font-size: 14px; 
-              font-weight: bold; 
-              color: #3b82f6; 
-              margin-bottom: 10px; 
-              border-bottom: 1px solid #ddd; 
-              padding-bottom: 5px; 
-              background: #f8fafc;
+              margin: 0;
               padding: 8px;
+              color: #000;
+              font-size: 9px;
+              line-height: 1.2;
             }
-            .field-grid { 
-              display: grid; 
-              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-              gap: 10px; 
-              margin-bottom: 15px;
+            input[type="checkbox"] {
+              width: 12px;
+              height: 12px;
+              cursor: default;
+              appearance: none;
+              -webkit-appearance: none;
+              border: 1.5px solid #000;
+              border-radius: 1px;
+              position: relative;
+              background-color: #fff;
+              display: inline-block;
+              vertical-align: middle;
             }
-            .field { 
-              margin-bottom: 8px; 
-              break-inside: avoid;
+            input[type="checkbox"]:checked {
+              background-color: #000;
+              border-color: #000;
             }
-            .field-label { 
-              font-weight: bold; 
-              color: #555; 
-              font-size: 11px; 
-              margin-bottom: 2px; 
-            }
-            .field-value { 
-              color: #333; 
-              padding: 4px 6px; 
-              background: #f8f9fa; 
-              border-radius: 3px; 
-              border: 1px solid #e2e8f0;
-              font-size: 11px;
-            }
-            .full-width {
-              grid-column: 1 / -1;
-            }
-            table { 
-              width: 100%; 
-              border-collapse: collapse; 
-              margin: 10px 0;
+            input[type="checkbox"]:checked::after {
+              content: '✓';
+              position: absolute;
+              color: #fff;
               font-size: 10px;
-            }
-            th, td { 
-              padding: 6px; 
-              text-align: center; 
-              border: 1px solid #ddd; 
-            }
-            th { 
-              background: #f1f5f9; 
-              font-weight: bold; 
-              color: #475569; 
-            }
-            .page-break { 
-              page-break-before: always; 
-            }
-            .subsection-title {
-              font-size: 12px;
               font-weight: bold;
-              color: #64748b;
-              margin: 15px 0 8px 0;
-              border-bottom: 1px solid #e2e8f0;
-              padding-bottom: 3px;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
             }
-            @media print { 
-              body { margin: 10px; }
-              .section { page-break-inside: avoid; }
+            table {
+              width: 100%;
+              border-collapse: collapse;
+              border: 1px solid #000;
+              font-size: 9px;
+            }
+            td {
+              border: 1px solid #000;
+              padding: 4px 6px;
+              vertical-align: top;
+            }
+            @media print {
+              body { margin: 0; padding: 8px; }
             }
           </style>
         </head>
         <body>
-          <div class="header">
-            <h1>🏛️ Republic of the Philippines</h1>
-            <h2>BUREAU OF JAIL MANAGEMENT AND PENOLOGY</h2>
-            <h3>PDL HEALTH RECORD</h3>
-            <p style="margin: 10px 0 0 0; font-size: 11px; color: #666;">Generated on: ${new Date().toLocaleDateString('en-US', { 
-              year: 'numeric', 
-              month: 'long', 
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit'
-            })}</p>
-          </div>
-          
-          ${selectedRecord.photo_of_pdl ? `
-          <div class="section" style="text-align: center; margin-bottom: 20px;">
-            <div style="display: inline-block; padding: 10px; border: 2px solid #3b82f6; border-radius: 8px; background: #f8fafc;">
-              <img src="${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}" alt="PDL Photo" style="width: 120px; height: 150px; object-fit: cover; border-radius: 4px; display: block;" />
-              <p style="margin: 8px 0 0 0; font-size: 11px; color: #666; font-weight: bold;">PDL Photograph</p>
+          <!-- Header Section -->
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; gap: 8px;">
+            <div style="display: flex; gap: 8px; align-items: center; flex: 1;">
+              <div style="width: 60px; height: 60px; border: 1.5px solid #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #fff; flex-shrink: 0;">
+                <img src="/BJMPRO-CAR.png" alt="BJMP Logo" style="width: 56px; height: 56px; object-fit: contain;" />
+              </div>
+              <div style="padding-top: 4px;">
+                <div style="font-size: 9px; margin-bottom: 1px; letter-spacing: 0.3px;">REPUBLIC OF THE PHILIPPINES</div>
+                <div style="font-size: 9px; margin-bottom: 1px; letter-spacing: 0.3px;">DEPARTMENT OF INTERIOR AND LOCAL GOVERNMENT</div>
+                <div style="font-size: 10px; font-weight: bold; letter-spacing: 0.3px;">BUREAU OF JAIL MANAGEMENT AND PENOLOGY</div>
+              </div>
             </div>
-          </div>
-          ` : ''}
-          
-          <div class="section">
-            <div class="section-title">I. Basic Information</div>
-            <div class="field-grid">
-              <div class="field">
-                <div class="field-label">Last Name</div>
-                <div class="field-value">${selectedRecord.last_name || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">First Name</div>
-                <div class="field-value">${selectedRecord.first_name || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Middle Name</div>
-                <div class="field-value">${selectedRecord.middle_name || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Alias/Nickname</div>
-                <div class="field-value">${selectedRecord.alias_nickname || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Sex</div>
-                <div class="field-value">${selectedRecord.sex || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Age</div>
-                <div class="field-value">${calculateAge(selectedRecord.date_of_birth)}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Civil Status</div>
-                <div class="field-value">${selectedRecord.civil_status || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Educational Attainment</div>
-                <div class="field-value">${selectedRecord.educ_attainment || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Date of Birth</div>
-                <div class="field-value">${selectedRecord.date_of_birth || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Place of Birth</div>
-                <div class="field-value">${selectedRecord.place_of_birth || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Date of Commitment</div>
-                <div class="field-value">${selectedRecord.date_of_commitment || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Name of Jail</div>
-                <div class="field-value">${selectedRecord.name_of_jail || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Origin Lock-up</div>
-                <div class="field-value">${selectedRecord.origin_lock_up || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Philhealth No.</div>
-                <div class="field-value">${selectedRecord.philhealth_no || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Case No.</div>
-                <div class="field-value">${selectedRecord.case_no || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Contact Person</div>
-                <div class="field-value">${selectedRecord.name_of_contact_person || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Relationship</div>
-                <div class="field-value">${selectedRecord.relationship || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Contact Address</div>
-                <div class="field-value">${selectedRecord.add_of_contact_person || 'N/A'}</div>
-              </div>
-              <div class="field">
-                <div class="field-label">Contact Phone/Email</div>
-                <div class="field-value">${selectedRecord.phone_email || 'N/A'}</div>
+            <div style="text-align: right; padding-top: 2px; min-width: 220px; flex-shrink: 0;">
+              <div style="font-size: 10px; margin-bottom: 12px;">Form No. <span style="border-bottom: 1px solid #000; display: inline-block; width: 70px; margin-left: 3px;"></span></div>
+              <div style="display: flex; gap: 6px; justify-content: flex-end; font-size: 9px;">
+                <span>Final Remarks:</span>
+                <label style="display: flex; align-items: center; gap: 3px;">
+                  <input type="checkbox" ${selectedRecord?.final_remarks === 'Release' ? 'checked' : ''} disabled />
+                  <span>Release</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 3px;">
+                  <input type="checkbox" ${selectedRecord?.final_remarks === 'Transfer' ? 'checked' : ''} disabled />
+                  <span>Transfer</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 3px;">
+                  <input type="checkbox" ${selectedRecord?.final_remarks === 'Death' ? 'checked' : ''} disabled />
+                  <span>Death</span>
+                </label>
               </div>
             </div>
           </div>
 
-          <div style="margin-top: 40px; text-align: center; font-size: 10px; color: #666; border-top: 1px solid #ddd; padding-top: 15px;">
-            <p><strong>PDL Health Record</strong> - Bureau of Jail Management and Penology</p>
-            <p>This document is confidential and contains sensitive medical information.</p>
+          <!-- Black Header Bar -->
+          <div style="background: #000; color: #fff; padding: 4px 8px; margin-bottom: 0; display: flex; justify-content: space-between; align-items: center;">
+            <div style="font-size: 10px; font-weight: bold; letter-spacing: 0.3px;">PDL HEALTH RECORD</div>
+            <div style="font-size: 8px; font-style: italic; letter-spacing: 0.2px;">CONFIDENTIAL - Authorized Health Personnel only.</div>
           </div>
+
+          <!-- Form Table -->
+          <table>
+            <tbody>
+              <!-- Name Row -->
+              <tr>
+                <td colspan="7">
+                  <div style="display: flex; gap: 6px; align-items: flex-start;">
+                    <strong style="min-width: 35px; font-size: 8px;">Name:</strong>
+                    <div style="flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr 0.7fr; gap: 8px;">
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 14px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.last_name || ''}</div>
+                        <div style="font-size: 7px; color: #666;">Surname</div>
+                      </div>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 14px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.first_name || ''}</div>
+                        <div style="font-size: 7px; color: #666;">First Name</div>
+                      </div>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 14px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.middle_name || ''}</div>
+                        <div style="font-size: 7px; color: #666;">Middle Name</div>
+                      </div>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 14px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.alias_nickname || ''}</div>
+                        <div style="font-size: 7px; color: #666;">A.K.A.</div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td rowspan="5" style="padding: 4px; vertical-align: middle; text-align: center; width: 100px; background: #f9f9f9;">
+                  <div style="font-size: 7px; font-style: italic; color: #666; margin-bottom: 3px;">(photo of PDL)</div>
+                  <div style="width: 90px; height: 90px; border: 1px solid #ccc; margin: 0 auto; display: flex; align-items: center; justify-content: center; background: #fff; overflow: hidden;">
+                    ${selectedRecord?.photo_of_pdl ? 
+                      `<img src="${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}" alt="PDL" style="width: 100%; height: 100%; object-fit: cover;" />`
+                      : '<div style="font-size: 7px; color: #999; text-align: center; padding: 5px;">No Photo</div>'}
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Sex, Age, Civil Status, Educational Attainment Row -->
+              <tr>
+                <td style="width: 15%;">
+                  <div style="display: flex; align-items: center; gap: 4px; font-size: 8px;">
+                    <strong>Sex:</strong>
+                    <label style="display: flex; align-items: center; gap: 2px;">
+                      <input type="checkbox" ${selectedRecord?.sex === 'M' ? 'checked' : ''} disabled />
+                      <span>M</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 2px; margin-left: 3px;">
+                      <input type="checkbox" ${selectedRecord?.sex === 'F' ? 'checked' : ''} disabled />
+                      <span>F</span>
+                    </label>
+                  </div>
+                </td>
+                <td style="width: 10%;">
+                  <div style="font-size: 8px;"><strong>Age:</strong> ${calculateAge(selectedRecord.date_of_birth)}</div>
+                </td>
+                <td style="width: 25%;">
+                  <div style="font-size: 8px;"><strong>Civil status:</strong> ${selectedRecord?.civil_status || ''}</div>
+                  <div style="font-size: 7px; color: #666;">(single/married/widow/others)</div>
+                </td>
+                <td colspan="4">
+                  <div style="font-size: 8px;"><strong>Educational attainment:</strong> ${selectedRecord?.educ_attainment || ''}</div>
+                  <div style="font-size: 7px; color: #666;">(grade/year/degree)</div>
+                </td>
+              </tr>
+
+              <!-- Date of Birth, Place of Birth Row -->
+              <tr>
+                <td colspan="2" style="vertical-align: middle;">
+                  <div style="display: flex; gap: 4px; align-items: center;">
+                    <strong style="font-size: 8px; white-space: nowrap;">Date of birth:</strong>
+                    <div style="display: flex; gap: 2px; align-items: center;">
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 12px; min-width: 18px; font-size: 8px; margin-bottom: 1px;">
+                          ${selectedRecord?.date_of_birth ? String(new Date(selectedRecord.date_of_birth).getMonth() + 1).padStart(2, '0') : ''}
+                        </div>
+                        <div style="font-size: 6px; color: #666;">MM</div>
+                      </div>
+                      <span style="font-size: 8px; padding-bottom: 8px;">/</span>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 12px; min-width: 18px; font-size: 8px; margin-bottom: 1px;">
+                          ${selectedRecord?.date_of_birth ? String(new Date(selectedRecord.date_of_birth).getDate()).padStart(2, '0') : ''}
+                        </div>
+                        <div style="font-size: 6px; color: #666;">DD</div>
+                      </div>
+                      <span style="font-size: 8px; padding-bottom: 8px;">/</span>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 12px; min-width: 28px; font-size: 8px; margin-bottom: 1px;">
+                          ${selectedRecord?.date_of_birth ? new Date(selectedRecord.date_of_birth).getFullYear() : ''}
+                        </div>
+                        <div style="font-size: 6px; color: #666;">YY</div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td colspan="5" style="vertical-align: middle;">
+                  <div style="display: flex; gap: 6px; align-items: center;">
+                    <strong style="white-space: nowrap; font-size: 8px;">Place of birth:</strong>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 4px; flex: 1;">
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 12px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.pob_municipality || ''}</div>
+                        <div style="font-size: 6px; color: #666;">Municipality/City</div>
+                      </div>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 12px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.pob_province || ''}</div>
+                        <div style="font-size: 6px; color: #666;">Province</div>
+                      </div>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 12px; margin-bottom: 1px; font-size: 8px;">${selectedRecord?.pob_region || ''}</div>
+                        <div style="font-size: 8px; color: #666;">Region</div>
+                      </div>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 18px; margin-bottom: 2px; font-size: 10px;">${selectedRecord?.pob_country || ''}</div>
+                        <div style="font-size: 8px; color: #666;">Country</div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Date of Commitment, Name of Jail Row -->
+              <tr>
+                <td colspan="2" style="vertical-align: middle;">
+                  <div style="display: flex; gap: 8px; align-items: center;">
+                    <strong style="font-size: 10px; white-space: nowrap;">Date of commitment:</strong>
+                    <div style="display: flex; gap: 4px; align-items: center;">
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 18px; min-width: 25px; font-size: 10px; margin-bottom: 2px;">
+                          ${selectedRecord?.date_of_commitment ? String(new Date(selectedRecord.date_of_commitment).getMonth() + 1).padStart(2, '0') : ''}
+                        </div>
+                        <div style="font-size: 8px; color: #666;">MM</div>
+                      </div>
+                      <span style="font-size: 10px; padding-bottom: 12px;">/</span>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 18px; min-width: 25px; font-size: 10px; margin-bottom: 2px;">
+                          ${selectedRecord?.date_of_commitment ? String(new Date(selectedRecord.date_of_commitment).getDate()).padStart(2, '0') : ''}
+                        </div>
+                        <div style="font-size: 8px; color: #666;">DD</div>
+                      </div>
+                      <span style="font-size: 10px; padding-bottom: 12px;">/</span>
+                      <div style="text-align: center;">
+                        <div style="border-bottom: 1px solid #000; min-height: 18px; min-width: 35px; font-size: 10px; margin-bottom: 2px;">
+                          ${selectedRecord?.date_of_commitment ? new Date(selectedRecord.date_of_commitment).getFullYear() : ''}
+                        </div>
+                        <div style="font-size: 8px; color: #666;">YY</div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td colspan="5">
+                  <div><strong>Name of jail:</strong> ${selectedRecord?.name_of_jail || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Origin Lock-up, PhilHealth No Row -->
+              <tr>
+                <td colspan="2" style="font-size: 8px;">
+                  <div><strong>Origin lock-up:</strong> ${selectedRecord?.origin_lock_up || ''}</div>
+                </td>
+                <td colspan="6" style="font-size: 8px;">
+                  <div><strong>PhilHealth No:</strong> ${selectedRecord?.philhealth_no || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Case, Case No Row -->
+              <tr>
+                <td colspan="4" style="font-size: 8px;">
+                  <div><strong>Case:</strong> ${selectedRecord?.case_ || ''}</div>
+                </td>
+                <td colspan="4" style="font-size: 8px;">
+                  <div><strong>Case No:</strong> ${selectedRecord?.case_no || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Name of contact person, Relationship Row -->
+              <tr>
+                <td colspan="4" style="font-size: 8px;">
+                  <div><strong>Name of contact person:</strong> ${selectedRecord?.name_of_contact_person || ''}</div>
+                </td>
+                <td colspan="4" style="font-size: 8px;">
+                  <div><strong>Relationship:</strong> ${selectedRecord?.relationship || ''}</div>
+                </td>
+              </tr>
+
+              <!-- Address of contact person, Phone/Email Row -->
+              <tr>
+                <td colspan="4" style="font-size: 8px;">
+                  <div><strong>Address of contact person:</strong> ${selectedRecord?.add_of_contact_person || ''}</div>
+                </td>
+                <td colspan="4" style="font-size: 8px;">
+                  <div><strong>Phone / Email:</strong> ${selectedRecord?.phone_email || ''}</div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
         </body>
         </html>
       `;
@@ -636,6 +724,13 @@ function PdlHealthRecordSearch() {
                     </svg>
                   )}
                   {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                </button>
+                <button className={pdlSearchStyles.dropdownItem} onClick={() => setShowChangePasswordModal(true)}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Change Password
                 </button>
                 <div className={pdlSearchStyles.dropdownDivider}></div>
                 <button className={pdlSearchStyles.dropdownItem} onClick={handleLogout}>
@@ -994,7 +1089,7 @@ function PdlHealthRecordSearch() {
       {/* View Modal */}
       {showViewModal && (
         <div className={`${modalStyles.jbrModalOverlay} ${!isDarkMode ? 'lightMode' : ''}`} onClick={closeModal}>
-          <div className={modalStyles.jbrModalContent} onClick={(e) => e.stopPropagation()}>
+          <div className={`${modalStyles.jbrModalContent} ${!isDarkMode ? 'lightMode' : ''}`} onClick={(e) => e.stopPropagation()}>
             <div className={modalStyles.jbrModalHeader}>
               <div className={modalStyles.jbrHeaderLeft}>
                 <div className={modalStyles.jbrLogo}>🏛️</div>
@@ -1034,137 +1129,404 @@ function PdlHealthRecordSearch() {
                     </span>
                     PDL Health Record
                   </h2>
-                  
-                  {/* Basic Information Content */}
-                      <div className={`${modalStyles.jbrSection} ${modalStyles.jbrHoverLift}`}>
-                        <h3 className={modalStyles.jbrSectionTitle}>
-                          <span className={modalStyles.jbrInteractiveIcon}>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                              <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
-                          </span>
-                          I. Basic Information
-                        </h3>
-                        
-                        {/* PDL Photo Section */}
-                        <div className={modalStyles.jbrPhotoSection}>
-                          <div className={modalStyles.jbrPhotoContainer}>
-                            <div className={modalStyles.jbrPhotoFrame}>
-                              {selectedRecord.photo_of_pdl ? (
-                                <>
-                                  <img 
-                                    src={`${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}`} 
-                                    alt="Person detained under law" 
-                                    className={modalStyles.jbrPdlPhoto}
-                                    onError={(e) => {
-                                      e.target.style.display = 'none';
-                                      e.target.nextSibling.style.display = 'flex';
-                                    }}
-                                  />
-                                  <div className={modalStyles.jbrPhotoPlaceholder} style={{ display: 'none' }}>
-                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                      <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                                      <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                                    </svg>
-                                    <span>Photo Load Error</span>
-                                  </div>
-                                </>
-                              ) : (
-                                <div className={modalStyles.jbrPhotoPlaceholder}>
-                                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                                    <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                                  </svg>
-                                  <span>No Photo Available</span>
-                                </div>
-                              )}
-                            </div>
-                            <div className={modalStyles.jbrPhotoLabel}>Photo of PDL</div>
-                          </div>
+
+                  <style>
+                    {`
+                      #jo-form-container input[type="checkbox"] {
+                        width: 16px;
+                        height: 16px;
+                        cursor: default;
+                        appearance: none;
+                        -webkit-appearance: none;
+                        border: 2px solid #000;
+                        border-radius: 2px;
+                        position: relative;
+                        background-color: #fff;
+                      }
+                      #jo-form-container input[type="checkbox"]:checked {
+                        background-color: #000;
+                        border-color: #000;
+                      }
+                      #jo-form-container input[type="checkbox"]:checked::after {
+                        content: '✓';
+                        position: absolute;
+                        color: #fff;
+                        font-size: 14px;
+                        font-weight: bold;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                      }
+                    `}
+                  </style>
+                  <div id="jo-form-container" style={{ 
+                    maxWidth: '1100px', 
+                    margin: '0 auto 1.5rem auto', 
+                    background: '#ffffff', 
+                    padding: '20px', 
+                    fontFamily: 'Arial, sans-serif',
+                    color: '#000000',
+                    boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+                    border: '1px solid #ddd'
+                  }}>
+                    
+                    {/* Header Section */}
+                    <div style={{ 
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      justifyContent: 'space-between',
+                      marginBottom: '20px',
+                      gap: '15px'
+                    }}>
+                      {/* Logo and Header Text */}
+                      <div style={{ display: 'flex', gap: '15px', alignItems: 'center', flex: 1 }}>
+                        <div style={{ 
+                          width: '100px',
+                          height: '100px',
+                          border: '2px solid #000',
+                          borderRadius: '50%',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          overflow: 'hidden',
+                          background: '#fff',
+                          flexShrink: 0
+                        }}>
+                          <img 
+                            src="/BJMPRO-CAR.png" 
+                            alt="BJMP Logo" 
+                            style={{ width: '95px', height: '95px', objectFit: 'contain' }}
+                            onError={(e) => {
+                              e.target.style.display = 'none';
+                              e.target.parentElement.innerHTML = '<div style="font-size: 10px; text-align: center; font-weight: bold; line-height: 1.2;">BJMP<br/>LOGO</div>';
+                            }}
+                          />
                         </div>
-                        
-                        <div className={modalStyles.jbrGrid}>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Last Name</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.last_name || 'N/A'}</div>
+                        <div style={{ paddingTop: '15px' }}>
+                          <div style={{ fontSize: '12px', fontWeight: 'normal', marginBottom: '2px', letterSpacing: '0.5px' }}>
+                            REPUBLIC OF THE PHILIPPINES
                           </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>First Name</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.first_name || 'N/A'}</div>
+                          <div style={{ fontSize: '12px', fontWeight: 'normal', marginBottom: '2px', letterSpacing: '0.5px' }}>
+                            DEPARTMENT OF INTERIOR AND LOCAL GOVERNMENT
                           </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Middle Name</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.middle_name || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Alias/Nickname</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.alias_nickname || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Sex</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.sex || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Age</label>
-                            <div className={modalStyles.jbrFieldValue}>{calculateAge(selectedRecord.date_of_birth)}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Civil Status</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.civil_status || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Educational Attainment</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.educ_attainment || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Date of Birth</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.date_of_birth || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Place of Birth</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.place_of_birth || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Date of Commitment</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.date_of_commitment || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Name of Jail</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.name_of_jail || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Origin Lock-up</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.origin_lock_up || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Philhealth No.</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.philhealth_no || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Case No.</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.case_no || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Contact Person</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.name_of_contact_person || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Relationship</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.relationship || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Contact Address</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.add_of_contact_person || 'N/A'}</div>
-                          </div>
-                          <div className={modalStyles.jbrFieldGroup}>
-                            <label>Contact Phone/Email</label>
-                            <div className={modalStyles.jbrFieldValue}>{selectedRecord.phone_email || 'N/A'}</div>
+                          <div style={{ fontSize: '14px', fontWeight: 'bold', marginBottom: '0', letterSpacing: '0.5px' }}>
+                            BUREAU OF JAIL MANAGEMENT AND PENOLOGY
                           </div>
                         </div>
                       </div>
+                      
+                      {/* Right Side - Form No and Final Remarks */}
+                      <div style={{ textAlign: 'right', paddingTop: '10px', minWidth: '300px', flexShrink: 0 }}>
+                        <div style={{ fontSize: '14px', fontWeight: 'normal', marginBottom: '25px' }}>
+                          Form No. <span style={{ borderBottom: '1px solid #000', display: 'inline-block', width: '100px', marginLeft: '5px' }}></span>
+                        </div>
+                        <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', alignItems: 'center', fontSize: '12px' }}>
+                          <span style={{ marginRight: '5px' }}>Final Remarks:</span>
+                          <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                            <input type="checkbox" checked={selectedRecord?.final_remarks === 'Release'} disabled readOnly style={{ width: '15px', height: '15px', cursor: 'default' }} />
+                            <span>Release</span>
+                          </label>
+                          <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                            <input type="checkbox" checked={selectedRecord?.final_remarks === 'Transfer'} disabled readOnly style={{ width: '15px', height: '15px', cursor: 'default' }} />
+                            <span>Transfer</span>
+                          </label>
+                          <label style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                            <input type="checkbox" checked={selectedRecord?.final_remarks === 'Death'} disabled readOnly style={{ width: '15px', height: '15px', cursor: 'default' }} />
+                            <span>Death</span>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Black Header Bar */}
+                    <div style={{ 
+                      background: '#000', 
+                      color: '#fff', 
+                      padding: '6px 12px',
+                      marginBottom: '0',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center'
+                    }}>
+                      <div style={{ fontSize: '14px', fontWeight: 'bold', letterSpacing: '0.5px' }}>
+                        PDL HEALTH RECORD
+                      </div>
+                      <div style={{ fontSize: '11px', fontStyle: 'italic', letterSpacing: '0.3px' }}>
+                        CONFIDENTIAL - Authorized Health Personnel only.
+                      </div>
+                    </div>
+
+                    {/* Form Table */}
+                    <table style={{ 
+                      width: '100%', 
+                      borderCollapse: 'collapse',
+                      border: '1px solid #000',
+                      fontSize: '11px'
+                    }}>
+                      <tbody>
+                        {/* Name Row */}
+                        <tr>
+                          <td colSpan="7" style={{ border: '1px solid #000', padding: '8px 10px', position: 'relative' }}>
+                            <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+                              <strong style={{ minWidth: '45px' }}>Name:</strong>
+                              <div style={{ flex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 0.7fr', gap: '15px' }}>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '20px', marginBottom: '3px' }}>{selectedRecord?.last_name || ''}</div>
+                                  <div style={{ fontSize: '9px', color: '#666' }}>Surname</div>
+                                </div>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '20px', marginBottom: '3px' }}>{selectedRecord?.first_name || ''}</div>
+                                  <div style={{ fontSize: '9px', color: '#666' }}>First Name</div>
+                                </div>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '20px', marginBottom: '3px' }}>{selectedRecord?.middle_name || ''}</div>
+                                  <div style={{ fontSize: '9px', color: '#666' }}>Middle Name</div>
+                                </div>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '20px', marginBottom: '3px' }}>{selectedRecord?.alias_nickname || ''}</div>
+                                  <div style={{ fontSize: '9px', color: '#666' }}>A.K.A.</div>
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                          <td rowSpan="5" style={{ border: '1px solid #000', padding: '10px', verticalAlign: 'middle', textAlign: 'center', width: '170px', background: '#f9f9f9' }}>
+                            <div style={{ fontSize: '9px', fontStyle: 'italic', color: '#666', marginBottom: '8px' }}>(photo of PDL)</div>
+                            <div style={{ width: '140px', height: '140px', border: '1px solid #ccc', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fff', overflow: 'hidden' }}>
+                              {selectedRecord?.photo_of_pdl ? (
+                                <img 
+                                  src={`${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}`}
+                                  alt="PDL"
+                                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                />
+                              ) : (
+                                <div style={{ fontSize: '9px', color: '#999', textAlign: 'center', padding: '10px' }}>No Photo</div>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                        
+                        {/* Sex, Age, Civil Status, Educational Attainment Row */}
+                        <tr>
+                          <td style={{ border: '1px solid #000', padding: '8px 10px', width: '15%' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                              <strong>Sex:</strong>
+                              <label style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
+                                <input type="checkbox" checked={selectedRecord?.sex === 'M'} disabled readOnly style={{ width: '14px', height: '14px', margin: '0' }} />
+                                <span>M</span>
+                              </label>
+                              <label style={{ display: 'flex', alignItems: 'center', gap: '3px', marginLeft: '5px' }}>
+                                <input type="checkbox" checked={selectedRecord?.sex === 'F'} disabled readOnly style={{ width: '14px', height: '14px', margin: '0' }} />
+                                <span>F</span>
+                              </label>
+                            </div>
+                          </td>
+                          <td style={{ border: '1px solid #000', padding: '8px 10px', width: '10%' }}>
+                            <div><strong>Age:</strong> {selectedRecord ? calculateAge(selectedRecord.date_of_birth) : ''}</div>
+                          </td>
+                          <td style={{ border: '1px solid #000', padding: '8px 10px', width: '25%' }}>
+                            <div>
+                              <div style={{ marginBottom: '3px' }}><strong>Civil status:</strong> {selectedRecord?.civil_status || ''}</div>
+                              <div style={{ fontSize: '9px', color: '#666' }}>(single/married/widow/others, specify)</div>
+                            </div>
+                          </td>
+                          <td colSpan="4" style={{ border: '1px solid #000', padding: '8px 10px' }}>
+                            <div>
+                              <div style={{ marginBottom: '3px' }}><strong>Educational attainment:</strong> {selectedRecord?.educ_attainment || ''}</div>
+                              <div style={{ fontSize: '9px', color: '#666' }}>(grade/year/degree)</div>
+                            </div>
+                          </td>
+                        </tr>
+
+                        {/* Date of Birth, Place of Birth Row */}
+                        <tr>
+                          <td colSpan="2" style={{ border: '1px solid #000', padding: '8px 10px', verticalAlign: 'middle' }}>
+                            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                              <strong style={{ fontSize: '10px', whiteSpace: 'nowrap' }}>Date of birth:</strong>
+                              <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '18px', minWidth: '25px', fontSize: '10px', marginBottom: '2px' }}>
+                                    {selectedRecord?.date_of_birth ? String(new Date(selectedRecord.date_of_birth).getMonth() + 1).padStart(2, '0') : ''}
+                                  </div>
+                                  <div style={{ fontSize: '8px', color: '#666' }}>MM</div>
+                                </div>
+                                <span style={{ fontSize: '10px', paddingBottom: '12px' }}>/</span>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '18px', minWidth: '25px', fontSize: '10px', marginBottom: '2px' }}>
+                                    {selectedRecord?.date_of_birth ? String(new Date(selectedRecord.date_of_birth).getDate()).padStart(2, '0') : ''}
+                                  </div>
+                                  <div style={{ fontSize: '8px', color: '#666' }}>DD</div>
+                                </div>
+                                <span style={{ fontSize: '10px', paddingBottom: '12px' }}>/</span>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '18px', minWidth: '35px', fontSize: '10px', marginBottom: '2px' }}>
+                                    {selectedRecord?.date_of_birth ? new Date(selectedRecord.date_of_birth).getFullYear() : ''}
+                                  </div>
+                                  <div style={{ fontSize: '8px', color: '#666' }}>YY</div>
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                          <td colSpan="5" style={{ border: '1px solid #000', padding: '8px 10px', verticalAlign: 'middle' }}>
+                            <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                              <strong style={{ whiteSpace: 'nowrap', fontSize: '11px' }}>Place of birth:</strong>
+                              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '8px', flex: 1 }}>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>{selectedRecord?.pob_municipality || ''}</div>
+                                  <div style={{ fontSize: '8px', color: '#666' }}>Municipality/City</div>
+                                </div>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>{selectedRecord?.pob_province || ''}</div>
+                                  <div style={{ fontSize: '8px', color: '#666' }}>Province</div>
+                                </div>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>{selectedRecord?.pob_region || ''}</div>
+                                  <div style={{ fontSize: '8px', color: '#666' }}>Region</div>
+                                </div>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '18px', marginBottom: '2px', fontSize: '10px' }}>{selectedRecord?.pob_country || ''}</div>
+                                  <div style={{ fontSize: '8px', color: '#666' }}>Country</div>
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+
+                        {/* Date of Commitment, Name of Jail Row */}
+                        <tr>
+                          <td colSpan="2" style={{ border: '1px solid #000', padding: '8px 10px', verticalAlign: 'middle' }}>
+                            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                              <strong style={{ fontSize: '10px', whiteSpace: 'nowrap' }}>Date of commitment:</strong>
+                              <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '18px', minWidth: '25px', fontSize: '10px', marginBottom: '2px' }}>
+                                    {selectedRecord?.date_of_commitment ? String(new Date(selectedRecord.date_of_commitment).getMonth() + 1).padStart(2, '0') : ''}
+                                  </div>
+                                  <div style={{ fontSize: '8px', color: '#666' }}>MM</div>
+                                </div>
+                                <span style={{ fontSize: '10px', paddingBottom: '12px' }}>/</span>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '18px', minWidth: '25px', fontSize: '10px', marginBottom: '2px' }}>
+                                    {selectedRecord?.date_of_commitment ? String(new Date(selectedRecord.date_of_commitment).getDate()).padStart(2, '0') : ''}
+                                  </div>
+                                  <div style={{ fontSize: '8px', color: '#666' }}>DD</div>
+                                </div>
+                                <span style={{ fontSize: '10px', paddingBottom: '12px' }}>/</span>
+                                <div style={{ textAlign: 'center' }}>
+                                  <div style={{ borderBottom: '1px solid #000', minHeight: '18px', minWidth: '35px', fontSize: '10px', marginBottom: '2px' }}>
+                                    {selectedRecord?.date_of_commitment ? new Date(selectedRecord.date_of_commitment).getFullYear() : ''}
+                                  </div>
+                                  <div style={{ fontSize: '8px', color: '#666' }}>YY</div>
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                          <td colSpan="5" style={{ border: '1px solid #000', padding: '8px 10px' }}>
+                            <div><strong>Name of jail:</strong> {selectedRecord?.name_of_jail || ''}</div>
+                          </td>
+                        </tr>
+
+                        {/* Origin Lock-up, PhilHealth No Row */}
+                        <tr>
+                          <td colSpan="2" style={{ border: '1px solid #000', padding: '8px 10px' }}>
+                            <div><strong>Origin lock-up:</strong> {selectedRecord?.origin_lock_up || ''}</div>
+                          </td>
+                          <td colSpan="6" style={{ border: '1px solid #000', padding: '8px 10px' }}>
+                            <div><strong>PhilHealth No:</strong> {selectedRecord?.philhealth_no || ''}</div>
+                          </td>
+                        </tr>
+
+                        {/* Case, Case No Row */}
+                        <tr>
+                          <td colSpan="4" style={{ border: '1px solid #000', padding: '8px 10px' }}>
+                            <div><strong>Case:</strong> {selectedRecord?.case_ || ''}</div>
+                          </td>
+                          <td colSpan="4" style={{ border: '1px solid #000', padding: '8px 10px' }}>
+                            <div><strong>Case No:</strong> {selectedRecord?.case_no || ''}</div>
+                          </td>
+                        </tr>
+
+                        {/* Name of contact person, Relationship Row */}
+                        <tr>
+                          <td colSpan="4" style={{ border: '1px solid #000', padding: '8px 10px' }}>
+                            <div><strong>Name of contact person:</strong> {selectedRecord?.name_of_contact_person || ''}</div>
+                          </td>
+                          <td colSpan="4" style={{ border: '1px solid #000', padding: '8px 10px' }}>
+                            <div><strong>Relationship:</strong> {selectedRecord?.relationship || ''}</div>
+                          </td>
+                        </tr>
+
+                        {/* Address of contact person, Phone/Email Row */}
+                        <tr>
+                          <td colSpan="4" style={{ border: '1px solid #000', padding: '8px 10px' }}>
+                            <div><strong>Address of contact person:</strong> {selectedRecord?.add_of_contact_person || ''}</div>
+                          </td>
+                          <td colSpan="4" style={{ border: '1px solid #000', padding: '8px 10px' }}>
+                            <div><strong>Phone / Email:</strong> {selectedRecord?.phone_email || ''}</div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Change Password Modal */}
+      <ChangePasswordModal
+        isOpen={showChangePasswordModal}
+        onClose={() => setShowChangePasswordModal(false)}
+        userData={JSON.parse(localStorage.getItem('user'))}
+        onSuccess={(msg) => {
+          setSuccessMessage(msg);
+          setShowSuccessModal(true);
+        }}
+        onError={(msg) => {
+          setErrorMessage(msg);
+          setShowErrorModal(true);
+        }}
+      />
+
+      {/* Success Modal */}
+      {showSuccessModal && (
+        <div className={pdlSearchStyles.modalOverlay} onClick={() => setShowSuccessModal(false)}>
+          <div className={pdlSearchStyles.modal} onClick={(e) => e.stopPropagation()} style={{borderColor: '#10b981'}}>
+            <div className={pdlSearchStyles.themeIcon} style={{color: '#10b981', background: 'rgba(16, 185, 129, 0.1)'}}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <h3 style={{color: '#10b981'}}>Success</h3>
+            <p>{successMessage}</p>
+            <div style={{display: 'flex', gap: '1rem', justifyContent: 'center'}}>
+              <button className={pdlSearchStyles.themeBtn} style={{background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)'}} onClick={() => setShowSuccessModal(false)}>
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Error Modal */}
+      {showErrorModal && (
+        <div className={pdlSearchStyles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+          <div className={pdlSearchStyles.modal} onClick={(e) => e.stopPropagation()} style={{borderColor: '#ef4444'}}>
+            <div className={pdlSearchStyles.themeIcon} style={{color: '#ef4444', background: 'rgba(239, 68, 68, 0.1)'}}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                <line x1="15" y1="9" x2="9" y2="15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                <line x1="9" y1="9" x2="15" y2="15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
+            </div>
+            <h3 style={{color: '#ef4444'}}>Error</h3>
+            <p>{errorMessage}</p>
+            <div style={{display: 'flex', gap: '1rem', justifyContent: 'center'}}>
+              <button className={pdlSearchStyles.themeBtn} style={{background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'}} onClick={() => setShowErrorModal(false)}>
+                Close
+              </button>
             </div>
           </div>
         </div>

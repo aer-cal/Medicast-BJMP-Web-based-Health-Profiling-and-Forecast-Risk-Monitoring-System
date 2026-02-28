@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import { FaCalendarAlt } from 'react-icons/fa';
 import styles from '../css-isolated/su_jo_search_consultation.module.css';
+import ChangePasswordModal from './change_pass';
 
 function PdlConsultationSearch() {
   const navigate = useNavigate();
@@ -29,6 +30,11 @@ function PdlConsultationSearch() {
   const [showThemeModal, setShowThemeModal] = React.useState(false);
   const [pendingTheme, setPendingTheme] = React.useState(null);
   const [showLogoutModal, setShowLogoutModal] = React.useState(false);
+  const [showChangePasswordModal, setShowChangePasswordModal] = React.useState(false);
+  const [showSuccessModal, setShowSuccessModal] = React.useState(false);
+  const [successMessage, setSuccessMessage] = React.useState('');
+  const [showErrorModal, setShowErrorModal] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState('');
   
   // Date Modal State
   const [isDateModalOpen, setIsDateModalOpen] = useState(false);
@@ -681,6 +687,13 @@ function PdlConsultationSearch() {
                     )}
                   </svg>
                   {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                </button>
+                <button className={styles.dropdownItem} onClick={() => setShowChangePasswordModal(true)}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Change Password
                 </button>
                 
                 <button 
@@ -1963,6 +1976,66 @@ function PdlConsultationSearch() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Change Password Modal */}
+      <ChangePasswordModal
+        isOpen={showChangePasswordModal}
+        onClose={() => setShowChangePasswordModal(false)}
+        userData={JSON.parse(localStorage.getItem('user'))}
+        onSuccess={(msg) => {
+          setSuccessMessage(msg);
+          setShowSuccessModal(true);
+        }}
+        onError={(msg) => {
+          setErrorMessage(msg);
+          setShowErrorModal(true);
+        }}
+      />
+
+      {/* Success Modal */}
+      {showSuccessModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay} onClick={() => setShowSuccessModal(false)}>
+          <div className={styles.themeModal} onClick={(e) => e.stopPropagation()} style={{borderColor: '#10b981'}}>
+            <div className={styles.themeIcon} style={{color: '#10b981', background: 'rgba(16, 185, 129, 0.1)', borderColor: 'rgba(16, 185, 129, 0.3)'}}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <h3 style={{color: '#10b981'}}>Success</h3>
+            <p>{successMessage}</p>
+            <div style={{display: 'flex', gap: '1rem', justifyContent: 'center'}}>
+              <button className={styles.themeBtn} style={{background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)'}} onClick={() => setShowSuccessModal(false)}>
+                OK
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {/* Error Modal */}
+      {showErrorModal && ReactDOM.createPortal(
+        <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+          <div className={styles.themeModal} onClick={(e) => e.stopPropagation()} style={{borderColor: '#ef4444'}}>
+            <div className={styles.themeIcon} style={{color: '#ef4444', background: 'rgba(239, 68, 68, 0.1)', borderColor: 'rgba(239, 68, 68, 0.3)'}}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                <line x1="15" y1="9" x2="9" y2="15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                <line x1="9" y1="9" x2="15" y2="15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
+            </div>
+            <h3 style={{color: '#ef4444'}}>Error</h3>
+            <p>{errorMessage}</p>
+            <div style={{display: 'flex', gap: '1rem', justifyContent: 'center'}}>
+              <button className={styles.themeBtn} style={{background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'}} onClick={() => setShowErrorModal(false)}>
+                Close
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
       )}
 
       {/* Theme Change Confirmation Modal */}

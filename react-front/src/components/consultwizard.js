@@ -6,6 +6,7 @@ import ConsultSymptoms from './consult_symptoms';
 import ConsultMedication from './consult_medication';
 import ConsultFollowup from './consult_followup';
 import NotificationBell from './notification';
+import ChangePasswordModal from './change_pass';
 
 function ConsultWizard() {
   const navigate = useNavigate();
@@ -308,6 +309,10 @@ function ConsultWizard() {
   const [successMessage, setSuccessMessage] = useState('');
   const [successTitle, setSuccessTitle] = useState('');
 
+  // Error modal state
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+
   // Clear form confirmation modal state
   const [clearFormModal, setClearFormModal] = useState({
     show: false
@@ -358,6 +363,7 @@ function ConsultWizard() {
   const [showThemeModal, setShowThemeModal] = useState(false);
   const [pendingTheme, setPendingTheme] = useState(null);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
 
   // Progress calculation functions with useMemo for optimal performance
   const searchProgress = useMemo(() => {
@@ -1465,6 +1471,16 @@ function ConsultWizard() {
                     )}
                   </svg>
                   {isDarkMode ? 'Light Mode' : 'Dark Mode'}
+                </button>
+                <button className={styles.dropdownItem} onClick={() => {
+                  setShowChangePasswordModal(true);
+                  setIsDropdownOpen(false);
+                }}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Change Password
                 </button>
                 <button className={styles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2840,6 +2856,40 @@ function ConsultWizard() {
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
               <button className={styles.cancelBtn} onClick={cancelThemeChange}>Cancel</button>
               <button className={styles.themeBtn} onClick={confirmThemeChange} style={{ background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' }}>Confirm</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Change Password Modal */}
+      <ChangePasswordModal
+        isOpen={showChangePasswordModal}
+        onClose={() => setShowChangePasswordModal(false)}
+        userData={userData}
+        onSuccess={(message) => {
+          setSuccessMessage(message || 'Password changed successfully');
+          setShowSuccessModal(true);
+        }}
+        onError={(message) => {
+          setErrorMessage(message);
+          setShowErrorModal(true);
+        }}
+      />
+
+      {/* Error Modal */}
+      {showErrorModal && (
+        <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+          <div className={styles.themeModal} onClick={(e) => e.stopPropagation()} style={{ borderColor: '#ef4444' }}>
+            <div className={styles.themeIcon} style={{ background: 'rgba(239, 68, 68, 0.1)', borderColor: 'rgba(239, 68, 68, 0.3)', color: '#ef4444' }}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="#ef4444" strokeWidth="2"/>
+                <path d="M12 8v4m0 4h.01" stroke="#ef4444" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
+            </div>
+            <h3 style={{ color: '#ef4444' }}>Error</h3>
+            <p>{errorMessage}</p>
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+              <button className={styles.themeBtn} onClick={() => setShowErrorModal(false)} style={{ background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)' }}>Close</button>
             </div>
           </div>
         </div>

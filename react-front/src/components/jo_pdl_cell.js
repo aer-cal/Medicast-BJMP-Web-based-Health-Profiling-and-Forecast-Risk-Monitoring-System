@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/jo_pdl_cell.module.css';
+import ChangePasswordModal from './change_pass';
 
 function PdlCellUpdate() {
   const navigate = useNavigate();
@@ -20,6 +21,11 @@ function PdlCellUpdate() {
   const [showThemeModal, setShowThemeModal] = useState(false);
   const [pendingTheme, setPendingTheme] = useState(null);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [showChangePasswordModal, setShowChangePasswordModal] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -387,6 +393,13 @@ function PdlCellUpdate() {
                   )}
                   {isDarkMode ? 'Light Mode' : 'Dark Mode'}
                 </button>
+                <button className={styles.dropdownItem} onClick={() => setShowChangePasswordModal(true)}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  Change Password
+                </button>
                 <div className={styles.dropdownDivider}></div>
                 <button className={styles.dropdownItem} onClick={handleLogout}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -731,6 +744,64 @@ function PdlCellUpdate() {
             </svg>
             <h4>No Results Found</h4>
             <p>No PDL records match your search criteria. Try different search terms.</p>
+          </div>
+        )}
+
+        {/* Change Password Modal */}
+        <ChangePasswordModal
+          isOpen={showChangePasswordModal}
+          onClose={() => setShowChangePasswordModal(false)}
+          userData={JSON.parse(localStorage.getItem('user'))}
+          onSuccess={(msg) => {
+            setSuccessMessage(msg);
+            setShowSuccessModal(true);
+          }}
+          onError={(msg) => {
+            setErrorMessage(msg);
+            setShowErrorModal(true);
+          }}
+        />
+
+        {/* Success Modal */}
+        {showSuccessModal && (
+          <div className={styles.modalOverlay} onClick={() => setShowSuccessModal(false)}>
+            <div className={styles.modal} onClick={(e) => e.stopPropagation()} style={{borderColor: '#10b981'}}>
+              <div className={styles.themeIcon} style={{color: '#10b981', background: 'rgba(16, 185, 129, 0.1)'}}>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <h3 style={{color: '#10b981'}}>Success</h3>
+              <p>{successMessage}</p>
+              <div style={{display: 'flex', gap: '1rem', justifyContent: 'center'}}>
+                <button className={styles.themeBtn} style={{background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)'}} onClick={() => setShowSuccessModal(false)}>
+                  OK
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Error Modal */}
+        {showErrorModal && (
+          <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
+            <div className={styles.modal} onClick={(e) => e.stopPropagation()} style={{borderColor: '#ef4444'}}>
+              <div className={styles.themeIcon} style={{color: '#ef4444', background: 'rgba(239, 68, 68, 0.1)'}}>
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                  <line x1="15" y1="9" x2="9" y2="15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                  <line x1="9" y1="9" x2="15" y2="15" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                </svg>
+              </div>
+              <h3 style={{color: '#ef4444'}}>Error</h3>
+              <p>{errorMessage}</p>
+              <div style={{display: 'flex', gap: '1rem', justifyContent: 'center'}}>
+                <button className={styles.themeBtn} style={{background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)'}} onClick={() => setShowErrorModal(false)}>
+                  Close
+                </button>
+              </div>
+            </div>
           </div>
         )}
 
