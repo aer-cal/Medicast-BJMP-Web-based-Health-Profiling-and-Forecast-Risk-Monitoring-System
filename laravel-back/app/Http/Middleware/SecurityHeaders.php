@@ -20,7 +20,7 @@ class SecurityHeaders
             "style-src 'self' 'unsafe-inline'; " .
             "img-src 'self' data: blob:; " .
             "font-src 'self' data:; " .
-            "connect-src 'self' http://localhost:8000 https://app.bjmpmedicast.com; " .
+            "connect-src 'self' http://localhost:8000 https://app.bjmpmedicast.com https://api.bjmpmedicast.com; " .
             "frame-ancestors 'none';"
         );
 
