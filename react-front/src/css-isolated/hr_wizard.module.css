@@ -1994,93 +1994,85 @@
   box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
 }
 
-/* Success Modal Styles */
+/* Success Modal Styles - Matches ConsultWizard */
 .successModalOverlay {
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
   display: flex;
-  align-items: center;
   justify-content: center;
-  z-index: 2000;
+  align-items: center;
+  z-index: 10000;
   backdrop-filter: blur(5px);
-  animation: fadeIn 0.3s ease-out;
 }
 
 .successModalContent {
-  background: white;
+  background: rgba(30, 41, 59, 0.95);
   border-radius: 20px;
-  padding: 0;
-  width: 90%;
+  padding: 2.5rem;
   max-width: 500px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  animation: slideInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow: hidden;
+  width: 90%;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+  text-align: center;
 }
 
 .successModalHeader {
-  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-  color: white;
-  padding: 24px 32px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
+  margin-bottom: 1.5rem;
 }
 
 .successIcon {
-  font-size: 32px;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+  font-size: 3rem;
+  margin-bottom: 1rem;
 }
 
 .successModalHeader h3 {
+  color: #10b981;
+  font-size: 1.5rem;
   margin: 0;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
+  font-weight: 600;
 }
 
 .successModalBody {
-  padding: 32px;
+  margin-bottom: 2rem;
 }
 
 .successMessage {
-  font-size: 18px;
-  color: #374151;
-  margin: 0;
+  color: #e2e8f0;
+  font-size: 1rem;
   line-height: 1.6;
-  font-weight: 500;
+  margin: 0;
 }
 
 .successModalActions {
   display: flex;
-  gap: 16px;
-  justify-content: flex-end;
-  padding: 24px 32px 32px 32px;
-  background: #f9fafb;
-  border-top: 1px solid #e5e7eb;
+  justify-content: center;
 }
 
 .btnSuccessOk {
-  padding: 14px 28px;
-  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-  color: white;
+  padding: 0.875rem 2rem;
+  background: linear-gradient(135deg, #10b981, #059669);
   border: none;
   border-radius: 12px;
-  font-size: 16px;
+  color: white;
   font-weight: 600;
+  font-size: 1rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  letter-spacing: 0.3px;
-  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.25);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
 }
 
 .btnSuccessOk:hover {
-  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
 }
 
 @keyframes fadeIn {
@@ -2100,6 +2092,17 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -2163,19 +2166,7 @@
   border-color: rgba(156, 163, 175, 0.4);
 }
 
-.hrWizardContainer.darkMode .successModalContent {
-  background: #1f2937;
-  border: 1px solid rgba(75, 85, 99, 0.3);
-}
-
-.hrWizardContainer.darkMode .successMessage {
-  color: #e5e7eb;
-}
-
-.hrWizardContainer.darkMode .successModalActions {
-  background: #111827;
-  border-top: 1px solid rgba(75, 85, 99, 0.3);
-}
+/* Dark mode success modal - no overrides needed, base styles are already dark */
 
 /* Navigation Buttons - Exact JBR Wizard Style */
 .backButton,
@@ -2538,6 +2529,23 @@
   box-shadow: 0 3px 10px rgba(16, 185, 129, 0.4);
 }
 
+.stepIncomplete {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  border-color: #f59e0b;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+
+.stepIncomplete::before {
+  content: '!';
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.stepIncomplete:hover {
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.4);
+}
+
 .stepCurrent {
   background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
   color: white;
@@ -2617,6 +2625,10 @@
 
 .stepCompleted .stepLabel {
   color: #10b981;
+}
+
+.stepIncomplete .stepLabel {
+  color: #f59e0b;
 }
 
 .stepPending .stepLabel {
@@ -2999,72 +3011,129 @@
 
 .errorModal {
   background: rgba(30, 41, 59, 0.98);
-  border-radius: 1.5rem;
-  padding: 2.5rem;
-  max-width: 500px;
+  border-radius: 24px;
+  padding: 3rem;
+  max-width: 450px;
   width: 90%;
-  border: 2px solid rgba(239, 68, 68, 0.3);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(239, 68, 68, 0.1);
+  border: 2px solid #ef4444;
+  box-shadow: 0 25px 60px rgba(239, 68, 68, 0.3);
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   text-align: center;
-  animation: scaleIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
 }
 
 .errorIcon {
   width: 80px;
   height: 80px;
-  margin: 0 auto 1.5rem;
   background: rgba(239, 68, 68, 0.1);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
-  border: 2px solid rgba(239, 68, 68, 0.3);
-}
-
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  color: #ef4444;
+  border: 3px solid rgba(239, 68, 68, 0.3);
+  animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
 }
 
 .errorModal h3 {
   color: #ef4444;
   font-size: 1.75rem;
-  margin: 0 0 1rem 0;
   font-weight: 700;
+  margin: 0;
 }
 
 .errorModal p {
   color: #cbd5e1;
   font-size: 1rem;
-  margin: 0 0 2rem 0;
+  margin: 0;
   line-height: 1.6;
 }
 
 .errorBtn {
   background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
   color: white;
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  border-radius: 0.75rem;
+  border: none;
+  border-radius: 12px;
   padding: 0.875rem 2.5rem;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+  min-width: 120px;
 }
 
 .errorBtn:hover {
-  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+}
+
+/* Success Modal Styles */
+.successModal {
+  background: rgba(30, 41, 59, 0.98);
+  border-radius: 24px;
+  padding: 3rem;
+  max-width: 450px;
+  width: 90%;
+  border: 2px solid #10b981;
+  box-shadow: 0 25px 60px rgba(16, 185, 129, 0.3);
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.successIcon {
+  width: 80px;
+  height: 80px;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #10b981;
+  border: 3px solid rgba(16, 185, 129, 0.3);
+  animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+}
+
+.successModal h3 {
+  color: #10b981;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.successModal p {
+  color: #cbd5e1;
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.successBtn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0.875rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  min-width: 120px;
+}
+
+.successBtn:hover {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
 }
 
 /* Theme Modal Styles */
@@ -3521,6 +3590,12 @@
   color: #10b981 !important;
 }
 
+.hrWizardContainer.lightMode .stepIncomplete {
+  background: rgba(245, 158, 11, 0.2) !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+  color: #d97706 !important;
+}
+
 .hrWizardContainer.lightMode .stepCurrent {
   background: rgba(59, 130, 246, 0.2) !important;
   border-color: rgba(59, 130, 246, 0.4) !important;
@@ -3551,29 +3626,53 @@
   backdrop-filter: blur(8px);
 }
 
+.hrWizardContainer.lightMode .successModal {
+  background: white;
+  border-color: #10b981;
+  box-shadow: 0 25px 60px rgba(16, 185, 129, 0.15);
+}
+
+.hrWizardContainer.lightMode .successModal h3 {
+  color: #10b981;
+}
+
+.hrWizardContainer.lightMode .successModal p {
+  color: #475569;
+}
+
+.hrWizardContainer.lightMode .errorModal {
+  background: white;
+  border-color: #ef4444;
+  box-shadow: 0 25px 60px rgba(239, 68, 68, 0.15);
+}
+
+.hrWizardContainer.lightMode .errorModal h3 {
+  color: #ef4444;
+}
+
+.hrWizardContainer.lightMode .errorModal p {
+  color: #475569;
+}
+
 .hrWizardContainer.lightMode .validationModalContent,
 .hrWizardContainer.lightMode .loadingContainer,
-.hrWizardContainer.lightMode .successModalContent,
 .hrWizardContainer.lightMode .clearFormModalContent {
   background: white;
   border-color: #e2e8f0;
 }
 
 .hrWizardContainer.lightMode .validationModalHeader,
-.hrWizardContainer.lightMode .successModalHeader,
 .hrWizardContainer.lightMode .clearFormModalHeader {
   border-bottom-color: #e2e8f0;
 }
 
 .hrWizardContainer.lightMode .validationModalHeader h3,
-.hrWizardContainer.lightMode .successModalHeader h3,
 .hrWizardContainer.lightMode .clearFormModalHeader h3 {
   color: #1e293b;
 }
 
 .hrWizardContainer.lightMode .validationMessage,
 .hrWizardContainer.lightMode .fieldName,
-.hrWizardContainer.lightMode .successMessage,
 .hrWizardContainer.lightMode .clearFormMessage {
   color: #1e293b;
 }

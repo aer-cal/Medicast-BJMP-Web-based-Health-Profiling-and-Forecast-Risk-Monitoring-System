@@ -1122,13 +1122,25 @@ function HRWizard() {
     return totalFields > 0 ? (completedFields / totalFields) * 100 : 0;
   };
 
+  // Check if a step's required fields are all filled
+  const isStepRequiredFieldsComplete = (stepKey) => {
+    const data = formState[stepKey] || {};
+    const missing = validateFormSection(stepKey, data);
+    return missing.length === 0;
+  };
+
   // Calculate overall progress including partial completion of current step
   const calculateOverallProgress = () => {
     let totalProgress = 0;
     
-    // Add 100% for each completed step
+    // Add actual completion for each visited step
     for (let i = 0; i < step; i++) {
-      totalProgress += 100;
+      const stepKey = formSteps[i].key;
+      const stepData = formState[stepKey];
+      if (stepData) {
+        const completion = calculateSectionCompletion(stepKey, stepData);
+        totalProgress += Math.min(100, Math.max(0, completion || 0));
+      }
     }
     
     // Add partial completion for current step
@@ -1691,6 +1703,13 @@ function HRWizard() {
         const hrInfoData = mapHrInfoFields(formState.basic);
         hrInfoData.nurse_updated = nurseId; // Track who updated the record
         
+        // If recommendation changed, reset cell_id to null
+        const originalRecommendation = initialData.hr_c_tb_conclusion?.recommendation || '';
+        const newRecommendation = formState.tb_conclusion?.recommendation?.trim() || '';
+        if (newRecommendation !== originalRecommendation) {
+          hrInfoData.cell_id = null;
+        }
+        
         const hrInfoRes = await fetch(`${API_BASE_URL}/api/hr-info/${initialData.id}`, {
           method: 'PUT',
           headers: { 
@@ -1914,12 +1933,6 @@ function HRWizard() {
           </div>
         </div>
         <div className={styles.headerRight}>
-          <button className={styles['dashboard-btn']} onClick={() => navigate('/')}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3 13H11V3H3V13ZM3 21H11V15H3V21ZM13 21H21V11H13V21ZM13 3V9H21V3H13Z" fill="currentColor"/>
-            </svg>
-            Dashboard
-          </button>
           <div className={styles.systemInfo}>
             <div className={styles.systemTime}>{currentTime.toLocaleTimeString()}</div>
             <div className={styles.systemUser}>{formatDate(currentTime)}</div>
@@ -2161,7 +2174,10 @@ function HRWizard() {
             <div className={styles.progressSteps}>
               {formSteps.map((stepObj, index) => {
                 const isCurrentStep = index === step;
-                const isCompletedStep = index < step;
+                const isVisitedStep = index < step;
+                const hasRequiredFields = isStepRequiredFieldsComplete(stepObj.key);
+                const isCompletedStep = isVisitedStep && hasRequiredFields;
+                const isIncompleteStep = isVisitedStep && !hasRequiredFields;
                 const currentStepCompletion = isCurrentStep && formState[stepObj.key] 
                   ? calculateSectionCompletion(stepObj.key, formState[stepObj.key])
                   : 0;
@@ -2171,10 +2187,11 @@ function HRWizard() {
                     <div 
                       className={`${styles.stepCircle} ${
                         isCompletedStep ? styles.stepCompleted : 
+                        isIncompleteStep ? styles.stepIncomplete :
                         isCurrentStep ? styles.stepCurrent : styles.stepPending
                       }`}
                     >
-                      {isCompletedStep ? '✓' : index + 1}
+                      {isCompletedStep ? '✓' : isIncompleteStep ? '!' : index + 1}
                     </div>
                     <span className={`${styles.stepLabel} ${
                       index === step ? styles.stepActive : ''
@@ -2338,23 +2355,19 @@ function HRWizard() {
 
       {/* Success Modal */}
       {showSuccessModal && (
-        <div className={styles.successModalOverlay}>
-          <div className={styles.successModalContent}>
-            <div className={styles.successModalHeader}>
-              <div className={styles.successIcon}>✅</div>
-              <h3>{successTitle}</h3>
+        <div className={styles.modalOverlay} onClick={handleSuccessModalOk}>
+          <div className={styles.successModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.successIcon}>
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.7088 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M22 4L12 14.01L9 11.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
             </div>
-            <div className={styles.successModalBody}>
-              <p className={styles.successMessage}>{successMessage}</p>
-            </div>
-            <div className={styles.successModalActions}>
-              <button 
-                className={styles.btnSuccessOk}
-                onClick={handleSuccessModalOk}
-              >
-                OK
-              </button>
-            </div>
+            <h3>{successTitle}</h3>
+            <p>{successMessage}</p>
+            <button className={styles.successBtn} onClick={handleSuccessModalOk}>
+              OK
+            </button>
           </div>
         </div>
       )}
@@ -2403,12 +2416,13 @@ function HRWizard() {
         <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
           <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.errorIcon}>
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="10" stroke="#ef4444" strokeWidth="2"/>
-                <path d="M12 8v4m0 4h.01" stroke="#ef4444" strokeWidth="2" strokeLinecap="round"/>
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <line x1="12" y1="16" x2="12.01" y2="16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
-            <h3>Storage Error</h3>
+            <h3>Error</h3>
             <p>{errorMessage}</p>
             <button className={styles.errorBtn} onClick={() => setShowErrorModal(false)}>
               Close

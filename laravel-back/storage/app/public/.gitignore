@@ -1,2 +1,4 @@
 *
+!pdl_photos/
+!pdl_photos/.gitignore
 !.gitignore

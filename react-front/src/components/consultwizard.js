@@ -1425,12 +1425,6 @@ function ConsultWizard() {
           </div>
         </div>
         <div className={styles.headerRight}>
-          <button className={styles['dashboard-btn']} onClick={() => navigate('/')}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3 13H11V3H3V13ZM3 21H11V15H3V21ZM13 21H21V11H13V21ZM13 3V9H21V3H13Z" fill="currentColor"/>
-            </svg>
-            Dashboard
-          </button>
           <div className={styles.systemInfo}>
             <div className={styles.systemTime}>{currentTime.toLocaleTimeString()}</div>
             <div className={styles.systemUser}>{formatDate(currentTime)}</div>
@@ -1608,71 +1602,88 @@ function ConsultWizard() {
                 </div>
               </div>
               <div className={styles.progressSteps}>
-                <div className={styles.progressStep}>
-                  <div 
-                    className={`${styles.stepCircle} ${
-                      currentView === 'search' 
-                        ? styles.stepCurrent 
-                        : selectedHrInfoId 
-                          ? styles.stepCompleted 
-                          : styles.stepPending
-                    }`}
-                  >
-                    {selectedHrInfoId && currentView !== 'search' ? '✓' : '1'}
-                  </div>
-                  <span className={`${styles.stepLabel} ${
-                    currentView === 'search' ? styles.stepActive : ''
-                  }`}>
-                    Search PDL
-                    {currentView === 'search' && searchProgress > 0 && (
-                      <span className={styles.stepProgress}>
-                        ({searchProgress}%)
-                      </span>
-                    )}
-                  </span>
-                </div>
-                <div className={styles.progressStep}>
-                  <div 
-                    className={`${styles.stepCircle} ${
-                      currentView === 'symptoms' 
-                        ? styles.stepCurrent 
-                        : currentView === 'medication' && symptomsProgress === 100 
-                          ? styles.stepCompleted 
-                          : styles.stepPending
-                    }`}
-                  >
-                    {currentView === 'medication' && symptomsProgress === 100 ? '✓' : '2'}
-                  </div>
-                  <span className={`${styles.stepLabel} ${
-                    currentView === 'symptoms' ? styles.stepActive : ''
-                  }`}>
-                    Consultation Symptoms
-                    {currentView === 'symptoms' && symptomsProgress > 0 && (
-                      <span className={styles.stepProgress}>
-                        ({symptomsProgress}%)
-                      </span>
-                    )}
-                  </span>
-                </div>
-                <div className={styles.progressStep}>
-                  <div 
-                    className={`${styles.stepCircle} ${
-                      currentView === 'medication' ? styles.stepCurrent : styles.stepPending
-                    }`}
-                  >
-                    {currentView === 'medication' && medicationProgress === 100 ? '✓' : '3'}
-                  </div>
-                  <span className={`${styles.stepLabel} ${
-                    currentView === 'medication' ? styles.stepActive : ''
-                  }`}>
-                    Consultation Medication
-                    {currentView === 'medication' && medicationProgress > 0 && (
-                      <span className={styles.stepProgress}>
-                        ({medicationProgress}%)
-                      </span>
-                    )}
-                  </span>
-                </div>
+                {(() => {
+                  const viewOrder = ['search', 'symptoms', 'medication'];
+                  const currentIdx = viewOrder.indexOf(currentView);
+                  
+                  // Step 1: Search PDL - complete when PDL is selected
+                  const isSearchComplete = !!selectedHrInfoId;
+                  const isSearchVisited = currentIdx > 0;
+                  const searchStepClass = currentView === 'search'
+                    ? styles.stepCurrent
+                    : isSearchVisited && isSearchComplete
+                      ? styles.stepCompleted
+                      : isSearchVisited && !isSearchComplete
+                        ? styles.stepIncomplete
+                        : styles.stepPending;
+                  
+                  // Step 2: Symptoms - complete when date + chiefComplaint filled
+                  const isSymptomsComplete = !!(symptomsData.date && symptomsData.chiefComplaint?.trim());
+                  const isSymptomsVisited = currentIdx > 1;
+                  const symptomsStepClass = currentView === 'symptoms'
+                    ? styles.stepCurrent
+                    : isSymptomsVisited && isSymptomsComplete
+                      ? styles.stepCompleted
+                      : isSymptomsVisited && !isSymptomsComplete
+                        ? styles.stepIncomplete
+                        : styles.stepPending;
+                  
+                  // Step 3: Medication - complete when at least one med has name + dosage
+                  const isMedComplete = medicationData.medications?.length > 0 && 
+                    medicationData.medications.every(med => med.medicationName?.trim() && med.dosage?.trim());
+                  
+                  return (
+                    <>
+                      <div className={styles.progressStep}>
+                        <div className={`${styles.stepCircle} ${searchStepClass}`}>
+                          {isSearchVisited && isSearchComplete ? '✓' : isSearchVisited && !isSearchComplete ? '!' : '1'}
+                        </div>
+                        <span className={`${styles.stepLabel} ${
+                          currentView === 'search' ? styles.stepActive : ''
+                        }`}>
+                          Search PDL
+                          {currentView === 'search' && searchProgress > 0 && (
+                            <span className={styles.stepProgress}>
+                              ({searchProgress}%)
+                            </span>
+                          )}
+                        </span>
+                      </div>
+                      <div className={styles.progressStep}>
+                        <div className={`${styles.stepCircle} ${symptomsStepClass}`}>
+                          {isSymptomsVisited && isSymptomsComplete ? '✓' : isSymptomsVisited && !isSymptomsComplete ? '!' : '2'}
+                        </div>
+                        <span className={`${styles.stepLabel} ${
+                          currentView === 'symptoms' ? styles.stepActive : ''
+                        }`}>
+                          Consultation Symptoms
+                          {currentView === 'symptoms' && symptomsProgress > 0 && (
+                            <span className={styles.stepProgress}>
+                              ({symptomsProgress}%)
+                            </span>
+                          )}
+                        </span>
+                      </div>
+                      <div className={styles.progressStep}>
+                        <div className={`${styles.stepCircle} ${
+                          currentView === 'medication' ? styles.stepCurrent : styles.stepPending
+                        }`}>
+                          {currentView === 'medication' && isMedComplete ? '✓' : '3'}
+                        </div>
+                        <span className={`${styles.stepLabel} ${
+                          currentView === 'medication' ? styles.stepActive : ''
+                        }`}>
+                          Consultation Medication
+                          {currentView === 'medication' && medicationProgress > 0 && (
+                            <span className={styles.stepProgress}>
+                              ({medicationProgress}%)
+                            </span>
+                          )}
+                        </span>
+                      </div>
+                    </>
+                  );
+                })()}
               </div>
             </div>
           )}
@@ -2120,23 +2131,19 @@ function ConsultWizard() {
 
       {/* Success Modal */}
       {showSuccessModal && (
-        <div className={styles.successModalOverlay}>
-          <div className={styles.successModalContent}>
-            <div className={styles.successModalHeader}>
-              <div className={styles.successIcon}>✅</div>
-              <h3>{successTitle}</h3>
+        <div className={styles.modalOverlay} onClick={handleSuccessModalOk}>
+          <div className={styles.successModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.successIcon}>
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.7088 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M22 4L12 14.01L9 11.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
             </div>
-            <div className={styles.successModalBody}>
-              <p className={styles.successMessage}>{successMessage}</p>
-            </div>
-            <div className={styles.successModalActions}>
-              <button 
-                className={styles.btnSuccessOk}
-                onClick={handleSuccessModalOk}
-              >
-                OK
-              </button>
-            </div>
+            <h3>{successTitle}</h3>
+            <p>{successMessage}</p>
+            <button className={styles.successBtn} onClick={handleSuccessModalOk}>
+              OK
+            </button>
           </div>
         </div>
       )}
@@ -2879,18 +2886,19 @@ function ConsultWizard() {
       {/* Error Modal */}
       {showErrorModal && (
         <div className={styles.modalOverlay} onClick={() => setShowErrorModal(false)}>
-          <div className={styles.themeModal} onClick={(e) => e.stopPropagation()} style={{ borderColor: '#ef4444' }}>
-            <div className={styles.themeIcon} style={{ background: 'rgba(239, 68, 68, 0.1)', borderColor: 'rgba(239, 68, 68, 0.3)', color: '#ef4444' }}>
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="12" cy="12" r="10" stroke="#ef4444" strokeWidth="2"/>
-                <path d="M12 8v4m0 4h.01" stroke="#ef4444" strokeWidth="2" strokeLinecap="round"/>
+          <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.errorIcon}>
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <line x1="12" y1="16" x2="12.01" y2="16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
-            <h3 style={{ color: '#ef4444' }}>Error</h3>
+            <h3>Error</h3>
             <p>{errorMessage}</p>
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
-              <button className={styles.themeBtn} onClick={() => setShowErrorModal(false)} style={{ background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)' }}>Close</button>
-            </div>
+            <button className={styles.errorBtn} onClick={() => setShowErrorModal(false)}>
+              Close
+            </button>
           </div>
         </div>
       )}

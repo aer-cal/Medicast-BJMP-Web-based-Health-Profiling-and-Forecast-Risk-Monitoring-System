@@ -975,6 +975,96 @@
   height: 24px;
 }
 
+/* Modal Overlay */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+/* Success Modal Styles */
+.successModal {
+  background: rgba(30, 41, 59, 0.98);
+  border-radius: 24px;
+  padding: 3rem;
+  max-width: 450px;
+  width: 90%;
+  border: 2px solid #10b981;
+  box-shadow: 0 25px 60px rgba(16, 185, 129, 0.3);
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.successIcon {
+  width: 80px;
+  height: 80px;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #10b981;
+  border: 3px solid rgba(16, 185, 129, 0.3);
+  animation: scaleIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+}
+
+.successModal h3 {
+  color: #10b981;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.successModal p {
+  color: #cbd5e1;
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.successBtn {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0.875rem 2.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  min-width: 120px;
+}
+
+.successBtn:hover {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
 /* Light Mode Styles */
 .loginContainer.lightMode {
   background: #ffffff;
@@ -1227,3 +1317,13 @@
     height: 20px;
   }
 }
+
+.loginContainer.lightMode .successModal {
+  background: white;
+  box-shadow: 0 25px 60px rgba(16, 185, 129, 0.15);
+}
+
+.loginContainer.lightMode .successModal p {
+  color: #475569;
+}
+

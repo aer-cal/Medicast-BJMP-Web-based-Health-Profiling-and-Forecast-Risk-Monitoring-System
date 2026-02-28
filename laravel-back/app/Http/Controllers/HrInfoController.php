@@ -198,6 +198,7 @@ class HrInfoController extends Controller
                 'add_of_contact_person' => 'nullable|string',
                 'phone_email' => 'nullable|string',
                 'final_remarks' => 'nullable|string',
+                'cell_id' => 'nullable|integer',
                 'nurse_updated' => 'nullable|integer|exists:account,id',
             ]);
             
