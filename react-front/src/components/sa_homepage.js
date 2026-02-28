@@ -14,6 +14,7 @@ function SaHomepage() {
   const navigate = useNavigate();
   const [currentTime, setCurrentTime] = React.useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
+  const [userData, setUserData] = React.useState(null);
   const [currentView, setCurrentView] = React.useState(() => {
     try {
       return localStorage.getItem('sa_current_view') || 'auditlogs';
@@ -46,7 +47,8 @@ function SaHomepage() {
       return;
     }
     try {
-      JSON.parse(storedUser);
+      const parsedUser = JSON.parse(storedUser);
+      setUserData(parsedUser);
     } catch (error) {
       console.error('Error parsing user data:', error);
       navigate('/login-admin', { replace: true });
@@ -196,25 +198,21 @@ function SaHomepage() {
               <div className={styles.profileDropdown}>
                 <div className={styles.dropdownHeader}>
                   <div className={styles.userInfo}>
-                    <div className={styles.userName}>System Administrator</div>
-                    <div className={styles.userRole}>Admin</div>
+                    <div className={styles.userRole}>
+                      {userData?.user_type === 'unit_nurse' ? 'Unit Nurse' : 
+                       userData?.user_type === 'chief_nurse' ? 'Chief Nurse' : 
+                       userData?.user_type === 'warden' ? 'Warden' : 
+                       userData?.user_type === 'admin' ? 'System Admin' : 
+                       userData?.user_type === 'jail_officer' ? 'Jail Officer' : 'User'}
+                    </div>
+                    <div className={styles.userName}>
+                      {userData ? 
+                        `${userData.last_name ? userData.last_name.charAt(0).toUpperCase() + userData.last_name.slice(1).toLowerCase() : ''}, ${userData.first_name ? userData.first_name.charAt(0).toUpperCase() + userData.first_name.slice(1).toLowerCase() : ''} ${userData.middle_name ? userData.middle_name.charAt(0).toUpperCase() + userData.middle_name.slice(1).toLowerCase() : ''}`.trim() 
+                        : 'User Name'}
+                    </div>
                   </div>
                 </div>
                 <div className={styles.dropdownDivider}></div>
-                <button className={styles.dropdownItem}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  Profile Settings
-                </button>
-                <button className={styles.dropdownItem}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
-                    <path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24" stroke="currentColor" strokeWidth="2"/>
-                  </svg>
-                  System Settings
-                </button>
                 <button className={styles.dropdownItem} onClick={() => toggleDarkMode(!isDarkMode)}>
                   {isDarkMode ? (
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

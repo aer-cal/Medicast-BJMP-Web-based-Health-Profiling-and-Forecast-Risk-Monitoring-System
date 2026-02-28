@@ -14,6 +14,8 @@ function ConsultSearch() {
   const [deleteError, setDeleteError] = useState('');
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  // eslint-disable-next-line no-unused-vars
+  const [userData, setUserData] = useState(null);
   const [searchData, setSearchData] = useState({
     lastName: '',
     firstName: '',
@@ -56,6 +58,18 @@ function ConsultSearch() {
       [name]: value
     }));
   };
+
+  // Load user data on mount
+  useEffect(() => {
+    try {
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        setUserData(JSON.parse(storedUser));
+      }
+    } catch (error) {
+      console.error('Error parsing user data:', error);
+    }
+  }, []);
 
   // Update time every second
   useEffect(() => {
@@ -625,8 +639,18 @@ function ConsultSearch() {
               <div className={styles.profileDropdown}>
                 <div className={styles.dropdownHeader}>
                   <div className={styles.userInfo}>
-                    <div className={styles.userName}>Administrator</div>
-                    <div className={styles.userRole}>System Admin</div>
+                    <div className={styles.userRole}>
+                      {userData?.user_type === 'unit_nurse' ? 'Unit Nurse' : 
+                       userData?.user_type === 'chief_nurse' ? 'Chief Nurse' : 
+                       userData?.user_type === 'warden' ? 'Warden' : 
+                       userData?.user_type === 'admin' ? 'System Admin' : 
+                       userData?.user_type === 'jail_officer' ? 'Jail Officer' : 'User'}
+                    </div>
+                    <div className={styles.userName}>
+                      {userData ? 
+                        `${userData.last_name ? userData.last_name.charAt(0).toUpperCase() + userData.last_name.slice(1).toLowerCase() : ''}, ${userData.first_name ? userData.first_name.charAt(0).toUpperCase() + userData.first_name.slice(1).toLowerCase() : ''} ${userData.middle_name ? userData.middle_name.charAt(0).toUpperCase() + userData.middle_name.slice(1).toLowerCase() : ''}`.trim() 
+                        : 'User Name'}
+                    </div>
                   </div>
                 </div>
                 <div className={styles.dropdownDivider}></div>
