@@ -18,7 +18,7 @@ class SecurityHeaders
             "default-src 'self'; " .
             "script-src 'self' 'unsafe-inline' 'unsafe-eval'; " .
             "style-src 'self' 'unsafe-inline'; " .
-            "img-src 'self' data: blob:; " .
+            "img-src 'self' data: blob: https://api.bjmpmedicast.com; " .
             "font-src 'self' data:; " .
             "connect-src 'self' http://localhost:8000 https://app.bjmpmedicast.com https://api.bjmpmedicast.com; " .
             "frame-ancestors 'none';"
