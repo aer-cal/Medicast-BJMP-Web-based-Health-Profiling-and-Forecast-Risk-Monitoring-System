@@ -2338,6 +2338,13 @@
   box-shadow: 0 6px 20px rgba(100, 116, 139, 0.4);
 }
 
+.themeModal p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
 .themeModalHeader {
   background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
   padding: 1.5rem 2rem;

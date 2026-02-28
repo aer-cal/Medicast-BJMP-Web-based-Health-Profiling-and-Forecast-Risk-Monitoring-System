@@ -1710,6 +1710,13 @@
   gap: 1.5rem;
 }
 
+.modal p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
 @keyframes scaleIn {
   from {
     opacity: 0;
@@ -1729,6 +1736,7 @@
   align-items: center;
   justify-content: center;
   color: #f59e0b;
+  border: 2px solid rgba(245, 158, 11, 0.3);
   flex-shrink: 0;
 }
 

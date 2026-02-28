@@ -15,6 +15,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // ✅ Append built-in CORS middleware
         $middleware->append(\Illuminate\Http\Middleware\HandleCors::class);
+        // ✅ Security headers middleware (fixes ZAP alerts)
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // You can define custom exception handling here if needed

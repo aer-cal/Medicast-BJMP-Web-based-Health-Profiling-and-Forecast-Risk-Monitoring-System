@@ -1642,6 +1642,14 @@
   align-items: center;
   justify-content: center;
   color: #f59e0b;
+  border: 2px solid rgba(245, 158, 11, 0.3);
+}
+
+.modal p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .themeBtn {
