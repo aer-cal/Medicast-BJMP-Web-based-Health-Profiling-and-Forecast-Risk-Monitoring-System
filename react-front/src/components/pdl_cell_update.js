@@ -911,15 +911,14 @@ function PdlCellUpdate() {
                 <div className={styles.pdlInfo}>
                   <h4>PDL Information</h4>
                   <div className={styles.pdlInfoContent}>
-                    {selectedRecord?.photo_of_pdl && (
-                      <div className={styles.pdlPhoto}>
-                        <img 
-                          src={`/api/storage/${selectedRecord.photo_of_pdl}`} 
-                          alt="PDL"
-                          className={styles.pdlPhotoImg}
-                        />
-                      </div>
-                    )}
+                    <div className={styles.pdlPhoto}>
+                      <img 
+                        src={selectedRecord?.photo_of_pdl ? `/api/storage/${selectedRecord.photo_of_pdl}` : '/default-image.png'}
+                        alt="PDL"
+                        className={styles.pdlPhotoImg}
+                        onError={(e) => { e.target.onerror = null; e.target.src = '/default-image.png'; }}
+                      />
+                    </div>
                     <div className={styles.infoGrid}>
                       <div className={styles.infoItem}>
                         <span className={styles.infoLabel}>Name:</span>

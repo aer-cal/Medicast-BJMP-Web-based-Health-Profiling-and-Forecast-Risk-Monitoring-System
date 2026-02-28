@@ -416,7 +416,7 @@ function SuHomepage() {
                     0
                   }
                 </div>
-                <div className={styles.kpiLabel}>Daily Consultation</div>
+                <div className={styles.kpiLabel}>Consultation</div>
                 <div className={styles.kpiSublabel}>
                   {loading ? 'Loading...' : 
                     analyticsData.dailyConsultationCount?.data ? 
@@ -596,65 +596,30 @@ function SuHomepage() {
                 <div className={styles.demographicsChart}>
                   <div className={styles.ageDistribution}>
                     <div className={styles.ageBars}>
-                      {analyticsData.ageDistribution?.ageGroups?.map((ageGroup) => (
-                        <div key={ageGroup.label} className={styles.ageBar}>
-                          <div className={styles.barInfo}>
-                            <span className={styles.ageLabel}>{ageGroup.label}</span>
-                            <span className={styles.ageValue}>{ageGroup.count}</span>
-                          </div>
-                          <div className={styles.barContainer}>
-                            <div 
-                              className={`${styles.barFill} ${styles[`age${ageGroup.label.replace(/-/g, '').replace('+', 'Plus')}`]}`} 
-                              style={{width: `${ageGroup.percentage}%`}}
-                            ></div>
-                          </div>
-                          <span className={styles.barPercentage}>{ageGroup.percentage}%</span>
-                        </div>
-                      )) || (
-                        // Fallback content when data is loading or unavailable
-                        <>
-                          <div className={styles.ageBar}>
-                            <div className={styles.barInfo}>
-                              <span className={styles.ageLabel}>18-25</span>
-                              <span className={styles.ageValue}>185</span>
+                      {(() => {
+                        const allGroups = ['0-17', '18-25', '26-35', '36-45', '46+'];
+                        const groupMap = {};
+                        (analyticsData.ageDistribution?.ageGroups || []).forEach(g => { groupMap[g.label] = g; });
+                        return allGroups.map(label => {
+                          const g = groupMap[label] || { label, count: 0, percentage: 0 };
+                          const cssKey = label.replace(/-/g, '').replace('+', 'Plus');
+                          return (
+                            <div key={g.label} className={styles.ageBar}>
+                              <div className={styles.barInfo}>
+                                <span className={styles.ageLabel}>{g.label}</span>
+                                <span className={styles.ageValue}>{g.count}</span>
+                              </div>
+                              <div className={styles.barContainer}>
+                                <div
+                                  className={`${styles.barFill} ${styles[`age${cssKey}`]}`}
+                                  style={{width: `${g.percentage}%`}}
+                                ></div>
+                              </div>
+                              <span className={styles.barPercentage}>{g.percentage}%</span>
                             </div>
-                            <div className={styles.barContainer}>
-                              <div className={`${styles.barFill} ${styles.age1825}`} style={{width: '74%'}}></div>
-                            </div>
-                            <span className={styles.barPercentage}>25.6%</span>
-                          </div>
-                          <div className={styles.ageBar}>
-                            <div className={styles.barInfo}>
-                              <span className={styles.ageLabel}>26-35</span>
-                              <span className={styles.ageValue}>230</span>
-                            </div>
-                            <div className={styles.barContainer}>
-                              <div className={`${styles.barFill} ${styles.age2635}`} style={{width: '92%'}}></div>
-                            </div>
-                            <span className={styles.barPercentage}>31.9%</span>
-                          </div>
-                          <div className={styles.ageBar}>
-                            <div className={styles.barInfo}>
-                              <span className={styles.ageLabel}>36-45</span>
-                              <span className={styles.ageValue}>158</span>
-                            </div>
-                            <div className={styles.barContainer}>
-                              <div className={`${styles.barFill} ${styles.age3645}`} style={{width: '63%'}}></div>
-                            </div>
-                            <span className={styles.barPercentage}>21.9%</span>
-                          </div>
-                          <div className={styles.ageBar}>
-                            <div className={styles.barInfo}>
-                              <span className={styles.ageLabel}>46+</span>
-                              <span className={styles.ageValue}>149</span>
-                            </div>
-                            <div className={styles.barContainer}>
-                              <div className={`${styles.barFill} ${styles.age46Plus}`} style={{width: '60%'}}></div>
-                            </div>
-                            <span className={styles.barPercentage}>20.6%</span>
-                          </div>
-                        </>
-                      )}
+                          );
+                        });
+                      })()}
                     </div>
                   </div>
                 </div>
@@ -668,36 +633,40 @@ function SuHomepage() {
                 <p className={styles.chartSubtitle}>Male vs Female breakdown</p>
               </div>
               <div className={`${styles.chartContainer} ${styles.medium}`}>
+                {loading ? (
+                  <div className="skeleton-analytics-content">
+                    <div className="skeleton-gender-chart">
+                      <div className="skeleton-pie-chart"></div>
+                      <div className="skeleton-gender-stats">
+                        <div className="skeleton-stat-row"></div>
+                        <div className="skeleton-stat-row"></div>
+                        <div className="skeleton-stat-row"></div>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
                 <div className={styles.demographicsChart}>
                   <div className={styles.genderDistribution}>
                     <div className={styles.genderVisual}>
-                      <div className={styles.genderArc}>
-                        <div 
-                          className={`${styles.arcSegment} ${styles.male}`} 
-                          style={{'--percentage': analyticsData.genderDistribution?.distribution?.male?.percentage || 78}}
-                        >
-                          <div className={styles.arcLabel}>
-                            <span className={styles.genderCount}>
-                              {analyticsData.genderDistribution?.distribution?.male?.count || 563}
-                            </span>
-                            <span className={styles.genderType}>Male</span>
-                            <span className={styles.genderPercent}>
-                              {analyticsData.genderDistribution?.distribution?.male?.percentage || 78}%
-                            </span>
-                          </div>
+                      <div className={styles.genderArcWrapper}>
+                        <div className={styles.genderArc}>
+                          <div 
+                            className={`${styles.arcSegment} ${styles.male}`} 
+                            style={{'--percentage': analyticsData.genderDistribution?.distribution?.male?.percentage || 78}}
+                          ></div>
+                          <div 
+                            className={`${styles.arcSegment} ${styles.female}`} 
+                            style={{'--percentage': analyticsData.genderDistribution?.distribution?.female?.percentage || 22}}
+                          ></div>
                         </div>
-                        <div 
-                          className={`${styles.arcSegment} ${styles.female}`} 
-                          style={{'--percentage': analyticsData.genderDistribution?.distribution?.female?.percentage || 22}}
-                        >
-                          <div className={styles.arcLabel}>
-                            <span className={styles.genderCount}>
-                              {analyticsData.genderDistribution?.distribution?.female?.count || 159}
-                            </span>
-                            <span className={styles.genderType}>Female</span>
-                            <span className={styles.genderPercent}>
-                              {analyticsData.genderDistribution?.distribution?.female?.percentage || 22}%
-                            </span>
+                        <div className={styles.genderCenterLegend}>
+                          <div className={styles.genderLegendItem}>
+                            <span className={`${styles.genderLegendDot} ${styles.male}`}></span>
+                            <span className={styles.genderLegendLabel}>Male</span>
+                          </div>
+                          <div className={styles.genderLegendItem}>
+                            <span className={`${styles.genderLegendDot} ${styles.female}`}></span>
+                            <span className={styles.genderLegendLabel}>Female</span>
                           </div>
                         </div>
                       </div>
@@ -724,6 +693,7 @@ function SuHomepage() {
                     </div>
                   </div>
                 </div>
+                )}
               </div>
             </div>
 

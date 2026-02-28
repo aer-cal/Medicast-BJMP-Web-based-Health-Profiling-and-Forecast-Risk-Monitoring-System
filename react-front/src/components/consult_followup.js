@@ -635,24 +635,12 @@ function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = t
               
               <div className={styles.pdlDetailsCard}>
                 <div className={styles.pdlPhotoSection}>
-                  {selectedPDLForConfirm.photo_of_pdl ? (
-                    <img 
-                      src={`/api/storage/${selectedPDLForConfirm.photo_of_pdl}`} 
-                      alt="PDL"
-                      className={styles.pdlPhoto}
-                      onError={(e) => {
-                        e.target.style.display = 'none';
-                        e.target.nextSibling.style.display = 'flex';
-                      }}
-                    />
-                  ) : null}
-                  <div className={styles.pdlPhotoPlaceholder} style={{display: selectedPDLForConfirm.photo_of_pdl ? 'none' : 'flex'}}>
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2"/>
-                      <circle cx="12" cy="7" r="4" stroke="currentColor" strokeWidth="2"/>
-                    </svg>
-                    <span>No Photo</span>
-                  </div>
+                  <img 
+                    src={selectedPDLForConfirm.photo_of_pdl ? `/api/storage/${selectedPDLForConfirm.photo_of_pdl}` : '/default-image.png'}
+                    alt="PDL"
+                    className={styles.pdlPhoto}
+                    onError={(e) => { e.target.onerror = null; e.target.src = '/default-image.png'; }}
+                  />
                 </div>
 
                 <div className={styles.pdlDetailsGrid}>

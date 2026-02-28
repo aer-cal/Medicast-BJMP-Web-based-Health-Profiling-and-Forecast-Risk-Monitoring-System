@@ -956,11 +956,11 @@
   transition: width 0.8s ease;
 }
 
+.barFill.age017 { background: linear-gradient(90deg, #22d3ee, #0891b2); }
 .barFill.age1825 { background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
 .barFill.age2635 { background: linear-gradient(90deg, #10b981, #059669); }
 .barFill.age3645 { background: linear-gradient(90deg, #f59e0b, #d97706); }
 .barFill.age46Plus { background: linear-gradient(90deg, #ef4444, #dc2626); }
-.barFill.ageUnknown { background: linear-gradient(90deg, #8b5cf6, #7c3aed); }
 
 .barPercentage {
   min-width: 50px;
@@ -973,7 +973,9 @@
 .genderDistribution {
   flex: 1;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  gap: 3rem;
+  align-items: center;
   min-height: 100px;
   max-height: none;
 }
@@ -981,14 +983,64 @@
 .genderVisual {
   display: flex;
   justify-content: center;
-  margin-top: 0.25rem;
-  margin-bottom: 1rem;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .genderArc {
   position: relative;
-  width: 90px;
-  height: 90px;
+  width: 200px;
+  height: 200px;
+  mask-image: radial-gradient(transparent 40%, black 41%);
+  -webkit-mask-image: radial-gradient(transparent 40%, black 41%);
+}
+
+.genderArcWrapper {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+}
+
+.genderCenterLegend {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.genderLegendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.genderLegendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.genderLegendDot.male {
+  background: #3b82f6;
+}
+
+.genderLegendDot.female {
+  background: #ef4444;
+}
+
+.genderLegendLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
 }
 
 .arcSegment {
@@ -999,11 +1051,11 @@
 }
 
 .arcSegment.male {
-  background: conic-gradient(#3b82f6 0% 78%, transparent 78% 100%);
+  background: conic-gradient(#3b82f6 0% calc(var(--percentage) * 1%), transparent calc(var(--percentage) * 1%) 100%);
 }
 
 .arcSegment.female {
-  background: conic-gradient(transparent 0% 78%, #ef4444 78% 100%);
+  background: conic-gradient(transparent 0% calc((100 - var(--percentage)) * 1%), #ef4444 calc((100 - var(--percentage)) * 1%) 100%);
 }
 
 .arcLabel {
@@ -1036,36 +1088,36 @@
 }
 
 .genderStats {
-  margin-top: 1rem;
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
+  padding: 1rem;
 }
 
 .genderStats .statItem {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.375rem 0;
-  border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+  padding: 1rem;
+  background: rgba(51, 65, 85, 0.3);
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
 }
 
 .genderStats .statItem:last-child {
-  border-bottom: none;
-  margin-top: 0.25rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(59, 130, 246, 0.2);
+  border: 2px solid rgba(59, 130, 246, 0.3);
 }
 
 .genderStats .statLabel {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: #94a3b8;
   font-weight: 500;
 }
 
 .genderStats .statValue {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 700;
   color: #ffffff;
 }
 
@@ -1515,6 +1567,10 @@
   color: #64748b;
 }
 
+.systemApp.lightMode .genderLegendLabel {
+  color: #1e293b;
+}
+
 .systemApp.lightMode .genderStats .statLabel {
   color: #64748b;
 }
@@ -1536,11 +1592,15 @@
 }
 
 .systemApp.lightMode .genderStats .statItem {
-  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  background: rgba(226, 232, 240, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-bottom: unset;
+  border-radius: 12px;
 }
 
 .systemApp.lightMode .genderStats .statItem:last-child {
-  border-top: 1px solid rgba(226, 232, 240, 0.8);
+  border: 2px solid rgba(59, 130, 246, 0.3);
+  border-top: 2px solid rgba(59, 130, 246, 0.3);
 }
 
 /* Activity Timeline */

@@ -954,6 +954,7 @@ body::before {
   transition: width 0.8s ease;
 }
 
+.bar-fill.age-0-17 { background: linear-gradient(90deg, #22d3ee, #0891b2); }
 .bar-fill.age-18-25 { background: linear-gradient(90deg, #3b82f6, #1d4ed8); }
 .bar-fill.age-26-35 { background: linear-gradient(90deg, #10b981, #059669); }
 .bar-fill.age-36-45 { background: linear-gradient(90deg, #f59e0b, #d97706); }
@@ -988,6 +989,60 @@ body::before {
   position: relative;
   width: 200px;
   height: 200px;
+  mask-image: radial-gradient(transparent 40%, black 41%);
+  -webkit-mask-image: radial-gradient(transparent 40%, black 41%);
+}
+
+.gender-arc-wrapper {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+}
+
+.gender-center-legend {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.gender-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.gender-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.gender-legend-dot.male {
+  background: #3b82f6;
+}
+
+.gender-legend-dot.female {
+  background: #ef4444;
+}
+
+.gender-legend-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+.system-app.light-mode .gender-legend-label {
+  color: #1e293b;
 }
 
 .arc-segment {
@@ -998,11 +1053,11 @@ body::before {
 }
 
 .arc-segment.male {
-  background: conic-gradient(#3b82f6 0% 78%, transparent 78% 100%);
+  background: conic-gradient(#3b82f6 0% calc(var(--percentage) * 1%), transparent calc(var(--percentage) * 1%) 100%);
 }
 
 .arc-segment.female {
-  background: conic-gradient(transparent 0% 78%, #ef4444 78% 100%);
+  background: conic-gradient(transparent 0% calc((100 - var(--percentage)) * 1%), #ef4444 calc((100 - var(--percentage)) * 1%) 100%);
 }
 
 .arc-label {

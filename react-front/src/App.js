@@ -720,65 +720,30 @@ function FrontPage() {
                 <div className="demographics-chart">
                   <div className="age-distribution">
                     <div className="age-bars">
-                      {analyticsData.ageDistribution?.ageGroups?.map((ageGroup) => (
-                        <div key={ageGroup.label} className="age-bar">
-                          <div className="bar-info">
-                            <span className="age-label">{ageGroup.label}</span>
-                            <span className="age-value">{ageGroup.count}</span>
-                          </div>
-                          <div className="bar-container">
-                            <div 
-                              className={`bar-fill age-${ageGroup.label.replace(/-/g, '-').replace('+', '-plus').toLowerCase()}`} 
-                              style={{width: `${ageGroup.percentage}%`}}
-                            ></div>
-                          </div>
-                          <span className="bar-percentage">{ageGroup.percentage}%</span>
-                        </div>
-                      )) || (
-                        // Fallback content when data is loading or unavailable
-                        <>
-                          <div className="age-bar">
-                            <div className="bar-info">
-                              <span className="age-label">18-25</span>
-                              <span className="age-value">185</span>
+                      {(() => {
+                        const allGroups = ['0-17', '18-25', '26-35', '36-45', '46+'];
+                        const groupMap = {};
+                        (analyticsData.ageDistribution?.ageGroups || []).forEach(g => { groupMap[g.label] = g; });
+                        return allGroups.map(label => {
+                          const g = groupMap[label] || { label, count: 0, percentage: 0 };
+                          const cssKey = label.toLowerCase().replace(/\+/g, '-plus').replace(/[^a-z0-9-]/g, '-');
+                          return (
+                            <div key={g.label} className="age-bar">
+                              <div className="bar-info">
+                                <span className="age-label">{g.label}</span>
+                                <span className="age-value">{g.count}</span>
+                              </div>
+                              <div className="bar-container">
+                                <div
+                                  className={`bar-fill age-${cssKey}`}
+                                  style={{width: `${g.percentage}%`}}
+                                ></div>
+                              </div>
+                              <span className="bar-percentage">{g.percentage}%</span>
                             </div>
-                            <div className="bar-container">
-                              <div className="bar-fill age-18-25" style={{width: '74%'}}></div>
-                            </div>
-                            <span className="bar-percentage">25.6%</span>
-                          </div>
-                          <div className="age-bar">
-                            <div className="bar-info">
-                              <span className="age-label">26-35</span>
-                              <span className="age-value">230</span>
-                            </div>
-                            <div className="bar-container">
-                              <div className="bar-fill age-26-35" style={{width: '92%'}}></div>
-                            </div>
-                            <span className="bar-percentage">31.9%</span>
-                          </div>
-                          <div className="age-bar">
-                            <div className="bar-info">
-                              <span className="age-label">36-45</span>
-                              <span className="age-value">158</span>
-                            </div>
-                            <div className="bar-container">
-                              <div className="bar-fill age-36-45" style={{width: '63%'}}></div>
-                            </div>
-                            <span className="bar-percentage">21.9%</span>
-                          </div>
-                          <div className="age-bar">
-                            <div className="bar-info">
-                              <span className="age-label">46+</span>
-                              <span className="age-value">149</span>
-                            </div>
-                            <div className="bar-container">
-                              <div className="bar-fill age-46-plus" style={{width: '60%'}}></div>
-                            </div>
-                            <span className="bar-percentage">20.6%</span>
-                          </div>
-                        </>
-                      )}
+                          );
+                        });
+                      })()}
                     </div>
                   </div>
                 </div>
@@ -808,33 +773,25 @@ function FrontPage() {
                 <div className="demographics-chart">
                   <div className="gender-distribution">
                     <div className="gender-visual">
-                      <div className="gender-arc">
-                        <div 
-                          className="arc-segment male" 
-                          style={{'--percentage': analyticsData.genderDistribution?.distribution?.male?.percentage || 78}}
-                        >
-                          <div className="arc-label">
-                            <span className="gender-count">
-                              {analyticsData.genderDistribution?.distribution?.male?.count || 563}
-                            </span>
-                            <span className="gender-type">Male</span>
-                            <span className="gender-percent">
-                              {analyticsData.genderDistribution?.distribution?.male?.percentage || 78}%
-                            </span>
-                          </div>
+                      <div className="gender-arc-wrapper">
+                        <div className="gender-arc">
+                          <div 
+                            className="arc-segment male" 
+                            style={{'--percentage': analyticsData.genderDistribution?.distribution?.male?.percentage || 78}}
+                          ></div>
+                          <div 
+                            className="arc-segment female" 
+                            style={{'--percentage': analyticsData.genderDistribution?.distribution?.female?.percentage || 22}}
+                          ></div>
                         </div>
-                        <div 
-                          className="arc-segment female" 
-                          style={{'--percentage': analyticsData.genderDistribution?.distribution?.female?.percentage || 22}}
-                        >
-                          <div className="arc-label">
-                            <span className="gender-count">
-                              {analyticsData.genderDistribution?.distribution?.female?.count || 159}
-                            </span>
-                            <span className="gender-type">Female</span>
-                            <span className="gender-percent">
-                              {analyticsData.genderDistribution?.distribution?.female?.percentage || 22}%
-                            </span>
+                        <div className="gender-center-legend">
+                          <div className="gender-legend-item">
+                            <span className="gender-legend-dot male"></span>
+                            <span className="gender-legend-label">Male</span>
+                          </div>
+                          <div className="gender-legend-item">
+                            <span className="gender-legend-dot female"></span>
+                            <span className="gender-legend-label">Female</span>
                           </div>
                         </div>
                       </div>

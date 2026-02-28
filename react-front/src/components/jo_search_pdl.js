@@ -488,8 +488,8 @@ function PdlHealthRecordSearch() {
                   <div style="font-size: 7px; font-style: italic; color: #666; margin-bottom: 3px;">(photo of PDL)</div>
                   <div style="width: 90px; height: 90px; border: 1px solid #ccc; margin: 0 auto; display: flex; align-items: center; justify-content: center; background: #fff; overflow: hidden;">
                     ${selectedRecord?.photo_of_pdl ? 
-                      `<img src="${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}" alt="PDL" style="width: 100%; height: 100%; object-fit: cover;" />`
-                      : '<div style="font-size: 7px; color: #999; text-align: center; padding: 5px;">No Photo</div>'}
+                      `<img src="${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}" alt="PDL" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.onerror=null;this.src='/default-image.png';" />`
+                      : '<img src="/default-image.png" alt="PDL" style="width: 100%; height: 100%; object-fit: cover;" />'}
                   </div>
                 </td>
               </tr>
@@ -1297,9 +1297,14 @@ function PdlHealthRecordSearch() {
                                   src={`${API_BASE_URL}/api/storage/${selectedRecord.photo_of_pdl}`}
                                   alt="PDL"
                                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                  onError={(e) => { e.target.onerror = null; e.target.src = '/default-image.png'; }}
                                 />
                               ) : (
-                                <div style={{ fontSize: '9px', color: '#999', textAlign: 'center', padding: '10px' }}>No Photo</div>
+                                <img 
+                                  src="/default-image.png"
+                                  alt="No PDL Photo"
+                                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                />
                               )}
                             </div>
                           </td>

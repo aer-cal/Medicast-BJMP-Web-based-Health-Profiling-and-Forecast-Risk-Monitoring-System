@@ -127,23 +127,32 @@ class AnalyticsController extends Controller
     public function getDemographics()
     {
         try {
-            // Age distribution - calculated from date_of_birth
-            $ageGroups = HrInfo::select(
-                DB::raw('
+            // Age distribution - calculated from date_of_birth using proper SQL
+            // Use CAST to ensure proper numeric comparison and filter out invalid dates
+            $ageGroups = HrInfo::where('date_of_birth', '!=', '0000-00-00')
+                ->whereNotNull('date_of_birth')
+                ->where('date_of_birth', '<=', DB::raw('CURDATE()'))  // Ensure birth date is not in future
+                ->selectRaw('
                     CASE 
-                        WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 18 AND 25 THEN "18-25"
-                        WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 26 AND 35 THEN "26-35"
-                        WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 36 AND 45 THEN "36-45"
-                        WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) >= 46 THEN "46+"
+                        WHEN CAST(TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) AS SIGNED) BETWEEN 0 AND 17 THEN "0-17"
+                        WHEN CAST(TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) AS SIGNED) BETWEEN 18 AND 25 THEN "18-25"
+                        WHEN CAST(TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) AS SIGNED) BETWEEN 26 AND 35 THEN "26-35"
+                        WHEN CAST(TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) AS SIGNED) BETWEEN 36 AND 45 THEN "36-45"
+                        WHEN CAST(TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) AS SIGNED) >= 46 THEN "46+"
                         ELSE "Unknown"
-                    END as age_group
-                '),
-                DB::raw('COUNT(*) as count')
-            )
-            ->whereNotNull('date_of_birth')
-            ->where('date_of_birth', '!=', '0000-00-00')
-            ->groupBy('age_group')
-            ->get();
+                    END as age_group, COUNT(*) as count
+                ')
+                ->groupByRaw('
+                    CASE 
+                        WHEN CAST(TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) AS SIGNED) BETWEEN 0 AND 17 THEN "0-17"
+                        WHEN CAST(TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) AS SIGNED) BETWEEN 18 AND 25 THEN "18-25"
+                        WHEN CAST(TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) AS SIGNED) BETWEEN 26 AND 35 THEN "26-35"
+                        WHEN CAST(TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) AS SIGNED) BETWEEN 36 AND 45 THEN "36-45"
+                        WHEN CAST(TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) AS SIGNED) >= 46 THEN "46+"
+                        ELSE "Unknown"
+                    END
+                ')
+                ->get();
 
             // Gender distribution - using hr_info table
             $genderDistribution = HrInfo::select('sex', DB::raw('COUNT(*) as count'))
@@ -160,12 +169,18 @@ class AnalyticsController extends Controller
 
             $total = $male + $female;
 
+            // Ensure all age groups always appear (even if count is 0)
+            $allAgeGroups = ['0-17', '18-25', '26-35', '36-45', '46+'];  // Removed 'Unknown'
+            $ageGroupMap = $ageGroups->keyBy('age_group');
+            $ageTotal = $ageGroups->sum('count');
+
             return response()->json([
-                'ageGroups' => $ageGroups->map(function ($group) use ($total) {
+                'ageGroups' => collect($allAgeGroups)->map(function ($label) use ($ageGroupMap, $ageTotal) {
+                    $count = $ageGroupMap->has($label) ? $ageGroupMap[$label]->count : 0;
                     return [
-                        'label' => $group->age_group,
-                        'count' => $group->count,
-                        'percentage' => $total > 0 ? round(($group->count / $total) * 100, 1) : 0
+                        'label' => $label,
+                        'count' => $count,
+                        'percentage' => $ageTotal > 0 ? round(($count / $ageTotal) * 100, 1) : 0
                     ];
                 }),
                 'genderDistribution' => [
@@ -297,6 +312,7 @@ class AnalyticsController extends Controller
             $ageGroups = HrInfo::select(
                 DB::raw('
                     CASE 
+                        WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 0 AND 17 THEN "0-17"
                         WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 18 AND 25 THEN "18-25"
                         WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 26 AND 35 THEN "26-35"
                         WHEN TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE()) BETWEEN 36 AND 45 THEN "36-45"
@@ -311,6 +327,7 @@ class AnalyticsController extends Controller
             ->groupBy('age_group')
             ->orderByRaw('
                 CASE age_group
+                    WHEN "0-17" THEN 0
                     WHEN "18-25" THEN 1
                     WHEN "26-35" THEN 2
                     WHEN "36-45" THEN 3
@@ -337,7 +354,7 @@ class AnalyticsController extends Controller
                 'ageGroups' => $distributionData,
                 'total' => $totalCount,
                 'summary' => [
-                    'youngestGroup' => $distributionData->where('label', '18-25')->first(),
+                    'youngestGroup' => $distributionData->where('label', '0-17')->first(),
                     'largestGroup' => $distributionData->sortByDesc('count')->first(),
                     'averageAge' => $this->calculateAverageAgeFromDOB()
                 ]
