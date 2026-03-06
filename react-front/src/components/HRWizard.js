@@ -387,7 +387,8 @@ function HRWizard() {
       },
       // Medical History (hr_a_medical_history table)
       assessment: {
-        presentHealthCondition: isCopyMode ? '' : (data.hr_a_medical_history?.present_health_condition || ''),
+        presentHealthConditions: isCopyMode ? [] : (data.hr_present_health_conditions || []).map(c => c.present_health_condition),
+        otherHealthCondition: '',
         pediatricHistory: data.hr_a_medical_history?.pediatric_history || '',
         majorAdultIllnesses: data.hr_a_medical_history?.major_adult_illnesses || '',
         majorSurgeries: data.hr_a_medical_history?.major_surgeries || '',
@@ -943,9 +944,12 @@ function HRWizard() {
         
       case 'assessment':
         // Medical History - focus on key required fields
-        const assessmentFields = ['presentHealthCondition'];
+        const assessmentFields = ['presentHealthConditions'];
         totalFields = assessmentFields.length;
-        completedFields = assessmentFields.filter(field => data[field]?.toString().trim()).length;
+        completedFields = assessmentFields.filter(field => {
+          const val = data[field];
+          return Array.isArray(val) ? val.length > 0 : val?.toString().trim();
+        }).length;
         
         // Add bonus for optional fields filled
         const optionalFields = [
@@ -1198,8 +1202,8 @@ function HRWizard() {
         break;
         
       case 'assessment':
-        // Medical History - Only Present Health Condition is required
-        if (!data.presentHealthCondition?.trim()) missing.push({ field: 'Present Health Condition' });
+        // Medical History - At least one Present Health Condition is required
+        if (!data.presentHealthConditions || data.presentHealthConditions.length === 0) missing.push({ field: 'Present Health Condition' });
         break;
         
       case 'psychiatric':
@@ -1438,7 +1442,6 @@ function HRWizard() {
     const booleanToInt = (value) => value ? 1 : 0;
     
     return {
-      present_health_condition: data.presentHealthCondition || '',
       pediatric_history: data.pediatricHistory || '',
       major_adult_illnesses: data.majorAdultIllnesses || '',
       major_surgeries: data.majorSurgeries || '',
@@ -1787,6 +1790,31 @@ function HRWizard() {
         
         const medicalHistoryId = isEditMode ? initialData.hr_a_medical_history?.id : null;
         await submitData('hr-a-medical-history', mappedMedicalData, medicalHistoryId);
+
+        // 2b. Submit present health conditions to separate table
+        const conditions = formState.assessment.presentHealthConditions || [];
+        if (conditions.length > 0) {
+          await fetch(`${API_BASE_URL}/api/hr-present-health-condition/bulk`, {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest'
+            },
+            mode: 'cors',
+            body: JSON.stringify({ hr_info_id: hr_info_id, conditions })
+          });
+        } else if (isEditMode) {
+          // If editing and no conditions selected, clear them
+          await fetch(`${API_BASE_URL}/api/hr-present-health-condition/hr-info/${hr_info_id}`, {
+            method: 'DELETE',
+            headers: { 
+              'Accept': 'application/json',
+              'X-Requested-With': 'XMLHttpRequest'
+            },
+            mode: 'cors'
+          });
+        }
       }
 
       // 3. Submit/Update Psychiatric History

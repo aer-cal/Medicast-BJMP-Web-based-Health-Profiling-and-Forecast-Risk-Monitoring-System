@@ -50,7 +50,6 @@ class HrAMedicalHistoryController extends Controller
 
             // Ensure all string fields have at least an empty string
             $stringFields = [
-                'present_health_condition',
                 'pediatric_history',
                 'major_adult_illnesses',
                 'major_surgeries',
@@ -105,7 +104,6 @@ class HrAMedicalHistoryController extends Controller
             // Validate the request with same rules as store
             $validatedData = $request->validate([
                 'hr_info_id' => 'required|exists:hr_info,id',
-                'present_health_condition' => 'nullable|string',
                 'pediatric_history' => 'nullable|string',
                 'major_adult_illnesses' => 'nullable|string',
                 'major_surgeries' => 'nullable|string',

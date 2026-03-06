@@ -11,7 +11,6 @@ class HrAMedicalHistory extends Model
     protected $table = 'hr_a_medical_history';
     protected $fillable = [
         'hr_info_id',
-        'present_health_condition',
         'pediatric_history',
         'major_adult_illnesses',
         'major_surgeries',

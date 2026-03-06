@@ -13,6 +13,7 @@ use App\Models\HrAPsychiatricHistory;
 use App\Models\HrBPhysicalExamination;
 use App\Models\HrCTbScreening;
 use App\Models\HrCTbConclusion;
+use App\Models\HrPresentHealthCondition;
 
 class HrInfoController extends Controller
 {
@@ -66,6 +67,7 @@ class HrInfoController extends Controller
         $physicalExamination = HrBPhysicalExamination::where('hr_info_id', $id)->first();
         $tbScreening = HrCTbScreening::where('hr_info_id', $id)->first();
         $tbConclusion = HrCTbConclusion::where('hr_info_id', $id)->first();
+        $presentHealthConditions = HrPresentHealthCondition::where('hr_info_id', $id)->get();
         
         // Add related data to the response
         $hrInfo->hr_a_medical_history = $medicalHistory;
@@ -74,6 +76,7 @@ class HrInfoController extends Controller
         $hrInfo->hr_b_physical_examination = $physicalExamination;
         $hrInfo->hr_c_tb_screening = $tbScreening;
         $hrInfo->hr_c_tb_conclusion = $tbConclusion;
+        $hrInfo->hr_present_health_conditions = $presentHealthConditions;
         
         return response()->json($hrInfo);
     }
@@ -363,8 +366,8 @@ class HrInfoController extends Controller
             return response()->json(['error' => 'Health condition is required'], 400);
         }
 
-        $results = HrInfo::with(['cell', 'hrAMedicalHistory'])
-            ->whereHas('hrAMedicalHistory', function ($query) use ($healthCondition) {
+        $results = HrInfo::with(['cell', 'presentHealthConditions'])
+            ->whereHas('presentHealthConditions', function ($query) use ($healthCondition) {
                 $query->where('present_health_condition', $healthCondition);
             })
             ->get();
@@ -913,6 +916,48 @@ class HrInfoController extends Controller
                 'error' => $e->getMessage()
             ], 500);
         }
+    }
+
+    /**
+     * Search by final remarks with optional name and date filters
+     */
+    public function searchByFinalRemarks(Request $request)
+    {
+        $query = HrInfo::with('cell')->whereNotNull('final_remarks');
+
+        if ($request->has('lastName') && $request->lastName) {
+            $query->where('last_name', 'like', '%' . $request->lastName . '%');
+        }
+
+        if ($request->has('firstName') && $request->firstName) {
+            $query->where('first_name', 'like', '%' . $request->firstName . '%');
+        }
+
+        if ($request->has('middleName') && $request->middleName) {
+            $query->where('middle_name', 'like', '%' . $request->middleName . '%');
+        }
+
+        if ($request->has('akaNickname') && $request->akaNickname) {
+            $query->where('alias_nickname', 'like', '%' . $request->akaNickname . '%');
+        }
+
+        // Single date filter
+        if ($request->has('remarksDate') && $request->remarksDate) {
+            $query->whereDate('final_remarks_date', $request->remarksDate);
+        }
+
+        // Date range filter
+        if ($request->has('startDate') && $request->startDate) {
+            $query->whereDate('final_remarks_date', '>=', $request->startDate);
+        }
+
+        if ($request->has('endDate') && $request->endDate) {
+            $query->whereDate('final_remarks_date', '<=', $request->endDate);
+        }
+
+        $results = $query->get();
+
+        return response()->json($results);
     }
 
     // Add similar CRUD for each related model as needed

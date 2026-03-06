@@ -20,7 +20,8 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
     cancer: false
   };
   const initialFormData = {
-    presentHealthCondition: '',
+    presentHealthConditions: [],
+    otherHealthCondition: '',
     pediatricHistory: '',
     majorAdultIllnesses: '',
     majorSurgeries: '',
@@ -36,8 +37,24 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
   };
   // Merge values (if any) with defaults, and familyHistory with its defaults
   const mergedFamilyHistory = { ...defaultFamilyHistory, ...(values && values.familyHistory) };
-  const mergedFormData = { ...initialFormData, ...values, familyHistory: mergedFamilyHistory };
+  const mergedFormData = { 
+    ...initialFormData, 
+    ...values, 
+    familyHistory: mergedFamilyHistory,
+    presentHealthConditions: values?.presentHealthConditions || [],
+    otherHealthCondition: values?.otherHealthCondition || ''
+  };
   const [formData, setFormData] = useState(mergedFormData);
+  const [showHealthyWarning, setShowHealthyWarning] = useState(false);
+
+  // Predefined health condition options
+  const healthConditionOptions = [
+    'Healthy', 'Anxiety Disorder', 'Arthritis', 'Asthma',
+    'Chronic Obstructive Pulmonary Disease (COPD)', 'Depression',
+    'Diabetes Mellitus', 'Epilepsy', 'Gastritis', 'Heart Disease',
+    'Hyperventilation', 'Hypertension', 'Kidney Disease', 'Malnutrition',
+    'Migraine', 'Pneumonia', 'Skin Disease', 'Tuberculosis'
+  ];
 
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -60,24 +77,84 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
     if (onChange) onChange(updated);
   };
 
-  // Handler for health condition dropdown - allows switching to input when "Other" is selected
-  const handleHealthConditionChange = (e) => {
-    const value = e.target.value;
-    const updated = {
-      ...formData,
-      presentHealthCondition: value
+  // Derived flag
+  const isHealthySelected = (formData.presentHealthConditions || []).includes('Healthy');
+
+  // Handler for toggling a health condition checkbox
+  const handleHealthConditionToggle = (condition) => {
+    const current = formData.presentHealthConditions || [];
+    const isSelected = current.includes(condition);
+
+    // Selecting Healthy while other conditions exist → show warning
+    if (condition === 'Healthy' && !isSelected && current.length > 0) {
+      setShowHealthyWarning(true);
+      return;
+    }
+
+    // If Healthy is already selected and user picks anything else → block
+    if (condition !== 'Healthy' && isHealthySelected) return;
+
+    const newConditions = isSelected
+      ? current.filter(c => c !== condition)
+      : [...current, condition];
+    const updated = { ...formData, presentHealthConditions: newConditions };
+    setFormData(updated);
+    if (onChange) onChange(updated);
+  };
+
+  // Confirm clearing conditions and setting Healthy
+  const confirmSelectHealthy = () => {
+    const updated = { ...formData, presentHealthConditions: ['Healthy'], otherHealthCondition: '' };
+    setFormData(updated);
+    if (onChange) onChange(updated);
+    setShowHealthyWarning(false);
+  };
+
+  // Handler for adding a custom "Other" health condition
+  const handleAddOtherCondition = () => {
+    if (isHealthySelected) return;
+    const trimmed = formData.otherHealthCondition?.trim();
+    if (!trimmed) return;
+    const current = formData.presentHealthConditions || [];
+
+    // Treat typing "Healthy" (case-insensitive) the same as clicking the checkbox
+    if (trimmed.toLowerCase() === 'healthy') {
+      if (current.length > 0) {
+        // Show the same warning modal
+        setShowHealthyWarning(true);
+      } else {
+        // No other conditions – just set Healthy directly
+        const updated = { ...formData, presentHealthConditions: ['Healthy'], otherHealthCondition: '' };
+        setFormData(updated);
+        if (onChange) onChange(updated);
+      }
+      return;
+    }
+
+    if (current.includes(trimmed)) return; // avoid duplicates
+    const updated = { 
+      ...formData, 
+      presentHealthConditions: [...current, trimmed],
+      otherHealthCondition: '' 
     };
     setFormData(updated);
     if (onChange) onChange(updated);
   };
 
-  // Handler for manual health condition input when "Other" is selected
-  const handleOtherHealthInput = (e) => {
-    const value = e.target.value;
-    const updated = {
-      ...formData,
-      presentHealthCondition: value
+  // Handler for removing a selected health condition
+  const handleRemoveCondition = (condition) => {
+    const current = formData.presentHealthConditions || [];
+    const updated = { 
+      ...formData, 
+      presentHealthConditions: current.filter(c => c !== condition) 
     };
+    setFormData(updated);
+    if (onChange) onChange(updated);
+  };
+
+  // Handler for "Other" health condition text input
+  const handleOtherHealthInput = (e) => {
+    const updated = { ...formData, otherHealthCondition: e.target.value };
     setFormData(updated);
     if (onChange) onChange(updated);
   };
@@ -91,7 +168,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
     // Map the form data to match the backend's expected format
     const mappedData = {
       hr_info_id: values?.hr_info_id, // Make sure hr_info_id is passed from the parent
-      present_health_condition: formData.presentHealthCondition || '',
+      presentHealthConditions: formData.presentHealthConditions || [],
       pediatric_history: formData.pediatricHistory || '',
       major_adult_illnesses: formData.majorAdultIllnesses || '',
       major_surgeries: formData.majorSurgeries || '',
@@ -133,95 +210,171 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                 <h2 className={styles.sectionTitle}>Present Health Condition</h2>
               </div>
               <div className={styles.formGrid}>
-                <div className={styles.formRow}>
-                  <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Current Health Status</label>
-                    {formData.presentHealthCondition === 'Other' || 
-                     (formData.presentHealthCondition && 
-                      !['Healthy', 'Anxiety Disorder', 'Arthritis', 'Asthma', 'Chronic Obstructive Pulmonary Disease (COPD)', 
-                        'Depression', 'Diabetes Mellitus', 'Epilepsy', 'Gastritis', 'Heart Disease', 
-                        'Hyperventilation', 'Hypertension', 'Kidney Disease', 'Malnutrition', 
-                        'Migraine', 'Pneumonia', 'Skin Disease', 'Tuberculosis', ''].includes(formData.presentHealthCondition)) ? (
-                      <div style={{ position: 'relative', width: '100%' }}>
-                        <input
-                          type="text"
-                          name="presentHealthCondition"
-                          value={formData.presentHealthCondition === 'Other' ? '' : formData.presentHealthCondition}
-                          onChange={handleOtherHealthInput}
-                          placeholder="Type health condition manually"
-                          className={styles.formInput}
-                          autoFocus
-                          style={{ paddingRight: '2.5rem', width: '100%' }}
-                        />
+                {/* Selected conditions display */}
+                {(formData.presentHealthConditions || []).length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
+                    {formData.presentHealthConditions.map((condition, idx) => (
+                      <span
+                        key={idx}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.35rem',
+                          padding: '0.25rem 0.65rem',
+                          borderRadius: '1rem',
+                          fontSize: '0.82rem',
+                          fontWeight: '500',
+                          background: 'rgba(59, 130, 246, 0.15)',
+                          border: '1px solid rgba(59, 130, 246, 0.3)',
+                          color: isDarkMode ? '#93c5fd' : '#2563eb'
+                        }}
+                      >
+                        {condition}
                         <button
                           type="button"
-                          onClick={() => {
-                            const updated = { ...formData, presentHealthCondition: '' };
-                            setFormData(updated);
-                            if (onChange) onChange(updated);
-                          }}
+                          onClick={() => handleRemoveCondition(condition)}
                           style={{
-                            position: 'absolute',
-                            right: '0.5rem',
-                            top: '50%',
-                            transform: 'translateY(-50%)',
-                            width: '1.5rem',
-                            height: '1.5rem',
-                            padding: '0',
-                            background: 'rgba(239, 68, 68, 0.2)',
-                            border: '1px solid rgba(239, 68, 68, 0.4)',
-                            borderRadius: '0.25rem',
-                            color: '#ef4444',
+                            background: 'none',
+                            border: 'none',
+                            color: 'inherit',
                             cursor: 'pointer',
+                            padding: '0',
                             fontSize: '1rem',
-                            fontWeight: '700',
-                            transition: 'all 0.3s ease',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            lineHeight: '1'
-                          }}
-                          onMouseEnter={(e) => {
-                            e.target.style.background = 'rgba(239, 68, 68, 0.3)';
-                            e.target.style.borderColor = 'rgba(239, 68, 68, 0.6)';
-                          }}
-                          onMouseLeave={(e) => {
-                            e.target.style.background = 'rgba(239, 68, 68, 0.2)';
-                            e.target.style.borderColor = 'rgba(239, 68, 68, 0.4)';
+                            lineHeight: '1',
+                            opacity: 0.7
                           }}
                         >
                           ×
                         </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {/* Healthy warning modal */}
+                {showHealthyWarning && (
+                  <div style={{
+                    position: 'fixed', inset: 0, zIndex: 1000,
+                    background: 'rgba(0,0,0,0.45)',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center'
+                  }}>
+                    <div style={{
+                      background: isDarkMode ? '#1e293b' : '#fff',
+                      border: isDarkMode ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0',
+                      borderRadius: '0.75rem',
+                      padding: '1.75rem 2rem',
+                      maxWidth: '420px',
+                      width: '90%',
+                      boxShadow: '0 20px 60px rgba(0,0,0,0.3)'
+                    }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
+                        <span style={{ fontSize: '1.5rem' }}>⚠️</span>
+                        <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: '700', color: isDarkMode ? '#f1f5f9' : '#1e293b' }}>
+                          Replace Health Conditions?
+                        </h3>
                       </div>
-                    ) : (
-                      <select
-                        name="presentHealthCondition"
-                        value={formData.presentHealthCondition}
-                        onChange={handleHealthConditionChange}
-                        className={styles.formInput}
+                      <p style={{ margin: '0 0 1.25rem', fontSize: '0.875rem', color: isDarkMode ? '#94a3b8' : '#64748b', lineHeight: '1.5' }}>
+                        Selecting <strong>Healthy</strong> will remove all currently added health conditions. Do you want to proceed?
+                      </p>
+                      <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'flex-end' }}>
+                        <button
+                          type="button"
+                          onClick={() => setShowHealthyWarning(false)}
+                          style={{
+                            padding: '0.5rem 1.1rem',
+                            borderRadius: '0.375rem',
+                            border: isDarkMode ? '1px solid rgba(255,255,255,0.15)' : '1px solid #cbd5e1',
+                            background: 'transparent',
+                            color: isDarkMode ? '#94a3b8' : '#64748b',
+                            cursor: 'pointer',
+                            fontSize: '0.875rem',
+                            fontWeight: '500'
+                          }}
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          onClick={confirmSelectHealthy}
+                          style={{
+                            padding: '0.5rem 1.1rem',
+                            borderRadius: '0.375rem',
+                            border: 'none',
+                            background: '#ef4444',
+                            color: '#fff',
+                            cursor: 'pointer',
+                            fontSize: '0.875rem',
+                            fontWeight: '600'
+                          }}
+                        >
+                          Yes, Set as Healthy
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Health condition checkboxes */}
+                <div className={styles.familyHistoryGrid}>
+                  {healthConditionOptions.map(condition => {
+                    const isChecked = (formData.presentHealthConditions || []).includes(condition);
+                    const isDisabled = condition !== 'Healthy' && isHealthySelected;
+                    return (
+                      <label
+                        key={condition}
+                        className={styles.familyHistoryOption}
+                        style={isDisabled ? { opacity: 0.4, cursor: 'not-allowed' } : {}}
                       >
-                        <option value="">Select Health Condition</option>
-                        <option value="Healthy">Healthy</option>
-                        <option value="Anxiety Disorder">Anxiety Disorder</option>
-                        <option value="Arthritis">Arthritis</option>
-                        <option value="Asthma">Asthma</option>
-                        <option value="Chronic Obstructive Pulmonary Disease (COPD)">COPD</option>
-                        <option value="Depression">Depression</option>
-                        <option value="Diabetes Mellitus">Diabetes Mellitus</option>
-                        <option value="Epilepsy">Epilepsy</option>
-                        <option value="Gastritis">Gastritis</option>
-                        <option value="Heart Disease">Heart Disease</option>
-                        <option value="Hyperventilation">Hyperventilation</option>
-                        <option value="Hypertension">Hypertension</option>
-                        <option value="Kidney Disease">Kidney Disease</option>
-                        <option value="Malnutrition">Malnutrition</option>
-                        <option value="Migraine">Migraine</option>
-                        <option value="Pneumonia">Pneumonia</option>
-                        <option value="Skin Disease">Skin Disease</option>
-                        <option value="Tuberculosis">Tuberculosis</option>
-                        <option value="Other">Other</option>
-                      </select>
-                    )}
+                        <input
+                          type="checkbox"
+                          checked={isChecked}
+                          onChange={() => handleHealthConditionToggle(condition)}
+                          disabled={isDisabled}
+                          className={styles.familyHistoryCheckbox}
+                        />
+                        <span className={styles.familyHistoryLabel}>
+                          {condition}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+
+                {/* Other condition input */}
+                <div className={styles.formRow} style={{ marginTop: '0.75rem' }}>
+                  <div className={styles.formGroup}>
+                    <label className={styles.formLabel}>Other Health Condition</label>
+                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                      <input
+                        type="text"
+                        value={formData.otherHealthCondition || ''}
+                        onChange={handleOtherHealthInput}
+                        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleAddOtherCondition(); } }}
+                        placeholder={isHealthySelected ? 'Unavailable when Healthy is selected' : 'Type other condition...'}
+                        className={styles.formInput}
+                        disabled={isHealthySelected}
+                        style={{ flex: 1, opacity: isHealthySelected ? 0.5 : 1 }}
+                      />
+                      <button
+                        type="button"
+                        onClick={handleAddOtherCondition}
+                        disabled={isHealthySelected}
+                        style={{
+                          padding: '0.4rem 1rem',
+                          borderRadius: '0.375rem',
+                          border: '1px solid rgba(59, 130, 246, 0.4)',
+                          background: 'rgba(59, 130, 246, 0.15)',
+                          color: isDarkMode ? '#93c5fd' : '#2563eb',
+                          cursor: isHealthySelected ? 'not-allowed' : 'pointer',
+                          fontWeight: '600',
+                          fontSize: '0.85rem',
+                          whiteSpace: 'nowrap',
+                          opacity: isHealthySelected ? 0.5 : 1
+                        }}
+                      >
+                        + Add
+                      </button>
+                    </div>
                   </div>
                   <div className={styles.formGroup}>
                     <label className={styles.formLabel}>Blood Type</label>

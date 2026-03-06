@@ -762,7 +762,7 @@ function PdlHealthRecordSearch() {
               <!-- Present Health Condition & Blood type Row -->
               <tr>
                 <td colspan="7" style="font-size: 8px;">
-                  <div style="margin-bottom: 6px;"><strong>Present Health Condition:</strong> ${selectedRecord?.hr_a_medical_history?.present_health_condition || ''}</div>
+                  <div style="margin-bottom: 6px;"><strong>Present Health Condition:</strong> ${(selectedRecord?.hr_present_health_conditions || []).map(c => c.present_health_condition).join(', ') || ''}</div>
                   <div><strong>PAST MEDICAL HISTORY</strong> <span style="font-size: 7px; font-style: italic;">(Please enumerate/document as applicable):</span></div>
                 </td>
                 <td style="font-size: 8px;">
@@ -2661,7 +2661,7 @@ function PdlHealthRecordSearch() {
                                 verticalAlign: 'top'
                               }}>
                                 <div style={{ marginBottom: '10px' }}>
-                                  <strong>Present Health Condition:</strong> {selectedRecord?.hr_a_medical_history?.present_health_condition || ''}
+                                  <strong>Present Health Condition:</strong> {(selectedRecord?.hr_present_health_conditions || []).map(c => c.present_health_condition).join(', ') || ''}
                                 </div>
                                 <div>
                                   <strong>PAST MEDICAL HISTORY</strong> <span style={{ fontSize: '10px', fontStyle: 'italic' }}>(Please enumerate/document as applicable):</span>

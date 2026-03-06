@@ -8,6 +8,7 @@ import PdlHealthRecordSearch from './components/PdlHealthRecordSearch'; // New
 import PdlConsultationSearch from './components/pdl_consultation_search'; // New
 import SuJoConsultationSearch from './components/su_jo_search_consultation';
 import FinalRemarks from './components/final_remarks'; // Final Remarks
+import FinalRemarksSearch from './components/final_remarks_search'; // Final Remarks Search
 import PdlCellUpdate from './components/pdl_cell_update'; // PDL Cell Update
 import ConsultWizard from './components/consultwizard';
 import ConsultSearch from './components/consult_seach';
@@ -451,6 +452,16 @@ function FrontPage() {
                 </button>
               </li>
               <li className="sidebar-item">
+                <button type="button" className="sidebar-link" onClick={() => navigate('/final-remarks-search')}>
+                  <svg className="sidebar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 4H18C18.5304 4 19.0391 4.21071 19.4142 4.58579C19.7893 4.96086 20 5.46957 20 6V20C20 20.5304 19.7893 21.0391 19.4142 21.4142C19.0391 21.7893 18.5304 22 18 22H6C5.46957 22 4.96086 21.7893 4.58579 21.4142C4.21071 21.0391 4 20.5304 4 20V6C4 5.46957 4.21071 4.96086 4.58579 4.58579C4.96086 4.21071 5.46957 4 6 4H8M16 4C16 2.89543 15.1046 2 14 2H10C8.89543 2 8 2.89543 8 4M16 4C16 5.10457 15.1046 6 14 6H10C8.89543 6 8 5.10457 8 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx="11" cy="14" r="2" stroke="currentColor" strokeWidth="1.5"/>
+                    <path d="M12.5 15.5L14 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                  </svg>
+                  Search Final Remarks
+                </button>
+              </li>
+              <li className="sidebar-item">
                 <button type="button" className="sidebar-link" onClick={() => navigate('/filter-health')}>
                   <svg className="sidebar-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" strokeWidth="2"/>
@@ -504,7 +515,7 @@ function FrontPage() {
                 <div className="kpi-sublabel">
                   {loading ? 'Loading...' : 
                     analyticsData.healthRecordsCount?.data ? 
-                      `Total records in hr_info table (${analyticsData.healthRecordsCount.data.thisMonth} this month)` :
+                      `Total Health Records (${analyticsData.healthRecordsCount.data.thisMonth} this month)` :
                       'Medical assessments completed'
                   }
                 </div>
@@ -538,7 +549,7 @@ function FrontPage() {
                 <div className="kpi-sublabel">
                   {loading ? 'Loading...' : 
                     analyticsData.dailyConsultationCount?.data ? 
-                      `Total consultations in health_consult table (${analyticsData.dailyConsultationCount.data.today} today)` :
+                      `Total Consultations (${analyticsData.dailyConsultationCount.data.today} today)` :
                       'Health consultations today'
                   }
                 </div>
@@ -1238,6 +1249,14 @@ function App() {
           element={
             <ProtectedRoute redirectTo="/login">
               <FinalRemarks />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/final-remarks-search" 
+          element={
+            <ProtectedRoute redirectTo="/login">
+              <FinalRemarksSearch />
             </ProtectedRoute>
           } 
         />

@@ -56,6 +56,11 @@ class HrInfo extends Model
         return $this->hasOne(HrCTbConclusion::class, 'hr_info_id');
     }
 
+    public function presentHealthConditions()
+    {
+        return $this->hasMany(HrPresentHealthCondition::class, 'hr_info_id');
+    }
+
     public function bodyMarkings()
     {
         return $this->hasMany(HrBodyMarking::class, 'hr_info_id');
@@ -81,6 +86,7 @@ class HrInfo extends Model
         parent::boot();
 
         static::deleting(function ($hrInfo) {
+            $hrInfo->presentHealthConditions()->delete();
             if ($hrInfo->medicalHistory) {
                 $hrInfo->medicalHistory->delete();
             }

@@ -19,6 +19,7 @@ use App\Http\Controllers\MedicationController;
 use App\Http\Controllers\CellController;
 use App\Http\Controllers\AuditController;
 use App\Http\Controllers\FollowUpConsultController;
+use App\Http\Controllers\HrPresentHealthConditionController;
 
 // Authentication routes
 Route::post('auth/register', [AuthController::class, 'register']);
@@ -76,6 +77,7 @@ Route::get('hr-info/search-by-blood-type', [HrInfoController::class, 'searchByBl
 Route::get('hr-info/search-by-body-mark', [HrInfoController::class, 'searchByBodyMark']);
 Route::get('hr-info/search-by-case', [HrInfoController::class, 'searchByCase']);
 Route::get('hr-info/search-by-address', [HrInfoController::class, 'searchByAddress']);
+Route::get('hr-info/search-by-final-remarks', [HrInfoController::class, 'searchByFinalRemarks']);
 Route::get('hr-info/bp-category', [HrInfoController::class, 'getBPCategory']);
 Route::get('hr-info/{id}/tb-conclusion', [HrInfoController::class, 'getTbConclusion']);
 Route::put('hr-info/{id}/assign-cell', [HrInfoController::class, 'assignCell']);
@@ -88,6 +90,12 @@ Route::apiResource('hr-a-drugs-history', HrADrugsHistoryController::class);
 Route::apiResource('hr-b-physical-examination', HrBPhysicalExaminationController::class);
 Route::apiResource('hr-c-tb-screening', HrCTbScreeningController::class);
 Route::apiResource('hr-c-tb-conclusion', HrCTbConclusionController::class);
+
+// Present Health Condition API endpoints
+Route::get('hr-present-health-condition/hr-info/{hrInfoId}', [HrPresentHealthConditionController::class, 'getByHrInfoId']);
+Route::post('hr-present-health-condition/bulk', [HrPresentHealthConditionController::class, 'bulkStore']);
+Route::delete('hr-present-health-condition/hr-info/{hrInfoId}', [HrPresentHealthConditionController::class, 'deleteByHrInfoId']);
+Route::apiResource('hr-present-health-condition', HrPresentHealthConditionController::class);
 
 // Body Markings API endpoints
 Route::get('hr-body-markings/hr-info/{hrInfoId}', [HrBodyMarkingController::class, 'getByHrInfoId']);
