@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import ReactDOM from 'react-dom';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { FaUserMd } from 'react-icons/fa';
 // Use CSS modules for isolated styling
 import pdlSearchStyles from '../css-isolated/pdl_health_record_search.module.css';
@@ -12,6 +12,7 @@ import ChangePasswordModal from './change_pass';
 
 function PdlHealthRecordSearch() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchResults, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showViewModal, setShowViewModal] = useState(false);
@@ -221,6 +222,25 @@ function PdlHealthRecordSearch() {
       }
     }
   }, []);
+
+  // Auto-load all records only when navigated from the health record KPI card
+  React.useEffect(() => {
+    if (!location.state?.autoLoad) return;
+    const fetchAllRecords = async () => {
+      setIsLoading(true);
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/hr-info/search?lastName=&firstName=&middleName=&akaNickname=`);
+        if (!response.ok) throw new Error('Network response was not ok');
+        const data = await response.json();
+        setSearchResults(data);
+      } catch (error) {
+        console.error('Error fetching all health records:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchAllRecords();
+  }, [location.state]);
 
   // Update time every second
   React.useEffect(() => {

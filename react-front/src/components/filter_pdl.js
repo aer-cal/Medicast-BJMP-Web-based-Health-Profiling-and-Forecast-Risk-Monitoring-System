@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import ReactDOM from 'react-dom';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/filter_pdl.module.css';
 import NotificationBell from './notification';
@@ -123,6 +123,7 @@ function FilterPdl() {
   ];
 
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchResults, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -132,7 +133,7 @@ function FilterPdl() {
   const [sortColumn, setSortColumn] = useState(null);
   const [sortDirection, setSortDirection] = useState('asc');
   const [showFilterModal, setShowFilterModal] = useState(false);
-  const [filterType, setFilterType] = useState('healthCondition');
+  const [filterType, setFilterType] = useState(() => location?.state?.filterType || 'healthCondition');
   const [showErrorModal, setShowErrorModal] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [isCaseOther, setIsCaseOther] = useState(false);
@@ -173,7 +174,7 @@ function FilterPdl() {
   const [successMessage, setSuccessMessage] = useState('');
   
   const [searchData, setSearchData] = useState({
-    value: '',
+    value: location?.state?.recommendationValue || '',
     min: '',
     max: '',
     dateFrom: '',
@@ -438,6 +439,21 @@ function FilterPdl() {
     }, 1000);
     return () => clearInterval(timer);
   }, []);
+
+  // Auto-load when navigated from dashboard KPI card with a recommendation value
+  React.useEffect(() => {
+    const recValue = location?.state?.recommendationValue;
+    if (!recValue) return;
+    const token = localStorage.getItem('token');
+    setIsLoading(true);
+    fetch(`${API_BASE_URL}/api/hr-info/search-by-recommendation?recommendation=${encodeURIComponent(recValue)}`, {
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }
+    })
+      .then(res => res.json())
+      .then(data => setSearchResults(data))
+      .catch(err => console.error('Auto-load recommendation error:', err))
+      .finally(() => setIsLoading(false));
+  }, [location.state]);
 
   // Load user data from localStorage
   React.useEffect(() => {
@@ -713,6 +729,8 @@ function FilterPdl() {
         url = `${API_BASE_URL}/api/hr-info/search-by-blood-type?bloodType=${encodeURIComponent(searchData.value)}`;
       } else if (filterType === 'bodyMark') {
         url = `${API_BASE_URL}/api/hr-info/search-by-body-mark?markType=${encodeURIComponent(searchData.value)}`;
+      } else if (filterType === 'recommendation') {
+        url = `${API_BASE_URL}/api/hr-info/search-by-recommendation?recommendation=${encodeURIComponent(searchData.value)}`;
       } else if (filterType === 'case') {
         url = `${API_BASE_URL}/api/hr-info/search-by-case?case=${encodeURIComponent(searchData.value)}`;
       } else if (filterType === 'address') {
@@ -871,6 +889,7 @@ function FilterPdl() {
                     {filterType === 'case' && 'Case'}
                     {filterType === 'bloodType' && 'Blood Type'}
                     {filterType === 'bodyMark' && 'Body Mark Type'}
+                    {filterType === 'recommendation' && 'Recommendation'}
                   </label>
                   
                   {filterType === 'healthCondition' && !isHealthConditionOther && (
@@ -1002,8 +1021,8 @@ function FilterPdl() {
                       className={styles.searchInput}
                     >
                       <option value="">Select Sex</option>
-                      <option value="Male">Male</option>
-                      <option value="Female">Female</option>
+                      <option value="M">Male</option>
+                      <option value="F">Female</option>
                     </select>
                   )}
 
@@ -1079,6 +1098,20 @@ function FilterPdl() {
                       <option value="scar">Scar</option>
                       <option value="burn">Burn</option>
                       <option value="bruise">Bruise</option>
+                    </select>
+                  )}
+
+                  {filterType === 'recommendation' && (
+                    <select
+                      name="value"
+                      value={searchData.value}
+                      onChange={handleInputChange}
+                      className={styles.searchInput}
+                    >
+                      <option value="">Select Recommendation</option>
+                      <option value="dorm">General Dormitory</option>
+                      <option value="isolated">Isolated</option>
+                      <option value="hospitalized">Hospitalized</option>
                     </select>
                   )}
 
@@ -1538,6 +1571,7 @@ function FilterPdl() {
                 <button className={`${styles.filterTypeButton} ${filterType === 'case' ? styles.active : ''}`} onClick={() => handleFilterTypeSelect('case')}>Case</button>
                 <button className={`${styles.filterTypeButton} ${filterType === 'bloodType' ? styles.active : ''}`} onClick={() => handleFilterTypeSelect('bloodType')}>Blood Type</button>
                 <button className={`${styles.filterTypeButton} ${filterType === 'bodyMark' ? styles.active : ''}`} onClick={() => handleFilterTypeSelect('bodyMark')}>Body Mark Type</button>
+                <button className={`${styles.filterTypeButton} ${filterType === 'recommendation' ? styles.active : ''}`} onClick={() => handleFilterTypeSelect('recommendation')}>Recommendation</button>
               </div>
             </div>
           </div>

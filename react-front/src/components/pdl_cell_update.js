@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/pdl_cell_update.module.css';
 import NotificationBell from './notification';
@@ -7,6 +7,7 @@ import ChangePasswordModal from './change_pass';
 
 function PdlCellUpdate() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchResults, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -176,6 +177,27 @@ function PdlCellUpdate() {
       [name]: value
     }));
   };
+
+  // Auto-load all unassigned PDLs only when navigated from the dashboard KPI card
+  React.useEffect(() => {
+    if (!location.state?.autoLoad) return;
+    setSearchData(prev => ({ ...prev, cellId: 'unassigned' }));
+    const fetchUnassigned = async () => {
+      setIsLoading(true);
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/hr-info/search?cellId=unassigned`);
+        if (!response.ok) throw new Error('Network response was not ok');
+        const data = await response.json();
+        const nonArchivedData = data.filter(record => !record.final_remarks);
+        setSearchResults(nonArchivedData);
+      } catch (error) {
+        console.error('Error fetching unassigned PDLs:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchUnassigned();
+  }, [location.state]);
 
   // Update time every second
   React.useEffect(() => {

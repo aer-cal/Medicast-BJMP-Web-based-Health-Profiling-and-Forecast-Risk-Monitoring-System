@@ -495,7 +495,7 @@ function FrontPage() {
               </>
             ) : (
               <>
-            <div className="kpi-card secondary">
+            <div className="kpi-card secondary" onClick={() => navigate('/pdl-health-record-search', { state: { autoLoad: true } })} style={{cursor: 'pointer'}}>
               <div className="kpi-header">
                 <div className="kpi-icon">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -529,7 +529,7 @@ function FrontPage() {
 
 
 
-            <div className="kpi-card quaternary">
+            <div className="kpi-card quaternary" onClick={() => navigate('/pdl-consultation-search', { state: { autoLoad: true } })} style={{cursor: 'pointer'}}>
               <div className="kpi-header">
                 <div className="kpi-icon">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -561,7 +561,7 @@ function FrontPage() {
               </div>
             </div>
 
-            <div className="kpi-card tertiary">
+            <div className="kpi-card tertiary" onClick={() => navigate('/filter-health', { state: { filterType: 'recommendation', recommendationValue: 'dorm' } })} style={{cursor: 'pointer'}}>
               <div className="kpi-header">
                 <div className="kpi-icon">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -594,7 +594,7 @@ function FrontPage() {
               </div>
             </div>
 
-            <div className="kpi-card quinary">
+            <div className="kpi-card quinary" onClick={() => navigate('/filter-health', { state: { filterType: 'recommendation', recommendationValue: 'isolated' } })} style={{cursor: 'pointer'}}>
               <div className="kpi-header">
                 <div className="kpi-icon">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -628,7 +628,7 @@ function FrontPage() {
               </div>
             </div>
 
-            <div className="kpi-card senary">
+            <div className="kpi-card senary" onClick={() => navigate('/filter-health', { state: { filterType: 'recommendation', recommendationValue: 'hospitalized' } })} style={{cursor: 'pointer'}}>
               <div className="kpi-header">
                 <div className="kpi-icon">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -662,7 +662,7 @@ function FrontPage() {
             </div>
 
             {/* Unassigned PDLs Card */}
-            <div className="kpi-card unassigned">
+            <div className="kpi-card unassigned" onClick={() => navigate('/pdl-cell-update', { state: { autoLoad: true } })} style={{cursor: 'pointer'}}>
               <div className="kpi-header">
                 <div className="kpi-icon">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -702,7 +702,7 @@ function FrontPage() {
           <div className="analytics-grid">
 
             {/* Age Demographics */}
-            <div className="analytics-card">
+            <div className="analytics-card" onClick={() => navigate('/filter-health', { state: { filterType: 'age' } })} style={{cursor: 'pointer'}}>
               <div className="card-header">
                 <h3>Age Distribution</h3>
                 <p className="chart-subtitle">Inmate age demographics</p>
@@ -763,7 +763,7 @@ function FrontPage() {
             </div>
 
             {/* Gender Demographics */}
-            <div className="analytics-card">
+            <div className="analytics-card" onClick={() => navigate('/filter-health', { state: { filterType: 'sex' } })} style={{cursor: 'pointer'}}>
               <div className="card-header">
                 <h3>Gender Distribution</h3>
                 <p className="chart-subtitle">Male vs Female breakdown</p>
@@ -834,7 +834,7 @@ function FrontPage() {
             </div>
 
             {/* Cell Distribution */}
-            <div className="analytics-card">
+            <div className="analytics-card" onClick={() => navigate('/pdl-cell-update')} style={{cursor: 'pointer'}}>
               <div className="card-header">
                 <h3>Cell Distribution</h3>
                 <p className="chart-subtitle">Inmate distribution across all cells</p>
@@ -1060,7 +1060,7 @@ function CellDistributionCard({ cellData }) {
         {totalPages > 1 && (
           <div className="cell-pagination">
             <button
-              onClick={handlePrevPage}
+              onClick={(e) => { e.stopPropagation(); handlePrevPage(); }}
               disabled={currentPage === 0}
               className="cell-pagination-btn"
             >
@@ -1070,7 +1070,7 @@ function CellDistributionCard({ cellData }) {
               Page {currentPage + 1} of {totalPages}
             </span>
             <button
-              onClick={handleNextPage}
+              onClick={(e) => { e.stopPropagation(); handleNextPage(); }}
               disabled={currentPage === totalPages - 1}
               className="cell-pagination-btn"
             >

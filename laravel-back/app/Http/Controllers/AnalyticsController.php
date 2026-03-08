@@ -630,7 +630,7 @@ class AnalyticsController extends Controller
     public function getUnassignedPdlsCount()
     {
         try {
-            $query = HrInfo::whereNull('cell_id');
+            $query = HrInfo::whereNull('cell_id')->whereNull('final_remarks');
             $totalRecords = $query->count();
 
             // Time based stats

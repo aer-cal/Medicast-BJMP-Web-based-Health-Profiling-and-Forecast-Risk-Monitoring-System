@@ -77,6 +77,7 @@ Route::get('hr-info/search-by-blood-type', [HrInfoController::class, 'searchByBl
 Route::get('hr-info/search-by-body-mark', [HrInfoController::class, 'searchByBodyMark']);
 Route::get('hr-info/search-by-case', [HrInfoController::class, 'searchByCase']);
 Route::get('hr-info/search-by-address', [HrInfoController::class, 'searchByAddress']);
+Route::get('hr-info/search-by-recommendation', [HrInfoController::class, 'searchByRecommendation']);
 Route::get('hr-info/search-by-final-remarks', [HrInfoController::class, 'searchByFinalRemarks']);
 Route::get('hr-info/bp-category', [HrInfoController::class, 'getBPCategory']);
 Route::get('hr-info/{id}/tb-conclusion', [HrInfoController::class, 'getTbConclusion']);

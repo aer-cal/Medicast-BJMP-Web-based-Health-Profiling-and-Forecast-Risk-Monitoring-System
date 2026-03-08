@@ -921,6 +921,29 @@ class HrInfoController extends Controller
     /**
      * Search by final remarks with optional name and date filters
      */
+    /**
+     * Search by TB Conclusion Recommendation
+     */
+    public function searchByRecommendation(Request $request)
+    {
+        $recommendation = $request->query('recommendation');
+
+        if ($recommendation === null || $recommendation === '') {
+            return response()->json(['error' => 'Provide recommendation value'], 400);
+        }
+
+        $normalized = strtolower($recommendation);
+
+        $results = HrInfo::with(['cell', 'tbConclusion'])
+            
+            ->whereHas('tbConclusion', function ($query) use ($normalized) {
+                $query->whereRaw('LOWER(recommendation) = ?', [$normalized]);
+            })
+            ->get();
+
+        return response()->json($results);
+    }
+
     public function searchByFinalRemarks(Request $request)
     {
         $query = HrInfo::with('cell')->whereNotNull('final_remarks');
