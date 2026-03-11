@@ -29,6 +29,7 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
   // AI recommendation states
   const [aiRecommendation, setAiRecommendation] = useState(null);
   const [isAILoading, setIsAILoading] = useState(false);
+  const [aiInsufficientData, setAiInsufficientData] = useState(null);
   
   const recommendation = values.recommendation || '';
   const conclusion = values.conclusion || false;
@@ -41,20 +42,28 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
   // Get AI recommendation when component mounts or form data changes
   useEffect(() => {
     const getAIRecommendation = async () => {
-      // Only run AI if we have sufficient form data
+      // Only run AI if we have some form data
       if (formState && Object.keys(formState).length > 2) {
         setIsAILoading(true);
         try {
           const result = await aiEngine.predict(formState);
-          setAiRecommendation(result);
           
-          // AI will show recommendation but not auto-select it
-          // User must manually select the radio button
+          if (result.insufficientData) {
+            // Not enough data for a reliable prediction
+            setAiRecommendation(null);
+            setAiInsufficientData(result);
+          } else {
+            setAiRecommendation(result);
+            setAiInsufficientData(null);
+          }
         } catch (error) {
           console.error('AI prediction error:', error);
         } finally {
           setIsAILoading(false);
         }
+      } else {
+        setAiRecommendation(null);
+        setAiInsufficientData({ insufficientData: true, filledSections: 0, totalChecks: 7, score: 0 });
       }
     };
 
@@ -454,9 +463,29 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                         </div>
                       )}
                       {!aiRecommendation && !isAILoading && (
-                        <div className={styles.aiEmptyState}>
-                          <span>🤖</span>
-                          <p>AI recommendation will appear here once health data is filled in.</p>
+                        <div className={styles.aiInsufficientPanel}>
+                          <div className={styles.aiInsufficientIcon}>🤖</div>
+                          <h4 className={styles.aiInsufficientTitle}>Insufficient Data</h4>
+                          <p className={styles.aiInsufficientMessage}>
+                            The AI needs more health data before it can make a reliable recommendation. 
+                            Please complete more sections of the health record form.
+                          </p>
+                          {aiInsufficientData && (
+                            <div className={styles.aiProgressBar}>
+                              <div className={styles.aiProgressLabel}>
+                                Data completeness: {aiInsufficientData.filledSections} of {aiInsufficientData.totalChecks} sections
+                              </div>
+                              <div className={styles.aiProgressTrack}>
+                                <div 
+                                  className={styles.aiProgressFill}
+                                  style={{ width: `${(aiInsufficientData.score * 100)}%` }}
+                                ></div>
+                              </div>
+                              <div className={styles.aiProgressHint}>
+                                Fill at least {Math.ceil(aiInsufficientData.totalChecks * 0.4)} sections to enable AI recommendation
+                              </div>
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>

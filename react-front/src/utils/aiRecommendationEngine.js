@@ -355,6 +355,79 @@ class AIRecommendationEngine {
   }
 
   /**
+   * Check if form data has enough meaningful information for a reliable prediction.
+   * Returns a score 0-1 representing how complete the form data is.
+   * A minimum threshold of filled sections/fields is required.
+   */
+  checkDataSufficiency(formState) {
+    let filledSections = 0;
+    let totalChecks = 0;
+
+    // Check basic info (date of birth)
+    totalChecks++;
+    if (formState.basic?.dateOfBirth) filledSections++;
+
+    // Check physical exam vitals (at least temperature, BP, or BMI filled)
+    totalChecks++;
+    const vitals = formState.physical?.vitals || {};
+    if (vitals.temperature || vitals.bp || vitals.bmi || vitals.hr || vitals.rr || vitals.height || vitals.weight) {
+      filledSections++;
+    }
+
+    // Check physical exam findings (at least one finding answered)
+    totalChecks++;
+    const findings = formState.physical?.findings || [];
+    if (findings.some(f => f.value === true || f.value === false)) filledSections++;
+
+    // Check TB screening (at least one checklist item answered)
+    totalChecks++;
+    const checklist = formState.tb?.checklist || {};
+    if (Object.values(checklist).some(v => v === true || v === false)) filledSections++;
+
+    // Check medical history (at least one field filled)
+    totalChecks++;
+    const assessment = formState.assessment || {};
+    if (
+      (assessment.presentHealthConditions && assessment.presentHealthConditions.length > 0) ||
+      assessment.majorAdultIllnesses?.trim() ||
+      assessment.majorSurgeries?.trim() ||
+      assessment.medicationsHistory?.trim() ||
+      assessment.mentalEmotionalProblems?.trim() ||
+      assessment.bloodType
+    ) {
+      filledSections++;
+    }
+
+    // Check psychiatric history (at least one field answered)
+    totalChecks++;
+    const psych = formState.psychiatric || {};
+    if (
+      psych.consultationWithPsychiatrist === 'Yes' || psych.consultationWithPsychiatrist === 'No' ||
+      psych.confinementInPsychiatricFacility === 'Yes' || psych.confinementInPsychiatricFacility === 'No' ||
+      psych.arvTreatment === 'Yes' || psych.arvTreatment === 'No'
+    ) {
+      filledSections++;
+    }
+
+    // Check substance use history (at least one field answered)
+    totalChecks++;
+    const drugs = formState.drugs || {};
+    if (
+      drugs.alcoholDrinker === 'Yes' || drugs.alcoholDrinker === 'No' ||
+      drugs.smokingStatus === 'Yes' || drugs.smokingStatus === 'No' ||
+      drugs.useOfIllicitDrugs === 'Yes' || drugs.useOfIllicitDrugs === 'No'
+    ) {
+      filledSections++;
+    }
+
+    return {
+      score: totalChecks > 0 ? filledSections / totalChecks : 0,
+      filledSections,
+      totalChecks
+    };
+  }
+
+  /**
    * Get AI recommendation with confidence scores
    * 
    * HOW LOGISTIC REGRESSION MAKES PREDICTIONS:
@@ -374,6 +447,20 @@ class AIRecommendationEngine {
   async predict(formState) {
     if (!this.isModelLoaded) {
       await this.initialize();
+    }
+
+    // Check data sufficiency before making prediction
+    const sufficiency = this.checkDataSufficiency(formState);
+    const MINIMUM_THRESHOLD = 0.4; // At least ~3 out of 7 sections must have data
+
+    if (sufficiency.score < MINIMUM_THRESHOLD) {
+      console.log(`⚠️ Insufficient data for AI prediction (${sufficiency.filledSections}/${sufficiency.totalChecks} sections filled)`);
+      return {
+        insufficientData: true,
+        filledSections: sufficiency.filledSections,
+        totalChecks: sufficiency.totalChecks,
+        score: sufficiency.score
+      };
     }
 
     // Extract features
