@@ -1229,6 +1229,14 @@ function App() {
           } 
         />
         <Route 
+          path="/su-filter-health" 
+          element={
+            <ProtectedRoute requiredRole="superuser" redirectTo="/login-superuser">
+              <FilterPdl />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
           path="/health-consultation" 
           element={
             <ProtectedRoute redirectTo="/login">
@@ -1256,6 +1264,14 @@ function App() {
           path="/final-remarks-search" 
           element={
             <ProtectedRoute redirectTo="/login">
+              <FinalRemarksSearch />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/su-final-remarks-search" 
+          element={
+            <ProtectedRoute requiredRole="superuser" redirectTo="/login-superuser">
               <FinalRemarksSearch />
             </ProtectedRoute>
           } 

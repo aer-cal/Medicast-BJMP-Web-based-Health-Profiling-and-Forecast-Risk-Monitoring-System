@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/jo_pdl_cell.module.css';
 import ChangePasswordModal from './change_pass';
 
 function PdlCellUpdate() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchResults, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -188,6 +189,27 @@ function PdlCellUpdate() {
   React.useEffect(() => {
     fetchCells();
   }, []);
+
+  // Auto-filter unassigned PDLs when navigated from the KPI card
+  React.useEffect(() => {
+    if (!location.state?.autoLoad) return;
+    const fetchUnassigned = async () => {
+      setIsLoading(true);
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/hr-info/search?cellId=unassigned`);
+        if (!response.ok) throw new Error('Network response was not ok');
+        const data = await response.json();
+        const nonArchivedData = data.filter(record => !record.final_remarks);
+        setSearchData(prev => ({ ...prev, cellId: 'unassigned' }));
+        setSearchResults(nonArchivedData);
+      } catch (error) {
+        console.error('Error fetching unassigned PDLs:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchUnassigned();
+  }, [location.state]);
 
   const fetchCells = async () => {
     try {

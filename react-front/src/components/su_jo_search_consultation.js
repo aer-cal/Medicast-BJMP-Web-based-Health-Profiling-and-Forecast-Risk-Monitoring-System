@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import ReactDOM from 'react-dom';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import { FaCalendarAlt } from 'react-icons/fa';
 import styles from '../css-isolated/su_jo_search_consultation.module.css';
@@ -8,6 +8,7 @@ import ChangePasswordModal from './change_pass';
 
 function PdlConsultationSearch() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchResults, setSearchResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showViewModal, setShowViewModal] = useState(false);
@@ -118,6 +119,52 @@ function PdlConsultationSearch() {
       }
     }
   }, []);
+
+  // Auto-load all consultations when navigated from the consultation KPI card
+  React.useEffect(() => {
+    if (!location.state?.autoLoad) return;
+    const fetchAllConsultations = async () => {
+      setIsLoading(true);
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/search-consultations`, {
+          method: 'GET',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        });
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const data = await response.json();
+        if (data.success) {
+          const transformedResults = data.consultations.map(consultation => ({
+            id: consultation.id,
+            patientName: `${consultation.hr_info?.first_name || ''} ${consultation.hr_info?.middle_name || ''} ${consultation.hr_info?.last_name || ''}`.trim(),
+            lastName: consultation.hr_info?.last_name || 'N/A',
+            firstName: consultation.hr_info?.first_name || 'N/A',
+            middleName: consultation.hr_info?.middle_name || 'N/A',
+            akaNickname: consultation.hr_info?.alias_nickname || 'N/A',
+            date_of_birth: consultation.hr_info?.date_of_birth,
+            cell: consultation.cell,
+            consultationDate: consultation.date,
+            consultationType: consultation.cell_dorm || 'General',
+            doctor: consultation.nod_md || 'N/A',
+            status: consultation.is_archive ? 'Archived' : 'Active',
+            chief_complaint: consultation.chief_complaint || 'N/A',
+            diagnosis: consultation.diagnosis || 'N/A',
+            diagnostics: consultation.diagnostics || 'N/A',
+            referral: consultation.referral || 'N/A',
+            accountCreator: consultation.accountCreator,
+            accountUpdater: consultation.accountUpdater,
+            nod_md_create: consultation.nod_md_create,
+            nod_md_update: consultation.nod_md_update
+          }));
+          setSearchResults(transformedResults);
+        }
+      } catch (error) {
+        console.error('Error fetching all consultations:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchAllConsultations();
+  }, [location.state]);
 
   const toggleDropdown = () => {
     setIsDropdownOpen(!isDropdownOpen);

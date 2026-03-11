@@ -25,6 +25,9 @@ function SaResetUserPassword({ isDarkMode }) {
   const [modalMessage, setModalMessage] = useState('');
   const [modalTitle, setModalTitle] = useState('');
   const [pendingDeleteUser, setPendingDeleteUser] = useState(null);
+  const [isTogglingDisable, setIsTogglingDisable] = useState({});
+  const [showDisableConfirmModal, setShowDisableConfirmModal] = useState(false);
+  const [pendingDisableUser, setPendingDisableUser] = useState(null);
 
   // Fetch all users from the database
   useEffect(() => {
@@ -248,6 +251,49 @@ function SaResetUserPassword({ isDarkMode }) {
     setPendingDeleteUser(null);
   };
 
+  const handleDisableUser = (user) => {
+    setPendingDisableUser(user);
+    setShowDisableConfirmModal(true);
+  };
+
+  const confirmDisableUser = async () => {
+    if (!pendingDisableUser) return;
+    const { id, email } = pendingDisableUser;
+    setShowDisableConfirmModal(false);
+    setIsTogglingDisable(prev => ({ ...prev, [id]: true }));
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/users/${id}/toggle-disable`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      const data = await response.json();
+      if (response.ok && data.success) {
+        const action = data.acc_disable ? 'disabled' : 'enabled';
+        setModalTitle(`Account ${action.charAt(0).toUpperCase() + action.slice(1)}`);
+        setModalMessage(`Account for ${email} has been ${action} successfully.`);
+        setShowSuccessModal(true);
+        fetchUsers();
+      } else {
+        setModalTitle('Error');
+        setModalMessage(data.message || 'Failed to update account status.');
+        setShowErrorModal(true);
+      }
+    } catch (error) {
+      console.error('Toggle disable error:', error);
+      setModalTitle('Error');
+      setModalMessage('Network error. Please check your connection and try again.');
+      setShowErrorModal(true);
+    } finally {
+      setIsTogglingDisable(prev => ({ ...prev, [id]: false }));
+      setPendingDisableUser(null);
+    }
+  };
+
+  const cancelDisableToggle = () => {
+    setShowDisableConfirmModal(false);
+    setPendingDisableUser(null);
+  };
+
   // Filter users based on search term
   const filteredUsers = users.filter(user => 
     user.first_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -347,6 +393,7 @@ function SaResetUserPassword({ isDarkMode }) {
                     <th>Middle Name</th>
                     <th>Last Name</th>
                     <th>Email</th>
+                    <th>Account Status</th>
                     <th>Action</th>
                   </tr>
                 </thead>
@@ -413,6 +460,7 @@ function SaResetUserPassword({ isDarkMode }) {
                           />
                           {errors.email && <span className={styles.errorText}>{errors.email}</span>}
                         </td>
+                        <td className={styles.statusCell}>—</td>
                         <td className={styles.actionCell}>
                           <div className={styles.actionButtons}>
                             <button
@@ -450,6 +498,11 @@ function SaResetUserPassword({ isDarkMode }) {
                       <td className={styles.nameCell}>{user.middle_name || '-'}</td>
                       <td className={styles.nameCell}>{user.last_name}</td>
                       <td className={styles.emailCell}>{user.email}</td>
+                      <td className={styles.statusCell}>
+                        <span className={`${styles.statusBadge} ${user.acc_disable ? styles.statusDisabled : styles.statusActive}`}>
+                          {user.acc_disable ? 'Disabled' : 'Active'}
+                        </span>
+                      </td>
                       <td className={styles.actionCell}>
                         <div className={styles.actionButtons}>
                           <button
@@ -481,6 +534,36 @@ function SaResetUserPassword({ isDarkMode }) {
                                   <path d="M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2H14C14.5304 2 15.0391 2.21071 15.4142 2.58579C15.7893 2.96086 16 3.46957 16 4V6M19 6V20C19 20.5304 18.7893 21.0391 18.4142 21.4142C18.0391 21.7893 17.5304 22 17 22H7C6.46957 22 5.96086 21.7893 5.58579 21.4142C5.21071 21.0391 5 20.5304 5 20V6H19Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                                 </svg>
                                 Delete
+                              </>
+                            )}
+                          </button>
+                          <button
+                            onClick={() => handleDisableUser(user)}
+                            disabled={isTogglingDisable[user.id]}
+                            className={`${styles.disableButton} ${user.acc_disable ? styles.disableButtonEnable : ''}`}
+                          >
+                            {isTogglingDisable[user.id] ? (
+                              <>
+                                <svg width="14" height="14" className={styles.buttonSpinner} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M12 2V6M12 18V22M4.93 4.93L7.76 7.76M16.24 16.24L19.07 19.07M2 12H6M18 12H22M4.93 19.07L7.76 16.24M16.24 7.76L19.07 4.93" stroke="currentColor" strokeWidth="2"/>
+                                </svg>
+                                Updating...
+                              </>
+                            ) : user.acc_disable ? (
+                              <>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                                  <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                                </svg>
+                                Enable
+                              </>
+                            ) : (
+                              <>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                                  <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                                </svg>
+                                Disable
                               </>
                             )}
                           </button>
@@ -519,6 +602,38 @@ function SaResetUserPassword({ isDarkMode }) {
           </div>
         )}
       </div>
+
+      {/* Disable/Enable Confirmation Modal */}
+      {showDisableConfirmModal && ReactDOM.createPortal(
+        <div className={`${styles.modalOverlay} ${!isDarkMode ? 'lightMode' : ''}`} onClick={cancelDisableToggle}>
+          <div className={styles.confirmModal} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.confirmIcon}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
+            </div>
+            <h3>{pendingDisableUser?.acc_disable ? 'Enable Account' : 'Disable Account'}</h3>
+            <p>Are you sure you want to <strong>{pendingDisableUser?.acc_disable ? 'enable' : 'disable'}</strong> the account for:</p>
+            <p><strong>{pendingDisableUser?.email}</strong></p>
+            {!pendingDisableUser?.acc_disable && (
+              <p className={styles.warningText}>This will prevent the user from logging in.</p>
+            )}
+            <div className={styles.confirmActions}>
+              <button className={styles.cancelBtn} onClick={cancelDisableToggle}>
+                Cancel
+              </button>
+              <button
+                className={pendingDisableUser?.acc_disable ? styles.enableConfirmBtn : styles.confirmBtn}
+                onClick={confirmDisableUser}
+              >
+                {pendingDisableUser?.acc_disable ? 'Enable' : 'Disable'}
+              </button>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
 
       {/* Confirmation Modal */}
       {showConfirmModal && ReactDOM.createPortal(

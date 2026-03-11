@@ -187,6 +187,14 @@ class AuthController extends Controller
                 ], 401);
             }
 
+            // Check if account is disabled
+            if ($account->acc_disable) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Your account has been disabled. Please contact the administrator.'
+                ], 403);
+            }
+
             // Check if user has allowed role (only unit_nurse and chief_nurse)
             $allowedRoles = ['unit_nurse', 'chief_nurse'];
             if (!in_array($account->user_type, $allowedRoles)) {
@@ -256,6 +264,14 @@ class AuthController extends Controller
                     'success' => false,
                     'message' => 'Invalid username or password'
                 ], 401);
+            }
+
+            // Check if account is disabled
+            if ($account->acc_disable) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Your account has been disabled. Please contact the administrator.'
+                ], 403);
             }
 
             // Check if user has warden role
@@ -329,6 +345,14 @@ class AuthController extends Controller
                 ], 401);
             }
 
+            // Check if account is disabled
+            if ($account->acc_disable) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Your account has been disabled. Please contact the administrator.'
+                ], 403);
+            }
+
             // Check if user has admin role
             if ($account->user_type !== 'admin') {
                 return response()->json([
@@ -370,7 +394,7 @@ class AuthController extends Controller
         try {
             // Use raw DB query to avoid Eloquent issues
             $users = DB::table('account')
-                ->select('id', 'first_name', 'middle_name', 'last_name', 'user_type', 'email', 'last_login_at', 'created_at', 'updated_at')
+                ->select('id', 'first_name', 'middle_name', 'last_name', 'user_type', 'email', 'last_login_at', 'created_at', 'updated_at', 'acc_disable')
                 ->orderBy('first_name')
                 ->orderBy('last_name')
                 ->get();
@@ -531,6 +555,50 @@ class AuthController extends Controller
     }
 
     /**
+     * Toggle disable/enable user account
+     */
+    public function toggleDisableUser($id)
+    {
+        try {
+            $user = DB::table('account')->where('id', $id)->first();
+
+            if (!$user) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'User not found'
+                ], 404);
+            }
+
+            $newStatus = $user->acc_disable ? 0 : 1;
+
+            DB::table('account')->where('id', $id)->update([
+                'acc_disable' => $newStatus,
+                'updated_at' => now()
+            ]);
+
+            $action = $newStatus ? 'disabled' : 'enabled';
+
+            return response()->json([
+                'success' => true,
+                'message' => "Account {$action} successfully",
+                'acc_disable' => $newStatus
+            ], 200);
+
+        } catch (\Exception $e) {
+            Log::error('Toggle disable user error:', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString()
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update account status',
+                'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
      * Delete user
      */
     public function deleteUser($id)
@@ -627,6 +695,14 @@ class AuthController extends Controller
                     'success' => false,
                     'message' => 'Invalid email or password'
                 ], 401);
+            }
+
+            // Check if account is disabled
+            if ($account->acc_disable) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Your account has been disabled. Please contact the administrator.'
+                ], 403);
             }
 
             // Check if user has allowed role (only unit_nurse and chief_nurse)
@@ -810,6 +886,14 @@ class AuthController extends Controller
                 ], 401);
             }
 
+            // Check if account is disabled
+            if ($account->acc_disable) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Your account has been disabled. Please contact the administrator.'
+                ], 403);
+            }
+
             if ($account->user_type !== 'warden') {
                 return response()->json([
                     'success' => false,
@@ -986,6 +1070,14 @@ class AuthController extends Controller
                     'success' => false,
                     'message' => 'Invalid email or password'
                 ], 401);
+            }
+
+            // Check if account is disabled
+            if ($account->acc_disable) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Your account has been disabled. Please contact the administrator.'
+                ], 403);
             }
 
             if ($account->user_type !== 'admin') {
@@ -1780,6 +1872,14 @@ class AuthController extends Controller
                     'success' => false,
                     'message' => 'Invalid email or password'
                 ], 401);
+            }
+
+            // Check if account is disabled
+            if ($account->acc_disable) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Your account has been disabled. Please contact the administrator.'
+                ], 403);
             }
 
             // Validate user type is jail_officer

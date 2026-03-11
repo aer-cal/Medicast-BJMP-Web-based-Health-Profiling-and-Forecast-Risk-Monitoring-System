@@ -3,6 +3,19 @@ import API_BASE_URL from '../config';
 import modalStyles from '../css-isolated/final_remarks.module.css';
 import styles from '../css-isolated/change_pass.module.css';
 
+function getPasswordStrength(password) {
+  if (!password) return { level: 0, label: '', color: '' };
+  let score = 0;
+  if (password.length >= 8) score++;
+  if (/[A-Z]/.test(password)) score++;
+  if (/[0-9]/.test(password)) score++;
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+  if (score <= 1) return { level: 1, label: 'Weak', color: '#ef4444' };
+  if (score === 2) return { level: 2, label: 'Fair', color: '#f97316' };
+  if (score === 3) return { level: 3, label: 'Good', color: '#eab308' };
+  return { level: 4, label: 'Strong', color: '#22c55e' };
+}
+
 function ChangePasswordModal({ isOpen, onClose, userData, onSuccess, onError }) {
   const [passwordData, setPasswordData] = useState({
     currentPassword: '',
@@ -33,8 +46,14 @@ function ChangePasswordModal({ isOpen, onClose, userData, onSuccess, onError }) 
       return;
     }
 
-    if (passwordData.newPassword.length < 6) {
-      onError('New password must be at least 6 characters long');
+    if (passwordData.newPassword.length < 8) {
+      onError('New password must be at least 8 characters long');
+      return;
+    }
+
+    const strength = getPasswordStrength(passwordData.newPassword);
+    if (strength.level < 3) {
+      onError('Password is too weak. Use uppercase letters, numbers, and special characters.');
       return;
     }
 
@@ -162,6 +181,26 @@ function ChangePasswordModal({ isOpen, onClose, userData, onSuccess, onError }) 
                 )}
               </button>
             </div>
+            {passwordData.newPassword && (() => {
+              const strength = getPasswordStrength(passwordData.newPassword);
+              return (
+                <div className={styles.strengthWrapper}>
+                  <div className={styles.strengthBars}>
+                    {[1, 2, 3, 4].map(i => (
+                      <div
+                        key={i}
+                        className={styles.strengthBar}
+                        style={{ backgroundColor: i <= strength.level ? strength.color : 'rgba(148,163,184,0.2)' }}
+                      />
+                    ))}
+                  </div>
+                  <span className={styles.strengthLabel} style={{ color: strength.color }}>
+                    {strength.label}
+                  </span>
+                </div>
+              );
+            })()}
+            
           </div>
 
           <div className={styles.passwordFieldWrapper}>
@@ -196,7 +235,7 @@ function ChangePasswordModal({ isOpen, onClose, userData, onSuccess, onError }) 
           </div>
 
           <div className={styles.passwordInfo}>
-            ℹ️ Password must be at least 6 characters long
+            ℹ️ Password must be at least 8 characters with uppercase, number &amp; special character
           </div>
         </div>
 

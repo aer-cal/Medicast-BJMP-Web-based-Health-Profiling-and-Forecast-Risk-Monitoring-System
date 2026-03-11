@@ -294,63 +294,65 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
 
               {/* Right Column - Form Fields */}
               <div className={styles.rightColumn}>
-                
-                {/* Health Assessment Section */}
-                <div className={styles.formSection}>
-                  <div className={styles.sectionHeader}>
-                    <div className={styles.sectionIcon}>
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke="currentColor" strokeWidth="2"/>
-                        <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2"/>
-                      </svg>
-                    </div>
-                    <h3 className={styles.sectionTitle}>Health Assessment</h3>
-                  </div>
-                  <div className={styles.formGrid}>
-                    <div className={styles.formGroup}>
-                      <label className={styles.checkboxOption}>
-                        <input 
-                          type="checkbox" 
-                          checked={conclusion} 
-                          onChange={handleConclusion} 
-                          className={styles.checkboxInput} 
-                        /> Practically healthy
-                      </label>
-                    </div>
-                    <div className={styles.formGroup}>
-                      <label className={styles.formLabel}>
-                        Other impressions if not practically healthy:
-                        {conclusion && (
-                          <span style={{fontSize: '12px', color: '#7091E6', marginLeft: '8px'}}>
-                            (Disabled - Marked as practically healthy)
-                          </span>
-                        )}
-                      </label>
-                      <input 
-                        type="text" 
-                        className={styles.formInput} 
-                        value={impressions[0]} 
-                        onChange={e => handleImpression(0, e.target.value)} 
-                        placeholder="Enter other impressions..." 
-                        disabled={conclusion}
-                        style={conclusion ? {backgroundColor: '#f0f4f8', cursor: 'not-allowed'} : {}}
-                      />
-                    </div>
-                  </div>
-                </div>
 
-                {/* Further Examination Section */}
-                <div className={styles.formSection}>
-                  <div className={styles.sectionHeader}>
-                    <div className={styles.sectionIcon}>
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke="currentColor" strokeWidth="2"/>
-                      </svg>
+                {/* Top Row: Health Assessment + Further Examination side by side */}
+                <div className={styles.topRowSections}>
+
+                  {/* Health Assessment Section */}
+                  <div className={styles.formSection}>
+                    <div className={styles.sectionHeader}>
+                      <div className={styles.sectionIcon}>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke="currentColor" strokeWidth="2"/>
+                          <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2"/>
+                        </svg>
+                      </div>
+                      <h3 className={styles.sectionTitle}>Health Assessment</h3>
                     </div>
-                    <h3 className={styles.sectionTitle}>Further Examination & Recommendations</h3>
+                    <div className={styles.formGrid}>
+                      <div className={styles.formGroup}>
+                        <label className={styles.checkboxOption}>
+                          <input 
+                            type="checkbox" 
+                            checked={conclusion} 
+                            onChange={handleConclusion} 
+                            className={styles.checkboxInput} 
+                          /> Practically healthy
+                        </label>
+                      </div>
+                      <div className={styles.formGroup}>
+                        <label className={styles.formLabel}>
+                          Other impressions if not practically healthy:
+                          {conclusion && (
+                            <span style={{fontSize: '12px', color: '#7091E6', marginLeft: '8px'}}>
+                              (Disabled - Marked as practically healthy)
+                            </span>
+                          )}
+                        </label>
+                        <input 
+                          type="text" 
+                          className={styles.formInput} 
+                          value={impressions[0]} 
+                          onChange={e => handleImpression(0, e.target.value)} 
+                          placeholder="Enter other impressions..." 
+                          disabled={conclusion}
+                          style={conclusion ? {backgroundColor: '#f0f4f8', cursor: 'not-allowed'} : {}}
+                        />
+                      </div>
+                    </div>
                   </div>
-                  <div className={styles.formGrid}>
-                    <div className={styles.formRow}>
+
+                  {/* Further Examination Section */}
+                  <div className={styles.formSection}>
+                    <div className={styles.sectionHeader}>
+                      <div className={styles.sectionIcon}>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke="currentColor" strokeWidth="2"/>
+                        </svg>
+                      </div>
+                      <h3 className={styles.sectionTitle}>Further Examination</h3>
+                    </div>
+                    <div className={styles.formGrid}>
                       <div className={styles.formGroup}>
                         <label className={styles.formLabel}>For further examination/evaluation:</label>
                         <div className={styles.checkboxGroup}>
@@ -388,85 +390,102 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                           </label>
                         </div>
                       </div>
-                      <div className={styles.formGroup}>
-                        <label className={styles.formLabel}>Recommendation:</label>
-                        
-                        {/* AI Loading Indicator */}
-                        {isAILoading && (
-                          <div className={styles.aiLoadingContainer}>
-                            <div className={styles.aiLoadingSpinner}></div>
-                            <span>AI analyzing health data...</span>
-                          </div>
-                        )}
+                    </div>
+                  </div>
 
-                        {/* AI Recommendation Display */}
-                        {aiRecommendation && !isAILoading && (
-                          <div className={styles.aiRecommendationPanel}>
-                            <div className={styles.aiHeader}>
-                              <span className={styles.aiIcon}>🤖</span>
-                              <h4>AI-Powered Recommendation</h4>
-                              <span className={`${styles.confidenceBadge} ${styles[`confidence${aiRecommendation.confidence}`]}`}>
-                                {aiRecommendation.confidence} Confidence ({aiRecommendation.confidenceScore}%)
-                              </span>
-                            </div>
+                </div>{/* end topRowSections */}
 
-                            <div className={styles.aiMainRecommendation}>
-                              <strong>Recommended:</strong> {getRecommendationLabel(aiRecommendation.recommendation)}
-                            </div>
-
-                            <details className={styles.aiDetailsSection}>
-                              <summary>View AI Analysis ({aiRecommendation.reasoning.length} factors)</summary>
-                              <div className={styles.aiReasoningList}>
-                                {aiRecommendation.reasoning.map((reason, idx) => (
-                                  <div key={idx} className={styles.aiReasonItem}>{reason}</div>
-                                ))}
-                              </div>
-
-                              <div className={styles.aiProbabilities}>
-                                <h5>Confidence Distribution:</h5>
-                                {aiRecommendation.allProbabilities.map((rec, idx) => (
-                                  <div key={idx} className={styles.probabilityBar}>
-                                    <span className={styles.probabilityLabel}>{rec.label}</span>
-                                    <div className={styles.probabilityTrack}>
-                                      <div 
-                                        className={styles.probabilityFill}
-                                        style={{ width: `${rec.probability * 100}%` }}
-                                      ></div>
-                                    </div>
-                                    <span className={styles.probabilityValue}>
-                                      {(rec.probability * 100).toFixed(1)}%
-                                    </span>
-                                  </div>
-                                ))}
-                              </div>
-                            </details>
-                          </div>
-                        )}
-                        
-                        <div className={styles.radioGroup}>
-                          {recommendationOptions.map(opt => (
-                            <label 
-                              key={opt.key} 
-                              className={`${styles.radioOption} ${aiRecommendation?.recommendation === opt.key ? styles.aiRecommended : ''}`}
-                            >
-                              <input
-                                type="radio"
-                                name="recommendation"
-                                value={opt.key}
-                                checked={recommendation === opt.key}
-                                onChange={() => handleRecommendation(opt.key)}
-                                className={styles.radioInput}
-                              /> {opt.label}
-                              {aiRecommendation?.recommendation === opt.key && (
-                                <span className={styles.recommendedBadge}>Recommended</span>
-                              )}
-                            </label>
-                          ))}
+                {/* Recommendation Section (standalone below) */}
+                <div className={styles.formSection}>
+                  <div className={styles.sectionHeader}>
+                    <div className={styles.sectionIcon}>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke="currentColor" strokeWidth="2"/>
+                      </svg>
+                    </div>
+                    <h3 className={styles.sectionTitle}>Recommendation</h3>
+                  </div>
+                  <div className={styles.recommendationColumns}>
+                    {/* Left: AI panel */}
+                    <div className={styles.recommendationAiCol}>
+                      {isAILoading && (
+                        <div className={styles.aiLoadingContainer}>
+                          <div className={styles.aiLoadingSpinner}></div>
+                          <span>AI analyzing health data...</span>
                         </div>
+                      )}
+                      {aiRecommendation && !isAILoading && (
+                        <div className={styles.aiRecommendationPanel}>
+                          <div className={styles.aiHeader}>
+                            <span className={styles.aiIcon}>🤖</span>
+                            <h4>AI-Powered Recommendation</h4>
+                            <span className={`${styles.confidenceBadge} ${styles[`confidence${aiRecommendation.confidence}`]}`}>
+                              {aiRecommendation.confidence} Confidence ({aiRecommendation.confidenceScore}%)
+                            </span>
+                          </div>
+                          <div className={styles.aiMainRecommendation}>
+                            <strong>Recommended:</strong> {getRecommendationLabel(aiRecommendation.recommendation)}
+                          </div>
+                          <details className={styles.aiDetailsSection}>
+                            <summary>View AI Analysis ({aiRecommendation.reasoning.length} factors)</summary>
+                            <div className={styles.aiReasoningList}>
+                              {aiRecommendation.reasoning.map((reason, idx) => (
+                                <div key={idx} className={styles.aiReasonItem}>{reason}</div>
+                              ))}
+                            </div>
+                            <div className={styles.aiProbabilities}>
+                              <h5>Confidence Distribution:</h5>
+                              {aiRecommendation.allProbabilities.map((rec, idx) => (
+                                <div key={idx} className={styles.probabilityBar}>
+                                  <span className={styles.probabilityLabel}>{rec.label}</span>
+                                  <div className={styles.probabilityTrack}>
+                                    <div 
+                                      className={styles.probabilityFill}
+                                      style={{ width: `${rec.probability * 100}%` }}
+                                    ></div>
+                                  </div>
+                                  <span className={styles.probabilityValue}>
+                                    {(rec.probability * 100).toFixed(1)}%
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          </details>
+                        </div>
+                      )}
+                      {!aiRecommendation && !isAILoading && (
+                        <div className={styles.aiEmptyState}>
+                          <span>🤖</span>
+                          <p>AI recommendation will appear here once health data is filled in.</p>
+                        </div>
+                      )}
+                    </div>
+                    {/* Right: Radio buttons */}
+                    <div className={styles.recommendationRadioCol}>
+                      <label className={styles.formLabel}>Select recommendation:</label>
+                      <div className={styles.radioGroup}>
+                        {recommendationOptions.map(opt => (
+                          <label 
+                            key={opt.key} 
+                            className={`${styles.radioOption} ${aiRecommendation?.recommendation === opt.key ? styles.aiRecommended : ''}`}
+                          >
+                            <input
+                              type="radio"
+                              name="recommendation"
+                              value={opt.key}
+                              checked={recommendation === opt.key}
+                              onChange={() => handleRecommendation(opt.key)}
+                              className={styles.radioInput}
+                            /> {opt.label}
+                            {aiRecommendation?.recommendation === opt.key && (
+                              <span className={styles.recommendedBadge}>Recommended</span>
+                            )}
+                          </label>
+                        ))}
                       </div>
                     </div>
                   </div>
-                </div>
+                </div>{/* end Recommendation formSection */}
                 
               </div>
             </div>
