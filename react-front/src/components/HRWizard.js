@@ -1432,7 +1432,6 @@ function HRWizard() {
       relationship: data.relationship || '',
       add_of_contact_person: data.contactAddress || '',
       phone_email: data.contactPhone || '',
-      final_remarks: data.finalRemarks || '',
     };
   };
 

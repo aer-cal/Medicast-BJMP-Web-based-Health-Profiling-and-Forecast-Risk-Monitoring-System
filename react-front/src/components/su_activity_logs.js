@@ -93,8 +93,8 @@ function SuActivityLogs() {
     const fetchActivityLogs = async () => {
       try {
         setLoading(true);
-        // Fetch both health consult and health record activities
-        const [consultResponse, recordResponse] = await Promise.all([
+        // Fetch health consult, health record, and final remarks activities
+        const [consultResponse, recordResponse, remarksResponse] = await Promise.all([
           fetch(`${API_BASE_URL}/api/health-consult`, {
             headers: {
               'Content-Type': 'application/json',
@@ -102,6 +102,12 @@ function SuActivityLogs() {
             }
           }),
           fetch(`${API_BASE_URL}/api/hr-info`, {
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            }
+          }),
+          fetch(`${API_BASE_URL}/api/hr-final-remarks/logs`, {
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json'
@@ -116,12 +122,17 @@ function SuActivityLogs() {
         if (!recordResponse.ok) {
           throw new Error(`Health records API error: ${recordResponse.status}`);
         }
+        if (!remarksResponse.ok) {
+          throw new Error(`Final remarks API error: ${remarksResponse.status}`);
+        }
 
         const consultData = await consultResponse.json();
         const recordData = await recordResponse.json();
+        const remarksData = await remarksResponse.json();
 
         console.log('Consult data:', consultData);
         console.log('Record data:', recordData);
+        console.log('Remarks data:', remarksData);
 
         // Combine and format activity logs
         const logs = [];
@@ -181,6 +192,28 @@ function SuActivityLogs() {
                 timestamp: record.updated_at,
                 details: `Health Record - ${record.first_name} ${record.last_name}`,
                 patientInfo: record
+              });
+            }
+          });
+        }
+
+        // Process final remarks
+        if (Array.isArray(remarksData)) {
+          remarksData.forEach(remark => {
+            if (remark.created_at) {
+              const hrInfo = remark.hr_info;
+              const nurseName = hrInfo?.nurse_updated 
+                ? formatNurseName(hrInfo.nurse_updated) 
+                : (hrInfo?.nurse_created ? formatNurseName(hrInfo.nurse_created) : 'N/A');
+              logs.push({
+                id: `remark-${remark.id}`,
+                type: 'final_remarks',
+                action: remark.final_remarks || 'Updated',
+                recordId: remark.id,
+                nurseName: nurseName,
+                timestamp: remark.created_at,
+                details: `Final Remarks - ${remark.final_remarks}`,
+                patientInfo: hrInfo || null
               });
             }
           });
@@ -277,7 +310,7 @@ function SuActivityLogs() {
         const pdlNameMatch = pdlName.includes(searchLower);
         
         // Search in type
-        const typeText = log.type === 'consultation' ? 'consultation' : 'health record';
+        const typeText = log.type === 'consultation' ? 'consultation' : log.type === 'final_remarks' ? 'final remarks' : 'health record';
         const typeMatch = typeText.includes(searchLower);
         
         // Search in action
@@ -788,6 +821,7 @@ function SuActivityLogs() {
                   <option value="all">All Activities</option>
                   <option value="consultation">Consultations Only</option>
                   <option value="health_record">Health Records Only</option>
+                  <option value="final_remarks">Final Remarks Only</option>
                 </select>
               </div>
 
@@ -1070,12 +1104,12 @@ function SuActivityLogs() {
                             </td>
                             <td>
                               <span className={`${styles.typeBadge} ${styles[log.type]}`}>
-                                {log.type === 'consultation' ? 'Consultation' : 'Health Record'}
+                                {log.type === 'consultation' ? 'Consultation' : log.type === 'health_record' ? 'Health Record' : 'Final Remarks'}
                               </span>
                             </td>
                             <td>
-                              <span className={`${styles.actionBadge} ${styles[log.action]}`}>
-                                {log.action === 'created' ? 'Created' : 'Updated'}
+                              <span className={`${styles.actionBadge} ${log.type === 'final_remarks' ? styles.remarkAction : styles[log.action]}`}>
+                                {log.type === 'final_remarks' ? log.action : (log.action === 'created' ? 'Created' : 'Updated')}
                               </span>
                             </td>
                             <td className={styles.nurseName}>

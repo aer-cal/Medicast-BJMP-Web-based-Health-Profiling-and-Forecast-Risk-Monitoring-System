@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use App\Models\HrInfo;
+use App\Models\HrFinalRemarks;
 use App\Models\HrAMedicalHistory;
 use App\Models\HrADrugsHistory;
 use App\Models\HrAPsychiatricHistory;
@@ -110,7 +111,6 @@ class HrInfoController extends Controller
                 'relationship' => 'nullable|string',
                 'add_of_contact_person' => 'nullable|string',
                 'phone_email' => 'nullable|string',
-                'final_remarks' => 'nullable|string',
                 'nurse_created' => 'nullable|integer|exists:account,id',
             ]);
             
@@ -223,7 +223,6 @@ class HrInfoController extends Controller
                 'relationship' => 'nullable|string',
                 'add_of_contact_person' => 'nullable|string',
                 'phone_email' => 'nullable|string',
-                'final_remarks' => 'nullable|string',
                 'cell_id' => 'nullable|integer',
                 'nurse_updated' => 'nullable|integer|exists:account,id',
             ]);
@@ -855,20 +854,23 @@ class HrInfoController extends Controller
             // Find the hr_info record
             $hrInfo = HrInfo::findOrFail($id);
 
-            // Update the final remarks
-            $hrInfo->final_remarks = $validated['final_remarks'];
-            
-            // Update the final remarks date if provided
-            if (isset($validated['final_remarks_date'])) {
-                $hrInfo->final_remarks_date = $validated['final_remarks_date'];
-            }
+            // Create or update the final remarks in hr_final_remarks table
+            HrFinalRemarks::updateOrCreate(
+                ['hr_info_id' => $id],
+                [
+                    'final_remarks' => $validated['final_remarks'],
+                    'final_remarks_date' => $validated['final_remarks_date'] ?? null,
+                ]
+            );
             
             // Set cell_id to null when unassigning cell (archiving)
             if (isset($validated['unassign_cell']) && $validated['unassign_cell'] === true) {
                 $hrInfo->cell_id = null;
+                $hrInfo->save();
             }
-            
-            $hrInfo->save();
+
+            // Reload the relationship
+            $hrInfo->load('hrFinalRemarks');
 
             return response()->json([
                 'success' => true,
@@ -897,11 +899,11 @@ class HrInfoController extends Controller
             // Find the hr_info record
             $hrInfo = HrInfo::findOrFail($id);
 
-            // Clear the final remarks and date
-            $hrInfo->final_remarks = null;
-            $hrInfo->final_remarks_date = null;
-            
-            $hrInfo->save();
+            // Delete the final remarks from hr_final_remarks table
+            HrFinalRemarks::where('hr_info_id', $id)->delete();
+
+            // Reload the relationship
+            $hrInfo->load('hrFinalRemarks');
 
             return response()->json([
                 'success' => true,
@@ -946,7 +948,7 @@ class HrInfoController extends Controller
 
     public function searchByFinalRemarks(Request $request)
     {
-        $query = HrInfo::with('cell')->whereNotNull('final_remarks');
+        $query = HrInfo::with('cell')->whereHas('hrFinalRemarks');
 
         if ($request->has('lastName') && $request->lastName) {
             $query->where('last_name', 'like', '%' . $request->lastName . '%');
@@ -966,21 +968,39 @@ class HrInfoController extends Controller
 
         // Single date filter
         if ($request->has('remarksDate') && $request->remarksDate) {
-            $query->whereDate('final_remarks_date', $request->remarksDate);
+            $query->whereHas('hrFinalRemarks', function ($q) use ($request) {
+                $q->whereDate('final_remarks_date', $request->remarksDate);
+            });
         }
 
         // Date range filter
         if ($request->has('startDate') && $request->startDate) {
-            $query->whereDate('final_remarks_date', '>=', $request->startDate);
+            $query->whereHas('hrFinalRemarks', function ($q) use ($request) {
+                $q->whereDate('final_remarks_date', '>=', $request->startDate);
+            });
         }
 
         if ($request->has('endDate') && $request->endDate) {
-            $query->whereDate('final_remarks_date', '<=', $request->endDate);
+            $query->whereHas('hrFinalRemarks', function ($q) use ($request) {
+                $q->whereDate('final_remarks_date', '<=', $request->endDate);
+            });
         }
 
         $results = $query->get();
 
         return response()->json($results);
+    }
+
+    /**
+     * Get all final remarks for activity logs
+     */
+    public function getFinalRemarksLogs()
+    {
+        $remarks = HrFinalRemarks::with(['hrInfo' => function ($query) {
+            $query->without('hrFinalRemarks')->with(['nurseCreated', 'nurseUpdated']);
+        }])->orderBy('created_at', 'desc')->get();
+
+        return response()->json($remarks);
     }
 
     // Add similar CRUD for each related model as needed

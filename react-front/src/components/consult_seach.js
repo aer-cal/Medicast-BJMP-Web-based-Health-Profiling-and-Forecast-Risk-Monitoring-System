@@ -185,7 +185,10 @@ function ConsultSearch() {
       const results = await response.json();
       
       // Transform the results to match the expected format
-      const transformedResults = results.map(item => ({
+      // Exclude PDLs that have a final remark (released, transferred, deceased, etc.)
+      const transformedResults = results
+        .filter(item => !item.final_remarks)
+        .map(item => ({
         id: item.id,
         last_name: item.last_name || item.surname,
         first_name: item.first_name || item.firstName,

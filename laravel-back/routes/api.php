@@ -80,6 +80,7 @@ Route::get('hr-info/search-by-case', [HrInfoController::class, 'searchByCase']);
 Route::get('hr-info/search-by-address', [HrInfoController::class, 'searchByAddress']);
 Route::get('hr-info/search-by-recommendation', [HrInfoController::class, 'searchByRecommendation']);
 Route::get('hr-info/search-by-final-remarks', [HrInfoController::class, 'searchByFinalRemarks']);
+Route::get('hr-final-remarks/logs', [HrInfoController::class, 'getFinalRemarksLogs']);
 Route::get('hr-info/bp-category', [HrInfoController::class, 'getBPCategory']);
 Route::get('hr-info/{id}/tb-conclusion', [HrInfoController::class, 'getTbConclusion']);
 Route::put('hr-info/{id}/assign-cell', [HrInfoController::class, 'assignCell']);
