@@ -390,6 +390,23 @@ function SuHomepage() {
         <main className={styles.mainContent}>
           {/* Key Performance Indicators */}
           <div className={styles.kpiGrid}>
+            {loading ? (
+              <>
+                {[1, 2, 3, 4, 5, 6].map((index) => (
+                  <div key={index} className={styles.skeletonKpiCard}>
+                    <div className={styles.skeletonKpiHeader}>
+                      <div className={styles.skeletonIcon}></div>
+                      <div className={styles.skeletonTrend}></div>
+                    </div>
+                    <div className={styles.skeletonValue}></div>
+                    <div className={styles.skeletonLabel}></div>
+                    <div className={styles.skeletonSublabel}></div>
+                    <div className={styles.skeletonChart}></div>
+                  </div>
+                ))}
+              </>
+            ) : (
+              <>
             <div 
               className={`${styles.kpiCard} ${styles.secondary}`}
               onClick={() => navigate('/su-jo-search-health-record', { state: { autoLoad: true } })}
@@ -612,6 +629,8 @@ function SuHomepage() {
                 </div>
               </div>
             </div>
+              </>
+            )}
           </div>
 
           {/* Analytics Dashboard Grid */}
@@ -623,6 +642,26 @@ function SuHomepage() {
                 <p className={styles.chartSubtitle}>Inmate age demographics</p>
               </div>
               <div className={`${styles.chartContainer} ${styles.medium}`}>
+                {loading ? (
+                  <div className="skeleton-analytics-content">
+                    <div className="skeleton-bar-item">
+                      <div className="skeleton-bar-label"></div>
+                      <div className="skeleton-bar-full"></div>
+                    </div>
+                    <div className="skeleton-bar-item">
+                      <div className="skeleton-bar-label"></div>
+                      <div className="skeleton-bar-full"></div>
+                    </div>
+                    <div className="skeleton-bar-item">
+                      <div className="skeleton-bar-label"></div>
+                      <div className="skeleton-bar-full"></div>
+                    </div>
+                    <div className="skeleton-bar-item">
+                      <div className="skeleton-bar-label"></div>
+                      <div className="skeleton-bar-full"></div>
+                    </div>
+                  </div>
+                ) : (
                 <div className={styles.demographicsChart}>
                   <div className={styles.ageDistribution}>
                     <div className={styles.ageBars}>
@@ -653,6 +692,7 @@ function SuHomepage() {
                     </div>
                   </div>
                 </div>
+                )}
               </div>
             </div>
 
@@ -734,7 +774,24 @@ function SuHomepage() {
                 <p className={styles.chartSubtitle}>Inmate distribution across all cells</p>
               </div>
               <div className={`${styles.chartContainer} ${styles.medium}`}>
-                <CellDistributionCardSU cellData={analyticsData.cellDistribution} styles={styles} />
+                {loading ? (
+                  <div className="skeleton-analytics-content">
+                    <div className="skeleton-bar-item">
+                      <div className="skeleton-bar-label"></div>
+                      <div className="skeleton-bar-full"></div>
+                    </div>
+                    <div className="skeleton-bar-item">
+                      <div className="skeleton-bar-label"></div>
+                      <div className="skeleton-bar-full"></div>
+                    </div>
+                    <div className="skeleton-bar-item">
+                      <div className="skeleton-bar-label"></div>
+                      <div className="skeleton-bar-full"></div>
+                    </div>
+                  </div>
+                ) : (
+                  <CellDistributionCardSU cellData={analyticsData.cellDistribution} styles={styles} />
+                )}
               </div>
             </div>
           </div>
