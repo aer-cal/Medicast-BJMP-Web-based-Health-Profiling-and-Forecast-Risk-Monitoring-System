@@ -4,6 +4,8 @@ import API_BASE_URL from '../config';
 import styles from '../css-isolated/pdl_cell_update.module.css';
 import NotificationBell from './notification';
 import ChangePasswordModal from './change_pass';
+import authFetch from '../utils/authFetch';
+import { lettersOnly } from '../utils/inputValidation';
 
 function PdlCellUpdate() {
   const navigate = useNavigate();
@@ -185,7 +187,7 @@ function PdlCellUpdate() {
     const fetchUnassigned = async () => {
       setIsLoading(true);
       try {
-        const response = await fetch(`${API_BASE_URL}/api/hr-info/search?cellId=unassigned`);
+        const response = await authFetch(`${API_BASE_URL}/api/hr-info/search?cellId=unassigned`);
         if (!response.ok) throw new Error('Network response was not ok');
         const data = await response.json();
         const nonArchivedData = data.filter(record => !record.final_remarks);
@@ -226,12 +228,11 @@ function PdlCellUpdate() {
 
   const fetchCells = async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/cells`);
+      const response = await authFetch(`${API_BASE_URL}/api/cells`);
       if (!response.ok) {
         throw new Error('Failed to fetch cells');
       }
       const result = await response.json();
-      console.log('Fetched cells response:', result); // Debug log
       // Handle both direct array and wrapped response
       const cellsData = result.data || result;
       setCells(Array.isArray(cellsData) ? cellsData : []);
@@ -276,7 +277,7 @@ function PdlCellUpdate() {
     try {
       // Update database in background
       if (userData && userData.id) {
-        const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+        const response = await authFetch(`${API_BASE_URL}/api/update-theme`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -335,7 +336,7 @@ function PdlCellUpdate() {
         .reduce((acc, [key, value]) => ({ ...acc, [key]: value }), {});
       
       const queryParams = new URLSearchParams(filteredParams).toString();
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/search?${queryParams}`);
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/search?${queryParams}`);
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -353,16 +354,11 @@ function PdlCellUpdate() {
   };
 
   const handleUpdateCell = async (record) => {
-    console.log('Selected record full data:', record);
-    console.log('Record recommendation:', record.recommendation);
-    console.log('Record hr_c_tb_conclusion:', record.hr_c_tb_conclusion);
-    
     // Fetch the TB conclusion data to get the recommendation
     try {
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}/tb-conclusion`);
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/${record.id}/tb-conclusion`);
       if (response.ok) {
         const tbConclusion = await response.json();
-        console.log('TB Conclusion data:', tbConclusion);
         // Merge the recommendation into the record
         const enrichedRecord = {
           ...record,
@@ -397,15 +393,8 @@ function PdlCellUpdate() {
     } else if (selectedRecord.hr_c_tb_conclusion?.recommendation) {
       recommendation = selectedRecord.hr_c_tb_conclusion.recommendation.toLowerCase().trim();
     }
-    
-    console.log('PDL Sex:', pdlSex);
-    console.log('PDL Recommendation:', recommendation);
-    console.log('Selected Record:', selectedRecord);
-    console.log('Available cells:', cells);
-    
     // If PDL recommendation is "hospitalized", don't show any cells (overrides sex filtering)
     if (recommendation === 'hospitalized') {
-      console.log('PDL is hospitalized - no cells available');
       return [];
     }
     
@@ -414,7 +403,6 @@ function PdlCellUpdate() {
       return cells.filter(cell => {
         const cellType = cell.type_of_cell ? cell.type_of_cell.toLowerCase().trim() : '';
         const isIsolation = cellType.includes('isolation');
-        console.log('Isolated check - Cell:', cell.cell_no, 'isIsolation:', isIsolation);
         return isIsolation;
       });
     }
@@ -422,23 +410,17 @@ function PdlCellUpdate() {
     // Normal filtering by sex (only when not hospitalized or isolated)
     return cells.filter(cell => {
       const cellType = cell.type_of_cell ? cell.type_of_cell.toLowerCase().trim() : '';
-      
-      console.log('Checking cell:', cell.cell_no, 'Type:', cellType);
-      
       // Filter by sex - match PDL sex with cell type
       if (pdlSex === 'male' || pdlSex === 'm') {
         const isMaleCell = cellType.includes('male') && !cellType.includes('female');
-        console.log('Male check - Cell:', cell.cell_no, 'isMaleCell:', isMaleCell);
         return isMaleCell;
       } else if (pdlSex === 'female' || pdlSex === 'f') {
         const isFemaleCell = cellType.includes('female');
-        console.log('Female check - Cell:', cell.cell_no, 'isFemaleCell:', isFemaleCell);
         return isFemaleCell;
       }
       
       // If sex is not specified, show all non-isolation cells
       const isNotIsolation = !cellType.includes('isolation');
-      console.log('No sex check - Cell:', cell.cell_no, 'isNotIsolation:', isNotIsolation);
       return isNotIsolation;
     });
   };
@@ -451,7 +433,7 @@ function PdlCellUpdate() {
     }
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/${selectedRecord.id}/assign-cell`, {
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/${selectedRecord.id}/assign-cell`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -606,6 +588,7 @@ function PdlCellUpdate() {
                     name="lastName"
                     value={searchData.lastName}
                     onChange={handleInputChange}
+                    onKeyDown={lettersOnly}
                     className={styles.searchInput}
                     placeholder="Enter last name"
                     autoComplete="off"
@@ -627,6 +610,7 @@ function PdlCellUpdate() {
                     name="firstName"
                     value={searchData.firstName}
                     onChange={handleInputChange}
+                    onKeyDown={lettersOnly}
                     className={styles.searchInput}
                     placeholder="Enter first name"
                     autoComplete="off"
@@ -648,6 +632,7 @@ function PdlCellUpdate() {
                     name="middleName"
                     value={searchData.middleName}
                     onChange={handleInputChange}
+                    onKeyDown={lettersOnly}
                     className={styles.searchInput}
                     placeholder="Enter middle name"
                     autoComplete="off"
@@ -669,6 +654,7 @@ function PdlCellUpdate() {
                     name="akaNickname"
                     value={searchData.akaNickname}
                     onChange={handleInputChange}
+                    onKeyDown={lettersOnly}
                     className={styles.searchInput}
                     placeholder="Enter AKA/nickname"
                     autoComplete="off"
@@ -957,7 +943,7 @@ function PdlCellUpdate() {
                       </div>
                       <div className={styles.infoItem}>
                         <span className={styles.infoLabel}>Sex:</span>
-                        <span className={styles.infoValue}>{selectedRecord?.sex || 'N/A'}</span>
+                        <span className={styles.infoValue}>{selectedRecord?.sex === 'M' ? 'Male' : selectedRecord?.sex === 'F' ? 'Female' : selectedRecord?.sex || 'N/A'}</span>
                       </div>
                       <div className={styles.infoItem}>
                         <span className={styles.infoLabel}>Recommendation:</span>

@@ -8,6 +8,7 @@ import pdlSearchStyles from '../css-isolated/su_jo_search_healthrecord.module.cs
 import modalStyles from '../css-isolated/su_jo_modal_healthrecord.module.css';
 import bodyMarkingService from '../services/bodyMarkingService';
 import ChangePasswordModal from './change_pass';
+import authFetch from '../utils/authFetch';
 
 function PdlHealthRecordSearch() {
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ function PdlHealthRecordSearch() {
   const [currentPage, setCurrentPage] = useState(1);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
   const [userData, setUserData] = useState(null);
   const [remarksFilter, setRemarksFilter] = useState('not_archived');
   const [sortColumn, setSortColumn] = useState(null);
@@ -146,7 +148,7 @@ function PdlHealthRecordSearch() {
 
   const getSortTooltip = (column) => {
     if (sortColumn !== column) return 'Sort A to Z';
-    return sortDirection === 'asc' ? 'Sort Z to A' : 'Sort A to Z';
+    return sortDirection === 'asc' ? 'Sort A to Z' : 'Sort Z to A';
   };
 
   const renderSortIndicator = (column) => {
@@ -251,7 +253,7 @@ function PdlHealthRecordSearch() {
       const storedUser = localStorage.getItem('user');
       if (storedUser) {
         const user = JSON.parse(storedUser);
-        const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+        const response = await authFetch(`${API_BASE_URL}/api/update-theme`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -318,7 +320,7 @@ function PdlHealthRecordSearch() {
     const fetchAllRecords = async () => {
       setIsLoading(true);
       try {
-        const response = await fetch(`${API_BASE_URL}/api/hr-info/search?lastName=&firstName=&middleName=&akaNickname=`);
+        const response = await authFetch(`${API_BASE_URL}/api/hr-info/search?lastName=&firstName=&middleName=&akaNickname=`);
         if (!response.ok) throw new Error('Network response was not ok');
         const data = await response.json();
         setSearchResults(data);
@@ -336,7 +338,7 @@ function PdlHealthRecordSearch() {
     setIsLoading(true);
     try {
       const queryParams = new URLSearchParams(searchData).toString();
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/search?${queryParams}`);
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/search?${queryParams}`);
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -354,7 +356,7 @@ function PdlHealthRecordSearch() {
     setShowViewModal(true);
     setIsModalLoading(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -2162,15 +2164,16 @@ function PdlHealthRecordSearch() {
                               background: '#fff',
                               flexShrink: 0
                             }}>
-                              <img 
-                                src="/BJMPRO-CAR.png" 
-                                alt="BJMP Logo" 
-                                style={{ width: '95px', height: '95px', objectFit: 'contain' }}
-                                onError={(e) => {
-                                  e.target.style.display = 'none';
-                                  e.target.parentElement.innerHTML = '<div style="font-size: 10px; text-align: center; font-weight: bold; line-height: 1.2;">BJMP<br/>LOGO</div>';
-                                }}
-                              />
+                              {!logoFailed ? (
+                                <img 
+                                  src="/BJMPRO-CAR.png" 
+                                  alt="BJMP Logo" 
+                                  style={{ width: '95px', height: '95px', objectFit: 'contain' }}
+                                  onError={() => setLogoFailed(true)}
+                                />
+                              ) : (
+                                <div style={{ fontSize: '10px', textAlign: 'center', fontWeight: 'bold', lineHeight: 1.2 }}>BJMP<br/>LOGO</div>
+                              )}
                             </div>
                             
                             {/* Header Text */}

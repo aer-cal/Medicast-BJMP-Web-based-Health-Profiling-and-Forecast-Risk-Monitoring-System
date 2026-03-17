@@ -6,6 +6,7 @@ import styles from '../css-isolated/final_remarks.module.css';
 import ChangePasswordModal from './change_pass';
 import passwordStyles from '../css-isolated/change_pass.module.css';
 import NotificationBell from './notification';
+import authFetch from '../utils/authFetch';
 
 function FinalRemarks() {
   const navigate = useNavigate();
@@ -279,7 +280,7 @@ function FinalRemarks() {
     try {
       // Update database in background
       if (userData && userData.id) {
-        const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+        const response = await authFetch(`${API_BASE_URL}/api/update-theme`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -333,7 +334,7 @@ function FinalRemarks() {
     setIsLoading(true);
     try {
       const queryParams = new URLSearchParams(searchData).toString();
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/search?${queryParams}`);
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/search?${queryParams}`);
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -396,7 +397,7 @@ function FinalRemarks() {
     }
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/${selectedRecord.id}/update-remarks`, {
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/${selectedRecord.id}/update-remarks`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -450,7 +451,7 @@ function FinalRemarks() {
 
   const handleClearRemarks = async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/${selectedRecord.id}/clear-remarks`, {
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/${selectedRecord.id}/clear-remarks`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -468,6 +469,7 @@ function FinalRemarks() {
       setSelectedRecord(null);
       setSelectedRemarks('');
       setShowClearConfirmModal(false);
+      setRemarksFilter('not_archived');
       setSuccessMessage('Final remarks cleared successfully and PDL unarchived.');
       setShowSuccessModal(true);
       
@@ -946,7 +948,7 @@ function FinalRemarks() {
                       </div>
                       <div className={styles.infoItem}>
                         <span className={styles.infoLabel}>Sex:</span>
-                        <span className={styles.infoValue}>{selectedRecord?.sex || 'N/A'}</span>
+                        <span className={styles.infoValue}>{selectedRecord?.sex === 'M' ? 'Male' : selectedRecord?.sex === 'F' ? 'Female' : selectedRecord?.sex || 'N/A'}</span>
                       </div>
                       <div className={styles.infoItem}>
                         <span className={styles.infoLabel}>Civil Status:</span>

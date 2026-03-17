@@ -1,10 +1,5 @@
-import React, { useState } from 'react';
-import ReactDOM from 'react-dom';
-import { useNavigate, useLocation } from 'react-router-dom';
-import API_BASE_URL from '../config';
-import styles from '../css-isolated/filter_pdl.module.css';
-import NotificationBell from './notification';
-import ChangePasswordModal from './change_pass';
+import React, { useState } from 'react';import ReactDOM from 'react-dom';import { useNavigate, useLocation } from 'react-router-dom';import API_BASE_URL from '../config';import styles from '../css-isolated/filter_pdl.module.css';import NotificationBell from './notification';import ChangePasswordModal from './change_pass';
+import authFetch from '../utils/authFetch';
 
 function FilterPdl() {
   // Philippine Criminal Cases
@@ -363,7 +358,7 @@ function FilterPdl() {
     
     if (region) {
       setSelectedRegionCode(region.code);
-      fetch(`https://psgc.gitlab.io/api/regions/${region.code}/provinces/`)
+      authFetch(`https://psgc.gitlab.io/api/regions/${region.code}/provinces/`)
         .then(res => res.json())
         .then(data => {
           setProvinces(data || []);
@@ -388,7 +383,7 @@ function FilterPdl() {
     
     if (province) {
       setSelectedProvinceCode(province.code);
-      fetch(`https://psgc.gitlab.io/api/provinces/${province.code}/cities-municipalities/`)
+      authFetch(`https://psgc.gitlab.io/api/provinces/${province.code}/cities-municipalities/`)
         .then(res => res.json())
         .then(data => setMunicipalities(data || []))
         .catch(err => console.error('Error fetching municipalities:', err));
@@ -446,7 +441,7 @@ function FilterPdl() {
     if (!recValue) return;
     const token = localStorage.getItem('token');
     setIsLoading(true);
-    fetch(`${API_BASE_URL}/api/hr-info/search-by-recommendation?recommendation=${encodeURIComponent(recValue)}`, {
+    authFetch(`${API_BASE_URL}/api/hr-info/search-by-recommendation?recommendation=${encodeURIComponent(recValue)}`, {
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }
     })
       .then(res => res.json())
@@ -469,7 +464,7 @@ function FilterPdl() {
 
   // Fetch regions and countries on component mount
   React.useEffect(() => {
-    fetch('https://psgc.gitlab.io/api/regions/')
+    authFetch('https://psgc.gitlab.io/api/regions/')
       .then(res => res.json())
       .then(data => setRegions(data || []))
       .catch(err => console.error('Error fetching regions:', err));
@@ -508,8 +503,6 @@ function FilterPdl() {
       'Uruguay', 'Uzbekistan', 'Vanuatu', 'Vatican City', 'Venezuela', 'Vietnam',
       'Yemen', 'Zambia', 'Zimbabwe'
     ];
-    
-    console.log('Countries loaded:', allCountries.length, 'countries');
     setCountries(allCountries);
   }, []);
 
@@ -569,7 +562,7 @@ function FilterPdl() {
     try {
       // Update database in background
       if (userData && userData.id) {
-        const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+        const response = await authFetch(`${API_BASE_URL}/api/update-theme`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -744,7 +737,7 @@ function FilterPdl() {
         url = `${API_BASE_URL}/api/hr-info/search-by-health?healthCondition=${encodeURIComponent(searchData.value)}`;
       }
 
-      const response = await fetch(url, {
+      const response = await authFetch(url, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -971,7 +964,7 @@ function FilterPdl() {
                           e.target.style.borderColor = 'rgba(239, 68, 68, 0.4)';
                         }}
                       >
-                        ×
+                        Ã—
                       </button>
                     </div>
                   )}
@@ -1302,7 +1295,7 @@ function FilterPdl() {
                           e.target.style.borderColor = 'rgba(239, 68, 68, 0.4)';
                         }}
                       >
-                        ×
+                        Ã—
                       </button>
                     </div>
                   )}
@@ -1614,7 +1607,7 @@ function FilterPdl() {
                   setModalError('');
                 }}
               >
-                ×
+                Ã—
               </button>
             </div>
             

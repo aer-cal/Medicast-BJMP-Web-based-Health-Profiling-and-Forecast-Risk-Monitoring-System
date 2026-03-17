@@ -5,6 +5,8 @@ import API_BASE_URL from '../config';
 import { FaCalendarAlt } from 'react-icons/fa';
 import styles from '../css-isolated/su_jo_search_consultation.module.css';
 import ChangePasswordModal from './change_pass';
+import authFetch from '../utils/authFetch';
+import { lettersOnly } from '../utils/inputValidation';
 
 function PdlConsultationSearch() {
   const navigate = useNavigate();
@@ -126,7 +128,7 @@ function PdlConsultationSearch() {
     const fetchAllConsultations = async () => {
       setIsLoading(true);
       try {
-        const response = await fetch(`${API_BASE_URL}/api/search-consultations`, {
+        const response = await authFetch(`${API_BASE_URL}/api/search-consultations`, {
           method: 'GET',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         });
@@ -345,7 +347,7 @@ function PdlConsultationSearch() {
       }
 
       // Make API call to search consultations
-      const response = await fetch(`${API_BASE_URL}/api/search-consultations?${searchParams.toString()}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/search-consultations?${searchParams.toString()}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -359,13 +361,9 @@ function PdlConsultationSearch() {
 
       const data = await response.json();
       
-      console.log('Search API Response:', data); // Debug log
-      
       if (data.success) {
         // Transform the data to match our component structure
         const transformedResults = data.consultations.map(consultation => {
-          console.log('Consultation data:', consultation); // Debug each consultation
-          console.log('Account data:', consultation.account); // Debug account relationship
           
           return {
             id: consultation.id,
@@ -388,8 +386,6 @@ function PdlConsultationSearch() {
             nod_md: consultation.nod_md
           };
         });
-        
-        console.log('Transformed results:', transformedResults); // Debug transformed data
         setSearchResults(transformedResults);
       } else {
         console.error('Search failed:', data.message);
@@ -412,60 +408,38 @@ function PdlConsultationSearch() {
     setIsModalLoading(true);
     
     try {
-      console.log('Fetching medications for consultation ID:', record.id);
-      console.log('Full record data:', record);
-      
       // Fetch medications using the correct Laravel API endpoint
-      const medicationsResponse = await fetch(`${API_BASE_URL}/api/medications/consultation/${record.id}`, {
+      const medicationsResponse = await authFetch(`${API_BASE_URL}/api/medications/consultation/${record.id}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
         },
       });
-      
-      console.log('Medications API URL:', `${API_BASE_URL}/api/medications/consultation/${record.id}`);
-
       let medications = [];
       if (medicationsResponse.ok) {
         const medicationsData = await medicationsResponse.json();
-        console.log('Raw medications response:', medicationsData); // Debug log
-        console.log('Response type:', typeof medicationsData); // Debug log
-        console.log('Is array?', Array.isArray(medicationsData)); // Debug log
         
         // Handle different response structures
         if (Array.isArray(medicationsData)) {
           medications = medicationsData;
-          console.log('Using direct array, length:', medications.length);
         } else if (medicationsData.success && medicationsData.data) {
           medications = medicationsData.data;
-          console.log('Using success.data, length:', medications.length);
         } else if (medicationsData.success && medicationsData.medications) {
           medications = medicationsData.medications;
-          console.log('Using success.medications, length:', medications.length);
         } else if (medicationsData.data) {
           medications = medicationsData.data;
-          console.log('Using data property, length:', medications.length);
         } else {
-          console.log('Unknown response structure, trying to use as is');
           medications = medicationsData;
         }
-        
-        console.log('Final medications array:', medications);
-        console.log('Final medications length:', medications ? medications.length : 'undefined');
       } else {
-        console.log('Medications endpoint returned:', medicationsResponse.status);
-        
         // Try to get error details
         try {
-          const errorData = await medicationsResponse.text();
-          console.log('Error response body:', errorData);
+          await medicationsResponse.text();
         } catch (e) {
-          console.log('Could not read error response');
         }
         
         // For now, let's try a direct database approach - add some sample data for testing
-        console.log('Using fallback: checking for existing medications in record');
         if (record.medications) {
           medications = record.medications;
         }
@@ -480,11 +454,6 @@ function PdlConsultationSearch() {
         cell_dorm: record.consultationType !== 'General' ? record.consultationType : record.cell_dorm,
         nod_md: record.doctor !== 'N/A' ? record.doctor : record.nod_md
       };
-      
-      console.log('Complete record with medications:', completeRecord); // Debug log
-      console.log('Account in complete record:', completeRecord.account); // Debug account
-      console.log('Medications in complete record:', completeRecord.medications);
-      console.log('Medications length in complete record:', completeRecord.medications ? completeRecord.medications.length : 'undefined');
       setSelectedRecord(completeRecord);
       
     } catch (error) {
@@ -637,7 +606,7 @@ function PdlConsultationSearch() {
         try {
           const userData = JSON.parse(storedUser);
           if (userData && userData.id) {
-            const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+            const response = await authFetch(`${API_BASE_URL}/api/update-theme`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -779,7 +748,7 @@ function PdlConsultationSearch() {
                   setModalError('');
                 }}
               >
-                ×
+                Ã—
               </button>
             </div>
             
@@ -1258,6 +1227,7 @@ function PdlConsultationSearch() {
                     name="lastName"
                     value={searchData.lastName}
                     onChange={handleInputChange}
+                    onKeyDown={lettersOnly}
                     className={styles.searchInput}
                     placeholder="Enter last name"
                   />
@@ -1278,6 +1248,7 @@ function PdlConsultationSearch() {
                     name="firstName"
                     value={searchData.firstName}
                     onChange={handleInputChange}
+                    onKeyDown={lettersOnly}
                     className={styles.searchInput}
                     placeholder="Enter first name"
                   />
@@ -1298,6 +1269,7 @@ function PdlConsultationSearch() {
                     name="middleName"
                     value={searchData.middleName}
                     onChange={handleInputChange}
+                    onKeyDown={lettersOnly}
                     className={styles.searchInput}
                     placeholder="Enter middle name"
                   />
@@ -1318,6 +1290,7 @@ function PdlConsultationSearch() {
                     name="akaNickname"
                     value={searchData.akaNickname}
                     onChange={handleInputChange}
+                    onKeyDown={lettersOnly}
                     className={styles.searchInput}
                     placeholder="Enter nickname or alias"
                   />

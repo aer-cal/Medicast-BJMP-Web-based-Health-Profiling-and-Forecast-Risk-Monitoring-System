@@ -1,8 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import API_BASE_URL from '../config';
-import styles from '../css-isolated/jo_pdl_cell.module.css';
-import ChangePasswordModal from './change_pass';
+import React, { useState } from 'react';import { useNavigate, useLocation } from 'react-router-dom';import API_BASE_URL from '../config';import styles from '../css-isolated/jo_pdl_cell.module.css';import ChangePasswordModal from './change_pass';
+import authFetch from '../utils/authFetch';
 
 function PdlCellUpdate() {
   const navigate = useNavigate();
@@ -196,7 +193,7 @@ function PdlCellUpdate() {
     const fetchUnassigned = async () => {
       setIsLoading(true);
       try {
-        const response = await fetch(`${API_BASE_URL}/api/hr-info/search?cellId=unassigned`);
+        const response = await authFetch(`${API_BASE_URL}/api/hr-info/search?cellId=unassigned`);
         if (!response.ok) throw new Error('Network response was not ok');
         const data = await response.json();
         const nonArchivedData = data.filter(record => !record.final_remarks);
@@ -213,12 +210,11 @@ function PdlCellUpdate() {
 
   const fetchCells = async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/cells`);
+      const response = await authFetch(`${API_BASE_URL}/api/cells`);
       if (!response.ok) {
         throw new Error('Failed to fetch cells');
       }
       const result = await response.json();
-      console.log('Fetched cells response:', result); // Debug log
       // Handle both direct array and wrapped response
       const cellsData = result.data || result;
       setCells(Array.isArray(cellsData) ? cellsData : []);
@@ -248,7 +244,7 @@ function PdlCellUpdate() {
     try {
       // Update database in background
       if (userData && userData.id) {
-        await fetch(`${API_BASE_URL}/api/update-theme`, {
+        await authFetch(`${API_BASE_URL}/api/update-theme`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -343,7 +339,7 @@ function PdlCellUpdate() {
         .reduce((acc, [key, value]) => ({ ...acc, [key]: value }), {});
       
       const queryParams = new URLSearchParams(filteredParams).toString();
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/search?${queryParams}`);
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/search?${queryParams}`);
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }

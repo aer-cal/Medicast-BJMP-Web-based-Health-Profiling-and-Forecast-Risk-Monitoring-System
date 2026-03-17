@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { numbersOnly } from '../utils/inputValidation';
 // ...existing code...
 import styles from '../css-isolated/hr_psychiatric_history.module.css';
 
@@ -404,6 +405,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex
                       name="gravida"
                       value={formData.gravida}
                       onChange={handleInputChange}
+                      onKeyDown={numbersOnly}
                       className={styles.formInput}
                       placeholder="Gravida"
                       disabled={isObGyneDisabled || formData.obGyneApplicable !== 'Yes'}
@@ -417,6 +419,7 @@ function PsychiatricHistory({ values, onChange, onSubmit, isDarkMode = true, sex
                       name="parity"
                       value={formData.parity}
                       onChange={handleInputChange}
+                      onKeyDown={numbersOnly}
                       className={styles.formInput}
                       placeholder="Parity"
                       disabled={isObGyneDisabled || formData.obGyneApplicable !== 'Yes'}

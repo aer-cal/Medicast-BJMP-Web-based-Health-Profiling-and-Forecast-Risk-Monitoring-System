@@ -12,6 +12,7 @@ import bodyMarkingService from '../services/bodyMarkingService';
 import NotificationBell from './notification';
 import ChangePasswordModal from './change_pass';
 import styles from '../css-isolated/hr_wizard.module.css';
+import authFetch from '../utils/authFetch';
 
 const formSteps = [
   { key: 'basic', label: 'PDL Information', component: PDLHealthRecord },
@@ -76,7 +77,7 @@ function HRWizard() {
       localStorage.setItem('theme', pendingTheme ? 'dark' : 'light');
       
       if (userData && userData.id) {
-        const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+        const response = await authFetch(`${API_BASE_URL}/api/update-theme`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -204,8 +205,6 @@ function HRWizard() {
           const parsedData = JSON.parse(savedFormState);
           
           // Log to debug
-          console.log('Checking saved form data:', parsedData);
-          
           // Default values to ignore when checking for meaningful data
           const defaultValues = {
             'name_of_jail': 'BJMP CAR Regional Office (Baguio City)',
@@ -260,15 +259,11 @@ function HRWizard() {
             if (typeof section === 'object' && section !== null) {
               const result = hasMeaningfulData(section);
               if (result) {
-                console.log(`Found meaningful data in section: ${sectionKey}`, section);
               }
               return result;
             }
             return false;
           });
-          
-          console.log('Has meaningful data:', hasData);
-          
           if (hasData) {
             // Show notification that data was restored
             setTimeout(() => {
@@ -368,8 +363,8 @@ function HRWizard() {
         region: data.pob_region || (data.place_of_birth ? data.place_of_birth.split(', ')[2] || '' : ''),
         country: data.pob_country || (data.place_of_birth ? data.place_of_birth.split(', ')[3] || '' : ''),
         
-        // Commitment Information
-        dateOfCommitment: data.date_of_commitment || '',
+        // Commitment Information - clear date in copy mode (new commitment)
+        dateOfCommitment: isCopyMode ? '' : (data.date_of_commitment || ''),
         nameOfJail: data.name_of_jail || '',
         originLockup: data.origin_lock_up || '',
         philHealthNo: data.philhealth_no || '',
@@ -602,21 +597,27 @@ function HRWizard() {
       } catch (error) {
         console.error('Error saving form state to localStorage:', error);
         if (error.name === 'QuotaExceededError' || error.message.includes('quota')) {
-          // Remove photo data to reduce size and show error
+          // Deep copy basic to avoid mutating React state
           const stateWithoutPhoto = { ...formState };
           if (stateWithoutPhoto.basic) {
+            stateWithoutPhoto.basic = { ...stateWithoutPhoto.basic };
             delete stateWithoutPhoto.basic.photoUrl;
             delete stateWithoutPhoto.basic.photo_of_pdl;
             delete stateWithoutPhoto.basic.photoFile;
           }
+          let retrySaved = false;
           try {
             // Try saving without photo
             localStorage.setItem('hr-form-state', JSON.stringify(stateWithoutPhoto));
+            retrySaved = true;
           } catch (retryError) {
-            console.error('Still failed after removing photo:', retryError);
+            // Total failure — nothing saved
           }
           
-          setErrorMessage('Storage quota exceeded. The uploaded image is too large for browser storage. Your other form data has been saved, but you may need to upload a smaller image (recommended: under 500KB) or clear browser storage.');
+          setErrorMessage(retrySaved
+            ? 'Storage quota exceeded. Your form data has been saved without the photo. Please upload a smaller image (recommended: under 500KB).'
+            : 'Storage quota exceeded and form data could not be saved. Please clear browser storage or reduce image size before continuing.'
+          );
           setShowErrorModal(true);
         }
       }
@@ -1712,7 +1713,7 @@ function HRWizard() {
           hrInfoData.cell_id = null;
         }
         
-        const hrInfoRes = await fetch(`${API_BASE_URL}/api/hr-info/${initialData.id}`, {
+        const hrInfoRes = await authFetch(`${API_BASE_URL}/api/hr-info/${initialData.id}`, {
           method: 'PUT',
           headers: { 
             'Content-Type': 'application/json',
@@ -1735,7 +1736,7 @@ function HRWizard() {
         const hrInfoData = mapHrInfoFields(formState.basic);
         hrInfoData.nurse_created = nurseId; // Track who created the record
         
-        const hrInfoRes = await fetch(`${API_BASE_URL}/api/hr-info`, {
+        const hrInfoRes = await authFetch(`${API_BASE_URL}/api/hr-info`, {
           method: 'POST',
           headers: { 
             'Content-Type': 'application/json',
@@ -1764,7 +1765,7 @@ function HRWizard() {
         
         const method = recordId ? 'PUT' : 'POST';
         
-        const response = await fetch(url, {
+        const response = await authFetch(url, {
           method: method,
           headers: { 
             'Content-Type': 'application/json',
@@ -1793,7 +1794,7 @@ function HRWizard() {
         // 2b. Submit present health conditions to separate table
         const conditions = formState.assessment.presentHealthConditions || [];
         if (conditions.length > 0) {
-          await fetch(`${API_BASE_URL}/api/hr-present-health-condition/bulk`, {
+          await authFetch(`${API_BASE_URL}/api/hr-present-health-condition/bulk`, {
             method: 'POST',
             headers: { 
               'Content-Type': 'application/json',
@@ -1805,7 +1806,7 @@ function HRWizard() {
           });
         } else if (isEditMode) {
           // If editing and no conditions selected, clear them
-          await fetch(`${API_BASE_URL}/api/hr-present-health-condition/hr-info/${hr_info_id}`, {
+          await authFetch(`${API_BASE_URL}/api/hr-present-health-condition/hr-info/${hr_info_id}`, {
             method: 'DELETE',
             headers: { 
               'Accept': 'application/json',
@@ -1858,17 +1859,13 @@ function HRWizard() {
         // 8. Submit/Update Body Markings
         if (formState.tb_conclusion.bodyMarks) {
           try {
-            console.log('Saving body markings:', formState.tb_conclusion.bodyMarks);
-            console.log('HR Info ID:', hr_info_id);
             await bodyMarkingService.saveBulk(hr_info_id, formState.tb_conclusion.bodyMarks);
-            console.log('Body markings saved successfully');
           } catch (error) {
             console.error('Error saving body markings:', error);
             console.error('Error details:', error.message);
             // Don't fail the entire submission if body markings fail
           }
         } else {
-          console.log('No body markings to save');
         }
       }
 
@@ -2163,16 +2160,6 @@ function HRWizard() {
               ? calculateSectionCompletion(currentKey, formState[currentKey])
               : 0;
             
-            // Debug logging (remove in production)
-            if (process.env.NODE_ENV === 'development') {
-              console.log('Progress Debug:', {
-                currentStep: step + 1,
-                currentKey,
-                currentStepCompletion,
-                overallProgress,
-                formState: formState[currentKey]
-              });
-            }
             
             return (
               <div className={styles.progressBarContainer}>
@@ -2221,7 +2208,7 @@ function HRWizard() {
                         isCurrentStep ? styles.stepCurrent : styles.stepPending
                       }`}
                     >
-                      {isCompletedStep ? '✓' : isIncompleteStep ? '!' : index + 1}
+                      {isCompletedStep || isIncompleteStep ? '' : index + 1}
                     </div>
                     <span className={`${styles.stepLabel} ${
                       index === step ? styles.stepActive : ''

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/sa_adduser.module.css';
+import authFetch from '../utils/authFetch';
+import { lettersOnly } from '../utils/inputValidation';
 
 function SaAdduser({ isDarkMode, onSuccess, onError }) {
   const [formData, setFormData] = useState({
@@ -75,11 +77,8 @@ function SaAdduser({ isDarkMode, onSuccess, onError }) {
       user_type: formData.role,
       email: formData.email
     };
-
-    console.log('Sending user data to API:', payload);
-
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -88,8 +87,6 @@ function SaAdduser({ isDarkMode, onSuccess, onError }) {
       });
 
       const data = await response.json();
-      console.log('API Response:', data);
-
       if (response.ok && data.success) {
         // Reset form on success
         setFormData({
@@ -182,6 +179,7 @@ function SaAdduser({ isDarkMode, onSuccess, onError }) {
                   name="firstName"
                   value={formData.firstName}
                   onChange={handleInputChange}
+                  onKeyDown={lettersOnly}
                   className={`${styles.formInput} ${errors.firstName ? styles.error : ''}`}
                   placeholder="Enter first name"
                 />
@@ -200,6 +198,7 @@ function SaAdduser({ isDarkMode, onSuccess, onError }) {
                   name="middleName"
                   value={formData.middleName}
                   onChange={handleInputChange}
+                  onKeyDown={lettersOnly}
                   className={styles.formInput}
                   placeholder="Enter middle name"
                 />
@@ -217,6 +216,7 @@ function SaAdduser({ isDarkMode, onSuccess, onError }) {
                   name="lastName"
                   value={formData.lastName}
                   onChange={handleInputChange}
+                  onKeyDown={lettersOnly}
                   className={`${styles.formInput} ${errors.lastName ? styles.error : ''}`}
                   placeholder="Enter last name"
                 />

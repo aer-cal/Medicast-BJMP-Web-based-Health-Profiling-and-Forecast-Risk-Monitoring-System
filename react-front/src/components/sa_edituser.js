@@ -1,7 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import ReactDOM from 'react-dom';
-import API_BASE_URL from '../config';
-import styles from '../css-isolated/sa_edituser.module.css';
+import React, { useState, useEffect } from 'react';import ReactDOM from 'react-dom';import API_BASE_URL from '../config';import styles from '../css-isolated/sa_edituser.module.css';
+import authFetch from '../utils/authFetch';
 
 function SaResetUserPassword({ isDarkMode }) {
   const [users, setUsers] = useState([]);
@@ -37,7 +35,7 @@ function SaResetUserPassword({ isDarkMode }) {
   const fetchUsers = async () => {
     setIsLoading(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/api/users`, {
+      const response = await authFetch(`${API_BASE_URL}/api/users`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -143,7 +141,7 @@ function SaResetUserPassword({ isDarkMode }) {
     }
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/users/${userId}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/users/${userId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -215,7 +213,7 @@ function SaResetUserPassword({ isDarkMode }) {
     setErrors({});
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/users/${userId}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/users/${userId}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -262,7 +260,7 @@ function SaResetUserPassword({ isDarkMode }) {
     setShowDisableConfirmModal(false);
     setIsTogglingDisable(prev => ({ ...prev, [id]: true }));
     try {
-      const response = await fetch(`${API_BASE_URL}/api/users/${id}/toggle-disable`, {
+      const response = await authFetch(`${API_BASE_URL}/api/users/${id}/toggle-disable`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' }
       });

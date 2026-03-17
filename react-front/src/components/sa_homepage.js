@@ -1,14 +1,5 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
-import { useNavigate } from 'react-router-dom';
-import styles from '../css-isolated/sa_homepage.module.css';
-import API_BASE_URL from '../config';
-import SaAdduser from './sa_adduser';
-import SaResetUserPassword from './sa_edituser'; // Updated import path
-import SaAddCell from './sa_add_cell';
-import SaEditCell from './sa_edit_cell';
-import SaAuditLogin from './sa_auditlogin';
-import ChangePasswordModal from './change_pass';
+import React from 'react';import ReactDOM from 'react-dom';import { useNavigate } from 'react-router-dom';import styles from '../css-isolated/sa_homepage.module.css';import API_BASE_URL from '../config';import SaAdduser from './sa_adduser';import SaResetUserPassword from './sa_edituser'; // Updated import pathimport SaAddCell from './sa_add_cell';import SaEditCell from './sa_edit_cell';import SaAuditLogin from './sa_auditlogin';import ChangePasswordModal from './change_pass';
+import authFetch from '../utils/authFetch';
 
 function SaHomepage() {
   const navigate = useNavigate();
@@ -86,7 +77,7 @@ function SaHomepage() {
         try {
           const userData = JSON.parse(storedUser);
           if (userData && userData.id) {
-            const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+            const response = await authFetch(`${API_BASE_URL}/api/update-theme`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',

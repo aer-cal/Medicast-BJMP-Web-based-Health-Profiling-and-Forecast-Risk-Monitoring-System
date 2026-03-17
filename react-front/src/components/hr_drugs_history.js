@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { numbersOnly } from '../utils/inputValidation';
 import styles from '../css-isolated/hr_drugs_history.module.css';
 
 
@@ -180,9 +181,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false, activeSection
                     />
                   </div>
                   <div className={styles.formGroup}>
-                    <div className={styles.volumeHint}>
-                      (bottle, glass, shots, etc.)
-                    </div>
+                    
                   </div>
                 </div>
               </div>
@@ -245,6 +244,7 @@ function DrugsHistory({ values = {}, onChange, isDarkMode = false, activeSection
                       name="cigarettesPerDay"
                       value={formData.cigarettesPerDay}
                       onChange={handleInputChange}
+                      onKeyDown={numbersOnly}
                       className={styles.formInput}
                       placeholder="e.g., 10"
                       disabled={!['Current smoker','Passive smoker','Stopped > a year','Stopped < a year'].includes(formData.smokingStatus)}

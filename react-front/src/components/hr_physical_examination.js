@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { numbersWithSlash } from '../utils/inputValidation';
 import styles from '../css-isolated/hr_physical_examination.module.css';
 
 // Suppress ResizeObserver errors
@@ -150,6 +151,7 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false, active
                       name="bp" 
                       value={vitals.bp} 
                       onChange={handleVitalsChange} 
+                      onKeyDown={numbersWithSlash}
                       className={styles.formInput} 
                       placeholder="120/80"
                       pattern="\d+/\d+"

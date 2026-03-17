@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
-import API_BASE_URL from '../config';
-import styles from '../css-isolated/sa_add_cell.module.css';
+import React, { useState } from 'react';import API_BASE_URL from '../config';import styles from '../css-isolated/sa_add_cell.module.css';
+import authFetch from '../utils/authFetch';
 
 function SaAddCell({ isDarkMode, onSuccess, onError }) {
   const [formData, setFormData] = useState({
@@ -62,7 +61,7 @@ function SaAddCell({ isDarkMode, onSuccess, onError }) {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/cells`, {
+      const response = await authFetch(`${API_BASE_URL}/api/cells`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -98,9 +97,6 @@ function SaAddCell({ isDarkMode, onSuccess, onError }) {
         }
         throw new Error(data.message || 'Failed to add cell');
       }
-
-      console.log('Cell added successfully:', data);
-
       // Show success modal via callback with cell number
       if (onSuccess) {
         onSuccess(`Cell ${formData.cellNo} added successfully!`);

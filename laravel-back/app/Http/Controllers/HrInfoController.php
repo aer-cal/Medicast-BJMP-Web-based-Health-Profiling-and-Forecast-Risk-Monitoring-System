@@ -91,7 +91,7 @@ class HrInfoController extends Controller
                 'first_name' => 'nullable|string',
                 'middle_name' => 'nullable|string',
                 'alias_nickname' => 'nullable|string',
-                'photo_of_pdl' => 'nullable|string',
+                'photo_of_pdl' => 'nullable|string|max:5242880',
                 'sex' => 'required|string',
                 'civil_status' => 'nullable|string',
                 'educ_attainment' => 'nullable|string',
@@ -121,7 +121,7 @@ class HrInfoController extends Controller
             
             // Handle image upload
             if (isset($validatedData['photo_of_pdl'])) {
-                if (preg_match('/^data:image\/(\w+);base64,/', $validatedData['photo_of_pdl'])) {
+                if (preg_match('/^data:image\/(jpeg|jpg|png|gif|webp);base64,/', $validatedData['photo_of_pdl'], $matches)) {
                     try {
                         // Extract the base64 data
                         $imageData = substr($validatedData['photo_of_pdl'], strpos($validatedData['photo_of_pdl'], ',') + 1);
@@ -130,9 +130,21 @@ class HrInfoController extends Controller
                         if ($imageData === false) {
                             throw new \Exception('Failed to decode base64 image data');
                         }
+
+                        // Verify the decoded data is actually a valid image
+                        $imageInfo = @getimagesizefromstring($imageData);
+                        if ($imageInfo === false) {
+                            throw new \Exception('Uploaded data is not a valid image');
+                        }
+
+                        // Check decoded file size (max 5MB)
+                        if (strlen($imageData) > 5 * 1024 * 1024) {
+                            throw new \Exception('Image file size exceeds 5MB limit');
+                        }
                         
-                        // Generate unique filename
-                        $filename = 'pdl_' . time() . '_' . uniqid() . '.png';
+                        // Generate unique filename with correct extension
+                        $ext = $matches[1] === 'jpeg' ? 'jpg' : $matches[1];
+                        $filename = 'pdl_' . time() . '_' . uniqid() . '.' . $ext;
                         
                         // Store the file
                         if (!Storage::disk('public')->put('pdl_photos/' . $filename, $imageData)) {
@@ -203,7 +215,7 @@ class HrInfoController extends Controller
                 'first_name' => 'nullable|string',
                 'middle_name' => 'nullable|string',
                 'alias_nickname' => 'nullable|string',
-                'photo_of_pdl' => 'nullable|string',
+                'photo_of_pdl' => 'nullable|string|max:5242880',
                 'sex' => 'nullable|string',
                 'civil_status' => 'nullable|string',
                 'educ_attainment' => 'nullable|string',
@@ -231,7 +243,7 @@ class HrInfoController extends Controller
             $oldPhotoToDelete = null; // Track old photo for deletion AFTER successful DB update
             if (isset($validatedData['photo_of_pdl'])) {
                 // If it's a base64 image, process it
-                if (preg_match('/^data:image\/(\w+);base64,/', $validatedData['photo_of_pdl'])) {
+                if (preg_match('/^data:image\/(jpeg|jpg|png|gif|webp);base64,/', $validatedData['photo_of_pdl'], $matches)) {
                     try {
                         // Extract the base64 data
                         $imageData = substr($validatedData['photo_of_pdl'], strpos($validatedData['photo_of_pdl'], ',') + 1);
@@ -240,9 +252,21 @@ class HrInfoController extends Controller
                         if ($imageData === false) {
                             throw new \Exception('Failed to decode base64 image data');
                         }
+
+                        // Verify the decoded data is actually a valid image
+                        $imageInfo = @getimagesizefromstring($imageData);
+                        if ($imageInfo === false) {
+                            throw new \Exception('Uploaded data is not a valid image');
+                        }
+
+                        // Check decoded file size (max 5MB)
+                        if (strlen($imageData) > 5 * 1024 * 1024) {
+                            throw new \Exception('Image file size exceeds 5MB limit');
+                        }
                         
-                        // Generate unique filename
-                        $filename = 'pdl_' . time() . '_' . uniqid() . '.png';
+                        // Generate unique filename with correct extension
+                        $ext = $matches[1] === 'jpeg' ? 'jpg' : $matches[1];
+                        $filename = 'pdl_' . time() . '_' . uniqid() . '.' . $ext;
                         
                         // Store the new file first (before deleting old)
                         if (!Storage::disk('public')->put('pdl_photos/' . $filename, $imageData)) {

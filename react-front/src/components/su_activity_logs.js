@@ -1,9 +1,5 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
-import { useNavigate } from 'react-router-dom';
-import API_BASE_URL from '../config';
-import styles from '../css-isolated/su_activity_logs.module.css';
-import ChangePasswordModal from './change_pass';
+import React from 'react';import ReactDOM from 'react-dom';import { useNavigate } from 'react-router-dom';import API_BASE_URL from '../config';import styles from '../css-isolated/su_activity_logs.module.css';import ChangePasswordModal from './change_pass';
+import authFetch from '../utils/authFetch';
 
 function SuActivityLogs() {
   const navigate = useNavigate();
@@ -95,19 +91,19 @@ function SuActivityLogs() {
         setLoading(true);
         // Fetch health consult, health record, and final remarks activities
         const [consultResponse, recordResponse, remarksResponse] = await Promise.all([
-          fetch(`${API_BASE_URL}/api/health-consult`, {
+          authFetch(`${API_BASE_URL}/api/health-consult`, {
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json'
             }
           }),
-          fetch(`${API_BASE_URL}/api/hr-info`, {
+          authFetch(`${API_BASE_URL}/api/hr-info`, {
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json'
             }
           }),
-          fetch(`${API_BASE_URL}/api/hr-final-remarks/logs`, {
+          authFetch(`${API_BASE_URL}/api/hr-final-remarks/logs`, {
             headers: {
               'Content-Type': 'application/json',
               'Accept': 'application/json'
@@ -129,11 +125,6 @@ function SuActivityLogs() {
         const consultData = await consultResponse.json();
         const recordData = await recordResponse.json();
         const remarksData = await remarksResponse.json();
-
-        console.log('Consult data:', consultData);
-        console.log('Record data:', recordData);
-        console.log('Remarks data:', remarksData);
-
         // Combine and format activity logs
         const logs = [];
 
@@ -415,7 +406,7 @@ function SuActivityLogs() {
         try {
           const userData = JSON.parse(storedUser);
           if (userData && userData.id) {
-            await fetch(`${process.env.REACT_APP_API_BASE_URL || 'https://api.bjmpmedicast.com'}/api/update-theme`, {
+            await authFetch(`${process.env.REACT_APP_API_BASE_URL || 'https://api.bjmpmedicast.com'}/api/update-theme`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',

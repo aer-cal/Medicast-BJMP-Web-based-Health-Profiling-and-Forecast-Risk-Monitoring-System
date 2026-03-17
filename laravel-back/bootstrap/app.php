@@ -13,8 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // ✅ Append built-in CORS middleware
-        $middleware->append(\Illuminate\Http\Middleware\HandleCors::class);
+        // ✅ CORS must run first to handle OPTIONS preflight before any other middleware
+        $middleware->prepend(\Illuminate\Http\Middleware\HandleCors::class);
         // ✅ Security headers middleware (fixes ZAP alerts)
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
     })

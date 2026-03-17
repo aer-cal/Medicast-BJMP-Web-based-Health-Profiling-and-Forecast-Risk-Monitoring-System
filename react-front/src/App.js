@@ -28,7 +28,7 @@ import JoSearchPdl from './components/jo_search_pdl';
 import FilterPdl from './components/filter_pdl'; // Filter PDL by Health Condition
 import NotificationBell from './components/notification'; // Notification Bell
 import ChangePasswordModal from './components/change_pass'; // Change Password Modal
-
+import authFetch from './utils/authFetch';
 function FrontPage() {
   const navigate = useNavigate();
   const [currentTime, setCurrentTime] = React.useState(new Date());
@@ -101,7 +101,6 @@ function FrontPage() {
         const genderData = await analyticsService.getGenderDistribution();
         
         // Set initial data
-        console.log('Dashboard data loaded:', dashboardData);
         setAnalyticsData(prev => ({
           ...prev,
           kpis: dashboardData.kpis,
@@ -158,7 +157,6 @@ function FrontPage() {
 
           try {
             const cellDistribution = await analyticsService.getCellDistribution();
-            console.log('Cell Distribution Data:', cellDistribution);
             setAnalyticsData(prev => ({ ...prev, cellDistribution }));
           } catch (error) {
             console.warn('Failed to load cell distribution:', error);
@@ -187,7 +185,11 @@ function FrontPage() {
     setShowLogoutModal(true);
   };
 
-  const confirmLogout = () => {
+  const confirmLogout = async () => {
+    // Revoke token on backend
+    try {
+      await authFetch(`${API_BASE_URL}/api/auth/logout`, { method: 'POST' });
+    } catch (e) { /* ignore - clearing token locally anyway */ }
     // Clear all stored authentication data
     localStorage.removeItem('user');
     localStorage.clear();
@@ -219,7 +221,7 @@ function FrontPage() {
     try {
       // Update database in background
       if (userData && userData.id) {
-        const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+        const response = await authFetch(`${API_BASE_URL}/api/update-theme`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -268,25 +270,11 @@ function FrontPage() {
   // Test function for debugging - accessible from browser console
   React.useEffect(() => {
     window.testAnalyticsAPI = async () => {
-      console.log('Testing Analytics API endpoints...');
       try {
-        console.log('Testing KPIs...');
-        const kpis = await analyticsService.getKpis();
-        console.log('KPIs result:', kpis);
-        
-        console.log('Testing Health Records Count...');
-        const healthRecords = await analyticsService.getHealthRecordsCount();
-        console.log('Health Records result:', healthRecords);
-        
-        console.log('Testing Daily Consultation Count...');
-        const consultations = await analyticsService.getDailyConsultationCount();
-        console.log('Daily Consultation result:', consultations);
-        
-        console.log('Testing General Dormitory Count...');
-        const dormitory = await analyticsService.getGeneralDormitoryCount();
-        console.log('Dormitory result:', dormitory);
-        
-        console.log('Current analytics data:', analyticsData);
+        await analyticsService.getKpis();
+        await analyticsService.getHealthRecordsCount();
+        await analyticsService.getDailyConsultationCount();
+        await analyticsService.getGeneralDormitoryCount();
       } catch (error) {
         console.error('API test failed:', error);
       }
@@ -989,14 +977,6 @@ function CellDistributionCard({ cellData }) {
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = startIndex + ITEMS_PER_PAGE;
   const currentCells = isOnSummaryPage ? [] : allCells.slice(startIndex, endIndex);
-
-  console.log('Cell Distribution Debug:', {
-    totalCells: allCells.length,
-    totalPages,
-    currentPage,
-    isOnSummaryPage,
-    showPagination: totalPages > 1
-  });
 
   const handlePrevPage = () => {
     setCurrentPage(prev => Math.max(0, prev - 1));

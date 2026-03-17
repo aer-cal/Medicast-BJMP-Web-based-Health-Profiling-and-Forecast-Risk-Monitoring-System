@@ -1,7 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import ReactDOM from 'react-dom';
-import API_BASE_URL from '../config';
-import styles from '../css-isolated/sa_edit_cell.module.css';
+import React, { useState, useEffect } from 'react';import ReactDOM from 'react-dom';import API_BASE_URL from '../config';import styles from '../css-isolated/sa_edit_cell.module.css';
+import authFetch from '../utils/authFetch';
 
 function SaEditCell({ isDarkMode }) {
   const [cells, setCells] = useState([]);
@@ -29,7 +27,7 @@ function SaEditCell({ isDarkMode }) {
   const fetchCells = async () => {
     setIsLoading(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/api/cells`, {
+      const response = await authFetch(`${API_BASE_URL}/api/cells`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -115,7 +113,7 @@ function SaEditCell({ isDarkMode }) {
     }
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/cells/${cellId}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/cells/${cellId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -172,7 +170,7 @@ function SaEditCell({ isDarkMode }) {
     setShowConfirmModal(false);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/cells/${cellId}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/cells/${cellId}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',

@@ -1,7 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
-import API_BASE_URL from '../config';
-import styles from '../css-isolated/notification.module.css';
+import React, { useState, useEffect, useRef } from 'react';import { useNavigate } from 'react-router-dom';import API_BASE_URL from '../config';import styles from '../css-isolated/notification.module.css';
+import authFetch from '../utils/authFetch';
 
 function NotificationBell() {
   const navigate = useNavigate();
@@ -21,7 +19,7 @@ function NotificationBell() {
   const fetchNotifications = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${API_BASE_URL}/api/followup-consult-upcoming`);
+      const response = await authFetch(`${API_BASE_URL}/api/followup-consult-upcoming`);
       if (!response.ok) throw new Error('Failed to fetch');
       const data = await response.json();
       setNotifications(data);

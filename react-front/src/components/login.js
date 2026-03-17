@@ -2,6 +2,20 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/login.module.css';
+import authFetch from '../utils/authFetch';
+
+function getPasswordStrength(password) {
+  if (!password) return { level: 0, label: '', color: '' };
+  let score = 0;
+  if (password.length >= 8) score++;
+  if (/[A-Z]/.test(password)) score++;
+  if (/[0-9]/.test(password)) score++;
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+  if (score <= 1) return { level: 1, label: 'Weak', color: '#ef4444' };
+  if (score === 2) return { level: 2, label: 'Fair', color: '#f97316' };
+  if (score === 3) return { level: 3, label: 'Good', color: '#eab308' };
+  return { level: 4, label: 'Strong', color: '#22c55e' };
+}
 
 function Login() {
   const navigate = useNavigate();
@@ -89,7 +103,7 @@ function Login() {
     setIsLoading(true);
     
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/send-otp`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/send-otp`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -180,7 +194,7 @@ function Login() {
     setIsVerifying(true);
     
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/verify-otp`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/verify-otp`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -199,6 +213,7 @@ function Login() {
         // Store user data
         if (data.data) {
           localStorage.setItem('user', JSON.stringify(data.data));
+          localStorage.setItem('token', data.data.token);
           
           // Transfer login theme to main theme
           const loginTheme = localStorage.getItem('loginTheme');
@@ -207,7 +222,7 @@ function Login() {
           
           // Update theme in database
           try {
-            await fetch(`${API_BASE_URL}/api/update-theme`, {
+            await authFetch(`${API_BASE_URL}/api/update-theme`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -250,7 +265,7 @@ function Login() {
     setIsLoading(true);
     
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/send-otp`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/send-otp`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -311,7 +326,7 @@ function Login() {
     setForgotPasswordError('');
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/forgot-password`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/forgot-password`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -352,7 +367,7 @@ function Login() {
     setIsVerifying(true);
     
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/verify-reset-otp`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/verify-reset-otp`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -391,6 +406,11 @@ function Login() {
       newErrors.newPassword = 'New password is required';
     } else if (resetPasswordData.newPassword.length < 8) {
       newErrors.newPassword = 'Password must be at least 8 characters';
+    } else {
+      const strength = getPasswordStrength(resetPasswordData.newPassword);
+      if (strength.level < 3) {
+        newErrors.newPassword = 'Password is too weak. Use uppercase letters, numbers, and special characters.';
+      }
     }
 
     if (!resetPasswordData.confirmPassword) {
@@ -408,7 +428,7 @@ function Login() {
     setIsResetting(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/reset-password`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/reset-password`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -455,7 +475,7 @@ function Login() {
     setIsSendingOtp(true);
     
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/forgot-password`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/forgot-password`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

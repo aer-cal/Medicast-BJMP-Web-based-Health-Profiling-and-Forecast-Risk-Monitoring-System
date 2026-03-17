@@ -2655,13 +2655,13 @@
   position: relative;
 }
 
-.progressStep:nth-child(1) .stepCircle.stepCompleted::before,
-.progressStep:nth-child(2) .stepCircle.stepCompleted::before,
-.progressStep:nth-child(3) .stepCircle.stepCompleted::before,
-.progressStep:nth-child(4) .stepCircle.stepCompleted::before,
-.progressStep:nth-child(5) .stepCircle.stepCompleted::before,
-.progressStep:nth-child(6) .stepCircle.stepCompleted::before,
-.progressStep:nth-child(7) .stepCircle.stepCompleted::before {
+.progressStep:nth-child(1) .stepCircle.stepCompleted::after,
+.progressStep:nth-child(2) .stepCircle.stepCompleted::after,
+.progressStep:nth-child(3) .stepCircle.stepCompleted::after,
+.progressStep:nth-child(4) .stepCircle.stepCompleted::after,
+.progressStep:nth-child(5) .stepCircle.stepCompleted::after,
+.progressStep:nth-child(6) .stepCircle.stepCompleted::after,
+.progressStep:nth-child(7) .stepCircle.stepCompleted::after {
   content: '';
   position: absolute;
   top: -4px;

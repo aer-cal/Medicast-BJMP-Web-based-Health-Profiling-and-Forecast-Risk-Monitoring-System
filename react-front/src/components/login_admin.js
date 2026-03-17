@@ -2,6 +2,20 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/login_admin.module.css';
+import authFetch from '../utils/authFetch';
+
+function getPasswordStrength(password) {
+  if (!password) return { level: 0, label: '', color: '' };
+  let score = 0;
+  if (password.length >= 8) score++;
+  if (/[A-Z]/.test(password)) score++;
+  if (/[0-9]/.test(password)) score++;
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+  if (score <= 1) return { level: 1, label: 'Weak', color: '#ef4444' };
+  if (score === 2) return { level: 2, label: 'Fair', color: '#f97316' };
+  if (score === 3) return { level: 3, label: 'Good', color: '#eab308' };
+  return { level: 4, label: 'Strong', color: '#22c55e' };
+}
 
 function LoginAdmin() {
   const navigate = useNavigate();
@@ -89,7 +103,7 @@ function LoginAdmin() {
     setIsLoading(true);
     
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/send-otp-admin`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/send-otp-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -180,7 +194,7 @@ function LoginAdmin() {
     setIsVerifying(true);
     
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/verify-otp-admin`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/verify-otp-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -202,6 +216,7 @@ function LoginAdmin() {
           role: 'admin'
         };
         localStorage.setItem('user', JSON.stringify(userData));
+        localStorage.setItem('token', data.data.token);
         
         // Transfer login theme to main theme
         const loginTheme = localStorage.getItem('loginTheme');
@@ -210,7 +225,7 @@ function LoginAdmin() {
         
         // Update theme in database
         try {
-          await fetch(`${API_BASE_URL}/api/update-theme`, {
+          await authFetch(`${API_BASE_URL}/api/update-theme`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -252,7 +267,7 @@ function LoginAdmin() {
     setIsLoading(true);
     
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/send-otp-admin`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/send-otp-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -313,7 +328,7 @@ function LoginAdmin() {
     setForgotPasswordError('');
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/forgot-password-admin`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/forgot-password-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -353,7 +368,7 @@ function LoginAdmin() {
     setIsVerifying(true);
     
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/verify-reset-otp-admin`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/verify-reset-otp-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -392,6 +407,11 @@ function LoginAdmin() {
       newErrors.newPassword = 'New password is required';
     } else if (resetPasswordData.newPassword.length < 8) {
       newErrors.newPassword = 'Password must be at least 8 characters';
+    } else {
+      const strength = getPasswordStrength(resetPasswordData.newPassword);
+      if (strength.level < 3) {
+        newErrors.newPassword = 'Password is too weak. Use uppercase letters, numbers, and special characters.';
+      }
     }
 
     if (!resetPasswordData.confirmPassword) {
@@ -409,7 +429,7 @@ function LoginAdmin() {
     setIsResetting(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/reset-password-admin`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/reset-password-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -456,7 +476,7 @@ function LoginAdmin() {
     setIsSendingOtp(true);
     
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/forgot-password-admin`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/forgot-password-admin`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

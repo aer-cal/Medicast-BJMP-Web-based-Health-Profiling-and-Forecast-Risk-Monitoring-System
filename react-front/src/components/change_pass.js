@@ -1,7 +1,5 @@
-import React, { useState } from 'react';
-import API_BASE_URL from '../config';
-import modalStyles from '../css-isolated/final_remarks.module.css';
-import styles from '../css-isolated/change_pass.module.css';
+import React, { useState } from 'react';import API_BASE_URL from '../config';import modalStyles from '../css-isolated/final_remarks.module.css';import styles from '../css-isolated/change_pass.module.css';
+import authFetch from '../utils/authFetch';
 
 function getPasswordStrength(password) {
   if (!password) return { level: 0, label: '', color: '' };
@@ -58,7 +56,7 @@ function ChangePasswordModal({ isOpen, onClose, userData, onSuccess, onError }) 
     }
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/change-password`, {
+      const response = await authFetch(`${API_BASE_URL}/api/change-password`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

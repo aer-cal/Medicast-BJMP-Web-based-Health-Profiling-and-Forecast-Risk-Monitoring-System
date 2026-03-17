@@ -2,6 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/hr_info.module.css';
+import authFetch from '../utils/authFetch';
+import { lettersOnly, numbersWithDash } from '../utils/inputValidation';
 
 // Stateless, wizard-compatible HR Info step
 function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDatePicker, activeSection: externalActiveSection, setActiveSection: externalSetActiveSection }) {
@@ -177,12 +179,10 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
   // Helper function to calculate age from date of birth
   const calculateAge = (dateOfBirth) => {
     if (!dateOfBirth) {
-      console.log('No date of birth provided');
       return 0;
     }
     const birthDate = new Date(dateOfBirth);
     if (isNaN(birthDate.getTime())) {
-      console.log('Invalid date:', dateOfBirth);
       return 0;
     }
     const today = new Date();
@@ -191,7 +191,6 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
     if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
       age--;
     }
-    console.log(`Birth Date: ${birthDate.toDateString()}, Today: ${today.toDateString()}, Age: ${age}`);
     return age;
   };
 
@@ -224,7 +223,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
 
   // Fetch regions on component mount
   React.useEffect(() => {
-    fetch('https://psgc.gitlab.io/api/regions/')
+    authFetch('https://psgc.gitlab.io/api/regions/')
       .then(res => res.json())
       .then(data => {
         setRegions(data || []);
@@ -265,8 +264,6 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
       'Uruguay', 'Uzbekistan', 'Vanuatu', 'Vatican City', 'Venezuela', 'Vietnam',
       'Yemen', 'Zambia', 'Zimbabwe'
     ];
-    
-    console.log('Countries loaded:', allCountries.length, 'countries');
     setCountries(allCountries);
   }, []);
 
@@ -279,7 +276,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
         setSelectedRegionCode(regionObj.code);
         
         // Load provinces for this region
-        fetch(`https://psgc.gitlab.io/api/regions/${regionObj.code}/provinces/`)
+        authFetch(`https://psgc.gitlab.io/api/regions/${regionObj.code}/provinces/`)
           .then(res => res.json())
           .then(data => {
             setProvinces(data || []);
@@ -298,7 +295,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
         setSelectedProvinceCode(provinceObj.code);
         
         // Load municipalities for this province
-        fetch(`https://psgc.gitlab.io/api/provinces/${provinceObj.code}/cities-municipalities/`)
+        authFetch(`https://psgc.gitlab.io/api/provinces/${provinceObj.code}/cities-municipalities/`)
           .then(res => res.json())
           .then(data => {
             setMunicipalities(data || []);
@@ -328,7 +325,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
     if (regionCode) {
       // NCR (National Capital Region) has no provinces, fetch cities directly
       if (regionCode === '130000000') {
-        fetch(`https://psgc.gitlab.io/api/regions/${regionCode}/cities-municipalities/`)
+        authFetch(`https://psgc.gitlab.io/api/regions/${regionCode}/cities-municipalities/`)
           .then(res => res.json())
           .then(data => {
             setMunicipalities(data || []);
@@ -342,7 +339,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
           })
           .catch(err => console.error('Error fetching NCR cities:', err));
       } else {
-        fetch(`https://psgc.gitlab.io/api/regions/${regionCode}/provinces/`)
+        authFetch(`https://psgc.gitlab.io/api/regions/${regionCode}/provinces/`)
           .then(res => res.json())
           .then(data => {
             setProvinces(data || []);
@@ -367,7 +364,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
     });
 
     if (provinceCode) {
-      fetch(`https://psgc.gitlab.io/api/provinces/${provinceCode}/cities-municipalities/`)
+      authFetch(`https://psgc.gitlab.io/api/provinces/${provinceCode}/cities-municipalities/`)
         .then(res => res.json())
         .then(data => {
           setMunicipalities(data || []);
@@ -390,7 +387,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
   const handleCountrySearchChange = (e) => {
     const newValue = e.target.value;
     setCountrySearch(newValue);
-    setShowCountryDropdown(true);
+    setShowCountryDropdown(newValue.trim().length > 0);
     
     // Clear the country value in the form when user is typing/editing
     // This prevents auto-completion - only set when explicitly clicked from dropdown
@@ -404,11 +401,16 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
 
   // Handle country selection from filtered list
   const handleCountrySelect = (country) => {
-    console.log('Selected country:', country);
     // Only update if explicitly clicked (not from typing)
     setCountrySearch(country);
     setShowCountryDropdown(false);
     
+    // Show info modal if a non-Philippine country is selected
+    const isPhilippines = /^philippines$/i.test(country.trim());
+    if (!isPhilippines) {
+      setShowForeignCountryModal(true);
+    }
+
     // Update form data after a brief delay to ensure state settles
     setTimeout(() => {
       onChange && onChange({
@@ -429,12 +431,10 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
     );
   };
 
-  // Update country search when values.country changes (for edit mode)
+  // Update country search when values.country changes (for edit mode and clear form)
   React.useEffect(() => {
-    if (values.country && !countrySearch) {
-      setCountrySearch(values.country);
-    }
-  }, [values.country, countrySearch]);
+    setCountrySearch(values.country || '');
+  }, [values.country]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Close dropdown when clicking outside
   React.useEffect(() => {
@@ -465,6 +465,9 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
   // Error modal states
   const [showErrorModal, setShowErrorModal] = React.useState(false);
   const [errorMessage, setErrorMessage] = React.useState('');
+
+  // Foreign country info modal state
+  const [showForeignCountryModal, setShowForeignCountryModal] = React.useState(false);
   
   // Underage confirmation modal states
   const [showUnderageModal, setShowUnderageModal] = React.useState(false);
@@ -478,14 +481,10 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
 
   // Debug: Log when dateOfBirth changes
   React.useEffect(() => {
-    console.log('Date of Birth value changed:', values.dateOfBirth);
   }, [values.dateOfBirth]);
 
   // Debug: Log when underage modal state changes
   React.useEffect(() => {
-    console.log('=== UNDERAGE MODAL STATE CHANGED ===>',showUnderageModal);
-    console.log('Pending DOB:', pendingDateOfBirth);
-    console.log('Calculated Age:', calculatedAge);
   }, [showUnderageModal, pendingDateOfBirth, calculatedAge]);
 
   // Set default values for Name of Jail and Origin Lock-up if empty
@@ -809,19 +808,19 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                 <div className={styles.nameRow}>
                   <div className={styles.inputGroup}>
                     <label className={styles.compactLabel}>Surname</label>
-                    <input type="text" name="surname" value={values.surname || ''} onChange={handleChange} className={styles.compactInput} />
+                    <input type="text" name="surname" value={values.surname || ''} onChange={handleChange} onKeyDown={lettersOnly} className={styles.compactInput} />
                   </div>
                   <div className={styles.inputGroup}>
                     <label className={styles.compactLabel}>First Name</label>
-                    <input type="text" name="firstName" value={values.firstName || ''} onChange={handleChange} className={styles.compactInput} />
+                    <input type="text" name="firstName" value={values.firstName || ''} onChange={handleChange} onKeyDown={lettersOnly} className={styles.compactInput} />
                   </div>
                   <div className={styles.inputGroup}>
                     <label className={styles.compactLabel}>Middle Name</label>
-                    <input type="text" name="middleName" value={values.middleName || ''} onChange={handleChange} className={styles.compactInput} />
+                    <input type="text" name="middleName" value={values.middleName || ''} onChange={handleChange} onKeyDown={lettersOnly} className={styles.compactInput} />
                   </div>
                   <div className={styles.inputGroup}>
                     <label className={styles.compactLabel}>AKA (Also Known As)</label>
-                    <input type="text" name="aka" value={values.aka || ''} onChange={handleChange} className={styles.compactInput} placeholder="Also Known As" />
+                    <input type="text" name="aka" value={values.aka || ''} onChange={handleChange} onKeyDown={lettersOnly} className={styles.compactInput} placeholder="Also Known As" />
                   </div>
                 </div>
                 
@@ -854,31 +853,18 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                       onClick={() => {
                         if (openDatePicker) {
                           openDatePicker(values.dateOfBirth || '', (selectedDate) => {
-                            console.log('=== DATE PICKER CALLBACK TRIGGERED ===');
-                            console.log('Selected Date:', selectedDate);
-                            
                             // Calculate age from selected date
                             const age = calculateAge(selectedDate);
-                            console.log('Calculated age:', age);
-                            console.log('Age check: age < 18?', age < 18);
-                            console.log('Age check: age >= 0?', age >= 0);
-                            
                             // If under 18, show confirmation modal
                             if (age < 18 && age >= 0) {
-                              console.log('✓ CONDITION MET - Age is under 18!');
-                              console.log('Setting states and showing modal...');
-                              
                               // Use setTimeout with longer delay to ensure date picker fully closes and unmounts
                               setTimeout(() => {
-                                console.log('Inside setTimeout - setting modal states');
                                 setPendingDateOfBirth(selectedDate);
                                 setCalculatedAge(age);
                                 setShowUnderageModal(true);
-                                console.log('Modal states set - should show now');
                               }, 400);
                             } else {
                               // If 18 or older, directly update
-                              console.log('✓ Age 18 or older - updating directly');
                               onChange && onChange({
                                 ...values,
                                 dateOfBirth: selectedDate
@@ -924,7 +910,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                         placeholder="Search country..."
                         value={countrySearch}
                         onChange={handleCountrySearchChange}
-                        onFocus={() => setShowCountryDropdown(true)}
+                        onFocus={() => { if (countrySearch.trim().length > 0) setShowCountryDropdown(true); }}
                         onKeyDown={(e) => {
                           // Don't auto-select on Enter or other keys
                           if (e.key === 'Escape') {
@@ -1089,7 +1075,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                     </div>
                     <div className={styles.inputGroup}>
                       <label className={styles.compactLabel}>PhilHealth No.</label>
-                      <input type="text" name="philHealthNo" value={values.philHealthNo || ''} onChange={handleChange} className={styles.compactInput} />
+                      <input type="text" name="philHealthNo" value={values.philHealthNo || ''} onChange={handleChange} onKeyDown={numbersWithDash} className={styles.compactInput} />
                     </div>
                   </div>
                 </div>
@@ -1155,7 +1141,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                               e.target.style.borderColor = 'rgba(239, 68, 68, 0.4)';
                             }}
                           >
-                            ×
+                            Ã—
                           </button>
                         </div>
                       ) : (
@@ -1181,7 +1167,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                     </div>
                     <div className={styles.inputGroup}>
                       <label className={styles.compactLabel}>Name of Contact Person</label>
-                      <input type="text" name="contactPerson" value={values.contactPerson || ''} onChange={handleChange} className={styles.compactInput} />
+                      <input type="text" name="contactPerson" value={values.contactPerson || ''} onChange={handleChange} onKeyDown={lettersOnly} className={styles.compactInput} />
                     </div>
                     <div className={styles.inputGroup}>
                       <label className={styles.compactLabel}>Relationship</label>
@@ -1245,7 +1231,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                   className={styles.cameraModalClose}
                   onClick={stopCamera}
                 >
-                  ×
+                  Ã—
                 </button>
               </div>
               <div className={styles.cameraVideoContainer}>
@@ -1273,7 +1259,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                   className={styles.cameraCancelBtn}
                   onClick={stopCamera}
                 >
-                  ✖ Cancel
+                  âœ– Cancel
                 </button>
               </div>
             </div>
@@ -1282,7 +1268,6 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
         )}
 
         {/* Underage Confirmation Modal */}
-        {console.log('Rendering component - showUnderageModal:', showUnderageModal)}
         {showUnderageModal && ReactDOM.createPortal(
           <div 
             className={styles.modalOverlay}
@@ -1358,6 +1343,30 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                   Confirm
                 </button>
               </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+        {/* Foreign Country Info Modal */}
+        {showForeignCountryModal && ReactDOM.createPortal(
+          <div className={styles.modalOverlay} onClick={() => setShowForeignCountryModal(false)}>
+            <div className={styles.errorModal} onClick={(e) => e.stopPropagation()}>
+              <div className={styles.errorIcon}>
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+                  <line x1="12" y1="11" x2="12" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                  <line x1="12" y1="7" x2="12.01" y2="7" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+                </svg>
+              </div>
+              <h3>Foreign Country Selected</h3>
+              <p style={{ textAlign: 'center', lineHeight: 1.6 }}>
+                You selected a country outside the Philippines.<br/>
+                <strong>Region, Province, and Municipality</strong> fields are not required for foreign addresses — you may leave them blank.
+              </p>
+              <button className={styles.errorBtn} onClick={() => setShowForeignCountryModal(false)}>
+                Got it
+              </button>
             </div>
           </div>,
           document.body

@@ -2,6 +2,20 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/login_superuser.module.css';
+import authFetch from '../utils/authFetch';
+
+function getPasswordStrength(password) {
+  if (!password) return { level: 0, label: '', color: '' };
+  let score = 0;
+  if (password.length >= 8) score++;
+  if (/[A-Z]/.test(password)) score++;
+  if (/[0-9]/.test(password)) score++;
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+  if (score <= 1) return { level: 1, label: 'Weak', color: '#ef4444' };
+  if (score === 2) return { level: 2, label: 'Fair', color: '#f97316' };
+  if (score === 3) return { level: 3, label: 'Good', color: '#eab308' };
+  return { level: 4, label: 'Strong', color: '#22c55e' };
+}
 
 function LoginSuperuser() {
   const navigate = useNavigate();
@@ -88,7 +102,7 @@ function LoginSuperuser() {
     setIsLoading(true);
     
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/send-otp-superuser`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/send-otp-superuser`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -179,7 +193,7 @@ function LoginSuperuser() {
         ? `${API_BASE_URL}/api/auth/verify-reset-otp-superuser`
         : `${API_BASE_URL}/api/auth/verify-otp-superuser`;
       
-      const response = await fetch(endpoint, {
+      const response = await authFetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -207,6 +221,7 @@ function LoginSuperuser() {
             role: 'superuser'
           };
           localStorage.setItem('user', JSON.stringify(userData));
+          localStorage.setItem('token', data.data.token);
           
           // Transfer login theme to main theme
           const loginTheme = localStorage.getItem('loginTheme');
@@ -215,7 +230,7 @@ function LoginSuperuser() {
           
           // Update theme in database
           try {
-            await fetch(`${API_BASE_URL}/api/update-theme`, {
+            await authFetch(`${API_BASE_URL}/api/update-theme`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -262,7 +277,7 @@ function LoginSuperuser() {
         ? { email: forgotPasswordEmail }
         : { email: formData.email, password: formData.password };
       
-      const response = await fetch(endpoint, {
+      const response = await authFetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -323,7 +338,7 @@ function LoginSuperuser() {
     setForgotPasswordError('');
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/forgot-password-superuser`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/forgot-password-superuser`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -362,6 +377,12 @@ function LoginSuperuser() {
       return;
     }
 
+    const strength = getPasswordStrength(newPassword);
+    if (strength.level < 3) {
+      setResetPasswordError('Password is too weak. Use uppercase letters, numbers, and special characters.');
+      return;
+    }
+
     if (newPassword !== confirmPassword) {
       setResetPasswordError('Passwords do not match');
       return;
@@ -371,7 +392,7 @@ function LoginSuperuser() {
     setResetPasswordError('');
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/auth/reset-password-superuser`, {
+      const response = await authFetch(`${API_BASE_URL}/api/auth/reset-password-superuser`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

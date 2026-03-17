@@ -1,8 +1,5 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import styles from '../css-isolated/jo_homepage.module.css';
-import API_BASE_URL from '../config';
-import ChangePasswordModal from './change_pass';
+import React from 'react';import { useNavigate } from 'react-router-dom';import styles from '../css-isolated/jo_homepage.module.css';import API_BASE_URL from '../config';import ChangePasswordModal from './change_pass';
+import authFetch from '../utils/authFetch';
 
 function JoHomepage() {
   const navigate = useNavigate();
@@ -65,7 +62,7 @@ function JoHomepage() {
 
       // Update database in background
       if (userData && userData.id) {
-        const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+        const response = await authFetch(`${API_BASE_URL}/api/update-theme`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

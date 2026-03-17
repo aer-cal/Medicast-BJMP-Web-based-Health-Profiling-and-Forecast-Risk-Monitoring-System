@@ -9,6 +9,8 @@ import bodyMarkingService from '../services/bodyMarkingService';
 import API_BASE_URL from '../config';
 import NotificationBell from './notification';
 import ChangePasswordModal from './change_pass';
+import authFetch from '../utils/authFetch';
+import { lettersOnly } from '../utils/inputValidation';
 
 function PdlHealthRecordSearch() {
   const navigate = useNavigate();
@@ -22,6 +24,7 @@ function PdlHealthRecordSearch() {
   const [currentPage, setCurrentPage] = useState(1);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
   const [userData, setUserData] = useState(null);
   const [remarksFilter, setRemarksFilter] = useState('not_archived');
   const [sortColumn, setSortColumn] = useState(null);
@@ -229,7 +232,7 @@ function PdlHealthRecordSearch() {
     const fetchAllRecords = async () => {
       setIsLoading(true);
       try {
-        const response = await fetch(`${API_BASE_URL}/api/hr-info/search?lastName=&firstName=&middleName=&akaNickname=`);
+        const response = await authFetch(`${API_BASE_URL}/api/hr-info/search?lastName=&firstName=&middleName=&akaNickname=`);
         if (!response.ok) throw new Error('Network response was not ok');
         const data = await response.json();
         setSearchResults(data);
@@ -285,7 +288,7 @@ function PdlHealthRecordSearch() {
 
       // Update database in background
       if (userData && userData.id) {
-        const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+        const response = await authFetch(`${API_BASE_URL}/api/update-theme`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -339,7 +342,7 @@ function PdlHealthRecordSearch() {
     setIsLoading(true);
     try {
       const queryParams = new URLSearchParams(searchData).toString();
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/search?${queryParams}`);
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/search?${queryParams}`);
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -357,7 +360,7 @@ function PdlHealthRecordSearch() {
     setShowViewModal(true);
     setIsModalLoading(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
       if (!response.ok) {
         throw new Error('Network response was not ok');
       }
@@ -367,7 +370,6 @@ function PdlHealthRecordSearch() {
       // Fetch body markings
       try {
         const markings = await bodyMarkingService.getByHrInfoId(record.id);
-        console.log('Body markings fetched:', markings);
         setBodyMarkings(markings);
       } catch (markingError) {
         console.error('Error fetching body markings:', markingError);
@@ -391,13 +393,11 @@ function PdlHealthRecordSearch() {
     setIsModalLoading(true);
     try {
       // Fetch complete record data including all related information
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
       if (!response.ok) {
         throw new Error('Failed to fetch record data');
       }
       const fullRecord = await response.json();
-      console.log('Full HR record data for editing:', fullRecord);
-      
       // Navigate to HR wizard with the record data and edit mode
       navigate('/pdl-health-wizard', { 
         state: { 
@@ -420,13 +420,11 @@ function PdlHealthRecordSearch() {
     setIsModalLoading(true);
     try {
       // Fetch complete record data including all related information
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/${selectedRecord.id}`);
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/${selectedRecord.id}`);
       if (!response.ok) {
         throw new Error('Failed to fetch record data');
       }
       const fullRecord = await response.json();
-      console.log('Full HR record data for copying:', fullRecord);
-      
       // Navigate to HR wizard with the record data in copy mode
       navigate('/pdl-health-wizard', { 
         state: { 
@@ -513,7 +511,7 @@ function PdlHealthRecordSearch() {
               border-color: #000;
             }
             input[type="checkbox"]:checked::after {
-              content: '✓';
+              content: 'âœ“';
               position: absolute;
               color: #fff;
               font-size: 10px;
@@ -1787,6 +1785,7 @@ function PdlHealthRecordSearch() {
                   name="lastName"
                   value={searchData.lastName}
                   onChange={handleInputChange}
+                  onKeyDown={lettersOnly}
                   className={pdlSearchStyles.searchInput}
                   placeholder="Enter last name"
                   autoComplete="off"
@@ -1808,6 +1807,7 @@ function PdlHealthRecordSearch() {
                   name="firstName"
                   value={searchData.firstName}
                   onChange={handleInputChange}
+                  onKeyDown={lettersOnly}
                   className={pdlSearchStyles.searchInput}
                   placeholder="Enter first name"
                   autoComplete="off"
@@ -1829,6 +1829,7 @@ function PdlHealthRecordSearch() {
                   name="middleName"
                   value={searchData.middleName}
                   onChange={handleInputChange}
+                  onKeyDown={lettersOnly}
                   className={pdlSearchStyles.searchInput}
                   placeholder="Enter middle name"
                   autoComplete="off"
@@ -1850,6 +1851,7 @@ function PdlHealthRecordSearch() {
                   name="akaNickname"
                   value={searchData.akaNickname}
                   onChange={handleInputChange}
+                  onKeyDown={lettersOnly}
                   className={pdlSearchStyles.searchInput}
                   placeholder="Enter AKA/nickname"
                   autoComplete="off"
@@ -2130,7 +2132,7 @@ function PdlHealthRecordSearch() {
                   </svg>
                   PDF
                 </button>
-                <button className={modalStyles.jbrCloseBtn} onClick={closeModal}>×</button>
+                <button className={modalStyles.jbrCloseBtn} onClick={closeModal}>Ã—</button>
               </div>
             </div>
 
@@ -2196,7 +2198,7 @@ function PdlHealthRecordSearch() {
                             border-color: #000;
                           }
                           #front-form-container input[type="checkbox"]:checked::after {
-                            content: '✓';
+                            content: 'âœ“';
                             position: absolute;
                             color: #fff;
                             font-size: 14px;
@@ -2242,15 +2244,16 @@ function PdlHealthRecordSearch() {
                               background: '#fff',
                               flexShrink: 0
                             }}>
-                              <img 
-                                src="/BJMPRO-CAR.png" 
-                                alt="BJMP Logo" 
-                                style={{ width: '95px', height: '95px', objectFit: 'contain' }}
-                                onError={(e) => {
-                                  e.target.style.display = 'none';
-                                  e.target.parentElement.innerHTML = '<div style="font-size: 10px; text-align: center; font-weight: bold; line-height: 1.2;">BJMP<br/>LOGO</div>';
-                                }}
-                              />
+                              {!logoFailed ? (
+                                <img 
+                                  src="/BJMPRO-CAR.png" 
+                                  alt="BJMP Logo" 
+                                  style={{ width: '95px', height: '95px', objectFit: 'contain' }}
+                                  onError={() => setLogoFailed(true)}
+                                />
+                              ) : (
+                                <div style={{ fontSize: '10px', textAlign: 'center', fontWeight: 'bold', lineHeight: 1.2 }}>BJMP<br/>LOGO</div>
+                              )}
                             </div>
                             
                             {/* Header Text */}
@@ -3353,7 +3356,7 @@ function PdlHealthRecordSearch() {
                             border-color: #000;
                           }
                           #back-form-container input[type="checkbox"]:checked::after {
-                            content: '✓';
+                            content: 'âœ“';
                             position: absolute;
                             color: #fff;
                             font-size: 14px;
@@ -3409,7 +3412,7 @@ function PdlHealthRecordSearch() {
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                                       <strong>T:</strong>
                                       <span style={{ borderBottom: '1px solid #000', minWidth: '50px', display: 'inline-block', textAlign: 'center' }}>{selectedRecord?.hr_b_physical_examination?.temp || ''}</span>
-                                      <span>°C</span>
+                                      <span>Â°C</span>
                                     </div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                                       <strong>BP:</strong>
@@ -3439,7 +3442,7 @@ function PdlHealthRecordSearch() {
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                                       <strong>BMI:</strong>
                                       <span style={{ borderBottom: '1px solid #000', minWidth: '60px', display: 'inline-block', textAlign: 'center' }}>{selectedRecord?.hr_b_physical_examination?.bmi || ''}</span>
-                                      <span>kg/m²</span>
+                                      <span>kg/mÂ²</span>
                                     </div>
                                   </div>
                                 </td>

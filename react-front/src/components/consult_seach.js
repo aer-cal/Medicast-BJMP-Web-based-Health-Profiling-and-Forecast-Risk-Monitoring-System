@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/consult_seach.module.css';
+import authFetch from '../utils/authFetch';
+import { lettersOnly } from '../utils/inputValidation';
 
 function ConsultSearch() {
   const navigate = useNavigate();
@@ -48,9 +50,6 @@ function ConsultSearch() {
   });
   const [showThemeModal, setShowThemeModal] = useState(false);
   const [pendingTheme, setPendingTheme] = useState(null);
-
-  console.log('ConsultSearch component rendered, selectedPDL:', selectedPDL);
-
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setSearchData(prev => ({
@@ -82,11 +81,9 @@ function ConsultSearch() {
   // Load selected PDL from localStorage on mount
   useEffect(() => {
     const storedPDL = localStorage.getItem('selectedPDL');
-    console.log('Loading selected PDL from localStorage:', storedPDL);
     if (storedPDL) {
       try {
         const pdlData = JSON.parse(storedPDL);
-        console.log('Parsed PDL data:', pdlData);
         setSelectedPDL(pdlData);
       } catch (error) {
         console.error('Error parsing selected PDL:', error);
@@ -115,7 +112,7 @@ function ConsultSearch() {
     try {
       const user = JSON.parse(localStorage.getItem('user'));
       if (user && user.user_id) {
-        await fetch(`${API_BASE_URL}/api/update-theme`, {
+        await authFetch(`${API_BASE_URL}/api/update-theme`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -147,13 +144,14 @@ function ConsultSearch() {
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (isDropdownOpen && !event.target.closest('.profile-section')) {
+      if (isDropdownOpen && !event.target.closest(`.${styles['profile-section']}`)) {
         setIsDropdownOpen(false);
       }
     };
 
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [isDropdownOpen]);
 
@@ -171,7 +169,7 @@ function ConsultSearch() {
       if (searchData.aka) searchParams.append('akaNickname', searchData.aka);
 
       // API call to search hr_info table - if no params, it will return all records
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/search?${searchParams.toString()}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/search?${searchParams.toString()}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -199,29 +197,12 @@ function ConsultSearch() {
       }));
       
       setSearchResults(transformedResults);
+      setCurrentPage(1);
       setIsLoading(false);
     } catch (error) {
       console.error('Error searching HR info records:', error);
-      
-      // Fallback to mock data if API fails
-      const mockResults = [
-        {
-          id: 1,
-          last_name: 'Santos',
-          first_name: 'Juan',
-          middle_name: 'Cruz',
-          aka: 'Johnny'
-        },
-        {
-          id: 2,
-          last_name: 'Reyes',
-          first_name: 'Ana',
-          middle_name: 'Lopez',
-          aka: 'Annie'
-        }
-      ];
-      
-      setSearchResults(mockResults);
+      setSearchResults([]);
+      setCurrentPage(1);
       setIsLoading(false);
     }
   };
@@ -264,12 +245,11 @@ function ConsultSearch() {
   };
 
   const handleSelectRecord = async (record) => {
-    console.log('Initiating PDL selection process for:', record);
     setPdlDetailsLoading(true);
     
     try {
       // Fetch complete PDL record from hr_info table with cell relationship
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/${record.id}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -278,11 +258,6 @@ function ConsultSearch() {
 
       if (response.ok) {
         const fullRecord = await response.json();
-        console.log('Full PDL record:', fullRecord);
-        console.log('Cell ID:', fullRecord.cell_id);
-        console.log('Cell data:', fullRecord.cell);
-        console.log('Cell no:', fullRecord.cell_no);
-        
         // Set the selected PDL for confirmation modal
         setSelectedPDLForConfirm(fullRecord);
         setShowConfirmModal(true);
@@ -329,12 +304,6 @@ function ConsultSearch() {
 
   const confirmSelection = () => {
     if (!selectedPDLForConfirm) return;
-    
-    console.log('=== PDL Confirmation Debug ===');
-    console.log('selectedPDLForConfirm:', selectedPDLForConfirm);
-    console.log('photo_2x2 field:', selectedPDLForConfirm.photo_2x2);
-    console.log('All keys:', Object.keys(selectedPDLForConfirm));
-    
     // Format PDL data with proper structure including photo
     const pdlDataForStorage = {
       id: selectedPDLForConfirm.id,
@@ -347,12 +316,6 @@ function ConsultSearch() {
     
     // Store the formatted PDL data for use in consultation
     localStorage.setItem('selectedPDL', JSON.stringify(pdlDataForStorage));
-    
-    console.log('=== PDL Photo Debug ===');
-    console.log('Photo field from API (photo_of_pdl):', selectedPDLForConfirm.photo_of_pdl);
-    console.log('Full photo URL:', pdlDataForStorage.photo);
-    console.log('Complete PDL data for storage:', pdlDataForStorage);
-    
     // Update the displayed selected PDL
     setSelectedPDL(pdlDataForStorage);
     
@@ -377,14 +340,14 @@ function ConsultSearch() {
   const handleScheduleCheckup = async (record) => {
     setPdlDetailsLoading(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
       if (response.ok) {
         const fullData = await response.json();
         setSelectedPDLForSchedule(fullData);
         
         // Fetch existing follow-up consultations and pre-populate selected dates
         try {
-          const followUpResponse = await fetch(`${API_BASE_URL}/api/followup-consult/patient/${record.id}`);
+          const followUpResponse = await authFetch(`${API_BASE_URL}/api/followup-consult/patient/${record.id}`);
           if (followUpResponse.ok) {
             const followUpData = await followUpResponse.json();
             // Store full records with IDs
@@ -447,10 +410,7 @@ function ConsultSearch() {
           }),
           nod_md: currentUserId ? parseInt(currentUserId) : null
         };
-
-        console.log('Submitting new scheduled checkups:', followUpPayload);
-
-        const response = await fetch(`${API_BASE_URL}/api/followup-consult`, {
+        const response = await authFetch(`${API_BASE_URL}/api/followup-consult`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -469,10 +429,8 @@ function ConsultSearch() {
           throw new Error('Failed to save scheduled checkup');
         }
 
-        const result = await response.json();
-        console.log('Checkup scheduled successfully:', result);
+        await response.json();
       } else {
-        console.log('No new dates to submit');
       }
 
       // Store success data and show success modal
@@ -519,7 +477,7 @@ function ConsultSearch() {
       if (existingRecord) {
         // Delete from database
         try {
-          const response = await fetch(`${API_BASE_URL}/api/followup-consult/${existingRecord.id}`, {
+          const response = await authFetch(`${API_BASE_URL}/api/followup-consult/${existingRecord.id}`, {
             method: 'DELETE',
             headers: {
               'Content-Type': 'application/json',
@@ -527,7 +485,6 @@ function ConsultSearch() {
           });
           
           if (response.ok) {
-            console.log('Follow-up consultation deleted successfully');
             // Remove from records array
             setFollowUpRecords(prev => prev.filter(r => r.id !== existingRecord.id));
           } else {
@@ -555,7 +512,7 @@ function ConsultSearch() {
     if (followUpRecords.length > 0) {
       try {
         const deletePromises = followUpRecords.map(record =>
-          fetch(`${API_BASE_URL}/api/followup-consult/${record.id}`, {
+          authFetch(`${API_BASE_URL}/api/followup-consult/${record.id}`, {
             method: 'DELETE',
             headers: {
               'Content-Type': 'application/json',
@@ -564,7 +521,6 @@ function ConsultSearch() {
         );
         
         await Promise.all(deletePromises);
-        console.log('All follow-up consultations deleted successfully');
         setFollowUpRecords([]);
       } catch (error) {
         console.error('Error deleting follow-up consultations:', error);
@@ -793,6 +749,7 @@ function ConsultSearch() {
                     name="lastName" 
                     value={searchData.lastName} 
                     onChange={handleInputChange} 
+                    onKeyDown={lettersOnly}
                     className={styles.formInput} 
                     placeholder="Enter last name"
                     autoComplete="off" 
@@ -805,6 +762,7 @@ function ConsultSearch() {
                     name="firstName" 
                     value={searchData.firstName} 
                     onChange={handleInputChange} 
+                    onKeyDown={lettersOnly}
                     className={styles.formInput} 
                     placeholder="Enter first name"
                     autoComplete="off" 
@@ -820,6 +778,7 @@ function ConsultSearch() {
                     name="middleName" 
                     value={searchData.middleName} 
                     onChange={handleInputChange} 
+                    onKeyDown={lettersOnly}
                     className={styles.formInput} 
                     placeholder="Enter middle name"
                     autoComplete="off" 
@@ -832,6 +791,7 @@ function ConsultSearch() {
                     name="aka" 
                     value={searchData.aka} 
                     onChange={handleInputChange} 
+                    onKeyDown={lettersOnly}
                     className={styles.formInput} 
                     placeholder="Also Known As"
                     autoComplete="off" 
@@ -1067,7 +1027,7 @@ function ConsultSearch() {
 
                   <div className={styles.pdlDetailItem}>
                     <label>Sex:</label>
-                    <span>{selectedPDLForConfirm.sex || 'N/A'}</span>
+                    <span>{selectedPDLForConfirm.sex === 'M' ? 'Male' : selectedPDLForConfirm.sex === 'F' ? 'Female' : selectedPDLForConfirm.sex || 'N/A'}</span>
                   </div>
 
                   <div className={styles.pdlDetailItem}>
@@ -1169,7 +1129,7 @@ function ConsultSearch() {
 
                   <div className={styles.pdlDetailItem}>
                     <label>Sex:</label>
-                    <span>{selectedPDLForSchedule.sex || 'N/A'}</span>
+                    <span>{selectedPDLForSchedule.sex === 'M' ? 'Male' : selectedPDLForSchedule.sex === 'F' ? 'Female' : selectedPDLForSchedule.sex || 'N/A'}</span>
                   </div>
 
                   <div className={styles.pdlDetailItem}>
@@ -1554,7 +1514,7 @@ function ConsultSearch() {
                 className={styles.closeButton}
                 onClick={cancelThemeChange}
               >
-                ×
+                Ã—
               </button>
             </div>
             

@@ -1,5 +1,5 @@
 import API_BASE_URL from '../config';
-
+import authFetch from '../utils/authFetch';
 const bodyMarkingService = {
   /**
    * Get all body markings for a specific health record
@@ -8,7 +8,7 @@ const bodyMarkingService = {
    */
   getByHrInfoId: async (hrInfoId) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/hr-body-markings/hr-info/${hrInfoId}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/hr-body-markings/hr-info/${hrInfoId}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -35,8 +35,6 @@ const bodyMarkingService = {
    */
   saveBulk: async (hrInfoId, bodyMarks) => {
     try {
-      console.log('bodyMarkingService.saveBulk called with:', { hrInfoId, bodyMarks });
-      
       // Flatten the front and back arrays into a single array with body_side property
       const markings = [];
       
@@ -63,10 +61,7 @@ const bodyMarkingService = {
           });
         });
       }
-
-      console.log('Formatted markings to send:', markings);
-
-      const response = await fetch(`${API_BASE_URL}/api/hr-body-markings/bulk`, {
+      const response = await authFetch(`${API_BASE_URL}/api/hr-body-markings/bulk`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -77,9 +72,6 @@ const bodyMarkingService = {
           markings: markings
         })
       });
-      
-      console.log('Response status:', response.status);
-      
       if (!response.ok) {
         const errorText = await response.text();
         console.error('Error response:', errorText);
@@ -87,7 +79,6 @@ const bodyMarkingService = {
       }
       
       const result = await response.json();
-      console.log('Save successful:', result);
       return result;
     } catch (error) {
       console.error('Error saving body markings:', error);
@@ -102,7 +93,7 @@ const bodyMarkingService = {
    */
   create: async (marking) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/hr-body-markings`, {
+      const response = await authFetch(`${API_BASE_URL}/api/hr-body-markings`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -130,7 +121,7 @@ const bodyMarkingService = {
    */
   update: async (id, marking) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/hr-body-markings/${id}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/hr-body-markings/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -157,7 +148,7 @@ const bodyMarkingService = {
    */
   delete: async (id) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/hr-body-markings/${id}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/hr-body-markings/${id}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -183,7 +174,7 @@ const bodyMarkingService = {
    */
   deleteByHrInfoId: async (hrInfoId) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/hr-body-markings/hr-info/${hrInfoId}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/hr-body-markings/hr-info/${hrInfoId}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',

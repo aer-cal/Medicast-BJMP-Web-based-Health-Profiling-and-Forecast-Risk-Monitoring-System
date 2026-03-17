@@ -5,6 +5,7 @@ import styles from '../css-isolated/su_homepage.module.css';
 import API_BASE_URL from '../config';
 import analyticsService from '../services/analyticsService';
 import ChangePasswordModal from './change_pass';
+import authFetch from '../utils/authFetch';
 
 function SuHomepage() {
   const navigate = useNavigate();
@@ -95,9 +96,6 @@ function SuHomepage() {
           analyticsService.getUnassignedPdlCount(),
           analyticsService.getCellDistribution()
         ]);
-        
-        console.log('Cell Distribution Data (SU):', cellDistribution);
-        
         setAnalyticsData({
           kpis: dashboardData.kpis,
           demographics: dashboardData.demographics,
@@ -148,7 +146,7 @@ function SuHomepage() {
         try {
           const userData = JSON.parse(storedUser);
           if (userData && userData.id) {
-            const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+            const response = await authFetch(`${API_BASE_URL}/api/update-theme`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -925,14 +923,6 @@ function CellDistributionCardSU({ cellData, styles }) {
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = startIndex + ITEMS_PER_PAGE;
   const currentCells = isOnSummaryPage ? [] : allCells.slice(startIndex, endIndex);
-
-  console.log('Cell Distribution Debug:', {
-    totalCells: allCells.length,
-    totalPages,
-    currentPage,
-    isOnSummaryPage,
-    showPagination: totalPages > 1
-  });
 
   const handlePrevPage = () => {
     setCurrentPage(prev => Math.max(0, prev - 1));

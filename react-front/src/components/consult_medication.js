@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import styles from '../css-isolated/consult_medication.module.css';
 import API_BASE_URL from '../config';
+import authFetch from '../utils/authFetch';
 
 function ConsultMedication({ hideSystemHeader = false, formData: externalFormData, setFormData: setExternalFormData, isDarkMode = true }) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -10,16 +11,26 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
     referral: ''
   });
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const submitTimerRef = useRef(null);
+
+  // Cleanup submit timer on unmount
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current) clearTimeout(submitTimerRef.current);
+    };
+  }, []);
 
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (isDropdownOpen && !event.target.closest('.profile-section')) {
+      if (!event.target.closest('.profile-section')) {
         setIsDropdownOpen(false);
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
+    if (isDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
@@ -99,7 +110,7 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
 
     try {
       // API call to save consultation medication
-      const response = await fetch(`${API_BASE_URL}/api/consultation-medication`, {
+      const response = await authFetch(`${API_BASE_URL}/api/consultation-medication`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -111,13 +122,11 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      const result = await response.json();
-      console.log('Consultation medication saved:', result);
-      
+      await response.json();
       setSubmitSuccess(true);
       
       // Reset form after successful submission
-      setTimeout(() => {
+      submitTimerRef.current = setTimeout(() => {
         setFormData({
           medications: [{ id: null, medicationName: '', dosage: '', quantity: '' }],
           diagnostics: '',
@@ -139,7 +148,6 @@ function ConsultMedication({ hideSystemHeader = false, formData: externalFormDat
 
   const handleLogout = () => {
     // Add logout logic here
-    console.log('Logout clicked');
   };
 
   // Render embedded version when hideSystemHeader is true

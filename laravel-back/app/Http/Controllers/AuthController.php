@@ -204,7 +204,8 @@ class AuthController extends Controller
                 ], 403);
             }
 
-            // Return success response (you can add JWT token here if needed)
+            $token = $account->createToken('auth-token')->plainTextToken;
+
             return response()->json([
                 'success' => true,
                 'message' => 'Login successful',
@@ -215,7 +216,8 @@ class AuthController extends Controller
                     'last_name' => $account->last_name,
                     'user_type' => $account->user_type,
                     'email' => $account->email,
-                    'full_name' => $account->full_name
+                    'full_name' => $account->full_name,
+                    'token' => $token
                 ]
             ], 200);
 
@@ -282,7 +284,8 @@ class AuthController extends Controller
                 ], 403);
             }
 
-            // Return success response
+            $token = $account->createToken('auth-token')->plainTextToken;
+
             return response()->json([
                 'success' => true,
                 'message' => 'Warden login successful',
@@ -294,7 +297,8 @@ class AuthController extends Controller
                     'user_type' => $account->user_type,
                     'email' => $account->email,
                     'full_name' => $account->full_name,
-                    'role' => 'warden'
+                    'role' => 'warden',
+                    'token' => $token
                 ]
             ], 200);
 
@@ -361,7 +365,8 @@ class AuthController extends Controller
                 ], 403);
             }
 
-            // Return success response
+            $token = $account->createToken('auth-token')->plainTextToken;
+
             return response()->json([
                 'success' => true,
                 'message' => 'Admin login successful',
@@ -373,7 +378,8 @@ class AuthController extends Controller
                     'user_type' => $account->user_type,
                     'email' => $account->email,
                     'full_name' => $account->full_name,
-                    'role' => 'admin'
+                    'role' => 'admin',
+                    'token' => $token
                 ]
             ], 200);
 
@@ -825,7 +831,8 @@ class AuthController extends Controller
 
             $account->save();
 
-            // Return success response with user data
+            $token = $account->createToken('auth-token')->plainTextToken;
+
             return response()->json([
                 'success' => true,
                 'message' => 'Login successful',
@@ -838,7 +845,8 @@ class AuthController extends Controller
                     'email' => $account->email,
                     'full_name' => $account->full_name,
                     'last_login_at' => $account->last_login_at,
-                    'remember_token' => $rememberToken
+                    'remember_token' => $rememberToken,
+                    'token' => $token
                 ]
             ], 200);
 
@@ -1011,6 +1019,8 @@ class AuthController extends Controller
 
             $account->save();
 
+            $token = $account->createToken('auth-token')->plainTextToken;
+
             return response()->json([
                 'success' => true,
                 'message' => 'Warden login successful',
@@ -1024,7 +1034,8 @@ class AuthController extends Controller
                     'full_name' => $account->full_name,
                     'role' => 'warden',
                     'last_login_at' => $account->last_login_at,
-                    'remember_token' => $rememberToken
+                    'remember_token' => $rememberToken,
+                    'token' => $token
                 ]
             ], 200);
 
@@ -1190,6 +1201,8 @@ class AuthController extends Controller
 
             $account->save();
 
+            $token = $account->createToken('auth-token')->plainTextToken;
+
             return response()->json([
                 'success' => true,
                 'message' => 'Admin login successful',
@@ -1203,7 +1216,8 @@ class AuthController extends Controller
                     'full_name' => $account->full_name,
                     'role' => 'admin',
                     'last_login_at' => $account->last_login_at,
-                    'remember_token' => $rememberToken
+                    'remember_token' => $rememberToken,
+                    'token' => $token
                 ]
             ], 200);
 
@@ -1985,8 +1999,7 @@ class AuthController extends Controller
             $latestOtp->is_used = true;
             $latestOtp->save();
 
-            // Generate token
-            $token = bin2hex(random_bytes(32));
+            $token = $account->createToken('auth-token')->plainTextToken;
 
             return response()->json([
                 'success' => true,

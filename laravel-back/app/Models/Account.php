@@ -5,16 +5,32 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Sanctum\HasApiTokens;
 
 class Account extends Authenticatable
 {
+    use HasApiTokens;
+
     protected $table = 'account';
     
     // Disable timestamps - let MySQL handle defaults
     public $timestamps = false;
     
-    // Allow mass assignment for all fields
-    protected $guarded = [];
+    // Only allow specific fields for mass assignment
+    protected $fillable = [
+        'first_name',
+        'middle_name',
+        'last_name',
+        'email',
+        'password',
+        'user_type',
+        'is_forgetpassword',
+        'is_darkmode',
+        'acc_disable',
+        'last_login_at',
+        'created_at',
+        'updated_at',
+    ];
 
     protected $hidden = [
         'password',

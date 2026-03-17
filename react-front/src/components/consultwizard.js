@@ -7,6 +7,8 @@ import ConsultMedication from './consult_medication';
 import ConsultFollowup from './consult_followup';
 import NotificationBell from './notification';
 import ChangePasswordModal from './change_pass';
+import authFetch from '../utils/authFetch';
+import { lettersOnly } from '../utils/inputValidation';
 
 function ConsultWizard() {
   const navigate = useNavigate();
@@ -44,17 +46,14 @@ function ConsultWizard() {
   // Load selected PDL from localStorage
   useEffect(() => {
     const storedPDL = localStorage.getItem('selectedPDL');
-    console.log('ConsultWizard: Loading selected PDL from localStorage:', storedPDL);
     if (storedPDL) {
       try {
         const pdlData = JSON.parse(storedPDL);
-        console.log('ConsultWizard: Parsed PDL data:', pdlData);
         setSelectedPDLDisplay(pdlData);
         setSelectedHrInfoId(pdlData.id);
         
         // Auto-fill symptoms form with PDL data when coming from follow-up
         if (location.state?.autoShowSymptoms) {
-          console.log('Auto-filling symptoms form with PDL data');
           setSymptomsData(prev => ({
             ...prev,
             lastName: pdlData.lastName || '',
@@ -92,7 +91,7 @@ function ConsultWizard() {
       localStorage.setItem('theme', pendingTheme ? 'dark' : 'light');
       
       if (userData && userData.id) {
-        const response = await fetch(`${API_BASE_URL}/api/update-theme`, {
+        const response = await authFetch(`${API_BASE_URL}/api/update-theme`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -149,9 +148,6 @@ function ConsultWizard() {
   useEffect(() => {
     if (isEditMode && (initialData || consultationData)) {
       const data = initialData || consultationData;
-      console.log('Initializing consultation form with edit data:', data);
-      console.log('Available data keys:', Object.keys(data));
-      
       // Set the view to symptoms form first when editing
       setCurrentView('symptoms');
       
@@ -217,11 +213,7 @@ function ConsultWizard() {
       
       // Get date of birth from hrInfo data
       const dateOfBirth = (data.hrInfo && data.hrInfo.date_of_birth) || data.date_of_birth;
-      console.log('Date of birth for age calculation:', dateOfBirth);
-      
       const calculatedAge = calculateAge(dateOfBirth);
-      console.log('Calculated age:', calculatedAge);
-      
       // Initialize symptoms data with better fallback handling
       setSymptomsData({
         lastName: data.lastName || data.last_name || (data.hrInfo && data.hrInfo.last_name) || '',
@@ -236,8 +228,6 @@ function ConsultWizard() {
       
       // Initialize medication data with better error handling
       const medications = data.medications || [];
-      console.log('Medications data:', medications);
-      
       const medicationsList = medications.length > 0 
         ? medications.map(med => ({
             id: med.id || null, // Include medication ID for updates
@@ -246,9 +236,6 @@ function ConsultWizard() {
             quantity: med.quantity ? String(med.quantity) : ''
           }))
         : [{ id: null, medicationName: '', dosage: '', quantity: '' }];
-      
-      console.log('Processed medications list:', medicationsList);
-      
       setMedicationData({
         medications: medicationsList,
         diagnostics: data.diagnostics || '',
@@ -258,7 +245,6 @@ function ConsultWizard() {
       // Set the initial hr_info_id for edit mode
       const hrInfoId = data.hr_info_id || (data.hrInfo && data.hrInfo.id);
       setSelectedHrInfoId(hrInfoId);
-      console.log('Initialized selectedHrInfoId:', hrInfoId);
     }
   }, [isEditMode, initialData, consultationData]);
 
@@ -492,7 +478,7 @@ function ConsultWizard() {
       if (searchData.aka) searchParams.append('akaNickname', searchData.aka);
 
       // API call to search hr_info table - if no params, it will return all records
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/search?${searchParams.toString()}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/search?${searchParams.toString()}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -523,26 +509,7 @@ function ConsultWizard() {
       setIsLoading(false);
     } catch (error) {
       console.error('Error searching HR info records:', error);
-      
-      // Fallback to mock data if API fails
-      const mockResults = [
-        {
-          id: 1,
-          last_name: 'Santos',
-          first_name: 'Juan',
-          middle_name: 'Cruz',
-          aka: 'Johnny'
-        },
-        {
-          id: 2,
-          last_name: 'Reyes',
-          first_name: 'Ana',
-          middle_name: 'Lopez',
-          aka: 'Annie'
-        }
-      ];
-      
-      setSearchResults(mockResults);
+      setSearchResults([]);
       setIsLoading(false);
     }
   };
@@ -584,12 +551,11 @@ function ConsultWizard() {
   };
 
   const handleSelectRecord = async (record) => {
-    console.log('Initiating PDL selection process for:', record);
     setPdlDetailsLoading(true);
     
     try {
       // Fetch complete PDL record from hr_info table with cell relationship
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/${record.id}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -598,11 +564,6 @@ function ConsultWizard() {
 
       if (response.ok) {
         const fullRecord = await response.json();
-        console.log('Full PDL record:', fullRecord);
-        console.log('Cell ID:', fullRecord.cell_id);
-        console.log('Cell data:', fullRecord.cell);
-        console.log('Cell no:', fullRecord.cell_no);
-        
         // Set the selected PDL for confirmation modal
         setSelectedPDLForConfirm(fullRecord);
         setShowPDLConfirmModal(true);
@@ -675,11 +636,6 @@ function ConsultWizard() {
       currentCell: selectedPDLForConfirm.cell_no || selectedPDLForConfirm.cell?.cell_no || 'Unassigned',
       photo: selectedPDLForConfirm.photo_of_pdl || null
     };
-    
-    console.log('=== PDL Photo Debug ===');
-    console.log('Photo field from API (photo_of_pdl):', selectedPDLForConfirm.photo_of_pdl);
-    console.log('Full photo URL:', pdlDataForStorage.photo);
-    console.log('Complete PDL data for storage:', pdlDataForStorage);
     localStorage.setItem('selectedPDL', JSON.stringify(pdlDataForStorage));
     
     // Update the selected PDL display state immediately
@@ -687,8 +643,6 @@ function ConsultWizard() {
     
     // Update the selected hr_info_id
     setSelectedHrInfoId(selectedPDLForConfirm.id);
-    console.log('Updated selectedHrInfoId to:', selectedPDLForConfirm.id);
-    
     // Auto-fill the symptoms form with selected record data
     const autoFilledSymptomsData = {
       ...symptomsData, // Preserve existing form data
@@ -734,14 +688,14 @@ function ConsultWizard() {
   const handleScheduleCheckup = async (record) => {
     setPdlDetailsLoading(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
+      const response = await authFetch(`${API_BASE_URL}/api/hr-info/${record.id}`);
       if (response.ok) {
         const fullData = await response.json();
         setSelectedPDLForSchedule(fullData);
         
         // Fetch existing follow-up consultations and pre-populate selected dates
         try {
-          const followUpResponse = await fetch(`${API_BASE_URL}/api/followup-consult/patient/${record.id}`);
+          const followUpResponse = await authFetch(`${API_BASE_URL}/api/followup-consult/patient/${record.id}`);
           if (followUpResponse.ok) {
             const followUpData = await followUpResponse.json();
             // Store full records with IDs
@@ -804,10 +758,7 @@ function ConsultWizard() {
           }),
           nod_md: currentUserId ? parseInt(currentUserId) : null
         };
-
-        console.log('Submitting new scheduled checkups:', followUpPayload);
-
-        const response = await fetch(`${API_BASE_URL}/api/followup-consult`, {
+        const response = await authFetch(`${API_BASE_URL}/api/followup-consult`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -826,10 +777,8 @@ function ConsultWizard() {
           throw new Error('Failed to save scheduled checkup');
         }
 
-        const result = await response.json();
-        console.log('Checkup scheduled successfully:', result);
+        await response.json();
       } else {
-        console.log('No new dates to submit');
       }
 
       // Store success data and show success modal
@@ -870,7 +819,7 @@ function ConsultWizard() {
       if (existingRecord) {
         // Delete from database
         try {
-          const response = await fetch(`${API_BASE_URL}/api/followup-consult/${existingRecord.id}`, {
+          const response = await authFetch(`${API_BASE_URL}/api/followup-consult/${existingRecord.id}`, {
             method: 'DELETE',
             headers: {
               'Content-Type': 'application/json',
@@ -878,7 +827,6 @@ function ConsultWizard() {
           });
           
           if (response.ok) {
-            console.log('Follow-up consultation deleted successfully');
             // Remove from records array
             setFollowUpRecords(prev => prev.filter(r => r.id !== existingRecord.id));
           } else {
@@ -906,7 +854,7 @@ function ConsultWizard() {
     if (followUpRecords.length > 0) {
       try {
         const deletePromises = followUpRecords.map(record =>
-          fetch(`${API_BASE_URL}/api/followup-consult/${record.id}`, {
+          authFetch(`${API_BASE_URL}/api/followup-consult/${record.id}`, {
             method: 'DELETE',
             headers: {
               'Content-Type': 'application/json',
@@ -915,7 +863,6 @@ function ConsultWizard() {
         );
         
         await Promise.all(deletePromises);
-        console.log('All follow-up consultations deleted successfully');
         setFollowUpRecords([]);
       } catch (error) {
         console.error('Error deleting follow-up consultations:', error);
@@ -994,7 +941,8 @@ function ConsultWizard() {
     if (!isEditMode) {
       // For create mode, check if PDL is selected
       if (!selectedHrInfoId) {
-        const selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}');
+        let selectedPDL = {};
+        try { selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}'); } catch { /* corrupted */ }
         if (!selectedPDL.id) {
           missing.push({ field: 'PDL Selection', section: 'Patient Selection' });
         }
@@ -1053,17 +1001,16 @@ function ConsultWizard() {
         } else {
           hr_info_id = selectedHrInfoId;
           if (!hr_info_id) {
-            const selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}');
+            let selectedPDL = {};
+            try { selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}'); } catch { /* corrupted */ }
             hr_info_id = selectedPDL.id;
           }
         }
 
         if (hr_info_id) {
-          const response = await fetch(`${API_BASE_URL}/api/followup-consult/patient/${hr_info_id}`);
+          const response = await authFetch(`${API_BASE_URL}/api/followup-consult/patient/${hr_info_id}`);
           if (response.ok) {
             const records = await response.json();
-            console.log('Existing follow-up consultations:', records);
-            
             // Store records with IDs
             setFollowUpRecords(records);
             
@@ -1122,14 +1069,12 @@ function ConsultWizard() {
         // For edit mode, use the selected hr_info_id (which can be different if PDL was changed)
         hr_info_id = selectedHrInfoId || initialData?.hr_info_id || consultationData?.hr_info_id;
         health_consult_id = initialData?.id || consultationData?.id || location.state?.recordId;
-        
-        console.log('Updating consultation ID:', health_consult_id);
-        console.log('Using hr_info_id:', hr_info_id, '(selectedHrInfoId:', selectedHrInfoId, ')');
       } else {
         // For create mode, use selectedHrInfoId or fallback to localStorage
         hr_info_id = selectedHrInfoId;
         if (!hr_info_id) {
-          const selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}');
+          let selectedPDL = {};
+          try { selectedPDL = JSON.parse(localStorage.getItem('selectedPDL') || '{}'); } catch { /* corrupted */ }
           hr_info_id = selectedPDL.id;
         }
       }
@@ -1157,13 +1102,8 @@ function ConsultWizard() {
       }
 
       // Debug: Log the data being sent
-      console.log('Sending health consultation data:', healthConsultData);
-      console.log('Current user data:', currentUser);
-      console.log('Current user ID:', currentUserId);
-      console.log('Is edit mode:', isEditMode);
-
       // Submit or update health consultation data
-      const consultResponse = await fetch(
+      const consultResponse = await authFetch(
         isEditMode 
           ? `${API_BASE_URL}/api/health-consult/${health_consult_id}`
           : `${API_BASE_URL}/api/health-consult`,
@@ -1220,11 +1160,8 @@ function ConsultWizard() {
               quantity: medication.quantity || null
             }))
         };
-
-        console.log('Updating medications with payload:', medicationPayload);
-
         medicationPromises = [
-          fetch(`${API_BASE_URL}/api/medications/consultation/${health_consult_id}/update-batch`, {
+          authFetch(`${API_BASE_URL}/api/medications/consultation/${health_consult_id}/update-batch`, {
             method: 'PUT',
             headers: {
               'Content-Type': 'application/json',
@@ -1243,10 +1180,7 @@ function ConsultWizard() {
               dosage: medication.dosage,
               quantity: medication.quantity || null
             };
-
-            console.log('Creating medication data:', medicationPayload);
-
-            return fetch(`${API_BASE_URL}/api/medications`, {
+            return authFetch(`${API_BASE_URL}/api/medications`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -1283,11 +1217,6 @@ function ConsultWizard() {
         const newDates = followUpDates.filter(date => 
           !existingDates.includes(date.toDateString())
         );
-        
-        console.log('Total selected dates:', followUpDates.length);
-        console.log('Existing dates in DB:', existingDates.length);
-        console.log('New dates to submit:', newDates.length);
-        
         // Only submit if there are new dates to add
         if (newDates.length > 0) {
           const followUpPayload = {
@@ -1301,10 +1230,7 @@ function ConsultWizard() {
             }),
             nod_md: currentUserId ? parseInt(currentUserId) : null
           };
-
-          console.log('Submitting follow-up consultations:', followUpPayload);
-
-          const followUpResponse = await fetch(`${API_BASE_URL}/api/followup-consult`, {
+          const followUpResponse = await authFetch(`${API_BASE_URL}/api/followup-consult`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -1323,11 +1249,9 @@ function ConsultWizard() {
             // Don't throw error here - consultation was saved successfully, just log the follow-up error
             console.warn('Main consultation saved but follow-up dates failed to save');
           } else {
-            const followUpResult = await followUpResponse.json();
-            console.log('Follow-up consultations saved successfully:', followUpResult);
+            await followUpResponse.json();
           }
         } else {
-          console.log('No new dates to submit - all dates already exist in database');
         }
       }
 
@@ -1337,9 +1261,8 @@ function ConsultWizard() {
         try {
           const pdlData = JSON.parse(storedPDL);
           if (pdlData.followUpConsultationId) {
-            console.log('Deleting follow-up consultation with ID:', pdlData.followUpConsultationId);
             try {
-              const deleteResponse = await fetch(`${API_BASE_URL}/api/followup-consult/${pdlData.followUpConsultationId}`, {
+              const deleteResponse = await authFetch(`${API_BASE_URL}/api/followup-consult/${pdlData.followUpConsultationId}`, {
                 method: 'DELETE',
                 headers: {
                   'Content-Type': 'application/json',
@@ -1347,7 +1270,6 @@ function ConsultWizard() {
               });
               
               if (deleteResponse.ok) {
-                console.log('Follow-up consultation deleted successfully');
               } else {
                 console.warn('Failed to delete follow-up consultation, but consultation was saved');
               }
@@ -1642,7 +1564,7 @@ function ConsultWizard() {
                     <>
                       <div className={styles.progressStep}>
                         <div className={`${styles.stepCircle} ${searchStepClass}`}>
-                          {isSearchVisited && isSearchComplete ? '✓' : isSearchVisited && !isSearchComplete ? '!' : '1'}
+                          {isSearchVisited && isSearchComplete ? 'âœ“' : isSearchVisited && !isSearchComplete ? '!' : '1'}
                         </div>
                         <span className={`${styles.stepLabel} ${
                           currentView === 'search' ? styles.stepActive : ''
@@ -1657,7 +1579,7 @@ function ConsultWizard() {
                       </div>
                       <div className={styles.progressStep}>
                         <div className={`${styles.stepCircle} ${symptomsStepClass}`}>
-                          {isSymptomsVisited && isSymptomsComplete ? '✓' : isSymptomsVisited && !isSymptomsComplete ? '!' : '2'}
+                          {isSymptomsVisited && isSymptomsComplete ? 'âœ“' : isSymptomsVisited && !isSymptomsComplete ? '!' : '2'}
                         </div>
                         <span className={`${styles.stepLabel} ${
                           currentView === 'symptoms' ? styles.stepActive : ''
@@ -1674,7 +1596,7 @@ function ConsultWizard() {
                         <div className={`${styles.stepCircle} ${
                           currentView === 'medication' ? styles.stepCurrent : styles.stepPending
                         }`}>
-                          {currentView === 'medication' && isMedComplete ? '✓' : '3'}
+                          {currentView === 'medication' && isMedComplete ? 'âœ“' : '3'}
                         </div>
                         <span className={`${styles.stepLabel} ${
                           currentView === 'medication' ? styles.stepActive : ''
@@ -1902,6 +1824,7 @@ function ConsultWizard() {
                           name="lastName" 
                           value={searchData.lastName} 
                           onChange={handleInputChange} 
+                          onKeyDown={lettersOnly}
                           className={styles.formInput} 
                           placeholder="Enter last name"
                           autoComplete="off" 
@@ -1914,6 +1837,7 @@ function ConsultWizard() {
                           name="firstName" 
                           value={searchData.firstName} 
                           onChange={handleInputChange} 
+                          onKeyDown={lettersOnly}
                           className={styles.formInput} 
                           placeholder="Enter first name"
                           autoComplete="off" 
@@ -1926,6 +1850,7 @@ function ConsultWizard() {
                           name="middleName" 
                           value={searchData.middleName} 
                           onChange={handleInputChange} 
+                          onKeyDown={lettersOnly}
                           className={styles.formInput} 
                           placeholder="Enter middle name"
                           autoComplete="off" 
@@ -1938,6 +1863,7 @@ function ConsultWizard() {
                           name="aka" 
                           value={searchData.aka} 
                           onChange={handleInputChange} 
+                          onKeyDown={lettersOnly}
                           className={styles.formInput} 
                           placeholder="Also Known As"
                           autoComplete="off" 
@@ -2380,7 +2306,7 @@ function ConsultWizard() {
 
                   <div className={styles.pdlDetailItem}>
                     <label>Sex:</label>
-                    <span>{selectedPDLForConfirm.sex || 'N/A'}</span>
+                    <span>{selectedPDLForConfirm.sex === 'M' ? 'Male' : selectedPDLForConfirm.sex === 'F' ? 'Female' : selectedPDLForConfirm.sex || 'N/A'}</span>
                   </div>
 
                   <div className={styles.pdlDetailItem}>
@@ -2482,7 +2408,7 @@ function ConsultWizard() {
 
                   <div className={styles.pdlDetailItem}>
                     <label>Sex:</label>
-                    <span>{selectedPDLForSchedule.sex || 'N/A'}</span>
+                    <span>{selectedPDLForSchedule.sex === 'M' ? 'Male' : selectedPDLForSchedule.sex === 'F' ? 'Female' : selectedPDLForSchedule.sex || 'N/A'}</span>
                   </div>
 
                   <div className={styles.pdlDetailItem}>

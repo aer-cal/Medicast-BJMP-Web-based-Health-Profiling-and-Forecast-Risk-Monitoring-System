@@ -17,39 +17,45 @@ class AnalyticsController extends Controller
     public function getKpis()
     {
         try {
-            // Health Records - count from hr_info table
-            $healthRecords = HrInfo::count();
+            // Health Records - count from hr_info table (exclude archived PDLs)
+            $healthRecords = HrInfo::whereDoesntHave('hrFinalRemarks')->count();
             
             // Daily Consultation - count today's health consultations from hr_info table (using date_of_commitment)
-            $dailyConsultation = HrInfo::whereDate('date_of_commitment', Carbon::today())->count();
+            $dailyConsultation = HrInfo::whereDoesntHave('hrFinalRemarks')->whereDate('date_of_commitment', Carbon::today())->count();
             
-            // General Dormitory - count from hr_c_tb_conclusion where recommendation = 'dorm'
-            $generalDormitory = HrCTbConclusion::where('recommendation', 'dorm')->count();
+            // General Dormitory - count from hr_c_tb_conclusion where recommendation = 'dorm' (exclude archived)
+            $generalDormitory = HrCTbConclusion::where('recommendation', 'dorm')
+                ->whereHas('hrInfo', fn($q) => $q->whereDoesntHave('hrFinalRemarks'))->count();
             
-            // Isolation - count from hr_c_tb_conclusion where recommendation = 'isolated'
-            $isolation = HrCTbConclusion::where('recommendation', 'isolated')->count();
+            // Isolation - count from hr_c_tb_conclusion where recommendation = 'isolated' (exclude archived)
+            $isolation = HrCTbConclusion::where('recommendation', 'isolated')
+                ->whereHas('hrInfo', fn($q) => $q->whereDoesntHave('hrFinalRemarks'))->count();
             
-            // Hospital - count from hr_c_tb_conclusion where recommendation = 'hospitalized'
-            $hospital = HrCTbConclusion::where('recommendation', 'hospitalized')->count();
+            // Hospital - count from hr_c_tb_conclusion where recommendation = 'hospitalized' (exclude archived)
+            $hospital = HrCTbConclusion::where('recommendation', 'hospitalized')
+                ->whereHas('hrInfo', fn($q) => $q->whereDoesntHave('hrFinalRemarks'))->count();
             
             // Calculate trends (comparing to previous period - 7 days ago)
-            $previousHealthRecords = HrInfo::where('created_at', '<', Carbon::now()->subDays(7))->count();
+            $previousHealthRecords = HrInfo::whereDoesntHave('hrFinalRemarks')->where('created_at', '<', Carbon::now()->subDays(7))->count();
             $healthRecordsTrend = $previousHealthRecords > 0 ? (($healthRecords - $previousHealthRecords) / $previousHealthRecords) * 100 : 0;
             
-            $previousDailyConsultation = HrInfo::whereDate('date_of_commitment', Carbon::yesterday())->count();
+            $previousDailyConsultation = HrInfo::whereDoesntHave('hrFinalRemarks')->whereDate('date_of_commitment', Carbon::yesterday())->count();
             $dailyConsultationTrend = $previousDailyConsultation > 0 ? (($dailyConsultation - $previousDailyConsultation) / $previousDailyConsultation) * 100 : 0;
             
             $previousGeneralDormitory = HrCTbConclusion::where('recommendation', 'dorm')
+                ->whereHas('hrInfo', fn($q) => $q->whereDoesntHave('hrFinalRemarks'))
                 ->where('created_at', '<', Carbon::now()->subDays(7))
                 ->count();
             $generalDormitoryTrend = $previousGeneralDormitory > 0 ? (($generalDormitory - $previousGeneralDormitory) / $previousGeneralDormitory) * 100 : 0;
             
             $previousIsolation = HrCTbConclusion::where('recommendation', 'isolated')
+                ->whereHas('hrInfo', fn($q) => $q->whereDoesntHave('hrFinalRemarks'))
                 ->where('created_at', '<', Carbon::now()->subDays(7))
                 ->count();
             $isolationTrend = $previousIsolation > 0 ? (($isolation - $previousIsolation) / $previousIsolation) * 100 : 0;
             
             $previousHospital = HrCTbConclusion::where('recommendation', 'hospitalized')
+                ->whereHas('hrInfo', fn($q) => $q->whereDoesntHave('hrFinalRemarks'))
                 ->where('created_at', '<', Carbon::now()->subDays(7))
                 ->count();
             $hospitalTrend = $previousHospital > 0 ? (($hospital - $previousHospital) / $previousHospital) * 100 : 0;
@@ -106,7 +112,7 @@ class AnalyticsController extends Controller
             $trends = [];
             for ($i = $days; $i >= 0; $i--) {
                 $date = Carbon::now()->subDays($i);
-                $count = HrInfo::whereDate('created_at', '<=', $date)->count();
+                $count = HrInfo::whereDoesntHave('hrFinalRemarks')->whereDate('created_at', '<=', $date)->count();
                 
                 $trends[] = [
                     'date' => $date->format('Y-m-d'),
@@ -129,7 +135,8 @@ class AnalyticsController extends Controller
         try {
             // Age distribution - calculated from date_of_birth using proper SQL
             // Use CAST to ensure proper numeric comparison and filter out invalid dates
-            $ageGroups = HrInfo::where('date_of_birth', '!=', '0000-00-00')
+            $ageGroups = HrInfo::whereDoesntHave('hrFinalRemarks')
+                ->where('date_of_birth', '!=', '0000-00-00')
                 ->whereNotNull('date_of_birth')
                 ->where('date_of_birth', '<=', DB::raw('CURDATE()'))  // Ensure birth date is not in future
                 ->selectRaw('
@@ -154,8 +161,9 @@ class AnalyticsController extends Controller
                 ')
                 ->get();
 
-            // Gender distribution - using hr_info table
-            $genderDistribution = HrInfo::select('sex', DB::raw('COUNT(*) as count'))
+            // Gender distribution - using hr_info table (exclude archived)
+            $genderDistribution = HrInfo::whereDoesntHave('hrFinalRemarks')
+                ->select('sex', DB::raw('COUNT(*) as count'))
                 ->whereIn('sex', ['Male', 'Female', 'M', 'F'])
                 ->groupBy('sex')
                 ->get();
@@ -264,9 +272,9 @@ class AnalyticsController extends Controller
     public function getFacilityAnalytics()
     {
         try {
-            // Get gender distribution for facility layout - using hr_info table
-            $maleCount = HrInfo::whereIn('sex', ['Male', 'M'])->count();
-            $femaleCount = HrInfo::whereIn('sex', ['Female', 'F'])->count();
+            // Get gender distribution for facility layout - using hr_info table (exclude archived)
+            $maleCount = HrInfo::whereDoesntHave('hrFinalRemarks')->whereIn('sex', ['Male', 'M'])->count();
+            $femaleCount = HrInfo::whereDoesntHave('hrFinalRemarks')->whereIn('sex', ['Female', 'F'])->count();
 
             // Assumed capacities
             $maleCapacity = 650;
@@ -322,6 +330,7 @@ class AnalyticsController extends Controller
                 '),
                 DB::raw('COUNT(*) as count')
             )
+            ->whereDoesntHave('hrFinalRemarks')
             ->whereNotNull('date_of_birth')
             ->where('date_of_birth', '!=', '0000-00-00')
             ->groupBy('age_group')
@@ -370,7 +379,8 @@ class AnalyticsController extends Controller
     public function getGenderDistribution()
     {
         try {
-            $genderData = HrInfo::select('sex', DB::raw('COUNT(*) as count'))
+            $genderData = HrInfo::whereDoesntHave('hrFinalRemarks')
+                ->select('sex', DB::raw('COUNT(*) as count'))
                 ->whereNotNull('sex')
                 ->groupBy('sex')
                 ->get();
@@ -436,7 +446,8 @@ class AnalyticsController extends Controller
     private function calculateAverageAge()
     {
         try {
-            $averageAge = HrInfo::whereNotNull('age')
+            $averageAge = HrInfo::whereDoesntHave('hrFinalRemarks')
+                ->whereNotNull('age')
                 ->where('age', '>', 0)
                 ->avg('age');
             
@@ -452,7 +463,8 @@ class AnalyticsController extends Controller
     private function calculateAverageAgeFromDOB()
     {
         try {
-            $averageAge = HrInfo::whereNotNull('date_of_birth')
+            $averageAge = HrInfo::whereDoesntHave('hrFinalRemarks')
+                ->whereNotNull('date_of_birth')
                 ->where('date_of_birth', '!=', '0000-00-00')
                 ->selectRaw('AVG(TIMESTAMPDIFF(YEAR, date_of_birth, CURDATE())) as avg_age')
                 ->value('avg_age');
@@ -469,21 +481,21 @@ class AnalyticsController extends Controller
     public function getHealthRecordsCount()
     {
         try {
-            $totalRecords = HrInfo::count();
+            $totalRecords = HrInfo::whereDoesntHave('hrFinalRemarks')->count();
             
             // Get additional stats
-            $todayRecords = HrInfo::whereDate('created_at', Carbon::today())->count();
-            $thisWeekRecords = HrInfo::whereBetween('created_at', [
+            $todayRecords = HrInfo::whereDoesntHave('hrFinalRemarks')->whereDate('created_at', Carbon::today())->count();
+            $thisWeekRecords = HrInfo::whereDoesntHave('hrFinalRemarks')->whereBetween('created_at', [
                 Carbon::now()->startOfWeek(),
                 Carbon::now()->endOfWeek()
             ])->count();
-            $thisMonthRecords = HrInfo::whereBetween('created_at', [
+            $thisMonthRecords = HrInfo::whereDoesntHave('hrFinalRemarks')->whereBetween('created_at', [
                 Carbon::now()->startOfMonth(),
                 Carbon::now()->endOfMonth()
             ])->count();
             
             // Calculate growth trend (compared to last month)
-            $lastMonthRecords = HrInfo::whereBetween('created_at', [
+            $lastMonthRecords = HrInfo::whereDoesntHave('hrFinalRemarks')->whereBetween('created_at', [
                 Carbon::now()->subMonth()->startOfMonth(),
                 Carbon::now()->subMonth()->endOfMonth()
             ])->count();
@@ -519,12 +531,18 @@ class AnalyticsController extends Controller
     public function getGeneralDormitoryCount()
     {
         try {
-            $totalRecords = HrCTbConclusion::where('recommendation', 'dorm')->count();
+            $totalRecords = HrCTbConclusion::where('recommendation', 'dorm')
+                ->whereHas('hrInfo', fn($q) => $q->whereDoesntHave('hrFinalRemarks'))->count();
             
             // Since this table doesn't have timestamps, we'll use simplified stats
             // We can join with hr_info table to get creation dates if needed
             $recentRecords = HrCTbConclusion::join('hr_info', 'hr_c_tb_conclusion.hr_info_id', '=', 'hr_info.id')
                 ->where('hr_c_tb_conclusion.recommendation', 'dorm')
+                ->whereNotExists(function ($query) {
+                    $query->select(DB::raw(1))
+                        ->from('hr_final_remarks')
+                        ->whereColumn('hr_final_remarks.hr_info_id', 'hr_info.id');
+                })
                 ->whereDate('hr_info.created_at', '>=', Carbon::now()->subDays(30))
                 ->count();
 
@@ -556,12 +574,18 @@ class AnalyticsController extends Controller
     public function getIsolationCount()
     {
         try {
-            $totalRecords = HrCTbConclusion::where('recommendation', 'isolated')->count();
+            $totalRecords = HrCTbConclusion::where('recommendation', 'isolated')
+                ->whereHas('hrInfo', fn($q) => $q->whereDoesntHave('hrFinalRemarks'))->count();
             
             // Since this table doesn't have timestamps, we'll use simplified stats
             // We can join with hr_info table to get creation dates if needed
             $recentRecords = HrCTbConclusion::join('hr_info', 'hr_c_tb_conclusion.hr_info_id', '=', 'hr_info.id')
                 ->where('hr_c_tb_conclusion.recommendation', 'isolated')
+                ->whereNotExists(function ($query) {
+                    $query->select(DB::raw(1))
+                        ->from('hr_final_remarks')
+                        ->whereColumn('hr_final_remarks.hr_info_id', 'hr_info.id');
+                })
                 ->whereDate('hr_info.created_at', '>=', Carbon::now()->subDays(30))
                 ->count();
 
@@ -593,12 +617,18 @@ class AnalyticsController extends Controller
     public function getHospitalCount()
     {
         try {
-            $totalRecords = HrCTbConclusion::where('recommendation', 'hospitalized')->count();
+            $totalRecords = HrCTbConclusion::where('recommendation', 'hospitalized')
+                ->whereHas('hrInfo', fn($q) => $q->whereDoesntHave('hrFinalRemarks'))->count();
             
             // Since this table doesn't have timestamps, we'll use simplified stats
             // We can join with hr_info table to get creation dates if needed
             $recentRecords = HrCTbConclusion::join('hr_info', 'hr_c_tb_conclusion.hr_info_id', '=', 'hr_info.id')
                 ->where('hr_c_tb_conclusion.recommendation', 'hospitalized')
+                ->whereNotExists(function ($query) {
+                    $query->select(DB::raw(1))
+                        ->from('hr_final_remarks')
+                        ->whereColumn('hr_final_remarks.hr_info_id', 'hr_info.id');
+                })
                 ->whereDate('hr_info.created_at', '>=', Carbon::now()->subDays(30))
                 ->count();
 
@@ -730,7 +760,14 @@ class AnalyticsController extends Controller
     {
         try {
             $cells = DB::table('no_of_cell')
-                ->leftJoin('hr_info', 'no_of_cell.id', '=', 'hr_info.cell_id')
+                ->leftJoin('hr_info', function ($join) {
+                    $join->on('no_of_cell.id', '=', 'hr_info.cell_id')
+                         ->whereNotExists(function ($query) {
+                             $query->select(DB::raw(1))
+                                 ->from('hr_final_remarks')
+                                 ->whereColumn('hr_final_remarks.hr_info_id', 'hr_info.id');
+                         });
+                })
                 ->select(
                     'no_of_cell.id',
                     'no_of_cell.type_of_cell',

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import styles from '../css-isolated/consult_followup.module.css';
+import authFetch from '../utils/authFetch';
 
 function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = true, initialDate = null }) {
   const navigate = useNavigate();
@@ -51,7 +52,7 @@ function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = t
   const fetchFollowUpConsultations = async () => {
     try {
       setIsLoading(true);
-      const response = await fetch(`${API_BASE_URL}/api/followup-consult`);
+      const response = await authFetch(`${API_BASE_URL}/api/followup-consult`);
       if (response.ok) {
         const data = await response.json();
         setFollowUpConsultations(data);
@@ -259,7 +260,7 @@ function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = t
     if (!consultationToDelete) return;
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/followup-consult/${consultationToDelete.id}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/followup-consult/${consultationToDelete.id}`, {
         method: 'DELETE'
       });
 
@@ -362,7 +363,7 @@ function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = t
     setEditDateError('');
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/followup-consult/${consultationToEdit.id}`, {
+      const response = await authFetch(`${API_BASE_URL}/api/followup-consult/${consultationToEdit.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
@@ -659,7 +660,7 @@ function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = t
 
                   <div className={styles.pdlDetailItem}>
                     <label>Sex:</label>
-                    <span>{selectedPDLForConfirm.sex || 'N/A'}</span>
+                    <span>{selectedPDLForConfirm.sex === 'M' ? 'Male' : selectedPDLForConfirm.sex === 'F' ? 'Female' : selectedPDLForConfirm.sex || 'N/A'}</span>
                   </div>
 
                   <div className={styles.pdlDetailItem}>
