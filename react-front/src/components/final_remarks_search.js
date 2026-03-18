@@ -489,14 +489,15 @@ function FinalRemarksSearch() {
               border-color: #000;
             }
             input[type="checkbox"]:checked::after {
-              content: 'âœ“';
+              content: '';
               position: absolute;
-              color: #fff;
-              font-size: 10px;
-              font-weight: bold;
-              top: 50%;
+              width: 3px;
+              height: 7px;
+              border: solid #fff;
+              border-width: 0 2px 2px 0;
+              top: 45%;
               left: 50%;
-              transform: translate(-50%, -50%);
+              transform: translate(-50%, -50%) rotate(45deg);
             }
             table {
               width: 100%;
@@ -2232,7 +2233,7 @@ function FinalRemarksSearch() {
                 {dateRangeMode === 'single' ? 'Select Final Remarks Date' :
                  isStartDateModal ? 'Select Start Date' : 'Select End Date'}
               </h3>
-              <button className={styles.modalCloseBtn} onClick={() => { setIsDateModalOpen(false); setModalError(''); }}>Ã—</button>
+              <button className={styles.modalCloseBtn} onClick={() => { setIsDateModalOpen(false); setModalError(''); }}>&times;</button>
             </div>
             <div className={styles.modalBody}>
               {modalError && (
@@ -2427,7 +2428,7 @@ function FinalRemarksSearch() {
                   </svg>
                   PDF
                 </button>
-                <button className={modalStyles.jbrCloseBtn} onClick={closeModal}>Ã—</button>
+                <button className={modalStyles.jbrCloseBtn} onClick={closeModal}>&times;</button>
               </div>
             </div>
 
@@ -2493,14 +2494,15 @@ function FinalRemarksSearch() {
                             border-color: #000;
                           }
                           #front-form-container input[type="checkbox"]:checked::after {
-                            content: 'âœ“';
+                            content: '';
                             position: absolute;
-                            color: #fff;
-                            font-size: 14px;
-                            font-weight: bold;
-                            top: 50%;
+                            width: 4px;
+                            height: 9px;
+                            border: solid #fff;
+                            border-width: 0 2px 2px 0;
+                            top: 45%;
                             left: 50%;
-                            transform: translate(-50%, -50%);
+                            transform: translate(-50%, -50%) rotate(45deg);
                           }
                         `}
                       </style>
@@ -3651,14 +3653,15 @@ function FinalRemarksSearch() {
                             border-color: #000;
                           }
                           #back-form-container input[type="checkbox"]:checked::after {
-                            content: 'âœ“';
+                            content: '';
                             position: absolute;
-                            color: #fff;
-                            font-size: 14px;
-                            font-weight: bold;
-                            top: 50%;
+                            width: 4px;
+                            height: 9px;
+                            border: solid #fff;
+                            border-width: 0 2px 2px 0;
+                            top: 45%;
                             left: 50%;
-                            transform: translate(-50%, -50%);
+                            transform: translate(-50%, -50%) rotate(45deg);
                           }
                         `}
                       </style>

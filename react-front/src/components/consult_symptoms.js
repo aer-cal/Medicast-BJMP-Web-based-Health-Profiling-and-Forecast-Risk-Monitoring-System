@@ -172,13 +172,15 @@ function ConsultSymptoms({ hideSystemHeader = false, formData: externalFormData,
           <div className={styles.modalHeader}>
             <h3>📅 Select Consultation Date</h3>
             <button 
+              type="button"
+              aria-label="Close date modal"
               className={styles.modalCloseBtn}
               onClick={() => {
                 setIsDateModalOpen(false);
                 setModalError('');
               }}
             >
-              Ã—
+              &times;
             </button>
           </div>
           

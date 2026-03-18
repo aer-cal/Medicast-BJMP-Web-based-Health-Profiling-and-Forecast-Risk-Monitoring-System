@@ -417,6 +417,12 @@
     border-radius: 1px;
   }
 
+  .requiredLabel::after {
+    content: ' *';
+    color: #ef4444;
+    font-weight: 700;
+  }
+
   .formInput,
   .formTextarea {
     width: 100%;

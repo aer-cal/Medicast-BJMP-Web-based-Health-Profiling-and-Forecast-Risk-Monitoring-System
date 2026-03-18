@@ -115,13 +115,15 @@ function TBScreening({ values = {}, onChange, isDarkMode = false, formState, act
             </div>
             {/* Checklist Items */}
             <div className={styles.tbRow}>
-              <div className={styles.tbLabel}>A. Unexplained cough, any duration</div>
+              <div className={`${styles.tbLabel} ${styles.requiredTbLabel}`}>
+                <span>A. Unexplained cough, any duration <span className={styles.requiredAsterisk}>*</span></span>
+              </div>
               <div className={styles.tbRadio}><input type="radio" name="A" checked={checklist.A === true} onChange={() => handleChecklist('A', true)} /></div>
               <div className={styles.tbRadio}><input type="radio" name="A" checked={checklist.A === false} onChange={() => handleChecklist('A', false)} /></div>
             </div>
             <div className={styles.tbRow}>
-              <div className={styles.tbLabel}>
-                B. BMI {'<'} 18.5
+              <div className={`${styles.tbLabel} ${styles.requiredTbLabel}`}>
+                <span>B. BMI {'<'} 18.5 <span className={styles.requiredAsterisk}>*</span></span>
                 {formState?.physical?.vitals?.bmi && (
                   <span style={{fontSize: '12px', color: '#7091E6', marginLeft: '8px'}}>
                     (Current BMI: {formState.physical.vitals.bmi} - Auto-selected)
@@ -150,19 +152,24 @@ function TBScreening({ values = {}, onChange, isDarkMode = false, formState, act
               </div>
             </div>
             <div className={styles.tbRow}>
-              <div className={styles.tbLabel}>Known medical conditions<br /><span className={styles.tbNote}>(Clinical High-risk Groups: HIV/AIDS, diabetes, end-stage renal disease, cancer, connective tissue diseases, autoimmune diseases, silicosis, gastrectomy, solid organ transplantation, prolonged systemic steroids)</span></div>
+              <div className={`${styles.tbLabel} ${styles.requiredTbLabel}`}>
+                <span>Known medical conditions<span className={styles.requiredAsterisk}>*</span></span>
+                <span className={styles.tbNote}>(Clinical High-risk Groups: HIV/AIDS, diabetes, end-stage renal disease, cancer, connective tissue diseases, autoimmune diseases, silicosis, gastrectomy, solid organ transplantation, prolonged systemic steroids)</span>
+              </div>
               <div className={styles.tbRadio}><input type="radio" name="B_known" checked={checklist.B_known === true} onChange={() => handleChecklist('B_known', true)} /></div>
               <div className={styles.tbRadio}><input type="radio" name="B_known" checked={checklist.B_known === false} onChange={() => handleChecklist('B_known', false)} /></div>
             </div>
             {/* C. Section - Three checklist items */}
             <div className={styles.tbRow}>
-              <div className={styles.tbLabel}>C. Blood-streaked sputum</div>
+              <div className={`${styles.tbLabel} ${styles.requiredTbLabel}`}>
+                <span>C. Blood-streaked sputum <span className={styles.requiredAsterisk}>*</span></span>
+              </div>
               <div className={styles.tbRadio}><input type="radio" name="C_blood" checked={checklist.C_blood === true} onChange={() => handleChecklist('C_blood', true)} /></div>
               <div className={styles.tbRadio}><input type="radio" name="C_blood" checked={checklist.C_blood === false} onChange={() => handleChecklist('C_blood', false)} /></div>
             </div>
             <div className={styles.tbRow}>
-              <div className={styles.tbLabel}>
-                Weight loss or BMI {'<'} 18.5
+              <div className={`${styles.tbLabel} ${styles.requiredTbLabel}`}>
+                <span>Weight loss or BMI {'<'} 18.5 <span className={styles.requiredAsterisk}>*</span></span>
                 {formState?.physical?.vitals?.bmi && (
                   <span style={{fontSize: '12px', color: '#7091E6', marginLeft: '8px'}}>
                     {parseFloat(formState.physical.vitals.bmi) < 18.5 
@@ -197,17 +204,21 @@ function TBScreening({ values = {}, onChange, isDarkMode = false, formState, act
               </div>
             </div>
             <div className={styles.tbRow}>
-              <div className={styles.tbLabel}>Persistent fever</div>
+              <div className={`${styles.tbLabel} ${styles.requiredTbLabel}`}>
+                <span>Persistent fever <span className={styles.requiredAsterisk}>*</span></span>
+              </div>
               <div className={styles.tbRadio}><input type="radio" name="C_fever" checked={checklist.C_fever === true} onChange={() => handleChecklist('C_fever', true)} /></div>
               <div className={styles.tbRadio}><input type="radio" name="C_fever" checked={checklist.C_fever === false} onChange={() => handleChecklist('C_fever', false)} /></div>
             </div>
             <div className={styles.tbRow}>
-              <div className={styles.tbLabel}>D. Chest x-ray suggestive of TB</div>
+              <div className={`${styles.tbLabel} ${styles.requiredTbLabel}`}>
+                <span>D. Chest x-ray suggestive of TB <span className={styles.requiredAsterisk}>*</span></span>
+              </div>
               <div className={styles.tbRadio}><input type="radio" name="D" checked={checklist.D === true} onChange={() => handleChecklist('D', true)} /></div>
               <div className={styles.tbRadio}><input type="radio" name="D" checked={checklist.D === false} onChange={() => handleChecklist('D', false)} /></div>
             </div>
             <div className={styles.tbRow}>
-              <div className={styles.tbLabel}>E. History of previous TB treatment<br />
+              <div className={`${styles.tbLabel} ${styles.requiredTbLabel}`}><span>E. History of previous TB treatment<span className={styles.requiredAsterisk}>*</span></span>
                 <input
                   type="text"
                   className={styles.tbInput}
@@ -221,7 +232,7 @@ function TBScreening({ values = {}, onChange, isDarkMode = false, formState, act
               <div className={styles.tbRadio}><input type="radio" name="E" checked={checklist.E === false} onChange={() => handleChecklist('E', false)} /></div>
             </div>
             <div className={styles.tbRow}>
-              <div className={styles.tbLabel}>F. Exposure to TB case<br />
+              <div className={`${styles.tbLabel} ${styles.requiredTbLabel}`}><span>F. Exposure to TB case<span className={styles.requiredAsterisk}>*</span></span>
                 <input
                   type="text"
                   className={styles.tbInput}

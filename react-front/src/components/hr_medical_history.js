@@ -244,7 +244,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                             opacity: 0.7
                           }}
                         >
-                          ×
+                          &times;
                         </button>
                       </span>
                     ))}
@@ -377,7 +377,7 @@ function InitialHealthAssessment({ values, onChange, onSubmit, isDarkMode = fals
                     </div>
                   </div>
                   <div className={styles.formGroup}>
-                    <label className={styles.formLabel}>Blood Type</label>
+                    <label className={`${styles.formLabel} ${styles.requiredLabel}`}>Blood Type</label>
                     <select
                       name="bloodType"
                       value={formData.bloodType}

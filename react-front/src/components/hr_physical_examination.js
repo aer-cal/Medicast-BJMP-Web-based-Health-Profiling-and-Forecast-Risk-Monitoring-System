@@ -244,7 +244,7 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false, active
               </div>
               <div className={styles.formGrid}>
                 <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>Additional Details</label>
+                  <label className={`${styles.formLabel} ${styles.optionalLabel}`}>Additional Details</label>
                   <textarea
                     className={styles.formTextarea}
                     value={detailedFindings}
@@ -293,7 +293,7 @@ function PhysicalExamination({ values = {}, onChange, isDarkMode = false, active
                   ) : (
                     <div className={styles.checklistRow} key={item.label}>
                       <div className={styles.checklistLabel}>
-                        <span className={styles.checklistTitle}>{idx + 1}. {item.label}</span>
+                        <span className={`${styles.checklistTitle} ${styles.requiredChecklistTitle}`}>{idx + 1}. {item.label}</span>
                         {item.note && <span className={styles.checklistNote}> ({item.note})</span>}
                       </div>
                       <div className={styles.checklistRadio}>

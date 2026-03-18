@@ -815,11 +815,11 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                     <input type="text" name="firstName" value={values.firstName || ''} onChange={handleChange} onKeyDown={lettersOnly} className={styles.compactInput} />
                   </div>
                   <div className={styles.inputGroup}>
-                    <label className={styles.compactLabel}>Middle Name</label>
+                    <label className={`${styles.compactLabel} ${styles.optionalLabel}`}>Middle Name</label>
                     <input type="text" name="middleName" value={values.middleName || ''} onChange={handleChange} onKeyDown={lettersOnly} className={styles.compactInput} />
                   </div>
                   <div className={styles.inputGroup}>
-                    <label className={styles.compactLabel}>AKA (Also Known As)</label>
+                    <label className={`${styles.compactLabel} ${styles.optionalLabel}`}>AKA (Also Known As)</label>
                     <input type="text" name="aka" value={values.aka || ''} onChange={handleChange} onKeyDown={lettersOnly} className={styles.compactInput} placeholder="Also Known As" />
                   </div>
                 </div>
@@ -1074,7 +1074,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                       <input type="text" name="originLockup" value={values.originLockup ?? ''} onChange={handleChange} className={styles.compactInput} />
                     </div>
                     <div className={styles.inputGroup}>
-                      <label className={styles.compactLabel}>PhilHealth No.</label>
+                      <label className={`${styles.compactLabel} ${styles.optionalLabel}`}>PhilHealth No.</label>
                       <input type="text" name="philHealthNo" value={values.philHealthNo || ''} onChange={handleChange} onKeyDown={numbersWithDash} className={styles.compactInput} />
                     </div>
                   </div>
@@ -1141,7 +1141,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                               e.target.style.borderColor = 'rgba(239, 68, 68, 0.4)';
                             }}
                           >
-                            Ã—
+                            &times;
                           </button>
                         </div>
                       ) : (
@@ -1166,11 +1166,11 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                       <input type="text" name="caseNo" value={values.caseNo || ''} onChange={handleChange} className={styles.compactInput} placeholder="e.g., 2024-001" />
                     </div>
                     <div className={styles.inputGroup}>
-                      <label className={styles.compactLabel}>Name of Contact Person</label>
+                      <label className={`${styles.compactLabel} ${styles.optionalLabel}`}>Name of Contact Person</label>
                       <input type="text" name="contactPerson" value={values.contactPerson || ''} onChange={handleChange} onKeyDown={lettersOnly} className={styles.compactInput} />
                     </div>
                     <div className={styles.inputGroup}>
-                      <label className={styles.compactLabel}>Relationship</label>
+                      <label className={`${styles.compactLabel} ${styles.optionalLabel}`}>Relationship</label>
                       <select name="relationship" value={values.relationship || ''} onChange={handleChange} className={styles.compactInput}>
                         <option value="">Select Relationship</option>
                         <option value="Spouse">Spouse</option>
@@ -1201,11 +1201,11 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                   {/* Second Row - Address and phone in 2 columns */}
                   <div className={styles.twoColumnRow}>
                     <div className={styles.inputGroup}>
-                      <label className={styles.compactLabel}>Address of Contact Person</label>
+                      <label className={`${styles.compactLabel} ${styles.optionalLabel}`}>Address of Contact Person</label>
                       <input type="text" name="contactAddress" value={values.contactAddress || ''} onChange={handleChange} className={styles.compactInput} />
                     </div>
                     <div className={styles.inputGroup}>
-                      <label className={styles.compactLabel}>Phone / Email</label>
+                      <label className={`${styles.compactLabel} ${styles.optionalLabel}`}>Phone / Email</label>
                       <input type="text" name="contactPhone" value={values.contactPhone || ''} onChange={handleChange} className={styles.compactInput} />
                     </div>
                   </div>
@@ -1231,7 +1231,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                   className={styles.cameraModalClose}
                   onClick={stopCamera}
                 >
-                  Ã—
+                  &times;
                 </button>
               </div>
               <div className={styles.cameraVideoContainer}>
@@ -1259,7 +1259,7 @@ function HRInfo({ values = {}, onChange, onSubmit, isDarkMode = false, openDateP
                   className={styles.cameraCancelBtn}
                   onClick={stopCamera}
                 >
-                  âœ– Cancel
+                  {"\u2716 Cancel"}
                 </button>
               </div>
             </div>

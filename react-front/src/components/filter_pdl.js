@@ -1,4 +1,10 @@
-import React, { useState } from 'react';import ReactDOM from 'react-dom';import { useNavigate, useLocation } from 'react-router-dom';import API_BASE_URL from '../config';import styles from '../css-isolated/filter_pdl.module.css';import NotificationBell from './notification';import ChangePasswordModal from './change_pass';
+import React, { useState } from 'react';
+import ReactDOM from 'react-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
+import API_BASE_URL from '../config';
+import styles from '../css-isolated/filter_pdl.module.css';
+import NotificationBell from './notification';
+import ChangePasswordModal from './change_pass';
 import authFetch from '../utils/authFetch';
 
 function FilterPdl() {
@@ -964,7 +970,7 @@ function FilterPdl() {
                           e.target.style.borderColor = 'rgba(239, 68, 68, 0.4)';
                         }}
                       >
-                        Ã—
+                        &times;
                       </button>
                     </div>
                   )}
@@ -1295,7 +1301,7 @@ function FilterPdl() {
                           e.target.style.borderColor = 'rgba(239, 68, 68, 0.4)';
                         }}
                       >
-                        Ã—
+                        &times;
                       </button>
                     </div>
                   )}
@@ -1607,7 +1613,7 @@ function FilterPdl() {
                   setModalError('');
                 }}
               >
-                Ã—
+                &times;
               </button>
             </div>
             

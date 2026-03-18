@@ -330,7 +330,7 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                         </label>
                       </div>
                       <div className={styles.formGroup}>
-                        <label className={styles.formLabel}>
+                        <label className={`${styles.formLabel} ${styles.optionalLabel}`}>
                           Other impressions if not practically healthy:
                           {conclusion && (
                             <span style={{fontSize: '12px', color: '#7091E6', marginLeft: '8px'}}>
@@ -363,7 +363,7 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                     </div>
                     <div className={styles.formGrid}>
                       <div className={styles.formGroup}>
-                        <label className={styles.formLabel}>For further examination/evaluation:</label>
+                        <label className={`${styles.formLabel} ${styles.optionalLabel}`}>For further examination/evaluation:</label>
                         <div className={styles.checkboxGroup}>
                           <label className={styles.checkboxOption}>
                             <input 
@@ -534,7 +534,7 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                     onClick={closeBodyModal}
                     type="button"
                   >
-                    ×
+                    &times;
                   </button>
                 </div>
                 
@@ -635,7 +635,7 @@ function TBConclusion({ values = {}, onChange, isDarkMode = false, formState }) 
                                   onClick={() => handleRemoveMark(mark.id)}
                                   title="Remove this mark"
                                 >
-                                  ×
+                                  &times;
                                 </button>
                               </div>
                               <input

@@ -1114,7 +1114,7 @@ function PdlHealthRecordSearch() {
                   </svg>
                   PDF
                 </button>
-                <button className={modalStyles.jbrCloseBtn} onClick={closeModal}>×</button>
+                <button className={modalStyles.jbrCloseBtn} onClick={closeModal}>&times;</button>
               </div>
             </div>
 

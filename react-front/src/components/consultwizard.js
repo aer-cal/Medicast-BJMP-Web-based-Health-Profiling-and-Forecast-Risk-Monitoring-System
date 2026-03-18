@@ -1564,7 +1564,7 @@ function ConsultWizard() {
                     <>
                       <div className={styles.progressStep}>
                         <div className={`${styles.stepCircle} ${searchStepClass}`}>
-                          {isSearchVisited && isSearchComplete ? 'âœ“' : isSearchVisited && !isSearchComplete ? '!' : '1'}
+                          {isSearchVisited && isSearchComplete ? '\u2713' : isSearchVisited && !isSearchComplete ? '!' : '1'}
                         </div>
                         <span className={`${styles.stepLabel} ${
                           currentView === 'search' ? styles.stepActive : ''
@@ -1579,7 +1579,7 @@ function ConsultWizard() {
                       </div>
                       <div className={styles.progressStep}>
                         <div className={`${styles.stepCircle} ${symptomsStepClass}`}>
-                          {isSymptomsVisited && isSymptomsComplete ? 'âœ“' : isSymptomsVisited && !isSymptomsComplete ? '!' : '2'}
+                          {isSymptomsVisited && isSymptomsComplete ? '\u2713' : isSymptomsVisited && !isSymptomsComplete ? '!' : '2'}
                         </div>
                         <span className={`${styles.stepLabel} ${
                           currentView === 'symptoms' ? styles.stepActive : ''
@@ -1596,7 +1596,7 @@ function ConsultWizard() {
                         <div className={`${styles.stepCircle} ${
                           currentView === 'medication' ? styles.stepCurrent : styles.stepPending
                         }`}>
-                          {currentView === 'medication' && isMedComplete ? 'âœ“' : '3'}
+                          {currentView === 'medication' && isMedComplete ? '\u2713' : '3'}
                         </div>
                         <span className={`${styles.stepLabel} ${
                           currentView === 'medication' ? styles.stepActive : ''

@@ -405,6 +405,12 @@ input[type=number] {
   border-radius: 1px;
 }
 
+.formLabel::after {
+  content: ' *';
+  color: #ef4444;
+  font-weight: 700;
+}
+
 .formInput {
   width: 100%;
   padding: 0.5rem 0.75rem;

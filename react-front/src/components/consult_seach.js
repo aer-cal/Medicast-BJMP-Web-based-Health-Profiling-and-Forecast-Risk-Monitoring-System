@@ -1514,7 +1514,7 @@ function ConsultSearch() {
                 className={styles.closeButton}
                 onClick={cancelThemeChange}
               >
-                Ã—
+                &times;
               </button>
             </div>
             

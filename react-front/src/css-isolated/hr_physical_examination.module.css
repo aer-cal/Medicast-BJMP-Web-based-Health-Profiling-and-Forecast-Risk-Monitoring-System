@@ -357,6 +357,16 @@ input[type=number] {
   border-radius: 1px;
 }
 
+.formLabel::after {
+  content: ' *';
+  color: #ef4444;
+  font-weight: 700;
+}
+
+.optionalLabel::after {
+  content: '';
+}
+
 .formInput,
 .formTextarea {
   width: 100%;
@@ -512,6 +522,12 @@ input[type=number] {
 .checklistTitle {
   color: #cbd5e1;
   font-weight: 500;
+}
+
+.requiredChecklistTitle::after {
+  content: ' *';
+  color: #ef4444;
+  font-weight: 700;
 }
 
 .checklistNote {

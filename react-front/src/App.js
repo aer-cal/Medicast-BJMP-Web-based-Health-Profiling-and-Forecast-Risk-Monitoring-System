@@ -776,11 +776,11 @@ function FrontPage() {
                         <div className="gender-arc">
                           <div 
                             className="arc-segment male" 
-                            style={{'--percentage': analyticsData.genderDistribution?.distribution?.male?.percentage || 78}}
+                            style={{'--percentage': analyticsData.genderDistribution?.distribution?.male?.percentage ?? 0}}
                           ></div>
                           <div 
                             className="arc-segment female" 
-                            style={{'--percentage': analyticsData.genderDistribution?.distribution?.female?.percentage || 22}}
+                            style={{'--percentage': analyticsData.genderDistribution?.distribution?.female?.percentage ?? 0}}
                           ></div>
                         </div>
                         <div className="gender-center-legend">
@@ -799,19 +799,19 @@ function FrontPage() {
                       <div className="stat-item">
                         <span className="stat-label">Total Male</span>
                         <span className="stat-value male">
-                          {analyticsData.genderDistribution?.summary?.totalMale || analyticsData.genderDistribution?.distribution?.male?.count || 563}
+                          {analyticsData.genderDistribution?.summary?.totalMale ?? analyticsData.genderDistribution?.distribution?.male?.count ?? 0}
                         </span>
                       </div>
                       <div className="stat-item">
                         <span className="stat-label">Total Female</span>
                         <span className="stat-value female">
-                          {analyticsData.genderDistribution?.summary?.totalFemale || analyticsData.genderDistribution?.distribution?.female?.count || 159}
+                          {analyticsData.genderDistribution?.summary?.totalFemale ?? analyticsData.genderDistribution?.distribution?.female?.count ?? 0}
                         </span>
                       </div>
                       <div className="stat-item">
                         <span className="stat-label">Total Inmates</span>
                         <span className="stat-value total">
-                          {analyticsData.genderDistribution?.total || 722}
+                          {analyticsData.genderDistribution?.total ?? 0}
                         </span>
                       </div>
                     </div>

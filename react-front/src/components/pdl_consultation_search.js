@@ -817,7 +817,7 @@ function PdlConsultationSearch() {
                   setModalError('');
                 }}
               >
-                Ã—
+                &times;
               </button>
             </div>
             

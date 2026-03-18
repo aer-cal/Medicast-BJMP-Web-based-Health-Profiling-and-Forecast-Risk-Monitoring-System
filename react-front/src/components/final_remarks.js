@@ -1141,7 +1141,7 @@ function FinalRemarks() {
                   setModalError('');
                 }}
               >
-                ×
+                &times;
               </button>
             </div>
             
