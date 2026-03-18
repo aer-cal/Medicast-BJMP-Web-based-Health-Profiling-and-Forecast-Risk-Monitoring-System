@@ -3,6 +3,8 @@ import { Navigate } from 'react-router-dom';
 import authFetch from '../utils/authFetch';
 import API_BASE_URL from '../config';
 
+const normalizeRole = (role) => (role === 'warden' ? 'superuser' : role);
+
 const ProtectedRoute = ({ children, requiredRole, redirectTo }) => {
   const [authState, setAuthState] = useState('loading'); // 'loading' | 'authenticated' | 'unauthenticated'
   const [verifiedRole, setVerifiedRole] = useState(null);
@@ -22,7 +24,7 @@ const ProtectedRoute = ({ children, requiredRole, redirectTo }) => {
         return res.json();
       })
       .then(data => {
-        setVerifiedRole(data.role);
+        setVerifiedRole(normalizeRole(data.role));
         setAuthState('authenticated');
       })
       .catch(() => {
@@ -40,10 +42,10 @@ const ProtectedRoute = ({ children, requiredRole, redirectTo }) => {
     return <Navigate to={redirectTo} replace />;
   }
 
-  const role = verifiedRole || user?.role;
+  const role = normalizeRole(verifiedRole || user?.role || user?.user_type);
 
   if (requiredRole) {
-    const roles = Array.isArray(requiredRole) ? requiredRole : [requiredRole];
+    const roles = (Array.isArray(requiredRole) ? requiredRole : [requiredRole]).map(normalizeRole);
     if (!roles.includes(role)) {
       if (role === 'superuser') return <Navigate to="/su-homepage" replace />;
       if (role === 'admin') return <Navigate to="/sa-homepage" replace />;
