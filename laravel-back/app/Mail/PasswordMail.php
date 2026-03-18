@@ -14,14 +14,34 @@ class PasswordMail extends Mailable
 
     public $password;
     public $userName;
+    public $userType;
+    public $loginUrl;
 
     /**
      * Create a new message instance.
      */
-    public function __construct($password, $userName)
+    public function __construct($password, $userName, $userType)
     {
         $this->password = $password;
         $this->userName = $userName;
+        $this->userType = $userType;
+        $this->loginUrl = $this->resolveLoginUrl($userType);
+    }
+
+    /**
+     * Resolve login URL based on the user role.
+     */
+    private function resolveLoginUrl($userType): string
+    {
+        $normalizedRole = strtolower(trim((string) $userType));
+
+        return match ($normalizedRole) {
+            'admin' => 'https://app.bjmpmedicast.com/login-admin',
+            'warden' => 'https://app.bjmpmedicast.com/login-superuser',
+            'jail_officer', 'jail_officers', 'jail officers' => 'https://app.bjmpmedicast.com/login-jailofficers',
+            'unit_nurse', 'chief_nurse', 'unit nurse', 'chief nurse' => 'https://app.bjmpmedicast.com/login',
+            default => 'https://app.bjmpmedicast.com/login',
+        };
     }
 
     /**

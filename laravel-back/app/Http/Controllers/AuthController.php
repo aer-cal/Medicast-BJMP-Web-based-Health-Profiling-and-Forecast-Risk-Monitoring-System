@@ -93,7 +93,7 @@ class AuthController extends Controller
 
             // Send password via email
             $userName = trim($account->first_name . ' ' . ($account->middle_name ?? '') . ' ' . $account->last_name);
-            Mail::to($account->email)->send(new PasswordMail($randomPassword, $userName));
+            Mail::to($account->email)->send(new PasswordMail($randomPassword, $userName, $account->user_type));
 
             Log::info('Password email sent to:', ['email' => $account->email]);
 

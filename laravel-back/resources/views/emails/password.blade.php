@@ -72,6 +72,36 @@
             color: #059669;
             margin-top: 15px;
         }
+        .login-box {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0 30px;
+            text-align: center;
+        }
+        .login-label {
+            font-size: 14px;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .login-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .login-link {
+            font-size: 12px;
+            color: #475569;
+            word-break: break-all;
+        }
         .warning {
             background-color: #fef3c7;
             border-left: 4px solid #f59e0b;
@@ -118,6 +148,12 @@
                 <div class="password-label">Your Temporary Password</div>
                 <div class="password-code">{{ $password }}</div>
                 <div class="info-note">✓ Please change this password after your first login</div>
+            </div>
+
+            <div class="login-box">
+                <div class="login-label">Use this login page based on your role:</div>
+                <a href="{{ $loginUrl }}" class="login-button" target="_blank" rel="noopener noreferrer">Open Login Page</a>
+                <div class="login-link">{{ $loginUrl }}</div>
             </div>
             
             <div class="warning">
