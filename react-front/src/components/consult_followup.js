@@ -179,11 +179,36 @@ function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = t
   // Handle selecting a PDL from consultation
   const handleSelectPDL = (consultation) => {
     if (consultation.hr_info) {
-      setSelectedPDLForConfirm(consultation.hr_info);
-      // Store the entire consultation object to access the ID later
-      setSelectedPDLForConfirm({...consultation.hr_info, followUpConsultationId: consultation.id});
+      const followUpDate = consultation.date || null;
+      const consultationDate = followUpDate ? new Date(followUpDate) : null;
+      const today = new Date();
+
+      if (consultationDate) {
+        consultationDate.setHours(0, 0, 0, 0);
+      }
+      today.setHours(0, 0, 0, 0);
+
+      // Show warning only for upcoming follow-up dates.
+      const hasUpcomingDateWarning = consultationDate ? consultationDate > today : false;
+
+      // Store the entire consultation object to access the ID/date later.
+      setSelectedPDLForConfirm({
+        ...consultation.hr_info,
+        followUpConsultationId: consultation.id,
+        followUpConsultationDate: followUpDate,
+        hasUpcomingDateWarning
+      });
       setShowConfirmModal(true);
     }
+  };
+
+  const formatFollowUpDate = (dateValue) => {
+    if (!dateValue) return 'N/A';
+    return new Date(dateValue).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
   };
 
   // Calculate age from date of birth
@@ -633,6 +658,17 @@ function ConsultFollowup({ hideSystemHeader = false, selectedPDL, isDarkMode = t
               <div className={styles.confirmMessage}>
                 <p>Are you sure you want to select this PDL for consultation?</p>
               </div>
+
+              {selectedPDLForConfirm.hasUpcomingDateWarning && (
+                <div className={styles.deleteWarningMessage}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 9v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  <span>
+                    This PDL follow-up consultation is scheduled on {formatFollowUpDate(selectedPDLForConfirm.followUpConsultationDate)}. Are you sure you want to process now?
+                  </span>
+                </div>
+              )}
               
               <div className={styles.pdlDetailsCard}>
                 <div className={styles.pdlPhotoSection}>

@@ -655,12 +655,17 @@ class AnalyticsController extends Controller
     }
 
     /**
-     * Get total count of unassigned PDLs (hr_info rows where cell_id is NULL)
+     * Get total count of unassigned PDLs (cell_id is NULL),
+     * excluding records with hospitalized recommendation.
      */
     public function getUnassignedPdlsCount()
     {
         try {
-            $query = HrInfo::whereNull('cell_id')->whereDoesntHave('hrFinalRemarks');
+            $query = HrInfo::whereNull('cell_id')
+                ->whereDoesntHave('hrFinalRemarks')
+                ->whereDoesntHave('tbConclusion', function ($q) {
+                    $q->whereRaw('LOWER(TRIM(recommendation)) = ?', ['hospitalized']);
+                });
             $totalRecords = $query->count();
 
             // Time based stats

@@ -671,7 +671,7 @@ function FrontPage() {
                 <div className="kpi-sublabel">
                   {loading ? 'Loading...' :
                     analyticsData.unassignedPdlCount?.data ?
-                      `Total PDLs without assigned cell (${analyticsData.unassignedPdlCount.data.thisMonth} this month)` :
+                      `Total PDLs without assigned cell (excluding hospitalized) (${analyticsData.unassignedPdlCount.data.thisMonth} this month)` :
                       'Cell assignment pending'
                   }
                 </div>
