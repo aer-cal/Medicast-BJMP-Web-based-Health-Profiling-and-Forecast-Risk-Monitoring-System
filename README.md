@@ -1,4 +1,4 @@
-# Medicast BJMP Web-based Health Profiling and Forecast Risk Monitoring System
+# Medicast: BJMP Web-based Health Profiling and Forecast Risk Monitoring System
 
 Medicast BJMP is a web-based health profiling and forecast risk monitoring system designed to support BJMP health services with centralized profiling, monitoring, and forecast-based risk tracking. It helps organize patient and facility health data, supports day-to-day clinical workflows, and provides a split frontend-backend architecture for easier development and maintenance.
 
